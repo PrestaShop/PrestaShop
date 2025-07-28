@@ -223,17 +223,17 @@ class PrestaShopLoggerCore extends ObjectModel
                 (new DbQuery())
                     ->select('COUNT(*)')
                     ->from('log', 'l')
-                    ->where('message = "' . pSQL($this->message) . '"')
+                    ->where('message = \'' . pSQL($this->message) . '\'')
                     ->where('severity = ' . (int) $this->severity)
-                    ->where('IFNULL(error_code, 0) = ' . (int) $this->error_code)
-                    ->where('IFNULL(object_type, "") = "' . pSQL($this->object_type) . '"')
-                    ->where('IFNULL(object_id, 0) = ' . (int) $this->object_id)
-                    ->where('IFNULL(id_shop, 0) = ' . (int) $this->id_shop)
-                    ->where('IFNULL(id_shop_group, 0) = ' . (int) $this->id_shop_group)
-                    ->where('IFNULL(id_lang, 0) = ' . (int) $this->id_lang)
+                    ->where('COALESCE(error_code, 0) = ' . (int) $this->error_code)
+                    ->where('COALESCE(object_type, \'\') = \'' . pSQL($this->object_type) . '\'')
+                    ->where('COALESCE(object_id, 0) = ' . (int) $this->object_id)
+                    ->where('COALESCE(id_shop, 0) = ' . (int) $this->id_shop)
+                    ->where('COALESCE(id_shop_group, 0) = ' . (int) $this->id_shop_group)
+                    ->where('COALESCE(id_lang, 0) = ' . (int) $this->id_lang)
                     ->where('in_all_shops = ' . (int) $this->in_all_shops)
                     // Only today's logs: a problem that lasts must show up again each day
-                    ->where('date_add >= "' . date('Y-m-d') . ' 00:00:00"')
+                    ->where('date_add >= \'' . date('Y-m-d') . ' 00:00:00\'')
             );
         }
 

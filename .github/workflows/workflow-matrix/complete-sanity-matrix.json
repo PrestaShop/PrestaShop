@@ -31,6 +31,36 @@
       "db": "mysql"
     },
     {
+      "php": "8.1",
+      "browser": "chromium",
+      "db": "postgresql"
+    },
+    {
+      "php": "8.2",
+      "browser": "chromium",
+      "db": "postgresql"
+    },
+    {
+      "php": "8.3",
+      "browser": "chromium",
+      "db": "postgresql"
+    },
+    {
+      "php": "8.4",
+      "browser": "chromium",
+      "db": "postgresql"
+    },
+    {
+      "php": "8.5",
+      "browser": "chromium",
+      "db": "postgresql"
+    },
+    {
+      "php": "8.6",
+      "browser": "chromium",
+      "db": "postgresql"
+    },
+    {
       "php": "8.6",
       "browser": "firefox",
       "db": "mysql"
