@@ -3,6 +3,10 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
+
+use Symfony\Component\HttpFoundation\HeaderUtils;
+use Symfony\Component\String\UnicodeString;
+
 class AttachmentControllerCore extends FrontController
 {
     public function postProcess(): void
@@ -14,8 +18,7 @@ class AttachmentControllerCore extends FrontController
 
         Hook::exec('actionDownloadAttachment', ['attachment' => &$attachment]);
 
-        if (ob_get_level() && ob_get_length() > 0) {
-            ob_end_clean();
+        while (ob_get_level() && @ob_end_clean()) {
         }
 
         // The path is resolved after the hook, so that a module changing the attachment cannot point outside the download directory
@@ -24,16 +27,24 @@ class AttachmentControllerCore extends FrontController
             Tools::redirect('index.php');
         }
 
+        $disposition = HeaderUtils::makeDisposition(
+            HeaderUtils::DISPOSITION_ATTACHMENT,
+            $attachment->file_name,
+            (new UnicodeString($attachment->file_name))->ascii(),
+        );
+
         header('Content-Transfer-Encoding: binary');
         header('Content-Type: ' . $attachment->mime);
         header('Content-Length: ' . filesize($filePath));
-        header('Content-Disposition: attachment; filename="' . utf8_decode($attachment->file_name) . '"');
+        header('Content-Disposition: ' . $disposition);
         @set_time_limit(0);
-        $this->readfileChunked($filePath);
+        readfile($filePath);
+
         exit;
     }
 
     /**
+     * @deprecated since 9.3 and will be removed in 10.0
      * @see   http://ca2.php.net/manual/en/function.readfile.php#54295
      */
     public function readfileChunked(string $filename, bool $retbytes = true)
