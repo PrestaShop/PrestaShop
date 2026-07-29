@@ -95,7 +95,13 @@ runs:
         if [[ "${{ inputs.DOCKER_DAEMON }}" = "true" ]]; then
           USER_ID=$(id -u) GROUP_ID=$(id -g) docker compose -f ${{ (inputs.DB_SERVER == 'mysql') && 'docker-compose.yml' || 'docker-compose.mariadb.yml' }} up -d prestashop-git --build
           # 409 is the installer of a shop that is already installed
-          bash -c 'while [[ "$(curl -L -s -o /dev/null -w %{http_code} ${{ env.URL_FO }}${{ env.URL_PING }})" != @(200|409) ]]; do sleep 5; done'
+          until [[ "$(curl -L -s -o /dev/null -w %{http_code} ${{ env.URL_FO }}${{ env.URL_PING }})" == @(200|409) ]]; do
+            if [[ -z "$(docker compose -f ${{ (inputs.DB_SERVER == 'mysql') && 'docker-compose.yml' || 'docker-compose.mariadb.yml' }} ps -q --status running prestashop-git)" ]]; then
+              echo "::error::the shop container stopped before answering at ${{ env.URL_FO }}${{ env.URL_PING }}, see prestashop.log in the setup artifact"
+              exit 1
+            fi
+            sleep 5
+          done
         else
           USER_ID=$(id -u) GROUP_ID=$(id -g) docker compose -f ${{ (inputs.DB_SERVER == 'mysql') && 'docker-compose.yml' || 'docker-compose.mariadb.yml' }} up prestashop-git --build
         fi
