@@ -142,6 +142,36 @@ class ProductSuppliersCommandsBuilderTest extends AbstractProductCommandBuilderT
             [$suppliersCommand],
         ];
 
+        // The submitted supplier ids are strings, while SupplierId needs an int.
+        $suppliersCommand = new SetSuppliersCommand(
+            $this->getProductId()->getValue(),
+            [3, 5]
+        );
+
+        yield [
+            [
+                'options' => [
+                    'suppliers' => [
+                        'supplier_ids' => ['3', '5'],
+                    ],
+                ],
+            ],
+            [$suppliersCommand],
+        ];
+
+        // A submission carrying only blank values means no supplier is selected, so it has to reach
+        // RemoveAllAssociatedProductSuppliersCommand instead of SupplierId with 0.
+        yield [
+            [
+                'options' => [
+                    'suppliers' => [
+                        'supplier_ids' => ['', '0'],
+                    ],
+                ],
+            ],
+            [new RemoveAllAssociatedProductSuppliersCommand($this->getProductId()->getValue())],
+        ];
+
         $suppliersCommand = new SetSuppliersCommand(
             $this->getProductId()->getValue(),
             [5, 3]
