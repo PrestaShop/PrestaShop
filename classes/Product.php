@@ -591,7 +591,7 @@ class ProductCore extends ObjectModel
                 'setter' => false,
             ],
             'quantity' => [
-                'getter' => false,
+                'getter' => 'getWsQuantity',
                 'setter' => false,
             ],
             'type' => [
@@ -6961,6 +6961,16 @@ class ProductCore extends ObjectModel
         );
 
         return $result;
+    }
+
+    /**
+     * Webservice getter: quantity available for sale. $quantity is only filled on a full product load.
+     *
+     * @return int
+     */
+    public function getWsQuantity()
+    {
+        return StockAvailable::getQuantityAvailableByProduct((int) $this->id, 0, Shop::getContextShopID());
     }
 
     /**
