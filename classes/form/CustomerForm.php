@@ -79,7 +79,8 @@ class CustomerFormCore extends AbstractForm
     public function fillFromCustomer(Customer $customer)
     {
         $params = get_object_vars($customer);
-        $params['birthday'] = $customer->birthday === '0000-00-00' ? null : Tools::displayDate($customer->birthday);
+        // A date input reads ISO dates, whatever the locale of the shop
+        $params['birthday'] = $customer->birthday === '0000-00-00' ? null : $customer->birthday;
 
         return $this->fillWith($params);
     }
@@ -123,7 +124,7 @@ class CustomerFormCore extends AbstractForm
             }
         }
 
-        // check birthdayField against null case is mandatory.
+        // Only the localized format needs converting: a date input already submits ISO dates
         $birthdayField = $this->getField('birthday');
         if (!empty($birthdayField)
             && !empty($birthdayField->getValue())
