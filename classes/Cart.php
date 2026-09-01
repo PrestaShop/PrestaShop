@@ -509,6 +509,11 @@ class CartCore extends ObjectModel
             $result = Cache::retrieve($cache_key);
         }
 
+        // The base totals below are only needed to enrich the rows
+        if (empty($result)) {
+            return $result;
+        }
+
         // Define virtual context to prevent case where the cart is not the in the global context
         $virtual_context = Context::getContext()->cloneContext();
         /* @phpstan-ignore-next-line */
