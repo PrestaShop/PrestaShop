@@ -37,7 +37,7 @@ class GuestTrackingControllerCore extends FrontController
      */
     public function postProcess(): void
     {
-        $order_reference = current(explode('#', Tools::getValue('order_reference')));
+        $order_reference = (string) Tools::getValue('order_reference');
         $email = Tools::getValue('email');
 
         if (!$email && !$order_reference) {
