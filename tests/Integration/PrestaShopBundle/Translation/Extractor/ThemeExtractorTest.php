@@ -99,6 +99,21 @@ class ThemeExtractorTest extends KernelTestCase
         $this->assertTrue($isFilesExists);
     }
 
+    /**
+     * Strings of a module template overridden by the theme belong to the domain of the module.
+     */
+    public function testExtractsStringsFromAModuleTemplateOverriddenByTheTheme(): void
+    {
+        $this->themeExtractor
+            ->setOutputPath(self::$xliffFolder)
+            ->extract($this->getFakeTheme());
+
+        $this->assertTrue(
+            $this->filesystem->exists(self::$xliffFolder . '/en-US/Modules/Fakemodule/Shop.xlf'),
+            'The theme override of a module template should be extracted under the module domain'
+        );
+    }
+
     private function getFakeTheme(): Theme
     {
         $configFile = self::$rootDir . '/config/theme.yml';
