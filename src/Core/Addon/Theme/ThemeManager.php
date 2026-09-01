@@ -128,6 +128,9 @@ class ThemeManager implements AddonManagerInterface
 
         $this->filesystem->remove($theme->getDirectory());
 
+        // The configuration cached per shop outside the theme directory takes precedence over config/theme.yml
+        $this->filesystem->remove($this->configuration->get('_PS_CONFIG_DIR_') . 'themes/' . $name);
+
         return true;
     }
 
