@@ -24,9 +24,7 @@ class InstallControllerHttpTest extends TestCase
     }
 
     /**
-     * This is the reported case: PrestaShop's own service definitions reference the deprecated
-     * "prestashop.adapter.cache.clearer.symfony_cache_clearer" alias, so a real install has an
-     * E_USER_DEPRECATED sitting in error_get_last() by the time any step can fail.
+     * Building the container during an install raises deprecations.
      */
     public function testADeprecationIsNotReportedAsTheCauseOfAFailure(): void
     {
@@ -119,9 +117,7 @@ class InstallControllerHttpTest extends TestCase
     }
 
     /**
-     * A step that dies fatally never reaches ajaxJsonAnswer(), so the browser gets an empty body with
-     * status 200 and shows "HTTP 200 - parsererror -", which names nothing. The shutdown handler emits
-     * the answer the step could not.
+     * A step that dies fatally never reaches ajaxJsonAnswer().
      */
     public function testAFatalDuringAnAjaxStepStillProducesAJsonAnswer(): void
     {

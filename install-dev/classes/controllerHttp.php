@@ -386,14 +386,14 @@ class InstallControllerHttp
     }
 
     /**
-     * A step that dies fatally - the container build running out of memory is the usual one - never
-     * reaches ajaxJsonAnswer(), so the browser receives an empty body with status 200 and reports
-     * "HTTP 200 - parsererror -", which says nothing about what happened. Emit the answer the step
-     * would have emitted, so the reason reaches the screen.
+     * A step that dies fatally never reaches ajaxJsonAnswer(), so the JSON answer is sent on shutdown.
      */
     public static function registerFatalErrorHandler(): void
     {
         register_shutdown_function(static function (): void {
+            // The fatal error is often the memory limit itself, and reporting it needs memory
+            @ini_set('memory_limit', '-1');
+
             $answer = self::buildFatalErrorAnswer();
 
             if (null === $answer) {
@@ -437,11 +437,7 @@ class InstallControllerHttp
     }
 
     /**
-     * The last PHP error, but only when it is one that can actually have aborted a step.
-     *
-     * error_get_last() also returns notices, warnings and deprecations, and the container build
-     * that every install triggers emits plenty of those, so using it unfiltered reports whichever
-     * deprecation happened to come last instead of the failure.
+     * The last PHP error when it can have aborted the step: notices and deprecations are ignored.
      *
      * @param array|null $error defaults to the last error raised
      */
