@@ -18,22 +18,15 @@ use PrestaShop\Decimal\Operation\Rounding;
 class RoundingService implements RoundingServiceInterface
 {
     /**
-     * Maps PrestaShop PS_PRICE_ROUND_MODE config values to DecimalNumber rounding modes.
-     *
-     * 0 = Round up away from zero when half way
-     * 1 = Round down towards zero when half way
-     * 2 = Round towards the next even value
-     * 3 = Round up to the nearest value
-     * 4 = Round down to the nearest value
-     * 5 = Truncate
+     * Maps the PS_ROUND_* constants stored in PS_PRICE_ROUND_MODE to DecimalNumber rounding modes.
+     * PS_ROUND_HALF_ODD has no equivalent in the Decimal library and uses the default rounding.
      */
     protected const ROUNDING_MODE_MAP = [
-        0 => Rounding::ROUND_HALF_UP,
-        1 => Rounding::ROUND_HALF_DOWN,
-        2 => Rounding::ROUND_HALF_EVEN,
-        3 => Rounding::ROUND_CEIL,
-        4 => Rounding::ROUND_FLOOR,
-        5 => Rounding::ROUND_TRUNCATE,
+        PS_ROUND_UP => Rounding::ROUND_CEIL,
+        PS_ROUND_DOWN => Rounding::ROUND_FLOOR,
+        PS_ROUND_HALF_UP => Rounding::ROUND_HALF_UP,
+        PS_ROUND_HALF_DOWN => Rounding::ROUND_HALF_DOWN,
+        PS_ROUND_HALF_EVEN => Rounding::ROUND_HALF_EVEN,
     ];
 
     protected readonly string $roundingMode;
