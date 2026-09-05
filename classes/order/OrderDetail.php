@@ -350,7 +350,11 @@ class OrderDetailCore extends ObjectModel
         $taxes = [];
         if ($results = Db::getInstance()->executeS($sql)) {
             foreach ($results as $result) {
-                $taxes[] = new Tax((int) $result['id_tax']);
+                $tax = new Tax((int) $result['id_tax']);
+                // WHY: id_tax is 0 on a tax free line and can point to a deleted tax. Neither has a rate to apply.
+                if (Validate::isLoadedObject($tax)) {
+                    $taxes[] = $tax;
+                }
                 $computation_method = $result['tax_computation_method'];
             }
         }
