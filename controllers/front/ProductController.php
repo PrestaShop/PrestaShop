@@ -335,8 +335,10 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
         // Assign template vars related to the price and tax
         $this->assignPriceAndTax();
 
-        // Assign attributes combinations to the template
-        $this->assignAttributesCombinations();
+        $this->context->smarty->assign(
+            'attribute_anchor_separator',
+            Configuration::get('PS_ATTRIBUTE_ANCHOR_SEPARATOR')
+        );
 
         // Add notification about this product being in cart
         $this->addCartQuantityNotification();
@@ -855,6 +857,8 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
     /**
      * Get and assign attributes combinations informations.
+     *
+     * @deprecated since 9.2.3 and will be removed in 10.0.0, not called anymore
      */
     protected function assignAttributesCombinations(): void
     {
