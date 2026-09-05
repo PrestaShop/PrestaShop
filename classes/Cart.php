@@ -2474,6 +2474,17 @@ class CartCore extends ObjectModel
                     $cartRules[] = $cartRuleCandidate;
                 }
             }
+
+            // WHY: a percentage applies to the running total, so the rules must keep the order of FILTER_ACTION_ALL.
+            // getOrderedCartRulesIds() computes no value, so it cannot loop back into getOrderTotal().
+            $canonicalOrder = array_flip(array_column(
+                $this->getOrderedCartRulesIds(CartRule::FILTER_ACTION_ALL),
+                'id_cart_rule'
+            ));
+            usort($cartRules, static function (array $a, array $b) use ($canonicalOrder): int {
+                return ($canonicalOrder[$a['id_cart_rule']] ?? PHP_INT_MAX)
+                    <=> ($canonicalOrder[$b['id_cart_rule']] ?? PHP_INT_MAX);
+            });
         }
 
         return $cartRules;
