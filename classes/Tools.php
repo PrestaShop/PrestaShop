@@ -115,6 +115,11 @@ class ToolsCore
      */
     protected static $untrusted_url_resolve_cache = [];
 
+    /**
+     * @deprecated Since 9.2.3, not read anymore: ps_round() uses the configuration of the current shop.
+     *
+     * @var int|null
+     */
     public static $round_mode = null;
 
     /**
@@ -1664,24 +1669,20 @@ class ToolsCore
     }
 
     /**
-     * Returns the rounded value of $value to specified precision, according to your configuration.
+     * Returns the rounded value of $value, using the rounding mode configured for the current shop.
      *
      * Warning - this method accepts our own PS rounding constants with different integer values.
      *
      * @param float $value
-     * @param int $precision
-     * @param int<0,5>|null $round_mode
+     * @param int $precision number of decimals to keep, 0 by default
+     * @param int<0,5>|null $round_mode PS_ROUND_* constant, or null to use PS_PRICE_ROUND_MODE
      *
      * @return float
      */
     public static function ps_round($value, $precision = 0, $round_mode = null)
     {
         if ($round_mode === null) {
-            if (Tools::$round_mode == null) {
-                Tools::$round_mode = (int) Configuration::get('PS_PRICE_ROUND_MODE');
-            }
-
-            $round_mode = Tools::$round_mode;
+            $round_mode = (int) Configuration::get('PS_PRICE_ROUND_MODE');
         }
 
         switch ($round_mode) {
