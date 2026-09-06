@@ -137,11 +137,7 @@ class ModuleRepository implements ModuleRepositoryInterface
      */
     public function getModule(string $moduleName): ModuleInterface
     {
-        $filePath = $this->getModulePath($moduleName);
-
-        $filemtime = $filePath === null
-            ? 0
-            : (int) @filemtime($filePath);
+        $filemtime = $this->getModuleFilemtime($moduleName);
 
         $cacheKey = $this->getCacheKey($moduleName);
 
@@ -166,6 +162,20 @@ class ModuleRepository implements ModuleRepositoryInterface
         $this->cacheProvider->save($cacheKey, $coreModule);
 
         return $this->enrichModuleAttributesFromHook($coreModule);
+    }
+
+    // WHY: the mtime of a directory does not change when a file inside it is edited, so the main class counts too.
+    private function getModuleFilemtime(string $moduleName): int
+    {
+        $modulePath = $this->getModulePath($moduleName);
+        if ($modulePath === null) {
+            return 0;
+        }
+
+        return max(
+            (int) @filemtime($modulePath),
+            (int) @filemtime($modulePath . '/' . $moduleName . '.php')
+        );
     }
 
     public function getModulePath(string $moduleName): ?string
