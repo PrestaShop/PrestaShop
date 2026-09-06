@@ -58,12 +58,29 @@ if (is_file(_PS_CUSTOM_CONFIG_FILE_)) {
 
 if (_PS_DEBUG_PROFILING_) {
     include_once _PS_TOOL_DIR_ . 'profiling/Profiler.php';
-    include_once _PS_TOOL_DIR_ . 'profiling/Controller.php';
-    include_once _PS_TOOL_DIR_ . 'profiling/ObjectModel.php';
-    include_once _PS_TOOL_DIR_ . 'profiling/Db.php';
-    include_once _PS_TOOL_DIR_ . 'profiling/Hook.php';
-    include_once _PS_TOOL_DIR_ . 'profiling/Module.php';
-    include_once _PS_TOOL_DIR_ . 'profiling/Tools.php';
+
+    // WHY: these files declare the same class names as the overrides of the shop, so an overridden class is not profiled.
+    $unprofiledOverriddenClasses = [];
+    foreach (['Controller', 'ObjectModel', 'Db', 'Hook', 'Module', 'Tools'] as $profiledClass) {
+        if (file_exists(_PS_OVERRIDE_DIR_ . 'classes/' . $profiledClass . '.php')) {
+            $unprofiledOverriddenClasses[] = $profiledClass;
+
+            continue;
+        }
+
+        include_once _PS_TOOL_DIR_ . 'profiling/' . $profiledClass . '.php';
+    }
+
+    if ($unprofiledOverriddenClasses !== []) {
+        trigger_error(
+            'Profiling is not applied to ' . implode(', ', $unprofiledOverriddenClasses)
+            . ': these classes are overridden, and a class override takes precedence over its profiling'
+            . ' variant. Remove the override to profile them.',
+            E_USER_NOTICE
+        );
+    }
+
+    unset($profiledClass, $unprofiledOverriddenClasses);
 }
 
 if (Tools::convertBytes(ini_get('upload_max_filesize')) < Tools::convertBytes('100M')) {
