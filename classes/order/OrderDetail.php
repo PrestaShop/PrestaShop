@@ -459,12 +459,17 @@ class OrderDetailCore extends ObjectModel
     }
 
     /**
-     * Dynamically get the taxRulesGroupId instead of relying one the one saved in database
+     * Get the tax rules group this line was sold under.
      *
      * @return int
      */
     public function getTaxRulesGroupId(): int
     {
+        // WHY: a placed order keeps the tax rules group of its lines when the group of the product changes.
+        if ((int) $this->id_tax_rules_group > 0) {
+            return (int) $this->id_tax_rules_group;
+        }
+
         return (int) Product::getIdTaxRulesGroupByIdProduct((int) $this->product_id, $this->context);
     }
 
