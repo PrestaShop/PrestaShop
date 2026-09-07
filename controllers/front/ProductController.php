@@ -1255,6 +1255,9 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
         // @todo - a centralized version of this method is implemented in ProductLazyArray - migrate to it when migrating this code
         $product['quantity_required'] = $this->getRequiredQuantity($product);
 
+        // The quantity input is added to what the cart already holds, and the sum decides the price
+        $product['quantity_to_price'] = (int) $product['quantity_wanted'] + (int) $product['cart_quantity'];
+
         // Render hook displayProductExtraContent
         $product['extraContent'] = (new ProductExtraContentFinder())->addParams(['product' => $this->product])->present();
         $product['ecotax_tax_inc'] = $this->product->getEcotax(null, true, true);
