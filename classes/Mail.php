@@ -571,22 +571,10 @@ class MailCore extends ObjectModel
             $templateVars['{mail_themes_url}'] = rtrim(Context::getContext()->link->getBaseLink($idShop), '/') . '/mails/themes';
 
             // Hook to allow modules to add extra template variables
-            // Get extra template_vars
-            $extraTemplateVars = [];
-
-            // An array [module_name => module_output] will be returned (no effect)
-            Hook::exec(
-                'actionGetExtraMailTemplateVars',
-                [
-                    'template' => $template,
-                    'template_vars' => $templateVars,
-                    'extra_template_vars' => &$extraTemplateVars,
-                    'id_lang' => (int) $idLang,
-                ],
-                null,
-                true
+            $templateVars = array_merge(
+                $templateVars,
+                self::getExtraTemplateVars($template, $templateVars, (int) $idLang)
             );
-            $templateVars = array_merge($templateVars, $extraTemplateVars);
 
             // Assign the content itself to the email message
             switch ($configuration['PS_MAIL_TYPE']) {
@@ -733,6 +721,35 @@ class MailCore extends ObjectModel
         }
 
         return '';
+    }
+
+    /**
+     * Collects the extra template variables that modules provide for a mail template.
+     *
+     * @param string $template Template name, without extension
+     * @param array $templateVars Variables already resolved for this template
+     * @param int $idLang Language ID
+     *
+     * @return array Extra variables, keyed by placeholder
+     */
+    public static function getExtraTemplateVars($template, array $templateVars, $idLang)
+    {
+        $extraTemplateVars = [];
+
+        // An array [module_name => module_output] will be returned (no effect)
+        Hook::exec(
+            'actionGetExtraMailTemplateVars',
+            [
+                'template' => $template,
+                'template_vars' => $templateVars,
+                'extra_template_vars' => &$extraTemplateVars,
+                'id_lang' => (int) $idLang,
+            ],
+            null,
+            true
+        );
+
+        return $extraTemplateVars;
     }
 
     /**
