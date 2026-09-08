@@ -351,7 +351,14 @@ final class MailPreviewVariablesBuilder
     {
         $cart = new Cart($order->id_cart);
         $packageList = $cart->getPackageList();
-        $package = current(current($packageList));
+
+        // The cart of the most recent order can be empty
+        $addressPackages = current($packageList);
+        $package = is_array($addressPackages) ? current($addressPackages) : false;
+        if (!is_array($package) || !isset($package['product_list'])) {
+            return [];
+        }
+
         $productList = $package['product_list'];
 
         $productTemplateList = [];
