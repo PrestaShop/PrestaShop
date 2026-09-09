@@ -200,6 +200,7 @@ class CombinationCore extends ObjectModel
     {
         if ($this->default_on) {
             $this->default_on = true;
+            $this->releasePreviousDefaultCombination();
         } else {
             $this->default_on = null;
         }
@@ -247,6 +248,7 @@ class CombinationCore extends ObjectModel
     {
         if ($this->default_on) {
             $this->default_on = true;
+            $this->releasePreviousDefaultCombination();
         } else {
             $this->default_on = null;
         }
@@ -255,6 +257,46 @@ class CombinationCore extends ObjectModel
         Product::updateDefaultAttribute($this->id_product);
 
         return $return;
+    }
+
+    /**
+     * Clears the default flag of the other combinations of the product.
+     *
+     * WHY: a unique index on (id_product, default_on) rejects a second default. NULL and not 0, which the index treats as a value.
+     */
+    private function releasePreviousDefaultCombination(): void
+    {
+        $idProduct = (int) $this->id_product;
+        if (!$idProduct) {
+            return;
+        }
+
+        // WHY: a partial update without default_on must not change the default of any shop.
+        if (is_array($this->update_fields) && empty($this->update_fields['default_on'])) {
+            return;
+        }
+
+        // WHY: a new save of the current default must not clear its own flag.
+        $exceptSelf = ' AND `id_product_attribute` != ' . (int) $this->id;
+
+        Db::getInstance()->execute(
+            'UPDATE `' . _DB_PREFIX_ . 'product_attribute`
+            SET `default_on` = NULL
+            WHERE `default_on` = 1 AND `id_product` = ' . $idProduct . $exceptSelf
+        );
+
+        $shopIds = array_map('intval', $this->getShopIdsList());
+        if (empty($shopIds)) {
+            return;
+        }
+
+        Db::getInstance()->execute(
+            'UPDATE `' . _DB_PREFIX_ . 'product_attribute_shop`
+            SET `default_on` = NULL
+            WHERE `default_on` = 1
+                AND `id_product` = ' . $idProduct . '
+                AND `id_shop` IN (' . implode(',', $shopIds) . ')' . $exceptSelf
+        );
     }
 
     /**
