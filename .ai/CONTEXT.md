@@ -5,6 +5,7 @@
 > For multi-store scoping (ShopConstraint, AbstractMultistoreConfiguration), see [MULTISTORE.md](MULTISTORE.md).
 > For the service-container / kernel topology (3 Symfony kernels vs the hand-built FO legacy container, and where service definitions live), see [CONTAINERS.md](CONTAINERS.md).
 > For reviewing a pull request (severity and format of a finding), see [REVIEW.md](REVIEW.md).
+> For the Docker environment shipped in this repository, resetting to a clean shop, switching branches, rebuilding assets and building the test database, see [DOCKER-ENV.md](DOCKER-ENV.md).
 
 ## Project overview
 
@@ -68,6 +69,7 @@ Breaking changes are only allowed in major versions. See [ADR 0017](https://gith
 
 - **New behavior / bug fix must come with a test.** Add or adjust a test on the class actually touched (unit when the class lends itself to it, integration otherwise); prefer Behat for command/handler behavior; if an existing E2E covers the area, unskip it and re-run rather than leaving a `@todo`/skip in place.
 - **Tests never shape the production code.** Do not add a constructor parameter, an injected closure, a widened visibility or a dependency only so a test can reach the code: a seam the production code itself benefits from (an injected clock, a filesystem, a repository interface) is design, a parameter only the test passes is not. A class that is not suited to unit tests (cache clearing, file locks, kernel boot…) gets an integration test instead; when no test is realistic, the PR says why and how the change was verified.
+- Integration, Behat and UI suites need the test database: run `composer create-test-db`, never `tests/bin/create-test-db.php` on its own. It also deletes tracked fixtures under `tests/Resources/modules/`, so check `git status` afterwards. See [DOCKER-ENV.md](DOCKER-ENV.md).
 
 ## PR hygiene
 
