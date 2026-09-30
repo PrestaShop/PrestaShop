@@ -194,12 +194,7 @@ class OrderHistoryCore extends ObjectModel
 
             // foreach products of the order
             foreach ($order->getProductsDetail() as $product) {
-                /*
-                 * Units a refund or a return has already put back must not be moved again: the customer
-                 * is only holding what was ordered minus what was reinjected. This is the quantity
-                 * OrderRefundUpdater and AbstractOrderCommandHandler::reinjectQuantity() already call
-                 * reinjectable.
-                 */
+                // Units already put back by a refund or a return must not be moved again
                 $reinjectableQuantity = max(
                     0,
                     (int) $product['product_quantity'] - (int) $product['product_quantity_reinjected']
