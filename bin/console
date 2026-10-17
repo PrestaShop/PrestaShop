@@ -25,13 +25,9 @@ $dotEnvFile = dirname(__FILE__, 2) . '/.env';
   ->loadEnv($dotEnvFile)
 ;
 
-$legacyBootstrapSucceeded = true;
-
 try {
     require_once __DIR__ . '/../config/config.inc.php';
 } catch (PrestaShopException $e) {
-    $legacyBootstrapSucceeded = false;
-
     // Prevent breaking all CLI command when the shop is not installed, define fallback values
     if (!defined('__PS_BASE_URI__')) {
       define('__PS_BASE_URI__', '/');
@@ -65,5 +61,5 @@ if ($debug) {
 }
 
 $kernel = new $kernelClass($env, $debug);
-$application = new PrestaShopApplication($kernel, $legacyBootstrapSucceeded);
+$application = new PrestaShopApplication($kernel);
 $application->run($input);
