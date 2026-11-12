@@ -90,7 +90,7 @@ class BusinessEntityRepository extends EntityRepository
     {
         $qb = $this
             ->createQueryBuilder('be')
-            ->where('be.deleted = false');
+            ->where('be.deleted = 0');
 
         if (null === $shopIds) {
             return $qb;
