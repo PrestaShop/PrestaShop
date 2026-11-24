@@ -23,4 +23,12 @@ export default {
   businessEntityAddressPosition: '.js-business-entity-address-position',
   businessEntityShippingForm: '.js-business-entity-shipping-form',
   businessEntityBillingAddressAsShippingToggle: 'input[name="business_entity[billing_address_as_shipping_address]"]',
+  businessEntityIdentifiers: '.js-business-entity-identifiers',
+  businessEntityIdentifierSelector: '.js-business-entity-identifier-selector',
+  businessEntityIdentifierRow: '.js-business-entity-identifier',
+  businessEntityIdentifierLabel: '.js-business-entity-identifier-label',
+  businessEntityIdentifierValue: 'input[name$="[value]"]',
+  businessEntityIdentifierTypeInput: 'input[name$="[business_identifier_id]"]',
+  addBusinessEntityIdentifier: '.js-business-entity-identifier-add',
+  deleteBusinessEntityIdentifier: '.js-business-entity-identifier-delete',
 };

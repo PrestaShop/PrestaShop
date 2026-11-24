@@ -16,15 +16,20 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BulkDeleteBusines
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityBillingAddressConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIdentifierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessIdentifierNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotDeleteBusinessEntityException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotUpdateBusinessEntityException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\UnableToCreateBusinessEntityAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetBusinessEntityForEditing;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetBusinessEntityForViewing;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetDuplicateBusinessIdentifiers;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetPendingBusinessEntitiesCount;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\BusinessEntityForViewing;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\DuplicateBusinessIdentifier;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\EditableBusinessEntity;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Handler\FormHandlerInterface;
 use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\BusinessEntityGridDefinitionFactory;
@@ -39,6 +44,7 @@ use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\EditBusinessEntityStatusType
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
 use PrestaShopBundle\Security\Attribute\DemoRestricted;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -381,6 +387,61 @@ class BusinessEntitiesController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_business_entities_list');
     }
 
+    #[AdminSecurity("is_granted('read', 'AdminBusinessEntities')")]
+    public function checkDuplicateIdentifiersAction(Request $request): JsonResponse
+    {
+        $identifiers = $this->getSubmittedIdentifiers($request);
+
+        if (!count($identifiers)) {
+            return $this->json(['duplicates' => []]);
+        }
+
+        $countryId = $request->request->getInt('countryId');
+        $businessEntityId = $request->request->getInt('businessEntityId');
+
+        /** @var array<DuplicateBusinessIdentifier> $duplicates */
+        $duplicates = $this->dispatchQuery(new GetDuplicateBusinessIdentifiers(
+            $identifiers,
+            $countryId > 0 ? $countryId : null,
+            $businessEntityId > 0 ? $businessEntityId : null
+        ));
+
+        return $this->json([
+            'duplicates' => array_map(
+                static fn (DuplicateBusinessIdentifier $duplicate): array => [
+                    'label' => $duplicate->getBusinessIdentifierLabel(),
+                    'value' => $duplicate->getValue(),
+                    'businessEntityName' => $duplicate->getBusinessEntityName(),
+                ],
+                $duplicates
+            ),
+        ]);
+    }
+
+    /**
+     * @return array<BusinessEntityIdentifierData>
+     */
+    private function getSubmittedIdentifiers(Request $request): array
+    {
+        $identifiers = [];
+        foreach ($request->request->all('identifiers') as $submittedIdentifier) {
+            $businessIdentifierId = $submittedIdentifier['businessIdentifierId'] ?? null;
+            $value = $submittedIdentifier['value'] ?? null;
+
+            if (!is_scalar($businessIdentifierId) || !is_scalar($value)) {
+                continue;
+            }
+
+            try {
+                $identifiers[] = new BusinessEntityIdentifierData((int) $businessIdentifierId, trim((string) $value));
+            } catch (BusinessEntityIdentifierConstraintException) {
+                continue;
+            }
+        }
+
+        return $identifiers;
+    }
+
     private function getBusinessEntitiesToolbarButtons(): array
     {
         $toolbarButtons = [];
@@ -472,6 +533,23 @@ class BusinessEntitiesController extends PrestaShopAdminController
                     'Admin.Notifications.Error'
                 ),
             ],
+            BusinessEntityIdentifierConstraintException::class => [
+                BusinessEntityIdentifierConstraintException::DUPLICATE_IDENTIFIER_TYPE => $this->trans(
+                    'A business ID cannot be added twice.',
+                    [],
+                    'Admin.Notifications.Error'
+                ),
+                BusinessEntityIdentifierConstraintException::MISSING_IDENTIFIER => $this->trans(
+                    'You must add at least one business ID.',
+                    [],
+                    'Admin.Notifications.Error'
+                ),
+            ],
+            BusinessIdentifierNotFoundException::class => $this->trans(
+                'The selected business ID could not be found.',
+                [],
+                'Admin.Notifications.Error'
+            ),
         ];
     }
 }

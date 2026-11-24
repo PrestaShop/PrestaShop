@@ -11,6 +11,8 @@ namespace Tests\Unit\Core\Domain\BusinessEntity\Command;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIdentifierConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 
 class EditBusinessEntityCommandTest extends TestCase
@@ -73,5 +75,39 @@ class EditBusinessEntityCommandTest extends TestCase
         $this->expectExceptionCode(BusinessEntityConstraintException::INVALID_ID);
 
         new EditBusinessEntityCommand(0);
+    }
+
+    public function testItLeavesTheIdentifiersUntouchedWhenTheyAreNotSet(): void
+    {
+        $this->assertNull((new EditBusinessEntityCommand(7))->getIdentifiers());
+    }
+
+    public function testItExposesTheIdentifiersThatWereSet(): void
+    {
+        $vat = new BusinessEntityIdentifierData(4, 'FR12345678901');
+        $siret = new BusinessEntityIdentifierData(11, '12345678900012');
+
+        $command = (new EditBusinessEntityCommand(7))->setIdentifiers([$vat, $siret]);
+
+        $this->assertSame([$vat, $siret], $command->getIdentifiers()?->toArray());
+    }
+
+    public function testItRejectsAnEmptyIdentifierList(): void
+    {
+        $this->expectException(BusinessEntityIdentifierConstraintException::class);
+        $this->expectExceptionCode(BusinessEntityIdentifierConstraintException::MISSING_IDENTIFIER);
+
+        (new EditBusinessEntityCommand(7))->setIdentifiers([]);
+    }
+
+    public function testItRejectsTheSameIdentifierTypeTwice(): void
+    {
+        $this->expectException(BusinessEntityIdentifierConstraintException::class);
+        $this->expectExceptionCode(BusinessEntityIdentifierConstraintException::DUPLICATE_IDENTIFIER_TYPE);
+
+        (new EditBusinessEntityCommand(7))->setIdentifiers([
+            new BusinessEntityIdentifierData(4, 'FR11111111111'),
+            new BusinessEntityIdentifierData(4, 'FR22222222222'),
+        ]);
     }
 }

@@ -10,7 +10,9 @@ namespace Tests\Unit\Core\Domain\BusinessEntity\Command;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\AddBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityBillingAddressConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIdentifierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityShippingAddress;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 
@@ -26,6 +28,8 @@ class AddBusinessEntityCommandTest extends TestCase
     public const DEFAULT_BUSINESS_ENTITY_NAME = 'NAME';
     public const DEFAULT_BUSINESS_ENTITY_SHOP_ID = 1;
     public const DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID = 3;
+    public const DEFAULT_BUSINESS_IDENTIFIER_ID = 4;
+    public const DEFAULT_BUSINESS_IDENTIFIER_VALUE = 'FR12345678901';
 
     public function testItWorksWhenBillingAddressIsShippingAddress(): void
     {
@@ -51,7 +55,9 @@ class AddBusinessEntityCommandTest extends TestCase
             self::DEFAULT_BUSINESS_ENTITY_SHOP_ID,
             self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
             true,
-            [$billingAddress]
+            [$billingAddress],
+            [],
+            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
         );
     }
 
@@ -88,7 +94,8 @@ class AddBusinessEntityCommandTest extends TestCase
             self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
             false,
             [$billingAddress],
-            [$shippingAddress]
+            [$shippingAddress],
+            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
         );
 
         $this->assertSame(self::DEFAULT_BUSINESS_ENTITY_NAME, $command->getName());
@@ -139,7 +146,8 @@ class AddBusinessEntityCommandTest extends TestCase
             self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
             false,
             [$billingAddress],
-            [$shippingAddress]
+            [$shippingAddress],
+            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
         );
     }
 
@@ -157,7 +165,9 @@ class AddBusinessEntityCommandTest extends TestCase
             self::DEFAULT_BUSINESS_ENTITY_SHOP_ID,
             self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
             true,
-            []
+            [],
+            [],
+            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
         );
     }
 
@@ -186,7 +196,9 @@ class AddBusinessEntityCommandTest extends TestCase
             self::DEFAULT_BUSINESS_ENTITY_SHOP_ID,
             self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
             true,
-            [$billingAddress]
+            [$billingAddress],
+            [],
+            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
         );
     }
 
@@ -216,7 +228,8 @@ class AddBusinessEntityCommandTest extends TestCase
             self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
             false,
             [$billingAddress],
-            []
+            [],
+            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
         );
     }
 
@@ -257,7 +270,8 @@ class AddBusinessEntityCommandTest extends TestCase
             self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
             false,
             [$billingAddress],
-            [$shippingAddress]
+            [$shippingAddress],
+            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
         );
     }
 
@@ -296,7 +310,9 @@ class AddBusinessEntityCommandTest extends TestCase
             self::DEFAULT_BUSINESS_ENTITY_SHOP_ID,
             self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
             true,
-            [$firstDefaultBillingAddress, $secondDefaultBillingAddress]
+            [$firstDefaultBillingAddress, $secondDefaultBillingAddress],
+            [],
+            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
         );
     }
 
@@ -346,7 +362,67 @@ class AddBusinessEntityCommandTest extends TestCase
             self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
             false,
             [$billingAddress],
-            [$firstDefaultShippingAddress, $secondDefaultShippingAddress]
+            [$firstDefaultShippingAddress, $secondDefaultShippingAddress],
+            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
+        );
+    }
+
+    public function testItExposesTheIdentifiers(): void
+    {
+        $identifier = new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE);
+
+        $command = $this->createCommandWithIdentifiers([$identifier]);
+
+        $this->assertSame([$identifier], $command->getIdentifiers()->toArray());
+    }
+
+    public function testItThrowsExceptionWhenNoIdentifierIsGiven(): void
+    {
+        $this->expectException(BusinessEntityIdentifierConstraintException::class);
+        $this->expectExceptionCode(BusinessEntityIdentifierConstraintException::MISSING_IDENTIFIER);
+
+        $this->createCommandWithIdentifiers([]);
+    }
+
+    public function testItThrowsExceptionWhenTheSameIdentifierTypeIsGivenTwice(): void
+    {
+        $this->expectException(BusinessEntityIdentifierConstraintException::class);
+        $this->expectExceptionCode(BusinessEntityIdentifierConstraintException::DUPLICATE_IDENTIFIER_TYPE);
+
+        $this->createCommandWithIdentifiers([
+            new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'FR111'),
+            new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'FR222'),
+        ]);
+    }
+
+    /**
+     * @param array<BusinessEntityIdentifierData> $identifiers
+     */
+    private function createCommandWithIdentifiers(array $identifiers): AddBusinessEntityCommand
+    {
+        $billingAddress = new BusinessEntityBillingAddress(
+            self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
+            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
+            null,
+            self::DEFAULT_BUSINESS_ENTITY_CITY,
+            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
+            8,
+            true,
+            null
+        );
+
+        return new AddBusinessEntityCommand(
+            self::DEFAULT_BUSINESS_ENTITY_NAME,
+            self::DEFAULT_BUSINESS_ENTITY_LEGAL_NAME,
+            self::DEFAULT_BUSINESS_ENTITY_EXTERNAL_REF,
+            true,
+            BusinessEntityStatus::ACTIVE,
+            self::DEFAULT_BUSINESS_ENTITY_SHOP_ID,
+            self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
+            true,
+            [$billingAddress],
+            [],
+            $identifiers
         );
     }
 }

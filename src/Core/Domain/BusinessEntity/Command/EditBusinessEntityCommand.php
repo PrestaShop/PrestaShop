@@ -9,7 +9,10 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command;
 
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\CommandHandler\EditBusinessEntityHandlerInterface;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIdentifierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityId;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierCollection;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 
 /**
@@ -25,8 +28,7 @@ use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
  * clearing, the others. Callers must therefore not assume a getter returning null means the stored
  * value is null.
  *
- * Structural fields (shop, business identifiers) are intentionally absent: they are not editable
- * through this command.
+ * The shop is intentionally absent: it is not editable through this command.
  *
  * @see EditBusinessEntityHandlerInterface
  */
@@ -47,6 +49,8 @@ class EditBusinessEntityCommand
     private ?BusinessEntityStatus $status = null;
 
     private ?int $customerGroupId = null;
+
+    private ?BusinessEntityIdentifierCollection $identifiers = null;
 
     public function __construct(int $businessEntityId)
     {
@@ -132,6 +136,23 @@ class EditBusinessEntityCommand
     public function setCustomerGroupId(int $customerGroupId): self
     {
         $this->customerGroupId = $customerGroupId;
+
+        return $this;
+    }
+
+    public function getIdentifiers(): ?BusinessEntityIdentifierCollection
+    {
+        return $this->identifiers;
+    }
+
+    /**
+     * @param array<BusinessEntityIdentifierData> $identifiers
+     *
+     * @throws BusinessEntityIdentifierConstraintException
+     */
+    public function setIdentifiers(array $identifiers): self
+    {
+        $this->identifiers = new BusinessEntityIdentifierCollection($identifiers);
 
         return $this;
     }

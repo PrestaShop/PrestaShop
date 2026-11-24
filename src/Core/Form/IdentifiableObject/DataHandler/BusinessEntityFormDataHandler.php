@@ -16,9 +16,11 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityC
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\AbstractBusinessEntityAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityGeneralInformation;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityShippingAddress;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityAddressType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityGeneralInformationType;
+use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityIdentifierType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityType;
 
 final class BusinessEntityFormDataHandler implements FormDataHandlerInterface
@@ -67,6 +69,7 @@ final class BusinessEntityFormDataHandler implements FormDataHandlerInterface
                 $data[BusinessEntityType::SHIPPING_ADDRESS_TYPE] ?? [],
                 (int) ($data[BusinessEntityType::DEFAULT_SHIPPING_ADDRESS] ?? 0)
             ),
+            $this->buildIdentifiers($generalInformationData),
         );
 
         return $this->commandBus->handle($command)->getValue();
@@ -103,6 +106,25 @@ final class BusinessEntityFormDataHandler implements FormDataHandlerInterface
         return $addresses;
     }
 
+    /**
+     * @param array<string, mixed> $generalInformationData
+     *
+     * @return array<BusinessEntityIdentifierData>
+     */
+    private function buildIdentifiers(array $generalInformationData): array
+    {
+        $identifiers = [];
+
+        foreach ($generalInformationData[BusinessEntityGeneralInformationType::FIELD_IDENTIFIERS] ?? [] as $identifierData) {
+            $identifiers[] = new BusinessEntityIdentifierData(
+                (int) ($identifierData[BusinessEntityIdentifierType::FIELD_BUSINESS_IDENTIFIER_ID] ?? 0),
+                (string) ($identifierData[BusinessEntityIdentifierType::FIELD_VALUE] ?? '')
+            );
+        }
+
+        return $identifiers;
+    }
+
     private function resolveShopId(int $submittedShopId): int
     {
         if ($this->shopContext->isSingleShopContext()) {
@@ -126,7 +148,8 @@ final class BusinessEntityFormDataHandler implements FormDataHandlerInterface
             ->setExternalRef('' === $externalRef ? null : $externalRef)
             ->setDeliveryAuthorized((bool) $generalInformationData[BusinessEntityGeneralInformationType::FIELD_DELIVERY_AUTHORIZED])
             ->setStatus($generalInformationData[BusinessEntityGeneralInformationType::FIELD_STATUS])
-            ->setCustomerGroupId((int) $generalInformationData[BusinessEntityGeneralInformationType::FIELD_CUSTOMER_GROUP_ID]);
+            ->setCustomerGroupId((int) $generalInformationData[BusinessEntityGeneralInformationType::FIELD_CUSTOMER_GROUP_ID])
+            ->setIdentifiers($this->buildIdentifiers($generalInformationData));
 
         $this->commandBus->handle($command);
     }

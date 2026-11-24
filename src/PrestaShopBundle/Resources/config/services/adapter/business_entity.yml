@@ -12,15 +12,24 @@ services:
 
   PrestaShop\PrestaShop\Adapter\BusinessEntity\Address\BusinessEntityAddressFormatter: ~
 
+  PrestaShop\PrestaShop\Adapter\BusinessEntity\Identifier\BusinessEntityIdentifierUpdater: ~
+
   PrestaShop\PrestaShop\Adapter\BusinessEntity\QueryHandler\GetBusinessEntityForViewingHandler:
     arguments:
       $addressFormatter: '@PrestaShop\PrestaShop\Adapter\BusinessEntity\Address\BusinessEntityAddressFormatter'
 
   PrestaShop\PrestaShop\Adapter\BusinessEntity\QueryHandler\GetBusinessEntityForEditingHandler: ~
 
+  PrestaShop\PrestaShop\Adapter\BusinessEntity\QueryHandler\GetDuplicateBusinessIdentifiersHandler: ~
+
   PrestaShop\PrestaShop\Adapter\BusinessEntity\QueryHandler\GetPendingBusinessEntitiesCountHandler: ~
 
   PrestaShop\PrestaShop\Adapter\BusinessEntity\Repository\BusinessEntityAddressRepository:
+    arguments:
+      $connection: '@doctrine.dbal.default_connection'
+      $dbPrefix: '%database_prefix%'
+
+  PrestaShop\PrestaShop\Adapter\BusinessEntity\Repository\BusinessEntityIdentifierRepository:
     arguments:
       $connection: '@doctrine.dbal.default_connection'
       $dbPrefix: '%database_prefix%'

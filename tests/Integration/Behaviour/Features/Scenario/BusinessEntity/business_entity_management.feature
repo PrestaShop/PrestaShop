@@ -339,3 +339,459 @@ Feature: Manage business entities
   Scenario: Deleting a business entity that does not exist raises a not found error
     When I delete the business entity with id 999999
     Then I should get an error that the business entity was not found
+
+  Scenario: Add a business entity carrying several business identifiers
+    Given there is a business entity with the following details:
+      | name                | Identified Entity |
+      | legal_name          | Identified SAS    |
+      | status              | active            |
+      | billing_as_shipping | 1                 |
+    And the business entity has the following billing addresses:
+      | alias   | address1    | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St   | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value          |
+      | VAT number | FR12345678901  |
+      | SIRET      | 12345678900012 |
+    When I add the business entity
+    Then the business entity should be successfully created
+    And the business entity "Identified Entity" should carry the following business identifiers:
+      | label      | value          |
+      | VAT number | FR12345678901  |
+      | SIRET      | 12345678900012 |
+
+  Scenario: A business entity cannot be created without a business identifier
+    Given there is a business entity with the following details:
+      | name                | Unidentified Entity |
+      | legal_name          | Unidentified SAS    |
+      | status              | active              |
+      | billing_as_shipping | 1                   |
+    And the business entity has the following billing addresses:
+      | alias   | address1    | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St   | Paris | 75001    | 8          | 1          |
+    And the business entity has no business identifier
+    When I add the business entity
+    Then I should get an error that a business identifier is missing
+    And the business entity "Unidentified Entity" should not exist in the database
+
+  Scenario: The same business identifier cannot be added twice to a business entity
+    Given there is a business entity with the following details:
+      | name                | Twice Entity |
+      | legal_name          | Twice SAS    |
+      | status              | active       |
+      | billing_as_shipping | 1            |
+    And the business entity has the following billing addresses:
+      | alias   | address1    | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St   | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | FR11111111111 |
+      | VAT number | FR22222222222 |
+    When I add the business entity
+    Then I should get an error that the same business identifier was added twice
+    And the business entity "Twice Entity" should not exist in the database
+
+  Scenario: Editing the business identifiers adds, updates and removes them in one go
+    Given there is a business entity with the following details:
+      | name                | Reconciled Entity |
+      | legal_name          | Reconciled SAS    |
+      | status              | active            |
+      | billing_as_shipping | 1                 |
+    And the business entity has the following billing addresses:
+      | alias   | address1    | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St   | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value          |
+      | VAT number | FR11111111111  |
+      | SIRET      | 12345678900012 |
+    And I add the business entity
+    When I edit the business identifiers of the business entity "Reconciled Entity" with:
+      | label      | value         |
+      | VAT number | FR22222222222 |
+      | DUNS       | 12-345-6789   |
+    Then the business entity "Reconciled Entity" should carry the following business identifiers:
+      | label      | value         |
+      | VAT number | FR22222222222 |
+      | DUNS       | 12-345-6789   |
+
+  Scenario: The last business identifier of a business entity cannot be removed
+    Given there is a business entity with the following details:
+      | name                | Kept Identifier Entity |
+      | legal_name          | Kept SAS               |
+      | status              | active                 |
+      | billing_as_shipping | 1                      |
+    And the business entity has the following billing addresses:
+      | alias   | address1    | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St   | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | FR12345678901 |
+    And I add the business entity
+    When I edit the business identifiers of the business entity "Kept Identifier Entity" with:
+      | label | value |
+    Then I should get an error that a business identifier is missing
+    And the business entity "Kept Identifier Entity" should carry the following business identifiers:
+      | label      | value         |
+      | VAT number | FR12345678901 |
+
+  Scenario: A business identifier is only reported as already used within the same billing country
+    Given there is a business entity with the following details:
+      | name                | Duplicate Holder     |
+      | legal_name          | Duplicate Holder SAS |
+      | status              | active               |
+      | billing_as_shipping | 1                    |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | FR55555555555 |
+    And I add the business entity
+    When I look for the following business identifiers in country 8:
+      | label      | value         |
+      | VAT number | FR55555555555 |
+    Then they should already be used by the business entity "Duplicate Holder"
+    When I look for the following business identifiers in country 3:
+      | label      | value         |
+      | VAT number | FR55555555555 |
+    Then they should not be used by any other business entity
+    When I look for the following business identifiers in country 8:
+      | label | value         |
+      | SIRET | FR55555555555 |
+    Then they should not be used by any other business entity
+    When I check the following business identifiers of "Duplicate Holder" against country 8:
+      | label      | value         |
+      | VAT number | FR55555555555 |
+    Then they should not be used by any other business entity
+
+  Scenario: An identifier the edited business entity already carries is not reported again
+    Given there is a business entity with the following details:
+      | name                | First Holder     |
+      | legal_name          | First Holder SAS |
+      | status              | active           |
+      | billing_as_shipping | 1                |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value          |
+      | VAT number | FR66666666666  |
+      | SIRET      | 66666666600066 |
+    And I add the business entity
+    And there is a business entity with the following details:
+      | name                | Second Holder     |
+      | legal_name          | Second Holder SAS |
+      | status              | active            |
+      | billing_as_shipping | 1                 |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 2 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value          |
+      | VAT number | FR66666666666  |
+      | SIRET      | 77777777700077 |
+      | DUNS       | 66666666600066 |
+    And I add the business entity
+    When I check the following business identifiers of "Second Holder" against country 8:
+      | label      | value          |
+      | VAT number | FR66666666666  |
+      | SIRET      | 66666666600066 |
+    Then they should already be used by the business entity "First Holder"
+
+  Scenario: Without a country, the default billing country of the edited business entity is used
+    Given there is a business entity with the following details:
+      | name                | French Holder     |
+      | legal_name          | French Holder SAS |
+      | status              | active            |
+      | billing_as_shipping | 1                 |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | FR77777777777 |
+    And I add the business entity
+    And there is a business entity with the following details:
+      | name                | French Editor     |
+      | legal_name          | French Editor SAS |
+      | status              | active            |
+      | billing_as_shipping | 1                 |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 2 Main St | Paris | 75001    | 8          | 1          |
+    And I add the business entity
+    And there is a business entity with the following details:
+      | name                | Moved Editor     |
+      | legal_name          | Moved Editor SAS |
+      | status              | active           |
+      | billing_as_shipping | 1                |
+    And the business entity has the following billing addresses:
+      | alias       | address1    | city   | postcode | country_id | is_default |
+      | Old billing | 3 Main St   | Paris  | 75001    | 8          | 0          |
+      | Billing     | 4 Main St   | Berlin | 10115    | 1          | 1          |
+    And I add the business entity
+    When I check the following business identifiers of "French Editor" without country:
+      | label      | value         |
+      | VAT number | FR77777777777 |
+    Then they should already be used by the business entity "French Holder"
+    When I check the following business identifiers of "Moved Editor" without country:
+      | label      | value         |
+      | VAT number | FR77777777777 |
+    Then they should not be used by any other business entity
+
+  Scenario: Without a country, a deleted billing address does not give the billing country
+    Given there is a business entity with the following details:
+      | name                | Paris Holder     |
+      | legal_name          | Paris Holder SAS |
+      | status              | active           |
+      | billing_as_shipping | 1                |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | FR20202020202 |
+    And I add the business entity
+    And there is a business entity with the following details:
+      | name                | Relocated Editor     |
+      | legal_name          | Relocated Editor SAS |
+      | status              | active               |
+      | billing_as_shipping | 1                    |
+    And the business entity has the following billing addresses:
+      | alias       | address1  | city   | postcode | country_id | is_default |
+      | Old billing | 2 Main St | Paris  | 75001    | 8          | 1          |
+      | Billing     | 3 Main St | Berlin | 10115    | 1          | 0          |
+    And I add the business entity
+    When the address with alias "Old billing" for business entity "Relocated Editor" is soft deleted
+    And I check the following business identifiers of "Relocated Editor" without country:
+      | label      | value         |
+      | VAT number | FR20202020202 |
+    Then they should not be used by any other business entity
+
+  Scenario: A deleted business entity is not reported as using a business identifier
+    Given there is a business entity with the following details:
+      | name                | Deleted Holder     |
+      | legal_name          | Deleted Holder SAS |
+      | status              | active             |
+      | billing_as_shipping | 1                  |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | FR88888888888 |
+    And I add the business entity
+    When I delete the business entity "Deleted Holder"
+    And I look for the following business identifiers in country 8:
+      | label      | value         |
+      | VAT number | FR88888888888 |
+    Then they should not be used by any other business entity
+
+  Scenario: A business entity whose billing address was deleted is not reported in that country
+    Given there is a business entity with the following details:
+      | name                | Unaddressed Holder     |
+      | legal_name          | Unaddressed Holder SAS |
+      | status              | active                 |
+      | billing_as_shipping | 1                      |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | FR99999999999 |
+    And I add the business entity
+    When the address with alias "Billing" for business entity "Unaddressed Holder" is soft deleted
+    And I look for the following business identifiers in country 8:
+      | label      | value         |
+      | VAT number | FR99999999999 |
+    Then they should not be used by any other business entity
+
+  Scenario: A business entity that only delivers to a country is not reported in that country
+    Given there is a business entity with the following details:
+      | name                | Delivering Holder     |
+      | legal_name          | Delivering Holder SAS |
+      | status              | active                |
+      | billing_as_shipping | 0                     |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city   | postcode | country_id | is_default |
+      | Billing | 1 Main St | Berlin | 10115    | 1          | 1          |
+    And the business entity has the following shipping addresses:
+      | alias    | address1  | city  | postcode | country_id | is_default | phone      | phone_mobile |
+      | Shipping | 2 Main St | Paris | 75001    | 8          | 1          | 0499887766 | 0655443322   |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | DE10101010101 |
+    And I add the business entity
+    When I look for the following business identifiers in country 8:
+      | label      | value         |
+      | VAT number | DE10101010101 |
+    Then they should not be used by any other business entity
+    When I look for the following business identifiers in country 1:
+      | label      | value         |
+      | VAT number | DE10101010101 |
+    Then they should already be used by the business entity "Delivering Holder"
+
+  Scenario: A soft-deleted business identifier type cannot be attached, and nothing of the edit is applied
+    Given there is a business entity with the following details:
+      | name                | Retired Type Holder     |
+      | legal_name          | Retired Type Holder SAS |
+      | status              | active                  |
+      | billing_as_shipping | 1                       |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | FR13131313131 |
+    And I add the business entity
+    And the business identifier type "LEI" is soft deleted
+    And the business identifier type "LEI" should not be offered
+    When I rename the business entity "Retired Type Holder" to "Renamed Holder" with the business identifiers:
+      | label      | value                |
+      | VAT number | FR13131313131        |
+      | LEI        | 5493001KJTIIGC8Y1R12 |
+    Then I should get an error that the business identifier type was not found
+    And the business entity "Renamed Holder" should not exist in the database
+    And the business entity "Retired Type Holder" should carry the following business identifiers:
+      | label      | value         |
+      | VAT number | FR13131313131 |
+
+  Scenario: A business identifier type soft-deleted after being attached stays saveable
+    Given there is a business entity with the following details:
+      | name                | Kept Type Holder     |
+      | legal_name          | Kept Type Holder SAS |
+      | status              | active               |
+      | billing_as_shipping | 1                    |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | FR14141414141 |
+      | EIN        | 12-3456789    |
+    And I add the business entity
+    And the business identifier type "EIN" is soft deleted
+    When I edit the business identifiers of the business entity "Kept Type Holder" with:
+      | label      | value         |
+      | VAT number | FR14141414141 |
+      | EIN        | 98-7654321    |
+    Then the business entity "Kept Type Holder" should carry the following business identifiers:
+      | label      | value         |
+      | VAT number | FR14141414141 |
+      | EIN        | 98-7654321    |
+
+  Scenario: Editing only the business identifiers refreshes updated_at
+    Given there is a business entity with the following details:
+      | name                | Reidentified Entity |
+      | legal_name          | Reidentified SAS    |
+      | status              | active              |
+      | billing_as_shipping | 1                   |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | FR31313131313 |
+    And I add the business entity
+    And the business entity "Reidentified Entity" was last updated an hour ago
+    When I edit the business identifiers of the business entity "Reidentified Entity" with:
+      | label      | value         |
+      | VAT number | FR32323232323 |
+    Then the business entity "Reidentified Entity" should have a refreshed updated_at
+
+  Scenario: A business entity cannot be created with a soft-deleted business identifier type
+    Given the business identifier type "LEI" is soft deleted
+    And there is a business entity with the following details:
+      | name                | Retired Type Creation     |
+      | legal_name          | Retired Type Creation SAS |
+      | status              | active                    |
+      | billing_as_shipping | 1                         |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value                |
+      | VAT number | FR33333333333        |
+      | LEI        | 5493001KJTIIGC8Y1R13 |
+    When I add the business entity
+    Then I should get an error that the business identifier type was not found
+    And the business entity "Retired Type Creation" should not exist in the database
+
+  Scenario: A business identifier is only reported in the default billing country of the business entity holding it
+    Given there is a business entity with the following details:
+      | name                | Two Countries Holder     |
+      | legal_name          | Two Countries Holder SAS |
+      | status              | active                   |
+      | billing_as_shipping | 1                        |
+    And the business entity has the following billing addresses:
+      | alias          | address1  | city   | postcode | country_id | is_default |
+      | Berlin billing | 2 Main St | Berlin | 10115    | 1          | 0          |
+      | Paris billing  | 1 Main St | Paris  | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | FR34343434343 |
+    And I add the business entity
+    When I look for the following business identifiers in country 1:
+      | label      | value         |
+      | VAT number | FR34343434343 |
+    Then they should not be used by any other business entity
+    When I look for the following business identifiers in country 8:
+      | label      | value         |
+      | VAT number | FR34343434343 |
+    Then they should already be used by the business entity "Two Countries Holder"
+
+  Scenario: Without a country, a shipping address does not give the billing country
+    Given there is a business entity with the following details:
+      | name                | Berlin Holder     |
+      | legal_name          | Berlin Holder SAS |
+      | status              | active            |
+      | billing_as_shipping | 1                 |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city   | postcode | country_id | is_default |
+      | Billing | 1 Main St | Berlin | 10115    | 1          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value         |
+      | VAT number | DE35353535353 |
+    And I add the business entity
+    And there is a business entity with the following details:
+      | name                | Shipping Editor     |
+      | legal_name          | Shipping Editor SAS |
+      | status              | active              |
+      | billing_as_shipping | 0                   |
+    And the business entity has the following billing addresses:
+      | alias       | address1  | city  | postcode | country_id | is_default |
+      | Old billing | 2 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following shipping addresses:
+      | alias    | address1  | city   | postcode | country_id | is_default | phone      | phone_mobile |
+      | Shipping | 3 Main St | Berlin | 10115    | 1          | 1          | 0499887766 | 0655443322   |
+    And I add the business entity
+    When the address with alias "Old billing" for business entity "Shipping Editor" is soft deleted
+    And I check the following business identifiers of "Shipping Editor" without country:
+      | label      | value         |
+      | VAT number | DE35353535353 |
+    Then they should not be used by any other business entity
+
+  Scenario: Several submitted business identifiers are each matched against their own type
+    Given there is a business entity with the following details:
+      | name                | Multi Holder     |
+      | legal_name          | Multi Holder SAS |
+      | status              | active           |
+      | billing_as_shipping | 1                |
+    And the business entity has the following billing addresses:
+      | alias   | address1  | city  | postcode | country_id | is_default |
+      | Billing | 1 Main St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following business identifiers:
+      | label      | value          |
+      | VAT number | FR40404040404  |
+      | SIRET      | 12345678900099 |
+    And I add the business entity
+    When I look for the following business identifiers in country 8:
+      | label      | value          |
+      | VAT number | FR41414141414  |
+      | SIRET      | 12345678900099 |
+    Then they should already be used by the business entity "Multi Holder"
+    When I look for the following business identifiers in country 8:
+      | label      | value          |
+      | SIRET      | FR40404040404  |
+      | VAT number | 12345678900099 |
+    Then they should not be used by any other business entity

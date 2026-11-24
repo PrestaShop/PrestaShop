@@ -16,11 +16,13 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotUpdateBusin
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetBusinessEntityForEditing;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\EditableBusinessEntity;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Handler\FormHandlerInterface;
 use PrestaShopBundle\Controller\Admin\Sell\BusinessEntity\BusinessEntitiesController;
 use PrestaShopBundle\Entity\B2B\B2bRole;
 use PrestaShopBundle\Entity\B2B\BusinessEntity;
 use PrestaShopBundle\Entity\B2B\BusinessEntityCustomerB2b;
+use PrestaShopBundle\Entity\B2B\BusinessIdentifier;
 use PrestaShopBundle\Entity\B2B\CustomerB2b;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 use PrestaShopBundle\Entity\Enum\CustomerB2bStatus;
@@ -46,7 +48,11 @@ class BusinessEntityControllerTest extends GridControllerTestCase
 
     private const UNKNOWN_BUSINESS_ENTITY_ID = 999999;
 
-    private const CREATION_SAMPLE_VALUES = ['FR12345678901', '123 456 789 00012', '12-345-6789'];
+    private const VAT_IDENTIFIER_LABEL = 'VAT number';
+
+    private const VAT_IDENTIFIER_VALUE = 'FR12345678901';
+
+    private const PENDING_SIRET_VALUE = '12345678900012';
 
     private const ACTIVE_COMPANY_NAME = 'Grid active company';
     private const PENDING_COMPANY_NAME = 'Grid pending company';
@@ -71,7 +77,8 @@ class BusinessEntityControllerTest extends GridControllerTestCase
             $commandBus,
             self::PENDING_COMPANY_NAME,
             'Grid pending legal name',
-            BusinessEntityStatus::PENDING
+            BusinessEntityStatus::PENDING,
+            [new BusinessEntityIdentifierData(self::resolveIdentifierId('SIRET'), self::PENDING_SIRET_VALUE)]
         );
         self::ensureKernelShutdown();
     }
@@ -153,40 +160,6 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         );
         $this->assertSame('', $formValues[$this->fieldName('external_ref')]);
         $this->assertSame('1', $formValues[$this->fieldName('delivery_authorized')]);
-    }
-
-    /**
-     * @depends testIndex
-     */
-    public function testTheCreationPageShowsTheSampleIdentifiers(): void
-    {
-        $crawler = $this->client->request('GET', $this->router->generate('admin_business_entities_create'));
-        $this->assertResponseIsSuccessful();
-
-        foreach (self::CREATION_SAMPLE_VALUES as $sampleValue) {
-            $this->assertCount(
-                1,
-                $crawler->filter(sprintf('input[placeholder="%s"]', $sampleValue)),
-                sprintf('The creation page must show the sample "%s".', $sampleValue)
-            );
-        }
-    }
-
-    /**
-     * @depends testIndex
-     */
-    public function testTheEditPageOfAnEntityWithoutIdentifiersShowsNoSampleValues(): void
-    {
-        $crawler = $this->client->request('GET', $this->generateEditUrl(self::$activeBusinessEntityId));
-        $this->assertResponseIsSuccessful();
-
-        foreach (self::CREATION_SAMPLE_VALUES as $sampleValue) {
-            $this->assertCount(
-                0,
-                $crawler->filter(sprintf('input[placeholder="%s"]', $sampleValue)),
-                sprintf('The creation sample "%s" must not appear on an edit page.', $sampleValue)
-            );
-        }
     }
 
     /**
@@ -416,6 +389,216 @@ class BusinessEntityControllerTest extends GridControllerTestCase
     private function generateEditUrl(int $businessEntityId): string
     {
         return $this->router->generate('admin_business_entities_edit', ['businessEntityId' => $businessEntityId]);
+    }
+
+    private static function resolveIdentifierId(string $label): int
+    {
+        $businessIdentifier = self::getContainer()
+            ->get('doctrine.orm.entity_manager')
+            ->getRepository(BusinessIdentifier::class)
+            ->findOneBy(['label' => $label]);
+
+        self::assertNotNull($businessIdentifier, sprintf('Business identifier "%s" must be seeded at install.', $label));
+
+        return $businessIdentifier->getId();
+    }
+
+    /**
+     * @depends testIndex
+     */
+    public function testTheDuplicateCheckEndpointReportsAnIdentifierHeldByAnotherEntity(): void
+    {
+        $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
+            'countryId' => self::DEFAULT_COUNTRY_ID,
+            'identifiers' => [
+                ['businessIdentifierId' => self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), 'value' => self::VAT_IDENTIFIER_VALUE],
+            ],
+        ]);
+
+        $this->assertResponseIsSuccessful();
+
+        $payload = json_decode($this->client->getResponse()->getContent(), true);
+
+        $this->assertEqualsCanonicalizing(
+            [self::ACTIVE_COMPANY_NAME, self::PENDING_COMPANY_NAME],
+            array_column($payload['duplicates'], 'businessEntityName')
+        );
+        $this->assertSame(self::VAT_IDENTIFIER_VALUE, $payload['duplicates'][0]['value']);
+        $this->assertSame(self::VAT_IDENTIFIER_LABEL, $payload['duplicates'][0]['label']);
+    }
+
+    /**
+     * @depends testIndex
+     */
+    public function testTheDuplicateCheckEndpointOnlyReportsTheIdentifiersTheEditedEntityDoesNotCarryYet(): void
+    {
+        $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
+            'countryId' => self::DEFAULT_COUNTRY_ID,
+            'businessEntityId' => self::$activeBusinessEntityId,
+            'identifiers' => [
+                ['businessIdentifierId' => self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), 'value' => self::VAT_IDENTIFIER_VALUE],
+                ['businessIdentifierId' => self::resolveIdentifierId('SIRET'), 'value' => self::PENDING_SIRET_VALUE],
+            ],
+        ]);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(
+            [['label' => 'SIRET', 'value' => self::PENDING_SIRET_VALUE, 'businessEntityName' => self::PENDING_COMPANY_NAME]],
+            json_decode($this->client->getResponse()->getContent(), true)['duplicates']
+        );
+    }
+
+    /**
+     * @depends testIndex
+     */
+    public function testTheDuplicateCheckEndpointIgnoresANegativeBusinessEntityId(): void
+    {
+        $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
+            'countryId' => self::DEFAULT_COUNTRY_ID,
+            'businessEntityId' => -1,
+            'identifiers' => [
+                ['businessIdentifierId' => self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), 'value' => self::VAT_IDENTIFIER_VALUE],
+            ],
+        ]);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertEqualsCanonicalizing(
+            [self::ACTIVE_COMPANY_NAME, self::PENDING_COMPANY_NAME],
+            array_column(json_decode($this->client->getResponse()->getContent(), true)['duplicates'], 'businessEntityName')
+        );
+    }
+
+    /**
+     * @depends testIndex
+     */
+    public function testTheDuplicateCheckEndpointIgnoresANegativeCountryId(): void
+    {
+        $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
+            'countryId' => -1,
+            'identifiers' => [
+                ['businessIdentifierId' => self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), 'value' => self::VAT_IDENTIFIER_VALUE],
+            ],
+        ]);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(['duplicates' => []], json_decode($this->client->getResponse()->getContent(), true));
+    }
+
+    /**
+     * @depends testIndex
+     */
+    public function testTheDuplicateCheckEndpointUsesTheCountryOfTheEntityBeingEditedWhenNoneIsSent(): void
+    {
+        $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
+            'businessEntityId' => self::$activeBusinessEntityId,
+            'identifiers' => [
+                ['businessIdentifierId' => self::resolveIdentifierId('SIRET'), 'value' => self::PENDING_SIRET_VALUE],
+            ],
+        ]);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(
+            [self::PENDING_COMPANY_NAME],
+            array_column(json_decode($this->client->getResponse()->getContent(), true)['duplicates'], 'businessEntityName')
+        );
+    }
+
+    /**
+     * @depends testIndex
+     */
+    public function testTheDuplicateCheckEndpointIgnoresAnIdentifierThatIsNotScalar(): void
+    {
+        $this->assertSame(1, self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), 'An array cast to int gives 1, the VAT id, so a missing guard would report the stored VAT number.');
+
+        $warnings = [];
+        set_error_handler(static function (int $level, string $message) use (&$warnings): bool {
+            $warnings[] = $message;
+
+            return true;
+        }, E_WARNING);
+
+        try {
+            $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
+                'countryId' => self::DEFAULT_COUNTRY_ID,
+                'identifiers' => [
+                    ['businessIdentifierId' => self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), 'value' => [self::VAT_IDENTIFIER_VALUE]],
+                    ['businessIdentifierId' => [self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL)], 'value' => self::VAT_IDENTIFIER_VALUE],
+                    ['businessIdentifierId' => self::resolveIdentifierId('SIRET'), 'value' => self::PENDING_SIRET_VALUE],
+                ],
+            ]);
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame([], $warnings);
+        $this->assertResponseIsSuccessful();
+        $this->assertSame(
+            [self::PENDING_COMPANY_NAME],
+            array_column(json_decode($this->client->getResponse()->getContent(), true)['duplicates'], 'businessEntityName')
+        );
+    }
+
+    /**
+     * @depends testIndex
+     */
+    public function testTheDuplicateCheckEndpointIgnoresAValueTooLongToBeStored(): void
+    {
+        $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
+            'countryId' => self::DEFAULT_COUNTRY_ID,
+            'identifiers' => [
+                [
+                    'businessIdentifierId' => self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL),
+                    'value' => str_repeat('A', BusinessEntityIdentifierData::MAX_VALUE_LENGTH + 1),
+                ],
+                ['businessIdentifierId' => self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), 'value' => self::VAT_IDENTIFIER_VALUE],
+            ],
+        ]);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertEqualsCanonicalizing(
+            [self::ACTIVE_COMPANY_NAME, self::PENDING_COMPANY_NAME],
+            array_column(json_decode($this->client->getResponse()->getContent(), true)['duplicates'], 'businessEntityName')
+        );
+    }
+
+    /**
+     * @depends testIndex
+     */
+    public function testTheDuplicateCheckEndpointChecksEverySubmittedIdentifier(): void
+    {
+        $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
+            'countryId' => self::DEFAULT_COUNTRY_ID,
+            'identifiers' => [
+                ['businessIdentifierId' => self::resolveIdentifierId('SIRET'), 'value' => '12345678900099'],
+                ['businessIdentifierId' => self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), 'value' => self::VAT_IDENTIFIER_VALUE],
+                ['businessIdentifierId' => self::resolveIdentifierId('DUNS'), 'value' => '12-345-6789'],
+            ],
+        ]);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertEqualsCanonicalizing(
+            [self::ACTIVE_COMPANY_NAME, self::PENDING_COMPANY_NAME],
+            array_column(json_decode($this->client->getResponse()->getContent(), true)['duplicates'], 'businessEntityName')
+        );
+    }
+
+    /**
+     * @depends testIndex
+     */
+    public function testTheDuplicateCheckEndpointTrimsTheSubmittedValue(): void
+    {
+        $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
+            'countryId' => self::DEFAULT_COUNTRY_ID,
+            'identifiers' => [
+                ['businessIdentifierId' => self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), 'value' => ' ' . self::VAT_IDENTIFIER_VALUE . ' '],
+            ],
+        ]);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertEqualsCanonicalizing(
+            [self::ACTIVE_COMPANY_NAME, self::PENDING_COMPANY_NAME],
+            array_column(json_decode($this->client->getResponse()->getContent(), true)['duplicates'], 'businessEntityName')
+        );
     }
 
     private function fieldName(string $field): string
@@ -1194,7 +1377,8 @@ class BusinessEntityControllerTest extends GridControllerTestCase
                         true,
                         BusinessEntityStatus::ACTIVE,
                         1,
-                        self::DEFAULT_SHOP_ID
+                        self::DEFAULT_SHOP_ID,
+                        []
                     );
                 }
 
@@ -1205,11 +1389,15 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         self::$kernel->getContainer()->set('prestashop.core.command_bus', $commandBus);
     }
 
+    /**
+     * @param array<BusinessEntityIdentifierData> $additionalIdentifiers
+     */
     private static function createBusinessEntity(
         CommandBusInterface $commandBus,
         string $name,
         string $legalName,
-        BusinessEntityStatus $status
+        BusinessEntityStatus $status,
+        array $additionalIdentifiers = []
     ): int {
         $businessEntityId = $commandBus->handle(new AddBusinessEntityCommand(
             $name,
@@ -1231,6 +1419,11 @@ class BusinessEntityControllerTest extends GridControllerTestCase
                     true,
                     null
                 ),
+            ],
+            [],
+            [
+                new BusinessEntityIdentifierData(self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), self::VAT_IDENTIFIER_VALUE),
+                ...$additionalIdentifiers,
             ]
         ));
 
