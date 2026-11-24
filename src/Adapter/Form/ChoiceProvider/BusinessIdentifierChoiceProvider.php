@@ -8,16 +8,12 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\Form\ChoiceProvider;
 
+use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
-use PrestaShopBundle\Entity\B2B\BusinessIdentifier;
 use PrestaShopBundle\Entity\Repository\BusinessIdentifierRepository;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * Groups the business identifier types by the geographic zone they belong to, so the merchant can
- * find one by region. A type with no zone applies everywhere and is grouped as international.
- */
-class BusinessIdentifierChoiceProvider implements FormChoiceProviderInterface
+final class BusinessIdentifierChoiceProvider implements FormChoiceProviderInterface
 {
     public function __construct(
         private readonly BusinessIdentifierRepository $businessIdentifierRepository,
@@ -32,30 +28,21 @@ class BusinessIdentifierChoiceProvider implements FormChoiceProviderInterface
     public function getChoices(): array
     {
         $zoneNames = array_flip($this->zoneByIdChoiceProvider->getChoices([]));
-        $internationalGroup = $this->translator->trans('International', [], 'Admin.Global');
+        $internationalGroup = $this->translator->trans('International', [], 'Admin.Orderscustomers.Feature');
 
-        $choices = [];
+        $rowsByGroup = [];
 
         foreach ($this->businessIdentifierRepository->findAllNotDeleted() as $businessIdentifier) {
-            $group = $this->resolveGroup($businessIdentifier, $zoneNames, $internationalGroup);
-            $choices[$group][$businessIdentifier->getLabel()] = $businessIdentifier->getId();
+            $group = $zoneNames[$businessIdentifier->getIdZone()] ?? $internationalGroup;
+            $rowsByGroup[$group][] = ['id' => $businessIdentifier->getId(), 'label' => $businessIdentifier->getLabel()];
         }
+
+        $choices = array_map(
+            static fn (array $rows): array => FormChoiceFormatter::formatFormChoices($rows, 'id', 'label', false),
+            $rowsByGroup
+        );
 
         return $this->sortGroups($choices, $internationalGroup);
-    }
-
-    /**
-     * @param array<int, string> $zoneNames
-     */
-    private function resolveGroup(BusinessIdentifier $businessIdentifier, array $zoneNames, string $internationalGroup): string
-    {
-        $zoneId = $businessIdentifier->getIdZone();
-
-        if (null === $zoneId) {
-            return $internationalGroup;
-        }
-
-        return $zoneNames[$zoneId] ?? $internationalGroup;
     }
 
     /**
@@ -71,8 +58,6 @@ class BusinessIdentifierChoiceProvider implements FormChoiceProviderInterface
             return $choices;
         }
 
-        // International types apply to every country, so they lead the list rather than sit
-        // between two region names.
         return [$internationalGroup => $choices[$internationalGroup]]
             + $choices;
     }

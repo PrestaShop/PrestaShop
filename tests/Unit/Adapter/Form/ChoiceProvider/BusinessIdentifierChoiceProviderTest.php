@@ -15,13 +15,14 @@ use PrestaShopBundle\Entity\B2B\BusinessIdentifier;
 use PrestaShopBundle\Entity\Repository\BusinessIdentifierRepository;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * AC2: the Business ID selector is grouped by region.
- */
 class BusinessIdentifierChoiceProviderTest extends TestCase
 {
     private const EUROPE_ZONE_ID = 1;
     private const NORTH_AMERICA_ZONE_ID = 2;
+
+    private const NO_ZONE_ID = 0;
+
+    private const INTERNATIONAL_GROUP = 'International@Admin.Orderscustomers.Feature';
 
     public function testItGroupsTheIdentifiersByTheirZone(): void
     {
@@ -40,31 +41,16 @@ class BusinessIdentifierChoiceProviderTest extends TestCase
         );
     }
 
-    /**
-     * A type with no zone applies everywhere, and that group leads the list rather than sitting
-     * between two region names.
-     */
-    public function testItGroupsZonelessIdentifiersAsInternationalAndPutsThemFirst(): void
+    public function testItGroupsTheTypesOfNoZoneAsInternationalAndPutsThemFirst(): void
     {
         $choices = $this->buildProvider([
             $this->buildBusinessIdentifier(11, 'SIRET', self::EUROPE_ZONE_ID),
-            $this->buildBusinessIdentifier(4, 'VAT number', null),
+            $this->buildBusinessIdentifier(4, 'VAT number', self::NO_ZONE_ID),
+            $this->buildBusinessIdentifier(5, 'DUNS', self::NO_ZONE_ID),
         ])->getChoices();
 
-        $this->assertSame(['International', 'Europe'], array_keys($choices));
-        $this->assertSame(['VAT number' => 4], $choices['International']);
-    }
-
-    /**
-     * The install seed resolves an empty zone to 0, which is no zone at all.
-     */
-    public function testItTreatsAZoneIdOfZeroAsInternational(): void
-    {
-        $choices = $this->buildProvider([
-            $this->buildBusinessIdentifier(4, 'DUNS', 0),
-        ])->getChoices();
-
-        $this->assertSame(['International' => ['DUNS' => 4]], $choices);
+        $this->assertSame([self::INTERNATIONAL_GROUP, 'Europe'], array_keys($choices));
+        $this->assertSame(['VAT number' => 4, 'DUNS' => 5], $choices[self::INTERNATIONAL_GROUP]);
     }
 
     public function testItFallsBackToInternationalWhenTheZoneIsUnknown(): void
@@ -73,7 +59,7 @@ class BusinessIdentifierChoiceProviderTest extends TestCase
             $this->buildBusinessIdentifier(4, 'Orphan', 999),
         ])->getChoices();
 
-        $this->assertSame(['International' => ['Orphan' => 4]], $choices);
+        $this->assertSame([self::INTERNATIONAL_GROUP => ['Orphan' => 4]], $choices);
     }
 
     public function testItSortsTheRegionGroupsAlphabetically(): void
@@ -84,6 +70,16 @@ class BusinessIdentifierChoiceProviderTest extends TestCase
         ])->getChoices();
 
         $this->assertSame(['Europe', 'North America'], array_keys($choices));
+    }
+
+    public function testItKeepsTwoTypesSharingALabelInTheSameZone(): void
+    {
+        $choices = $this->buildProvider([
+            $this->buildBusinessIdentifier(11, 'SIRET', self::EUROPE_ZONE_ID),
+            $this->buildBusinessIdentifier(17, 'SIRET', self::EUROPE_ZONE_ID),
+        ])->getChoices();
+
+        $this->assertSame(['Europe' => ['SIRET (11)' => 11, 'SIRET (17)' => 17]], $choices);
     }
 
     public function testItReturnsNoChoiceWhenNoIdentifierIsDefined(): void
@@ -106,12 +102,14 @@ class BusinessIdentifierChoiceProviderTest extends TestCase
         ]);
 
         $translator = $this->createMock(TranslatorInterface::class);
-        $translator->method('trans')->willReturnArgument(0);
+        $translator->method('trans')->willReturnCallback(
+            static fn (string $id, array $parameters = [], ?string $domain = null): string => $id . '@' . $domain
+        );
 
         return new BusinessIdentifierChoiceProvider($repository, $zoneByIdChoiceProvider, $translator);
     }
 
-    private function buildBusinessIdentifier(int $id, string $label, ?int $zoneId): BusinessIdentifier
+    private function buildBusinessIdentifier(int $id, string $label, int $zoneId): BusinessIdentifier
     {
         $businessIdentifier = $this->createMock(BusinessIdentifier::class);
         $businessIdentifier->method('getId')->willReturn($id);

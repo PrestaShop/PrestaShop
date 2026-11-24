@@ -6,12 +6,12 @@
     <field name="id_zone" relation="zone"/>
   </fields>
   <entities>
-    <business_identifier id="vat_number" label="VAT number" unremovable="1" id_zone=""/>
-    <business_identifier id="duns" label="DUNS" unremovable="1" id_zone=""/>
-    <business_identifier id="lei" label="LEI" unremovable="1" id_zone=""/>
+    <business_identifier id="vat_number" label="VAT number" unremovable="1" id_zone="0"/>
+    <business_identifier id="duns" label="DUNS" unremovable="1" id_zone="0"/>
+    <business_identifier id="lei" label="LEI" unremovable="1" id_zone="0"/>
     <business_identifier id="siret" label="SIRET" unremovable="1" id_zone="Europe"/>
     <business_identifier id="siren" label="SIREN" unremovable="1" id_zone="Europe"/>
-    <business_identifier id="company_registration_number_uk" label="Company Registration Number (UK)" unremovable="1" id_zone="Europe"/>
+    <business_identifier id="company_registration_number_uk" label="Company Registration Number (UK)" unremovable="1" id_zone="Europe_out_E_U"/>
     <business_identifier id="handelsregisternummer" label="Handelsregisternummer" unremovable="1" id_zone="Europe"/>
     <business_identifier id="kvk_number" label="KVK Number" unremovable="1" id_zone="Europe"/>
     <business_identifier id="nif_cif" label="NIF/CIF" unremovable="1" id_zone="Europe"/>
