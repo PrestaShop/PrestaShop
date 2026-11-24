@@ -8,21 +8,29 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Form\Admin\Sell\BusinessEntity;
 
+use PrestaShop\PrestaShop\Adapter\Form\ChoiceProvider\BusinessIdentifierChoiceProvider;
+use PrestaShop\PrestaShop\Adapter\Form\ChoiceProvider\ZoneByIdChoiceProvider;
 use PrestaShop\PrestaShop\Adapter\Group\GroupDataProvider;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\CleanHtml;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\TypedRegex;
 use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\GroupByIdChoiceProvider;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
+use PrestaShopBundle\Entity\Repository\BusinessIdentifierRepository;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityGeneralInformationType;
+use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityIdentifiersType;
+use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityIdentifierType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityIdentityType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntitySettingsType;
 use PrestaShopBundle\Form\Admin\Type\SwitchType;
 use PrestaShopBundle\Form\Extension\ColumnsNumberExtension;
+use PrestaShopBundle\Form\Extension\FormThemeExtension;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Form\FormRendererInterface;
 use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\Form\Test\TypeTestCase;
+use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
@@ -56,16 +64,32 @@ class BusinessEntityGeneralInformationTypeTest extends TypeTestCase
         ]);
         $groupByIdChoiceProvider = new GroupByIdChoiceProvider($groupDataProvider, 1);
 
+        $businessIdentifierRepository = $this->createMock(BusinessIdentifierRepository::class);
+        $businessIdentifierChoiceProvider = new BusinessIdentifierChoiceProvider(
+            $businessIdentifierRepository,
+            $this->createMock(ZoneByIdChoiceProvider::class),
+            $translator
+        );
+
         return [
             new PreloadedExtension([
                 new BusinessEntityGeneralInformationType($translator, []),
+                new BusinessEntityIdentifiersType(
+                    $translator,
+                    [],
+                    $businessIdentifierChoiceProvider,
+                    $businessIdentifierRepository,
+                    $this->createMock(RouterInterface::class)
+                ),
+                new BusinessEntityIdentifierType($translator, []),
                 new BusinessEntityIdentityType($translator, []),
                 new BusinessEntitySettingsType($translator, [], $groupByIdChoiceProvider),
                 new SwitchType(),
             ], [
-                // The two sections declare columns_number and two fields declare column_breaker;
-                // both options come from this extension, which a standalone TypeTestCase does not load.
-                FormType::class => [new ColumnsNumberExtension()],
+                FormType::class => [
+                    new ColumnsNumberExtension(),
+                    new FormThemeExtension($this->createMock(FormRendererInterface::class)),
+                ],
             ]),
             // Registers the "constraints" option; the custom PrestaShop validators behind
             // TypedRegex/CleanHtml are not exercised here, only the wiring is asserted.

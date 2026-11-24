@@ -8,15 +8,12 @@
 {% form_theme businessEntityForm '@PrestaShop/Admin/TwigTemplateForm/prestashop_ui_kit_base.html.twig' %}
 
 {% block content %}
-  {{ form_start(businessEntityForm, {attr: {novalidate: 'novalidate'}}) }}
+  {{ form_start(businessEntityForm, {attr: {novalidate: 'novalidate', 'data-business-entity-id': businessEntityId}}) }}
   {{ form_errors(businessEntityForm) }}
 
   <div class="row">
     <div class="col-12">
-      {# Business identifiers are read-only here; their management is handled in US2.1.6 / US2.1.7. #}
-      {{ include('@PrestaShop/Admin/Sell/BusinessEntity/Blocks/general_information.html.twig', {
-        identifiers: businessEntity.identifiers,
-      }) }}
+      {{ include('@PrestaShop/Admin/Sell/BusinessEntity/Blocks/general_information.html.twig') }}
     </div>
   </div>
 
@@ -51,4 +48,10 @@
       {{ include('@PrestaShop/Admin/Sell/BusinessEntity/Blocks/View/linked_customers.html.twig') }}
     </div>
   </div>
+{% endblock %}
+
+{% block javascripts %}
+  {{ parent() }}
+
+  <script src="{{ asset('themes/new-theme/public/business_entity_form.bundle.js') }}"></script>
 {% endblock %}

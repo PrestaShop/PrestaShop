@@ -30,6 +30,7 @@ class GetBusinessEntityForEditingHandlerTest extends TestCase
         $entity->method('getStatus')->willReturn(BusinessEntityStatus::ACTIVE);
         $entity->method('getIdCustomerGroup')->willReturn(5);
         $entity->method('getIdShop')->willReturn(2);
+        $entity->method('getIdentifierValues')->willReturn([4 => 'FR12345678901']);
 
         $shopContext = $this->createMock(ShopContext::class);
         $shopContext->method('isAllShopContext')->willReturn(false);
@@ -52,6 +53,7 @@ class GetBusinessEntityForEditingHandlerTest extends TestCase
         $this->assertSame(BusinessEntityStatus::ACTIVE, $editable->getStatus());
         $this->assertSame(5, $editable->getCustomerGroupId());
         $this->assertSame(2, $editable->getShopId());
+        $this->assertSame([4 => 'FR12345678901'], $editable->getIdentifierValues());
     }
 
     public function testItDoesNotScopeByShopInAllShopContext(): void

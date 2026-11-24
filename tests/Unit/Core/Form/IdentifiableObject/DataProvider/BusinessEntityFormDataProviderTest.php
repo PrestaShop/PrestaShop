@@ -18,6 +18,7 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider\BusinessEnti
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityAddressType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityGeneralInformationType;
+use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityIdentifierType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityType;
 
 /**
@@ -71,7 +72,8 @@ class BusinessEntityFormDataProviderTest extends TestCase
             false,
             BusinessEntityStatus::PENDING,
             3,
-            self::SHOP_ID
+            self::SHOP_ID,
+            []
         );
 
         $generalInformation = $this->buildProvider($editableBusinessEntity)
@@ -99,6 +101,36 @@ class BusinessEntityFormDataProviderTest extends TestCase
         );
     }
 
+    public function testItPreFillsTheIdentifierRowsFromTheStoredEntity(): void
+    {
+        $generalInformation = $this->buildProvider($this->buildEditableBusinessEntity())
+            ->getData(self::BUSINESS_ENTITY_ID)[BusinessEntityType::GENERAL_INFORMATION];
+
+        $this->assertSame(
+            [
+                [
+                    BusinessEntityIdentifierType::FIELD_BUSINESS_IDENTIFIER_ID => 4,
+                    BusinessEntityIdentifierType::FIELD_VALUE => 'FR12345678901',
+                ],
+                [
+                    BusinessEntityIdentifierType::FIELD_BUSINESS_IDENTIFIER_ID => 7,
+                    BusinessEntityIdentifierType::FIELD_VALUE => '12345678900099',
+                ],
+            ],
+            $generalInformation[BusinessEntityGeneralInformationType::FIELD_IDENTIFIERS]
+        );
+    }
+
+    public function testDefaultDataStartsWithNoIdentifierRow(): void
+    {
+        $data = $this->buildProvider($this->buildEditableBusinessEntity())->getDefaultData();
+
+        $this->assertSame(
+            [],
+            $data[BusinessEntityType::GENERAL_INFORMATION][BusinessEntityGeneralInformationType::FIELD_IDENTIFIERS]
+        );
+    }
+
     private function buildEditableBusinessEntity(): EditableBusinessEntity
     {
         return new EditableBusinessEntity(
@@ -109,7 +141,8 @@ class BusinessEntityFormDataProviderTest extends TestCase
             true,
             BusinessEntityStatus::ACTIVE,
             9,
-            self::SHOP_ID
+            self::SHOP_ID,
+            [4 => 'FR12345678901', 7 => '12345678900099']
         );
     }
 
