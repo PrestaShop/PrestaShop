@@ -1109,13 +1109,13 @@ class MailCore extends ObjectModel
 
     /**
      * Symfony Mailer greets the server with EHLO [127.0.0.1], which anti-spam filters reject.
-     * SwiftMailer (PrestaShop 8) sent the server name, so do the same, with fallbacks for the CLI.
+     * The shop domain comes first: behind a proxy or on a shared host, the server name may be an internal one.
      */
     private static function setSmtpLocalDomain(EsmtpTransport $transport, ?string $shopDomain): void
     {
         $localDomain = self::getSmtpLocalDomain([
-            $_SERVER['SERVER_NAME'] ?? null,
             $shopDomain,
+            $_SERVER['SERVER_NAME'] ?? null,
             gethostname(),
         ]);
 
@@ -1147,7 +1147,8 @@ class MailCore extends ObjectModel
             // The shop domain may carry a port
             $candidate = preg_replace('/:\d+$/', '', $candidate);
 
-            if ('localhost' !== $candidate && filter_var($candidate, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) {
+            // Servers checking the greeting expect a fully qualified name, not "localhost" or "web01"
+            if (str_contains($candidate, '.') && filter_var($candidate, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) {
                 return $candidate;
             }
         }

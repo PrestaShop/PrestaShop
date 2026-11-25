@@ -47,35 +47,36 @@ class MailSmtpLocalDomainTest extends TestCase
 
     public static function candidates(): iterable
     {
-        yield 'the server name' => [['shop.example.com', 'other.example.com'], 'shop.example.com'];
+        yield 'the first candidate' => [['shop.example.com', 'other.example.com'], 'shop.example.com'];
         yield 'normalized' => [[' Shop.Example.COM '], 'shop.example.com'];
         yield 'a port is dropped' => [['shop.example.com:8080'], 'shop.example.com'];
-        yield 'no server name in CLI, the shop domain is next' => [[null, 'shop.example.com', 'host'], 'shop.example.com'];
+        yield 'no shop domain, the server name is next' => [[null, 'shop.example.com', 'host.example.net'], 'shop.example.com'];
         yield 'localhost is what we are getting away from' => [['localhost', 'shop.example.com'], 'shop.example.com'];
+        yield 'a single label name is skipped' => [['web01', 'shop.example.com'], 'shop.example.com'];
         yield 'a loopback address too' => [['127.0.0.1', '[::1]', 'shop.example.com'], 'shop.example.com'];
         yield 'a public address is fine' => [['93.184.216.34'], '93.184.216.34'];
         yield 'an IPv6 address keeps its colons' => [['2a01:4f8::1'], '2a01:4f8::1'];
         yield 'not a host name' => [['bad host/name', 'shop.example.com'], 'shop.example.com'];
-        yield 'the machine host name as last resort' => [[null, '', 'web01'], 'web01'];
-        yield 'nothing usable keeps the Symfony default' => [[null, '', false], null];
+        yield 'the machine host name as last resort' => [[null, '', 'web01.example.net'], 'web01.example.net'];
+        yield 'nothing usable keeps the Symfony default' => [[null, '', false, 'web01'], null];
     }
 
-    public function testTheTransportGreetsWithTheServerName(): void
+    public function testTheTransportGreetsWithTheShopDomain(): void
     {
-        $_SERVER['SERVER_NAME'] = 'shop.example.com';
+        $_SERVER['SERVER_NAME'] = 'internal.example.net';
         $transport = new EsmtpTransport('smtp.example.com', 587);
 
-        (new ReflectionMethod(Mail::class, 'setSmtpLocalDomain'))->invoke(null, $transport, 'other.example.com');
+        (new ReflectionMethod(Mail::class, 'setSmtpLocalDomain'))->invoke(null, $transport, 'shop.example.com');
 
         $this->assertSame('shop.example.com', $transport->getLocalDomain());
     }
 
-    public function testWithoutServerNameTheShopDomainIsUsed(): void
+    public function testWithoutShopDomainTheServerNameIsUsed(): void
     {
-        unset($_SERVER['SERVER_NAME']);
+        $_SERVER['SERVER_NAME'] = 'shop.example.com';
         $transport = new EsmtpTransport('smtp.example.com', 587);
 
-        (new ReflectionMethod(Mail::class, 'setSmtpLocalDomain'))->invoke(null, $transport, 'shop.example.com');
+        (new ReflectionMethod(Mail::class, 'setSmtpLocalDomain'))->invoke(null, $transport, null);
 
         $this->assertSame('shop.example.com', $transport->getLocalDomain());
     }
