@@ -9,6 +9,7 @@ namespace PrestaShop\PrestaShop\Core\Grid;
 use PrestaShop\PrestaShop\Core\Grid\Data\Factory\GridDataFactoryInterface;
 use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\GridDefinitionFactoryInterface;
 use PrestaShop\PrestaShop\Core\Grid\Filter\GridFilterFormFactoryInterface;
+use PrestaShop\PrestaShop\Core\Grid\Filter\GridFilterValueSanitizer;
 use PrestaShop\PrestaShop\Core\Grid\Search\SearchCriteriaInterface;
 use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
 use Symfony\Component\DependencyInjection\Container;
@@ -38,13 +39,16 @@ class GridFactory implements GridFactoryInterface
     public function getGrid(SearchCriteriaInterface $searchCriteria): GridInterface
     {
         $definition = $this->definitionFactory->getDefinition();
+        // The filter form is built before fetching data so that its fields can validate the filter values first
+        $filterForm = $this->filterFormFactory->create($definition);
+        (new GridFilterValueSanitizer())->sanitizeSearchCriteria($filterForm, $searchCriteria);
+
         $data = $this->dataFactory->getData($searchCriteria);
 
         $this->hookDispatcher->dispatchWithParameters('action' . Container::camelize($definition->getId()) . 'GridDataModifier', [
             'data' => &$data,
         ]);
 
-        $filterForm = $this->filterFormFactory->create($definition);
         $filterForm->setData($searchCriteria->getFilters());
 
         return new Grid(
