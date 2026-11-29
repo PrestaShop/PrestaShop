@@ -699,7 +699,7 @@ class ImageManagerCore
      * Generate and write image.
      *
      * @param string $type
-     * @param resource $resource
+     * @param GdImage $resource
      * @param string $filename
      *
      * @return bool
@@ -735,29 +735,25 @@ class ImageManagerCore
         $success = false;
         switch ($type) {
             case 'gif':
-                // @phpstan-ignore-next-line
                 $success = imagegif($resource, $filename);
 
                 break;
 
             case 'png':
                 $quality = ($psPngQuality === false ? 7 : $psPngQuality);
-                // @phpstan-ignore-next-line
                 $success = imagepng($resource, $filename, (int) $quality);
 
                 break;
 
             case 'webp':
                 $quality = ($psWebpQuality === false ? 80 : $psWebpQuality);
-                // @phpstan-ignore-next-line
                 $success = imagewebp($resource, $filename, (int) $quality);
 
                 break;
 
             case 'avif':
                 $quality = ($psAvifQuality === false ? 80 : $psAvifQuality);
-                // @phpstan-ignore-next-line
-                $success = imageavif($resource, $filename, $quality, $psAvifSpeed === false ? -1 : (int) $psAvifSpeed);
+                $success = imageavif($resource, $filename, (int) $quality,$psAvifSpeed === false ? -1 : (int) $psAvifSpeed);
 
                 break;
 
@@ -765,9 +761,7 @@ class ImageManagerCore
             case 'jpeg':
             default:
                 $quality = ($psJpegQuality === false ? 90 : $psJpegQuality);
-                // @phpstan-ignore-next-line
                 imageinterlace($resource, true); // / make it PROGRESSIVE
-                // @phpstan-ignore-next-line
                 $success = imagejpeg($resource, $filename, (int) $quality);
 
                 break;
