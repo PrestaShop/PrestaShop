@@ -102,7 +102,9 @@ class EmployeeSessionSubscriber implements EventSubscriberInterface
         // Create new employee session
         $employeeSession = new EmployeeSession();
         $employeeSession->setToken(sha1(time() . uniqid()));
-        $employee->addSession($employeeSession);
+        $employeeSession->setEmployee($employee);
+        // Append the new session without initializing the existing collection.
+        $employee->getSessions()->add($employeeSession);
         $this->entityManager->persist($employeeSession);
         $this->entityManager->flush();
 
@@ -184,7 +186,8 @@ class EmployeeSessionSubscriber implements EventSubscriberInterface
         /** @var Employee $employee */
         $employee = $this->security->getUser();
         // Check that session is still persisted and matches the initial saved token
-        if (!$employee->hasSession($employeeSession->getId(), $employeeSession->getToken())) {
+        $sessionToken = $this->employeeSessionRepository->getSessionToken($employeeSession->getId(), $employee->getId());
+        if ($sessionToken === false || $sessionToken !== $employeeSession->getToken()) {
             $this->logger->debug(sprintf('Employee lo longer has this session token: %d:%s', $employeeSession->getId(), $employeeSession->getToken()));
             $this->logoutAndStopEvent($event);
 

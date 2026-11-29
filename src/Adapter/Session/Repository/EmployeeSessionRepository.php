@@ -73,6 +73,23 @@ class EmployeeSessionRepository extends AbstractObjectModelRepository
     }
 
     /**
+     * Returns false when no session belongs to this employee, or the stored token (which may be null).
+     */
+    public function getSessionToken(int $sessionId, int $employeeId): string|false|null
+    {
+        $qb = $this->connection->createQueryBuilder();
+        $qb->select('token')
+            ->from($this->dbPrefix . 'employee_session')
+            ->where('id_employee_session = :sessionId')
+            ->andWhere('id_employee = :employeeId')
+            ->setParameter('sessionId', $sessionId)
+            ->setParameter('employeeId', $employeeId)
+            ->setMaxResults(1);
+
+        return $qb->executeQuery()->fetchOne();
+    }
+
+    /**
      * @param EmployeeSessionId $employeeSessionId
      */
     public function delete(EmployeeSessionId $employeeSessionId): void
