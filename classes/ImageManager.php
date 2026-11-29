@@ -286,7 +286,25 @@ class ImageManagerCore
         if ($destinationWidth >= $sourceWidth && $destinationHeight >= $sourceHeight) {
             imagecopyresized($destImage, $srcImage, (int) (($destinationWidth - $nextWidth) / 2), (int) (($destinationHeight - $nextHeight) / 2), 0, 0, $nextWidth, $nextHeight, $sourceWidth, $sourceHeight);
         } else {
-            ImageManager::imagecopyresampled($destImage, $srcImage, (int) (($destinationWidth - $nextWidth) / 2), (int) (($destinationHeight - $nextHeight) / 2), 0, 0, $nextWidth, $nextHeight, $sourceWidth, $sourceHeight, $quality);
+            $nextX = (int) (($destinationWidth - $nextWidth) / 2);
+            $nextY = (int) (($destinationHeight - $nextHeight) / 2);
+            $sharedKey = [$nextWidth, $nextHeight, $nextX, $nextY, $destinationWidth, $destinationHeight, $quality];
+            $transparentCanvas = in_array($destinationFileType, ['png', 'webp', 'avif']);
+            $shareable = imageistruecolor($destImage);
+            $previous = self::$decodedSource[2] ?? null;
+
+            // Formats of the same thumbnail size reuse the previous resampled pixels. Those were blended
+            // on the previous canvas background, so only an opaque source can switch background.
+            if ($shareable && $previous !== null && $previous[0] === $sharedKey
+                && ($previous[2] === $transparentCanvas || $sourceFileType === IMAGETYPE_JPEG)) {
+                // Cropped fitments overflow the canvas, only its visible part holds resampled pixels
+                $visibleX = max(0, $nextX);
+                $visibleY = max(0, $nextY);
+                imagecopy($destImage, $previous[1], $visibleX, $visibleY, $visibleX, $visibleY, min($nextWidth, $destinationWidth - $visibleX), min($nextHeight, $destinationHeight - $visibleY));
+            } else {
+                ImageManager::imagecopyresampled($destImage, $srcImage, $nextX, $nextY, 0, 0, $nextWidth, $nextHeight, $sourceWidth, $sourceHeight, $quality);
+                self::$decodedSource[2] = $shareable ? [$sharedKey, $destImage, $transparentCanvas] : null;
+            }
         }
         $writeFile = ImageManager::write($destinationFileType, $destImage, $destinationFile);
         Hook::exec('actionOnImageResizeAfter', ['dst_file' => $destinationFile, 'file_type' => $destinationFileType]);
