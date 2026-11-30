@@ -23,6 +23,19 @@ Feature: Order from Back Office (BO)
     And I add 2 products "Mug The best is yet to come" to the cart "dummy_cart"
     And I select "US" address as delivery and invoice address for customer "testCustomer" in cart "dummy_cart"
 
+  Scenario: Update shipping details and optionally mark the order as shipped
+    Given I add order "bo_order1" with the following details:
+      | cart                | dummy_cart       |
+      | message             | test             |
+      | payment module name | dummy_payment    |
+      | status              | Payment accepted |
+    When I update order "bo_order1" Tracking number to "TEST1234" and Carrier to "default_carrier"
+    Then order "bo_order1" has Tracking number "TEST1234"
+    And order "bo_order1" has status "Payment accepted"
+    When I mark order "bo_order1" as shipped with Tracking number "TEST5678" and Carrier "default_carrier" without sending an in-transit email
+    Then order "bo_order1" has Tracking number "TEST5678"
+    And order "bo_order1" has status "Shipped"
+
   Scenario: Use a carrier that depends on price, add product to change order total the shipping price should update as well
     Given I select carrier "price_carrier" for cart "dummy_cart"
     Then I should get error that carrier is invalid
