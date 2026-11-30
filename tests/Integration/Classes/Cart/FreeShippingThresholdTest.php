@@ -45,6 +45,58 @@ class FreeShippingThresholdTest extends KernelTestCase
     /** @var int|null */
     private static $idCarrier;
 
+    /** @var array<string, mixed> */
+    private static $previousContext = [];
+
+    /** @var array<string, mixed> */
+    private static $previousConfiguration = [];
+
+    /** @var array<int> */
+    private static $activeCartRuleIds = [];
+
+    /** @var array<int> */
+    private static $cartRuleIds = [];
+
+    public static function setUpBeforeClass(): void
+    {
+        parent::setUpBeforeClass();
+        foreach (['currency', 'cart'] as $property) {
+            self::$previousContext[$property] = Context::getContext()->{$property};
+        }
+        Configuration::loadConfiguration();
+        foreach (['PS_TAX_ADDRESS_TYPE', 'PS_ORDER_OUT_OF_STOCK', 'PS_SHIPPING_FREE_PRICE', 'PS_SHIPPING_FREE_WEIGHT', 'PS_CART_RULE_FEATURE_ACTIVE', 'PS_ATCP_SHIPWRAP'] as $key) {
+            self::$previousConfiguration[$key] = Configuration::get($key);
+        }
+        self::$activeCartRuleIds = array_map('intval', array_column(
+            Db::getInstance()->executeS('SELECT id_cart_rule FROM ' . _DB_PREFIX_ . 'cart_rule WHERE active = 1'),
+            'id_cart_rule'
+        ));
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        $db = Db::getInstance();
+        foreach (self::$cartRuleIds as $idCartRule) {
+            (new CartRule($idCartRule))->delete();
+        }
+        if (self::$activeCartRuleIds) {
+            $db->execute('UPDATE ' . _DB_PREFIX_ . 'cart_rule SET active = 1 WHERE id_cart_rule IN (' . implode(',', self::$activeCartRuleIds) . ')');
+        }
+        if (null !== self::$idCarrier) {
+            foreach (['module_carrier' => 'id_reference', 'delivery' => 'id_carrier', 'range_price' => 'id_carrier', 'carrier_zone' => 'id_carrier', 'carrier_group' => 'id_carrier', 'carrier_lang' => 'id_carrier', 'carrier_shop' => 'id_carrier', 'carrier' => 'id_carrier'] as $table => $column) {
+                $db->execute('DELETE FROM ' . _DB_PREFIX_ . $table . ' WHERE ' . $column . ' = ' . self::$idCarrier);
+            }
+            self::$idCarrier = null;
+        }
+        foreach (self::$previousConfiguration as $key => $value) {
+            Configuration::updateValue($key, $value);
+        }
+        foreach (self::$previousContext as $property => $value) {
+            Context::getContext()->{$property} = $value;
+        }
+        parent::tearDownAfterClass();
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -210,6 +262,7 @@ class FreeShippingThresholdTest extends KernelTestCase
         $cartRule->reduction_currency = Currency::getDefaultCurrencyId();
         $cartRule->active = true;
         $this->assertTrue($cartRule->add());
+        self::$cartRuleIds[] = (int) $cartRule->id;
 
         return $cartRule;
     }
