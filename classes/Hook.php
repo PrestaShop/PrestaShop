@@ -466,9 +466,7 @@ class HookCore extends ObjectModel
                 '\\PrestaShop\\PrestaShop\\Adapter\\Environment'
             );
             if ($environment->isDebug()) {
-                // WHY: this wrapper is thrown from Hook.php, so that is the location the debug page
-                // reports. Naming the hook and the module here is what tells the reader which module
-                // to look at; the original exception stays reachable as the previous one.
+                // WHY: the debug page reports Hook.php as the location, so the message has to name the hook and the module.
                 throw new CoreException(
                     sprintf('Hook "%s" failed in module "%s": %s', $hookName, $module->name, $e->getMessage()),
                     $e->getCode(),
@@ -1242,7 +1240,6 @@ class HookCore extends ObjectModel
                 '\\PrestaShop\\PrestaShop\\Adapter\\Environment'
             );
             if ($environment->isDebug()) {
-                // Same reason as in callHookOn(): identify the widget's hook and module.
                 throw new CoreException(
                     sprintf('Widget hook "%s" failed in module "%s": %s', $hook_name, $module->name, $e->getMessage()),
                     $e->getCode(),
