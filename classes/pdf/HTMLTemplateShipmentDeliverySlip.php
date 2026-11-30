@@ -97,11 +97,6 @@ class HTMLTemplateShipmentDeliverySlipCore extends HTMLTemplate
      */
     public function getContent()
     {
-        // Use the order's shop address when the invoice has no saved address
-        $shopAddress = !empty($this->order_invoice->shop_address)
-            ? $this->order_invoice->shop_address
-            : OrderInvoice::getCurrentFormattedShopAddress((int) $this->order->id_shop);
-
         // Get delivery address from shipment's addressId
         $delivery_address = new Address($this->shipment->getAddressId());
         $formatted_delivery_address = AddressFormat::generateAddress($delivery_address, [], '<br />', ' ');
@@ -156,12 +151,15 @@ class HTMLTemplateShipmentDeliverySlipCore extends HTMLTemplate
         }
         unset($product);
 
+        // Assign the delivery slip data with the current address of the order's shop as a fallback
         $this->smarty->assign([
             'order' => $this->order,
             'products' => $products,
             'delivery_address' => $formatted_delivery_address,
             'invoice_address' => $formatted_invoice_address,
-            'delivery_slip_shop_address' => $shopAddress,
+            'shop_address' => !empty($this->order_invoice->shop_address)
+                ? $this->order_invoice->shop_address
+                : OrderInvoice::getCurrentFormattedShopAddress((int) $this->order->id_shop),
             'order_invoice' => $this->order_invoice,
             'shipment' => $this->shipment,
             'carrier' => $carrier,

@@ -5,7 +5,7 @@
 <table id="addresses-tab" cellspacing="0" cellpadding="0">
 	<tr>
 		<td width="33%"><span class="bold"> </span><br/><br/>
-			{$delivery_slip_shop_address}
+			{$shop_address}
 		</td>
 		{if !empty($invoice_address)}
 			<td width="33%">{if $delivery_address}<span class="bold">{l s='Delivery address' d='Shop.Pdf' pdf='true'}</span><br/><br/>
