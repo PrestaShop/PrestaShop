@@ -1198,7 +1198,7 @@ class HookCore extends ObjectModel
             }
         } finally {
             // Always restore the original multistore context, even if a module throws.
-            if ($different_shop && isset($old_shop, $old_context, $shop->id)) {
+            if ($different_shop && isset($old_context, $shop->id)) {
                 $context->shop = $old_shop;
                 $context->shop->setContext($old_context, $old_context_id);
             }
