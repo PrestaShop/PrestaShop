@@ -82,6 +82,14 @@ class FeatureValueType extends TranslatorAwareType
                     ],
                 ],
             ])
+            ->add('edit', IconButtonType::class, [
+                'icon' => 'edit',
+                'attr' => [
+                    'class' => 'tooltip-link edit-feature-value pl-0 pr-0',
+                    'data-toggle' => 'pstooltip',
+                    'data-original-title' => $this->trans('Edit', 'Admin.Actions'),
+                ],
+            ])
             ->add('delete', IconButtonType::class, [
                 'icon' => 'delete',
                 'attr' => [
