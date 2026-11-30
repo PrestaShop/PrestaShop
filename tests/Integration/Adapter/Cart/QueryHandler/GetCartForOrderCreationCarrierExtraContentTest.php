@@ -35,11 +35,14 @@ class GetCartForOrderCreationCarrierExtraContentTest extends KernelTestCase
 
     private int $probeModuleId = 0;
 
+    private mixed $previousContainer;
+
     protected function setUp(): void
     {
         self::bootKernel();
         $container = self::getContainer();
         // The legacy objects this handler builds reach for the container through the context.
+        $this->previousContainer = Context::getContext()->container;
         Context::getContext()->container = $container;
         $this->connection = $container->get('doctrine.dbal.default_connection');
 
@@ -89,6 +92,7 @@ class GetCartForOrderCreationCarrierExtraContentTest extends KernelTestCase
         }
         $this->removeProbeModuleFile();
         $this->resetCaches();
+        Context::getContext()->container = $this->previousContainer;
 
         parent::tearDown();
     }

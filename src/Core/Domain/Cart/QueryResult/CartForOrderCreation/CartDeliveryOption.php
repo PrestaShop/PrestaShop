@@ -69,8 +69,7 @@ class CartDeliveryOption
     }
 
     /**
-     * Markup a carrier's own module contributed for this delivery option, empty when the
-     * carrier belongs to no module or that module is not allowed to emit back office HTML.
+     * Markup the carrier's module returned on displayCarrierExtraContent, empty when there is none.
      */
     public function getExtraContent(): string
     {
