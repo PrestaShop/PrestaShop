@@ -17,6 +17,14 @@ interface FeatureValue {
   value: string,
 }
 
+// Custom value of a row when it was switched to a predefined value, restored when the merchant picks
+// the custom value option again before saving
+interface StoredCustomValue {
+  featureValueId: string,
+  featureValueName: string,
+  customValues: string[],
+}
+
 /**
  * Set of CSS selectors used by the widget. Both the product (`ProductMap.featureValues`) and the
  * combination (`ProductMap.combinationFeatureValues`) maps implement this shape, which is what
@@ -40,10 +48,12 @@ export interface FeatureValuesMap {
   featureValueIdInput: string,
   featureValueNameInput: string,
   featureValueNamePreview: string,
+  featureValuePreview: string,
   isCustomInput: string,
   customValuesContainer: string,
   customValueByLangId: (langId: number) => string,
   deleteFeatureValue: string,
+  editFeatureValue: string,
   addFeatureValue: string,
   featureValueLoader: string,
 }
@@ -126,6 +136,7 @@ export default class FeatureValuesManager {
 
     this.watchFeatureSelectors();
     this.watchDeleteButtons();
+    this.watchEditButtons();
     this.watchAddButton();
 
     // Init select2
@@ -301,6 +312,140 @@ export default class FeatureValuesManager {
     });
   }
 
+  private watchEditButtons(): void {
+    $(this.$collectionRowsContainer).on('click', this.map.editFeatureValue, (event) => {
+      const $editButton = $(event.currentTarget);
+      const $featureValueRow = $editButton.closest(this.map.featureValueRow);
+      const featureId = Number($featureValueRow.attr('feature-id'));
+
+      // Disabled while the row is being edited, so the selector is only built once
+      $editButton.prop('disabled', true);
+      this.getFeatureValues(featureId).then(
+        (featureValuesData: FeatureValue[]) => this.renderFeatureValueEditor($featureValueRow, featureValuesData),
+        () => $editButton.prop('disabled', false),
+      );
+    });
+  }
+
+  /**
+   * Replace the value preview of an existing row by a selector of the custom value option and the
+   * predefined values, the current one included, so the merchant can change the value of the row
+   * without deleting it.
+   */
+  private renderFeatureValueEditor($featureValueRow: JQuery, featureValuesData: FeatureValue[]): void {
+    const $preview = $(this.map.featureValuePreview, $featureValueRow);
+    const $editButton = $(this.map.editFeatureValue, $featureValueRow);
+    const currentFeatureValueId = Number($(this.map.featureValueIdInput, $featureValueRow).val());
+    const selectedFeatureValueIds = this.getFeatureValueIds();
+
+    const $editSelector = $('<select class="form-control"></select>');
+    $editSelector.append(
+      $('<option></option>').attr('value', -1).text(this.$featureValueSelector.data('customValueLabel')),
+    );
+    featureValuesData.forEach((featureValue: FeatureValue) => {
+      if (featureValue.id !== 0
+        && (featureValue.id === currentFeatureValueId || !selectedFeatureValueIds.includes(featureValue.id))) {
+        $editSelector.append($('<option></option>').attr('value', featureValue.id).text(featureValue.value));
+      }
+    });
+    $editSelector.val(this.isCustomRow($featureValueRow) ? -1 : currentFeatureValueId);
+
+    $preview.addClass('d-none').after($editSelector);
+    $editSelector.select2({width: '100%'});
+
+    $editSelector.on('change', () => {
+      const featureValueId = <string> $editSelector.val();
+
+      if (featureValueId === '-1') {
+        this.setCustomValue($featureValueRow);
+      } else {
+        this.setPredefinedValue($featureValueRow, featureValueId, $('option:selected', $editSelector).text());
+      }
+      this.syncFeatureValueChoices(Number($featureValueRow.attr('feature-id')));
+      this.eventEmitter.emit(ProductEventMap.updateSubmitButtonState);
+      this.notifyChange();
+    });
+    $editSelector.on('select2:close', () => {
+      // Deferred so select2 finishes its own close handling before being destroyed
+      window.setTimeout(() => {
+        $editSelector.select2('destroy');
+        $editSelector.remove();
+        $editButton.prop('disabled', false);
+
+        if (this.isCustomRow($featureValueRow)) {
+          $(this.map.customValuesContainer, $featureValueRow).find('.js-locale-input:not(.d-none) input').trigger('focus');
+        } else {
+          $preview.removeClass('d-none');
+        }
+      });
+    });
+    $editSelector.select2('open');
+  }
+
+  private isCustomRow($featureValueRow: JQuery): boolean {
+    return $(this.map.isCustomInput, $featureValueRow).val() === '1';
+  }
+
+  /**
+   * Keep the current texts of a custom row, so switching it to a predefined value then back to
+   * custom before saving does not lose them.
+   */
+  private storeCustomValue($featureValueRow: JQuery): void {
+    const storedCustomValue: StoredCustomValue = {
+      featureValueId: <string> $(this.map.featureValueIdInput, $featureValueRow).val(),
+      featureValueName: <string> $(this.map.featureValueNameInput, $featureValueRow).val(),
+      customValues: $(this.map.customValuesContainer, $featureValueRow)
+        .find('.js-locale-input input')
+        .map((index: number, input: HTMLElement) => (<HTMLInputElement> input).value)
+        .get(),
+    };
+    $featureValueRow.data('storedCustomValue', storedCustomValue);
+  }
+
+  private setPredefinedValue($featureValueRow: JQuery, featureValueId: string, featureValueName: string): void {
+    if (this.isCustomRow($featureValueRow)) {
+      this.storeCustomValue($featureValueRow);
+    }
+    $(this.map.featureValueIdInput, $featureValueRow).val(featureValueId);
+    $(this.map.featureValueNameInput, $featureValueRow).val(featureValueName);
+    $(this.map.featureValueNamePreview, $featureValueRow).text(featureValueName);
+    $(this.map.isCustomInput, $featureValueRow).val(0);
+    $(this.map.customValuesContainer, $featureValueRow).addClass('d-none');
+  }
+
+  /**
+   * Turn the row into a custom one. A row that was custom before gets its value back; a predefined
+   * one is prefilled with the current value text in every language (only the displayed one is
+   * known here, and the default language is required) and its id is cleared, so that saving
+   * creates a new custom value instead of rewriting the shared predefined one, which other products
+   * use.
+   */
+  private setCustomValue($featureValueRow: JQuery): void {
+    if (this.isCustomRow($featureValueRow)) {
+      return;
+    }
+    const storedCustomValue: StoredCustomValue | undefined = $featureValueRow.data('storedCustomValue');
+    const $customValuesContainer = $(this.map.customValuesContainer, $featureValueRow);
+    const $customValueInputs = $customValuesContainer.find('.js-locale-input input');
+
+    if (storedCustomValue) {
+      $(this.map.featureValueIdInput, $featureValueRow).val(storedCustomValue.featureValueId);
+      $(this.map.featureValueNameInput, $featureValueRow).val(storedCustomValue.featureValueName);
+      $(this.map.featureValueNamePreview, $featureValueRow).text(storedCustomValue.featureValueName);
+      $customValueInputs.each((index: number, input: HTMLElement) => {
+        $(input).val(storedCustomValue.customValues[index] ?? '');
+      });
+    } else {
+      const predefinedValueName = <string> $(this.map.featureValueNameInput, $featureValueRow).val();
+      $(this.map.featureValueIdInput, $featureValueRow).val('');
+      $(this.map.featureValueNameInput, $featureValueRow).val('');
+      $(this.map.featureValueNamePreview, $featureValueRow).text('');
+      $customValueInputs.val(predefinedValueName);
+    }
+    $(this.map.isCustomInput, $featureValueRow).val(1);
+    $customValuesContainer.removeClass('d-none').show();
+  }
+
   private watchFeatureSelectors(): void {
     this.$featureSelector.on('change', () => {
       this.$addFeatureValueButton.prop('disabled', true);
@@ -347,14 +492,60 @@ export default class FeatureValuesManager {
       this.$featureValueLoader.removeClass('d-none');
       $featureSelect2.addClass('d-none');
 
+      const hideLoader = (): void => {
+        this.$featureValueLoader.addClass('d-none');
+        $featureSelect2.removeClass('d-none');
+      };
+      this.getFeatureValues(featureId).then(
+        (featureValuesData: FeatureValue[]) => {
+          this.doRenderFeatureValueChoices(featureValuesData);
+          hideLoader();
+        },
+        hideLoader,
+      );
+    }
+  }
+
+  /**
+   * Rebuild the predefined choices of the add control when it shows the given feature, so a value
+   * just picked in a row is not offered twice and a released one is offered again. The pending
+   * choice is kept when still available.
+   */
+  private syncFeatureValueChoices(featureId: number): void {
+    if (Number(this.$featureSelector.val()) !== featureId || !this.featureValues[featureId]) {
+      return;
+    }
+    const pendingFeatureValueId = <string> this.$featureValueSelector.val();
+    const selectedFeatureValueIds = this.getFeatureValueIds();
+
+    $('option', this.$featureValueSelector).filter((index: number, option: HTMLElement) => (
+      Number((<HTMLOptionElement> option).value) > 0
+    )).remove();
+    this.featureValues[featureId].forEach((featureValue: FeatureValue) => {
+      if (featureValue.id !== 0 && !selectedFeatureValueIds.includes(featureValue.id)) {
+        this.addFeatureValue(featureValue.value, featureValue.id);
+      }
+    });
+
+    const isPendingAvailable = $(`option[value="${pendingFeatureValueId}"]`, this.$featureValueSelector).length > 0;
+    this.$featureValueSelector.val(isPendingAvailable ? pendingFeatureValueId : 0).trigger('change');
+  }
+
+  /**
+   * Predefined values of a feature, fetched once per feature then served from the cache.
+   */
+  private getFeatureValues(featureId: number): Promise<FeatureValue[]> {
+    if (this.featureValues[featureId]) {
+      return Promise.resolve(this.featureValues[featureId]);
+    }
+
+    return new Promise((resolve, reject) => {
       $.get(this.router.generate('admin_feature_get_feature_values', {featureId}))
         .then((featureValuesData: FeatureValue[]) => {
           this.featureValues[featureId] = featureValuesData;
-          this.doRenderFeatureValueChoices(this.featureValues[featureId]);
-          this.$featureValueLoader.addClass('d-none');
-          $featureSelect2.removeClass('d-none');
-        });
-    }
+          resolve(featureValuesData);
+        }, reject);
+    });
   }
 
   private doRenderFeatureValueChoices(featureValuesData: FeatureValue[]): void {
