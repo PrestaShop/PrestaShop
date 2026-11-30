@@ -14,11 +14,8 @@ use Symfony\Contracts\Translation\TranslatorInterface as SymfonyTranslatorInterf
 /**
  * Interface for PrestaShop translators.
  *
- * The core fetches its translator from the container by this interface and the debug environment
- * decorates it, so the concrete class differs between environments. Everything the core actually
- * calls on a translator therefore has to be declared here: setting the locale and reading the
- * catalogue are part of that, and both come from Symfony's own contracts, which every translator
- * built on the framework already satisfies.
+ * The container decorates the translator in debug mode, so the core relies on this interface and not on
+ * a concrete class.
  */
 interface TranslatorInterface extends SymfonyTranslatorInterface, LocaleAwareInterface, TranslatorBagInterface
 {

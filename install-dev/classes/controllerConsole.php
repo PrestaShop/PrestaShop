@@ -55,7 +55,7 @@ abstract class InstallControllerConsole
     public $datas;
 
     /**
-     * @var TranslatorInterface
+     * @var TranslatorInterface|null
      */
     public $translator;
 
