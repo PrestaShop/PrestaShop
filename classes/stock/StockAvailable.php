@@ -423,9 +423,14 @@ class StockAvailableCore extends ObjectModel
                 $stock_available->id_shop = 0;
                 $stock_available->id_shop_group = (int) $shop_group->id;
             } else {
-                // Avoid (int) null => 0 which creates orphan stock_available rows
+                // Non-shared stock needs a concrete shop. In a group context,
+                // getContextShopID() is null; casting it would create orphan rows
+                // (id_shop = 0 AND id_shop_group = 0).
                 if ($id_shop === null) {
-                    $id_shop = (int) Shop::getContextShopID();
+                    $id_shop = Shop::getContextShopID();
+                    if ($id_shop === null) {
+                        return false;
+                    }
                 }
                 $stock_available->id_shop = (int) $id_shop;
                 $stock_available->id_shop_group = 0;
