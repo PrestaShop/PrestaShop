@@ -1036,15 +1036,9 @@ class ToolsCore
                 foreach ($files as $file) {
                     if ($file != '.' && $file != '..' && $file != '.svn') {
                         if (is_dir($dirname . $file)) {
-                            // WHY: the result used to be discarded, so a subdirectory that could not be
-                            // emptied still counted as a success for the whole tree.
                             $deletedEverything = Tools::deleteDirectory($dirname . $file) && $deletedEverything;
                         } else {
-                            // WHY: no file_exists() first. It cannot make this safe - the file can go away,
-                            // or become locked, between the check and the call - and unlink() reports the
-                            // same condition anyway. The diagnostic is silenced because a file another
-                            // process still holds is an expected outcome when clearing a cache, and the
-                            // caller is told through the return value instead of through a PHP warning.
+                            // WHY: silenced because a file held by another process is expected here, and the return value reports it.
                             $deletedEverything = @unlink($dirname . $file) && $deletedEverything;
                         }
                     }
@@ -1075,9 +1069,7 @@ class ToolsCore
             $exclude_files = [$exclude_files];
         }
 
-        // WHY: is_file() already implies the file exists, and unlink() reports a file that disappeared
-        // or is locked on its own. Silenced for the same reason as deleteDirectory(): the caller reads
-        // the return value.
+        // WHY: silenced for the same reason as in deleteDirectory().
         if (is_file($file) && array_search(basename($file), $exclude_files) === false) {
             return @unlink($file);
         }
