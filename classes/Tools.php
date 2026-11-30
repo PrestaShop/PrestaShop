@@ -4141,9 +4141,64 @@ exit;
                         'src' => 'URI',
                         'type' => 'Text',
                     ]);
+                    $def->addElement('audio', 'Block', 'Optional: (source, Flow) | (Flow, source) | Flow', 'Common', [
+                        'src' => 'URI',
+                        'type' => 'Text',
+                        'preload' => 'Enum#auto,metadata,none',
+                        'controls' => 'Bool',
+                        'autoplay' => 'Bool',
+                        'loop' => 'Bool',
+                        'muted' => 'Bool',
+                    ]);
+                    $def->addElement('picture', 'Block', 'Optional: (source, Flow) | (Flow, source) | Flow', 'Common');
+                    $def->addElement('track', 'Block', 'Empty', 'Common', [
+                        'src' => 'URI',
+                        'kind' => 'Enum#subtitles,captions,descriptions,chapters,metadata',
+                        'srclang' => 'Text',
+                        'label' => 'Text',
+                        'default' => 'Bool',
+                    ]);
+
+                    // HTML Purifier ships an XHTML 1.0 definition, so every HTML5 element is unknown to it and
+                    // its tags are dropped on save -- the content survives but the structure does not. These are
+                    // the sectioning, grouping and text-level elements, which carry no scripting or embedding
+                    // surface of their own: they are declared here rather than left to each merchant, because the
+                    // markup above already extends the same definition for the media elements.
+                    foreach (['section', 'article', 'aside', 'nav', 'header', 'footer', 'main', 'figure', 'figcaption'] as $sectioningElement) {
+                        $def->addElement($sectioningElement, 'Block', 'Flow', 'Common');
+                    }
+                    foreach (['mark', 'bdi'] as $textLevelElement) {
+                        $def->addElement($textLevelElement, 'Inline', 'Inline', 'Common');
+                    }
+                    $def->addElement('time', 'Inline', 'Inline', 'Common', ['datetime' => 'Text']);
+                    $def->addElement('data', 'Inline', 'Inline', 'Common', ['value' => 'Text']);
+                    $def->addElement('wbr', 'Inline', 'Empty', 'Common');
+                    $def->addElement('details', 'Block', 'Flow', 'Common', ['open' => 'Bool']);
+                    $def->addElement('summary', 'Block', 'Flow', 'Common');
+
                     if ($allow_style) {
                         $def->addElement('style', 'Block', 'Flow', 'Common', ['type' => 'Text']);
                     }
+
+                    // The XHTML 1.0 definition has no ARIA attribute and no hreflang. Widget states (aria-expanded...)
+                    // are left out: they need a script to stay true, and purified content cannot carry one.
+                    // Definition objects, not type names: 'Text' is the shared instance that img's required alt
+                    // marks as required, so every img without the new attribute would be removed.
+                    $anonymousModule = $def->getAnonymousModule();
+                    $anonymousModule->attr_collections['Common'] = array_merge(
+                        $anonymousModule->attr_collections['Common'] ?? [],
+                        [
+                            'aria-current' => new HTMLPurifier_AttrDef_Enum(['page', 'step', 'location', 'date', 'time', 'true', 'false']),
+                            'aria-describedby' => new HTMLPurifier_AttrDef_Text(),
+                            'aria-details' => new HTMLPurifier_AttrDef_Text(),
+                            'aria-hidden' => new HTMLPurifier_AttrDef_Enum(['true', 'false']),
+                            'aria-label' => new HTMLPurifier_AttrDef_Text(),
+                            'aria-labelledby' => new HTMLPurifier_AttrDef_Text(),
+                            'role' => new HTMLPurifier_AttrDef_Text(),
+                        ]
+                    );
+                    $def->addAttribute('a', 'hreflang', new HTMLPurifier_AttrDef_Lang());
+
                     Hook::exec('actionModifyHtmlPurifierConfig', [
                         'config' => &$config,
                     ]);
