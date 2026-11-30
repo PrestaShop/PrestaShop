@@ -57,12 +57,12 @@ class SpecificPriceType extends TranslatorAwareType
     private $combinationNameBuilder;
 
     /**
-     * @var ConfigurationInterface
+     * @var ConfigurationInterface|null
      */
     private $configuration;
 
     /**
-     * @var RouterInterface
+     * @var RouterInterface|null
      */
     private $router;
 
@@ -79,8 +79,8 @@ class SpecificPriceType extends TranslatorAwareType
         EventSubscriberInterface $specificPriceCombinationListener,
         CombinationNameBuilderInterface $combinationNameBuilder,
         int $contextLanguageId,
-        ConfigurationInterface $configuration,
-        RouterInterface $router
+        ?ConfigurationInterface $configuration = null,
+        ?RouterInterface $router = null
     ) {
         parent::__construct($translator, $locales);
         $this->productRepository = $productRepository;
@@ -186,21 +186,24 @@ class SpecificPriceType extends TranslatorAwareType
      *
      * @return array<string, int>
      */
+    private function getSelectedChoices(FormBuilderInterface $builder): array
+    {
+        $combinationIdValue = $builder->getData()['combination_id'] ?? NoCombinationId::NO_COMBINATION_ID;
+
+        return [
+            $this->getCombinationName($combinationIdValue) => $combinationIdValue,
+        ];
+    }
+
     /**
      * Warns that picking a combination here has no effect while quantity discounts are
      * computed per product.
-     *
-     * With "Quantity discounts based on" set to Products, SpecificPrice sums the quantities of
-     * every combination of the product, so a specific price entered for one combination starts
-     * applying as soon as the total reaches the threshold - which is not what choosing a single
-     * combination in this dropdown looks like it does. The setting is the thing to change, so
-     * the message links to it.
      *
      * @return string|null null when discounts already work per combination and there is nothing to warn about
      */
     private function getCombinationHelp(): ?string
     {
-        if ((bool) $this->configuration->get('PS_QTY_DISCOUNT_ON_COMBINATION')) {
+        if (null === $this->configuration || null === $this->router || (bool) $this->configuration->get('PS_QTY_DISCOUNT_ON_COMBINATION')) {
             return null;
         }
 
@@ -212,15 +215,6 @@ class SpecificPriceType extends TranslatorAwareType
                 '[/1]' => '</a>',
             ]
         );
-    }
-
-    private function getSelectedChoices(FormBuilderInterface $builder): array
-    {
-        $combinationIdValue = $builder->getData()['combination_id'] ?? NoCombinationId::NO_COMBINATION_ID;
-
-        return [
-            $this->getCombinationName($combinationIdValue) => $combinationIdValue,
-        ];
     }
 
     /**
