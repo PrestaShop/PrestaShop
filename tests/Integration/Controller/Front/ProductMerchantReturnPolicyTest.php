@@ -9,7 +9,10 @@ declare(strict_types=1);
 namespace Tests\Integration\Controller\Front;
 
 use Configuration;
+use Context;
 use ProductController;
+use ProductControllerCore;
+use ReflectionMethod;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
@@ -21,18 +24,22 @@ class ProductMerchantReturnPolicyTest extends KernelTestCase
 {
     private string $originalOrderReturn;
     private string $originalReturnDays;
+    private mixed $originalController;
 
     protected function setUp(): void
     {
         parent::setUp();
         self::bootKernel();
 
+        // The controller constructor registers itself in the context.
+        $this->originalController = Context::getContext()->controller;
         $this->originalOrderReturn = (string) Configuration::get('PS_ORDER_RETURN');
         $this->originalReturnDays = (string) Configuration::get('PS_ORDER_RETURN_NB_DAYS');
     }
 
     protected function tearDown(): void
     {
+        Context::getContext()->controller = $this->originalController;
         Configuration::updateValue('PS_ORDER_RETURN', $this->originalOrderReturn);
         Configuration::updateValue('PS_ORDER_RETURN_NB_DAYS', $this->originalReturnDays);
 
@@ -81,11 +88,8 @@ class ProductMerchantReturnPolicyTest extends KernelTestCase
      */
     private function buildPolicy(): ?array
     {
-        return (new class() extends ProductController {
-            public function buildMerchantReturnPolicy(): ?array
-            {
-                return $this->getMerchantReturnPolicyStructuredData();
-            }
-        })->buildMerchantReturnPolicy();
+        $method = new ReflectionMethod(ProductControllerCore::class, 'getMerchantReturnPolicyStructuredData');
+
+        return $method->invoke(new ProductController());
     }
 }

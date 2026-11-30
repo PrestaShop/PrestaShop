@@ -1642,15 +1642,12 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
     /**
      * Build the schema.org MerchantReturnPolicy of the current shop from its order return settings.
      *
-     * WHY nothing is published when returns are switched off: PS_ORDER_RETURN only governs the built-in
-     * merchandise return feature, so turning it off says the merchant does not process returns through
-     * the back office - not that returns are refused. Publishing MerchantReturnNotPermitted on that
-     * basis would state a policy the merchant never set, and would contradict the statutory withdrawal
-     * right that applies in the EU and elsewhere.
+     * PS_ORDER_RETURN only governs the built-in merchandise return feature, so a shop that switches it off
+     * publishes no policy rather than MerchantReturnNotPermitted.
      *
      * @return array<string, mixed>|null the policy, or null when the shop publishes none
      */
-    protected function getMerchantReturnPolicyStructuredData(): ?array
+    private function getMerchantReturnPolicyStructuredData(): ?array
     {
         $shopId = (int) $this->context->shop->id;
 
@@ -1658,9 +1655,7 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
             return null;
         }
 
-        // WHY this pair and this order: applicableCountry is where the goods are sold and returned to,
-        // so it is the shop's own address country. Shop::getAddress() resolves that exact question the
-        // same way, falling back to the localisation default when the shop address has no country set.
+        // WHY: applicableCountry is the shop's own address country, resolved as Shop::getAddress() does.
         $countryId = (int) Configuration::get('PS_SHOP_COUNTRY_ID', null, null, $shopId)
             ?: (int) Configuration::get('PS_COUNTRY_DEFAULT', null, null, $shopId);
 
@@ -1674,9 +1669,7 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
             'applicableCountry' => $country->iso_code,
         ];
 
-        // WHY the zero case is a different category: Order::getNumberOfDays() returns true as soon as
-        // PS_ORDER_RETURN_NB_DAYS is 0, so zero means "no time limit" here. Publishing it verbatim as
-        // merchantReturnDays would advertise the opposite - a window that closes on the delivery date.
+        // WHY: Order::getNumberOfDays() accepts any return when PS_ORDER_RETURN_NB_DAYS is 0, so zero means no time limit.
         $returnWindowInDays = (int) Configuration::get('PS_ORDER_RETURN_NB_DAYS', null, null, $shopId);
         if ($returnWindowInDays > 0) {
             $policy['returnPolicyCategory'] = 'https://schema.org/MerchantReturnFiniteReturnWindow';
