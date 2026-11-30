@@ -45,7 +45,7 @@ class HTMLTemplateShipmentDeliverySlipCore extends HTMLTemplate
         $this->order = $shipmentData['order'];
         $orderInvoiceCollection = $shipmentData['order_invoice_collection'];
 
-        // Get the first invoice for address information (fallback to order addresses if no invoice)
+        // Get the first invoice for its saved shop address
         $first = $orderInvoiceCollection->getFirst();
 
         if ($first && $first instanceof OrderInvoice) {
@@ -97,6 +97,11 @@ class HTMLTemplateShipmentDeliverySlipCore extends HTMLTemplate
      */
     public function getContent()
     {
+        // Use the order's shop address when the invoice has no saved address
+        $shopAddress = !empty($this->order_invoice->shop_address)
+            ? $this->order_invoice->shop_address
+            : OrderInvoice::getCurrentFormattedShopAddress((int) $this->order->id_shop);
+
         // Get delivery address from shipment's addressId
         $delivery_address = new Address($this->shipment->getAddressId());
         $formatted_delivery_address = AddressFormat::generateAddress($delivery_address, [], '<br />', ' ');
@@ -156,6 +161,7 @@ class HTMLTemplateShipmentDeliverySlipCore extends HTMLTemplate
             'products' => $products,
             'delivery_address' => $formatted_delivery_address,
             'invoice_address' => $formatted_invoice_address,
+            'delivery_slip_shop_address' => $shopAddress,
             'order_invoice' => $this->order_invoice,
             'shipment' => $this->shipment,
             'carrier' => $carrier,
