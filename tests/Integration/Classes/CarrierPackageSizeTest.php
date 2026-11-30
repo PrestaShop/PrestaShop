@@ -266,6 +266,7 @@ class CarrierPackageSizeTest extends KernelTestCase
 
         foreach ($db->executeS('SELECT id_carrier FROM ' . _DB_PREFIX_ . 'carrier WHERE name LIKE "PackageSizeCarrier-36319-%"') as $row) {
             $idCarrier = (int) $row['id_carrier'];
+            $db->execute('DELETE FROM ' . _DB_PREFIX_ . 'module_carrier WHERE id_reference = ' . $idCarrier);
             $db->execute('DELETE FROM ' . _DB_PREFIX_ . 'carrier_zone WHERE id_carrier = ' . $idCarrier);
             $db->execute('DELETE FROM ' . _DB_PREFIX_ . 'carrier_group WHERE id_carrier = ' . $idCarrier);
             $db->execute('DELETE FROM ' . _DB_PREFIX_ . 'delivery WHERE id_carrier = ' . $idCarrier);
