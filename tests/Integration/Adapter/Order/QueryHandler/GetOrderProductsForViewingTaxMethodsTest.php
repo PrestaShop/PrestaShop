@@ -16,6 +16,7 @@ use Order;
 use PrestaShop\PrestaShop\Core\Domain\Order\Query\GetOrderProductsForViewing;
 use PrestaShop\PrestaShop\Core\Domain\Order\QueryResult\OrderProductForViewing;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Tools;
 
 /**
  * The order view lists a single unit price per product, picked by the customer group's
@@ -108,6 +109,8 @@ class GetOrderProductsForViewingTaxMethodsTest extends KernelTestCase
         // Floor rounding parts company with the formatter's own rounding, which is what
         // makes the rounding of the counterpart observable at all.
         Configuration::updateValue('PS_PRICE_ROUND_MODE', PS_ROUND_DOWN);
+        // Tools::ps_round() memoises the mode for the whole process.
+        Tools::$round_mode = null;
     }
 
     protected function tearDown(): void
@@ -117,6 +120,7 @@ class GetOrderProductsForViewingTaxMethodsTest extends KernelTestCase
             $this->writeRoundType((int) $this->backup['roundType']);
             $this->writePriceDisplayMethod((int) $this->backup['priceDisplayMethod']);
             Configuration::updateValue('PS_PRICE_ROUND_MODE', (int) $this->backup['priceRoundMode']);
+            Tools::$round_mode = null;
             $this->backup = [];
         }
         foreach ($this->previousContext as $property => $value) {
