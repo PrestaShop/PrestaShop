@@ -22,7 +22,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  * price display method. These tests cover the counterpart value that carries the tax
  * method the order does not display.
  */
-class GetOrderProductsForViewingHandlerTest extends KernelTestCase
+class GetOrderProductsForViewingTaxMethodsTest extends KernelTestCase
 {
     /**
      * More decimals than any currency displays, so that "was it rounded" stays visible
@@ -46,6 +46,11 @@ class GetOrderProductsForViewingHandlerTest extends KernelTestCase
     private string $currencyIsoCode;
 
     /**
+     * @var array<string, mixed>
+     */
+    private array $previousContext = [];
+
+    /**
      * @var array<string, string>
      */
     private array $backup = [];
@@ -56,6 +61,9 @@ class GetOrderProductsForViewingHandlerTest extends KernelTestCase
         $container = self::getContainer();
         // The legacy objects this handler builds reach for the container through the context,
         // and Context::getComputingPrecision() reads a currency a CLI run has none of.
+        foreach (['container', 'currency'] as $property) {
+            $this->previousContext[$property] = Context::getContext()->{$property};
+        }
         Context::getContext()->container = $container;
         Context::getContext()->currency = Currency::getDefaultCurrency();
 
@@ -63,21 +71,16 @@ class GetOrderProductsForViewingHandlerTest extends KernelTestCase
         $this->connection = $container->get('doctrine.dbal.default_connection');
         $this->locale = $container->get('prestashop.core.localization.locale.context_locale');
 
-        // A taxed product is required: at a 0 tax rate both tax methods yield the same
-        // number and every assertion below would hold vacuously.
         $row = $this->connection->executeQuery(
             'SELECT od.id_order_detail, od.id_order, o.id_currency, c.id_default_group
                FROM ' . _DB_PREFIX_ . 'order_detail od
                INNER JOIN ' . _DB_PREFIX_ . 'orders o ON o.id_order = od.id_order
                INNER JOIN ' . _DB_PREFIX_ . 'customer c ON c.id_customer = o.id_customer
-              WHERE od.unit_price_tax_excl <> od.unit_price_tax_incl
               ORDER BY od.id_order_detail
               LIMIT 1'
         )->fetchAssociative();
 
-        if (!$row) {
-            self::markTestSkipped('The fixtures hold no taxed order detail to measure.');
-        }
+        $this->assertNotFalse($row, 'The fixtures must hold an order detail.');
 
         $this->orderDetailId = (int) $row['id_order_detail'];
         $this->orderId = (int) $row['id_order'];
@@ -115,6 +118,9 @@ class GetOrderProductsForViewingHandlerTest extends KernelTestCase
             $this->writePriceDisplayMethod((int) $this->backup['priceDisplayMethod']);
             Configuration::updateValue('PS_PRICE_ROUND_MODE', (int) $this->backup['priceRoundMode']);
             $this->backup = [];
+        }
+        foreach ($this->previousContext as $property => $value) {
+            Context::getContext()->{$property} = $value;
         }
 
         parent::tearDown();
