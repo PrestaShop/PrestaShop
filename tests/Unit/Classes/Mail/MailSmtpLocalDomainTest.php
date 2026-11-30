@@ -54,7 +54,11 @@ class MailSmtpLocalDomainTest extends TestCase
         yield 'localhost is what we are getting away from' => [['localhost', 'shop.example.com'], 'shop.example.com'];
         yield 'a single label name is skipped' => [['web01', 'shop.example.com'], 'shop.example.com'];
         yield 'a loopback address too' => [['127.0.0.1', '[::1]', 'shop.example.com'], 'shop.example.com'];
+        yield 'a loopback address with a port too' => [['127.0.0.1:8080', '[::1]:8080', 'shop.example.com'], 'shop.example.com'];
+        yield 'a reserved address with a port too' => [['0.0.0.0:80', '169.254.1.1:80', 'shop.example.com'], 'shop.example.com'];
         yield 'a public address is fine' => [['93.184.216.34'], '93.184.216.34'];
+        yield 'a public address with a port' => [['93.184.216.34:8080'], '93.184.216.34'];
+        yield 'a bracketed IPv6 address with a port' => [['[2a01:4f8::1]:8080'], '2a01:4f8::1'];
         yield 'an IPv6 address keeps its colons' => [['2a01:4f8::1'], '2a01:4f8::1'];
         yield 'not a host name' => [['bad host/name', 'shop.example.com'], 'shop.example.com'];
         yield 'the machine host name as last resort' => [[null, '', 'web01.example.net'], 'web01.example.net'];

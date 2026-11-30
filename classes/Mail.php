@@ -1134,7 +1134,14 @@ class MailCore extends ObjectModel
                 continue;
             }
 
-            $candidate = strtolower(trim($candidate, " \t\n\r\0\x0B[]"));
+            $candidate = strtolower(trim($candidate));
+
+            // The shop domain may carry a port: shop.example.com:8080, 127.0.0.1:8080, [::1]:8080
+            if (1 === preg_match('/^\[(.+)\](?::\d+)?$/', $candidate, $matches)) {
+                $candidate = $matches[1];
+            } elseif (1 === substr_count($candidate, ':')) {
+                $candidate = preg_replace('/:\d+$/', '', $candidate);
+            }
 
             if (filter_var($candidate, FILTER_VALIDATE_IP)) {
                 if (filter_var($candidate, FILTER_VALIDATE_IP, FILTER_FLAG_NO_RES_RANGE)) {
@@ -1143,9 +1150,6 @@ class MailCore extends ObjectModel
 
                 continue;
             }
-
-            // The shop domain may carry a port
-            $candidate = preg_replace('/:\d+$/', '', $candidate);
 
             // Servers checking the greeting expect a fully qualified name, not "localhost" or "web01"
             if (str_contains($candidate, '.') && filter_var($candidate, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) {
