@@ -46,6 +46,24 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @When I mark order :orderReference as shipped with Tracking number :trackingNumber and Carrier :carrier without sending an in-transit email
+     */
+    public function markOrderAsShipped(string $orderReference, string $trackingNumber, string $carrierReference): void
+    {
+        // Submit the current order carrier and the requested shipping details.
+        $orderId = SharedStorage::getStorage()->get($orderReference);
+        $order = new Order($orderId);
+        $this->getCommandBus()->handle(new UpdateOrderShippingDetailsCommand(
+            $orderId,
+            $order->getIdOrderCarrier(),
+            SharedStorage::getStorage()->get($carrierReference),
+            $trackingNumber,
+            true,
+            false,
+        ));
+    }
+
+    /**
      * @Then order :orderReference has Carrier :carrier
      *
      * @param string $orderReference

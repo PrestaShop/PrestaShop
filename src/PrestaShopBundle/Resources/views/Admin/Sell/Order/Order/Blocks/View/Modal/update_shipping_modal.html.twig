@@ -40,6 +40,20 @@
             {{ form_widget(updateOrderShippingForm.new_carrier_id) }}
           </div>
 
+          <div class="form-group">
+            {{ form_widget(updateOrderShippingForm.set_shipped_state, {
+              label: 'Mark order as shipped'|trans({}, 'Admin.Orderscustomers.Feature'),
+              translation_domain: false,
+            }) }}
+          </div>
+
+          <div class="form-group">
+            {{ form_widget(updateOrderShippingForm.send_in_transit_email, {
+              label: 'Send an in-transit email to the customer'|trans({}, 'Admin.Orderscustomers.Feature'),
+              translation_domain: false,
+            }) }}
+          </div>
+
           <div class="d-none">
             {{ form_rest(updateOrderShippingForm) }}
           </div>

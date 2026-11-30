@@ -565,6 +565,7 @@ class OrderController extends PrestaShopAdminController
 
         $updateOrderShippingForm = $this->createForm(UpdateOrderShippingType::class, [
             'new_carrier_id' => $orderForViewing->getCarrierId(),
+            'send_in_transit_email' => true,
         ], [
             'order_id' => $orderId,
         ]);
@@ -1340,7 +1341,9 @@ class OrderController extends PrestaShopAdminController
                         $orderId,
                         (int) $data['current_order_carrier_id'],
                         (int) $data['new_carrier_id'],
-                        $data['tracking_number']
+                        $data['tracking_number'],
+                        $data['set_shipped_state'],
+                        $data['send_in_transit_email'],
                     )
                 );
 
@@ -1354,6 +1357,8 @@ class OrderController extends PrestaShopAdminController
                         'Admin.Orderscustomers.Notification'
                     )
                 );
+            } catch (ChangeOrderStatusException $e) {
+                $this->handleChangeOrderStatusException($e);
             } catch (Exception $e) {
                 $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
             }
