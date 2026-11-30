@@ -17,11 +17,7 @@ use Symfony\UX\TwigComponent\Attribute\AsTwigComponent;
 #[AsTwigComponent(template: '@PrestaShop/Admin/Component/Layout/employee_dropdown.html.twig')]
 class EmployeeDropdown
 {
-    /**
-     * Protected on purpose: a public property is exposed to the component template under its own
-     * name, and a template reading it directly gets this null instead of going through the getter
-     * that dispatches the hook. That is exactly how displayBackOfficeEmployeeMenu stopped firing.
-     */
+    // WHY: a public property would be read by the template instead of the getter that dispatches the hook.
     protected ?ActionsBarButtonsCollection $displayBackOfficeEmployeeMenu = null;
 
     public function __construct(
@@ -35,7 +31,7 @@ class EmployeeDropdown
         return $this->employeeContext->getEmployee();
     }
 
-    public function getDisplayBackOfficeEmployeeMenu(): ActionsBarButtonsCollection
+    public function getDisplayBackOfficeEmployeeMenu()
     {
         if ($this->displayBackOfficeEmployeeMenu === null) {
             $menuLinksCollections = new ActionsBarButtonsCollection();
