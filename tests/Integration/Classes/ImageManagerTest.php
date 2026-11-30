@@ -64,6 +64,43 @@ class ImageManagerTest extends TestCase
         $this->assertTrue(ImageManager::resize($this->createSource(400, 300), $this->dir . 'valid.jpg', 100, 100));
     }
 
+    public function testKeptSourceIsGivenUpWhenTheNextThumbnailDoesNotFitInMemory(): void
+    {
+        $source = $this->createSource(2000, 2000);
+        $this->assertTrue(ImageManager::resize($source, $this->dir . 'small.jpg', 100, 100));
+
+        $memoryLimit = ini_get('memory_limit');
+        ini_set('memory_limit', (string) (memory_get_usage() + 4 * 1048576));
+        try {
+            $error = 0;
+            $resized = ImageManager::resize($source, $this->dir . 'large.jpg', 1500, 1500, 'jpg', false, $error);
+        } finally {
+            ini_set('memory_limit', $memoryLimit);
+        }
+
+        $this->assertFalse($resized);
+        $this->assertSame(ImageManager::ERROR_MEMORY_LIMIT, $error);
+        $this->assertTrue(ImageManager::resize($source, $this->dir . 'large.jpg', 1500, 1500));
+    }
+
+    public function testThumbnailOfAnotherSizeIsFreedBeforeTheNextOneIsAllocated(): void
+    {
+        $source = $this->createSource(2000, 2000);
+        $this->assertTrue(ImageManager::resize($source, $this->dir . 'first.jpg', 1200, 1200));
+        $kept = memory_get_usage();
+
+        $memoryLimit = ini_get('memory_limit');
+        // The 1100px thumbnail (4.8 MB) only fits once the 1200px one (5.8 MB) is freed
+        ini_set('memory_limit', (string) ($kept + 2 * 1048576));
+        try {
+            $resized = ImageManager::resize($source, $this->dir . 'second.jpg', 1100, 1100);
+        } finally {
+            ini_set('memory_limit', $memoryLimit);
+        }
+
+        $this->assertTrue($resized);
+    }
+
     /**
      * @dataProvider sourceFormatProvider
      */
