@@ -621,12 +621,7 @@ class HookCore extends ObjectModel
             ]);
 
             // Get hook id
-            // WHY: aliases are resolved here too. Ignoring them made an alias look like a hook nobody
-            // had declared, so the branch below created a second hook row carrying the alias as its
-            // name and registered the module against that. Everything that reads the registration
-            // resolves the alias to its canonical hook instead, and so never found the module again.
-            // Calling the listener is unaffected: callHookOn() tries the canonical method name and
-            // then every alias of it, so a module that only implements the aliased name still runs.
+            // WHY: the readers of a registration resolve aliases, so it has to be attached to the canonical hook.
             $id_hook = Hook::getIdByName($hook_name);
 
             // If hook does not exist, we create it
@@ -739,9 +734,7 @@ class HookCore extends ObjectModel
             }
         } else {
             // If we received hook name as a string, we try to find it's ID
-            // WHY: resolved the same way registerHook() resolves it. If one of the two honoured
-            // aliases and the other did not, a module could register under a name it could never
-            // unregister under, and the row would outlive the module that owns it.
+            // WHY: resolved as in registerHook(), so a registration made under an alias can be undone under it.
             $hook_id = Hook::getIdByName($hook_identifier);
             $hook_name = $hook_identifier;
         }
