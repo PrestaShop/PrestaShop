@@ -185,10 +185,11 @@ class EmployeeSessionSubscriber implements EventSubscriberInterface
 
         /** @var Employee $employee */
         $employee = $this->security->getUser();
+
         // Check that session is still persisted and matches the initial saved token
-        $sessionToken = $this->employeeSessionRepository->getSessionToken($employeeSession->getId(), $employee->getId());
-        if ($sessionToken === false || $sessionToken !== $employeeSession->getToken()) {
-            $this->logger->debug(sprintf('Employee lo longer has this session token: %d:%s', $employeeSession->getId(), $employeeSession->getToken()));
+        $storedToken = $this->employeeSessionRepository->getSessionToken($employeeSession->getId(), $employee->getId());
+        if ($storedToken !== $employeeSession->getToken()) {
+            $this->logger->debug(sprintf('Employee no longer has this session token: %d:%s', $employeeSession->getId(), $employeeSession->getToken()));
             $this->logoutAndStopEvent($event);
 
             return;
