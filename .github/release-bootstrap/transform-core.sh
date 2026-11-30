@@ -21,7 +21,7 @@ for f in cron_js_routing.yml cron_nightly_build.yml; do
 EOF
   insert_block_after_entry "${WF}/${f}" "- BRANCH: develop" 1 "BRANCH: ${NEW}" <<EOF
           - BRANCH: ${NEW}
-            node: 20
+            node: 26
 EOF
 done
 
@@ -31,13 +31,13 @@ insert_block_after "${WF}/cron_php_update_modules.yml" "- develop" "- ${NEW}" <<
 EOF
 
 # 4) Create the per-version nightly caller files from the template.
-#    PHP 8.2 / Node 20 inherited from develop (9.1.x used PHP 8.1).
+#    PHP 8.2 / Node 26 inherited from develop (9.1.x used PHP 8.1).
 #    nightly_tests_follow_up.yml derives <branch>/<db> from these file names.
 #    (cron_nightly_tests_reusable.yml itself needs no change: it resolves the
 #    campaigns from the branch's tests/UI/package.json.)
 tmpl="${SCRIPT_DIR}/templates/cron_nightly_tests_DB.yml.tmpl"
 PHP_VERSION="8.2"
-NODE_VERSION="20"
+NODE_VERSION="26"
 for db in mysql mariadb; do
   out="${WF}/cron_nightly_tests_${NEW}_${db}.yml"
   if [ ! -f "${out}" ]; then

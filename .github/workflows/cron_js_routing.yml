@@ -22,9 +22,9 @@ jobs:
           - 8.2.x
         include:
           - BRANCH: develop
-            node: 20
+            node: 26
           - BRANCH: 9.2.x
-            node: 20
+            node: 26
           - BRANCH: 8.2.x
             node: 16
 

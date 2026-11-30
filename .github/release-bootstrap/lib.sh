@@ -98,7 +98,7 @@ insert_block_before() {
 # insert_block_after_entry FILE ANCHOR_LITERAL TRAILING GUARD   (block from stdin)
 #   Insert the block immediately AFTER a multi-line entry: the first line
 #   containing ANCHOR_LITERAL plus its next TRAILING lines (e.g. a "- BRANCH:
-#   develop" / "node: 20" pair → TRAILING=1). Lets us anchor on the stable
+#   develop" / "node: 26" pair → TRAILING=1). Lets us anchor on the stable
 #   develop entry and drop the new entry right after it. No-op when GUARD is
 #   present; fails loudly if the anchor is not found.
 insert_block_after_entry() {
