@@ -8,13 +8,18 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Classes;
 
+use GdImage;
 use ImageManager;
+use ImageManagerCore;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ValueObject\ImageFitment;
+use ReflectionProperty;
 use Symfony\Component\Filesystem\Filesystem;
 
 class ImageManagerTest extends TestCase
 {
+    private const MEGABYTE = 1048576;
+
     private string $dir;
 
     protected function setUp(): void
@@ -62,6 +67,70 @@ class ImageManagerTest extends TestCase
 
         $this->assertFalse(@ImageManager::resize($corrupted, $this->dir . 'corrupted.jpg', 100, 100));
         $this->assertTrue(ImageManager::resize($this->createSource(400, 300), $this->dir . 'valid.jpg', 100, 100));
+    }
+
+    public function testKeptSourceIsGivenUpWhenTheNextThumbnailDoesNotFitInMemory(): void
+    {
+        // Big enough for its decoding estimate to exceed the memory left, whatever the heap fragmentation
+        $side = (int) ceil(sqrt(($this->getUnusedHeap() + 8 * self::MEGABYTE) / 1.4));
+        $source = $this->createSource($side, $side);
+        $this->assertTrue(ImageManager::resize($source, $this->dir . 'small.jpg', 100, 100));
+
+        $memoryLimit = ini_get('memory_limit');
+        $available = $this->limitMemory();
+        try {
+            if ($side * $side * 1.4 <= $available + 2 * self::MEGABYTE) {
+                $this->markTestSkipped('The heap is too fragmented to run out of memory reliably.');
+            }
+            $tooLarge = (int) ceil(sqrt(($available + self::MEGABYTE) / 4));
+            $error = 0;
+            $resized = ImageManager::resize($source, $this->dir . 'large.jpg', $tooLarge, $tooLarge, 'jpg', false, $error);
+        } finally {
+            ini_set('memory_limit', $memoryLimit);
+        }
+
+        $this->assertFalse($resized);
+        $this->assertSame(ImageManager::ERROR_MEMORY_LIMIT, $error);
+        $this->assertTrue(ImageManager::resize($source, $this->dir . 'large.jpg', $tooLarge, $tooLarge));
+    }
+
+    public function testThumbnailOfAnotherSizeIsFreedBeforeTheNextOneIsAllocated(): void
+    {
+        $before = memory_get_usage();
+        $probe = imagecreatetruecolor(500, 500);
+        if (memory_get_usage() - $before < 500 * 500 * 2) {
+            $this->markTestSkipped('This GD build allocates its images outside of the PHP memory manager.');
+        }
+        unset($probe);
+
+        $unusedHeap = $this->getUnusedHeap();
+        $firstSide = (int) ceil(sqrt(($unusedHeap + 6 * self::MEGABYTE) / 4));
+        $first = $firstSide * $firstSide * 4;
+        $source = $this->createSource($firstSide + 800, $firstSide + 800);
+        $this->assertTrue(ImageManager::resize($source, $this->dir . 'first.jpg', $firstSide, $firstSide));
+        $decodedSource = $this->getDecodedSource();
+
+        $memoryLimit = ini_get('memory_limit');
+        $available = $this->limitMemory();
+        try {
+            if ($available >= $first - self::MEGABYTE) {
+                $this->markTestSkipped('The heap is too fragmented to run out of memory reliably.');
+            }
+            // Does not fit next to the first thumbnail, fits in the memory it frees
+            $secondSide = (int) sqrt((max($available, 0) + $first) / 8);
+            $resized = ImageManager::resize($source, $this->dir . 'second.jpg', $secondSide, $secondSide);
+        } finally {
+            ini_set('memory_limit', $memoryLimit);
+        }
+
+        $this->assertTrue($resized);
+        // Without the memory of the first thumbnail, the source is given up and decoded again
+        $this->assertSame($decodedSource, $this->getDecodedSource());
+    }
+
+    private function getDecodedSource(): GdImage
+    {
+        return (new ReflectionProperty(ImageManagerCore::class, 'decodedSource'))->getValue()[1][0];
     }
 
     /**
@@ -226,6 +295,31 @@ class ImageManagerTest extends TestCase
         imagepng($image, $path);
 
         return $path;
+    }
+
+    private function getUnusedHeap(): int
+    {
+        gc_mem_caches();
+        $unusedHeap = memory_get_usage(true) - memory_get_usage();
+        if ($unusedHeap > 16 * self::MEGABYTE) {
+            $this->markTestSkipped('The heap is too fragmented to run out of memory reliably.');
+        }
+
+        return $unusedHeap;
+    }
+
+    /**
+     * memory_limit cannot go below the heap size, which exceeds memory_get_usage() once the heap is fragmented.
+     *
+     * @return int Bytes ImageManager still accepts to allocate for a thumbnail
+     */
+    private function limitMemory(): int
+    {
+        gc_mem_caches();
+        $limit = memory_get_usage(true) + 2 * self::MEGABYTE;
+        ini_set('memory_limit', (string) $limit);
+
+        return $limit - self::MEGABYTE - 65536 - memory_get_usage();
     }
 
     private function createSource(int $width, int $height, string $format = 'jpg'): string

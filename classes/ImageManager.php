@@ -123,6 +123,17 @@ class ImageManagerCore
         return _PS_TMP_IMG_ . $cacheImage . $cacheParam;
     }
 
+    private static function hasMemoryForThumbnail(int $width, int $height): bool
+    {
+        $memoryLimit = (int) Tools::getMemoryLimit();
+        if ($memoryLimit === -1) {
+            return true;
+        }
+
+        // A truecolor GD image takes 4 bytes per pixel
+        return $width * $height * 4 + 65536 + memory_get_usage() <= $memoryLimit - 1048576;
+    }
+
     /**
      * Check if memory limit is too long or not.
      *
@@ -244,7 +255,33 @@ class ImageManagerCore
             $imageFitment
         );
 
+        $nextX = (int) (($destinationWidth - $nextWidth) / 2);
+        $nextY = (int) (($destinationHeight - $nextHeight) / 2);
+        $sharedKey = [$nextWidth, $nextHeight, $nextX, $nextY, $destinationWidth, $destinationHeight, $quality];
+        $transparentCanvas = in_array($destinationFileType, ['png', 'webp', 'avif']);
+        $sharedThumbnail = null;
+
         $sourceHash = hash_file('xxh128', $sourceFile);
+        if ($sourceHash === (self::$decodedSource[0] ?? null)) {
+            $previous = self::$decodedSource[2] ?? null;
+            // Formats of the same thumbnail size reuse the previous resampled pixels. Those were blended
+            // on the previous canvas background, so only an opaque source can switch background.
+            if ($previous !== null && $previous[0] === $sharedKey
+                && ($previous[2] === $transparentCanvas || $sourceFileType === IMAGETYPE_JPEG)) {
+                $sharedThumbnail = $previous[1];
+            }
+            // A thumbnail that cannot be reused is freed before the next one is allocated
+            unset($previous);
+            if ($sharedThumbnail === null) {
+                unset(self::$decodedSource[2]);
+            }
+            // Short on memory: give up the decoded source and resize as if nothing was kept
+            if (!self::hasMemoryForThumbnail($destinationWidth, $destinationHeight)) {
+                $sharedThumbnail = null;
+                self::$decodedSource = null;
+            }
+        }
+
         if ($sourceHash !== (self::$decodedSource[0] ?? null) && !ImageManager::checkImageMemoryLimit($sourceFile)) {
             $error = self::ERROR_MEMORY_LIMIT;
 
@@ -287,23 +324,15 @@ class ImageManagerCore
         $srcImage = self::$decodedSource[1][0];
 
         if ($destinationWidth >= $sourceWidth && $destinationHeight >= $sourceHeight) {
-            imagecopyresized($destImage, $srcImage, (int) (($destinationWidth - $nextWidth) / 2), (int) (($destinationHeight - $nextHeight) / 2), 0, 0, $nextWidth, $nextHeight, $sourceWidth, $sourceHeight);
+            imagecopyresized($destImage, $srcImage, $nextX, $nextY, 0, 0, $nextWidth, $nextHeight, $sourceWidth, $sourceHeight);
         } else {
-            $nextX = (int) (($destinationWidth - $nextWidth) / 2);
-            $nextY = (int) (($destinationHeight - $nextHeight) / 2);
-            $sharedKey = [$nextWidth, $nextHeight, $nextX, $nextY, $destinationWidth, $destinationHeight, $quality];
-            $transparentCanvas = in_array($destinationFileType, ['png', 'webp', 'avif']);
             $shareable = imageistruecolor($destImage);
-            $previous = self::$decodedSource[2] ?? null;
 
-            // Formats of the same thumbnail size reuse the previous resampled pixels. Those were blended
-            // on the previous canvas background, so only an opaque source can switch background.
-            if ($shareable && $previous !== null && $previous[0] === $sharedKey
-                && ($previous[2] === $transparentCanvas || $sourceFileType === IMAGETYPE_JPEG)) {
+            if ($shareable && $sharedThumbnail !== null) {
                 // Cropped fitments overflow the canvas, only its visible part holds resampled pixels
                 $visibleX = max(0, $nextX);
                 $visibleY = max(0, $nextY);
-                imagecopy($destImage, $previous[1], $visibleX, $visibleY, $visibleX, $visibleY, min($nextWidth, $destinationWidth - $visibleX), min($nextHeight, $destinationHeight - $visibleY));
+                imagecopy($destImage, $sharedThumbnail, $visibleX, $visibleY, $visibleX, $visibleY, min($nextWidth, $destinationWidth - $visibleX), min($nextHeight, $destinationHeight - $visibleY));
             } else {
                 ImageManager::imagecopyresampled($destImage, $srcImage, $nextX, $nextY, 0, 0, $nextWidth, $nextHeight, $sourceWidth, $sourceHeight, $quality);
                 self::$decodedSource[2] = $shareable ? [$sharedKey, $destImage, $transparentCanvas] : null;
@@ -753,7 +782,7 @@ class ImageManagerCore
 
             case 'avif':
                 $quality = ($psAvifQuality === false ? 80 : $psAvifQuality);
-                $success = imageavif($resource, $filename, (int) $quality,$psAvifSpeed === false ? -1 : (int) $psAvifSpeed);
+                $success = imageavif($resource, $filename, (int) $quality, $psAvifSpeed === false ? -1 : (int) $psAvifSpeed);
 
                 break;
 
