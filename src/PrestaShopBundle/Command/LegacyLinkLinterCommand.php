@@ -61,6 +61,8 @@ class LegacyLinkLinterCommand extends Command
         'admin_categories_get_ajax_categories',
         'admin_categories_delete_thumbnail_image',
         'admin_categories_get_categories_tree',
+        'admin_categories_products',
+        'admin_categories_products_filter',
         'admin_country_states',
         'admin_currencies_update_live_exchange_rates',
         'admin_customer_threads_filter',

@@ -243,9 +243,6 @@ class CategoryController extends PrestaShopAdminController
         FormHandlerInterface $categoryFormHandler,
         #[Autowire(service: 'prestashop.adapter.group.provider.default_groups_provider')]
         DefaultGroupsProviderInterface $defaultGroupsProvider,
-        CategoryProductFilters $categoryProductFilters,
-        #[Autowire(service: 'prestashop.core.grid.factory.category_product')]
-        GridFactoryInterface $categoryProductGridFactory,
     ): Response {
         try {
             /** @var EditableCategory $editableCategory */
@@ -294,7 +291,6 @@ class CategoryController extends PrestaShopAdminController
             '@PrestaShop/Admin/Sell/Catalog/Categories/edit.html.twig',
             [
                 'categoryId' => $categoryId,
-                'categoryProductGrid' => $this->presentGrid($categoryProductGridFactory->getGrid($categoryProductFilters)),
                 'help_link' => $this->generateSidebarLink($request->attributes->get('_legacy_controller')),
                 'enableSidebar' => true,
                 'contextLangId' => $this->getLanguageContext()->getId(),
@@ -308,8 +304,54 @@ class CategoryController extends PrestaShopAdminController
                     ],
                     'Admin.Navigation.Menu'
                 ),
+                'layoutHeaderToolbarBtn' => [
+                    'products' => [
+                        'href' => $this->generateUrl('admin_categories_products', ['categoryId' => $categoryId]),
+                        'desc' => $this->trans('Products', [], 'Admin.Global'),
+                        'icon' => 'list',
+                    ],
+                ],
             ]
         );
+    }
+
+    /**
+     * The products associated directly with a category, on a page of their own.
+     */
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_categories_index')]
+    public function productsAction(
+        int $categoryId,
+        Request $request,
+        CategoryProductFilters $categoryProductFilters,
+        #[Autowire(service: 'prestashop.core.grid.factory.category_product')]
+        GridFactoryInterface $categoryProductGridFactory,
+    ): Response {
+        try {
+            /** @var EditableCategory $editableCategory */
+            $editableCategory = $this->dispatchQuery(new GetCategoryForEditing($categoryId));
+        } catch (Exception $e) {
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+
+            return $this->redirectToRoute('admin_categories_index');
+        }
+
+        return $this->render('@PrestaShop/Admin/Sell/Catalog/Categories/products.html.twig', [
+            'enableSidebar' => true,
+            'layoutTitle' => $this->trans(
+                'Products of category %category_name%',
+                ['%category_name%' => $editableCategory->getName()[$this->getLanguageContext()->getId()]],
+                'Admin.Navigation.Menu'
+            ),
+            'categoryProductGrid' => $this->presentGrid($categoryProductGridFactory->getGrid($categoryProductFilters)),
+            'help_link' => $this->generateSidebarLink($request->attributes->get('_legacy_controller')),
+            'layoutHeaderToolbarBtn' => [
+                'edit' => [
+                    'href' => $this->generateUrl('admin_categories_edit', ['categoryId' => $categoryId]),
+                    'desc' => $this->trans('Edit', [], 'Admin.Actions'),
+                    'icon' => 'mode_edit',
+                ],
+            ],
+        ]);
     }
 
     /**

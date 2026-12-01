@@ -22,7 +22,7 @@ final class CategoryProductGridDefinitionFactory extends AbstractAssociatedProdu
 
     protected function getIndexRoute(): string
     {
-        return 'admin_categories_edit';
+        return 'admin_categories_products';
     }
 
     protected function getEntityIdRouteParam(): string

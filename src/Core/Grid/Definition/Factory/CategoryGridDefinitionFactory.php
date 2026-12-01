@@ -130,7 +130,7 @@ final class CategoryGridDefinitionFactory extends AbstractFilterableGridDefiniti
                     ->setName($this->trans('Products', [], 'Admin.Global'))
                     ->setOptions([
                         'field' => 'products_count',
-                        'route' => 'admin_categories_edit',
+                        'route' => 'admin_categories_products',
                         'route_param_name' => 'categoryId',
                         'route_param_field' => 'id_category',
                         'sortable' => false,
