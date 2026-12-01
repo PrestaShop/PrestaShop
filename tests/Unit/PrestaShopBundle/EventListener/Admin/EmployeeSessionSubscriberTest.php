@@ -8,7 +8,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\EventListener\Admin;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Mapping\ClassMetadata;
+use Doctrine\ORM\PersistentCollection;
+use Doctrine\ORM\UnitOfWork;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Constraint\Callback;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
@@ -29,6 +34,8 @@ use Psr\Log\LoggerInterface;
 use RuntimeException;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Event\RequestEvent;
+use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -459,17 +466,103 @@ class EmployeeSessionSubscriberTest extends TestCase
         $this->subscriber->createEmployeeSession($this->createAuthenticationTokenCreatedEvent());
     }
 
+    #[DataProvider('getSessionValidationCases')]
+    public function testSessionValidation(
+        bool $hasSession,
+        string|false|null $storedToken,
+        ?string $token,
+        bool $checkIp,
+        ?string $ip,
+        bool $valid,
+    ): void {
+        $employee = $this->createMock(Employee::class);
+        $employee->method('getId')->willReturn(self::EMPLOYEE_ID);
+        $employee->expects($this->never())->method('getSessions');
+        $employee->expects($this->never())->method('hasSession');
+
+        $session = new EmployeeSession();
+        $session->__unserialize(['id' => 123, 'token' => $token]);
+        $securityToken = $this->createMock(TokenInterface::class);
+        $securityToken->method('hasAttribute')->willReturnMap([
+            [TokenAttributes::EMPLOYEE_SESSION, $hasSession],
+            [TokenAttributes::IP_ADDRESS, $ip !== null],
+        ]);
+        $securityToken->method('getAttribute')->willReturnMap([
+            [TokenAttributes::EMPLOYEE_SESSION, $session],
+            [TokenAttributes::IP_ADDRESS, $ip],
+        ]);
+        $security = $this->createMock(Security::class);
+        $security->method('getUser')->willReturn($employee);
+        $security->method('getToken')->willReturn($securityToken);
+        $configuration = $this->createMock(ConfigurationInterface::class);
+        $configuration->method('get')->with('PS_COOKIE_CHECKIP')->willReturn($checkIp);
+
+        $this->employeeSessionRepository
+            ->expects($hasSession ? $this->once() : $this->never())
+            ->method('getSessionToken')
+            ->with(123, self::EMPLOYEE_ID)
+            ->willReturn($storedToken);
+
+        $subscriber = $this->getMockBuilder(EmployeeSessionSubscriber::class)
+            ->setConstructorArgs([
+                $this->createStub(EmployeeProvider::class),
+                $this->createStub(EmployeeRepository::class),
+                $this->createStub(EntityManagerInterface::class),
+                $security,
+                $this->logger,
+                $this->createStub(LegacyContext::class),
+                $this->createStub(CsrfTokenManagerInterface::class),
+                $this->createStub(RouterInterface::class),
+                $configuration,
+                $this->createStub(TranslatorInterface::class),
+                $this->createStub(EmployeeContextBuilder::class),
+                $this->shopConfiguration,
+                $this->employeeSessionRepository,
+                $this->customerSessionRepository,
+            ])
+            ->onlyMethods(['logoutAndStopEvent', 'updateLegacyCookie'])
+            ->getMock();
+
+        $request = Request::create('/admin/orders', 'GET', [], [], [], ['REMOTE_ADDR' => self::CLIENT_IP]);
+        $event = new RequestEvent($this->createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST);
+        $subscriber->expects($valid ? $this->never() : $this->once())->method('logoutAndStopEvent')->with($event);
+        $subscriber->expects($valid ? $this->once() : $this->never())->method('updateLegacyCookie')->with($request);
+
+        $subscriber->onKernelRequest($event);
+    }
+
+    public static function getSessionValidationCases(): iterable
+    {
+        yield 'valid session' => [true, 'abcdef', 'abcdef', false, null, true];
+        yield 'missing or deleted session' => [true, false, 'abcdef', false, null, false];
+        yield 'wrong token' => [true, 'abcdef', '123456', false, null, false];
+        yield 'case-sensitive token' => [true, 'abcdef', 'ABCDEF', false, null, false];
+        yield 'missing session attribute' => [false, false, 'abcdef', false, null, false];
+        yield 'matching IP' => [true, 'abcdef', 'abcdef', true, self::CLIENT_IP, true];
+        yield 'different IP' => [true, 'abcdef', 'abcdef', true, '192.0.2.2', false];
+        yield 'missing IP attribute' => [true, 'abcdef', 'abcdef', true, null, false];
+        yield 'IP check disabled' => [true, 'abcdef', 'abcdef', false, '192.0.2.2', true];
+        yield 'nullable stored token preserves strict comparison' => [true, null, null, false, null, true];
+        yield 'missing row cannot match null token' => [true, false, null, false, null, false];
+        yield 'null token does not match a string' => [true, null, 'abcdef', false, null, false];
+    }
+
     private function createSessionCleanupSubscriber(): EmployeeSessionSubscriber
     {
         $employee = $this->createMock(Employee::class);
         $employee
             ->method('getId')
             ->willReturn(42);
-        $employee
-            ->expects($this->once())
-            ->method('addSession')
-            ->with($this->isInstanceOf(EmployeeSession::class))
-            ->willReturnSelf();
+        $collectionEntityManager = $this->createMock(EntityManagerInterface::class);
+        $collectionEntityManager->method('getUnitOfWork')->willReturn($this->createStub(UnitOfWork::class));
+        $sessions = new PersistentCollection(
+            $collectionEntityManager,
+            new ClassMetadata(EmployeeSession::class),
+            new ArrayCollection(),
+        );
+        $sessions->setInitialized(false);
+        $employee->method('getSessions')->willReturn($sessions);
+        $employee->expects($this->never())->method('addSession');
 
         $employeeRepository = $this->createMock(EmployeeRepository::class);
         $employeeRepository
@@ -482,7 +575,13 @@ class EmployeeSessionSubscriberTest extends TestCase
         $entityManager
             ->expects($this->once())
             ->method('persist')
-            ->with($this->isInstanceOf(EmployeeSession::class));
+            ->with($this->callback(static function (EmployeeSession $session) use ($employee, $sessions): bool {
+                self::assertSame($employee, $session->getEmployee());
+                self::assertFalse($sessions->isInitialized());
+                self::assertTrue($sessions->unwrap()->contains($session));
+
+                return true;
+            }));
         $entityManager
             ->expects($this->once())
             ->method('flush');

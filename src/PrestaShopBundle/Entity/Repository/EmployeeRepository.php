@@ -36,11 +36,9 @@ class EmployeeRepository extends EntityRepository
         $qb
             ->leftJoin('e.profile', 'p')
             ->leftJoin('e.defaultLanguage', 'l')
-            ->leftJoin('e.sessions', 's')
             ->addSelect('e')
             ->addSelect('p')
             ->addSelect('l')
-            ->addSelect('s')
             ->where('e.email = :email')
             ->setParameter('email', $email)
         ;
