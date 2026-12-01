@@ -45,7 +45,7 @@ class HTMLTemplateShipmentDeliverySlipCore extends HTMLTemplate
         $this->order = $shipmentData['order'];
         $orderInvoiceCollection = $shipmentData['order_invoice_collection'];
 
-        // Get the first invoice for address information (fallback to order addresses if no invoice)
+        // Get the first invoice for its saved shop address
         $first = $orderInvoiceCollection->getFirst();
 
         if ($first && $first instanceof OrderInvoice) {
@@ -151,11 +151,15 @@ class HTMLTemplateShipmentDeliverySlipCore extends HTMLTemplate
         }
         unset($product);
 
+        // Assign the delivery slip data with the current address of the order's shop as a fallback
         $this->smarty->assign([
             'order' => $this->order,
             'products' => $products,
             'delivery_address' => $formatted_delivery_address,
             'invoice_address' => $formatted_invoice_address,
+            'shop_address' => !empty($this->order_invoice->shop_address)
+                ? $this->order_invoice->shop_address
+                : OrderInvoice::getCurrentFormattedShopAddress((int) $this->order->id_shop),
             'order_invoice' => $this->order_invoice,
             'shipment' => $this->shipment,
             'carrier' => $carrier,
