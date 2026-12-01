@@ -32,7 +32,7 @@ reviews:
   in_progress_fortune: false
   poem: false
   review_status: false
-  review_info: false
+  review_info: true
   enable_prompt_for_ai_agents: true
   path_filters:
     - "!vendor/**"
