@@ -102,7 +102,7 @@ final class AttachmentGridDefinitionFactory extends AbstractFilterableGridDefini
                     ->setName($this->trans('Products', [], 'Admin.Global'))
                     ->setOptions([
                         'field' => 'products',
-                        'route' => 'admin_attachments_edit',
+                        'route' => 'admin_attachments_products',
                         'route_param_name' => 'attachmentId',
                         'route_param_field' => 'id_attachment',
                     ])

@@ -30,7 +30,7 @@ final class AttachmentProductGridDefinitionFactory extends AbstractAssociatedPro
 
     protected function getIndexRoute(): string
     {
-        return 'admin_attachments_edit';
+        return 'admin_attachments_products';
     }
 
     protected function getEntityIdRouteParam(): string

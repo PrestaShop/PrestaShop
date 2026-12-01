@@ -125,10 +125,7 @@ class AttachmentController extends PrestaShopAdminController
         #[Autowire(service: 'prestashop.core.form.identifiable_object.builder.attachment_form_builder')]
         FormBuilderInterface $attachmentFormBuilder,
         #[Autowire(service: 'prestashop.core.form.identifiable_object.handler.attachment_form_handler')]
-        FormHandlerInterface $attachmentFormHandler,
-        AttachmentProductFilters $attachmentProductFilters,
-        #[Autowire(service: 'prestashop.core.grid.factory.attachment_product')]
-        GridFactoryInterface $attachmentProductGridFactory
+        FormHandlerInterface $attachmentFormHandler
     ): Response {
         try {
             /** @var EditableAttachment $attachmentInformation */
@@ -171,8 +168,55 @@ class AttachmentController extends PrestaShopAdminController
             ),
             'attachmentForm' => $attachmentForm->createView(),
             'attachmentId' => $attachmentId,
+            'help_link' => $this->generateSidebarLink($request->attributes->get('_legacy_controller')),
+            'layoutHeaderToolbarBtn' => [
+                'products' => [
+                    'href' => $this->generateUrl('admin_attachments_products', ['attachmentId' => $attachmentId]),
+                    'desc' => $this->trans('Products', [], 'Admin.Global'),
+                    'icon' => 'list',
+                ],
+            ],
+        ]);
+    }
+
+    /**
+     * The products a file is attached to, on a page of their own.
+     */
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_attachments_index')]
+    public function productsAction(
+        int $attachmentId,
+        Request $request,
+        AttachmentProductFilters $attachmentProductFilters,
+        #[Autowire(service: 'prestashop.core.grid.factory.attachment_product')]
+        GridFactoryInterface $attachmentProductGridFactory
+    ): Response {
+        try {
+            /** @var EditableAttachment $attachmentInformation */
+            $attachmentInformation = $this->dispatchQuery(new GetAttachmentForEditing($attachmentId));
+        } catch (Exception $e) {
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
+
+            return $this->redirectToRoute('admin_attachments_index');
+        }
+
+        $names = $attachmentInformation->getName();
+
+        return $this->render('@PrestaShop/Admin/Sell/Catalog/Attachment/products.html.twig', [
+            'enableSidebar' => true,
+            'layoutTitle' => $this->trans(
+                'Products of file %value%',
+                ['%value%' => reset($names)],
+                'Admin.Navigation.Menu'
+            ),
             'attachmentProductGrid' => $this->presentGrid($attachmentProductGridFactory->getGrid($attachmentProductFilters)),
             'help_link' => $this->generateSidebarLink($request->attributes->get('_legacy_controller')),
+            'layoutHeaderToolbarBtn' => [
+                'edit' => [
+                    'href' => $this->generateUrl('admin_attachments_edit', ['attachmentId' => $attachmentId]),
+                    'desc' => $this->trans('Edit', [], 'Admin.Actions'),
+                    'icon' => 'mode_edit',
+                ],
+            ],
         ]);
     }
 
@@ -235,15 +279,15 @@ class AttachmentController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_attachments_index');
     }
 
-    #[DemoRestricted(redirectRoute: 'admin_attachments_edit', redirectQueryParamsToKeep: ['attachmentId'])]
-    #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_attachments_edit', redirectQueryParamsToKeep: ['attachmentId'])]
+    #[DemoRestricted(redirectRoute: 'admin_attachments_products', redirectQueryParamsToKeep: ['attachmentId'])]
+    #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_attachments_products', redirectQueryParamsToKeep: ['attachmentId'])]
     public function removeProductAction(int $attachmentId, int $productId): RedirectResponse
     {
         return $this->removeProducts($attachmentId, [$productId]);
     }
 
-    #[DemoRestricted(redirectRoute: 'admin_attachments_edit', redirectQueryParamsToKeep: ['attachmentId'])]
-    #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_attachments_edit', redirectQueryParamsToKeep: ['attachmentId'])]
+    #[DemoRestricted(redirectRoute: 'admin_attachments_products', redirectQueryParamsToKeep: ['attachmentId'])]
+    #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_attachments_products', redirectQueryParamsToKeep: ['attachmentId'])]
     public function removeProductsBulkAction(Request $request, int $attachmentId): RedirectResponse
     {
         return $this->removeProducts(
@@ -392,11 +436,6 @@ class AttachmentController extends PrestaShopAdminController
     }
 
     /**
-     * @param Request $request
-     *
-     * @return array
-     */
-    /**
      * @param int[] $productIds
      */
     private function removeProducts(int $attachmentId, array $productIds): RedirectResponse
@@ -408,9 +447,14 @@ class AttachmentController extends PrestaShopAdminController
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
-        return $this->redirectToRoute('admin_attachments_edit', ['attachmentId' => $attachmentId]);
+        return $this->redirectToRoute('admin_attachments_products', ['attachmentId' => $attachmentId]);
     }
 
+    /**
+     * @param Request $request
+     *
+     * @return array
+     */
     private function getBulkAttachmentsFromRequest(Request $request): array
     {
         $attachmentIds = $request->request->all('attachment_files_bulk');
