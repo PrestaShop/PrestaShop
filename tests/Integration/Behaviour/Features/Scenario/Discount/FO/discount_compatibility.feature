@@ -26,7 +26,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Cart 10% Off        |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | CART10              |
       | reduction_percent | 10.0                |
       | compatible_types  | cart_level          |
@@ -34,7 +34,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Cart 5% Off         |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | CART5               |
       | reduction_percent | 5.0                 |
       | compatible_types  | cart_level          |
@@ -49,7 +49,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Cart 20% Off        |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | CART20              |
       | reduction_percent | 20.0                |
       | compatible_types  | free_shipping       |
@@ -57,7 +57,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Cart 15% Off        |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | CART15              |
       | reduction_percent | 15.0                |
       | compatible_types  | product_level       |
@@ -72,7 +72,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Cart Combo          |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | CARTCOMBO           |
       | reduction_percent | 10.0                |
       | compatible_types  | free_shipping       |
@@ -80,7 +80,7 @@ Feature: Discount compatibility in cart
       | name[en-US]      | Free Shipping       |
       | active           | true                |
       | valid_from       | 2025-01-01 00:00:00 |
-      | valid_to         | +1 year             |
+      | valid_to         | 2099-12-31 23:59:59 |
       | code             | FREESHIP            |
       | compatible_types | cart_level          |
     And I add 1 product "product1" to the cart "dummy_cart3"
@@ -94,7 +94,7 @@ Feature: Discount compatibility in cart
       | name[en-US]                | Product 15% Off     |
       | active                     | true                |
       | valid_from                 | 2025-01-01 00:00:00 |
-      | valid_to                   | +1 year             |
+      | valid_to                   | 2099-12-31 23:59:59 |
       | code                       | PROD15              |
       | reduction_percent          | 15.0                |
       | productConditionQuantity   | 1                   |
@@ -104,7 +104,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Cart with Product   |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | CARTWPROD           |
       | reduction_percent | 5.0                 |
       | compatible_types  | product_level       |
@@ -119,14 +119,14 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Exclusive 50% Off   |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | EXCLUSIVE50         |
       | reduction_percent | 50.0                |
     When I create a "cart_level" discount "cart_any" with following properties:
       | name[en-US]       | Cart Any            |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | CARTANY             |
       | reduction_percent | 10.0                |
       | compatible_types  | cart_level          |
@@ -141,7 +141,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Multi Cart 5%                |
       | active            | true                         |
       | valid_from        | 2025-01-01 00:00:00          |
-      | valid_to          | +1 year                      |
+      | valid_to          | 2099-12-31 23:59:59          |
       | code              | MULTI5                       |
       | reduction_percent | 5.0                          |
       | compatible_types  | product_level, free_shipping |
@@ -149,7 +149,7 @@ Feature: Discount compatibility in cart
       | name[en-US]                | Multi Product 10%         |
       | active                     | true                      |
       | valid_from                 | 2025-01-01 00:00:00       |
-      | valid_to                   | +1 year                   |
+      | valid_to                   | 2099-12-31 23:59:59       |
       | code                       | MULTIPROD10               |
       | reduction_percent          | 10.0                      |
       | productConditionQuantity   | 1                         |
@@ -159,7 +159,7 @@ Feature: Discount compatibility in cart
       | name[en-US]      | Multi Free Ship           |
       | active           | true                      |
       | valid_from       | 2025-01-01 00:00:00       |
-      | valid_to         | +1 year                   |
+      | valid_to         | 2099-12-31 23:59:59       |
       | code             | MULTISHIP                 |
       | compatible_types | cart_level, product_level |
     And I add 1 product "product1" to the cart "dummy_cart6"
@@ -174,7 +174,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | First Discount      |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | FIRST               |
       | reduction_percent | 10.0                |
       | compatible_types  | free_shipping       |
@@ -182,7 +182,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Order Discount      |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | ORDERDISC           |
       | reduction_percent | 15.0                |
       | compatible_types  | free_gift           |
@@ -197,7 +197,7 @@ Feature: Discount compatibility in cart
       | name[en-US]      | Gift Promotion      |
       | active           | true                |
       | valid_from       | 2025-01-01 00:00:00 |
-      | valid_to         | +1 year             |
+      | valid_to         | 2099-12-31 23:59:59 |
       | code             | GIFTPROMO           |
       | gift_product     | gift_product        |
       | compatible_types | cart_level          |
@@ -205,7 +205,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Cart with Gift      |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | CARTWGIFT           |
       | reduction_percent | 10.0                |
       | compatible_types  | free_gift           |
@@ -220,7 +220,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Order 20% Off       |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | ORDER20             |
       | reduction_percent | 20.0                |
       | compatible_types  | cart_level          |
@@ -228,7 +228,7 @@ Feature: Discount compatibility in cart
       | name[en-US]                | Product 25% Off     |
       | active                     | true                |
       | valid_from                 | 2025-01-01 00:00:00 |
-      | valid_to                   | +1 year             |
+      | valid_to                   | 2099-12-31 23:59:59 |
       | code                       | PROD25              |
       | reduction_percent          | 25.0                |
       | productConditionQuantity   | 1                   |
@@ -245,7 +245,7 @@ Feature: Discount compatibility in cart
       | name[en-US]            | Amount 20 Off       |
       | active                 | true                |
       | valid_from             | 2025-01-01 00:00:00 |
-      | valid_to               | +1 year             |
+      | valid_to               | 2099-12-31 23:59:59 |
       | code                   | AMOUNT20            |
       | reduction_amount       | 20.0                |
       | reduction_currency     | usd                 |
@@ -255,7 +255,7 @@ Feature: Discount compatibility in cart
       | name[en-US]       | Percent 5% Off      |
       | active            | true                |
       | valid_from        | 2025-01-01 00:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | PERCENT5            |
       | reduction_percent | 5.0                 |
       | compatible_types  | cart_level          |

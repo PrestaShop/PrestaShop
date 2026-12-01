@@ -23,7 +23,7 @@ Feature: Discount priority by type
       | active            | true                |
       | priority          | 5                   |
       | valid_from        | 2025-01-01 10:00:00 |
-      | valid_to          | +1 year             |
+      | valid_to          | 2099-12-31 23:59:59 |
       | code              | PROD10              |
       | reduction_percent | 10.0                |
       | cheapest_product  | true                |
@@ -35,7 +35,7 @@ Feature: Discount priority by type
       | active                 | true                |
       | priority               | 1                   |
       | valid_from             | 2025-01-01 10:00:00 |
-      | valid_to               | +1 year             |
+      | valid_to               | 2099-12-31 23:59:59 |
       | code                   | CART20              |
       | reduction_amount       | 20.0                |
       | reduction_currency     | usd                 |
@@ -82,7 +82,7 @@ Feature: Discount priority by type
       | active            | true                    |
       | priority          | 3                       |
       | valid_from        | 2025-01-01 10:00:00     |
-      | valid_to          | +1 year                 |
+      | valid_to          | 2099-12-31 23:59:59     |
       | code              | PROD5                   |
       | reduction_percent | 5.0                     |
       | cheapest_product  | true                    |
@@ -94,7 +94,7 @@ Feature: Discount priority by type
       | active                 | true                      |
       | priority               | 2                         |
       | valid_from             | 2025-01-01 10:00:00       |
-      | valid_to               | +1 year                   |
+      | valid_to               | 2099-12-31 23:59:59       |
       | code                   | CART10                    |
       | reduction_amount       | 10.0                      |
       | reduction_currency     | usd                       |
@@ -107,7 +107,7 @@ Feature: Discount priority by type
       | active                 | true                      |
       | priority               | 4                         |
       | valid_from             | 2025-01-01 10:00:00       |
-      | valid_to               | +1 year                   |
+      | valid_to               | 2099-12-31 23:59:59       |
       | code                   | CART5                     |
       | reduction_amount       | 5.0                       |
       | reduction_currency     | usd                       |
@@ -120,7 +120,7 @@ Feature: Discount priority by type
       | active           | true                      |
       | priority         | 1                         |
       | valid_from       | 2025-01-01 10:00:00       |
-      | valid_to         | +1 year                   |
+      | valid_to         | 2099-12-31 23:59:59       |
       | code             | FREESHIP                  |
       | compatible_types | product_level, cart_level |
 

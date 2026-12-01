@@ -47,7 +47,7 @@ Feature: Full UX discount test
       | name[fr-FR]                | Trois bière et/ou chips donne envoi gratuit  |
       | active                     | true                                         |
       | valid_from                 | 2025-01-01 11:05:00                          |
-      | valid_to                   | +1 year                                      |
+      | valid_to                   | 2099-12-31 23:59:59                          |
       | code                       | FREE_SHIPPING_THREE_PRODUCTS                 |
       | productConditionQuantity   | 3                                            |
       | productCondition[products] | beer_product, potato_chips_product           |
@@ -56,7 +56,7 @@ Feature: Full UX discount test
       | name[fr-FR]              | Trois bière et/ou chips donne envoi gratuit  |
       | active                   | true                                         |
       | valid_from               | 2025-01-01 11:05:00                          |
-      | valid_to                 | +1 year                                      |
+      | valid_to                 | 2099-12-31 23:59:59                          |
       | code                       | FREE_SHIPPING_THREE_PRODUCTS       |
       | minimum_product_quantity   | 0                                  |
       | productConditionQuantity   | 3                                  |

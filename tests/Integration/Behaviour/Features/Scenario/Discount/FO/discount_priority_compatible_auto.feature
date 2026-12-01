@@ -22,7 +22,7 @@ Feature: Discount priority - Compatible auto discounts
       | active                 | true                   |
       | priority               | 5                      |
       | valid_from             | 2025-01-01 10:00:00    |
-      | valid_to               | +1 year                |
+      | valid_to               | 2099-12-31 23:59:59    |
       | reduction_amount       | 20.0                   |
       | reduction_currency     | usd                    |
       | reduction_tax_included | true                   |
@@ -38,7 +38,7 @@ Feature: Discount priority - Compatible auto discounts
       | active            | true                    |
       | priority          | 3                       |
       | valid_from        | 2025-01-01 10:00:00     |
-      | valid_to          | +1 year                 |
+      | valid_to          | 2099-12-31 23:59:59     |
       | reduction_percent | 10.0                    |
       | compatible_types  | cart_level              |
     And I update discount "auto_percent_prio3" with the following properties:

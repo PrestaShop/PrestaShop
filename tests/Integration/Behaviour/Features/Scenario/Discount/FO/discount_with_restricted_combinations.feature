@@ -61,7 +61,7 @@ Feature: Full UX discount test
       | name[fr-FR]                    | Livraison offerte pour Trois tshirt taille M ou L |
       | active                         | true                                              |
       | valid_from                     | 2025-01-01 11:05:00                               |
-      | valid_to                       | +1 year                                           |
+      | valid_to                       | 2099-12-31 23:59:59                               |
       | code                           | FREE_SHIPPING_THREE_COMBINATIONS                  |
       | productConditionQuantity       | 3                                                 |
       | productCondition[combinations] | metalTshirtM, metalTshirtL                        |
@@ -70,7 +70,7 @@ Feature: Full UX discount test
       | name[fr-FR]              | Livraison offerte pour Trois tshirt taille M ou L |
       | active                   | true                                              |
       | valid_from               | 2025-01-01 11:05:00                               |
-      | valid_to                 | +1 year                                           |
+      | valid_to                 | 2099-12-31 23:59:59                               |
       | code                           | FREE_SHIPPING_THREE_COMBINATIONS |
       | minimum_product_quantity       | 0                                |
       | productConditionQuantity       | 3                                |
