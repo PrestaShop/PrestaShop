@@ -24,7 +24,7 @@ Feature: Full UX discount test
       | name[fr-FR]            | Promotion_fr        |
       | active                 | true                |
       | valid_from             | 2025-01-01 11:05:00 |
-      | valid_to               | 2099-12-31 23:59:59 |
+      | valid_to               | +1 year             |
       | code                   | PROMO_CART_2025     |
       | reduction_amount       | 10.0                |
       | reduction_currency     | usd                 |
@@ -34,7 +34,7 @@ Feature: Full UX discount test
       | name[fr-FR]            | Promotion_fr        |
       | active                 | true                |
       | valid_from             | 2025-01-01 11:05:00 |
-      | valid_to               | 2099-12-31 23:59:59 |
+      | valid_to               | +1 year             |
       | code                   | PROMO_CART_2025     |
       | reduction_amount       | 10.0                |
       | reduction_currency     | usd                 |
@@ -44,7 +44,7 @@ Feature: Full UX discount test
       | name[fr-FR]            | Promotion_fr        |
       | active                 | true                |
       | valid_from             | 2025-01-01 11:05:00 |
-      | valid_to               | 2099-12-31 23:59:59 |
+      | valid_to               | +1 year             |
       | code                   | PROMO_CART_2025_2   |
       | reduction_amount       | 10.0                |
       | reduction_currency     | usd                 |
@@ -54,7 +54,7 @@ Feature: Full UX discount test
       | name[fr-FR]            | Promotion_fr        |
       | active                 | true                |
       | valid_from             | 2025-01-01 11:05:00 |
-      | valid_to               | 2099-12-31 23:59:59 |
+      | valid_to               | +1 year             |
       | code                   | PROMO_CART_2025_2   |
       | reduction_amount       | 10.0                |
       | reduction_currency     | usd                 |

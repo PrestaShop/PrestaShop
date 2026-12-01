@@ -18,7 +18,7 @@ Feature: Full UX discount test
       | name[fr-FR]                      | Montant minimum donne envoi gratuit |
       | active                           | true                                |
       | valid_from                       | 2025-01-01 11:05:00                 |
-      | valid_to                         | 2099-12-31 23:59:59                 |
+      | valid_to                         | +1 year                             |
       | code                             | FREE_SHIPPING_MIN_AMOUNT            |
       | minimum_amount                   | 40.00                               |
       | minimum_amount_currency          | usd                                 |
@@ -29,7 +29,7 @@ Feature: Full UX discount test
       | name[fr-FR]                      | Montant minimum donne envoi gratuit |
       | active                           | true                                |
       | valid_from                       | 2025-01-01 11:05:00                 |
-      | valid_to                         | 2099-12-31 23:59:59                 |
+      | valid_to                         | +1 year                             |
       | code                             | FREE_SHIPPING_MIN_AMOUNT            |
       | minimum_amount                   | 40.00                               |
       | minimum_amount_currency          | usd                                 |

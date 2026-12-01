@@ -21,7 +21,7 @@ Feature: Discount validity date range in FO
       | name[en-US]       | validTo in future |
       | active            | true                    |
       | valid_from        | 2026-02-24 00:00:00    |
-      | valid_to          | 2099-12-31 23:59:59    |
+      | valid_to          | +1 year                |
       | code              | VALID_TO_FUTURE         |
       | reduction_percent | 10.0                   |
     Given I create an empty cart "cart_order" for customer "testCustomer"

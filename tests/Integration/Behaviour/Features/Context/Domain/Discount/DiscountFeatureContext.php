@@ -206,12 +206,12 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
             $command->setActive(PrimitiveUtils::castStringBooleanIntoBoolean($data['active']));
         }
         if (isset($data['valid_from'])) {
-            $validFrom = new DateTimeImmutable($data['valid_from']);
+            $validFrom = $this->parseDate($data['valid_from']);
 
             if (isset($data['period_never_expires']) && PrimitiveUtils::castStringBooleanIntoBoolean($data['period_never_expires'])) {
                 $validTo = null;
             } elseif (!empty($data['valid_to'])) {
-                $validTo = new DateTimeImmutable($data['valid_to']);
+                $validTo = $this->parseDate($data['valid_to']);
             } else {
                 throw new RuntimeException('When setting cart rule range "valid_from" and "valid_to" must be provided, or "period_never_expires" must be set');
             }
@@ -384,7 +384,7 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
         }
         if (isset($data['period_never_expires']) && PrimitiveUtils::castStringBooleanIntoBoolean($data['period_never_expires'])) {
             if (isset($data['valid_from'])) {
-                $validFrom = new DateTimeImmutable($data['valid_from']);
+                $validFrom = $this->parseDate($data['valid_from']);
             } else {
                 $validFrom = new DateTimeImmutable();
             }
@@ -397,16 +397,16 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
         } elseif (isset($data['valid_from'], $data['valid_to'])) {
             try {
                 $command->setValidityDateRange(
-                    new DateTimeImmutable($data['valid_from']),
-                    new DateTimeImmutable($data['valid_to']),
+                    $this->parseDate($data['valid_from']),
+                    $this->parseDate($data['valid_to']),
                 );
             } catch (DiscountConstraintException $e) {
                 $this->setLastException($e);
             }
         } elseif (isset($data['valid_from'])) {
-            $command->setValidFrom(new DateTimeImmutable($data['valid_from']));
+            $command->setValidFrom($this->parseDate($data['valid_from']));
         } elseif (isset($data['valid_to'])) {
-            $command->setValidTo(new DateTimeImmutable($data['valid_to']));
+            $command->setValidTo($this->parseDate($data['valid_to']));
         }
         if (isset($data['total_quantity'])) {
             if ($data['total_quantity'] === 'null') {
@@ -598,14 +598,14 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
         }
         if (isset($expectedData['valid_from'])) {
             Assert::assertEquals(
-                $expectedData['valid_from'],
+                $this->parseDate($expectedData['valid_from'])->format(DateTimeUtil::DEFAULT_DATETIME_FORMAT),
                 $discountForEditing->getValidFrom()->format(DateTimeUtil::DEFAULT_DATETIME_FORMAT),
                 'Unexpected valid_from'
             );
         }
         if (isset($expectedData['valid_to'])) {
             Assert::assertEquals(
-                $expectedData['valid_to'],
+                $this->parseDate($expectedData['valid_to'])->format(DateTimeUtil::DEFAULT_DATETIME_FORMAT),
                 $discountForEditing->getValidTo()->format(DateTimeUtil::DEFAULT_DATETIME_FORMAT),
                 'Unexpected valid_to'
             );
@@ -1019,6 +1019,21 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
                 ProductRuleGroupType::ALL_PRODUCT_RULES
             ),
         ];
+    }
+
+    /**
+     * Parses a date of the scenario tables: an absolute date ("2025-01-01 11:05:00") or a date relative to today
+     * ("+1 year"), so that a discount meant to be valid never expires with the calendar. A relative date starts from
+     * today at midnight: the step creating a discount and the step checking it get the same value.
+     */
+    private function parseDate(string $date): DateTimeImmutable
+    {
+        $parsedDate = (new DateTimeImmutable('today'))->modify($date);
+        if ($parsedDate === false) {
+            throw new RuntimeException(sprintf('Invalid date "%s"', $date));
+        }
+
+        return $parsedDate;
     }
 
     private function filterOutProductConditions(TableNode $node): array
