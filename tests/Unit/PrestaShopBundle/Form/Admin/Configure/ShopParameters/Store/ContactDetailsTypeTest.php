@@ -20,6 +20,7 @@ use PrestaShopBundle\Form\Admin\Type\MultistoreConfigurationType;
 use PrestaShopBundle\Form\DataTransformer\IDNConverterDataTransformer;
 use PrestaShopBundle\Form\Extension\AutoCompleteExtension;
 use PrestaShopBundle\Form\Extension\MultistoreExtension;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
@@ -109,6 +110,44 @@ class ContactDetailsTypeTest extends TypeTestCase
 
         $this->assertTrue($form->get('id_state')->isSynchronized());
         $this->assertNull($form->get('id_state')->getData());
+    }
+
+    public function testACheckedStateOverrideIsEmptiedByACountryWithoutStates(): void
+    {
+        $form = $this->factory->create(ContactDetailsType::class, $this->initialData());
+        $form->add('multistore_id_state', CheckboxType::class, ['required' => false]);
+
+        $form->submit(['id_country' => (string) self::FRANCE_ID, 'multistore_id_state' => '1'], false);
+
+        $this->assertTrue($form->get('id_state')->isSynchronized());
+        $this->assertNull($form->get('id_state')->getData());
+    }
+
+    public function testAnUncheckedStateKeepsItsValueWhenOnlyTheCountryIsSubmitted(): void
+    {
+        $form = $this->factory->create(ContactDetailsType::class, $this->initialData());
+        $form->add('multistore_id_state', CheckboxType::class, ['required' => false]);
+
+        // The State is inherited, so disabled and not submitted, along with its unchecked checkbox.
+        $form->submit(['id_country' => (string) self::UNITED_STATES_ID], false);
+
+        $this->assertSame(self::ALABAMA_ID, $form->get('id_state')->getData());
+    }
+
+    public function testRebuildingTheStateKeepsTheOptionsSetByTheMultistoreExtension(): void
+    {
+        $form = $this->factory->create(ContactDetailsType::class, $this->initialData());
+        $form->add('id_state', ChoiceType::class, [
+            'choices' => ['Alabama' => self::ALABAMA_ID, 'Alaska' => self::ALASKA_ID],
+            'attr' => ['disabled' => true],
+            'multistore_dropdown' => '<div class="multistore-dropdown"></div>',
+        ]);
+
+        $form->submit(['id_country' => (string) self::FRANCE_ID], false);
+
+        $options = $form->get('id_state')->getConfig()->getOptions();
+        $this->assertTrue($options['attr']['disabled']);
+        $this->assertSame('<div class="multistore-dropdown"></div>', $options['multistore_dropdown']);
     }
 
     private function initialData(): array
