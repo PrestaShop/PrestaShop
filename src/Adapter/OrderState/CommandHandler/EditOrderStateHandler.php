@@ -9,6 +9,7 @@ namespace PrestaShop\PrestaShop\Adapter\OrderState\CommandHandler;
 
 use OrderState;
 use PrestaShop\PrestaShop\Adapter\Domain\LocalizedObjectModelTrait;
+use PrestaShop\PrestaShop\Adapter\OrderState\Validate\OrderStateValidator;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Command\EditOrderStateCommand;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\CommandHandler\EditOrderStateHandlerInterface;
@@ -33,8 +34,10 @@ final class EditOrderStateHandler extends AbstractOrderStateHandler implements E
     /**
      * @param OrderStateFileUploaderInterface $fileUploader
      */
-    public function __construct(OrderStateFileUploaderInterface $fileUploader)
-    {
+    public function __construct(
+        OrderStateFileUploaderInterface $fileUploader,
+        private readonly OrderStateValidator $orderStateValidator,
+    ) {
         $this->fileUploader = $fileUploader;
     }
 
@@ -47,6 +50,10 @@ final class EditOrderStateHandler extends AbstractOrderStateHandler implements E
         $orderState = new OrderState($orderStateId->getValue());
 
         $this->assertOrderStateWasFound($orderStateId, $orderState);
+
+        if (true === $command->isSendEmailEnabled() && null !== $command->getTemplate()) {
+            $this->orderStateValidator->assertTemplatesExist($command->getTemplate());
+        }
 
         $this->updateOrderStateWithCommandData($orderState, $command);
 
