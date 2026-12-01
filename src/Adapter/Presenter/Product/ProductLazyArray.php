@@ -201,11 +201,8 @@ class ProductLazyArray extends AbstractLazyArray
         return $this->shouldShowPrice($this->settings, $this->product);
     }
 
-    /**
-     * @return bool|int
-     */
     #[LazyArrayAttribute(arrayAccess: true)]
-    public function getAllowOosp()
+    public function getAllowOosp(): bool|int
     {
         if (!isset($this->product['allow_oosp'])) {
             $this->product['allow_oosp'] = Product::isAvailableWhenOutOfStock(
