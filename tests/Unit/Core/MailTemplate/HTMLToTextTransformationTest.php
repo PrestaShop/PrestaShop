@@ -38,4 +38,24 @@ class HTMLToTextTransformationTest extends TestCase
         $transformedTemplate = $transformation->apply($htmlTemplate, []);
         $this->assertEquals($txtTemplate, $transformedTemplate);
     }
+
+    public function testApplyWithEmptyContent(): void
+    {
+        $transformation = new HTMLToTextTransformation();
+        $warnings = [];
+        set_error_handler(static function (int $severity, string $message) use (&$warnings): bool {
+            $warnings[] = $message;
+
+            return true;
+        }, E_WARNING | E_USER_WARNING);
+
+        try {
+            $transformedTemplate = $transformation->apply('', []);
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertSame([], $warnings, 'Transforming empty content must not emit PHP warnings.');
+        $this->assertSame(PHP_EOL, $transformedTemplate);
+    }
 }
