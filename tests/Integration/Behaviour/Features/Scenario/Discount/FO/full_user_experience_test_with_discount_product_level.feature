@@ -30,7 +30,7 @@ Feature: Full UX discount test
       | name[fr-FR]       | Promotion_fr                         |
       | active            | true                                 |
       | valid_from        | 2025-01-01 11:05:00                  |
-      | valid_to          | 2026-12-01 00:00:00                  |
+      | valid_to          | 2099-12-31 23:59:59                  |
       | code              | cheapest_product_half_price_discount |
       | reduction_percent | 50.0                                 |
       | cheapest_product  | true                                 |
@@ -39,7 +39,7 @@ Feature: Full UX discount test
       | name[fr-FR]       | Promotion_fr                         |
       | active            | true                                 |
       | valid_from        | 2025-01-01 11:05:00                  |
-      | valid_to          | 2026-12-01 00:00:00                  |
+      | valid_to          | 2099-12-31 23:59:59                  |
       | code              | cheapest_product_half_price_discount |
       | reduction_percent | 50.0                                 |
       | cheapest_product  | true                                 |
@@ -93,7 +93,7 @@ Feature: Full UX discount test
       | name[fr-FR]              | Promotion_2_fr                       |
       | active                   | true                                 |
       | valid_from               | 2025-01-01 11:05:00                  |
-      | valid_to                 | 2026-12-01 00:00:00                  |
+      | valid_to                 | 2099-12-31 23:59:59                  |
       | code                     | specific_product_half_price_discount |
       | reduction_percent        | 50.0                                 |
       | reduction_product        | product3                             |
@@ -104,7 +104,7 @@ Feature: Full UX discount test
       | name[fr-FR]              | Promotion_2_fr                       |
       | active                   | true                                 |
       | valid_from               | 2025-01-01 11:05:00                  |
-      | valid_to                 | 2026-12-01 00:00:00                  |
+      | valid_to                 | 2099-12-31 23:59:59                  |
       | code                     | specific_product_half_price_discount |
       | reduction_percent        | 50.0                                 |
       | reduction_product        | product3                             |
@@ -146,7 +146,7 @@ Feature: Full UX discount test
       | name[fr-FR]            | Promotion_3_fr                        |
       | active                 | true                                  |
       | valid_from             | 2025-01-01 11:05:00                   |
-      | valid_to               | 2026-12-01 00:00:00                   |
+      | valid_to               | 2099-12-31 23:59:59                   |
       | code                   | specific_product_fixed_price_discount |
       | reduction_amount       | 6.0                                   |
       | reduction_currency     | usd                                   |
@@ -157,7 +157,7 @@ Feature: Full UX discount test
       | name[fr-FR]              | Promotion_3_fr                        |
       | active                   | true                                  |
       | valid_from               | 2025-01-01 11:05:00                   |
-      | valid_to                 | 2026-12-01 00:00:00                   |
+      | valid_to                 | 2099-12-31 23:59:59                   |
       | code                     | specific_product_fixed_price_discount |
       | reduction_percent        |                                       |
       | reduction_amount         | 6.0                                   |
@@ -187,7 +187,7 @@ Feature: Full UX discount test
       | name[fr-FR]            | Promotion_4_fr                        |
       | active                 | true                                  |
       | valid_from             | 2025-01-01 11:05:00                   |
-      | valid_to               | 2026-12-01 00:00:00                   |
+      | valid_to               | 2099-12-31 23:59:59                   |
       | code                   | cheapest_product_fixed_price_discount |
       | reduction_amount       | 4.0                                   |
       | reduction_currency     | usd                                   |
@@ -198,7 +198,7 @@ Feature: Full UX discount test
       | name[fr-FR]            | Promotion_4_fr                        |
       | active                 | true                                  |
       | valid_from             | 2025-01-01 11:05:00                   |
-      | valid_to               | 2026-12-01 00:00:00                   |
+      | valid_to               | 2099-12-31 23:59:59                   |
       | code                   | cheapest_product_fixed_price_discount |
       | reduction_percent      |                                       |
       | reduction_amount       | 4.0                                   |
@@ -254,7 +254,7 @@ Feature: Full UX discount test
       | name[fr-FR]                | Promotion_fr                          |
       | active                     | true                                  |
       | valid_from                 | 2025-01-01 11:05:00                   |
-      | valid_to                   | 2026-12-01 00:00:00                   |
+      | valid_to                   | 2099-12-31 23:59:59                   |
       | code                       | selected_products_half_price_discount |
       | reduction_percent          | 50.0                                  |
       | productConditionQuantity   | 1                                     |
@@ -264,7 +264,7 @@ Feature: Full UX discount test
       | name[fr-FR]                | Promotion_fr                          |
       | active                     | true                                  |
       | valid_from                 | 2025-01-01 11:05:00                   |
-      | valid_to                   | 2026-12-01 00:00:00                   |
+      | valid_to                   | 2099-12-31 23:59:59                   |
       | code                       | selected_products_half_price_discount |
       | reduction_percent          | 50.0                                  |
       | cheapest_product           | false                                 |
@@ -296,7 +296,7 @@ Feature: Full UX discount test
       | name[fr-FR]                | Promotion_fr                           |
       | active                     | true                                   |
       | valid_from                 | 2025-01-01 11:05:00                    |
-      | valid_to                   | 2026-12-01 00:00:00                    |
+      | valid_to                   | 2099-12-31 23:59:59                    |
       | code                       | selected_products_fixed_price_discount |
       | reduction_amount           | 9.0                                    |
       | reduction_currency         | usd                                    |
@@ -308,7 +308,7 @@ Feature: Full UX discount test
       | name[fr-FR]                | Promotion_fr                           |
       | active                     | true                                   |
       | valid_from                 | 2025-01-01 11:05:00                    |
-      | valid_to                   | 2026-12-01 00:00:00                    |
+      | valid_to                   | 2099-12-31 23:59:59                    |
       | code                       | selected_products_fixed_price_discount |
       | reduction_percent          |                                        |
       | reduction_amount           | 9.0                                    |
