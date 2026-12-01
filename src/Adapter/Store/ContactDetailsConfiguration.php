@@ -156,11 +156,7 @@ final class ContactDetailsConfiguration extends AbstractMultistoreConfiguration
             return false;
         }
 
-        $strictConstraint = $shopConstraint->getShopId() !== null
-            ? ShopConstraint::shop($shopConstraint->getShopId()->getValue(), true)
-            : ShopConstraint::shopGroup($shopConstraint->getShopGroupId()->getValue(), true);
-
-        return $this->configuration->has($key, $strictConstraint);
+        return $this->configuration->has($key, $shopConstraint->clone(true));
     }
 
     private function collectValidationErrors(array $configuration, ?State $state, int $countryId): array
