@@ -13,6 +13,7 @@ use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
+use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagManager;
 use Symfony\Component\DomCrawler\Crawler;
 use Tests\Integration\PrestaShopBundle\Controller\GridControllerTestCase;
 use Tests\Integration\PrestaShopBundle\Controller\TestEntityDTO;
@@ -199,6 +200,40 @@ class CustomerGroupsControllerTest extends GridControllerTestCase
         $this->assertGreaterThan(0, $crawler->filter('.alert-danger .alert-text')->count());
         $this->assertCount(0, $crawler->filter('.alert-success .alert-text'));
         $this->assertSame((string) self::CUSTOMERS_GROUP_ID, $this->getDefaultCustomersGroupValue($crawler));
+    }
+
+    /**
+     * @dataProvider getActionsHandledByLegacyController
+     */
+    public function testActionRedirectsToLegacyController(string $routeName, array $routeParameters, string $expectedLegacyAction): void
+    {
+        $featureFlagManager = $this->client->getContainer()->get(FeatureFlagManager::class);
+        $featureFlagManager->enable('customer_group');
+
+        try {
+            $this->client->request('GET', $this->router->generate($routeName, $routeParameters));
+            $this->assertResponseRedirects();
+
+            $location = (string) $this->client->getResponse()->headers->get('Location');
+            $this->assertStringContainsString('controller=AdminGroups', $location);
+            $this->assertStringContainsString($expectedLegacyAction, $location);
+
+            // The legacy URL must not be converted back to the migrated route, or the browser loops
+            $this->client->request('GET', $location);
+            $this->assertStringNotContainsString(
+                strtok($this->router->generate($routeName, $routeParameters), '?'),
+                (string) $this->client->getResponse()->headers->get('Location')
+            );
+        } finally {
+            $featureFlagManager->disable('customer_group');
+        }
+    }
+
+    public static function getActionsHandledByLegacyController(): iterable
+    {
+        yield 'create' => ['admin_customer_groups_create', [], 'addgroup'];
+        yield 'edit' => ['admin_customer_groups_edit', ['groupId' => self::CUSTOMERS_GROUP_ID], 'updategroup'];
+        yield 'view' => ['admin_customer_groups_view', ['groupId' => self::CUSTOMERS_GROUP_ID], 'viewgroup'];
     }
 
     public function testDisabledFeatureShowsOnlyTheWarning(): void
