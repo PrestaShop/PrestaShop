@@ -7,7 +7,7 @@
 Feature: Customer groups listing actions
   PrestaShop allows BO users to manage customer groups in the Shop Parameters > Customer Settings > Groups page
   As a BO user
-  I must be able to delete customer groups and choose the default groups
+  I must be able to delete customer groups, except the default ones
 
   Background:
     Given groups feature is activated
@@ -42,12 +42,12 @@ Feature: Customer groups listing actions
       | displayPriceTaxExcluded | false       |
       | showPrice               | true        |
       | shopIds                 | shop2       |
-    And I set the default customer groups for shop "shop2" to "shop2_visitors_group", "shop2_other_group" and "shop2_other_group"
+    And the default customer groups for shop "shop2" are "shop2_visitors_group", "shop2_other_group" and "shop2_other_group"
     And single shop "shop1" context is loaded
     When I delete customer group "shop2_visitors_group"
     Then I should get an error that a default customer group cannot be deleted
     And customer group "shop2_visitors_group" exists
-    When I set the default customer groups for shop "shop2" to "shop2_other_group", "shop2_other_group" and "shop2_other_group"
+    When the default customer groups for shop "shop2" are "shop2_other_group", "shop2_other_group" and "shop2_other_group"
     And I delete customer group "shop2_visitors_group"
     Then customer group "shop2_visitors_group" does not exist
 
@@ -74,34 +74,3 @@ Feature: Customer groups listing actions
     When I bulk delete an empty list of customer groups
     Then I should get an error that the customer group id is invalid
 
-  Scenario: Update the default customer groups for all shops
-    Given I create a customer group "new_customers_group" with the following details:
-      | name[en-US]             | New customers |
-      | reduction               | 0             |
-      | displayPriceTaxExcluded | false         |
-      | showPrice               | true          |
-      | shopIds                 | shop1,shop2   |
-    When I set the default customer groups for all shops to "visitors_group", "guests_group" and "new_customers_group"
-    Then the default customer groups for all shops should be "visitors_group", "guests_group" and "new_customers_group"
-    When I set the default customer groups for all shops to "visitors_group", "guests_group" and "customers_group"
-    Then the default customer groups for all shops should be "visitors_group", "guests_group" and "customers_group"
-
-  Scenario: A default customer group must be associated to the shop it is set for
-    Given I create a customer group "shop1_only_group" with the following details:
-      | name[en-US]             | Shop1 only |
-      | reduction               | 0          |
-      | displayPriceTaxExcluded | false      |
-      | showPrice               | true       |
-      | shopIds                 | shop1      |
-    When I set the default customer groups for shop "shop2" to "visitors_group", "guests_group" and "shop1_only_group"
-    Then I should get an error that the customer group is not associated to the shop
-    And the default customer groups for shop "shop2" should be "visitors_group", "guests_group" and "customers_group"
-    When I set the default customer groups for shop "shop1" to "visitors_group", "guests_group" and "shop1_only_group"
-    Then the default customer groups for shop "shop1" should be "visitors_group", "guests_group" and "shop1_only_group"
-    And the default customer groups for shop "shop2" should be "visitors_group", "guests_group" and "customers_group"
-
-  Scenario: A default customer group must exist
-    Given customer group "missing_group" does not exist yet
-    When I set the default customer groups for all shops to "missing_group", "guests_group" and "customers_group"
-    Then I should get an error that the customer group was not found
-    And the default customer groups for all shops should be "visitors_group", "guests_group" and "customers_group"

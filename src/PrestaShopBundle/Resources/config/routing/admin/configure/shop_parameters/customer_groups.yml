@@ -20,7 +20,7 @@ admin_customer_groups_search:
 
 admin_customer_groups_save_default_groups:
   path: /save-default-groups
-  methods: [ POST ]
+  methods: [ PATCH, POST ]
   defaults:
     _controller: 'PrestaShopBundle\Controller\Admin\Configure\ShopParameters\CustomerGroupsController::saveDefaultGroupsAction'
     _legacy_controller: AdminGroups

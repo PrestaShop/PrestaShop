@@ -15,7 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCom
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\BulkDeleteCustomerGroupsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\DeleteCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCommand;
-use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\UpdateDefaultCustomerGroupsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\BulkCustomerGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintException;
@@ -23,7 +22,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetCustomerGroupForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetDefaultCustomerGroups;
-use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\DefaultCustomerGroups;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
@@ -32,8 +30,6 @@ use Throwable;
 
 class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
 {
-    private const NON_EXISTING_GROUP_ID = 999999;
-
     /**
      * @When I create a customer group :customerGroupReference with the following details:
      *
@@ -146,14 +142,6 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @Given customer group :customerGroupReference does not exist yet
-     */
-    public function setNonExistingCustomerGroupReference(string $customerGroupReference): void
-    {
-        $this->getSharedStorage()->set($customerGroupReference, self::NON_EXISTING_GROUP_ID);
-    }
-
-    /**
      * @Given the default customer groups for all shops are referenced as :visitorsReference, :guestsReference and :customersReference
      */
     public function referenceDefaultCustomerGroups(string $visitorsReference, string $guestsReference, string $customersReference): void
@@ -166,45 +154,20 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @When /^I set the default customer groups (for all shops|for shop "[^"]+") to "([^"]+)", "([^"]+)" and "([^"]+)"$/
+     * @Given the default customer groups for shop :shopReference are :visitorsReference, :guestsReference and :customersReference
      */
-    public function updateDefaultCustomerGroups(
-        string $shopScope,
+    public function setShopDefaultCustomerGroups(
+        string $shopReference,
         string $visitorsReference,
         string $guestsReference,
         string $customersReference
     ): void {
-        try {
-            $this->getCommandBus()->handle(new UpdateDefaultCustomerGroupsCommand(
-                $this->referenceToId($visitorsReference),
-                $this->referenceToId($guestsReference),
-                $this->referenceToId($customersReference),
-                $this->getShopConstraintFromScope($shopScope)
-            ));
-        } catch (GroupException $e) {
-            $this->setLastException($e);
-        }
-    }
+        $configuration = $this->getContainer()->get('prestashop.adapter.legacy.configuration');
+        $shopConstraint = ShopConstraint::shop($this->referenceToId($shopReference));
 
-    /**
-     * @Then /^the default customer groups (for all shops|for shop "[^"]+") should be "([^"]+)", "([^"]+)" and "([^"]+)"$/
-     */
-    public function assertDefaultCustomerGroups(
-        string $shopScope,
-        string $visitorsReference,
-        string $guestsReference,
-        string $customersReference
-    ): void {
-        $defaultGroups = $this->getQueryBus()->handle(new GetDefaultCustomerGroups($this->getShopConstraintFromScope($shopScope)));
-
-        Assert::assertEquals(
-            new DefaultCustomerGroups(
-                $this->referenceToId($visitorsReference),
-                $this->referenceToId($guestsReference),
-                $this->referenceToId($customersReference)
-            ),
-            $defaultGroups
-        );
+        $configuration->set('PS_UNIDENTIFIED_GROUP', $this->referenceToId($visitorsReference), $shopConstraint);
+        $configuration->set('PS_GUEST_GROUP', $this->referenceToId($guestsReference), $shopConstraint);
+        $configuration->set('PS_CUSTOMER_GROUP', $this->referenceToId($customersReference), $shopConstraint);
     }
 
     /**
@@ -237,33 +200,6 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     public function assertLastErrorIsInvalidId(): void
     {
         $this->assertLastErrorIs(GroupConstraintException::class, GroupConstraintException::INVALID_ID);
-    }
-
-    /**
-     * @Then I should get an error that the customer group is not associated to the shop
-     */
-    public function assertLastErrorIsGroupNotAssociatedToShop(): void
-    {
-        $this->assertLastErrorIs(GroupConstraintException::class, GroupConstraintException::GROUP_NOT_ASSOCIATED_TO_SHOP);
-    }
-
-    /**
-     * @Then I should get an error that the customer group was not found
-     */
-    public function assertLastErrorIsGroupNotFound(): void
-    {
-        $this->assertLastErrorIs(GroupNotFoundException::class);
-    }
-
-    private function getShopConstraintFromScope(string $shopScope): ShopConstraint
-    {
-        if ('for all shops' === $shopScope) {
-            return ShopConstraint::allShops();
-        }
-
-        preg_match('/^for shop "([^"]+)"$/', $shopScope, $matches);
-
-        return ShopConstraint::shop($this->referenceToId($matches[1]));
     }
 
     /**

@@ -15,7 +15,7 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 
 /**
- * Reads and writes the visitors, guests and customers default groups stored in the configuration.
+ * Reads the visitors, guests and customers default groups stored in the configuration.
  */
 final class DefaultCustomerGroupsRepository
 {
@@ -36,17 +36,6 @@ final class DefaultCustomerGroupsRepository
             (int) $this->configuration->get(self::GUESTS_GROUP_KEY, null, $shopConstraint),
             (int) $this->configuration->get(self::CUSTOMERS_GROUP_KEY, null, $shopConstraint)
         );
-    }
-
-    public function update(
-        GroupId $visitorsGroupId,
-        GroupId $guestsGroupId,
-        GroupId $customersGroupId,
-        ShopConstraint $shopConstraint
-    ): void {
-        $this->configuration->set(self::VISITORS_GROUP_KEY, $visitorsGroupId->getValue(), $shopConstraint);
-        $this->configuration->set(self::GUESTS_GROUP_KEY, $guestsGroupId->getValue(), $shopConstraint);
-        $this->configuration->set(self::CUSTOMERS_GROUP_KEY, $customersGroupId->getValue(), $shopConstraint);
     }
 
     /**
