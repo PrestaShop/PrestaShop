@@ -75,16 +75,7 @@ class ContextIndexTest extends TestCase
             'tests/Unit/Core/Domain/Product/**',
             'tests/Unit/PrestaShopBundle/Controller/Admin/Sell/Catalog/Product/**',
         ], $globs['Domain/Product'], 'a domain owns its namespaces, not a shared folder without its name');
-        $this->assertSame([
-            '**/Form/Admin/Grid/**',
-            '**/Grid/**',
-            'src/Core/Grid/Definition/**',
-            'src/Core/Grid/Query/**',
-            'tests/Integration/Core/Grid/Definition/**',
-            'tests/Integration/Core/Grid/Query/**',
-            'tests/Unit/Core/Grid/Definition/**',
-            'tests/Unit/Core/Grid/Query/**',
-        ], $globs['Component/Grid'], 'braces expanded, …/ at any depth, EXTRA_GLOBS added, covered globs dropped');
+        $this->assertSame(['**/Grid/**'], $globs['Component/Grid'], 'the globs of the Layers table, its …/ and braces included, are covered by **/Grid/** of EXTRA_GLOBS');
         $this->assertSame(['!src/Legacy/**', 'src/PrestaShopBundle/ApiPlatform/**'], $globs['Component/AdminAPI'], 'the paths of the hand-written rule naming it');
         $this->assertSame([], $globs['Component/Cookie']);
     }
@@ -104,6 +95,18 @@ class ContextIndexTest extends TestCase
         $this->assertMatchesRegularExpression(globToRegex('**/Grid/**'), 'Grid/Grid.php');
         $this->assertMatchesRegularExpression(globToRegex('**/Form/**/*Type.php'), 'src/PrestaShopBundle/Form/ProductType.php');
         $this->assertDoesNotMatchRegularExpression(globToRegex('src/Core/*/Grid.php'), 'src/Core/Grid/Sub/Grid.php');
+    }
+
+    public function testGlobCovers(): void
+    {
+        $this->assertTrue(globCovers('**/Grid/**', 'src/Core/Grid/Query/**'));
+        $this->assertTrue(globCovers('**/*ExtraPropert*/**', 'tests/Unit/Core/ExtraProperty/**'));
+        $this->assertTrue(globCovers('**/Controller/Admin/**', 'src/PrestaShopBundle/Controller/Admin/*/*/**'));
+        $this->assertTrue(globCovers('src/*/Foo.php', 'src/Bar*/Foo.php'));
+        $this->assertFalse(globCovers('src/Core/Grid/**', '**/Grid/**'), 'a narrower glob does not cover a wider one');
+        $this->assertFalse(globCovers('src/*/Foo.php', 'src/**/Foo.php'), '* stays in one folder, ** spans several');
+        $this->assertFalse(globCovers('**/*ExtraPropert*', '**/*ExtraPropert*/**'), 'a file name pattern does not cover the folders it names');
+        $this->assertFalse(globCovers('src/Bar/Foo.php', 'src/*/Foo.php'));
     }
 
     public function testRuleName(): void
@@ -147,7 +150,7 @@ class ContextIndexTest extends TestCase
         $yaml = codeRabbitPatterns($docs);
 
         $this->assertStringContainsString(
-            "      - files: \".ai/Component/Grid/CONTEXT.md, .ai/Component/Grid/LISTING.md\"\n        applyTo: \"**/Form/Admin/Grid/**, **/Grid/**, src/Core/Grid/Definition/**,",
+            "      - files: \".ai/Component/Grid/CONTEXT.md, .ai/Component/Grid/LISTING.md\"\n        applyTo: \"**/Grid/**\"\n",
             $yaml,
             'every markdown file of the context, on the globs of its rule'
         );

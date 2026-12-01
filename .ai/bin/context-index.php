@@ -26,6 +26,8 @@ const FILE_EXT = '#\.(php|ya?ml|ts|js|vue|twig|tpl|xml|json|scss|sql|feature|md|
 const EXTRA_GLOBS = [
     'Component/Behat' => ['tests/Integration/Behaviour/**'],
     'Component/Controller' => ['**/Controller/Admin/**'],
+    // Every file named after the component, wherever it lives (form, grid, templates, translation, tests...)
+    'Component/ExtraProperty' => ['**/*ExtraPropert*', '**/*ExtraPropert*/**', '**/*extra_propert*', '**/*extra_propert*/**'],
     'Component/Forms' => ['src/PrestaShopBundle/Form/**', '**/Form/**/*Type.php', 'src/Core/Form/**',
         'src/PrestaShopBundle/Resources/config/services/bundle/form/**', 'src/PrestaShopBundle/Resources/config/services/core/form/**'],
     'Component/Grid' => ['**/Grid/**'],
@@ -130,6 +132,15 @@ function globToRegex(string $glob): string
     }
 
     return '#^' . $regex . '$#';
+}
+
+/**
+ * Whether every path $glob matches is also matched by $cover: $cover must match $glob itself, its
+ * wildcards written as characters no path holds (** spanning a folder, so only a ** of $cover takes it).
+ */
+function globCovers(string $cover, string $glob): bool
+{
+    return (bool) preg_match(globToRegex($cover), strtr($glob, ['**' => "\x01/\x01", '*' => "\x01", '?' => "\x01"]));
 }
 
 /**
@@ -244,11 +255,10 @@ function contextGlobs(array $docs): array
     }
     foreach ($index as $context => $globs) {
         $globs = array_values(array_unique($globs));
-        // A glob under a folder the list already covers adds nothing.
+        // A glob another glob of the list already covers adds nothing: src/Core/Grid/** under **/Grid/**.
         $globs = array_values(array_filter($globs, function (string $glob) use ($globs): bool {
-            foreach ($globs as $folder) {
-                $prefix = substr($folder, 0, -2);
-                if ($folder !== $glob && str_ends_with($folder, '/**') && !str_contains($prefix, '*') && str_starts_with($glob, $prefix)) {
+            foreach ($globs as $other) {
+                if ($other !== $glob && globCovers($other, $glob) && (!globCovers($glob, $other) || strcmp($other, $glob) < 0)) {
                     return false;
                 }
             }
