@@ -250,21 +250,6 @@ class AttachmentController extends PrestaShopAdminController
     #[AdminSecurity("is_granted('read', 'AdminProducts') || is_granted('read', 'AdminAttachments')")]
     public function searchAction(string $searchPhrase): JsonResponse
     {
-        return $this->searchAttachments($searchPhrase);
-    }
-
-    /**
-     * Same search with the phrase in the query string: in the path, a "/" splits the route and the web server
-     * refuses its encoded form.
-     */
-    #[AdminSecurity("is_granted('read', 'AdminProducts') || is_granted('read', 'AdminAttachments')")]
-    public function searchByQueryAction(Request $request): JsonResponse
-    {
-        return $this->searchAttachments($request->query->getString('query'));
-    }
-
-    private function searchAttachments(string $searchPhrase): JsonResponse
-    {
         try {
             /** @var AttachmentInformation[] $attachments */
             $attachments = $this->dispatchQuery(new SearchAttachment($searchPhrase));
@@ -281,6 +266,16 @@ class AttachmentController extends PrestaShopAdminController
         }
 
         return $this->json($result);
+    }
+
+    /**
+     * Same search with the phrase in the query string: in the path, a "/" splits the route and the web server
+     * refuses its encoded form. It goes through searchAction so that an override of it still applies.
+     */
+    #[AdminSecurity("is_granted('read', 'AdminProducts') || is_granted('read', 'AdminAttachments')")]
+    public function searchByQueryAction(Request $request): JsonResponse
+    {
+        return $this->searchAction($request->query->getString('query'));
     }
 
     /**
