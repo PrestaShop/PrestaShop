@@ -35,6 +35,9 @@ gh pr checks <N> --repo PrestaShop/PrestaShop
 - Write the CI state down. A red job is blamed on the PR only after comparing it with recent runs of the
   same workflow on the base branch (`gh run list --workflow <id> --branch <base>`) and their test counts;
   a known flaky job is said to be one.
+- The "UI Tests" row of the description: a green run on the current head (a run older than the last push
+  proves nothing), or the reason none is needed. A failing UI job is compared with the same campaign on the
+  base branch, like any red job.
 - A core PR paired with a `ps_apiresources` PR (see the `link-apiresources-fork` skill) is reviewed with
   its pair: read both.
 
@@ -103,7 +106,7 @@ final branch, what breaks for which input, and its severity from `REVIEW.md`.
 Show the draft to the user first. The body, in English:
 
 ```markdown
-Review <marker> <changes requested | approved with nits | no change requested | approved>
+Review <marker> <changes requested | approved with minor points | no change requested | approved>
 
 #### Checks
 
@@ -141,8 +144,8 @@ Review <marker> <changes requested | approved with nits | no change requested | 
   ```
 
 - Every reference to another repository is written `owner/repo#N`.
-- Labels: on approve, remove `Waiting for author` only; `Waiting for QA` is set by kanbanbot, never by
-  hand. A review asking for a rebase also sets `Waiting for rebase`.
+- Labels: `Waiting for QA` is set by kanbanbot, never by hand; on approve, remove `Waiting for author`
+  until kanbanbot does it too. A review asking for a rebase also sets `Waiting for rebase`.
 - Read the review back (`gh api repos/PrestaShop/PrestaShop/pulls/<N>/reviews --paginate`) and check that
   its inline comments landed.
 
