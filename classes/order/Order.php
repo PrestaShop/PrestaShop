@@ -2359,10 +2359,23 @@ class OrderCore extends ObjectModel
     public static function sortDocuments($a, $b)
     {
         if ($a->date_add == $b->date_add) {
-            return 0;
+            // Dates are stored to the second: documents of the same second keep their creation order
+            return self::getDocumentCreationRank($a) <=> self::getDocumentCreationRank($b);
         }
 
         return ($a->date_add < $b->date_add) ? -1 : 1;
+    }
+
+    /**
+     * @param OrderInvoice|OrderSlip $document
+     */
+    private static function getDocumentCreationRank($document): int
+    {
+        if ($document instanceof OrderSlip) {
+            return 2;
+        }
+
+        return isset($document->is_delivery) ? 1 : 0;
     }
 
     public function getWsShippingNumber()
