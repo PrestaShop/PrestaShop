@@ -189,7 +189,7 @@ class MailCore extends ObjectModel
             $shop = new Shop((int) $idShop);
         }
 
-        if (!isset($shop)) {
+        if (!isset($shop) || !Validate::isLoadedObject($shop)) {
             self::dieOrLog($die, 'Error: parameter "idShop" is corrupted');
 
             return false;
