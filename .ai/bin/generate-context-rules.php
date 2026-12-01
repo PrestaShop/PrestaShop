@@ -143,10 +143,16 @@ function main(array $argv): int
         if (!is_dir(dirname(REPO_ROOT . '/' . $path))) {
             mkdir(dirname(REPO_ROOT . '/' . $path), 0777, true);
         }
-        file_put_contents(REPO_ROOT . '/' . $path, $rules[$path]);
+        if (file_put_contents(REPO_ROOT . '/' . $path, $rules[$path]) === false) {
+            fwrite(STDERR, sprintf("  ✗ could not write %s\n", $path));
+
+            return 1;
+        }
     }
-    if ($configChanged) {
-        file_put_contents(REPO_ROOT . '/' . CODERABBIT_CONFIG, $config);
+    if ($configChanged && file_put_contents(REPO_ROOT . '/' . CODERABBIT_CONFIG, $config) === false) {
+        fwrite(STDERR, sprintf("  ✗ could not write %s\n", CODERABBIT_CONFIG));
+
+        return 1;
     }
     printf("  ✓ context rules  (%d written, %d unchanged, %d removed%s)\n",
         count($changed), count($rules) - count($changed), count($leftOver),
