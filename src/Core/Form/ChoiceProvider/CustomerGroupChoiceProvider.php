@@ -11,10 +11,11 @@ namespace PrestaShop\PrestaShop\Core\Form\ChoiceProvider;
 use Doctrine\DBAL\Connection;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
+use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 
 /**
- * Customer groups associated to at least one shop of the context, keyed by name.
+ * Customer groups associated to at least one shop of the context, sorted by name.
  */
 final class CustomerGroupChoiceProvider implements FormChoiceProviderInterface
 {
@@ -42,14 +43,16 @@ final class CustomerGroupChoiceProvider implements FormChoiceProviderInterface
             ->where('EXISTS (' . $shopAssociationQuery->getSQL() . ')')
             ->setParameter('languageId', $this->languageContext->getId())
             ->setParameter('shopIds', $this->shopContext->getAssociatedShopIds(), Connection::PARAM_INT_ARRAY)
-            ->orderBy('g.id_group', 'ASC')
+            ->orderBy('gl.name', 'ASC')
+            ->addOrderBy('g.id_group', 'ASC')
         ;
 
-        $choices = [];
-        foreach ($qb->executeQuery()->fetchAllAssociative() as $group) {
-            $choices[$group['name']] = (int) $group['id_group'];
-        }
+        $groups = array_map(
+            static fn (array $group): array => ['id_group' => (int) $group['id_group'], 'name' => $group['name']],
+            $qb->executeQuery()->fetchAllAssociative()
+        );
 
-        return $choices;
+        // Group names are not unique: the formatter suffixes the duplicates with their id so none is lost
+        return FormChoiceFormatter::formatFormChoices($groups, 'id_group', 'name', false);
     }
 }

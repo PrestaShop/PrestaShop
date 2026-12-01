@@ -32,6 +32,7 @@ class CustomerGroupsControllerTest extends GridControllerTestCase
     private const DEFAULT_GROUPS_FORM_NAME = 'customer-groups-default-groups';
 
     private static int $wholesaleGroupId;
+    private static int $secondWholesaleGroupId;
     private static int $retailGroupId;
     private static int $firstBulkGroupId;
     private static int $secondBulkGroupId;
@@ -44,6 +45,7 @@ class CustomerGroupsControllerTest extends GridControllerTestCase
         /** @var CommandBusInterface $commandBus */
         $commandBus = self::bootKernel()->getContainer()->get('prestashop.core.command_bus');
         self::$wholesaleGroupId = self::addGroup($commandBus, 'Wholesale', '5', true);
+        self::$secondWholesaleGroupId = self::addGroup($commandBus, 'Wholesale', '0', true);
         self::$retailGroupId = self::addGroup($commandBus, 'Retail', '0', false);
         self::$firstBulkGroupId = self::addGroup($commandBus, 'Bulk first', '0', true);
         self::$secondBulkGroupId = self::addGroup($commandBus, 'Bulk second', '0', true);
@@ -188,6 +190,21 @@ class CustomerGroupsControllerTest extends GridControllerTestCase
 
         $crawler = $this->saveDefaultCustomersGroup(self::CUSTOMERS_GROUP_ID);
         $this->assertSame((string) self::CUSTOMERS_GROUP_ID, $this->getDefaultCustomersGroupValue($crawler));
+    }
+
+    public function testDefaultGroupChoicesKeepGroupsWithTheSameName(): void
+    {
+        $crawler = $this->client->request('GET', $this->generateGridUrl());
+        $this->assertResponseIsSuccessful();
+
+        $options = $crawler->filter(sprintf('select[name="%s[customers_group]"] option', self::DEFAULT_GROUPS_FORM_NAME));
+        $choices = array_combine(
+            $options->each(fn (Crawler $option): int => (int) $option->attr('value')),
+            $options->each(fn (Crawler $option): string => trim($option->text()))
+        );
+
+        $this->assertSame(sprintf('Wholesale (%d)', self::$wholesaleGroupId), $choices[self::$wholesaleGroupId] ?? null);
+        $this->assertSame(sprintf('Wholesale (%d)', self::$secondWholesaleGroupId), $choices[self::$secondWholesaleGroupId] ?? null);
     }
 
     /**
