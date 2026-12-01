@@ -109,6 +109,38 @@ class LocalizationPackCore
     }
 
     /**
+     * The front office address form only shows the fields of the country's address format, so a country
+     * that now contains states needs State:name in it, or its addresses are saved without a state. It is
+     * added on its own line after the city, and a format that already has a State field is kept as it is.
+     */
+    protected function addStateToAddressFormat(int $idCountry): void
+    {
+        $addressFormat = new AddressFormat($idCountry);
+        if (!Validate::isLoadedObject($addressFormat) || empty($addressFormat->format) || str_contains($addressFormat->format, 'State:')) {
+            return;
+        }
+
+        $lines = explode(AddressFormat::FORMAT_NEW_LINE, str_replace("\r", '', $addressFormat->format));
+        $position = count($lines);
+        foreach ($lines as $index => $line) {
+            if (preg_match('/\bcity\b/', $line)) {
+                $position = $index + 1;
+                break;
+            }
+            if (str_contains($line, 'Country:')) {
+                $position = $index;
+            }
+        }
+        array_splice($lines, $position, 0, ['State:name']);
+        $addressFormat->format = implode(AddressFormat::FORMAT_NEW_LINE, $lines);
+
+        if (!$addressFormat->update()) {
+            $this->_errors[] = Context::getContext()->getTranslator()->trans('Cannot update the associated country: %s', [Country::getNameById((int) Context::getContext()->language->id, $idCountry)], 'Admin.International.Notification');
+        }
+        Cache::clean('AddressFormat::getFormatDB' . $idCountry);
+    }
+
+    /**
      * @param SimpleXMLElement $xml
      *
      * @return bool
@@ -159,6 +191,7 @@ class LocalizationPackCore
                         if (!$country->update()) {
                             $this->_errors[] = Context::getContext()->getTranslator()->trans('Cannot update the associated country: %s', [$country->name], 'Admin.International.Notification');
                         }
+                        $this->addStateToAddressFormat((int) $country->id);
                     }
 
                     if (!$state->add()) {
