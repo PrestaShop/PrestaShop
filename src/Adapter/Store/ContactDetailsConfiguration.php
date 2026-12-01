@@ -72,11 +72,13 @@ final class ContactDetailsConfiguration extends AbstractMultistoreConfiguration
         // its own one. Its State override is kept only if it belongs to the inherited Country: an empty one (whose
         // row is hidden with a country without states) or one of another country is removed with it.
         if ($this->isOverrideRemovedForShop($configuration, 'id_country', 'PS_SHOP_COUNTRY_ID')) {
-            $countryId = $this->getInheritedCountryId();
+            $countryId = $this->getInheritedId('PS_SHOP_COUNTRY_ID');
             $country = $countryId ? new Country($countryId, $langId) : null;
-            if ($this->isOverriddenForShop($configuration, 'id_state')
-                && ($state === null || (int) $state->id_country !== $countryId)
-            ) {
+            if (!$this->isOverriddenForShop($configuration, 'id_state')) {
+                // An unchecked State is inherited too: the disabled field still submits the shop's own one.
+                $stateId = $this->getInheritedId('PS_SHOP_STATE_ID');
+                $state = $stateId ? new State($stateId) : null;
+            } elseif ($state === null || (int) $state->id_country !== $countryId) {
                 unset($configuration[MultistoreCheckboxEnabler::MULTISTORE_FIELD_PREFIX . 'id_state']);
                 $state = null;
             }
@@ -137,13 +139,13 @@ final class ContactDetailsConfiguration extends AbstractMultistoreConfiguration
             && $this->hasShopValue($key);
     }
 
-    private function getInheritedCountryId(): int
+    private function getInheritedId(string $key): int
     {
         $shopConstraint = $this->shopContext->isShopContext()
             ? ShopConstraint::shopGroup((int) $this->shopContext->getContextShopGroup()->id)
             : ShopConstraint::allShops();
 
-        return (int) $this->configuration->get('PS_SHOP_COUNTRY_ID', null, $shopConstraint);
+        return (int) $this->configuration->get($key, null, $shopConstraint);
     }
 
     /**
