@@ -294,6 +294,11 @@ knowledge_base:
     scope: auto
   issues:
     scope: auto
+  # The MCP servers are added in the CodeRabbit app (Integrations → MCP servers), not here: the PrestaShop
+  # developer documentation (https://devdocs-mcp.prestashop.com/mcp, Direct connection, no authentication),
+  # with its usage guidance written in the "Usage guidance" field. "auto" disables them on a public repository.
+  mcp:
+    usage: enabled
   linked_repositories:
     - repository: "PrestaShop/ADR"
       instructions: >-
