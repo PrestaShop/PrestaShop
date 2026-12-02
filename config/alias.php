@@ -29,7 +29,8 @@ function pSQL($string, $htmlOK = false)
 
 function bqSQL($string)
 {
-    return str_replace('`', '\`', pSQL($string));
+    // In a backtick-quoted identifier a backslash escapes nothing: the backtick must be doubled.
+    return str_replace('`', '``', pSQL($string));
 }
 
 function displayFatalError()
