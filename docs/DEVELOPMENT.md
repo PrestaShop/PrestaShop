@@ -44,7 +44,7 @@ make docker-start
 
 The setup includes three services:
 
-- **prestashop-git**: PHP 8.1 + Apache + Node.js 20
+- **prestashop-git**: PHP 8.1 + Apache + Node.js 26
 - **mysql**: MySQL 8 database
 - **maildev**: Email testing service
 
@@ -166,7 +166,7 @@ finished build: run the matching build target before committing or releasing.
 | **Admin** | `ADMIN_MAIL` | `demo@prestashop.com` | Admin email |
 | | `ADMIN_PASSWD` | `Pr3st4Sh0P` | Admin password |
 | **Development** | `VERSION` | `8.1-apache` | PHP version |
-| | `NODE_VERSION` | `20.19.5` | Node.js version |
+| | `NODE_VERSION` | `26.13.1` | Node.js version |
 | | `INSTALL_XDEBUG` | `false` | Install Xdebug |
 | | `BLACKFIRE_ENABLE` | `0` | Enable Blackfire profiling |
 | | `BLACKFIRE_SERVER_ID` | `0` | Blackfire server ID |

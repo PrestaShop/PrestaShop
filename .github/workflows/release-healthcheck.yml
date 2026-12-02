@@ -36,7 +36,7 @@ concurrency:
 
 env:
   PHP_VERSION: '8.3'
-  NODE_VERSION: '20'
+  NODE_VERSION: '26'
   # Prefer a PAT with cross-repo / read:org scope; fall back to the default token for public reads.
   GH_TOKEN: ${{ secrets.JARVIS_TOKEN || secrets.GITHUB_TOKEN }}
   # Public release target — where the GitHub Release lands and the public ecosystem propagates.

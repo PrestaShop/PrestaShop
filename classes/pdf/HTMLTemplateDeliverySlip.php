@@ -114,6 +114,7 @@ class HTMLTemplateDeliverySlipCore extends HTMLTemplate
             'order_details' => $order_details,
             'delivery_address' => $formatted_delivery_address,
             'invoice_address' => $formatted_invoice_address,
+            'shop_address' => $this->order_invoice->shop_address,
             'order_invoice' => $this->order_invoice,
             'carrier' => $carrier,
             'display_product_images' => Configuration::get('PS_PDF_IMG_DELIVERY'),
