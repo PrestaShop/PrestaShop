@@ -112,12 +112,14 @@ class LocalizationPackCore
      * The front office address form only shows the fields of the country's address format, so a country
      * that now contains states needs State:name in it, or its addresses are saved without a state. It is
      * added on its own line after the city, and a format that already has a State field is kept as it is.
+     *
+     * @return bool false when the format could not be saved
      */
-    protected function addStateToAddressFormat(int $idCountry): void
+    protected function addStateToAddressFormat(int $idCountry): bool
     {
         $addressFormat = new AddressFormat($idCountry);
         if (!Validate::isLoadedObject($addressFormat) || empty($addressFormat->format) || str_contains($addressFormat->format, 'State:')) {
-            return;
+            return true;
         }
 
         $lines = explode(AddressFormat::FORMAT_NEW_LINE, str_replace("\r", '', $addressFormat->format));
@@ -134,10 +136,13 @@ class LocalizationPackCore
         array_splice($lines, $position, 0, ['State:name']);
         $addressFormat->format = implode(AddressFormat::FORMAT_NEW_LINE, $lines);
 
-        if (!$addressFormat->update()) {
+        $updated = $addressFormat->update();
+        Cache::clean('AddressFormat::getFormatDB' . $idCountry);
+        if (!$updated) {
             $this->_errors[] = Context::getContext()->getTranslator()->trans('Cannot update the associated country: %s', [Country::getNameById((int) Context::getContext()->language->id, $idCountry)], 'Admin.International.Notification');
         }
-        Cache::clean('AddressFormat::getFormatDB' . $idCountry);
+
+        return $updated;
     }
 
     /**
@@ -149,6 +154,7 @@ class LocalizationPackCore
      */
     protected function _installStates($xml)
     {
+        $countryIds = [];
         if (isset($xml->states->state)) {
             foreach ($xml->states->state as $data) {
                 /** @var SimpleXMLElement $data */
@@ -191,7 +197,6 @@ class LocalizationPackCore
                         if (!$country->update()) {
                             $this->_errors[] = Context::getContext()->getTranslator()->trans('Cannot update the associated country: %s', [$country->name], 'Admin.International.Notification');
                         }
-                        $this->addStateToAddressFormat((int) $country->id);
                     }
 
                     if (!$state->add()) {
@@ -207,6 +212,15 @@ class LocalizationPackCore
                         return false;
                     }
                 }
+                $countryIds[(int) $state->id_country] = true;
+            }
+        }
+
+        // Checked on every import, not only when "Contains states" is turned on: a format that could not be
+        // saved, or a country imported before this check existed, gets its State field on the next import.
+        foreach (array_keys($countryIds) as $countryId) {
+            if ((new Country($countryId))->contains_states && !$this->addStateToAddressFormat($countryId)) {
+                return false;
             }
         }
 

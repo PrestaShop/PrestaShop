@@ -66,6 +66,26 @@ class LocalizationPackStatesTest extends KernelTestCase
         $this->assertSame($format, $this->getFormat($spainId));
     }
 
+    /**
+     * A country whose states were imported while its format was not changed (a failed save, or an import
+     * made before this check existed) gets its State field on the next import of its states.
+     */
+    public function testReimportingExistingStatesAddsAMissingStateField(): void
+    {
+        $spainId = (int) Country::getByIso('ES');
+        $this->importStates('ES', 'ES-M', 'Madrid');
+        $addressFormat = new AddressFormat($spainId);
+        $addressFormat->format = str_replace("State:name\n", '', $this->getFormat($spainId));
+        $addressFormat->update();
+        Cache::clean('AddressFormat::getFormatDB' . $spainId);
+        $this->assertStringNotContainsString('State:', $this->getFormat($spainId));
+        $this->assertTrue((bool) (new Country($spainId))->contains_states);
+
+        $this->importStates('ES', 'ES-M', 'Madrid');
+
+        $this->assertStringContainsString("postcode city\nState:name\nCountry:name", $this->getFormat($spainId));
+    }
+
     private function importStates(string $countryIso, string $stateIso, string $stateName): void
     {
         $xml = simplexml_load_string(sprintf(
