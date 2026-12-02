@@ -88,15 +88,26 @@ class LegacyConnectionDriverTest extends KernelTestCase
         $this->assertTrue($this->rowExists(self::DOCTRINE_ROW));
     }
 
-    public function testOwnConnectionWithoutLegacyLink(): void
+    public function testDoctrineOpensLegacyLinkWhenConnectingFirst(): void
     {
         $instances = Db::$instance;
         Db::$instance = [];
         try {
             $connection = (new LegacyConnectionDriver())->connect($this->connection->getParams());
+
+            $this->assertArrayHasKey(0, Db::$instance);
+            $this->assertSame(Db::getInstance()->getLink(), $connection->getNativeConnection());
         } finally {
             Db::$instance = $instances;
         }
+    }
+
+    public function testOwnConnectionForAnotherDatabase(): void
+    {
+        $params = $this->connection->getParams();
+        unset($params['dbname']);
+
+        $connection = (new LegacyConnectionDriver())->connect($params);
 
         $this->assertNotSame(Db::getInstance()->getLink(), $connection->getNativeConnection());
     }

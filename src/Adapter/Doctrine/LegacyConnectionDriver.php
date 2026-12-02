@@ -13,6 +13,7 @@ use Doctrine\DBAL\Driver\AbstractMySQLDriver;
 use Doctrine\DBAL\Driver\Connection as DriverConnection;
 use Doctrine\DBAL\Driver\PDO\MySQL\Driver;
 use PDO;
+use PrestaShopException;
 use SensitiveParameter;
 
 /**
@@ -25,15 +26,28 @@ final class LegacyConnectionDriver extends AbstractMySQLDriver
         #[SensitiveParameter]
         array $params
     ): DriverConnection {
-        // Only an already opened master link is reused: connection failures keep surfacing as DBAL exceptions
-        if (isset(Db::$instance[0]) && $this->targetsLegacyDatabase($params)) {
-            $link = Db::$instance[0]->getLink();
+        if ($this->targetsLegacyDatabase($params)) {
+            // Not a PDO only without pdo_mysql, which Doctrine requires anyway
+            $link = $this->getLegacyLink();
             if ($link instanceof PDO) {
                 return new SharedLegacyConnection($link);
             }
         }
 
         return (new Driver())->connect($params);
+    }
+
+    /**
+     * Opens the legacy connection when Doctrine connects first, so legacy code reuses it later.
+     */
+    private function getLegacyLink(): mixed
+    {
+        try {
+            return Db::getInstance()->getLink();
+        } catch (PrestaShopException) {
+            // Let the native driver report the connection failure as a DBAL exception
+            return null;
+        }
     }
 
     private function targetsLegacyDatabase(

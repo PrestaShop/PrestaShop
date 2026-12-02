@@ -73,36 +73,32 @@ final class DoctrinePositionUpdateHandler implements PositionUpdateHandlerInterf
     public function updatePositions(PositionDefinitionInterface $positionDefinition, array $newPositions, $parentId = null)
     {
         try {
-            $this->connection->beginTransaction();
-            $positionIndex = $positionDefinition->getFirstPosition();
-            foreach ($newPositions as $rowId => $newPosition) {
-                $qb = $this->connection->createQueryBuilder();
-                $qb
-                    ->update($this->dbPrefix . $positionDefinition->getTable())
-                    ->set($positionDefinition->getPositionField(), ':position')
-                    ->andWhere($positionDefinition->getIdField() . ' = :rowId')
-                    ->setParameter('rowId', $rowId)
-                    ->setParameter('position', $positionIndex);
-
-                if (null !== $parentId && null !== $positionDefinition->getParentIdField()) {
+            $this->connection->transactional(function () use ($positionDefinition, $newPositions, $parentId): void {
+                $positionIndex = $positionDefinition->getFirstPosition();
+                foreach ($newPositions as $rowId => $newPosition) {
+                    $qb = $this->connection->createQueryBuilder();
                     $qb
-                        ->andWhere('`' . $positionDefinition->getParentIdField() . '` = :parentId')
-                        ->setParameter('parentId', $parentId);
-                }
+                        ->update($this->dbPrefix . $positionDefinition->getTable())
+                        ->set($positionDefinition->getPositionField(), ':position')
+                        ->andWhere($positionDefinition->getIdField() . ' = :rowId')
+                        ->setParameter('rowId', $rowId)
+                        ->setParameter('position', $positionIndex);
 
-                try {
-                    $qb->executeStatement();
-                } catch (Exception) {
-                    $this->connection->rollBack();
+                    if (null !== $parentId && null !== $positionDefinition->getParentIdField()) {
+                        $qb
+                            ->andWhere('`' . $positionDefinition->getParentIdField() . '` = :parentId')
+                            ->setParameter('parentId', $parentId);
+                    }
 
-                    throw new PositionUpdateException('Could not update #%i', 'Admin.Catalog.Notification', [$rowId]);
+                    try {
+                        $qb->executeStatement();
+                    } catch (Exception) {
+                        throw new PositionUpdateException('Could not update #%i', 'Admin.Catalog.Notification', [$rowId]);
+                    }
+                    ++$positionIndex;
                 }
-                ++$positionIndex;
-            }
-            $this->connection->commit();
+            });
         } catch (ConnectionException) {
-            $this->connection->rollBack();
-
             throw new PositionUpdateException('Could not update.', 'Admin.Catalog.Notification');
         }
     }
