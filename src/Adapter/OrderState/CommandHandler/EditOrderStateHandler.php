@@ -51,7 +51,9 @@ final class EditOrderStateHandler extends AbstractOrderStateHandler implements E
 
         $this->assertOrderStateWasFound($orderStateId, $orderState);
 
-        if (true === $command->isSendEmailEnabled() && null !== $command->getTemplate()) {
+        // The templates are checked whatever the send e-mail flag, so that no invalid template can be stored and
+        // then used once the e-mails are enabled by a later partial update
+        if (null !== $command->getTemplate()) {
             $this->orderStateValidator->assertTemplatesExist($command->getTemplate());
         }
 
@@ -98,10 +100,10 @@ final class EditOrderStateHandler extends AbstractOrderStateHandler implements E
 
         if (null !== $command->isSendEmailEnabled()) {
             $orderState->send_email = $command->isSendEmailEnabled();
+        }
 
-            if ($orderState->send_email && null !== $command->getTemplate()) {
-                $this->fillLocalizedValues($orderState, 'template', $command->getTemplate(), $propertiesToUpdate);
-            }
+        if (null !== $command->getTemplate()) {
+            $this->fillLocalizedValues($orderState, 'template', $command->getTemplate(), $propertiesToUpdate);
         }
 
         if (null !== $command->isPdfInvoice()) {

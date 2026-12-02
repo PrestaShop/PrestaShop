@@ -44,9 +44,7 @@ final class AddOrderStateHandler extends AbstractOrderStateHandler implements Ad
      */
     public function handle(AddOrderStateCommand $command)
     {
-        if ($command->isSendEmailEnabled()) {
-            $this->orderStateValidator->assertTemplatesExist($command->getLocalizedTemplates());
-        }
+        $this->orderStateValidator->assertTemplatesExist($command->getLocalizedTemplates());
 
         $orderState = new OrderState();
 
@@ -78,8 +76,6 @@ final class AddOrderStateHandler extends AbstractOrderStateHandler implements Ad
         $orderState->shipped = $command->isShipped();
         $orderState->paid = $command->isPaid();
         $orderState->delivery = $command->isDelivery();
-        if ($command->isSendEmailEnabled()) {
-            $orderState->template = $command->getLocalizedTemplates();
-        }
+        $orderState->template = $command->getLocalizedTemplates();
     }
 }

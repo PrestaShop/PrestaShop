@@ -136,8 +136,8 @@ Feature: OrderState
       | name[fr-FR]     | Le 1er statut de commande |
       | color           | #345678                   |
       | hasSendMail     | 0                         |
-      | template[en-US] |                           |
-      | template[fr-FR] |                           |
+      | template[en-US] | account                   |
+      | template[fr-FR] | account                   |
 
   Scenario: Edit order state (with Send Email enabled)
     When I update the order state "order_state_1st" with the following details:
@@ -163,12 +163,41 @@ Feature: OrderState
       | hasSendMail     | 0                         |
       | template[en-US] |                           |
       | template[fr-FR] |                           |
+    # The template is checked even when the e-mails are disabled, so it cannot be enabled later with an invalid one
     When I update the order state "order_state_1st" with the following details:
       | hasSendMail     | 0                         |
       | template[en-US] | no_such_template          |
-    Then the order state "order_state_1st" should have the following details:
+    Then I should get an order state constraint error with code "INVALID_TEMPLATE"
+    And the order state "order_state_1st" should have the following details:
       | hasSendMail     | 0                         |
       | template[en-US] |                           |
+
+  Scenario: Edit the template alone, then enable the e-mails alone
+    When I update the order state "order_state_1st" with the following details:
+      | template[en-US] | account                   |
+      | template[fr-FR] | account                   |
+    Then the order state "order_state_1st" should have the following details:
+      | hasSendMail     | 0                         |
+      | template[en-US] | account                   |
+      | template[fr-FR] | account                   |
+    When I update the order state "order_state_1st" with the following details:
+      | hasSendMail     | 1                         |
+    Then the order state "order_state_1st" should have the following details:
+      | hasSendMail     | 1                         |
+      | template[en-US] | account                   |
+      | template[fr-FR] | account                   |
+
+  Scenario: Updating the template in one language keeps the other languages
+    When I update the order state "order_state_1st" with the following details:
+      | hasSendMail     | 1                         |
+      | template[en-US] | account                   |
+      | template[fr-FR] | account                   |
+    And I update the order state "order_state_1st" with the following details:
+      | template[fr-FR] | order_conf                |
+    Then the order state "order_state_1st" should have the following details:
+      | hasSendMail     | 1                         |
+      | template[en-US] | account                   |
+      | template[fr-FR] | order_conf                |
 
   Scenario: Delete order state
     When I delete the order state "order_state_1st"
