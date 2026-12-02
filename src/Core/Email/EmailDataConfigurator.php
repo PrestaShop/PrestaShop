@@ -124,6 +124,7 @@ final class EmailDataConfigurator extends AbstractMultistoreConfiguration
     protected function buildResolver(): OptionsResolver
     {
         return (new OptionsResolver())
+            ->setIgnoreUndefined(true)
             ->setDefined(['send_emails_to', 'mail_method', 'subject_prefix', 'mail_type', 'log_emails', 'dkim_enable', 'smtp_config', 'dkim_config'])
             ->setAllowedTypes('send_emails_to', ['string', 'int', 'bool'])
             ->setAllowedTypes('mail_method', 'int')
@@ -157,7 +158,7 @@ final class EmailDataConfigurator extends AbstractMultistoreConfiguration
      */
     private function buildNestedResolver(array $fieldTypes): OptionsResolver
     {
-        $resolver = new OptionsResolver();
+        $resolver = (new OptionsResolver())->setIgnoreUndefined(true);
         foreach ($fieldTypes as $field => $types) {
             $resolver->setDefined($field)->setAllowedTypes($field, $types);
 
