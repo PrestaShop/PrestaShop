@@ -14,6 +14,7 @@ use Configuration;
 use Context;
 use Currency;
 use CustomizationField;
+use Language;
 use Product;
 use ReflectionClass;
 use ReflectionProperty;
@@ -102,7 +103,11 @@ final class CartControllerCoreTest extends KernelTestCase
         $this->customizationField->id_product = (int) $this->product->id;
         $this->customizationField->type = Product::CUSTOMIZE_TEXTFIELD;
         $this->customizationField->required = true;
-        $this->customizationField->name = [(int) Context::getContext()->language->id => 'Required text'];
+        $names = [];
+        foreach (Language::getIDs(false) as $languageId) {
+            $names[(int) $languageId] = 'Required text';
+        }
+        $this->customizationField->name = $names;
         self::assertTrue($this->customizationField->add());
         self::assertFalse($this->product->hasAllRequiredCustomizableFields());
 
