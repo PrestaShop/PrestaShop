@@ -20,7 +20,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: '16.x'
+          node-version: '26'
 
       - name: Install `new-theme` dependencies
         uses: ./.github/actions/npm-install
@@ -48,7 +48,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: '16.x'
+          node-version: '26'
 
       # npm ci checks the npm config of each package, it runs whenever its package.json or package-lock.json changes
       - name: Install `default` dependencies
