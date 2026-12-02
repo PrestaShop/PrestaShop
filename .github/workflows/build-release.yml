@@ -32,8 +32,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          # Commit builds can't determine PS version from ref; we assume that builds from commits will be v9+ only, so fallback is Node 20
-          node-version: ${{ startsWith(github.event.inputs.ref, '8.') && '16' || '20' }}
+          # Commit builds can't determine PS version from ref; we assume that builds from commits will be v9+ only, so fallback is Node 26
+          node-version: ${{ startsWith(github.event.inputs.ref, '8.') && '16' || '26' }}
 
       - name: Create build
         working-directory: ${{ github.workspace }}/prestashop-src
