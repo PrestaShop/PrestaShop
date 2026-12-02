@@ -20,6 +20,14 @@ class Password
     public const MIN_LENGTH = 8;
 
     /**
+     * @var int Maximum allowed password length for employee in bytes, whatever the password policy allows.
+     *
+     * It's limited to 72 bytes because of PASSWORD_BCRYPT algorithm
+     * used in password_hash() function.
+     */
+    public const MAX_LENGTH_IN_BYTES = 72;
+
+    /**
      * @var string
      */
     private $password;
@@ -73,7 +81,7 @@ class Password
     {
         $length = mb_strlen($password, 'UTF-8');
 
-        if ($this->minLength > $length || $length > $this->maxLength) {
+        if ($this->minLength > $length || $length > $this->maxLength || strlen($password) > self::MAX_LENGTH_IN_BYTES) {
             throw new EmployeeConstraintException(
                 sprintf(
                     'Employee password length must be between %d and %d',
