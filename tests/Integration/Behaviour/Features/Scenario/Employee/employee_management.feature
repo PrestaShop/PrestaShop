@@ -234,3 +234,24 @@ Feature: Employee management
       | Active | true |
     When I delete the employee api_employee
     Then employee api_employee does not exist
+
+  Scenario: I cannot edit a SuperAdmin employee without being a SuperAdmin
+    Given I Add new employee "super_employee" to shop "shop1" with the following details:
+      | First name         | Alan                       |
+      | Last name          | Turing                     |
+      | Email address      | alan.turing@prestashop.com |
+      | Password           | secretpassword             |
+      | Default page       | Dashboard                  |
+      | Language           | English (English)          |
+      | Active             | true                       |
+      | Permission profile | SuperAdmin                 |
+    And there is no employee in the legacy context
+    When I edit employee "super_employee" with the following details:
+      | Email address | attacker@example.com |
+    Then I should get an error that I cannot edit a SuperAdmin employee
+    When I edit employee "super_employee" with the following details:
+      | Active | false |
+    Then I should get an error that I cannot edit a SuperAdmin employee
+    And employee super_employee should have the following details:
+      | Email address | alan.turing@prestashop.com |
+      | Active        | true                       |

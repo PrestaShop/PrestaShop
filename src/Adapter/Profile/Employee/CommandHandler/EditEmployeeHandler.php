@@ -74,6 +74,12 @@ final class EditEmployeeHandler extends AbstractEmployeeHandler implements EditE
         $employee = new Employee($command->getEmployeeId()->getValue());
         $this->assertEmployeeWasFoundById($command->getEmployeeId(), $employee);
 
+        // The back office checks it before showing the form (EmployeeFormAccessChecker); the Admin API
+        // and the CLI have no form, and no employee in the context
+        if ($employee->isSuperAdmin() && !$this->legacyContext->getContext()->employee?->isSuperAdmin()) {
+            throw new InvalidProfileException('You cannot edit the SuperAdmin profile.');
+        }
+
         if (null !== $command->getProfileId()) {
             $canAccessProfile = $this->profileAccessChecker->canEmployeeAccessProfile(
                 $this->contextEmployeeProvider->getId(),
