@@ -8,7 +8,8 @@
 
 language: en-US
 tone_instructions: >-
-  Direct, no praise. One finding per comment, naming the .ai/ rule it breaks.
+  Direct, no praise. One finding per comment, naming the .ai/ rule it breaks, with the severity and format of
+  .ai/REVIEW.md ("Severity and comment format"); skip what its "Do not flag" section lists.
 
 reviews:
   profile: chill
@@ -103,7 +104,7 @@ knowledge_base:
       # references of CLAUDE.md or of a context are not followed: each context is mapped to the code it covers,
       # with the globs of its Claude rule (.claude/rules/domain|component/), the files check-conventions.php
       # maps to it too.
-      - files: ".ai/CONTEXT.md, .ai/CONTAINERS.md, .ai/GOTCHAS.md, .ai/MULTISTORE.md"
+      - files: ".ai/CONTEXT.md, .ai/CONTAINERS.md, .ai/GOTCHAS.md, .ai/MULTISTORE.md, .ai/REVIEW.md"
         applyTo: "**"
       - files: ".ai/STRUCTURE.md"
         applyTo: ".ai/**"
