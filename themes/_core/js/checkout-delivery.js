@@ -42,14 +42,14 @@ export default function () {
         });
       })
       .fail((resp) => {
-        prestashop.trigger('handleError', {
+        prestashop.emit('handleError', {
           eventType: 'updateDeliveryOptions',
           resp,
         });
       })
       .always(() => {
         pendingUpdates -= 1;
-        if (pendingUpdates === 0) {
+        if (pendingUpdates <= 0) {
           $confirmButton.prop('disabled', false);
         }
       });
