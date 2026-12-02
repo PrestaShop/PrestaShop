@@ -158,6 +158,7 @@ class ReleaseCreator
         // Filter AI tools (MD files are alredy filtered via a generic rule above)
         '\.ai.*',
         '\.claude.*',
+        '\.coderabbit\.yaml$',
         '\.cursor.*',
         '\.windsurf.*',
         '\.github/copilot-instructions\.md$',
