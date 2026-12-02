@@ -21,7 +21,6 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\Command\ToggleEmployeeStatusComma
 use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeException;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\InvalidProfileException;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Query\GetEmployeeForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Employee\QueryResult\EditableEmployee;
 use PrestaShop\PrestaShop\Core\Domain\Employee\ValueObject\EmployeeId;
@@ -241,14 +240,6 @@ class EmployeeFeatureContext extends AbstractDomainFeatureContext
     public function assertLastErrorIsEmployeeNotFound(): void
     {
         $this->assertLastErrorIs(EmployeeNotFoundException::class);
-    }
-
-    /**
-     * @Then I should get an error that I cannot edit a SuperAdmin employee
-     */
-    public function assertLastErrorIsSuperAdminEdit(): void
-    {
-        $this->assertLastErrorIs(InvalidProfileException::class);
     }
 
     /**
