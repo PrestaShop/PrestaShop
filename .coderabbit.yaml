@@ -145,6 +145,8 @@ knowledge_base:
         applyTo: "src/Adapter/Hook/**, src/Core/Hook/**, tests/Integration/Adapter/Hook/**, tests/Integration/Core/Hook/**, tests/Unit/Adapter/Hook/**, tests/Unit/Core/Hook/**"
       - files: ".ai/Component/Import/CONTEXT.md"
         applyTo: "src/Adapter/Import/**, src/Core/Import/**, src/PrestaShopBundle/Controller/Admin/Configure/AdvancedParameters/ImportController.php, tests/Integration/Adapter/Import/**, tests/Integration/Core/Import/**, tests/Unit/Adapter/Import/**, tests/Unit/Core/Import/**"
+      - files: ".ai/Component/Install/CONTEXT.md"
+        applyTo: "install-dev/data/xml/**, install-dev/langs/*/data/**, src/PrestaShopBundle/Install/**, tests/Integration/PrestaShopBundle/Install/**, tests/Unit/PrestaShopBundle/Install/**"
       - files: ".ai/Component/Javascript/CONTEXT.md"
         applyTo: "admin-dev/themes/new-theme/.webpack/common.js, admin-dev/themes/new-theme/js/**, admin-dev/themes/new-theme/public/*.bundle.js, js/pages/*/**"
       - files: ".ai/Component/Link/CONTEXT.md"
