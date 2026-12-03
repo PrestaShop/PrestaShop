@@ -6,13 +6,14 @@
 
 namespace PrestaShop\PrestaShop\Adapter\MailTemplate;
 
+use Configuration;
+use Mail;
 use PrestaShop\PrestaShop\Core\Language\LanguageInterface;
 use Smarty;
 use Tools;
 
 /**
- * Class MailPartialTemplateRenderer renders partial mail templates (especially for order). This
- * feature was moved in this service so that it can be shared between PaymentModule and MailPreviewVariablesBuilder.
+ * Renders the Smarty partials used in order emails and mail previews.
  */
 class MailPartialTemplateRenderer
 {
@@ -25,6 +26,27 @@ class MailPartialTemplateRenderer
     public function __construct(Smarty $smarty)
     {
         $this->smarty = $smarty;
+    }
+
+    /**
+     * Render a partial for a format enabled in the shop's mail settings.
+     */
+    public function renderForMailType(string $name, int $mailType, LanguageInterface $language, array $variables): string
+    {
+        $configuration = Configuration::get('PS_MAIL_TYPE');
+
+        // Check whether the shop generates a text part
+        if ($mailType === Mail::TYPE_TEXT && !in_array($configuration, [Mail::TYPE_TEXT, Mail::TYPE_BOTH])) {
+            return '';
+        }
+
+        // Check whether the shop generates an HTML part
+        if ($mailType === Mail::TYPE_HTML && !in_array($configuration, [Mail::TYPE_HTML, Mail::TYPE_BOTH, Mail::TYPE_BOTH_AUTOMATIC_TEXT])) {
+            return '';
+        }
+
+        // Render the requested format in the order language
+        return $this->render($name, $language, $variables);
     }
 
     /**

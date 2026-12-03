@@ -81,6 +81,8 @@ services:
       - '@doctrine.dbal.default_connection'
       - '%database_prefix%'
 
+  PrestaShop\PrestaShop\Adapter\Order\OrderConfirmationSender: ~
+
   # Defined here rather than in adapter/order.yml: PaymentModule::validateOrder() runs in the
   # hand-built front-office container, which imports this file, not adapter/order.yml.
   PrestaShop\PrestaShop\Adapter\Order\OrderCreationLock:
