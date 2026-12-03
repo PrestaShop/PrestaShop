@@ -1,8 +1,8 @@
 var version="9.3.3";
 var active_contextmenu=true;
 
-// Detect touch input for tooltips, swipe gestures and help visibility.
-var supportsTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+// Use touch controls for swipe gestures and help visibility when no input device supports hover.
+var supportsTouch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !window.matchMedia('(any-hover: hover)').matches;
 
 if(loading_bar){   
 if(!(/MSIE (\d+\.\d+);/.test(navigator.userAgent))){ 
