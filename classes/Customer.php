@@ -4,9 +4,13 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 use PrestaShop\PrestaShop\Adapter\CoreException;
+use PrestaShop\PrestaShop\Adapter\Customer\CustomerWelcomeMailer;
+use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Core\Domain\Customer\CustomerAccountOrigin;
 use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\InvalidShopConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
+use PrestaShop\PrestaShop\Core\Security\ResetPasswordTokenManager;
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
 /***
@@ -147,6 +151,7 @@ class CustomerCore extends ObjectModel
             'deleted' => [],
             'passwd' => ['setter' => 'setWsPasswd'],
         ],
+        'hidden_fields' => ['reset_password_token', 'reset_password_validity'],
         'associations' => [
             'groups' => ['resource' => 'group'],
         ],
@@ -189,7 +194,7 @@ class CustomerCore extends ObjectModel
             'id_lang' => ['type' => self::TYPE_INT, 'validate' => 'isUnsignedId', 'copy_post' => false],
             'date_add' => ['type' => self::TYPE_DATE, 'validate' => 'isDate', 'copy_post' => false],
             'date_upd' => ['type' => self::TYPE_DATE, 'validate' => 'isDate', 'copy_post' => false],
-            'reset_password_token' => ['type' => self::TYPE_STRING, 'validate' => 'isSha1', 'size' => 40, 'copy_post' => false],
+            'reset_password_token' => ['type' => self::TYPE_STRING, 'validate' => 'isResetPasswordTokenHash', 'size' => 64, 'copy_post' => false],
             'reset_password_validity' => ['type' => self::TYPE_DATE, 'validate' => 'isDateOrNull', 'copy_post' => false],
         ],
     ];
@@ -1260,7 +1265,7 @@ class CustomerCore extends ObjectModel
         $this->cleanGroups();
         $this->addGroups([Configuration::get('PS_CUSTOMER_GROUP')]);
         $this->id_default_group = (int) Configuration::get('PS_CUSTOMER_GROUP');
-        $this->stampResetPasswordToken();
+        $resetToken = empty($password) ? $this->stampResetPasswordToken() : null;
 
         if (!$this->update()) {
             return false;
@@ -1269,7 +1274,7 @@ class CustomerCore extends ObjectModel
         // If it's an anonymous conversion, we send him a link to set his new password.
         // Otherwise, just a welcome email, if configured.
         if (empty($password)) {
-            $this->sendWelcomeEmail($idLang, true);
+            $this->sendGuestConversionEmail($idLang, $resetToken);
         } elseif (Configuration::get('PS_CUSTOMER_CREATION_EMAIL')) {
             $this->sendWelcomeEmail($idLang);
         }
@@ -1281,73 +1286,51 @@ class CustomerCore extends ObjectModel
      * Sends an informational email to the customer, to notify him that
      * his account was created.
      *
-     * This email can optionally contain a link to set his new password.
-     *
      * @param int $idLang Language ID to send the email in
-     * @param bool $sendPasswordLink Should a template with a password reset link be used
+     * @param bool $sendPasswordLink Deprecated since 9.3.0, use sendGuestConversionEmail() instead
      *
      * @return bool If the mail was sent successfully
      */
     public function sendWelcomeEmail(int $idLang, bool $sendPasswordLink = false)
     {
-        // Use provided lang ID, or take the one from context
-        $language = new Language($idLang);
-        if (!Validate::isLoadedObject($language)) {
-            $language = Context::getContext()->language;
-        }
-
-        // Build basic email variables
-        $template = 'account';
-        $subject = Context::getContext()->getTranslator()->trans(
-            'Welcome!',
-            [],
-            'Emails.Subject',
-            $language->locale
-        );
-        $vars = [
-            '{firstname}' => $this->firstname,
-            '{lastname}' => $this->lastname,
-            '{email}' => $this->email,
-        ];
-
-        // If we are also sending a link to password, we will alter the template,
-        // change subject and add password URL to variables.
         if ($sendPasswordLink) {
-            $template = 'guest_to_customer';
-            $subject = Context::getContext()->getTranslator()->trans(
-                'Your guest account has been transformed into a customer account',
-                [],
-                'Emails.Subject',
-                $language->locale
+            @trigger_error(
+                sprintf('The $sendPasswordLink argument of %s is deprecated since 9.3.0, use sendGuestConversionEmail() instead.', __METHOD__),
+                E_USER_DEPRECATED
             );
-            $vars['{url}'] = Context::getContext()->link->getPageLink(
-                'password',
-                null,
-                null,
-                sprintf(
-                    'token=%s&id_customer=%s&reset_token=%s',
-                    $this->secure_key,
-                    (int) $this->id,
-                    $this->reset_password_token
-                )
-            );
+
+            // The stored token is a hash, so the link needs a new token
+            $resetToken = $this->stampResetPasswordToken();
+            if (!$this->update()) {
+                return false;
+            }
+
+            return $this->sendGuestConversionEmail($idLang, $resetToken);
         }
 
-        return Mail::Send(
-            (int) $idLang,
-            $template,
-            $subject,
-            $vars,
-            $this->email,
-            $this->firstname . ' ' . $this->lastname,
-            null,
-            null,
-            null,
-            null,
-            _PS_MAIL_DIR_,
-            false,
-            (int) $this->id_shop
-        );
+        /** @var Customer $customer */
+        $customer = $this;
+
+        return (new CustomerWelcomeMailer(Context::getContext()->getTranslator(), new LegacyContext()))
+            ->send($customer, CustomerAccountOrigin::CUSTOMER_REGISTRATION, null, $idLang);
+    }
+
+    /**
+     * Sends the email telling a guest that his account became a customer account,
+     * with a link to set his password.
+     *
+     * @param int $idLang Language ID to send the email in
+     * @param string $resetToken Token returned by stampResetPasswordToken(), the customer must be saved before
+     *
+     * @return bool If the mail was sent successfully
+     */
+    public function sendGuestConversionEmail(int $idLang, string $resetToken): bool
+    {
+        /** @var Customer $customer */
+        $customer = $this;
+
+        return (new CustomerWelcomeMailer(Context::getContext()->getTranslator(), new LegacyContext()))
+            ->send($customer, CustomerAccountOrigin::GUEST_TO_CUSTOMER, $resetToken, $idLang);
     }
 
     /**
@@ -1521,13 +1504,29 @@ class CustomerCore extends ObjectModel
     }
 
     /**
-     * Fill Reset password unique token with random sha1 and its validity date. For forgot password feature.
+     * Generates a reset password token with its validity date. For forgot password feature.
+     * Only its hash is kept in reset_password_token: the returned token is the one to send, it cannot be read back.
+     *
+     * @return string
      */
     public function stampResetPasswordToken()
     {
-        $this->reset_password_token = bin2hex(random_bytes(20));
+        $tokenManager = new ResetPasswordTokenManager();
+        $token = $tokenManager->generateToken();
+        $this->reset_password_token = $tokenManager->hash($token);
         $validity = (int) Configuration::get('PS_PASSWD_RESET_VALIDITY') ?: 1440;
         $this->reset_password_validity = date('Y-m-d H:i:s', strtotime('+' . $validity . ' minutes'));
+
+        return $token;
+    }
+
+    /**
+     * Checks a token received from a reset link against the stored hash and its validity date.
+     */
+    public function isValidResetPasswordToken(string $token): bool
+    {
+        return $this->hasRecentResetPasswordToken()
+            && (new ResetPasswordTokenManager())->matches($token, $this->reset_password_token);
     }
 
     /**
@@ -1548,10 +1547,17 @@ class CustomerCore extends ObjectModel
     }
 
     /**
-     * Returns the valid reset password token if it validity date is > now().
+     * Returns the hash of the reset password token if its validity date is > now().
+     *
+     * @deprecated since 9.3.0, the stored value is a hash and cannot be used in a reset link: use isValidResetPasswordToken()
      */
     public function getValidResetPasswordToken()
     {
+        @trigger_error(
+            sprintf('%s is deprecated since 9.3.0, use isValidResetPasswordToken() instead.', __METHOD__),
+            E_USER_DEPRECATED
+        );
+
         if (!$this->reset_password_token) {
             return false;
         }

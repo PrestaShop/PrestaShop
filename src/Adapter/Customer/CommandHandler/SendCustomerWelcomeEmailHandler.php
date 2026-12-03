@@ -46,12 +46,10 @@ final class SendCustomerWelcomeEmailHandler implements SendCustomerWelcomeEmailH
 
         $this->assertCustomerHasAnActiveAccount($customer);
 
-        if (!$command->origin->wasPasswordSetByCustomer() && !$customer->hasRecentResetPasswordToken()) {
-            $this->generateResetToken($customer);
-        }
+        $resetToken = $command->origin->wasPasswordSetByCustomer() ? null : $this->generateResetToken($customer);
 
         try {
-            $result = $this->mailer->send($customer, $command->origin);
+            $result = $this->mailer->send($customer, $command->origin, $resetToken);
         } catch (Exception $e) {
             $result = false;
         }
@@ -82,9 +80,9 @@ final class SendCustomerWelcomeEmailHandler implements SendCustomerWelcomeEmailH
     /**
      * @throws CannotSendCustomerWelcomeEmailException
      */
-    private function generateResetToken(Customer $customer): void
+    private function generateResetToken(Customer $customer): string
     {
-        $customer->stampResetPasswordToken();
+        $resetToken = $customer->stampResetPasswordToken();
 
         try {
             $result = $customer->update();
@@ -95,5 +93,7 @@ final class SendCustomerWelcomeEmailHandler implements SendCustomerWelcomeEmailH
         if (!$result) {
             throw new CannotSendCustomerWelcomeEmailException(\sprintf('Failed to store the password reset token of customer #%d.', $customer->id), 0, $e ?? null);
         }
+
+        return $resetToken;
     }
 }

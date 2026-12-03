@@ -13,6 +13,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Crypto\Hashing;
+use PrestaShop\PrestaShop\Core\Security\ResetPasswordTokenManager;
 use PrestaShopBundle\Entity\Employee\Employee;
 use PrestaShopBundle\Entity\Repository\EmployeeRepository;
 use PrestaShopBundle\Routing\AdminUrlGenerator;
@@ -24,35 +25,65 @@ class EmployeePasswordResetterTest extends TestCase
 {
     private const TOKEN = '0123456789abcdef0123456789abcdef01234567';
 
-    public function testSendResetEmailStoresARandomTokenOf40HexCharacters(): void
+    public function testSendResetEmailSendsARandomTokenAndStoresOnlyItsHash(): void
     {
         $employee = (new Employee())
             ->setEmail('employee@example.com')
             ->setPasswordLastGeneration(new DateTime('-1 day'));
         $repository = $this->createMock(EmployeeRepository::class);
         $repository->method('loadEmployeeByIdentifier')->willReturn($employee);
+        /** @var list<string> $sentUrls */
+        $sentUrls = [];
         $urlGenerator = $this->createMock(AdminUrlGenerator::class);
-        // Stops the call before Mail::Send(), once the token is stored and the reset URL built from it
-        $urlGenerator->method('generateAdminUrl')->willThrowException(new RuntimeException('mail not sent in this test'));
+        // Stops the call before Mail::Send(), once the token is stored and the reset URL built
+        $urlGenerator->method('generateAdminUrl')->willReturnCallback(function (string $url) use (&$sentUrls): string {
+            $sentUrls[] = $url;
 
-        $tokens = [];
+            throw new RuntimeException('mail not sent in this test');
+        });
+
+        $storedTokens = [];
         for ($i = 0; $i < 2; ++$i) {
             try {
                 $this->createResetter($repository, $urlGenerator)->sendResetEmail('employee@example.com');
             } catch (RuntimeException) {
             }
-            $tokens[] = $employee->getResetPasswordToken();
+            $storedTokens[] = $employee->getResetPasswordToken();
         }
 
-        $this->assertMatchesRegularExpression('/^[0-9a-f]{40}$/', (string) $tokens[0]);
-        $this->assertNotSame($tokens[0], $tokens[1]);
+        $this->assertMatchesRegularExpression('#^/reset-password/[0-9a-f]{40}$#', $sentUrls[0]);
+        $this->assertNotSame($sentUrls[0], $sentUrls[1]);
+        $this->assertSame(hash('sha256', substr($sentUrls[0], strlen('/reset-password/'))), $storedTokens[0]);
+        $this->assertSame(hash('sha256', substr($sentUrls[1], strlen('/reset-password/'))), $storedTokens[1]);
     }
 
     public function testGetEmployeeByValidResetPasswordTokenReturnsTheEmployeeOfThatToken(): void
     {
         $employee = $this->createEmployeeWithToken(self::TOKEN, new DateTime('+1 hour'));
+        $repository = $this->createMock(EmployeeRepository::class);
+        $repository->expects($this->once())
+            ->method('findOneBy')
+            ->with(['resetPasswordToken' => hash('sha256', self::TOKEN)])
+            ->willReturn($employee);
+        $resetter = $this->createResetter($repository, $this->createMock(AdminUrlGenerator::class));
 
-        $this->assertSame($employee, $this->createResetterFinding($employee)->getEmployeeByValidResetPasswordToken(self::TOKEN));
+        $this->assertSame($employee, $resetter->getEmployeeByValidResetPasswordToken(self::TOKEN));
+    }
+
+    public function testGetEmployeeByValidResetPasswordTokenRefusesTheStoredHash(): void
+    {
+        $employee = $this->createEmployeeWithToken(self::TOKEN, new DateTime('+1 hour'));
+
+        $this->assertNull($this->createResetterFinding($employee)->getEmployeeByValidResetPasswordToken(hash('sha256', self::TOKEN)));
+    }
+
+    public function testGetEmployeeByValidResetPasswordTokenRefusesATokenStoredInPlainText(): void
+    {
+        $employee = (new Employee())
+            ->setResetPasswordToken(self::TOKEN)
+            ->setResetPasswordValidity(new DateTime('+1 hour'));
+
+        $this->assertNull($this->createResetterFinding($employee)->getEmployeeByValidResetPasswordToken(self::TOKEN));
     }
 
     public function testGetEmployeeByValidResetPasswordTokenRefusesAnotherToken(): void
@@ -73,7 +104,7 @@ class EmployeePasswordResetterTest extends TestCase
     private function createEmployeeWithToken(string $token, DateTime $validity): Employee
     {
         return (new Employee())
-            ->setResetPasswordToken($token)
+            ->setResetPasswordToken(hash('sha256', $token))
             ->setResetPasswordValidity($validity);
     }
 
@@ -94,7 +125,8 @@ class EmployeePasswordResetterTest extends TestCase
             $this->createMock(TranslatorInterface::class),
             $urlGenerator,
             $this->createMock(Hashing::class),
-            'cookie_key'
+            'cookie_key',
+            new ResetPasswordTokenManager()
         );
     }
 }
