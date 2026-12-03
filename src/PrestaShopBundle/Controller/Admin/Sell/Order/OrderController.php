@@ -565,6 +565,7 @@ class OrderController extends PrestaShopAdminController
 
         $updateOrderShippingForm = $this->createForm(UpdateOrderShippingType::class, [
             'new_carrier_id' => $orderForViewing->getCarrierId(),
+            'set_shipped_state' => false,
             'send_in_transit_email' => true,
         ], [
             'order_id' => $orderId,

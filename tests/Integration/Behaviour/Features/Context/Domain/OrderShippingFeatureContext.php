@@ -22,14 +22,22 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier
+     * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier with in-transit email :sendInTransitEmail and mark as shipped :setShippedState
      *
      * @param string $orderReference
      * @param string $trackingNumber
      * @param string $carrierReference
+     * @param bool $sendInTransitEmail
+     * @param bool $setShippedState
      */
     public function updateOrderTrackingNumberToAndCarrierTo(
-        string $orderReference, string $trackingNumber, string $carrierReference
-    ) {
+        string $orderReference,
+        string $trackingNumber,
+        string $carrierReference,
+        bool $sendInTransitEmail = true,
+        bool $setShippedState = false,
+    ): void {
+        // Submit the tracking number and selected options for the current order carrier.
         $orderId = SharedStorage::getStorage()->get($orderReference);
         $order = new Order($orderId);
 
@@ -40,27 +48,42 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
                 $orderId,
                 $order->getIdOrderCarrier(),
                 $newCarrierId,
-                $trackingNumber
+                $trackingNumber,
+                $setShippedState,
+                $sendInTransitEmail,
             )
         );
     }
 
     /**
-     * @When I mark order :orderReference as shipped with Tracking number :trackingNumber and Carrier :carrier without sending an in-transit email
+     * @Given the test mailbox is empty
      */
-    public function markOrderAsShipped(string $orderReference, string $trackingNumber, string $carrierReference): void
+    public function emptyTestMailbox(): void
     {
-        // Submit the current order carrier and the requested shipping details.
-        $orderId = SharedStorage::getStorage()->get($orderReference);
-        $order = new Order($orderId);
-        $this->getCommandBus()->handle(new UpdateOrderShippingDetailsCommand(
-            $orderId,
-            $order->getIdOrderCarrier(),
-            SharedStorage::getStorage()->get($carrierReference),
-            $trackingNumber,
-            true,
-            false,
-        ));
+        $this->getMailDevClient()->deleteAllEmails();
+    }
+
+    /**
+     * @Then the test mailbox receives a package in transit email for :email with the tracking link :trackingUrl
+     */
+    public function assertInTransitEmail(string $email, string $trackingUrl): void
+    {
+        // Check the recipient, subject, and tracking link of the delivered message.
+        $emails = $this->getMailDevClient()->waitForEmails(1);
+        Assert::assertCount(1, $emails);
+        Assert::assertSame($email, $emails[0]['to'][0]['address']);
+        Assert::assertStringContainsString('Package in transit', $emails[0]['subject']);
+        Assert::assertStringContainsString($trackingUrl, $emails[0]['html']);
+    }
+
+    /**
+     * @Then the test mailbox still contains :emailCount email(s)
+     */
+    public function assertNoAdditionalEmails(int $emailCount): void
+    {
+        // Allow MailDev time to list any message accepted by its SMTP server.
+        $emails = $this->getMailDevClient()->waitForEmails($emailCount + 1);
+        Assert::assertCount($emailCount, $emails);
     }
 
     /**
