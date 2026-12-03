@@ -26,28 +26,11 @@ use PrestaShop\PrestaShop\Core\Repository\AbstractObjectModelRepository;
 
 class OrderReturnRepository extends AbstractObjectModelRepository
 {
-    /**
-     * @var OrderReturnValidator
-     */
-    private $orderReturnValidator;
-
-    private Connection $connection;
-
-    private string $dbPrefix;
-
-    /**
-     * @param OrderReturnValidator $orderReturnValidator
-     * @param Connection|null $connection optional for backward compatibility, will be required in 10.0
-     * @param string|null $dbPrefix optional for backward compatibility, will be required in 10.0
-     */
     public function __construct(
-        OrderReturnValidator $orderReturnValidator,
-        ?Connection $connection = null,
-        ?string $dbPrefix = null
+        private OrderReturnValidator $orderReturnValidator,
+        private Connection $connection,
+        private string $dbPrefix
     ) {
-        $this->orderReturnValidator = $orderReturnValidator;
-        $this->connection = $connection ?? SymfonyContainer::getInstance()->get('doctrine.dbal.default_connection');
-        $this->dbPrefix = $dbPrefix ?? _DB_PREFIX_;
     }
 
     /**
@@ -114,7 +97,7 @@ class OrderReturnRepository extends AbstractObjectModelRepository
      *
      * @throws OrderReturnNotFoundException
      */
-    public function getProductLines(OrderReturnId $orderReturnId): array
+    public function getProductsForReturn(OrderReturnId $orderReturnId): array
     {
         $this->get($orderReturnId);
 
@@ -161,25 +144,6 @@ class OrderReturnRepository extends AbstractObjectModelRepository
             'product_name' => (string) $row['product_name'],
             'customized_data' => $customizedData[(int) $row['id_customization']] ?? [],
         ], $rows);
-    }
-
-    /**
-     * Lists classic (non-customized) products attached to a return.
-     *
-     * Each row is the legacy associative array returned by Order::getProducts() augmented with
-     * 'product_quantity' (sum of returned qty for that order line) and 'customizations'
-     * (last id_customization seen — 0 when none). Keys match the indexes used by Order::getProducts().
-     *
-     * @deprecated since 9.2.1, use getProductLines() instead, this method merges customized lines into the classic rows
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    public function getProductsForReturn(OrderReturnId $orderReturnId): array
-    {
-        $orderReturn = $this->get($orderReturnId);
-        $order = new Order((int) $orderReturn->id_order);
-
-        return OrderReturn::getOrdersReturnProducts($orderReturnId->getValue(), $order);
     }
 
     /**
@@ -237,7 +201,7 @@ class OrderReturnRepository extends AbstractObjectModelRepository
      * Returns the legacy associative arrays produced by OrderReturn::getReturnedCustomizedProducts(),
      * each enriched with product_id, product_attribute_id, name, reference, id_address_delivery.
      *
-     * @deprecated since 9.2.1, use getProductLines() instead, this method lists the customized lines of every return of the order
+     * @deprecated since 9.2.1, use getProductsForReturn() instead, this method lists the customized lines of every return of the order
      *
      * @return array<int, array<string, mixed>>
      */

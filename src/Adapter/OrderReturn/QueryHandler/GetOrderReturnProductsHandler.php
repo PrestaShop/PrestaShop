@@ -47,7 +47,7 @@ class GetOrderReturnProductsHandler implements GetOrderReturnProductsHandlerInte
                     $line['customized_data']
                 )
             ),
-            $this->orderReturnRepository->getProductLines($query->getOrderReturnId())
+            $this->orderReturnRepository->getProductsForReturn($query->getOrderReturnId())
         );
     }
 }
