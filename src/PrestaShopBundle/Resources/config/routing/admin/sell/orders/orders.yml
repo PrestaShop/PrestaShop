@@ -175,6 +175,14 @@ admin_orders_remove_cart_rule:
     orderId: \d+
     orderCartRuleId: \d+
 
+admin_orders_send_confirmation:
+  path: /{orderId}/send-confirmation
+  methods: [ POST ]
+  defaults:
+    _controller: PrestaShopBundle\Controller\Admin\Sell\Order\OrderController::sendConfirmationAction
+  requirements:
+    orderId: \d+
+
 admin_orders_resend_email:
   path: /{orderId}/history/{orderHistoryId}/statuses/{orderStatusId}/resend-email
   methods: [ POST ]
