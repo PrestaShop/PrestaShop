@@ -136,10 +136,13 @@ class FormFieldTreeProvider
                 // Constrained to the current shop: on a multishop setup the catalog-wide lowest
                 // id may not be associated to this shop, and FooterType's link generation would
                 // reject it — reading the whole tree as not introspectable.
-                'product_id' => (int) $this->connection->fetchOne(
-                    'SELECT MIN(ps.id_product) FROM ' . $this->dbPrefix . 'product_shop ps WHERE ps.id_shop = :shopId',
-                    ['shopId' => $this->shopContext->getId()]
-                ),
+                'product_id' => (int) $this->connection->createQueryBuilder()
+                    ->select('MIN(ps.id_product)')
+                    ->from($this->dbPrefix . 'product_shop', 'ps')
+                    ->where('ps.id_shop = :shopId')
+                    ->setParameter('shopId', $this->shopContext->getId())
+                    ->executeQuery()
+                    ->fetchOne(),
                 'shop_id' => $this->shopContext->getId(),
                 'product_type' => ProductType::TYPE_STANDARD,
                 'tax_rules_group_id' => 0,

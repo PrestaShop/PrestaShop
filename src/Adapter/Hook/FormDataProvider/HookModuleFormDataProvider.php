@@ -39,20 +39,23 @@ class HookModuleFormDataProvider
             throw new CannotUpdateHookException(sprintf('Module with id "%d" cannot be loaded.', $moduleId));
         }
 
-        $sql = sprintf(
-            'SELECT DISTINCT file_name FROM `%shook_module_exceptions` WHERE id_module = :moduleId AND id_hook = :hookId',
-            $this->dbPrefix
-        );
-        $rows = $this->connection->fetchAllAssociative($sql, [
-            'moduleId' => $moduleId,
-            'hookId' => $hookId,
-        ]);
+        $fileNames = $this->connection->createQueryBuilder()
+            ->select('hme.file_name')
+            ->distinct()
+            ->from($this->dbPrefix . 'hook_module_exceptions', 'hme')
+            ->where('hme.id_module = :moduleId')
+            ->andWhere('hme.id_hook = :hookId')
+            ->setParameter('moduleId', $moduleId)
+            ->setParameter('hookId', $hookId)
+            ->executeQuery()
+            ->fetchFirstColumn()
+        ;
 
         return [
             'id_module' => $moduleId,
             'id_hook' => $hookId,
             'id_hook_original' => $hookId,
-            'exceptions' => implode(', ', array_column($rows, 'file_name')),
+            'exceptions' => implode(', ', $fileNames),
         ];
     }
 }
