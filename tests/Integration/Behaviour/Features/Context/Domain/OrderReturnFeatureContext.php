@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Behaviour\Features\Context\Domain;
 
+use Behat\Gherkin\Node\TableNode;
 use Exception;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturn\Command\BulkDeleteOrderReturnsCommand;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturn\Command\BulkDeleteProductsFromOrderReturnCommand;
@@ -63,72 +64,37 @@ class OrderReturnFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @When I query the products of order return :orderReturnReference
+     * @Then order return :orderReturnReference should contain the following products:
      */
-    public function queryProductsOfOrderReturn(string $orderReturnReference): void
+    public function assertOrderReturnProducts(string $orderReturnReference, TableNode $table): void
     {
         $orderReturnId = (int) $this->getSharedStorage()->get($orderReturnReference);
-        $products = $this->getCommandBus()->handle(new GetOrderReturnProducts($orderReturnId));
-        $this->getSharedStorage()->set($this->productsStorageKey($orderReturnReference), $products);
-    }
+        /** @var OrderReturnProductForEditing[] $products */
+        $products = $this->getQueryBus()->handle(new GetOrderReturnProducts($orderReturnId));
+        $expectedRows = $table->getColumnsHash();
 
-    /**
-     * @Then the queried products of order return :orderReturnReference should contain :count row(s)
-     */
-    public function assertQueriedProductsCount(string $orderReturnReference, int $count): void
-    {
-        $products = $this->getStoredProducts($orderReturnReference);
-        if (count($products) !== $count) {
+        if (count($products) !== count($expectedRows)) {
             throw new RuntimeException(sprintf(
                 'Expected %d products for order return "%s", got %d.',
-                $count,
+                count($expectedRows),
                 $orderReturnReference,
                 count($products)
             ));
         }
-    }
 
-    /**
-     * @Then the queried products of order return :orderReturnReference should contain a product with reference :reference and quantity :quantity
-     */
-    public function assertQueriedProductContainsReferenceWithQuantity(
-        string $orderReturnReference,
-        string $reference,
-        int $quantity
-    ): void {
-        foreach ($this->getStoredProducts($orderReturnReference) as $product) {
-            if ($product->getReference() === $reference && $product->getQuantity() === $quantity) {
-                return;
+        foreach ($expectedRows as $expectedRow) {
+            $product = $this->findProductByReference($products, $expectedRow['reference'], $orderReturnReference);
+            if ($product->getQuantity() !== (int) $expectedRow['quantity']) {
+                throw new RuntimeException(sprintf(
+                    'Expected quantity %d for product "%s" of order return "%s", got %d.',
+                    (int) $expectedRow['quantity'],
+                    $expectedRow['reference'],
+                    $orderReturnReference,
+                    $product->getQuantity()
+                ));
             }
+            $this->assertProductCustomization($product, $expectedRow['customized text'] ?? '', $orderReturnReference);
         }
-
-        throw new RuntimeException(sprintf(
-            'No product row with reference "%s" and quantity %d found for order return "%s".',
-            $reference,
-            $quantity,
-            $orderReturnReference
-        ));
-    }
-
-    /**
-     * @Then the queried product with reference :reference of order return :orderReturnReference should be customized with text :text
-     */
-    public function assertQueriedProductIsCustomizedWithText(string $reference, string $orderReturnReference, string $text): void
-    {
-        foreach ($this->getStoredProducts($orderReturnReference) as $product) {
-            if ($product->getReference() !== $reference) {
-                continue;
-            }
-            $fields = $product->getCustomizationFields();
-            if (!$product->isCustomization() || $product->getCustomizationId() === 0 || count($fields) !== 1
-                || $fields[0]->getType() !== Product::CUSTOMIZE_TEXTFIELD || $fields[0]->getValue() !== $text) {
-                throw new RuntimeException(sprintf('Product row "%s" of order return "%s" is not customized with text "%s".', $reference, $orderReturnReference, $text));
-            }
-
-            return;
-        }
-
-        throw new RuntimeException(sprintf('No product row with reference "%s" found for order return "%s".', $reference, $orderReturnReference));
     }
 
     /**
@@ -257,19 +223,34 @@ class OrderReturnFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @return OrderReturnProductForEditing[]
+     * @param OrderReturnProductForEditing[] $products
      */
-    private function getStoredProducts(string $orderReturnReference): array
+    private function findProductByReference(array $products, string $reference, string $orderReturnReference): OrderReturnProductForEditing
     {
-        $key = $this->productsStorageKey($orderReturnReference);
-        if (!$this->getSharedStorage()->exists($key)) {
-            throw new RuntimeException(sprintf(
-                'No queried products stored for order return "%s" — call the "I query the products of ..." step first.',
-                $orderReturnReference
-            ));
+        foreach ($products as $product) {
+            if ($product->getReference() === $reference) {
+                return $product;
+            }
         }
 
-        return $this->getSharedStorage()->get($key);
+        throw new RuntimeException(sprintf('No product row with reference "%s" found for order return "%s".', $reference, $orderReturnReference));
+    }
+
+    private function assertProductCustomization(OrderReturnProductForEditing $product, string $expectedText, string $orderReturnReference): void
+    {
+        if ($expectedText === '') {
+            if ($product->isCustomization()) {
+                throw new RuntimeException(sprintf('Product row "%s" of order return "%s" should not be customized.', $product->getReference(), $orderReturnReference));
+            }
+
+            return;
+        }
+
+        $fields = $product->getCustomizationFields();
+        if (!$product->isCustomization() || $product->getCustomizationId() === 0 || count($fields) !== 1
+            || $fields[0]->getType() !== Product::CUSTOMIZE_TEXTFIELD || $fields[0]->getValue() !== $expectedText) {
+            throw new RuntimeException(sprintf('Product row "%s" of order return "%s" is not customized with text "%s".', $product->getReference(), $orderReturnReference, $expectedText));
+        }
     }
 
     private function lookupProduct(int $orderReturnId, string $reference): OrderReturnProductForEditing
@@ -286,11 +267,6 @@ class OrderReturnFeatureContext extends AbstractDomainFeatureContext
             $reference,
             $orderReturnId
         ));
-    }
-
-    private function productsStorageKey(string $orderReturnReference): string
-    {
-        return 'order_return_products_' . $orderReturnReference;
     }
 
     private function stagedStorageKey(string $orderReturnReference): string
