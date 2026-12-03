@@ -43,9 +43,12 @@ class LogRepository implements RepositoryInterface
      */
     public function findAll()
     {
-        $result = $this->connection->executeQuery("SELECT l.* FROM $this->logTable l");
-
-        return $result->fetchAllAssociative();
+        return $this->connection->createQueryBuilder()
+            ->select('l.*')
+            ->from($this->logTable, 'l')
+            ->executeQuery()
+            ->fetchAllAssociative()
+        ;
     }
 
     /**

@@ -7,8 +7,8 @@
 namespace PrestaShopBundle\Entity\Repository;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManager;
-use PDO;
 use PrestaShop\PrestaShop\Adapter\ImageManager;
 use PrestaShop\PrestaShop\Adapter\LegacyContext as ContextAdapter;
 use PrestaShopBundle\Entity\StockMvt;
@@ -220,23 +220,17 @@ class StockMovementRepository extends StockManagementRepository
      */
     public function getEmployees()
     {
-        $query = str_replace(
-            '{table_prefix}',
-            $this->tablePrefix,
-            'SELECT DISTINCT sm.id_employee, CONCAT(sm.employee_lastname, \' \', sm.employee_firstname) AS name
-            FROM {table_prefix}stock_mvt sm
-            INNER JOIN {table_prefix}stock_available sa ON (sa.id_stock_available = sm.id_stock)
-            WHERE
-            sa.id_shop = :shop_id
-            ORDER BY name ASC'
-        );
-
-        $statement = $this->connection->prepare($query);
-        $statement->bindValue('shop_id', $this->getContextualShopId(), PDO::PARAM_INT);
-        $result = $statement->executeQuery();
-
-        $rows = $result->fetchAllAssociative();
-        $result->free();
+        $rows = $this->connection->createQueryBuilder()
+            ->select('sm.id_employee', 'CONCAT(sm.employee_lastname, \' \', sm.employee_firstname) AS name')
+            ->distinct()
+            ->from($this->tablePrefix . 'stock_mvt', 'sm')
+            ->innerJoin('sm', $this->tablePrefix . 'stock_available', 'sa', 'sa.id_stock_available = sm.id_stock')
+            ->where('sa.id_shop = :shop_id')
+            ->orderBy('name', 'ASC')
+            ->setParameter('shop_id', $this->getContextualShopId(), ParameterType::INTEGER)
+            ->executeQuery()
+            ->fetchAllAssociative()
+        ;
         $employees = $this->castNumericToInt($rows);
 
         return $employees;
@@ -251,36 +245,33 @@ class StockMovementRepository extends StockManagementRepository
      */
     public function getTypes($grouped = false)
     {
+        $qb = $this->connection->createQueryBuilder()
+            ->from($this->tablePrefix . 'stock_mvt', 'sm')
+            ->innerJoin('sm', $this->tablePrefix . 'stock_available', 'sa', 'sa.id_stock_available = sm.id_stock')
+            ->innerJoin(
+                'sm',
+                $this->tablePrefix . 'stock_mvt_reason_lang',
+                'smrl',
+                'smrl.id_stock_mvt_reason = sm.id_stock_mvt_reason AND smrl.id_lang = :language_id'
+            )
+            ->where('sa.id_shop = :shop_id')
+            ->orderBy('name', 'ASC')
+            ->setParameter('language_id', $this->getCurrentLanguageId(), ParameterType::INTEGER)
+            ->setParameter('shop_id', $this->getContextualShopId(), ParameterType::INTEGER)
+        ;
         if ($grouped) {
-            $select = 'GROUP_CONCAT(DISTINCT sm.id_stock_mvt_reason) as id_stock_mvt_reason, smrl.name AS name';
-            $groupBy = 'GROUP BY name';
+            $qb
+                ->select('GROUP_CONCAT(DISTINCT sm.id_stock_mvt_reason) as id_stock_mvt_reason', 'smrl.name AS name')
+                ->groupBy('name')
+            ;
         } else {
-            $select = 'sm.id_stock_mvt_reason, smrl.name AS name';
-            $groupBy = 'GROUP BY id_stock_mvt_reason';
+            $qb
+                ->select('sm.id_stock_mvt_reason', 'smrl.name AS name')
+                ->groupBy('id_stock_mvt_reason')
+            ;
         }
 
-        $query = str_replace(
-            '{table_prefix}',
-            $this->tablePrefix,
-            'SELECT ' . $select . '
-            FROM {table_prefix}stock_mvt sm
-            INNER JOIN {table_prefix}stock_available sa ON (sa.id_stock_available = sm.id_stock)
-            INNER JOIN {table_prefix}stock_mvt_reason_lang smrl ON (
-              smrl.id_stock_mvt_reason = sm.id_stock_mvt_reason
-              AND smrl.id_lang = :language_id)
-            WHERE
-            sa.id_shop = :shop_id
-            ' . $groupBy . '
-            ORDER BY name ASC'
-        );
-
-        $statement = $this->connection->prepare($query);
-        $statement->bindValue('language_id', $this->getCurrentLanguageId(), PDO::PARAM_INT);
-        $statement->bindValue('shop_id', $this->getContextualShopId(), PDO::PARAM_INT);
-        $result = $statement->executeQuery();
-
-        $rows = $result->fetchAllAssociative();
-        $result->free();
+        $rows = $qb->executeQuery()->fetchAllAssociative();
 
         if ($grouped) {
             $types = $this->castIdsToArray($rows);

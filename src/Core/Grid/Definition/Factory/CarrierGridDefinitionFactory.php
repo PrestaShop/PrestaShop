@@ -351,10 +351,13 @@ class CarrierGridDefinitionFactory extends AbstractGridDefinitionFactory
 
     protected function hasActiveExternalModuleCarriers()
     {
-        $sql = 'SELECT count(external_module_name)
-                FROM ' . $this->dbPrefix . 'carrier
-                WHERE deleted = 0 AND external_module_name != ""';
-
-        return (int) $this->connection->fetchOne($sql) > 0;
+        return (int) $this->connection->createQueryBuilder()
+            ->select('COUNT(c.external_module_name)')
+            ->from($this->dbPrefix . 'carrier', 'c')
+            ->where('c.deleted = 0')
+            ->andWhere('c.external_module_name != ""')
+            ->executeQuery()
+            ->fetchOne() > 0
+        ;
     }
 }

@@ -8,10 +8,10 @@ namespace PrestaShopBundle\Entity\Repository;
 
 use Context;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Statement;
 use Doctrine\ORM\EntityManager;
 use Employee;
-use PDO;
 use PrestaShop\PrestaShop\Adapter\ImageManager;
 use PrestaShop\PrestaShop\Adapter\LegacyContext as ContextAdapter;
 use PrestaShopBundle\Api\QueryParamsCollection;
@@ -382,9 +382,9 @@ abstract class StockManagementRepository
         $shopGroup = $shop->getGroup();
         $languageId = $this->getCurrentLanguageId();
 
-        $statement->bindValue('shop_id', $shopId, PDO::PARAM_INT);
-        $statement->bindValue('language_id', $languageId, PDO::PARAM_INT);
-        $statement->bindValue('state', Product::STATE_SAVED, PDO::PARAM_INT);
+        $statement->bindValue('shop_id', $shopId, ParameterType::INTEGER);
+        $statement->bindValue('language_id', $languageId, ParameterType::INTEGER);
+        $statement->bindValue('state', Product::STATE_SAVED, ParameterType::INTEGER);
 
         // if quantities are shared between shops of the group
         if ($shopGroup->share_stock) {
@@ -395,16 +395,16 @@ abstract class StockManagementRepository
             $stockGroupId = 0;
         }
 
-        $statement->bindValue('stock_shop_id', $stockShopId, PDO::PARAM_INT);
-        $statement->bindValue('stock_group_id', $stockGroupId, PDO::PARAM_INT);
+        $statement->bindValue('stock_shop_id', $stockShopId, ParameterType::INTEGER);
+        $statement->bindValue('stock_group_id', $stockGroupId, ParameterType::INTEGER);
 
         if ($queryParams) {
             $this->bindValuesInStatement($statement, $queryParams);
         }
 
         if ($productIdentity) {
-            $statement->bindValue('product_id', $productIdentity->getProductId(), PDO::PARAM_INT);
-            $statement->bindValue('combination_id', $productIdentity->getCombinationId(), PDO::PARAM_INT);
+            $statement->bindValue('product_id', $productIdentity->getProductId(), ParameterType::INTEGER);
+            $statement->bindValue('combination_id', $productIdentity->getCombinationId(), ParameterType::INTEGER);
         }
     }
 
@@ -418,9 +418,9 @@ abstract class StockManagementRepository
 
         foreach ($sqlParams as $name => $value) {
             if (is_int($value)) {
-                $statement->bindValue($name, $value, PDO::PARAM_INT);
+                $statement->bindValue($name, $value, ParameterType::INTEGER);
             } else {
-                $statement->bindValue($name, $value, PDO::PARAM_STR);
+                $statement->bindValue($name, $value, ParameterType::STRING);
             }
         }
     }
@@ -435,7 +435,7 @@ abstract class StockManagementRepository
         $statement->bindValue(
             QueryParamsCollection::SQL_PARAM_MAX_RESULTS,
             $paginationParams[QueryParamsCollection::SQL_PARAM_MAX_RESULTS],
-            PDO::PARAM_INT
+            ParameterType::INTEGER
         );
     }
 
@@ -522,29 +522,29 @@ abstract class StockManagementRepository
     protected function getProductFeatures(array $row)
     {
         if (!isset($this->productFeatures[$row['product_id']])) {
-            $query = 'SELECT GROUP_CONCAT(
-                      CONCAT(fp.id_feature, ":", fp.id_feature_value)
-                      ORDER BY fp.id_feature_value
-                    ) AS features
-                        FROM ' . $this->tablePrefix . 'feature_product fp
-                            JOIN  ' . $this->tablePrefix . 'feature f ON (
-                                fp.id_feature = f.id_feature
-                            )
-                            JOIN ' . $this->tablePrefix . 'feature_shop fs ON (
-                                fs.id_shop = :shop_id AND
-                                fs.id_feature = f.id_feature
-                            )
-                            JOIN ' . $this->tablePrefix . 'feature_value fv ON (
-                                f.id_feature = fv.id_feature AND
-                                fp.id_feature_value = fv.id_feature_value
-                            )
-                        WHERE fv.custom = 0 AND fp.id_product=:id_product';
-            $statement = $this->connection->prepare($query);
-            $statement->bindValue('id_product', (int) $row['product_id'], PDO::PARAM_INT);
-            $statement->bindValue('shop_id', $this->getContextualShopId(), PDO::PARAM_INT);
-            $result = $statement->executeQuery();
-            $this->productFeatures[$row['product_id']] = $result->fetchOne();
-            $result->free();
+            $this->productFeatures[$row['product_id']] = $this->connection->createQueryBuilder()
+                ->select('GROUP_CONCAT(CONCAT(fp.id_feature, ":", fp.id_feature_value) ORDER BY fp.id_feature_value)')
+                ->from($this->tablePrefix . 'feature_product', 'fp')
+                ->innerJoin('fp', $this->tablePrefix . 'feature', 'f', 'fp.id_feature = f.id_feature')
+                ->innerJoin(
+                    'f',
+                    $this->tablePrefix . 'feature_shop',
+                    'fs',
+                    'fs.id_shop = :shop_id AND fs.id_feature = f.id_feature'
+                )
+                ->innerJoin(
+                    'f',
+                    $this->tablePrefix . 'feature_value',
+                    'fv',
+                    'f.id_feature = fv.id_feature AND fp.id_feature_value = fv.id_feature_value'
+                )
+                ->where('fv.custom = 0')
+                ->andWhere('fp.id_product = :id_product')
+                ->setParameter('id_product', (int) $row['product_id'], ParameterType::INTEGER)
+                ->setParameter('shop_id', $this->getContextualShopId(), ParameterType::INTEGER)
+                ->executeQuery()
+                ->fetchOne()
+            ;
         }
 
         return (string) $this->productFeatures[$row['product_id']];
@@ -557,17 +557,15 @@ abstract class StockManagementRepository
      */
     protected function getCombinationCoverId(array $row)
     {
-        $query = 'SELECT id_image
-                  FROM ' . $this->tablePrefix . 'product_attribute_image pai
-                  WHERE id_product_attribute=:id_product_attribute
-                  LIMIT 1';
-        $statement = $this->connection->prepare($query);
-        $statement->bindValue('id_product_attribute', (int) $row['combination_id'], PDO::PARAM_INT);
-        $result = $statement->executeQuery();
-        $combinationCoverId = (int) $result->fetchOne();
-        $result->free();
-
-        return $combinationCoverId;
+        return (int) $this->connection->createQueryBuilder()
+            ->select('pai.id_image')
+            ->from($this->tablePrefix . 'product_attribute_image', 'pai')
+            ->where('pai.id_product_attribute = :id_product_attribute')
+            ->setParameter('id_product_attribute', (int) $row['combination_id'], ParameterType::INTEGER)
+            ->setMaxResults(1)
+            ->executeQuery()
+            ->fetchOne()
+        ;
     }
 
     /**
@@ -577,25 +575,16 @@ abstract class StockManagementRepository
      */
     protected function getProductAttributes(array $row)
     {
-        $query = 'SELECT GROUP_CONCAT(
-                    CONCAT(ag.id_attribute_group, ":", a.id_attribute)
-                    ORDER BY ag.id_attribute_group, a.id_attribute
-                ) AS attributes
-                    FROM ' . $this->tablePrefix . 'product_attribute_combination pac
-                        JOIN ' . $this->tablePrefix . 'attribute a ON (
-                            pac.id_attribute = a.id_attribute
-                        )
-                        JOIN ' . $this->tablePrefix . 'attribute_group ag ON (
-                            ag.id_attribute_group = a.id_attribute_group
-                        )
-                    WHERE pac.id_product_attribute=:id_product_attribute';
-        $statement = $this->connection->prepare($query);
-        $statement->bindValue('id_product_attribute', (int) $row['combination_id'], PDO::PARAM_INT);
-        $result = $statement->executeQuery();
-        $productAttributes = $result->fetchOne();
-        $result->free();
-
-        return (string) $productAttributes;
+        return (string) $this->connection->createQueryBuilder()
+            ->select('GROUP_CONCAT(CONCAT(ag.id_attribute_group, ":", a.id_attribute) ORDER BY ag.id_attribute_group, a.id_attribute)')
+            ->from($this->tablePrefix . 'product_attribute_combination', 'pac')
+            ->innerJoin('pac', $this->tablePrefix . 'attribute', 'a', 'pac.id_attribute = a.id_attribute')
+            ->innerJoin('a', $this->tablePrefix . 'attribute_group', 'ag', 'ag.id_attribute_group = a.id_attribute_group')
+            ->where('pac.id_product_attribute = :id_product_attribute')
+            ->setParameter('id_product_attribute', (int) $row['combination_id'], ParameterType::INTEGER)
+            ->executeQuery()
+            ->fetchOne()
+        ;
     }
 
     /**
