@@ -12,6 +12,7 @@ use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\DateRange;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+use Symfony\Component\Validator\Exception\UnexpectedValueException;
 
 /**
  * Validates ranges of date range
@@ -30,7 +31,7 @@ class DateRangeValidator extends ConstraintValidator
         }
 
         if (!is_array($value)) {
-            throw new UnexpectedTypeException($value, 'array');
+            throw new UnexpectedValueException($value, 'array');
         }
 
         if (!empty($value['from']) && !empty($value['to'])) {
