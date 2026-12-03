@@ -16,7 +16,8 @@ if (!function_exists('dump')) {
 }
 
 /**
- * Sanitize data which will be injected into SQL query
+ * Escapes a value written between quotes in an SQL query.
+ * Never use it for an identifier (table, column, alias): use bqSQL().
  *
  * @param string $string SQL data which will be injected into SQL query
  * @param bool $htmlOK Does data contain HTML code ? (optional)
@@ -27,6 +28,13 @@ function pSQL($string, $htmlOK = false)
     return Db::getInstance()->escape($string, $htmlOK);
 }
 
+/**
+ * Escapes an identifier (table, column, alias) written between backticks in an SQL query.
+ * Never use it for a value: use pSQL().
+ *
+ * @param string $string Identifier, without its surrounding backticks
+ * @return string
+ */
 function bqSQL($string)
 {
     // In a backtick-quoted identifier a backslash escapes nothing: the backtick must be doubled.
