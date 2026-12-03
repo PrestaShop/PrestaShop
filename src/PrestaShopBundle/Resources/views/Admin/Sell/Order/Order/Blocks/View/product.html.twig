@@ -44,11 +44,16 @@
     {% if isAvailableQuantityDisplayed and product.quantityInStockAtOrder is not null %}
       <div>
         {% if product.quantityInStockAtOrder <= 0 %}
-          <span class="badge badge-warning">{{ 'None recorded in stock when added'|trans({}, 'Admin.Orderscustomers.Feature') }}</span>
+          <span class="badge badge-warning">{{ 'Was out of stock'|trans({}, 'Admin.Orderscustomers.Feature') }}</span>
         {% elseif product.quantityInStockAtOrder >= product.quantity %}
-          <span class="badge badge-success">{{ 'Current quantity was in stock when added'|trans({}, 'Admin.Orderscustomers.Feature') }}</span>
+          <span class="badge badge-success">{{ 'Was in stock'|trans({}, 'Admin.Orderscustomers.Feature') }}</span>
         {% else %}
-          <span class="badge badge-warning">{{ 'Confirmed in stock when added: %quantity%'|trans({'%quantity%': product.quantityInStockAtOrder}, 'Admin.Orderscustomers.Feature') }}</span>
+          <span class="badge badge-warning">
+            {{ 'Was in stock: %in_stock% / %quantity% pcs.'|trans({
+              '%in_stock%': product.quantityInStockAtOrder,
+              '%quantity%': product.quantity,
+            }, 'Admin.Orderscustomers.Feature') }}
+          </span>
         {% endif %}
       </div>
     {% endif %}
