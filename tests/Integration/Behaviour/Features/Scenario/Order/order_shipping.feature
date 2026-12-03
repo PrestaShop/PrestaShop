@@ -29,12 +29,18 @@ Feature: Order from Back Office (BO)
       | message             | test             |
       | payment module name | dummy_payment    |
       | status              | Payment accepted |
-    When I update order "bo_order1" Tracking number to "TEST1234" and Carrier to "default_carrier"
+    When I update order "bo_order1" Tracking number to "TEST1234" and Carrier to "default_carrier" with in-transit email "disabled" and mark as shipped "disabled"
     Then order "bo_order1" has Tracking number "TEST1234"
     And order "bo_order1" has status "Payment accepted"
-    When I mark order "bo_order1" as shipped with Tracking number "TEST5678" and Carrier "default_carrier" without sending an in-transit email
+    And order "bo_order1" has 1 status in history
+    When I update order "bo_order1" Tracking number to "TEST5678" and Carrier to "default_carrier" with in-transit email "disabled" and mark as shipped "enabled"
     Then order "bo_order1" has Tracking number "TEST5678"
     And order "bo_order1" has status "Shipped"
+    And order "bo_order1" has 2 statuses in history
+    When I update order "bo_order1" Tracking number to "TEST9012" and Carrier to "default_carrier" with in-transit email "disabled" and mark as shipped "enabled"
+    Then order "bo_order1" has Tracking number "TEST9012"
+    And order "bo_order1" has status "Shipped"
+    And order "bo_order1" has 2 statuses in history
 
   Scenario: Use a carrier that depends on price, add product to change order total the shipping price should update as well
     Given I select carrier "price_carrier" for cart "dummy_cart"
@@ -1044,3 +1050,24 @@ Feature: Order from Back Office (BO)
     And the first invoice from order "bo_order1" should have following shipping tax details:
       | total_tax_excl | rate | total_amount |
       | 5.0            | 0.00 | 0.00         |
+
+  Scenario: Send an in-transit email only when requested for a new tracking number
+    Given I edit carrier "default_carrier" with specified properties and update its reference:
+      | trackingUrl | https://example.com/track/@ |
+    And I select carrier "default_carrier" for cart "dummy_cart"
+    And I add order "bo_order1" with the following details:
+      | cart                | dummy_cart       |
+      | message             | test             |
+      | payment module name | dummy_payment    |
+      | status              | Payment accepted |
+    And email sending is enabled
+    And the test mailbox is empty
+    When I update order "bo_order1" Tracking number to "TEST1234" and Carrier to "default_carrier" with in-transit email "enabled" and mark as shipped "disabled"
+    Then order "bo_order1" has Tracking number "TEST1234"
+    And the test mailbox receives a package in transit email for "pub@prestashop.com" with the tracking link "https://example.com/track/TEST1234"
+    When I update order "bo_order1" Tracking number to "TEST5678" and Carrier to "default_carrier" with in-transit email "disabled" and mark as shipped "disabled"
+    Then order "bo_order1" has Tracking number "TEST5678"
+    And the test mailbox still contains 1 email
+    When I update order "bo_order1" Tracking number to "TEST5678" and Carrier to "default_carrier" with in-transit email "enabled" and mark as shipped "disabled"
+    Then order "bo_order1" has Tracking number "TEST5678"
+    And the test mailbox still contains 1 email

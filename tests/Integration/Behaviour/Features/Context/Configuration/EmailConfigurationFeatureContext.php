@@ -17,4 +17,12 @@ class EmailConfigurationFeatureContext extends AbstractConfigurationFeatureConte
     {
         $this->setConfiguration('PS_MAIL_METHOD', Mail::METHOD_DISABLE);
     }
+
+    /**
+     * @Given email sending is enabled
+     */
+    public function enableEmail(): void
+    {
+        $this->setConfiguration('PS_MAIL_METHOD', Mail::METHOD_SMTP);
+    }
 }
