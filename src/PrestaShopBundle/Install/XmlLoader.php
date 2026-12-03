@@ -708,10 +708,10 @@ class XmlLoader
     public function generatePrimary($entity, $primary)
     {
         if (!isset($this->primaries[$entity])) {
-            $entity = Db::getInstance()->escape($entity, false, true);
-            $primary = Db::getInstance()->escape($primary, false, true);
+            $entity = bqSQL($entity);
+            $primary = bqSQL($primary);
             $this->primaries[$entity] = (int) Db::getInstance()->getValue(
-                'SELECT ' . $primary . ' FROM `' . _DB_PREFIX_ . $entity . '` ORDER BY `' . $primary . '` DESC'
+                'SELECT `' . $primary . '` FROM `' . _DB_PREFIX_ . $entity . '` ORDER BY `' . $primary . '` DESC'
             );
         }
 
@@ -944,7 +944,7 @@ class XmlLoader
 
     public function hasElements($table)
     {
-        $table = Db::getInstance()->escape($table, false, true);
+        $table = bqSQL($table);
 
         return (bool) Db::getInstance()->getValue('SELECT COUNT(*) FROM `' . _DB_PREFIX_ . $table . '`');
     }
