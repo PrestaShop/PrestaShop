@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Core\Grid\Query;
 
 use Customer;
+use Doctrine\DBAL\ArrayParameterType;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
@@ -27,6 +28,7 @@ class CustomerGroupsQueryBuilderTest extends KernelTestCase
     private const SHOP_ID = 1;
     private const CUSTOMERS_GROUP_ID = 3;
     private const TEN_MEMBERS = 10;
+    private const CREATION_DATE = '2001-02-03';
 
     private static int $fivePercentGroupId;
     private static int $fifteenPercentGroupId;
@@ -49,6 +51,16 @@ class CustomerGroupsQueryBuilderTest extends KernelTestCase
         for ($i = 0; $i < self::TEN_MEMBERS; ++$i) {
             self::addMember(self::$fifteenPercentGroupId, $i);
         }
+
+        // The default groups can be created the same day (a test database built just before the run): a fixed date
+        // tells the groups of the test apart
+        self::getContainer()->get('doctrine.dbal.default_connection')->createQueryBuilder()
+            ->update(self::getContainer()->getParameter('database_prefix') . 'group')
+            ->set('date_add', ':dateAdd')
+            ->where('id_group IN (:groupIds)')
+            ->setParameter('dateAdd', self::CREATION_DATE . ' 10:00:00')
+            ->setParameter('groupIds', [self::$fivePercentGroupId, self::$fifteenPercentGroupId, self::$halfPercentGroupId], ArrayParameterType::INTEGER)
+            ->executeStatement();
         self::ensureKernelShutdown();
     }
 
@@ -106,7 +118,7 @@ class CustomerGroupsQueryBuilderTest extends KernelTestCase
         yield 'reduction still narrows down' => [['reduction' => 15], ['fifteen']];
         yield 'members is a partial match' => [['members' => 1], ['customers', 'fifteen']];
         yield 'show prices' => [['show_prices' => 0], ['fifteen']];
-        yield 'creation date range' => [['date_add' => ['from' => date('Y-m-d'), 'to' => date('Y-m-d')]], ['five', 'fifteen', 'half']];
+        yield 'creation date range' => [['date_add' => ['from' => self::CREATION_DATE, 'to' => self::CREATION_DATE]], ['five', 'fifteen', 'half']];
     }
 
     public function testMembersAreCounted(): void
