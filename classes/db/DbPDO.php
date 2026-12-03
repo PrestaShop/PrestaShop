@@ -41,6 +41,21 @@ class DbPDOCore extends Db
         }
         $dsn .= ';charset=utf8mb4';
 
+        return new PDO(
+            $dsn,
+            $user,
+            $password,
+            static::getPDOOptions($timeout)
+        );
+    }
+
+    /**
+     * @param int $timeout
+     *
+     * @return array<int, mixed>
+     */
+    protected static function getPDOOptions($timeout)
+    {
         $options = [
             PDO::ATTR_TIMEOUT => $timeout,
         ];
@@ -66,12 +81,7 @@ class DbPDOCore extends Db
             ]);
         }
 
-        return new PDO(
-            $dsn,
-            $user,
-            $password,
-            $options
-        );
+        return $options;
     }
 
     /**
@@ -117,10 +127,15 @@ class DbPDOCore extends Db
             throw new PrestaShopException('Link to database cannot be established: ' . $e->getMessage());
         }
 
-        $this->link->exec('SET SESSION sql_mode = \'\'');
-        $this->setTimeZone();
+        $this->applySessionSettings();
 
         return $this->link;
+    }
+
+    protected function applySessionSettings(): void
+    {
+        $this->setSqlMode();
+        $this->setTimeZone();
     }
 
     /**

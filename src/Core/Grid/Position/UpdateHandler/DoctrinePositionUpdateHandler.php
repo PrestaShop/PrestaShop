@@ -102,6 +102,10 @@ final class DoctrinePositionUpdateHandler implements PositionUpdateHandlerInterf
             $this->connection->rollBack();
 
             throw new PositionUpdateException('Could not update.', 'Admin.Catalog.Notification');
+        } catch (PositionUpdateException $e) {
+            $this->connection->rollBack();
+
+            throw $e;
         }
     }
 }
