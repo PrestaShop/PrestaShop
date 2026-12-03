@@ -7,7 +7,7 @@ description: >
   and optional form theme overrides for custom field rendering. Trigger:
   "create form template for {Domain}".
 needs: [create-crud-form-type, create-settings-form, create-controller-form-actions, create-admin-routing]
-produces: "form.html.twig (CRUD) or block template (settings) — Symfony form rendering"
+produces: "create.html.twig + edit.html.twig + Blocks/form.html.twig (CRUD) or block template (settings) — Symfony form rendering"
 subagent: optional
 ---
 
@@ -17,30 +17,48 @@ Read `@.ai/Component/Twig/CONTEXT.md` for template conventions (layout, flash me
 - CRUD template → `@.ai/Component/Forms/CRUD.md`
 - Settings block → `@.ai/Component/Forms/SETTINGS.md`
 
-> **Two patterns:** CRUD forms render one form per page on a dedicated `form.html.twig`. Settings forms render one or more option blocks on the listing page (or a dedicated config page) — each block is its own `form_start`/`form_end` with an explicit `action` URL. See section 4 below for the settings differences.
+> **Two patterns:** CRUD forms render one form per page: `create.html.twig` / `edit.html.twig` include a shared `Blocks/form.html.twig`. Settings forms render one or more option blocks on the listing page (or a dedicated config page) — each block is its own `form_start`/`form_end` with an explicit `action` URL. See section 4 below for the settings differences.
 
 ## 1. Form template
 
-Create `src/PrestaShopBundle/Resources/views/Admin/{Section}/{Domain}/form.html.twig`:
+Create three templates in `src/PrestaShopBundle/Resources/views/Admin/{Section}/{Domain}/`: `create.html.twig` and `edit.html.twig` extend the layout and include a shared `Blocks/form.html.twig`.
+
+`create.html.twig` (`edit.html.twig` is the same, the controller passes different form data):
 
 ```twig
 {% extends '@PrestaShop/Admin/layout.html.twig' %}
 
 {% block content %}
-  {{ form_start(form) }}
-    {{ form_widget(form) }}
-    <button type="submit" class="btn btn-primary">
-      {{ 'Save'|trans({}, 'Admin.Actions') }}
-    </button>
-  {{ form_end(form) }}
+  {{ include('@PrestaShop/Admin/{Section}/{Domain}/Blocks/form.html.twig') }}
 {% endblock %}
 ```
 
+`Blocks/form.html.twig`:
+
+```twig
+{% form_theme {domain}Form '@PrestaShop/Admin/TwigTemplateForm/prestashop_ui_kit.html.twig' %}
+
+{{ form_start({domain}Form) }}
+<div class="card">
+  <h3 class="card-header">{{ '{Domain}'|trans({}, 'Admin.Global') }}</h3>
+  <div class="card-body">
+    <div class="form-wrapper">
+      {{ form_errors({domain}Form) }}
+      {{ form_widget({domain}Form) }}
+    </div>
+  </div>
+  <div class="card-footer">
+    <a href="{{ path('admin_{domain}s_index') }}" class="btn btn-outline-secondary">{{ 'Cancel'|trans({}, 'Admin.Actions') }}</a>
+    <button class="btn btn-primary float-right">{{ 'Save'|trans({}, 'Admin.Actions') }}</button>
+  </div>
+</div>
+{{ form_end({domain}Form) }}
+```
+
 - **Always use a single `form_widget(form)`** — see [Twig/CONTEXT.md](../../CONTEXT.md) for why (module hook compatibility)
-- The same template typically serves both create and edit — the controller passes different form data
 - For file uploads, add `enctype="multipart/form-data"` (see CONTEXT.md)
 
-**Reference:** `src/PrestaShopBundle/Resources/views/Admin/Improve/International/Tax/` (simple), `src/PrestaShopBundle/Resources/views/Admin/Sell/Catalog/Manufacturer/` (with image)
+**Reference:** `src/PrestaShopBundle/Resources/views/Admin/Improve/International/Tax/` (`create.html.twig`, `edit.html.twig`, `Blocks/form.html.twig`), `src/PrestaShopBundle/Resources/views/Admin/Sell/Catalog/Manufacturer/` (with image)
 
 ## 2. Form theme overrides (only if needed)
 
