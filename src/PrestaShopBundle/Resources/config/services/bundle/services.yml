@@ -52,6 +52,12 @@ services:
     tags:
       - { name: doctrine.middleware }
 
+  # One connection for the legacy Db and Doctrine (see PrestaShop\PrestaShop\Adapter\Doctrine\SharedConnection)
+  PrestaShop\PrestaShop\Adapter\Doctrine\SharedConnectionFactory:
+    decorates: doctrine.dbal.connection_factory
+    arguments:
+      $decorated: '@.inner'
+
   prestashop.service.translation:
     class: PrestaShopBundle\Service\TranslationService
     properties:
