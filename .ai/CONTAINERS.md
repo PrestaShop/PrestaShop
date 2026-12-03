@@ -62,6 +62,9 @@ normally provides (Doctrine, `validator`, `translator`, full Context) is **absen
   need exist in all of them.
 - A FrameworkBundle service id like `validator` does **not** exist in the FO legacy container by default; reference it
   only where it is guaranteed (SF kernels) or where it has been hand-wired (FO via `ValidatorBuilderExtension`).
+- **Module service files are merged into the SF kernels and can redefine an interface id.** ps_checkout redefines
+  `Psr\Log\LoggerInterface`, so a core service that autowires it logs into the module's file instead of `ps_log`.
+  A core service whose logs matter takes `$logger: '@logger'` explicitly.
 
 ## Related
 - [Component/ExtraProperty/CONTEXT.md](Component/ExtraProperty/CONTEXT.md) — the validator is wired into the FO container by `ValidatorBuilderExtension` (graceful per-constraint skip for validators whose deps are FO-absent).
