@@ -108,16 +108,20 @@ class CustomerGroupsQueryBuilder extends AbstractDoctrineQueryBuilder
         foreach ($searchCriteria->getFilters() as $filterName => $filterValue) {
             switch ($filterName) {
                 case 'id_group':
-                case 'reduction':
                 case 'show_prices':
                     $builder
                         ->andWhere(sprintf('g.%s = :%s', $filterName, $filterName))
                         ->setParameter($filterName, $filterValue);
                     break;
+                case 'reduction':
+                    $builder
+                        ->andWhere('g.reduction LIKE :reduction')
+                        ->setParameter('reduction', '%' . $filterValue . '%');
+                    break;
                 case 'members':
                     $builder
-                        ->andWhere($this->getMembersSubQuery($builder) . ' = :members')
-                        ->setParameter('members', (int) $filterValue);
+                        ->andWhere($this->getMembersSubQuery($builder) . ' LIKE :members')
+                        ->setParameter('members', '%' . $filterValue . '%');
                     break;
                 case 'name':
                     $builder
