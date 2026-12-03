@@ -180,8 +180,13 @@ class CustomerGroupsController extends PrestaShopAdminController
 
     private function getGroupName(int $groupId): string
     {
-        /** @var EditableCustomerGroup $group */
-        $group = $this->dispatchQuery(new GetCustomerGroupForEditing($groupId));
+        try {
+            /** @var EditableCustomerGroup $group */
+            $group = $this->dispatchQuery(new GetCustomerGroupForEditing($groupId));
+        } catch (GroupNotFoundException) {
+            // A default key can point to a deleted group (deleted from another shop context through the legacy page)
+            return '';
+        }
         $names = $group->getLocalizedNames();
 
         return $names[$this->getLanguageContext()->getId()] ?? (string) reset($names);

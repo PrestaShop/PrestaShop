@@ -43,23 +43,28 @@ final class DefaultCustomerGroupsRepository
      */
     public function isUsedAsDefaultGroup(GroupId $groupId): bool
     {
+        return in_array($groupId->getValue(), $this->getIdsUsedAsDefaultGroup(), true);
+    }
+
+    /**
+     * @return int[] the visitors, guests and customers default groups of every shop and of all shops
+     */
+    public function getIdsUsedAsDefaultGroup(): array
+    {
         $shopConstraints = array_map(
             static fn (int $shopId): ShopConstraint => ShopConstraint::shop($shopId),
             $this->shopRepository->getAllShopIds()
         );
         $shopConstraints[] = ShopConstraint::allShops();
 
+        $groupIds = [];
         foreach ($shopConstraints as $shopConstraint) {
             $defaultGroups = $this->get($shopConstraint);
-            if (in_array($groupId->getValue(), [
-                $defaultGroups->getVisitorsGroupId(),
-                $defaultGroups->getGuestsGroupId(),
-                $defaultGroups->getCustomersGroupId(),
-            ], true)) {
-                return true;
-            }
+            $groupIds[] = $defaultGroups->getVisitorsGroupId();
+            $groupIds[] = $defaultGroups->getGuestsGroupId();
+            $groupIds[] = $defaultGroups->getCustomersGroupId();
         }
 
-        return false;
+        return array_values(array_unique($groupIds));
     }
 }

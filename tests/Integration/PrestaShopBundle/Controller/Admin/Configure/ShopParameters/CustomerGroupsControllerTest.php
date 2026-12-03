@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Configure\ShopParameters;
 
+use Configuration;
 use Group;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
@@ -71,6 +72,17 @@ class CustomerGroupsControllerTest extends GridControllerTestCase
             $isDefaultGroup = in_array($group->getId(), [self::VISITORS_GROUP_ID, self::GUESTS_GROUP_ID, self::CUSTOMERS_GROUP_ID], true);
             $this->assertSame(!$isDefaultGroup, $group->getVariable('hasBulkCheckbox'), sprintf('Bulk checkbox of group #%d', $group->getId()));
             $this->assertSame(!$isDefaultGroup, $group->getVariable('hasDeleteAction'), sprintf('Delete action of group #%d', $group->getId()));
+        }
+    }
+
+    public function testIndexWithADefaultGroupThatNoLongerExists(): void
+    {
+        Configuration::updateGlobalValue('PS_GUEST_GROUP', self::NON_EXISTING_GROUP_ID);
+        try {
+            $this->client->request('GET', $this->generateGridUrl());
+            $this->assertResponseIsSuccessful();
+        } finally {
+            Configuration::updateGlobalValue('PS_GUEST_GROUP', self::GUESTS_GROUP_ID);
         }
     }
 

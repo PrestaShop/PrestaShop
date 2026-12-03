@@ -102,6 +102,31 @@ class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
         $this->assertNull($this->getShopCustomersGroup());
     }
 
+    public function testDefaultGroupOfAnotherShopCannotBeDeletedFromTheGrid(): void
+    {
+        Configuration::updateValue('PS_CUSTOMER_GROUP', self::$wholesaleGroupId, false, self::DEFAULT_SHOP_GROUP_ID, self::$secondShopId);
+        try {
+            $this->client->disableReboot();
+            $this->loginUser($this->client, ShopConstraint::shop(self::DEFAULT_SHOP_ID));
+            $crawler = $this->client->request('GET', $this->client->getContainer()->get('router')->generate('admin_customer_groups_index'));
+            $this->assertResponseIsSuccessful();
+
+            $rows = $crawler->filter('#customer_groups_grid_table tbody tr')->reduce(
+                fn (Crawler $row): bool => (int) trim($row->filter('.column-id_group')->text('0')) === self::$wholesaleGroupId
+            );
+            $this->assertCount(1, $rows);
+            $this->assertCount(0, $rows->filter('.js-bulk-action-checkbox'), 'The default group of the second shop has a bulk checkbox in the first shop');
+            $this->assertStringNotContainsString(
+                $this->client->getContainer()->get('router')->generate('admin_customer_groups_delete', ['groupId' => self::$wholesaleGroupId]),
+                $rows->html(),
+                'The default group of the second shop has a delete action in the first shop'
+            );
+        } finally {
+            Db::getInstance()->delete('configuration', sprintf('name = "PS_CUSTOMER_GROUP" AND id_shop = %d', self::$secondShopId));
+            Configuration::resetStaticCache();
+        }
+    }
+
     private static function addGroup(CommandBusInterface $commandBus, string $name, array $shopIds): int
     {
         /** @var GroupId $groupId */
