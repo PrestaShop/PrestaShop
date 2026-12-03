@@ -10,6 +10,12 @@ services:
 
   PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository: ~
 
+  PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\CustomerGroupRepository:
+    public: false
+    arguments:
+      $connection: '@doctrine.dbal.default_connection'
+      $dbPrefix: '%database_prefix%'
+
   PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\DefaultCustomerGroupsRepository:
     public: false
     autowire: true
