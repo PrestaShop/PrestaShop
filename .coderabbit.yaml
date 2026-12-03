@@ -7,9 +7,11 @@
 # Reference: https://docs.coderabbit.ai/reference/configuration
 
 language: en-US
+# 250 characters at most (schema); also read by the chat, hence the fixes it writes (suggestion, Fix comments)
 tone_instructions: >-
-  Direct, no praise. One finding per comment, naming the .ai/ rule it breaks, with the severity and format of
-  .ai/REVIEW.md ("Severity and comment format"); skip what its "Do not flag" section lists.
+  Direct, no praise. One finding per comment, naming the .ai/ rule it breaks, severity and format per
+  .ai/REVIEW.md; skip its "Do not flag" list. A fix follows the .ai/ guidelines of the file, citing the rules
+  used (.ai/STRUCTURE.md for .ai/ files).
 
 reviews:
   profile: chill
