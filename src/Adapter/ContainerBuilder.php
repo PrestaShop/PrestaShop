@@ -126,6 +126,10 @@ class ContainerBuilder
             // The dumped container resolves the %env()% parameters, the builder would hand them over as placeholders
             $this->compileContainer();
             $container = $this->loadDumpedContainer();
+
+            if ($this->environment->isDebug() === false) {
+                (new FrontDoctrineProxyWarmer($container))->run();
+            }
         }
 
         // synthetic definitions can't be compiled
@@ -175,11 +179,6 @@ class ContainerBuilder
         $this->loadServicesFromConfig($container);
         $this->loadModulesAutoloader($container->getParameter('prestashop.installed_modules'));
         $container->compile();
-
-        if ($this->environment->isDebug() === false) {
-            $proxyWarmer = new FrontDoctrineProxyWarmer($container);
-            $proxyWarmer->run();
-        }
 
         // Dump the container file
         $dumper = new PhpDumper($container);
