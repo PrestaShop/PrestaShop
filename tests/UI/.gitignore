@@ -8,3 +8,4 @@ test/reports/*
 **/mochawesome-report
 tools/reports
 .env
+playwright-report
