@@ -1028,7 +1028,7 @@ class CarrierCore extends ObjectModel
                 } elseif (is_int($v) || is_float($v)) {
                     $sql .= $v;
                 } else {
-                    $sql .= '\'' . Db::getInstance()->escape($v, false, true) . '\'';
+                    $sql .= '\'' . Db::getInstance()->escape($v) . '\'';
                 }
                 $sql .= ', ';
             }

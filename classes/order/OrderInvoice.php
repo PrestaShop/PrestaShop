@@ -903,7 +903,7 @@ class OrderInvoiceCore extends ObjectModel
         $db = Db::getInstance();
         foreach ($shop_ids as $id_shop) {
             $address = OrderInvoice::getCurrentFormattedShopAddress($id_shop);
-            $escaped_address = $db->escape($address, true, true);
+            $escaped_address = $db->escape($address, true);
 
             $db->execute('UPDATE `' . _DB_PREFIX_ . 'order_invoice` INNER JOIN `' . _DB_PREFIX_ . 'orders` USING (`id_order`)
                 SET `shop_address` = \'' . $escaped_address . '\' WHERE `shop_address` IS NULL AND `id_shop` = ' . $id_shop);
