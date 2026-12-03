@@ -234,3 +234,37 @@ Feature: Employee management
       | Active | true |
     When I delete the employee api_employee
     Then employee api_employee does not exist
+
+  Scenario: The only SuperAdmin of the shop cannot be disabled or given another profile
+    Given I Add new employee "only_super_admin" to shop "shop1" with the following details:
+      | First name         | Alan                       |
+      | Last name          | Turing                     |
+      | Email address      | alan.turing@prestashop.com |
+      | Password           | secretpassword             |
+      | Default page       | Products                   |
+      | Language           | English (English)          |
+      | Active             | true                       |
+      | Permission profile | SuperAdmin                 |
+    And the employee with email "test@prestashop.com" is referenced as "test_employee"
+    # Another SuperAdmin is enabled: the status can change
+    When I edit employee "only_super_admin" with the following details:
+      | Active | false |
+    Then employee only_super_admin should have the following details:
+      | Active | false |
+    When I edit employee "only_super_admin" with the following details:
+      | Active | true |
+    Then employee only_super_admin should have the following details:
+      | Active | true |
+    # Disable the employee of the context, only_super_admin is now the only enabled SuperAdmin
+    Given there is no employee in the legacy context
+    And I toggle employee status for test_employee
+    When I edit employee "only_super_admin" with the following details:
+      | Active | false |
+    Then I should get an error that the only SuperAdmin of the shop cannot be changed
+    When I edit employee "only_super_admin" with the following details:
+      | Permission profile | Logistician |
+    Then I should get an error that the only SuperAdmin of the shop cannot be changed
+    And employee only_super_admin should have the following details:
+      | Active             | true       |
+      | Permission profile | SuperAdmin |
+    When I toggle employee status for test_employee
