@@ -32,6 +32,7 @@ Feature: Order from Back Office (BO)
       | amount        | 80                      |
       | price         | 15                      |
     Then the available stock for product "Test Product Max Stock" should be 20
+    And the order view for "bo_order1" should show 80 units of "Test Product Max Stock" in stock when added
     And order "bo_order1" should have 82 products in total
     And order "bo_order1" should contain 80 products "Test Product Max Stock"
     When I edit product "Test Product Max Stock" to order "bo_order1" with following products details:

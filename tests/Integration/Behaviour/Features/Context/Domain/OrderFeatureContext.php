@@ -1209,6 +1209,17 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @Then the order view for :orderReference should show :quantity units of :productName in stock when added
+     */
+    public function assertQuantityInStockForViewing(string $orderReference, int $quantity, string $productName): void
+    {
+        // Check the recorded stock for the product shown in the order view.
+        $quantities = $this->getProductQuantitiesByReference($orderReference, $productName);
+        Assert::assertGreaterThan(0, $quantities['quantity']);
+        Assert::assertSame($quantity, $quantities['quantity_in_stock']);
+    }
+
+    /**
      * @Then product :productName in order :orderReference has following details:
      * @Then product :productReference named :productName in order :orderReference has following details:
      *
@@ -1735,11 +1746,13 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
         $productQuantities = [
             'quantity' => 0,
+            'quantity_in_stock' => 0,
             'refunded_quantity' => 0,
         ];
         foreach ($products as $product) {
             if ($product->getId() === $productId) {
                 $productQuantities['quantity'] += $product->getQuantity();
+                $productQuantities['quantity_in_stock'] += $product->getQuantityInStockAtOrder();
                 $productQuantities['refunded_quantity'] += $product->getQuantityRefunded();
             }
         }

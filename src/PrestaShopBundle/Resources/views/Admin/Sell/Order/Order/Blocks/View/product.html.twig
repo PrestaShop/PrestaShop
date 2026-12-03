@@ -39,6 +39,20 @@
         </p>
       {% endif %}
     </a>
+
+    {# Compare the current line quantity with the stock recorded when the product was added. #}
+    {% if isAvailableQuantityDisplayed and product.quantityInStockAtOrder is not null %}
+      <div>
+        {% if product.quantityInStockAtOrder <= 0 %}
+          <span class="badge badge-warning">{{ 'None recorded in stock when added'|trans({}, 'Admin.Orderscustomers.Feature') }}</span>
+        {% elseif product.quantityInStockAtOrder >= product.quantity %}
+          <span class="badge badge-success">{{ 'Current quantity was in stock when added'|trans({}, 'Admin.Orderscustomers.Feature') }}</span>
+        {% else %}
+          <span class="badge badge-warning">{{ 'Confirmed in stock when added: %quantity%'|trans({'%quantity%': product.quantityInStockAtOrder}, 'Admin.Orderscustomers.Feature') }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+
     {% if product.type == constant('PrestaShop\\PrestaShop\\Core\\Domain\\Order\\QueryResult\\OrderProductForViewing::TYPE_PACK') and product.customizations is null %}
       <span class="btn-product-pack-modal d-print-none" data-toggle="modal" data-target="#product-pack-modal" data-pack-items="{{ product.packItems|json_encode }}">
         <strong>{{ 'View pack content'|trans({}, 'Admin.Actions') }}</strong>

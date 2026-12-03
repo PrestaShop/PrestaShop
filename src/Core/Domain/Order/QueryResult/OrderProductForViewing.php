@@ -150,6 +150,11 @@ class OrderProductForViewing implements JsonSerializable
     private $shipmentIds;
 
     /**
+     * Number of ordered units in stock when the order line was created.
+     */
+    private ?int $quantityInStockAtOrder;
+
+    /**
      * @param int $orderDetailId
      * @param int $id
      * @param int $combinationId
@@ -177,6 +182,7 @@ class OrderProductForViewing implements JsonSerializable
      * @param OrderProductCustomizationsForViewing|null $customizations
      * @param string $mpn
      * @param int[] $shipmentIds
+     * @param int|null $quantityInStockAtOrder
      */
     public function __construct(
         ?int $orderDetailId,
@@ -205,7 +211,8 @@ class OrderProductForViewing implements JsonSerializable
         array $packItems = [],
         ?OrderProductCustomizationsForViewing $customizations = null,
         string $mpn = '',
-        array $shipmentIds = []
+        array $shipmentIds = [],
+        ?int $quantityInStockAtOrder = null
     ) {
         $this->id = $id;
         $this->combinationId = $combinationId;
@@ -234,6 +241,7 @@ class OrderProductForViewing implements JsonSerializable
         $this->customizations = $customizations;
         $this->mpn = $mpn;
         $this->shipmentIds = $shipmentIds;
+        $this->quantityInStockAtOrder = $quantityInStockAtOrder;
     }
 
     /**
@@ -262,6 +270,14 @@ class OrderProductForViewing implements JsonSerializable
     public function getShipmentIds(): array
     {
         return $this->shipmentIds;
+    }
+
+    /**
+     * Get the recorded in-stock quantity for this order line.
+     */
+    public function getQuantityInStockAtOrder(): ?int
+    {
+        return $this->quantityInStockAtOrder;
     }
 
     /**
