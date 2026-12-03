@@ -8,6 +8,7 @@ import {
   boProductsCreatePage,
   type BrowserContext,
   dataProducts,
+  foHummingbirdProductPage,
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
@@ -89,6 +90,24 @@ describe('BO - Catalog - Products : Footer', async () => {
 
     const nameFR = await boProductsCreatePage.getProductName(page, 'fr');
     expect(nameFR).to.equal(`copie de ${dataProducts.demo_12.name}`);
+  });
+
+  it('should preview the saved product while the name has unsaved changes', async function () {
+    await testContext.addContextItem(this, 'testIdentifier', 'previewWithUnsavedChanges', baseContext);
+
+    // Edit the name and open the storefront preview.
+    const savedName = await boProductsCreatePage.getProductName(page, 'en');
+    const editedName = `${savedName} edited`;
+    await boProductsCreatePage.setProductName(page, editedName, 'en');
+    const previewPage = await boProductsCreatePage.previewProduct(page);
+
+    // Check the saved name in the preview and the pending edit in the product form.
+    await foHummingbirdProductPage.changeLanguage(previewPage, 'en');
+    const productInformation = await foHummingbirdProductPage.getProductInformation(previewPage);
+    expect(productInformation.name).to.equal(savedName);
+    await previewPage.close();
+    expect(await boProductsCreatePage.getProductName(page, 'en')).to.equal(editedName);
+    await boProductsCreatePage.setProductName(page, savedName, 'en');
   });
 
   it('should delete the duplicated product', async function () {
