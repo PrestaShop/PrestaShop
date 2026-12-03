@@ -12,6 +12,7 @@ use PrestaShop\PrestaShop\Adapter\Container\ContainerParametersExtension;
 use PrestaShop\PrestaShop\Adapter\Container\DoctrineBuilderExtension;
 use PrestaShop\PrestaShop\Adapter\Container\LegacyContainer;
 use PrestaShop\PrestaShop\Adapter\Container\LegacyContainerBuilder;
+use PrestaShop\PrestaShop\Adapter\Container\LegacyContainerInterface;
 use PrestaShop\PrestaShop\Adapter\Container\ValidatorBuilderExtension;
 use PrestaShop\PrestaShop\Adapter\Doctrine\FrontDoctrineProxyWarmer;
 use PrestaShop\PrestaShop\Adapter\Module\Repository\CachedModuleRepository;
@@ -66,7 +67,7 @@ class ContainerBuilder
      * @param string $containerName
      * @param bool $isDebug
      *
-     * @return LegacyContainerBuilder
+     * @return LegacyContainerInterface
      *
      * @throws Exception
      */
@@ -98,7 +99,7 @@ class ContainerBuilder
     /**
      * @param string $containerName
      *
-     * @return ContainerInterface|LegacyContainerBuilder
+     * @return LegacyContainerInterface
      *
      * @throws Exception
      */
@@ -122,7 +123,9 @@ class ContainerBuilder
 
         $container = $this->loadDumpedContainer();
         if (null === $container) {
-            $container = $this->compileContainer();
+            // The dumped container resolves the %env()% parameters, the builder would hand them over as placeholders
+            $this->compileContainer();
+            $container = $this->loadDumpedContainer();
         }
 
         // synthetic definitions can't be compiled
@@ -133,7 +136,7 @@ class ContainerBuilder
     }
 
     /**
-     * @return ContainerInterface|null
+     * @return LegacyContainerInterface|null
      */
     private function loadDumpedContainer()
     {
@@ -147,11 +150,9 @@ class ContainerBuilder
     }
 
     /**
-     * @return LegacyContainerBuilder
-     *
      * @throws Exception
      */
-    private function compileContainer()
+    private function compileContainer(): void
     {
         $container = new LegacyContainerBuilder();
         // If the container builder is modified the container logically should be rebuilt
@@ -189,8 +190,6 @@ class ContainerBuilder
             ]),
             $container->getResources()
         );
-
-        return $container;
     }
 
     /**
