@@ -171,6 +171,23 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @Given the default customer groups for shop group :shopGroupReference are :visitorsReference, :guestsReference and :customersReference
+     */
+    public function setShopGroupDefaultCustomerGroups(
+        string $shopGroupReference,
+        string $visitorsReference,
+        string $guestsReference,
+        string $customersReference
+    ): void {
+        $configuration = $this->getContainer()->get('prestashop.adapter.legacy.configuration');
+        $shopConstraint = ShopConstraint::shopGroup($this->referenceToId($shopGroupReference));
+
+        $configuration->set('PS_UNIDENTIFIED_GROUP', $this->referenceToId($visitorsReference), $shopConstraint);
+        $configuration->set('PS_GUEST_GROUP', $this->referenceToId($guestsReference), $shopConstraint);
+        $configuration->set('PS_CUSTOMER_GROUP', $this->referenceToId($customersReference), $shopConstraint);
+    }
+
+    /**
      * @Then I should get an error that a default customer group cannot be deleted
      */
     public function assertDefaultCustomerGroupCannotBeDeleted(): void

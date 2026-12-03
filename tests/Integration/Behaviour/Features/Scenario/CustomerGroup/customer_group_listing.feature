@@ -51,6 +51,22 @@ Feature: Customer groups listing actions
     And I delete customer group "shop2_visitors_group"
     Then customer group "shop2_visitors_group" does not exist
 
+  Scenario: The default customer group of a shop group cannot be deleted
+    Given I create a customer group "shop_group_guests_group" with the following details:
+      | name[en-US]             | Shop group guests |
+      | reduction               | 0                 |
+      | displayPriceTaxExcluded | false             |
+      | showPrice               | true              |
+      | shopIds                 | shop1,shop2       |
+    And the default customer groups for shop group "default_shop_group" are "visitors_group", "shop_group_guests_group" and "customers_group"
+    And single shop "shop1" context is loaded
+    When I delete customer group "shop_group_guests_group"
+    Then I should get an error that a default customer group cannot be deleted
+    And customer group "shop_group_guests_group" exists
+    When I bulk delete customer groups "shop_group_guests_group"
+    Then I should get a bulk customer group exception refusing 1 default group
+    And customer group "shop_group_guests_group" exists
+
   Scenario: Bulk delete customer groups skips the default groups and deletes the others
     Given I create a customer group "bulk_group_1" with the following details:
       | name[en-US]             | Bulk group 1 |
