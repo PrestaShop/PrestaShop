@@ -8,9 +8,13 @@ namespace PrestaShop\PrestaShop\Core\Grid;
 
 use PrestaShop\PrestaShop\Core\Grid\Data\Factory\GridDataFactoryInterface;
 use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\GridDefinitionFactoryInterface;
+use PrestaShop\PrestaShop\Core\Grid\Definition\GridDefinitionInterface;
 use PrestaShop\PrestaShop\Core\Grid\Filter\GridFilterFormFactoryInterface;
+use PrestaShop\PrestaShop\Core\Grid\Search\SearchCriteria;
 use PrestaShop\PrestaShop\Core\Grid\Search\SearchCriteriaInterface;
 use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
+use PrestaShop\PrestaShop\Core\Search\Filters;
+use PrestaShop\PrestaShop\Core\Search\Pagination;
 use Symfony\Component\DependencyInjection\Container;
 
 /**
@@ -37,8 +41,21 @@ class GridFactory implements GridFactoryInterface
      */
     public function getGrid(SearchCriteriaInterface $searchCriteria): GridInterface
     {
-        $definition = $this->definitionFactory->getDefinition();
+        return $this->buildGrid($this->definitionFactory->getDefinition(), $searchCriteria);
+    }
+
+    protected function buildGrid(GridDefinitionInterface $definition, SearchCriteriaInterface $searchCriteria): GridInterface
+    {
         $data = $this->dataFactory->getData($searchCriteria);
+
+        // Deleting the last rows of the displayed page leaves its offset past the end of the list
+        if (Pagination::isOffsetOutOfRange($data->getRecordsTotal(), (int) $searchCriteria->getOffset())) {
+            $searchCriteria = $this->withOffset(
+                $searchCriteria,
+                Pagination::computeValidOffset($data->getRecordsTotal(), (int) $searchCriteria->getLimit())
+            );
+            $data = $this->dataFactory->getData($searchCriteria);
+        }
 
         $this->hookDispatcher->dispatchWithParameters('action' . Container::camelize($definition->getId()) . 'GridDataModifier', [
             'data' => &$data,
@@ -52,6 +69,24 @@ class GridFactory implements GridFactoryInterface
             $data,
             $searchCriteria,
             $filterForm
+        );
+    }
+
+    private function withOffset(SearchCriteriaInterface $searchCriteria, int $offset): SearchCriteriaInterface
+    {
+        if ($searchCriteria instanceof Filters) {
+            $searchCriteria = clone $searchCriteria;
+            $searchCriteria->add(['offset' => $offset]);
+
+            return $searchCriteria;
+        }
+
+        return new SearchCriteria(
+            $searchCriteria->getFilters(),
+            $searchCriteria->getOrderBy(),
+            $searchCriteria->getOrderWay(),
+            $offset,
+            $searchCriteria->getLimit()
         );
     }
 }
