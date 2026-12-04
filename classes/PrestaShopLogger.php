@@ -209,7 +209,7 @@ class PrestaShopLoggerCore extends ObjectModel
     }
 
     /**
-     * check if this log message already exists in database.
+     * check if this log message already exists in database today.
      *
      * @return bool true if exists
      */
@@ -229,6 +229,8 @@ class PrestaShopLoggerCore extends ObjectModel
                     ->where('IFNULL(id_shop_group, 0) = ' . (int) $this->id_shop_group)
                     ->where('IFNULL(id_lang, 0) = ' . (int) $this->id_lang)
                     ->where('in_all_shops = ' . (int) $this->in_all_shops)
+                    // Only today's logs: a problem that lasts must show up again each day
+                    ->where('date_add >= "' . date('Y-m-d') . ' 00:00:00"')
             );
         }
 

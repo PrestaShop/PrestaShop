@@ -69,6 +69,18 @@ class PrestaShopLoggerTest extends KernelTestCase
         yield 'all shops' => [Shop::CONTEXT_ALL, null];
     }
 
+    public function testIdenticalLogFromAPreviousDayDoesNotPreventTodaysLog(): void
+    {
+        PrestaShopLogger::addLog(self::MESSAGE, PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR);
+        Db::getInstance()->execute(
+            'UPDATE ' . _DB_PREFIX_ . 'log SET date_add = "' . date('Y-m-d H:i:s', strtotime('yesterday 23:59:59')) . '" WHERE message = "' . pSQL(self::MESSAGE) . '"'
+        );
+        $this->clearRequestCache();
+
+        self::assertTrue(PrestaShopLogger::addLog(self::MESSAGE, PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR));
+        self::assertSame(2, $this->countLogs());
+    }
+
     public function testDuplicateIsWrittenWhenAllowed(): void
     {
         PrestaShopLogger::addLog(self::MESSAGE, PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR);
