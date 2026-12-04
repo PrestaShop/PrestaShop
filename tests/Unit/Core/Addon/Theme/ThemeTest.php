@@ -152,6 +152,51 @@ class ThemeTest extends TestCase
             ], $theme->getPageSpecificAssets('a'));
     }
 
+    /**
+     * @dataProvider provideJsAttributeKeys
+     */
+    public function testGetPageSpecificJsAttribute(
+        array $declaredKeys,
+        ?string $expectedAttributes,
+        string|false $expectedAttribute
+    ): void {
+        $theme = new Theme(
+            [
+                'name' => 'foo',
+                'directory' => 'a/',
+                'assets' => ['js' => [
+                    'a' => [array_merge(
+                        [
+                            'id' => 'product-script',
+                            'path' => 'assets/js/product.js',
+                        ],
+                        $declaredKeys
+                    )],
+                ]],
+            ],
+            '',
+            ''
+        );
+
+        $js = $theme->getPageSpecificAssets('a')['js'];
+        $this->assertCount(1, $js);
+        // "attributes" is the key FrontController::registerJavascript() passes to the javascript manager
+        $this->assertSame($expectedAttributes, $js[0]['attributes'] ?? null);
+        $this->assertSame($expectedAttribute, $js[0]['attribute']);
+    }
+
+    public static function provideJsAttributeKeys(): iterable
+    {
+        yield 'no attribute' => [[], null, false];
+        yield 'documented singular attribute' => [['attribute' => 'async'], 'async', 'async'];
+        yield 'plural attributes' => [['attributes' => 'defer'], 'defer', false];
+        yield 'plural attributes wins over singular attribute' => [
+            ['attribute' => 'async', 'attributes' => 'defer'],
+            'defer',
+            'async',
+        ];
+    }
+
     public function testIsCompatibleWithFramework(): void
     {
         // Test with compatible framework version
