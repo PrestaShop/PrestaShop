@@ -7,6 +7,7 @@
 namespace Tests\Unit\PrestaShopBundle\Security\OAuth2\Repository;
 
 use League\OAuth2\Server\Entities\ClientEntityInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Entity\ApiClient;
 use PrestaShopBundle\Security\OAuth2\Repository\ClientRepository;
@@ -32,36 +33,28 @@ class ClientRepositoryTest extends TestCase
         parent::setUp();
     }
 
-    /**
-     * @dataProvider userDataProvider
-     */
+    #[DataProvider('userDataProvider')]
     public function testGetClientEntity(string $username, ?string $clientSecret, bool $exists): void
     {
         $client = $this->clientRepository->getClientEntity($username);
         $this->assertSame($exists, $client instanceof ClientEntityInterface);
     }
 
-    /**
-     * @dataProvider userDataProvider
-     */
+    #[DataProvider('userDataProvider')]
     public function testValidateClient(string $username, ?string $clientSecret, bool $exists, bool $valid): void
     {
         $response = $this->clientRepository->validateClient($username, $clientSecret, 'client_credentials');
         $this->assertSame($valid, $response);
     }
 
-    /**
-     * @dataProvider grantTypeProvider
-     */
+    #[DataProvider('grantTypeProvider')]
     public function testValidateClientWrongGrant(?string $grantType, bool $valid): void
     {
         $response = $this->clientRepository->validateClient('myclientid', 'myclientsecret', $grantType);
         $this->assertSame($valid, $response);
     }
 
-    /**
-     * @dataProvider apiClientProvider
-     */
+    #[DataProvider('apiClientProvider')]
     public function testOnlyAnEnabledApiClientCanGetAToken(bool $enabled, bool $expected): void
     {
         $clientRepository = $this->buildClientRepositoryForApiClient($enabled);

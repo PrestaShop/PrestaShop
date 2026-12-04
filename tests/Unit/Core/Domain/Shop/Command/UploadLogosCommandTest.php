@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\Shop\Command;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Exception\FileUploadException;
 use PrestaShop\PrestaShop\Core\Domain\Shop\Command\UploadLogosCommand;
@@ -69,10 +70,9 @@ class UploadLogosCommandTest extends TestCase
     }
 
     /**
-     * @dataProvider dataProviderSetUploadedHeaderLogo
-     *
      * @param string $path
      */
+    #[DataProvider('dataProviderSetUploadedHeaderLogo')]
     public function testSetUploadedHeaderLogo(string $path): void
     {
         $uploadLogosCommand = new UploadLogosCommand();
@@ -86,10 +86,9 @@ class UploadLogosCommandTest extends TestCase
     }
 
     /**
-     * @dataProvider dataProviderSetUploadedMailAndInvoiceLogo
-     *
      * @param string $path
      */
+    #[DataProvider('dataProviderSetUploadedMailAndInvoiceLogo')]
     public function testSetUploadedMailLogo(string $path): void
     {
         $uploadLogosCommand = new UploadLogosCommand();
@@ -103,10 +102,9 @@ class UploadLogosCommandTest extends TestCase
     }
 
     /**
-     * @dataProvider dataProviderSetUploadedMailAndInvoiceLogo
-     *
      * @param string $path
      */
+    #[DataProvider('dataProviderSetUploadedMailAndInvoiceLogo')]
     public function testSetUploadedInvoiceLogo(string $path): void
     {
         $uploadLogosCommand = new UploadLogosCommand();

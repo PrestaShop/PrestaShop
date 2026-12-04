@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Filter;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Presenter\AbstractLazyArray;
 use PrestaShop\PrestaShop\Core\Filter\HashMapWhitelistFilter;
@@ -18,9 +19,8 @@ class HashMapWhitelistFilterTest extends TestCase
      * @param array $subject
      * @param array $whitelist
      * @param array $expectedResult
-     *
-     * @dataProvider provideTestCases
      */
+    #[DataProvider('provideTestCases')]
     public function testItOnlyKeepsWhitelistedKeysWithoutLosingValues(array $subject, array $whitelist, array $expectedResult): void
     {
         $filter = new HashMapWhitelistFilter();

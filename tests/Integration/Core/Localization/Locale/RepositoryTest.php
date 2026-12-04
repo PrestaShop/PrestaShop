@@ -10,6 +10,7 @@ namespace Tests\Integration\Core\Localization\Locale;
 
 use Currency;
 use Language;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Command\AddCurrencyCommand;
 use PrestaShop\PrestaShop\Core\Localization\Exception\LocalizationException;
@@ -68,14 +69,13 @@ class RepositoryTest extends KernelTestCase
      * When asking this Locale object to format a number according to its specific formatting rules
      * Then the correct formatted number should be retrieved
      *
-     * @dataProvider provideLocalizedNumbers
-     *
      * @param string $localeCode
      * @param float $rawNumber
      * @param string $formattedNumber
      *
      * @throws LocalizationException
      */
+    #[DataProvider('provideLocalizedNumbers')]
     public function testItShouldFormatNumbers(string $localeCode, float $rawNumber, string $formattedNumber): void
     {
         $this->installLanguagesByLocaleCode($localeCode);
@@ -238,9 +238,8 @@ class RepositoryTest extends KernelTestCase
      * Given a valid Locale object and a valid currency code
      * When asking the locale to format a price of the said currency
      * Then the expected formatted price should be retrieved
-     *
-     * @dataProvider provideFormattedPrices
      */
+    #[DataProvider('provideFormattedPrices')]
     public function testItShouldFormatPrices(string $localeCode, float $rawNumber, string $currencyCode, string $formattedPrice): void
     {
         $this->installLanguagesByLocaleCode($localeCode);

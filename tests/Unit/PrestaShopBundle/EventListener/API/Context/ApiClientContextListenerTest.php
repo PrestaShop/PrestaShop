@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\EventListener\API\Context;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PrestaShop\PrestaShop\Core\Context\ApiClientContextBuilder;
 use PrestaShop\PrestaShop\Core\Security\OAuth2\JwtTokenUser;
@@ -22,9 +23,7 @@ use Tests\Unit\PrestaShopBundle\EventListener\ContextEventListenerTestCase;
 
 class ApiClientContextListenerTest extends ContextEventListenerTestCase
 {
-    /**
-     * @dataProvider getExpectedClients
-     */
+    #[DataProvider('getExpectedClients')]
     public function testBuildBasedOnSecurityToken(int $apiId, string $clientId, array $scopes, ?string $externalIssuer = null): void
     {
         // Create request that mimic a call to external API

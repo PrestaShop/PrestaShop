@@ -9,13 +9,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\ApiClient;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\ApiClient\Exception\ApiClientConstraintException;
 use PrestaShop\PrestaShop\Core\Exception\InvalidArgumentException;
 
 class ApiClientConstraintExceptionTest extends TestCase
 {
-    /** @dataProvider exceptionParametersProvider */
+    #[DataProvider('exceptionParametersProvider')]
     public function testBuildFromPropertyPath(string $propertyPath, string $message, string $template, ApiClientConstraintException $expectedException): void
     {
         $exception = ApiClientConstraintException::buildFromPropertyPath($propertyPath, $message, $template);

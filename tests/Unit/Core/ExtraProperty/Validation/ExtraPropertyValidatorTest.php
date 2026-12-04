@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\ExtraProperty\Validation;
 
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinition;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionCollection;
@@ -162,9 +163,8 @@ class ExtraPropertyValidatorTest extends TestCase
      * default cannot be a stored value either. Null and '' always pass ("no value" is the
      * column's or a declared constraint's concern); runtime-only shapes (DateTimeInterface,
      * decoded JSON structures) are accepted on top of the scalar spellings.
-     *
-     * @dataProvider valueCompatibilityProvider
      */
+    #[DataProvider('valueCompatibilityProvider')]
     public function testIsValueCompatible(ExtraPropertyType $type, mixed $value, bool $expected, ?array $enumValues = null): void
     {
         $this->assertSame($expected, ExtraPropertyValidator::isValueCompatible($type, $value, $enumValues));
@@ -263,9 +263,7 @@ class ExtraPropertyValidatorTest extends TestCase
         $this->assertStringNotContainsString('field type', $violations->get(0)->getMessage());
     }
 
-    /**
-     * @dataProvider tableOrIdentifierProvider
-     */
+    #[DataProvider('tableOrIdentifierProvider')]
     public function testIsTableOrIdentifier(string $value, bool $expected): void
     {
         $this->assertSame($expected, ExtraPropertyValidator::isTableOrIdentifier($value));
@@ -302,9 +300,7 @@ class ExtraPropertyValidatorTest extends TestCase
         yield 'fullwidth letter' => ['ａbc', false];
     }
 
-    /**
-     * @dataProvider moduleNameProvider
-     */
+    #[DataProvider('moduleNameProvider')]
     public function testIsModuleName(string $value, bool $expected): void
     {
         $this->assertSame($expected, ExtraPropertyValidator::isModuleName($value));
@@ -333,9 +329,7 @@ class ExtraPropertyValidatorTest extends TestCase
         yield 'html' => ['<script>', false];
     }
 
-    /**
-     * @dataProvider safeDisplayTextProvider
-     */
+    #[DataProvider('safeDisplayTextProvider')]
     public function testIsSafeDisplayText(string $value, bool $expected): void
     {
         $this->assertSame($expected, ExtraPropertyValidator::isSafeDisplayText($value));
@@ -365,9 +359,7 @@ class ExtraPropertyValidatorTest extends TestCase
         yield 'delete' => ["a\x7Fb", false];
     }
 
-    /**
-     * @dataProvider translationDomainProvider
-     */
+    #[DataProvider('translationDomainProvider')]
     public function testIsTranslationDomain(string $value, bool $expected): void
     {
         $this->assertSame($expected, ExtraPropertyValidator::isTranslationDomain($value));
@@ -394,9 +386,7 @@ class ExtraPropertyValidatorTest extends TestCase
         yield 'trailing newline' => ["Admin.Global\n", false];
     }
 
-    /**
-     * @dataProvider safeUrlProvider
-     */
+    #[DataProvider('safeUrlProvider')]
     public function testIsSafeUrl(string $value, bool $expected): void
     {
         $this->assertSame($expected, ExtraPropertyValidator::isSafeUrl($value));

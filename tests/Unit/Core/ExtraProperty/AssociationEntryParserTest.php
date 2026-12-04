@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\AssociationEntryParser;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Exception\InvalidExtraPropertyDefinitionException;
@@ -25,10 +26,9 @@ class AssociationEntryParserTest extends TestCase
     // -------------------------------------------------------------------------
 
     /**
-     * @dataProvider formEntryProvider
-     *
      * @param array{formId: string, mode: string|null, path: string|null, anchor: string|null} $expected
      */
+    #[DataProvider('formEntryProvider')]
     public function testParseFormEntry(string $entry, array $expected): void
     {
         $this->assertSame($expected, AssociationEntryParser::parseFormEntry($entry));
@@ -84,10 +84,9 @@ class AssociationEntryParserTest extends TestCase
     // -------------------------------------------------------------------------
 
     /**
-     * @dataProvider gridEntryProvider
-     *
      * @param array{gridId: string, columnId: string|null, mode: string|null} $expected
      */
+    #[DataProvider('gridEntryProvider')]
     public function testParseGridEntry(string $entry, array $expected): void
     {
         $this->assertSame($expected, AssociationEntryParser::parseGridEntry($entry));
@@ -135,10 +134,9 @@ class AssociationEntryParserTest extends TestCase
     // -------------------------------------------------------------------------
 
     /**
-     * @dataProvider apiEntryProvider
-     *
      * @param array{path: string, methods: list<string>|null} $expected
      */
+    #[DataProvider('apiEntryProvider')]
     public function testParseApiEntry(string $entry, array $expected): void
     {
         $this->assertSame($expected, AssociationEntryParser::parseApiEntry($entry));
@@ -185,9 +183,7 @@ class AssociationEntryParserTest extends TestCase
     // normalizeApiPath
     // -------------------------------------------------------------------------
 
-    /**
-     * @dataProvider normalizeApiPathProvider
-     */
+    #[DataProvider('normalizeApiPathProvider')]
     public function testNormalizeApiPath(string $path, string $expected): void
     {
         $this->assertSame($expected, AssociationEntryParser::normalizeApiPath($path));
@@ -220,9 +216,7 @@ class AssociationEntryParserTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider emptyFormIdProvider
-     */
+    #[DataProvider('emptyFormIdProvider')]
     public function testAssertValidFormEntryRejectsEmptyFormId(string $entry): void
     {
         $this->expectException(InvalidExtraPropertyDefinitionException::class);
@@ -264,9 +258,7 @@ class AssociationEntryParserTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider emptyGridIdProvider
-     */
+    #[DataProvider('emptyGridIdProvider')]
     public function testAssertValidGridEntryRejectsEmptyGridId(string $entry): void
     {
         $this->expectException(InvalidExtraPropertyDefinitionException::class);
@@ -294,9 +286,7 @@ class AssociationEntryParserTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider emptyApiPathProvider
-     */
+    #[DataProvider('emptyApiPathProvider')]
     public function testAssertValidApiEntryRejectsEmptyPath(string $entry): void
     {
         $this->expectException(InvalidExtraPropertyDefinitionException::class);

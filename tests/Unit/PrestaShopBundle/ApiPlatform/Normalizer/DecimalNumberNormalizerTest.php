@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\ApiPlatform\Normalizer;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShopBundle\ApiPlatform\Normalizer\DecimalNumberNormalizer;
@@ -16,9 +17,7 @@ use Symfony\Component\Serializer\Exception\NotNormalizableValueException;
 
 class DecimalNumberNormalizerTest extends TestCase
 {
-    /**
-     * @dataProvider numericValueProvider
-     */
+    #[DataProvider('numericValueProvider')]
     public function testNumericValuesAreDenormalized(mixed $data, string $expected): void
     {
         $decimal = (new DecimalNumberNormalizer())->denormalize($data, DecimalNumber::class);
@@ -39,9 +38,7 @@ class DecimalNumberNormalizerTest extends TestCase
         yield 'already a decimal' => [new DecimalNumber('3.14'), '3.14'];
     }
 
-    /**
-     * @dataProvider nonNumericValueProvider
-     */
+    #[DataProvider('nonNumericValueProvider')]
     public function testNonNumericValuesRaiseTheSerializerException(mixed $data): void
     {
         $this->expectException(NotNormalizableValueException::class);

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Grid\Column;
 
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Grid\Column\ColumnCollection;
 use PrestaShop\PrestaShop\Core\Grid\Column\ColumnInterface;
@@ -31,9 +32,7 @@ class ColumnCollectionTest extends TestCase
         return $columns;
     }
 
-    /**
-     * @depends testItAddsColumnsToCollection
-     */
+    #[Depends('testItAddsColumnsToCollection')]
     public function testItAddsColumnsBeforeGivenColumn(ColumnCollection $columns): ColumnCollection
     {
         $columns
@@ -53,9 +52,7 @@ class ColumnCollectionTest extends TestCase
         return $columns;
     }
 
-    /**
-     * @depends testItAddsColumnsBeforeGivenColumn
-     */
+    #[Depends('testItAddsColumnsBeforeGivenColumn')]
     public function testItAddsColumnsAfterGivenColumn(ColumnCollection $columns): ColumnCollection
     {
         $columns
@@ -78,9 +75,7 @@ class ColumnCollectionTest extends TestCase
         return $columns;
     }
 
-    /**
-     * @depends testItAddsColumnsAfterGivenColumn
-     */
+    #[Depends('testItAddsColumnsAfterGivenColumn')]
     public function testItRemovesColumnById(ColumnCollection $columns): void
     {
         $columns->remove('first');

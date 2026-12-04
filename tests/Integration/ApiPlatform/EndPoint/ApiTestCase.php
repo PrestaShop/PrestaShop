@@ -22,6 +22,7 @@ use Currency;
 use Customer;
 use ObjectModel;
 use Pack;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\ApiClient\Command\AddApiClientCommand;
 use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
@@ -85,13 +86,12 @@ abstract class ApiTestCase extends ApiPlatformTestCase
     }
 
     /**
-     * @dataProvider getProtectedEndpoints
-     *
      * @param string $method
      * @param string $uri
      * @param string $contentType
      * @param bool $scopeNeeded
      */
+    #[DataProvider('getProtectedEndpoints')]
     public function testProtectedEndpoints(string $method, string $uri, string $contentType = 'application/json', bool $scopeNeeded = true): void
     {
         $options['headers']['content-type'] = $contentType;

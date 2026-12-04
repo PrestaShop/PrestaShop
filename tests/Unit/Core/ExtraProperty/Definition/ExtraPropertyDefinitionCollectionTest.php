@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Definition;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinition;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionCollection;
@@ -65,9 +66,8 @@ final class ExtraPropertyDefinitionCollectionTest extends TestCase
     /**
      * Public API without core caller. null, '' and '_core' all select core definitions
      * (whose module name is normalized to null at construction).
-     *
-     * @dataProvider moduleNameFilterProvider
      */
+    #[DataProvider('moduleNameFilterProvider')]
     public function testFilterByModuleName(?string $moduleName, array $expected): void
     {
         $this->assertSame($expected, $this->names($this->fixture()->filterByModuleName($moduleName)));
@@ -83,9 +83,7 @@ final class ExtraPropertyDefinitionCollectionTest extends TestCase
         yield 'unknown module' => ['mod_unknown', []];
     }
 
-    /**
-     * @dataProvider scopeFilterProvider
-     */
+    #[DataProvider('scopeFilterProvider')]
     public function testFilterByScope(ExtraPropertyScope $scope, array $expected): void
     {
         $this->assertSame($expected, $this->names($this->fixture()->filterByScope($scope)));
@@ -142,9 +140,7 @@ final class ExtraPropertyDefinitionCollectionTest extends TestCase
         $this->assertSame(['core_product', 'one_category'], $this->names($this->fixture()->filterForFrontOffice()));
     }
 
-    /**
-     * @dataProvider apiFilterProvider
-     */
+    #[DataProvider('apiFilterProvider')]
     public function testFilterByApi(string $uriTemplate, string $method, array $expected): void
     {
         $this->assertSame($expected, $this->names($this->fixture()->filterByApi($uriTemplate, $method)));

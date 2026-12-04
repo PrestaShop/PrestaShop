@@ -9,14 +9,13 @@ declare(strict_types=1);
 namespace Tests\Integration\Classes;
 
 use Configuration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Search;
 
 class SearchTest extends TestCase
 {
-    /**
-     * @dataProvider providerSearchString()
-     */
+    #[DataProvider('providerSearchString')]
     public function testSearchSanitizer(string $input, int $langId, array $expected): void
     {
         $result = Search::extractKeyWords($input, $langId);
@@ -122,9 +121,7 @@ class SearchTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider providerGetSearchParamFromWord
-     */
+    #[DataProvider('providerGetSearchParamFromWord')]
     public function testGetSearchParamFromWord(string $word, string $expectedKeyWord, bool $withStart, bool $withEnd): void
     {
         Configuration::set('PS_SEARCH_START', $withStart);
