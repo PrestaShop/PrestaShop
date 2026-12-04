@@ -183,6 +183,14 @@ class AddOrderStateCommand
     }
 
     /**
+     * Named after the constructor parameter, so the Admin API documents "sendEmail" in the request body.
+     */
+    public function isSendEmail(): bool
+    {
+        return $this->sendEmail;
+    }
+
+    /**
      * @return bool
      */
     public function isPdfInvoice()

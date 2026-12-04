@@ -69,7 +69,7 @@ final class OrderStateFormDataHandler implements FormDataHandlerInterface
             $data['shipped'],
             $data['paid'],
             $data['delivery'],
-            $data['template']
+            $this->getSubmittedTemplates($data)
         );
 
         if (isset($data['icon'])) {
@@ -106,8 +106,11 @@ final class OrderStateFormDataHandler implements FormDataHandlerInterface
             ->setShipped($data['shipped'])
             ->setPaid($data['paid'])
             ->setDelivery($data['delivery'])
-            ->setTemplate($data['template'])
         ;
+
+        if ($data['send_email']) {
+            $command->setTemplate($data['template']);
+        }
 
         /** @var UploadedFile|null $fileObject */
         $fileObject = $data['icon'];
@@ -122,5 +125,16 @@ final class OrderStateFormDataHandler implements FormDataHandlerInterface
         }
 
         return $command;
+    }
+
+    /**
+     * The template select has no empty choice, so the form always posts a template (the first of the list when
+     * none was picked): it is only meaningful when the e-mails are enabled, otherwise no template is saved.
+     *
+     * @return string[]
+     */
+    private function getSubmittedTemplates(array $data): array
+    {
+        return $data['send_email'] ? $data['template'] : [];
     }
 }
