@@ -83,6 +83,16 @@ class DbQueryTest extends TestCase
         $this->assertSame($expectedValue, $dbQuery->getQuery()['from']);
     }
 
+    public function testJoinAliasIsEscapedAsIdentifier(): void
+    {
+        $dbQuery = $this->getDbQueryInstance();
+        $dbQuery->leftJoin('product', 'p`x', 'a = b');
+        $this->assertSame(
+            ['LEFT JOIN `' . _DB_PREFIX_ . 'product` `p``x` ON a = b'],
+            $dbQuery->getQuery()['join']
+        );
+    }
+
     /**
      * @param DbQuery $dbQuery
      * @param string $expectedValue

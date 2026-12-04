@@ -407,7 +407,7 @@ class ManufacturerCore extends ObjectModel
         }
         if (strpos($orderBy, '.') > 0) {
             $orderBy = explode('.', $orderBy);
-            $orderBy = pSQL($orderBy[0]) . '.`' . pSQL($orderBy[1]) . '`';
+            $orderBy = pSQL($orderBy[0]) . '.`' . bqSQL($orderBy[1]) . '`';
         }
 
         if ($orderBy == 'price') {

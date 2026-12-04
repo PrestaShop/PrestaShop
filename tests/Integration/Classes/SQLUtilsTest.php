@@ -71,5 +71,13 @@ class SQLUtilsTest extends TestCase
             ['date_add', '[2018-07-01 00:00:00,2018-07-31 14:30:00]'],
             ' AND `date_add` BETWEEN "2018-07-01 00:00:00" AND "2018-07-31 14:30:00"' . PHP_EOL,
         ];
+        yield [
+            ['name', '[a`b|c]'],
+            ' AND (`name` = "a`b" OR `name` = "c")' . PHP_EOL,
+        ];
+        yield [
+            ['na`me', 'a'],
+            ' AND `na``me` = "a"' . PHP_EOL,
+        ];
     }
 }
