@@ -28,11 +28,14 @@ class DatabaseCartProductProvider implements CartProductProviderInterface
      */
     public function getCartProducts(int $cartId): array
     {
-        $sql = 'SELECT cp.id_product, cp.id_product_attribute, cp.id_customization, cp.quantity'
-            . ' FROM ' . $this->dbPrefix . 'cart_product cp'
-            . ' WHERE cp.id_cart = :cartId';
-
-        $rows = $this->connection->fetchAllAssociative($sql, ['cartId' => $cartId]);
+        $rows = $this->connection->createQueryBuilder()
+            ->select('cp.id_product', 'cp.id_product_attribute', 'cp.id_customization', 'cp.quantity')
+            ->from($this->dbPrefix . 'cart_product', 'cp')
+            ->where('cp.id_cart = :cartId')
+            ->setParameter('cartId', $cartId)
+            ->executeQuery()
+            ->fetchAllAssociative()
+        ;
 
         $products = [];
         foreach ($rows as $row) {

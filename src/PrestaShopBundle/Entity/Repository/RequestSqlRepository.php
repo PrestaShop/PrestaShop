@@ -38,9 +38,12 @@ class RequestSqlRepository implements RepositoryInterface
      */
     public function findAll()
     {
-        $statement = $this->connection->query("SELECT rs.* FROM $this->requestSqlTable rs");
-
-        return $statement->fetchAll();
+        return $this->connection->createQueryBuilder()
+            ->select('rs.*')
+            ->from($this->requestSqlTable, 'rs')
+            ->executeQuery()
+            ->fetchAllAssociative()
+        ;
     }
 
     /**
@@ -50,9 +53,11 @@ class RequestSqlRepository implements RepositoryInterface
      */
     public function getCount()
     {
-        $statement = $this->connection->query("SELECT COUNT(rs.id_request_sql) AS c FROM $this->requestSqlTable rs");
-        $row = $statement->fetch();
-
-        return (int) $row['c'];
+        return (int) $this->connection->createQueryBuilder()
+            ->select('COUNT(rs.id_request_sql)')
+            ->from($this->requestSqlTable, 'rs')
+            ->executeQuery()
+            ->fetchOne()
+        ;
     }
 }

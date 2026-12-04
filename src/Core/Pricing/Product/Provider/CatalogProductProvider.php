@@ -38,11 +38,15 @@ class CatalogProductProvider implements ProductProviderInterface
      */
     protected function fetchProduct(int $productId): ProductPriceData
     {
-        $sql = 'SELECT p.price, p.unit_price'
-            . ' FROM ' . $this->dbPrefix . 'product p'
-            . ' WHERE p.id_product = :productId';
-
-        $row = $this->connection->fetchAssociative($sql, ['productId' => $productId]);
+        $row = $this->connection->createQueryBuilder()
+            ->select('p.price', 'p.unit_price')
+            ->from($this->dbPrefix . 'product', 'p')
+            ->where('p.id_product = :productId')
+            ->setParameter('productId', $productId)
+            ->setMaxResults(1)
+            ->executeQuery()
+            ->fetchAssociative()
+        ;
 
         if ($row === false) {
             throw new ProductPriceNotFoundException(sprintf('Product %d not found', $productId));
@@ -61,16 +65,22 @@ class CatalogProductProvider implements ProductProviderInterface
      */
     protected function fetchProductWithCombination(int $productId, int $combinationId): ProductPriceData
     {
-        $sql = 'SELECT p.price, p.unit_price, pa.price AS combination_impact, pa.unit_price_impact'
-            . ' FROM ' . $this->dbPrefix . 'product p'
-            . ' LEFT JOIN ' . $this->dbPrefix . 'product_attribute pa'
-            . ' ON pa.id_product = p.id_product AND pa.id_product_attribute = :combinationId'
-            . ' WHERE p.id_product = :productId';
-
-        $row = $this->connection->fetchAssociative($sql, [
-            'productId' => $productId,
-            'combinationId' => $combinationId,
-        ]);
+        $row = $this->connection->createQueryBuilder()
+            ->select('p.price', 'p.unit_price', 'pa.price AS combination_impact', 'pa.unit_price_impact')
+            ->from($this->dbPrefix . 'product', 'p')
+            ->leftJoin(
+                'p',
+                $this->dbPrefix . 'product_attribute',
+                'pa',
+                'pa.id_product = p.id_product AND pa.id_product_attribute = :combinationId'
+            )
+            ->where('p.id_product = :productId')
+            ->setParameter('productId', $productId)
+            ->setParameter('combinationId', $combinationId)
+            ->setMaxResults(1)
+            ->executeQuery()
+            ->fetchAssociative()
+        ;
 
         if ($row === false) {
             throw new ProductPriceNotFoundException(sprintf(

@@ -65,26 +65,19 @@ class SupplierRepository
      */
     public function getSuppliers()
     {
-        $query = str_replace(
-            '{table_prefix}',
-            $this->tablePrefix,
-            'SELECT
-            s.id_supplier AS supplier_id,
-            s.name
-            FROM {table_prefix}supplier s
-            INNER JOIN {table_prefix}supplier_shop ss ON (
-                ss.id_shop = :shop_id AND
-                ss.id_supplier = s.id_supplier
-            )'
-        );
-
-        $statement = $this->connection->prepare($query);
-
-        $statement->bindValue('shop_id', $this->shopId);
-
-        $result = $statement->executeQuery();
-
-        $rows = $result->fetchAllAssociative();
+        $rows = $this->connection->createQueryBuilder()
+            ->select('s.id_supplier AS supplier_id', 's.name')
+            ->from($this->tablePrefix . 'supplier', 's')
+            ->innerJoin(
+                's',
+                $this->tablePrefix . 'supplier_shop',
+                'ss',
+                'ss.id_shop = :shop_id AND ss.id_supplier = s.id_supplier'
+            )
+            ->setParameter('shop_id', $this->shopId)
+            ->executeQuery()
+            ->fetchAllAssociative()
+        ;
 
         return $this->castNumericToInt($rows);
     }
