@@ -63,6 +63,16 @@
     </div>
   </form>
 
+  {# Offer invoice generation for orders with an empty document list. #}
+  {% if orderForViewing.documents.documents is empty and orderForViewing.invoiceManagementIsEnabled %}
+    <form action="{{ path('admin_orders_generate_invoice', {orderId: orderForViewing.id}) }}" method="POST">
+      <button type="submit" class="btn btn-action">
+        <i class="material-icons" aria-hidden="true">autorenew</i>
+        {{ 'Generate invoice'|trans({}, 'Admin.Orderscustomers.Feature') }}
+      </button>
+    </form>
+  {% endif %}
+
   {% if orderForViewing.documents.canGenerateDeliverySlip and (not orderHasShipment) %}
     <form class="order-actions-delivery">
       <div class="input-group">
