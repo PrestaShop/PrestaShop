@@ -244,7 +244,7 @@ Feature: contact details configuration
     And the contact details country should be "United States"
     And the contact details state should be "Alaska"
 
-  Scenario: Removing only the state override in a shop context empties it when the inherited state is of another country
+  Scenario: Removing only the state override in a shop context requires a state when the inherited state is of another country
     Given I enable multishop feature
     And shop "shop1" with name "test_shop" exists
     And shop group "default_shop_group" with name "Default" exists
@@ -270,9 +270,10 @@ Feature: contact details configuration
       | country               | Canada           |
       | state                 | Quebec           |
       | multistore_id_country | true             |
-    Then the shop "shop2" should only override the contact details "PS_SHOP_COUNTRY,PS_SHOP_COUNTRY_ID,PS_SHOP_STATE,PS_SHOP_STATE_ID"
+    Then saving contact details should fail with the error "An address located in a country containing states must have a state selected."
+    And the shop "shop2" should only override the contact details "PS_SHOP_COUNTRY,PS_SHOP_COUNTRY_ID,PS_SHOP_STATE,PS_SHOP_STATE_ID"
     And the contact details country should be "Canada"
-    And the contact details state should have no value
+    And the contact details state should be "Quebec"
     When multiple shop context is loaded
     Then the contact details country should be "United States"
     And the contact details state should be "Alabama"
