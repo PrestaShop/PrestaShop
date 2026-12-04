@@ -69,7 +69,7 @@ class CustomerGroupsGridDefinitionFactory extends AbstractGridDefinitionFactory
     {
         return (new ColumnCollection())
             ->add(
-                (new BulkActionColumn('bulk'))
+                (new BulkActionColumn('title_bulk'))
                     ->setOptions([
                         'bulk_field' => 'id_group',
                         'disabled_field' => 'unremovable',
