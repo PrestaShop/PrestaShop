@@ -5943,5 +5943,10 @@
       <title>Order detail product line</title>
       <description>This hook is displayed on each product line of the order's details in Front Office</description>
     </hook>
+    <hook id="actionOrderConfirmationListsModifier">
+      <name>actionOrderConfirmationListsModifier</name>
+      <title>Modify order confirmation product and discount lists</title>
+      <description>Allows modules to modify the product and discount lists before the order confirmation email is rendered at checkout or resent from the Back Office.</description>
+    </hook>
   </entities>
 </entity_hook>
