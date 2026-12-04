@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\Product\Stock\ValueObject;
 
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Product\Stock\Exception\ProductStockConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\Stock\ValueObject\StockModification;
@@ -15,10 +16,9 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Stock\ValueObject\StockModificatio
 class StockModificationTest extends TestCase
 {
     /**
-     * @dataProvider getValidDeltaQuantityValues
-     *
      * @param int $deltaQuantity
      */
+    #[DataProvider('getValidDeltaQuantityValues')]
     public function testItIsSuccessfullyConstructedUsingDeltaQuantity(int $deltaQuantity): void
     {
         $stockModification = StockModification::buildDeltaQuantity($deltaQuantity);
@@ -28,10 +28,9 @@ class StockModificationTest extends TestCase
     }
 
     /**
-     * @dataProvider getValidFixedQuantityValues
-     *
      * @param int $fixedQuantity
      */
+    #[DataProvider('getValidFixedQuantityValues')]
     public function testItIsSuccessfullyConstructedUsingFixedQuantity(int $fixedQuantity): void
     {
         $stockModification = StockModification::buildFixedQuantity($fixedQuantity);
@@ -41,10 +40,9 @@ class StockModificationTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidDeltaQuantityValues
-     *
      * @param int $deltaQuantity
      */
+    #[DataProvider('getInvalidDeltaQuantityValues')]
     public function testItThrowsExceptionWhenInvalidDeltaQuantityIsProvided(int $deltaQuantity): void
     {
         $this->expectException(ProductStockConstraintException::class);

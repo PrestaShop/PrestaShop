@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Product\Search;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Product\Search\SortOrder;
 
@@ -93,9 +94,7 @@ class SortOrderTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider serialization_examples
-     */
+    #[DataProvider('serialization_examples')]
     public function testSerialization($data)
     {
         $opt = new SortOrder($data['entity'], $data['field'], $data['direction']);

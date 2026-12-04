@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Adapter\Kpi;
 
 use Context;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Kpi\AverageCustomerAgeKpi;
 use PrestaShop\PrestaShop\Adapter\Kpi\MainCountryKpi;
@@ -37,9 +38,7 @@ class LocalizedKpiTest extends TestCase
         parent::tearDown();
     }
 
-    /**
-     * @dataProvider provideLocalizedConfigurations
-     */
+    #[DataProvider('provideLocalizedConfigurations')]
     public function testRenderSelectsEmployeeLanguage(
         string $kpiClass,
         string $key,

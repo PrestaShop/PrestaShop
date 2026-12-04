@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Addon\Theme;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
 use PrestaShop\PrestaShop\Core\Addon\Theme\ThemeValidator;
@@ -64,9 +65,7 @@ class ThemeValidatorTest extends TestCase
         $this->assertFalse($isValid, self::NOTICE . sprintf('expected isValid to return false when theme is invalid, got %s', gettype($isValid)));
     }
 
-    /**
-     * @dataProvider provideInvalidThemeNames
-     */
+    #[DataProvider('provideInvalidThemeNames')]
     public function testIsValidWithAThemeNameThatIsNotAFolderName(string $themeName): void
     {
         $this->assertFalse($this->validator->isValid($this->getTheme('valid', $themeName)));

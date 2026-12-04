@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\ApiPlatform\Encoder;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
@@ -49,9 +50,8 @@ class MultipartDecoderTest extends TestCase
     /**
      * Scalar parts (booleans, integers, plain strings) must be left untouched so the normalizer keeps coercing
      * them as before (denormalizationContext DISABLE_TYPE_ENFORCEMENT). Decoding them here would change their type.
-     *
-     * @dataProvider getScalarParts
      */
+    #[DataProvider('getScalarParts')]
     public function testItLeavesScalarPartsAsStrings(string $value): void
     {
         $decoder = $this->createDecoderForRequest(['field' => $value]);

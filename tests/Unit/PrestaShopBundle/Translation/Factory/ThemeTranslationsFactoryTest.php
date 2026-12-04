@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\PrestaShopBundle\Translation\Factory;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
@@ -41,11 +42,10 @@ class ThemeTranslationsFactoryTest extends TestCase
     }
 
     /**
-     * @dataProvider getThemeAndLocale
-     *
      * @param string $theme
      * @param string $locale
      */
+    #[DataProvider('getThemeAndLocale')]
     public function testCreateCatalogue(string $theme, string $locale): void
     {
         $this->themeProviderMock
@@ -81,11 +81,10 @@ class ThemeTranslationsFactoryTest extends TestCase
     }
 
     /**
-     * @dataProvider getThemeAndLocale
-     *
      * @param string $theme
      * @param string $locale
      */
+    #[DataProvider('getThemeAndLocale')]
     public function testCreateTranslationsArray(string $theme, string $locale): void
     {
         $this->themeProviderMock

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
@@ -56,9 +57,7 @@ class ExtraPropertyRegistryTest extends TestCase
         $this->assertSame(1, $registry->register($incoming));
     }
 
-    /**
-     * @dataProvider destructiveChangeProvider
-     */
+    #[DataProvider('destructiveChangeProvider')]
     public function testDestructiveChangesAreRefused(ExtraPropertyDefinition $existing, ExtraPropertyDefinition $incoming): void
     {
         $registry = $this->buildRegistry(existing: $existing, expectSave: false);
@@ -109,9 +108,7 @@ class ExtraPropertyRegistryTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider appliableChangeProvider
-     */
+    #[DataProvider('appliableChangeProvider')]
     public function testNonDestructiveChangesAreAccepted(ExtraPropertyDefinition $existing, ExtraPropertyDefinition $incoming): void
     {
         $registry = $this->buildRegistry(existing: $existing, expectSave: true);

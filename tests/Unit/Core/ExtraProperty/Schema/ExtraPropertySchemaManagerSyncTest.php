@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\ExtraProperty\Schema;
 
 use Doctrine\DBAL\Connection;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinition;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertySqlIndex;
@@ -28,11 +29,10 @@ class ExtraPropertySchemaManagerSyncTest extends TestCase
     private array $statements = [];
 
     /**
-     * @dataProvider syncProvider
-     *
      * @param array<string, mixed> $liveColumn SHOW COLUMNS row for the existing column
      * @param string|null $expectedSqlFragment Expected fragment of the MODIFY statement, null = no ALTER expected
      */
+    #[DataProvider('syncProvider')]
     public function testExistingColumnIsSyncedOnlyWhenDefinitionDiffers(
         array $liveColumn,
         ExtraPropertyDefinition $definition,

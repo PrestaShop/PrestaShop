@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Localization\Number;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Localization\Locale;
 use PrestaShop\PrestaShop\Core\Localization\Number\LocaleNumberTransformer;
@@ -36,9 +37,8 @@ class LocaleNumberTransformerTest extends TestCase
      * @param string $expectedLocale
      *
      * @return void
-     *
-     * @dataProvider provideTransformerTest
      */
+    #[DataProvider('provideTransformerTest')]
     public function testTransformer(string $localeCode, string $expectedLocale): void
     {
         $transformer = $this->createTransformer($localeCode);

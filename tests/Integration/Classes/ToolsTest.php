@@ -6,6 +6,7 @@
 
 namespace Tests\Integration\Classes;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Integration\Utility\ContextMockerTrait;
 use Tools;
@@ -29,14 +30,13 @@ class ToolsTest extends TestCase
     }
 
     /**
-     * @dataProvider getUrlsToSanitize
-     *
      * @param string $url
      * @param string $expected
      * @param string $physicalUri
      *
      * @return void
      */
+    #[DataProvider('getUrlsToSanitize')]
     public function testSanitizeAdminUrl(string $url, string $expected, string $physicalUri = ''): void
     {
         // Override the mocked shop in context

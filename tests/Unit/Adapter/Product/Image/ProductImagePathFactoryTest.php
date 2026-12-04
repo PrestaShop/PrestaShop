@@ -9,6 +9,7 @@ namespace Tests\Unit\Adapter\Product\Image;
 
 use Generator;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Product\Image\ProductImagePathFactory;
 use PrestaShop\PrestaShop\Core\Domain\Product\Image\ValueObject\ImageId;
@@ -16,12 +17,11 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Image\ValueObject\ImageId;
 class ProductImagePathFactoryTest extends TestCase
 {
     /**
-     * @dataProvider getArgumentsForSmokeTest
-     *
      * @param string $pathToBaseDir
      * @param string $temporaryImgDir
      * @param string $contextLangIsoCode
      */
+    #[DataProvider('getArgumentsForSmokeTest')]
     public function testConstructImagePathFactory(
         string $pathToBaseDir,
         string $temporaryImgDir,
@@ -36,12 +36,11 @@ class ProductImagePathFactoryTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataForBaseImagePathBuilding
-     *
      * @param string $pathToBaseDir
      * @param ImageId $imageId
      * @param string $expected
      */
+    #[DataProvider('getDataForBaseImagePathBuilding')]
     public function testGetPath(string $pathToBaseDir, ImageId $imageId, string $expected): void
     {
         $imagePathFactory = $this->buildImagePathFactory($pathToBaseDir);
@@ -50,13 +49,12 @@ class ProductImagePathFactoryTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataForPathByType
-     *
      * @param string $pathToBaseDir
      * @param ImageId $imageId
      * @param string $type
      * @param string $expected
      */
+    #[DataProvider('getDataForPathByType')]
     public function testGetPathByType(string $pathToBaseDir, ImageId $imageId, string $type, string $expected): void
     {
         $imagePathFactory = $this->buildImagePathFactory($pathToBaseDir);
@@ -65,12 +63,11 @@ class ProductImagePathFactoryTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataForImageFolder
-     *
      * @param string $pathToBaseDir
      * @param ImageId $imageId
      * @param string $expected
      */
+    #[DataProvider('getDataForImageFolder')]
     public function testGetImageFolder(string $pathToBaseDir, ImageId $imageId, string $expected): void
     {
         $imagePathFactory = $this->buildImagePathFactory($pathToBaseDir);
@@ -79,13 +76,12 @@ class ProductImagePathFactoryTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataForNoImagePath
-     *
      * @param string $pathToBaseDir
      * @param string $type
      * @param string|null $langIso
      * @param string $expected
      */
+    #[DataProvider('getDataForNoImagePath')]
     public function testGetNoImagePath(string $pathToBaseDir, string $type, ?string $langIso, string $expected): void
     {
         $imagePathFactory = $this->buildImagePathFactory($pathToBaseDir);

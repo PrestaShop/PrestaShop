@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Configure\AdvancedParameters;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Routing\Router;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -69,9 +70,7 @@ class WebserviceControllerTest extends WebTestCase
         ];
     }
 
-    /**
-     * @dataProvider dataProviderBoolean
-     */
+    #[DataProvider('dataProviderBoolean')]
     public function testBulkEnable(bool $actual): void
     {
         $this->webserviceKey->active = $actual;
@@ -105,9 +104,7 @@ class WebserviceControllerTest extends WebTestCase
         $this->assertTrue((bool) $webserviceKey->active);
     }
 
-    /**
-     * @dataProvider dataProviderBoolean
-     */
+    #[DataProvider('dataProviderBoolean')]
     public function testBulkDisable(bool $actual): void
     {
         $this->webserviceKey->active = $actual;

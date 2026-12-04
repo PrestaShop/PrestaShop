@@ -8,6 +8,7 @@ namespace Tests\Unit\Classes;
 
 use Error;
 use ModuleGraph;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ModuleGraphTest extends TestCase
@@ -35,9 +36,7 @@ class ModuleGraphTest extends TestCase
         $this->object->draw();
     }
 
-    /**
-     * @dataProvider getEscapeCellValues
-     */
+    #[DataProvider('getEscapeCellValues')]
     public function testEscapeCell($base, $expected)
     {
         $this->assertEquals(

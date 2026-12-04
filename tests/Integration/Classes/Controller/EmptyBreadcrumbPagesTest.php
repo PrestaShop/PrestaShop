@@ -13,6 +13,7 @@ use Controller;
 use FrontController;
 use OrderController;
 use PageNotFoundController;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;
@@ -25,9 +26,7 @@ use ReflectionProperty;
  */
 class EmptyBreadcrumbPagesTest extends TestCase
 {
-    /**
-     * @dataProvider getControllersThatRenderAPage
-     */
+    #[DataProvider('getControllersThatRenderAPage')]
     public function testAPageCarriesAnEntryOfItsOwn(string $controllerClass, string $expectedTitle): void
     {
         $links = $this->getBreadcrumbLinks($controllerClass);

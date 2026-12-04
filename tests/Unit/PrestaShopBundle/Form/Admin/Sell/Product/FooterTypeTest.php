@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Form\Admin\Sell\Product;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Shop\Url\ProductPreviewProvider;
 use PrestaShop\PrestaShop\Adapter\Shop\Url\ProductProvider;
@@ -20,9 +21,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class FooterTypeTest extends TestCase
 {
-    /**
-     * @dataProvider getDeleteConfirmationCases
-     */
+    #[DataProvider('getDeleteConfirmationCases')]
     public function testDeleteConfirmation(array $options, string $expectedMessage): void
     {
         $translator = $this->createMock(TranslatorInterface::class);

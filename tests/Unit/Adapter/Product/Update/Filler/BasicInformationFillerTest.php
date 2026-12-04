@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Product\Update\Filler;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Product\Update\Filler\BasicInformationFiller;
 use PrestaShop\PrestaShop\Core\Domain\Product\Command\UpdateProductCommand;
 use Product;
@@ -14,12 +15,11 @@ use Product;
 class BasicInformationFillerTest extends ProductFillerTestCase
 {
     /**
-     * @dataProvider getDataToTestUpdatablePropertiesFilling
-     *
      * @param UpdateProductCommand $command
      * @param array $expectedUpdatableProperties
      * @param Product $expectedProduct
      */
+    #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     public function testFillsUpdatableProperties(
         UpdateProductCommand $command,
         array $expectedUpdatableProperties,

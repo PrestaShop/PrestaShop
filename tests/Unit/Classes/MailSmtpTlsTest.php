@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Classes;
 
 use Mail;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
@@ -22,10 +23,9 @@ use Symfony\Component\Mailer\Transport\Smtp\Stream\SocketStream;
 class MailSmtpTlsTest extends TestCase
 {
     /**
-     * @dataProvider getEncryptionSettings
-     *
      * @param bool|string|null $setting
      */
+    #[DataProvider('getEncryptionSettings')]
     public function testTheEncryptionSettingIsReadAsABoolean($setting, bool $expected, string $because): void
     {
         self::assertSame($expected, self::useImplicitTls($setting), $because);
@@ -43,10 +43,9 @@ class MailSmtpTlsTest extends TestCase
     }
 
     /**
-     * @dataProvider getPortsAndSettings
-     *
      * @param bool|string $setting
      */
+    #[DataProvider('getPortsAndSettings')]
     public function testTheTransportPicksImplicitTlsByPort(
         $setting,
         int $port,

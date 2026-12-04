@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Security;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Foundation\Filesystem\FileSystem as PsFileSystem;
 use PrestaShop\PrestaShop\Core\Security\Exception\ZipExtractionException;
@@ -37,9 +38,7 @@ final class SafeZipExtractorTest extends TestCase
         parent::tearDown();
     }
 
-    /**
-     * @dataProvider provideEntryNames
-     */
+    #[DataProvider('provideEntryNames')]
     public function testEntryName(string $entryName, bool $extracted): void
     {
         $archive = $this->createArchive(['my_module/my_module.php' => '<?php', $entryName => 'text']);
@@ -149,9 +148,7 @@ final class SafeZipExtractorTest extends TestCase
         self::assertSame([], $this->listFiles($this->workDir . '/sandbox'));
     }
 
-    /**
-     * @dataProvider provideUnsafeFolderNames
-     */
+    #[DataProvider('provideUnsafeFolderNames')]
     public function testUnsafeFolderNameIsRefused(string $folder): void
     {
         $archive = $this->createArchive(['my_module/my_module.php' => '<?php']);
@@ -171,9 +168,7 @@ final class SafeZipExtractorTest extends TestCase
         yield 'backslash' => ['my_module\\views'];
     }
 
-    /**
-     * @dataProvider provideFolders
-     */
+    #[DataProvider('provideFolders')]
     public function testExtractedFilesGetTheDefaultModes(?string $folder): void
     {
         // Modes stored in the archive (a private folder and file here) are not applied to the extracted files

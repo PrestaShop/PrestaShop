@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Localization\Specification;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Localization\CLDR\Locale;
 use PrestaShop\PrestaShop\Core\Localization\CLDR\LocaleData;
@@ -34,9 +35,8 @@ class FactoryTest extends TestCase
      * Given a Max Fractions digts to display in a number's decimal
      * Given a boolean to define if we should group digits in a number's integer part
      * Then calling buildNumberSpecification() should return an NumberSpecification
-     *
-     * @dataProvider getNumberData
      */
+    #[DataProvider('getNumberData')]
     public function testBuildNumberSpecification(array $data, array $expected): void
     {
         $specification = $this->factory->buildNumberSpecification(
@@ -123,9 +123,8 @@ class FactoryTest extends TestCase
      * Given a Max Fractions digts to display in a number's decimal
      * Given a boolean to define if we should group digits in a number's integer part
      * Then calling buildPriceSpecification() should return an NumberSpecification
-     *
-     * @dataProvider getPriceDataWithPrecisions
      */
+    #[DataProvider('getPriceDataWithPrecisions')]
     public function testBuildPriceSpecification(array $data, array $expected): void
     {
         $specification = $this->factory->buildPriceSpecification(
@@ -162,9 +161,8 @@ class FactoryTest extends TestCase
      * Given a boolean to define if we should group digits in a number's integer part
      * Given an integer to specify max fraction digits
      * Then calling buildPriceSpecification() should return an NumberSpecification
-     *
-     * @dataProvider getPriceDataWithPrecisions
      */
+    #[DataProvider('getPriceDataWithPrecisions')]
     public function testBuildPriceSpecificationWithMax(array $data, array $expected): void
     {
         $maxFractionDigits = 3;
@@ -204,9 +202,8 @@ class FactoryTest extends TestCase
      * Given a boolean to define if we should group digits in a number's integer part
      * Given an integer to specify max fraction digits
      * Then calling buildPriceSpecification() should return an NumberSpecification
-     *
-     * @dataProvider getPriceDataWithPrecisions
      */
+    #[DataProvider('getPriceDataWithPrecisions')]
     public function testBuildPriceSpecificationWithPrecisionFallback(array $data, array $expected): void
     {
         $currencyPrecision = $data[4]['currencyPrecision'];

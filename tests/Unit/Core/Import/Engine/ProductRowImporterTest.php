@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Import\Engine;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Product\Repository\ProductRepository;
 use PrestaShop\PrestaShop\Adapter\Tools;
@@ -139,9 +140,7 @@ class ProductRowImporterTest extends TestCase
         $this->assertSame([self::ROW_INDEX], $messages[0]->rows);
     }
 
-    /**
-     * @dataProvider providesRowFailures
-     */
+    #[DataProvider('providesRowFailures')]
     public function testOnlyDomainAndEngineExceptionMessagesReachTheUser(Throwable $failure, bool $messageIsExposed): void
     {
         $message = (string) $this->invokeProtected($this->buildBareImporter(), 'buildRowFailureMessage', [$failure]);

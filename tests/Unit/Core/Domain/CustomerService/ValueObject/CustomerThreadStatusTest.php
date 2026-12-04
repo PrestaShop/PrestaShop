@@ -6,15 +6,14 @@
 
 namespace Tests\Unit\Core\Domain\CustomerService\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\Exception\CustomerServiceException;
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\ValueObject\CustomerThreadStatus;
 
 class CustomerThreadStatusTest extends TestCase
 {
-    /**
-     * @dataProvider getValidCustomerThreadStatuses
-     */
+    #[DataProvider('getValidCustomerThreadStatuses')]
     public function testCanBeCreatedWithValidStatus($customerThreadStatus)
     {
         $status = new CustomerThreadStatus($customerThreadStatus);
@@ -22,9 +21,7 @@ class CustomerThreadStatusTest extends TestCase
         $this->assertEquals($customerThreadStatus, $status->getValue());
     }
 
-    /**
-     * @dataProvider getInvalidCustomerThreadStatuses
-     */
+    #[DataProvider('getInvalidCustomerThreadStatuses')]
     public function testThrowsExceptionWhenCreatingWithInvalidStatus($invalidCustomerThreadStatus)
     {
         $this->expectException(CustomerServiceException::class);

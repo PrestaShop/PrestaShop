@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ConstraintValidator;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\InstalledApiResourceScope;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\InstalledApiResourceScopeValidator;
 use PrestaShopBundle\ApiPlatform\Scopes\ApiResourceScopes;
@@ -24,9 +25,7 @@ class InstalledApiResourceScopeValidatorTest extends ConstraintValidatorTestCase
         $this->validator->validate([], new NotBlank());
     }
 
-    /**
-     * @dataProvider getIncorrectTypes
-     */
+    #[DataProvider('getIncorrectTypes')]
     public function testItDetectsIncorrectValueType($incorrectType)
     {
         $this->expectException(UnexpectedTypeException::class);
@@ -43,9 +42,7 @@ class InstalledApiResourceScopeValidatorTest extends ConstraintValidatorTestCase
         yield 'true value' => [true];
     }
 
-    /**
-     * @dataProvider getCorrectValues
-     */
+    #[DataProvider('getCorrectValues')]
     public function testCorrectValues($correctValue)
     {
         $this->validator->validate($correctValue, new InstalledApiResourceScope());
@@ -60,9 +57,7 @@ class InstalledApiResourceScopeValidatorTest extends ConstraintValidatorTestCase
         yield 'array of all scopes' => [['core_scope', 'module_scope']];
     }
 
-    /**
-     * @dataProvider getIncorrectValues
-     */
+    #[DataProvider('getIncorrectValues')]
     public function testIncorrectValues($incorrectValue, array $invalidScopes)
     {
         $this->validator->validate($incorrectValue, new InstalledApiResourceScope());

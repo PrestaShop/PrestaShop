@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Security;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Security\PharDetector;
 
@@ -24,9 +25,7 @@ class PharDetectorTest extends TestCase
         parent::tearDown();
     }
 
-    /**
-     * @dataProvider provideContents
-     */
+    #[DataProvider('provideContents')]
     public function testIsPhar(string $content, bool $expected): void
     {
         self::assertSame($expected, (new PharDetector())->isPhar($this->createFile($content)));

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Controller\Admin\Improve\International;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
@@ -23,9 +24,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class TranslationsKpiVisibilityTest extends TestCase
 {
-    /**
-     * @dataProvider provideVisibility
-     */
+    #[DataProvider('provideVisibility')]
     public function testListDoesNotBuildDisabledKpis(mixed $storedValue, bool $enabled): void
     {
         $controller = $this->getMockBuilder(TranslationsController::class)->disableOriginalConstructor()->onlyMethods([
