@@ -1840,7 +1840,7 @@ class CartCore extends ObjectModel
         /* @phpstan-ignore-next-line */
         $context->cart = $this;
         Cache::clean('getContextualValue_*');
-        CartRule::autoRemoveFromCart(null, $useOrderPrices);
+        CartRule::autoRemoveFromCart($context, $useOrderPrices);
         if ($auto_add_cart_rule) {
             CartRule::autoAddToCart($context, $useOrderPrices);
         }
@@ -2043,8 +2043,12 @@ class CartCore extends ObjectModel
             $return = $this->update();
 
             if (!isset($preservedGifts[$giftKey]) || $preservedGifts[$giftKey] <= 0) {
-                CartRule::autoRemoveFromCart(null, $useOrderPrices);
-                CartRule::autoAddToCart(null, $useOrderPrices);
+                // Check the cart rules of this cart, which may not be the one of the global context
+                $context = Context::getContext()->cloneContext();
+                /* @phpstan-ignore-next-line */
+                $context->cart = $this;
+                CartRule::autoRemoveFromCart($context, $useOrderPrices);
+                CartRule::autoAddToCart($context, $useOrderPrices);
             }
 
             return $return;
@@ -3414,9 +3418,12 @@ class CartCore extends ObjectModel
 
         $this->delivery_option = json_encode($delivery_option);
 
-        // update auto cart rules
-        CartRule::autoRemoveFromCart(null, $useOrderPrices);
-        CartRule::autoAddToCart(null, $useOrderPrices);
+        // update auto cart rules of this cart, which may not be the one of the global context
+        $context = Context::getContext()->cloneContext();
+        /* @phpstan-ignore-next-line */
+        $context->cart = $this;
+        CartRule::autoRemoveFromCart($context, $useOrderPrices);
+        CartRule::autoAddToCart($context, $useOrderPrices);
     }
 
     /**
