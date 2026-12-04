@@ -5,6 +5,7 @@
  */
 use Defuse\Crypto\Key;
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
+use PrestaShop\PrestaShop\Core\Http\CookieName;
 use PrestaShop\PrestaShop\Core\Http\CookieOptions;
 use PrestaShop\PrestaShop\Core\Session\SessionInterface;
 
@@ -100,7 +101,7 @@ class CookieCore
         $this->_path = str_replace(['%2F', '%7E', '%2B', '%26'], ['/', '~', '+', '&'], $this->_path);
         $this->_domain = $this->getDomain($shared_urls);
         $this->_sameSite = Configuration::get('PS_COOKIE_SAMESITE');
-        $this->_name = 'PrestaShop-' . md5(($this->_standalone ? '' : _PS_VERSION_) . $name . $this->_domain);
+        $this->_name = CookieName::forContext($name, (string) $this->_domain, (bool) $this->_standalone);
         $this->_allow_writing = true;
         $this->_salt = $this->_standalone ? str_pad('', 32, md5('ps' . __FILE__)) : _COOKIE_IV_;
 
@@ -112,6 +113,12 @@ class CookieCore
         }
 
         $this->_secure = (bool) $secure;
+
+        if (!$this->_standalone && CookieName::isShopCookie($name) && !headers_sent()) {
+            foreach (CookieName::legacyNamesInRequest($name, (string) $this->_domain, $_COOKIE) as $legacyName) {
+                setcookie($legacyName, '', $this->getSetCookieOptions(1));
+            }
+        }
 
         $this->update();
     }
@@ -373,18 +380,19 @@ class CookieCore
             throw new PrestaShopException('Error during setting a cookie. Combined size of name and value cannot exceed 4096 characters. Larger cookie is not compliant with RFC 2965 and will not be accepted by the browser.');
         }
 
-        return setcookie(
-            $this->_name,
-            $content,
-            [
-                'expires' => $time,
-                'path' => $this->_path,
-                'domain' => (string) $this->_domain,
-                'secure' => $this->_secure,
-                'httponly' => true,
-                'samesite' => in_array((string) $this->_sameSite, CookieOptions::SAMESITE_AVAILABLE_VALUES) ? (string) $this->_sameSite : CookieOptions::SAMESITE_NONE,
-            ]
-        );
+        return setcookie($this->_name, $content, $this->getSetCookieOptions($time));
+    }
+
+    private function getSetCookieOptions(int $expires): array
+    {
+        return [
+            'expires' => $expires,
+            'path' => $this->_path,
+            'domain' => (string) $this->_domain,
+            'secure' => $this->_secure,
+            'httponly' => true,
+            'samesite' => in_array((string) $this->_sameSite, CookieOptions::SAMESITE_AVAILABLE_VALUES) ? (string) $this->_sameSite : CookieOptions::SAMESITE_NONE,
+        ];
     }
 
     /**
