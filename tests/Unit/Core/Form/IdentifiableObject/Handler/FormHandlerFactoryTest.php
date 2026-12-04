@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Form\IdentifiableObject\Handler;
 
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Form\ExtraPropertiesFormDataPersister;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataHandler\FormDataHandlerInterface;
@@ -31,9 +32,7 @@ class FormHandlerFactoryTest extends TestCase
         return $factory;
     }
 
-    /**
-     * @depends testCanBeConstructed
-     */
+    #[Depends('testCanBeConstructed')]
     public function testItCreatesFormHandler(FormHandlerFactoryInterface $factory)
     {
         $formHandler = $factory->create(

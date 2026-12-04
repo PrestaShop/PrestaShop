@@ -7,6 +7,7 @@
 namespace Tests\Unit\Core\ConstraintValidator;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\TypedRegex;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\TypedRegexValidator;
@@ -32,10 +33,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForNameType
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForNameType')]
     public function testItFailsForNameTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'name']), $invalidChar);
@@ -50,10 +50,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForCatalogNameType
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForCatalogNameType')]
     public function testItFailsForCatalogNameTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'catalog_name']), $invalidChar);
@@ -68,10 +67,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForGenericNameType
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForGenericNameType')]
     public function testItFailsForGenericNameTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'generic_name']), $invalidChar);
@@ -86,10 +84,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForCityNameType
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForCityNameType')]
     public function testItFailsForCityNameTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'city_name']), $invalidChar);
@@ -104,10 +101,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForAddressType
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForAddressType')]
     public function testItFailsForAddressTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'address']), $invalidChar);
@@ -122,10 +118,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForPostCodeType
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForPostCodeType')]
     public function testItFailsForPostCodeTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'post_code']), $invalidChar);
@@ -140,10 +135,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForPhoneNumberType
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForPhoneNumberType')]
     public function testItFailsForPhoneNumberTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'phone_number']), $invalidChar);
@@ -162,10 +156,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForMessageType
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForMessageType')]
     public function testItFailsForMessageTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'message']), $invalidChar);
@@ -180,10 +173,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForLanguageIsoCodeType
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForLanguageIsoCodeType')]
     public function testItFailsForLanguageIsoCodeTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'language_iso_code']), $invalidChar);
@@ -198,10 +190,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForLanguageCodeType
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForLanguageCodeType')]
     public function testItFailsForLanguageCodeTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'language_code']), $invalidChar);
@@ -215,10 +206,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForUpc
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForUpc')]
     public function testItFailsForUpcTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex('upc'), $invalidChar);
@@ -232,10 +222,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForEan13
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForEan13')]
     public function testItFailsForEan13TypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex('ean_13'), $invalidChar);
@@ -249,20 +238,18 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForIsbn
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForIsbn')]
     public function testItFailsForIsbnTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex('isbn'), $invalidChar);
     }
 
     /**
-     * @dataProvider getInvalidCharactersForReference
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForReference')]
     public function testItFailsForReferenceTypeWhenInvalidCharacterGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex('reference'), $invalidChar);
@@ -283,10 +270,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForUrl
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForUrl')]
     public function testItFailsForUrlTypeWhenInvalidCharactersGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'url']), $invalidChar);
@@ -300,10 +286,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForModuleName
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForModuleName')]
     public function testItFailsForModuleNameTypeWhenInvalidCharactersGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => 'module_name']), $invalidChar);
@@ -317,10 +302,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForWebserviceKey
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForWebserviceKey')]
     public function testItFailsForWebserviceKeyTypeWhenInvalidCharactersGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => TypedRegex::TYPE_WEBSERVICE_KEY]), $invalidChar);
@@ -334,10 +318,9 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidZipCodeFormats
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidZipCodeFormats')]
     public function testItFailsForZipCodeFormatTypeWhenInvalidCharactersGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => TypedRegex::TYPE_ZIP_CODE_FORMAT]), $invalidChar);
@@ -351,32 +334,29 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharactersForStateIsoCode
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForStateIsoCode')]
     public function testItFailsForStateIsoCodeTypeWhenInvalidCharactersGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => TypedRegex::TYPE_STATE_ISO_CODE]), $invalidChar);
     }
 
     /**
-     * @dataProvider getInvalidCharactersForDiscountCode
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharactersForDiscountCode')]
     public function testItFailsForDiscountCodeWhenInvalidCharactersGiven(string $invalidChar): void
     {
         $this->assertViolationIsRaised(new TypedRegex(['type' => TypedRegex::TYPE_DISCOUNT_CODE]), $invalidChar);
     }
 
     /**
-     * @dataProvider getDataForDiscountCodeTest
-     *
      * @param string $value
      *
      * @return void
      */
+    #[DataProvider('getDataForDiscountCodeTest')]
     public function testDiscountCode(string $value, bool $expectSuccess): void
     {
         $constraint = new TypedRegex(TypedRegex::TYPE_DISCOUNT_CODE);
@@ -392,12 +372,11 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getDataForLinkRewriteTest
-     *
      * @param string $value
      *
      * @return void
      */
+    #[DataProvider('getDataForLinkRewriteTest')]
     public function testLinkRewriteType(string $value, string $allowAccentedChars, bool $expectSuccess): void
     {
         $this->configurationData[self::ALLOW_ACCENTED_CHARS_CONFIG_NAME] = $allowAccentedChars;
@@ -418,11 +397,10 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getDataForTestHTMLType
-     *
      * @param string $value
      * @param bool $expectSuccess
      */
+    #[DataProvider('getDataForTestHTMLType')]
     public function testHTMLType(string $value, bool $allowIframe, bool $expectSuccess): void
     {
         if ($allowIframe) {

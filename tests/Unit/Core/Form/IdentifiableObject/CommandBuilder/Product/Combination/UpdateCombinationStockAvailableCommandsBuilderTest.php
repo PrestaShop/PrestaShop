@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Form\IdentifiableObject\CommandBuilder\Product\Combination;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Command\UpdateCombinationStockAvailableCommand;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Combination\UpdateCombinationStockAvailableCommandsBuilder;
@@ -15,12 +16,11 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Co
 class UpdateCombinationStockAvailableCommandsBuilderTest extends AbstractCombinationCommandBuilderTestCase
 {
     /**
-     * @dataProvider getExpectedCommands
-     * @dataProvider getExpectedCommandsMultiShop
-     *
      * @param array $formData
      * @param array $expectedCommands
      */
+    #[DataProvider('getExpectedCommands')]
+    #[DataProvider('getExpectedCommandsMultiShop')]
     public function testBuildCommands(array $formData, array $expectedCommands): void
     {
         $builder = new UpdateCombinationStockAvailableCommandsBuilder(self::MODIFY_ALL_SHOPS_PREFIX);

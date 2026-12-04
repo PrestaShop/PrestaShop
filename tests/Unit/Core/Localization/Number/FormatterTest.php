@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Localization\Number;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\Operation\Rounding;
 use PrestaShop\PrestaShop\Core\Localization\Exception\LocalizationException;
@@ -55,10 +56,9 @@ class FormatterTest extends TestCase
      * @param string $expectedResult
      *                               The formatted number
      *
-     * @dataProvider provideValidNumberFormatSpecs
-     *
      * @throws LocalizationException
      */
+    #[DataProvider('provideValidNumberFormatSpecs')]
     public function testFormat($localeParams, $numberSpecification, $number, $expectedResult)
     {
         $formatter = $this->buildFormatter($localeParams);

@@ -8,15 +8,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Routing;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShopBundle\Routing\AdminUrlGenerator;
 
 class AdminUrlGeneratorTest extends TestCase
 {
-    /**
-     * @dataProvider provideAdminUrlCases
-     */
+    #[DataProvider('provideAdminUrlCases')]
     public function testGenerateAdminUrl(string $baseUrl, string $adminFolder, string $urlPath, string $expected): void
     {
         $shopContext = $this->createMock(ShopContext::class);

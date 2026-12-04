@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Context;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Context\Employee;
 use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
@@ -47,9 +48,7 @@ class EmployeeContextTest extends TestCase
         $this->assertEquals(42, $employeeContext->getDefaultShopId());
     }
 
-    /**
-     * @dataProvider provideShops
-     */
+    #[DataProvider('provideShops')]
     public function testHasAuthorizationOnShop(bool $isSuperAdmin, array $shopIds, int $testedShopId, bool $expectedAuthorization): void
     {
         $employeeMock = $this->createMock(Employee::class);
@@ -97,9 +96,7 @@ class EmployeeContextTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideShopGroups
-     */
+    #[DataProvider('provideShopGroups')]
     public function testHasAuthorizationOnShopGroup(bool $isSuperAdmin, array $groupIds, int $testedGroupId, bool $expectedAuthorization): void
     {
         $employeeMock = $this->createMock(Employee::class);
@@ -147,9 +144,7 @@ class EmployeeContextTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideAllShops
-     */
+    #[DataProvider('provideAllShops')]
     public function testHasAuthorizationForAllShops(bool $isSuperAdmin, array $associatedShopIds, array $allShopIds, bool $expectedAuthorization): void
     {
         $employeeMock = $this->createMock(Employee::class);

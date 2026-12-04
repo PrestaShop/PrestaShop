@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Store;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Store\HoursEncoder;
 
@@ -21,11 +22,10 @@ class HoursEncoderTest extends TestCase
     }
 
     /**
-     * @dataProvider provideEncodeCases
-     *
      * @param array<int, array<int, string>> $localizedHours
      * @param array<int, string> $expected
      */
+    #[DataProvider('provideEncodeCases')]
     public function testItEncodesLocalizedHoursToJson(array $localizedHours, array $expected): void
     {
         $this->assertSame($expected, $this->hoursEncoder->encode($localizedHours));
@@ -82,11 +82,10 @@ class HoursEncoderTest extends TestCase
     }
 
     /**
-     * @dataProvider provideDecodeCases
-     *
      * @param array<int, string> $rawHours
      * @param array<int, array<int, string>> $expected
      */
+    #[DataProvider('provideDecodeCases')]
     public function testItDecodesJsonHoursToLocalizedStrings(array $rawHours, array $expected): void
     {
         $this->assertSame($expected, $this->hoursEncoder->decode($rawHours));
@@ -144,10 +143,9 @@ class HoursEncoderTest extends TestCase
     }
 
     /**
-     * @dataProvider provideRoundTripCases
-     *
      * @param array<int, array<int, string>> $localizedHours
      */
+    #[DataProvider('provideRoundTripCases')]
     public function testEncodeThenDecodeIsStable(array $localizedHours): void
     {
         $encoded = $this->hoursEncoder->encode($localizedHours);

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\SpecificPrice\ValueObject;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\Exception\SpecificPriceConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\ValueObject\PriorityList;
@@ -16,10 +17,9 @@ use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\ValueObject\Priority
 class PriorityListTest extends TestCase
 {
     /**
-     * @dataProvider getValidPriorities
-     *
      * @param string[] $priorities
      */
+    #[DataProvider('getValidPriorities')]
     public function testCreatesObjectWithValidPriorities(array $priorities): void
     {
         $priorityList = new PriorityList($priorities);
@@ -28,10 +28,9 @@ class PriorityListTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidPriorities
-     *
      * @param string[] $priorities
      */
+    #[DataProvider('getInvalidPriorities')]
     public function testThrowsExceptionWhenInvalidAreProvided(array $priorities): void
     {
         $this->expectException(SpecificPriceConstraintException::class);
@@ -41,10 +40,9 @@ class PriorityListTest extends TestCase
     }
 
     /**
-     * @dataProvider getDuplicatePriorities
-     *
      * @param string[] $priorities
      */
+    #[DataProvider('getDuplicatePriorities')]
     public function testThrowsExceptionWhenDuplicatePrioritiesAreProvided(array $priorities): void
     {
         $this->expectException(SpecificPriceConstraintException::class);

@@ -8,14 +8,13 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Classes;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use SQLUtils;
 
 class SQLUtilsTest extends TestCase
 {
-    /**
-     * @dataProvider providerSQLRetrieveFilter
-     */
+    #[DataProvider('providerSQLRetrieveFilter')]
     public function testSQLRetrieveFilter(array $input, string $expected): void
     {
         $actual = SQLUtils::getSQLRetrieveFilter($input[0], $input[1], $input[2] ?? null);

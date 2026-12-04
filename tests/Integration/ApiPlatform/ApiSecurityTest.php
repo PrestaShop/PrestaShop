@@ -11,6 +11,7 @@ namespace Tests\Integration\ApiPlatform;
 use Lcobucci\JWT\Encoding\JoseEncoder;
 use Lcobucci\JWT\Token\Parser;
 use Lcobucci\JWT\Token\Plain;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Integration\ApiPlatform\EndPoint\ApiTestCase;
 use Tests\Resources\Resetter\ApiClientResetter;
 
@@ -113,14 +114,13 @@ class ApiSecurityTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider getValidScopeParameters
-     *
      * @param string $scopeParameter
      * @param string|array $scopes
      * @param array $expectedScopes
      *
      * @return void
      */
+    #[DataProvider('getValidScopeParameters')]
     public function testAuthenticationWithDifferentScopesSuccess(string $scopeParameter, string|array $scopes, array $expectedScopes): void
     {
         self::createApiClient(['product_read', 'product_write']);

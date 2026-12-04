@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShopBundle\Entity\Translation;
 use PrestaShopBundle\Translation\Constraints\PassVsprintf;
 use PrestaShopBundle\Translation\Constraints\PassVsprintfValidator;
@@ -52,9 +53,7 @@ class PassVsprintfContraintTest extends ConstraintValidatorTestCase
         $this->buildViolation($constraint->message)->assertRaised();
     }
 
-    /**
-     * @dataProvider getLiteralPercentageTranslations
-     */
+    #[DataProvider('getLiteralPercentageTranslations')]
     public function testLiteralPercentageIsValid(string $source, string $translated): void
     {
         $translation = (new Translation())
@@ -84,9 +83,7 @@ class PassVsprintfContraintTest extends ConstraintValidatorTestCase
         yield 'percentage at end of translation' => ['Offer', 'Remise de 10 %'];
     }
 
-    /**
-     * @dataProvider getInvalidPlaceholderTranslations
-     */
+    #[DataProvider('getInvalidPlaceholderTranslations')]
     public function testPlaceholderMismatchIsStillInvalid(string $source, string $translated): void
     {
         $translation = (new Translation())
@@ -109,9 +106,7 @@ class PassVsprintfContraintTest extends ConstraintValidatorTestCase
         yield 'unescaped percentage in sprintf translation' => ['Offer for %s', '10 % de remise pour %s'];
     }
 
-    /**
-     * @dataProvider getValidPlaceholderTranslations
-     */
+    #[DataProvider('getValidPlaceholderTranslations')]
     public function testExistingPlaceholdersRemainValid(string $source, string $translated): void
     {
         $translation = (new Translation())

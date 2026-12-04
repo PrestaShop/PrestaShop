@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Localization\Locale;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\Operation\Rounding;
 use PrestaShop\PrestaShop\Core\Localization\Exception\LocalizationException;
@@ -90,10 +91,9 @@ class LocaleTest extends TestCase
      * @param string $expected
      *                         The formatted number
      *
-     * @dataProvider provideValidNumbers
-     *
      * @throws LocalizationException
      */
+    #[DataProvider('provideValidNumbers')]
     public function testFormatNumber($number, $expected)
     {
         $formattedNumber = $this->cldrLocale->formatNumber($number);
@@ -149,10 +149,9 @@ class LocaleTest extends TestCase
      * @param string $expected
      *                         The formatted number
      *
-     * @dataProvider provideValidPriceData
-     *
      * @throws LocalizationException
      */
+    #[DataProvider('provideValidPriceData')]
     public function testFormatPrice($number, $currencyCode, $expected)
     {
         $price = $this->cldrLocale->formatPrice($number, $currencyCode);
@@ -186,9 +185,8 @@ class LocaleTest extends TestCase
      *                      Potentially invalid number
      * @param mixed $currency
      *                        Potentially invalid currency
-     *
-     * @dataProvider provideInvalidPriceData
      */
+    #[DataProvider('provideInvalidPriceData')]
     public function testFormatNumberWithInvalidPriceData($number, $currency)
     {
         $this->expectException(LocalizationException::class);

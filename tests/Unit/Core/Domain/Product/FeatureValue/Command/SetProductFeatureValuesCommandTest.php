@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\Product\FeatureValue\Command;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Product\Exception\ProductConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\FeatureValue\Command\SetProductFeatureValuesCommand;
@@ -16,11 +17,10 @@ use PrestaShop\PrestaShop\Core\Domain\Product\FeatureValue\Exception\InvalidProd
 class SetProductFeatureValuesCommandTest extends TestCase
 {
     /**
-     * @dataProvider getValidInput
-     *
      * @param int $productId
      * @param array $featureValues
      */
+    #[DataProvider('getValidInput')]
     public function testValidInput(int $productId, array $featureValues)
     {
         $command = new SetProductFeatureValuesCommand($productId, $featureValues);
@@ -28,12 +28,11 @@ class SetProductFeatureValuesCommandTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidInput
-     *
      * @param int $productId
      * @param array $featureValues
      * @param string $expectedException
      */
+    #[DataProvider('getInvalidInput')]
     public function testInvalidInput(int $productId, array $featureValues, string $expectedException)
     {
         $this->expectException($expectedException);

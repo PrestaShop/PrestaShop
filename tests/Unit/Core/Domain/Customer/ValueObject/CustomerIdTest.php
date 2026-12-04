@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\Customer\ValueObject;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId;
@@ -15,10 +16,9 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId;
 class CustomerIdTest extends TestCase
 {
     /**
-     * @dataProvider getValidValues
-     *
      * @param int $value
      */
+    #[DataProvider('getValidValues')]
     public function testCreateWithPositiveValue(int $value): void
     {
         $customerId = new CustomerId($value);
@@ -27,10 +27,9 @@ class CustomerIdTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidValues
-     *
      * @param int $value
      */
+    #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenProvidingInvalidValue(int $value): void
     {
         $this->expectException(CustomerConstraintException::class);

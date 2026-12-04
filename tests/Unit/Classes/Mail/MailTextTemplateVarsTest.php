@@ -9,15 +9,14 @@ declare(strict_types=1);
 namespace Tests\Unit\Classes\Mail;
 
 use Mail;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use Tools;
 
 class MailTextTemplateVarsTest extends TestCase
 {
-    /**
-     * @dataProvider shopNames
-     */
+    #[DataProvider('shopNames')]
     public function testTheTextPartShowsTheShopNameUnescaped(string $shopName): void
     {
         $textVars = $this->getTextTemplateVars([

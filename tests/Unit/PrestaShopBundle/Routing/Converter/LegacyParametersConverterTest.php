@@ -8,18 +8,18 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Routing\Converter;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Routing\Converter\LegacyParametersConverter;
 
 class LegacyParametersConverterTest extends TestCase
 {
     /**
-     * @dataProvider getExpectedLegacyParameters
-     *
      * @param array $requestAttributes
      * @param array $queryParameters
      * @param array|null $expectedLegacyParameters
      */
+    #[DataProvider('getExpectedLegacyParameters')]
     public function testGetParameters(array $requestAttributes, array $queryParameters, ?array $expectedLegacyParameters)
     {
         $converter = new LegacyParametersConverter();

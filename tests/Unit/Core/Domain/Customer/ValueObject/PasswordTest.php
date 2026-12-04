@@ -6,15 +6,14 @@
 
 namespace Tests\Unit\Core\Domain\Customer\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\Password;
 
 class PasswordTest extends TestCase
 {
-    /**
-     * @dataProvider getTooShortOrTooLongPasswords
-     */
+    #[DataProvider('getTooShortOrTooLongPasswords')]
     public function testItThrowsExceptionWhenCreatingTooShortOrTooLongPassword($password)
     {
         $this->expectException(CustomerConstraintException::class);
@@ -23,9 +22,7 @@ class PasswordTest extends TestCase
         new Password($password);
     }
 
-    /**
-     * @dataProvider getValidPasswords
-     */
+    #[DataProvider('getValidPasswords')]
     public function testItCreatesNewPassword($passwordValue)
     {
         $password = new Password($passwordValue);

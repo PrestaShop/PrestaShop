@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\ChoiceProvider;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
 use PrestaShop\PrestaShop\Core\Addon\Theme\ThemeCollection;
 use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\ThemeByNameWithEmailsChoiceProvider;
@@ -17,11 +18,10 @@ class ThemeByNameWithEmailsChoiceProviderTest extends ChoiceProviderTestCase
     private const DIR_THEMES = _PS_ROOT_DIR_ . '/themes';
 
     /**
-     * @dataProvider getExpectedChoices
-     *
      * @param ThemeCollection $themeCollection
      * @param array $expectedChoices
      */
+    #[DataProvider('getExpectedChoices')]
     public function testItProvidesChoicesAsExpected(
         ThemeCollection $themeCollection,
         array $expectedChoices

@@ -13,6 +13,7 @@ if (!defined('_DB_PREFIX_')) {
 }
 
 use DbQuery;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class DbQueryTest extends TestCase
@@ -32,9 +33,8 @@ class DbQueryTest extends TestCase
     /**
      * @param mixed $type
      * @param string $expectedType
-     *
-     * @dataProvider providerType
      */
+    #[DataProvider('providerType')]
     public function testType($type, string $expectedType): void
     {
         $dbQuery = $this->getDbQueryInstance();
@@ -45,9 +45,8 @@ class DbQueryTest extends TestCase
     /**
      * @param mixed $fields
      * @param array $expectedSelect
-     *
-     * @dataProvider providerSelect
      */
+    #[DataProvider('providerSelect')]
     public function testSelect($fields, array $expectedSelect): void
     {
         $dbQuery = $this->getDbQueryInstance();
@@ -59,9 +58,8 @@ class DbQueryTest extends TestCase
      * @param string $table
      * @param string|null $alias
      * @param array $expectedValue
-     *
-     * @dataProvider providerFrom
      */
+    #[DataProvider('providerFrom')]
     public function testFrom(string $table, ?string $alias, array $expectedValue): void
     {
         $dbQuery = $this->getDbQueryInstance();
@@ -73,9 +71,8 @@ class DbQueryTest extends TestCase
      * @param DbQuery $table
      * @param string|null $alias
      * @param array $expectedValue
-     *
-     * @dataProvider providerFromWithDbQuery
      */
+    #[DataProvider('providerFromWithDbQuery')]
     public function testFromWithDbQuery(DbQuery $table, ?string $alias, array $expectedValue): void
     {
         $dbQuery = $this->getDbQueryInstance();
@@ -86,9 +83,8 @@ class DbQueryTest extends TestCase
     /**
      * @param DbQuery $dbQuery
      * @param string $expectedValue
-     *
-     * @dataProvider providerBuild
      */
+    #[DataProvider('providerBuild')]
     public function testBuild(DbQuery $dbQuery, string $expectedValue): void
     {
         $this->assertSame(trim($dbQuery->build()), trim($expectedValue));

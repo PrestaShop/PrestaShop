@@ -13,6 +13,7 @@ use ApiPlatform\OpenApi\Model\SecurityScheme;
 use ApiPlatform\OpenApi\Model\Server;
 use ApiPlatform\OpenApi\OpenApi;
 use ArrayObject;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\OutOfRangeBehavior;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\ShippingMethod;
 use PrestaShop\PrestaShop\Core\Domain\Country\Command\BulkDeleteCountriesCommand;
@@ -94,9 +95,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
         }
     }
 
-    /**
-     * @dataProvider provideEndpointScopes
-     */
+    #[DataProvider('provideEndpointScopes')]
     public function testEndpointScopes(string $uriPath, array $expectedScopes): void
     {
         /** @var OpenApiFactoryInterface $openApiFactory */
@@ -196,9 +195,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
         $this->assertNotContains('allShops', $parameterNames);
     }
 
-    /**
-     * @dataProvider provideJsonSchemaFactoryCases
-     */
+    #[DataProvider('provideJsonSchemaFactoryCases')]
     public function testJsonSchemaFactory(string $schemaDefinitionName, ArrayObject $expectedDefinition): void
     {
         /** @var OpenApiFactoryInterface $openApiFactory */
@@ -1493,9 +1490,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
         // @todo Add a schema with a dateTime like discount when it is released or virtual product's expiration date.
     }
 
-    /**
-     * @dataProvider getExpectedTags
-     */
+    #[DataProvider('getExpectedTags')]
     public function testPathTags(string $path, string $expectedMethod, array $expectedTags): void
     {
         /** @var OpenApiFactoryInterface $openApiFactory */
@@ -1545,9 +1540,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @dataProvider provideIntegerPathParameters
-     */
+    #[DataProvider('provideIntegerPathParameters')]
     public function testIntegerPathParameters(string $path, string $method, string $parameterName, string $expectedType): void
     {
         /** @var OpenApiFactoryInterface $openApiFactory */

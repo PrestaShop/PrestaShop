@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Util\DateTime;
 
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Util\DateTime\DateTime;
 use PrestaShop\PrestaShop\Core\Util\DateTime\NullDateTime;
@@ -19,10 +20,9 @@ class DateTimeTest extends TestCase
     private const DATE_TIME_SAMPLE = '1969-08-16 15:45:18';
 
     /**
-     * @dataProvider getNullableDates
-     *
      * @param string|null $input
      */
+    #[DataProvider('getNullableDates')]
     public function testBuildNullDateTime(?string $input): void
     {
         $output = DateTime::buildNullableDateTime($input);
@@ -30,10 +30,9 @@ class DateTimeTest extends TestCase
     }
 
     /**
-     * @dataProvider getNullableDates
-     *
      * @param string|null $input
      */
+    #[DataProvider('getNullableDates')]
     public function testBuildDateTimeOrNull(?string $input): void
     {
         $output = DateTime::buildDateTimeOrNull($input);
@@ -50,11 +49,10 @@ class DateTimeTest extends TestCase
     }
 
     /**
-     * @dataProvider getDates
-     *
      * @param string|null $input
      * @param DateTimeImmutable $expectedOutput
      */
+    #[DataProvider('getDates')]
     public function testBuildDateTime(?string $input, DateTimeImmutable $expectedOutput): void
     {
         $output = DateTime::buildNullableDateTime($input);
@@ -68,11 +66,10 @@ class DateTimeTest extends TestCase
     }
 
     /**
-     * @dataProvider getCheckedValues
-     *
      * @param string|null $input
      * @param bool $isNull
      */
+    #[DataProvider('getCheckedValues')]
     public function testIsNull($input, bool $isNull): void
     {
         $this->assertEquals($isNull, DateTime::isNull($input));

@@ -10,13 +10,12 @@ declare(strict_types=1);
 namespace Tests\Unit\Classes;
 
 use Meta;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class MetaTest extends TestCase
 {
-    /**
-     * @dataProvider listingPageProvider
-     */
+    #[DataProvider('listingPageProvider')]
     public function testListingControllersUseTheirDeclaredPageName(string $page, string $filenameFallback): void
     {
         $pages = Meta::getPages();

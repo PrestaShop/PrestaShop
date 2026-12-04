@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Product\Combination\Generator;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Product\Combination\Generator\CombinationGenerator;
 
@@ -25,11 +26,10 @@ class CombinationGeneratorTest extends TestCase
     }
 
     /**
-     * @dataProvider getValidData
-     *
      * @param array $valuesByGroup
      * @param array $expectedCombinations
      */
+    #[DataProvider('getValidData')]
     public function testGenerateCombinationsFromValidData(array $valuesByGroup, array $expectedCombinations)
     {
         $yieldedCombinations = $this->combinationGenerator->generate($valuesByGroup);

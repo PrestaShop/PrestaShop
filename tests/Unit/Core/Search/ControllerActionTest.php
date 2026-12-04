@@ -8,17 +8,17 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Search;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Search\ControllerAction;
 
 class ControllerActionTest extends TestCase
 {
     /**
-     * @dataProvider getControllers
-     *
      * @param string $fqcn
      * @param array $result
      */
+    #[DataProvider('getControllers')]
     public function testGetFromString($fqcn, $result)
     {
         $this->assertEquals($result, ControllerAction::fromString($fqcn));

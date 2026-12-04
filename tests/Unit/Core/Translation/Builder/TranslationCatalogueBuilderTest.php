@@ -9,6 +9,7 @@ namespace Tests\Unit\Core\Translation\Builder;
 
 use Exception;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Translation\Builder\Map\Catalogue;
 use PrestaShop\PrestaShop\Core\Translation\Builder\TranslationCatalogueBuilder;
@@ -120,14 +121,13 @@ class TranslationCatalogueBuilderTest extends TestCase
     }
 
     /**
-     * @dataProvider getDomainCatalogueStructureProvider
-     *
      * @param TranslationCatalogueBuilder $translationCatalogueBuilder
      * @param array $parameters
      * @param array $expectedArrayCatalogue
      *
      * @throws Exception
      */
+    #[DataProvider('getDomainCatalogueStructureProvider')]
     public function testGetDomainCatalogueStructure(
         TranslationCatalogueBuilder $translationCatalogueBuilder,
         array $parameters,

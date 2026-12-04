@@ -8,14 +8,13 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Form;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Form\EnumValuesParser;
 
 class EnumValuesParserTest extends TestCase
 {
-    /**
-     * @dataProvider parseProvider
-     */
+    #[DataProvider('parseProvider')]
     public function testParse(mixed $rawValue, ?array $expected): void
     {
         $this->assertSame($expected, EnumValuesParser::parse($rawValue));

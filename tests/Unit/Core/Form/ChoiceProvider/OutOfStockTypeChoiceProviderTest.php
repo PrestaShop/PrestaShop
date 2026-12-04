@@ -8,17 +8,17 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\ChoiceProvider;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\OutOfStockTypeChoiceProvider;
 
 class OutOfStockTypeChoiceProviderTest extends ChoiceProviderTestCase
 {
     /**
-     * @dataProvider getExpectedChoices
-     *
      * @param bool $outOfStockAvailable
      * @param array $expectedChoices
      */
+    #[DataProvider('getExpectedChoices')]
     public function testItProvidesChoicesAsExpected(bool $outOfStockAvailable, array $expectedChoices): void
     {
         $mock = $this->createMock(ShopConfigurationInterface::class);

@@ -6,15 +6,14 @@
 
 namespace Tests\Unit\Core\Domain\Language\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Language\ValueObject\IsoCode;
 
 class IsoCodeTest extends TestCase
 {
-    /**
-     * @dataProvider getValidTwoLetterIsoCodes
-     */
+    #[DataProvider('getValidTwoLetterIsoCodes')]
     public function testIsoCodeCanBeCreatedWithValidTwoLetterIsoCode($twoLetterIsoCode, $expectedIsoCodeValue)
     {
         $isoCode = new IsoCode($twoLetterIsoCode);
@@ -22,9 +21,7 @@ class IsoCodeTest extends TestCase
         $this->assertEquals($expectedIsoCodeValue, $isoCode->getValue());
     }
 
-    /**
-     * @dataProvider getInvalidCodes
-     */
+    #[DataProvider('getInvalidCodes')]
     public function testIsoCodeCannotBeCreatedWithInvalidValue($invalidIsoCode)
     {
         $this->expectException(LanguageConstraintException::class);

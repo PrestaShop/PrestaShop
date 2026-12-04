@@ -8,6 +8,7 @@ namespace Tests\Unit\Core\FeatureFlag\Layer;
 
 use Generator;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Environment;
 use PrestaShop\PrestaShop\Core\FeatureFlag\Layer\QueryLayer;
@@ -76,18 +77,14 @@ class QueryLayerTest extends TestCase
         $this->assertFalse($layer->canBeUsed(self::FEATURE_FLAG_TEST));
     }
 
-    /**
-     * @dataProvider provideEnabledValues
-     */
+    #[DataProvider('provideEnabledValues')]
     public function testIsEnabled(string $enabledValue)
     {
         $layer = $this->createLayer(true, $enabledValue);
         $this->assertTrue($layer->isEnabled(self::FEATURE_FLAG_TEST));
     }
 
-    /**
-     * @dataProvider provideDisabledValues
-     */
+    #[DataProvider('provideDisabledValues')]
     public function testIsDisabled(string $disabledValue)
     {
         $layer = $this->createLayer(true, $disabledValue);

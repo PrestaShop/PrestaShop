@@ -10,6 +10,7 @@ namespace Tests\Unit\Adapter\Cart\Comparator;
 
 use Cart;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Cart\Comparator\CartProductsComparator;
 use PrestaShop\PrestaShop\Adapter\Cart\Comparator\CartProductUpdate;
@@ -17,13 +18,12 @@ use PrestaShop\PrestaShop\Adapter\Cart\Comparator\CartProductUpdate;
 class CartProductsComparatorTest extends TestCase
 {
     /**
-     * @dataProvider getExpectedModifiedProducts
-     *
      * @param array $initialProducts
      * @param array $newProducts
      * @param array $knownUpdatedProducts
      * @param array $expectedModifiedProducts
      */
+    #[DataProvider('getExpectedModifiedProducts')]
     public function testGetModifiedProducts(
         array $initialProducts,
         array $newProducts,
@@ -231,13 +231,12 @@ class CartProductsComparatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getExpectedAdditionalProducts
-     *
      * @param array $initialProducts
      * @param array $newProducts
      * @param array $knownUpdatedProducts
      * @param array $expectedModifiedProducts
      */
+    #[DataProvider('getExpectedAdditionalProducts')]
     public function testGetAdditionalProducts(
         array $initialProducts,
         array $newProducts,
@@ -273,13 +272,12 @@ class CartProductsComparatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getExpectedUpdatedProducts
-     *
      * @param array $initialProducts
      * @param array $newProducts
      * @param array $knownUpdatedProducts
      * @param array $expectedModifiedProducts
      */
+    #[DataProvider('getExpectedUpdatedProducts')]
     public function testGetUpdatedProducts(
         array $initialProducts,
         array $newProducts,

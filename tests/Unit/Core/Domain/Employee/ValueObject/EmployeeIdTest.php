@@ -8,15 +8,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\Employee\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\InvalidEmployeeIdException;
 use PrestaShop\PrestaShop\Core\Domain\Employee\ValueObject\EmployeeId;
 
 class EmployeeIdTest extends TestCase
 {
-    /**
-     * @dataProvider getValidValues
-     */
+    #[DataProvider('getValidValues')]
     public function testItCreatesEmployeeWithValidValues($employeId): void
     {
         $employeeId = new EmployeeId($employeId);
@@ -30,9 +29,7 @@ class EmployeeIdTest extends TestCase
         yield [1];
     }
 
-    /**
-     * @dataProvider getInvalidValues
-     */
+    #[DataProvider('getInvalidValues')]
     public function testItExceptionThrownWithInvalidValues($employeId): void
     {
         $this->expectException(InvalidEmployeeIdException::class);

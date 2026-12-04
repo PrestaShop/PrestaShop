@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Search\Builder;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Search\Builder\ClassFiltersBuilder;
@@ -67,10 +68,9 @@ class ClassFiltersBuilderTest extends TestCase
     }
 
     /**
-     * @dataProvider getShopConstraints
-     *
      * @param $shopConstraint
      */
+    #[DataProvider('getShopConstraints')]
     public function testCreateWithShopConstraint($shopConstraint, $expectedShopConstraint): void
     {
         $builder = new ClassFiltersBuilder();
@@ -85,10 +85,9 @@ class ClassFiltersBuilderTest extends TestCase
     }
 
     /**
-     * @dataProvider getShopConstraints
-     *
      * @param $shopConstraint
      */
+    #[DataProvider('getShopConstraints')]
     public function testUpdateWithShopConstraint($shopConstraint, $expectedShopConstraint): void
     {
         $builder = new ClassFiltersBuilder();
