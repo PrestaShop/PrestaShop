@@ -67,6 +67,22 @@ Feature: Customer groups listing actions
     Then I should get a bulk customer group exception refusing 1 default group
     And customer group "shop_group_guests_group" exists
 
+  Scenario: The default customer group of a shop group cannot be deleted while every shop of the group overrides it
+    # A dedicated shop group: the shops of the default one pile up across the scenarios of this feature
+    Given I add a shop group "overriding_shop_group" with name "Overriding shops"
+    And I add a shop "overriding_shop" with name "overriding_shop" and color "red" for the group "overriding_shop_group"
+    And I create a customer group "overridden_guests_group" with the following details:
+      | name[en-US]             | Overridden guests |
+      | reduction               | 0                 |
+      | displayPriceTaxExcluded | false             |
+      | showPrice               | true              |
+      | shopIds                 | overriding_shop   |
+    And the default customer groups for shop group "overriding_shop_group" are "visitors_group", "overridden_guests_group" and "customers_group"
+    And the default customer groups for shop "overriding_shop" are "visitors_group", "guests_group" and "customers_group"
+    When I delete customer group "overridden_guests_group"
+    Then I should get an error that a default customer group cannot be deleted
+    And customer group "overridden_guests_group" exists
+
   Scenario: Bulk delete customer groups skips the default groups and deletes the others
     Given I create a customer group "bulk_group_1" with the following details:
       | name[en-US]             | Bulk group 1 |

@@ -8,7 +8,8 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\Customer\Group\Repository;
 
-use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
+use Doctrine\DBAL\ArrayParameterType;
+use Doctrine\DBAL\Connection;
 use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\DefaultCustomerGroups;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
@@ -19,13 +20,14 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
  */
 final class DefaultCustomerGroupsRepository
 {
-    private const VISITORS_GROUP_KEY = 'PS_UNIDENTIFIED_GROUP';
-    private const GUESTS_GROUP_KEY = 'PS_GUEST_GROUP';
-    private const CUSTOMERS_GROUP_KEY = 'PS_CUSTOMER_GROUP';
+    public const VISITORS_GROUP_KEY = 'PS_UNIDENTIFIED_GROUP';
+    public const GUESTS_GROUP_KEY = 'PS_GUEST_GROUP';
+    public const CUSTOMERS_GROUP_KEY = 'PS_CUSTOMER_GROUP';
 
     public function __construct(
         private readonly ShopConfigurationInterface $configuration,
-        private readonly ShopRepository $shopRepository,
+        private readonly Connection $connection,
+        private readonly string $dbPrefix,
     ) {
     }
 
@@ -39,7 +41,7 @@ final class DefaultCustomerGroupsRepository
     }
 
     /**
-     * Deleting a group affects every shop, so the value of every shop is checked, not only the context one.
+     * Deleting a group affects every shop, so every stored value is checked, not only the one of the context.
      */
     public function isUsedAsDefaultGroup(GroupId $groupId): bool
     {
@@ -47,24 +49,21 @@ final class DefaultCustomerGroupsRepository
     }
 
     /**
-     * @return int[] the visitors, guests and customers default groups of every shop and of all shops
+     * Every stored value counts, at every level: a shop group value overridden by all its shops is inherited again
+     * as soon as one of them drops its override, or by a shop added to the group later.
+     *
+     * @return int[] the visitors, guests and customers default groups for all shops, every shop group and every shop
      */
     public function getIdsUsedAsDefaultGroup(): array
     {
-        $shopConstraints = array_map(
-            static fn (int $shopId): ShopConstraint => ShopConstraint::shop($shopId),
-            $this->shopRepository->getAllShopIds()
-        );
-        $shopConstraints[] = ShopConstraint::allShops();
+        $values = $this->connection->createQueryBuilder()
+            ->select('DISTINCT c.value')
+            ->from($this->dbPrefix . 'configuration', 'c')
+            ->where('c.name IN (:keys)')
+            ->setParameter('keys', [self::VISITORS_GROUP_KEY, self::GUESTS_GROUP_KEY, self::CUSTOMERS_GROUP_KEY], ArrayParameterType::STRING)
+            ->executeQuery()
+            ->fetchFirstColumn();
 
-        $groupIds = [];
-        foreach ($shopConstraints as $shopConstraint) {
-            $defaultGroups = $this->get($shopConstraint);
-            $groupIds[] = $defaultGroups->getVisitorsGroupId();
-            $groupIds[] = $defaultGroups->getGuestsGroupId();
-            $groupIds[] = $defaultGroups->getCustomersGroupId();
-        }
-
-        return array_values(array_unique($groupIds));
+        return array_values(array_unique(array_map('intval', $values)));
     }
 }
