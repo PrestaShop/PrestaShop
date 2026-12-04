@@ -9,6 +9,8 @@ declare(strict_types=1);
 namespace Tests\Integration\PrestaShopBundle\Controller\Api;
 
 use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
+use PrestaShopBundle\Entity\Translation;
+use Symfony\Component\Filesystem\Filesystem;
 use Tests\Integration\Utility\LoginTrait;
 
 class TranslationControllerTest extends ApiTestCase
@@ -218,6 +220,87 @@ class TranslationControllerTest extends ApiTestCase
                 ],
             ],
         ];
+    }
+
+    /**
+     * The fixture is added to a native theme only for this test and removed even on failure.
+     */
+    public function testNewMailThemeWordingsCanBeListedSavedAndResetGlobally(): void
+    {
+        $identifier = bin2hex(random_bytes(6));
+        $prefix = 'Mail theme API ' . $identifier;
+        $bodyWording = $prefix . ' body';
+        $customWording = $prefix . ' custom';
+        $filename = _PS_ROOT_DIR_ . '/mails/themes/modern/core/translation_test_' . $identifier . '.html.twig';
+        $filesystem = new Filesystem();
+        $filesystem->dumpFile($filename, sprintf(
+            "{{ '%s'|trans({}, 'Emails.Body', locale)|raw_purified }}\n{{ '%s'|trans({}, 'Emails.Body.Custom', locale) }}\n",
+            $bodyWording,
+            $customWording
+        ));
+
+        try {
+            self::$client->request('GET', $this->router->generate('api_translation_domains_tree', [
+                'lang' => 'en', 'type' => 'mails_body', 'search' => [$prefix],
+            ]));
+            $tree = $this->assertResponseBodyValidJson(200);
+            self::assertSame(2, $tree['data']['tree']['total_translations']);
+            self::assertNull($this->getMailThemeMessage('EmailsBody', $bodyWording)['user']);
+            self::assertNull($this->getMailThemeMessage('EmailsBodyCustom', $customWording)['user']);
+
+            foreach (['EmailsBody' => $bodyWording, 'EmailsBodyCustom' => $customWording] as $domain => $wording) {
+                $translation = [
+                    'locale' => 'en-US', 'domain' => $domain, 'default' => $wording,
+                    'edited' => 'Translated ' . $wording,
+                ];
+                self::$client->request('POST', $this->router->generate('api_translation_value_edit'), [], [], [], json_encode([
+                    'translations' => [$translation],
+                ], JSON_THROW_ON_ERROR));
+                $saved = $this->assertResponseBodyValidJson(200);
+                self::assertTrue($saved[$wording]);
+
+                // Subsequent requests reboot the kernel, so this also checks database persistence.
+                self::assertSame($translation['edited'], $this->getMailThemeMessage($domain, $wording)['user']);
+                $records = self::$client->getContainer()->get('doctrine')->getManager()
+                    ->getRepository(Translation::class)->findBy(['key' => $wording, 'domain' => $domain]);
+                self::assertCount(1, $records);
+                self::assertNull($records[0]->getTheme());
+
+                self::$client->request('POST', $this->router->generate('api_translation_value_reset'), [], [], [], json_encode([
+                    'translations' => [$translation],
+                ], JSON_THROW_ON_ERROR));
+                $reset = $this->assertResponseBodyValidJson(200);
+                self::assertTrue($reset[$wording]);
+                self::assertNull($this->getMailThemeMessage($domain, $wording)['user']);
+            }
+        } finally {
+            $filesystem->remove($filename);
+            $entityManager = self::$client->getContainer()->get('doctrine')->getManager();
+            foreach ([$bodyWording, $customWording] as $wording) {
+                foreach ($entityManager->getRepository(Translation::class)->findBy(['key' => $wording]) as $record) {
+                    $entityManager->remove($record);
+                }
+            }
+            $entityManager->flush();
+        }
+    }
+
+    /**
+     * @return array{default: string, project: ?string, user: ?string, tree_domain: list<string>}
+     */
+    private function getMailThemeMessage(string $domain, string $wording): array
+    {
+        self::$client->request('GET', $this->router->generate('api_translation_domain_catalog', [
+            'locale' => 'en-US', 'domain' => $domain, 'search' => [$wording],
+        ]));
+        $response = $this->assertResponseBodyValidJson(200);
+        $catalogue = $response['data'];
+        self::assertNull($catalogue['info']['theme']);
+        self::assertCount(1, $catalogue['data']);
+        $message = array_values($catalogue['data'])[0];
+        self::assertSame($wording, $message['default']);
+
+        return $message;
     }
 
     private function assertErrorResponseOnTranslationEdition(): void

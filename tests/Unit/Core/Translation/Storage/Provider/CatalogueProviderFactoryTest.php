@@ -18,6 +18,7 @@ use PrestaShop\PrestaShop\Core\Translation\Storage\Loader\DatabaseTranslationLoa
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\CatalogueProviderFactory;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\CoreCatalogueLayersProvider;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\BackofficeProviderDefinition;
+use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\CoreDomainProviderDefinition;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\FrontofficeProviderDefinition;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\MailsBodyProviderDefinition;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\MailsProviderDefinition;
@@ -85,6 +86,21 @@ class CatalogueProviderFactoryTest extends TestCase
     {
         $provider = $this->factory->getProvider($providerDefinition);
         $this->assertInstanceOf($providerClass, $provider);
+    }
+
+    /**
+     * The old constructor remains usable while domain-specific providers keep separate filters.
+     */
+    public function testCachesCoreProvidersByDomain(): void
+    {
+        $admin = $this->factory->getProvider(new CoreDomainProviderDefinition('AdminGlobal'));
+        $body = $this->factory->getProvider(new CoreDomainProviderDefinition('EmailsBody'));
+        $custom = $this->factory->getProvider(new CoreDomainProviderDefinition('EmailsBodyCustom'));
+
+        self::assertNotSame($admin, $body);
+        self::assertNotSame($body, $custom);
+        self::assertSame($body, $this->factory->getProvider(new CoreDomainProviderDefinition('EmailsBody')));
+        self::assertSame($custom, $this->factory->getProvider(new CoreDomainProviderDefinition('EmailsBodyCustom')));
     }
 
     public function getProviderData(): iterable
