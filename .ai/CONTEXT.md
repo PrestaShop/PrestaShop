@@ -99,9 +99,9 @@ Domains: Address, Alias, ApiClient, Attachment, AttributeGroup, Carrier, Cart, C
 
 ## Component contexts
 
-All 29 shared infrastructure components have a context file at `Component/{ComponentName}/CONTEXT.md`.
+All 30 shared infrastructure components have a context file at `Component/{ComponentName}/CONTEXT.md`.
 
-Components: AdminAPI, BackOfficeHelp, Behat, Configuration, Console, Context, ContextStateManager, Controller, Cookie, CQRS, Database, Export, ExtraProperty, FacetedSearch, Forms, Grid, Hook, Import, Javascript, Link, Locale, MailTemplate, Migration, Playwright, PositionUpdater, Router, Smarty, TinyMCE, Twig
+Components: AdminAPI, BackOfficeHelp, Behat, Configuration, Console, Context, ContextStateManager, Controller, Cookie, CQRS, Database, Export, ExtraProperty, FacetedSearch, Forms, Grid, Hook, Import, Install, Javascript, Link, Locale, MailTemplate, Migration, Playwright, PositionUpdater, Router, Smarty, TinyMCE, Twig
 
 ## Which context to read
 
@@ -118,6 +118,7 @@ Match the task against this table before touching code; a task that mentions a k
 | Behat / Playwright tests | `tests/Integration/Behaviour/**`, `tests/UI/**` | [Component/Behat/CONTEXT.md](Component/Behat/CONTEXT.md), [Component/Playwright/CONTEXT.md](Component/Playwright/CONTEXT.md) |
 | Legacy to Symfony migration | `AdminXController`, ObjectModel removal, feature flags | [Component/Migration/CONTEXT.md](Component/Migration/CONTEXT.md) |
 | Hooks | `dispatchHook`, `hook.xml` | [Component/Hook/CONTEXT.md](Component/Hook/CONTEXT.md) |
+| Default install data | `install-dev/data/xml/`, `install-dev/langs/*/data/`, `db_structure.sql`, upgrade script, `autoupgrade` | [Component/Install/CONTEXT.md](Component/Install/CONTEXT.md) |
 | Extra properties (custom fields) | `ExtraProperty`, `extra_property_definition` | [Component/ExtraProperty/CONTEXT.md](Component/ExtraProperty/CONTEXT.md) |
 
 ### Cross-repository work: `ps_apiresources`
