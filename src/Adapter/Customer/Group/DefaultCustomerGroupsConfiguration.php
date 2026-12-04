@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Adapter\Customer\Group;
 
 use PrestaShop\PrestaShop\Adapter\Configuration;
+use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\DefaultCustomerGroupsRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Validate\CustomerGroupValidator;
 use PrestaShop\PrestaShop\Adapter\Shop\Context;
 use PrestaShop\PrestaShop\Core\Configuration\AbstractMultistoreConfiguration;
@@ -31,9 +32,9 @@ final class DefaultCustomerGroupsConfiguration extends AbstractMultistoreConfigu
     public const FIELD_VISITORS_GROUP = 'visitors_group';
 
     public const CONFIGURATION_KEYS = [
-        self::FIELD_VISITORS_GROUP => 'PS_UNIDENTIFIED_GROUP',
-        self::FIELD_GUESTS_GROUP => 'PS_GUEST_GROUP',
-        self::FIELD_CUSTOMERS_GROUP => 'PS_CUSTOMER_GROUP',
+        self::FIELD_VISITORS_GROUP => DefaultCustomerGroupsRepository::VISITORS_GROUP_KEY,
+        self::FIELD_GUESTS_GROUP => DefaultCustomerGroupsRepository::GUESTS_GROUP_KEY,
+        self::FIELD_CUSTOMERS_GROUP => DefaultCustomerGroupsRepository::CUSTOMERS_GROUP_KEY,
     ];
 
     public function __construct(
