@@ -94,10 +94,9 @@ class StoreControllerTest extends GridControllerTestCase
     }
 
     /**
-     * @depends testIndex
-     *
      * Testing filters by using already existing entities from fixtures
      */
+    #[Depends('testIndex')]
     public function testFilters(): void
     {
         $gridFilters = [
