@@ -1,4 +1,10 @@
 // Import utils
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 import testContext from '@utils/testContext';
 
 import {
@@ -23,10 +29,10 @@ const {smtpServer, smtpPort} = global.maildevConfig;
  * @param baseContext {string} String to identify the test
  */
 function setupSmtpConfigTest(baseContext: string = 'commonTests-configSMTP'): void {
-  describe('PRE-TEST: Setup SMTP config', async () => {
+  describe('PRE-TEST: Setup SMTP config', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -34,8 +40,8 @@ function setupSmtpConfigTest(baseContext: string = 'commonTests-configSMTP'): vo
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -44,8 +50,8 @@ function setupSmtpConfigTest(baseContext: string = 'commonTests-configSMTP'): vo
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > E-mail\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToEmailSetupPageForSetupSmtpParams', baseContext);
+    it('should go to \'Advanced Parameters > E-mail\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToEmailSetupPageForSetupSmtpParams', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -58,8 +64,8 @@ function setupSmtpConfigTest(baseContext: string = 'commonTests-configSMTP'): vo
       expect(pageTitle).to.contains(boEmailPage.pageTitle);
     });
 
-    it('should fill the smtp parameters form fields', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'fillSmtpParametersFormField', baseContext);
+    it('should fill the smtp parameters form fields', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'fillSmtpParametersFormField', baseContext);
 
       const alertSuccessMessage = await boEmailPage.setupSmtpParameters(
         page,
@@ -78,10 +84,10 @@ function setupSmtpConfigTest(baseContext: string = 'commonTests-configSMTP'): vo
  * @param baseContext {string} String to identify the test
  */
 function resetSmtpConfigTest(baseContext: string = 'commonTests-configSMTP'): void {
-  describe('POST-TEST: Reset SMTP config', async () => {
+  describe('POST-TEST: Reset SMTP config', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -89,8 +95,8 @@ function resetSmtpConfigTest(baseContext: string = 'commonTests-configSMTP'): vo
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -99,8 +105,8 @@ function resetSmtpConfigTest(baseContext: string = 'commonTests-configSMTP'): vo
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > E-mail\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToEmailSetupPageForResetSmtpParams', baseContext);
+    it('should go to \'Advanced Parameters > E-mail\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToEmailSetupPageForResetSmtpParams', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -113,8 +119,8 @@ function resetSmtpConfigTest(baseContext: string = 'commonTests-configSMTP'): vo
       expect(pageTitle).to.contains(boEmailPage.pageTitle);
     });
 
-    it('should reset parameters', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetMailParameters', baseContext);
+    it('should reset parameters', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetMailParameters', baseContext);
 
       const successParametersReset = await boEmailPage.resetDefaultParameters(page);
       expect(successParametersReset).to.contains(boEmailPage.successfulUpdateMessage);

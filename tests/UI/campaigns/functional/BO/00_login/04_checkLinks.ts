@@ -1,7 +1,7 @@
 // Import utils
 import testContext from '@utils/testContext';
 
-import {expect} from 'chai';
+import {expect, test} from '@playwright/test';
 import {
   boLoginPage,
   type BrowserContext,
@@ -12,107 +12,110 @@ import {
 
 const baseContext: string = 'functional_BO_login_checkLinks';
 
-describe('BO - Login : Check links', async () => {
+test.describe('BO - Login : Check links', () => {
+  test.describe.configure({mode: 'serial'});
+
   let browserContext: BrowserContext;
   let page: Page;
 
   // before and after functions
-  before(async function () {
-    browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+  test.beforeAll(async ({browser}) => {
+    browserContext = await utilsPlaywright.createBrowserContext(browser);
     page = await utilsPlaywright.newTab(browserContext);
   });
 
-  after(async () => {
+  test.afterAll(async () => {
     await utilsPlaywright.closeBrowserContext(browserContext);
   });
 
-  it('should open the BO authentication page', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'openAuthenticationPage', baseContext);
+  test('should open the BO authentication page', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'openAuthenticationPage', baseContext);
 
     await boLoginPage.goTo(page, global.BO.URL);
 
     const pageTitle = await boLoginPage.getPageTitle(page);
-    expect(pageTitle).to.contains(boLoginPage.pageTitle);
+    expect(pageTitle).toContain(boLoginPage.pageTitle);
   });
 
-  it('should click on the shop name on the top left corner', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'clickOnShopName', baseContext);
+  test('should click on the shop name on the top left corner', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'clickOnShopName', baseContext);
 
     await boLoginPage.clickOnBackToShopNameLink(page);
 
     const result = await foHummingbirdHomePage.isHomePage(page);
-    expect(result).to.equal(true);
+    expect(result).toBe(true);
   });
 
-  it('should go back to login page', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'goBackToLoginPagePage', baseContext);
+  test('should go back to login page', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'goBackToLoginPagePage', baseContext);
 
     await boLoginPage.goTo(page, global.BO.URL);
 
     const pageTitle = await boLoginPage.getPageTitle(page);
-    expect(pageTitle).to.contains(boLoginPage.pageTitle);
+    expect(pageTitle).toContain(boLoginPage.pageTitle);
   });
 
-  it('should click on "[© PrestaShop™ 2007-2024 - All rights reserved"', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'clickOnAllRightsReservedLink', baseContext);
+  test('should click on "[© PrestaShop™ 2007-2024 - All rights reserved"', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'clickOnAllRightsReservedLink', baseContext);
 
     page = await boLoginPage.clickOnAllRightsReservedLink(page);
 
     const url = await boLoginPage.getCurrentURL(page);
-    expect(url).to.equal('https://www.prestashop-project.org/');
+    expect(url).toBe('https://www.prestashop-project.org/');
   });
 
-  it('should close the Prestashop project page', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'closePrestashopPage', baseContext);
+  test('should close the Prestashop project page', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'closePrestashopPage', baseContext);
 
     page = await boLoginPage.closePage(browserContext, page, 1);
 
     const pageTitle = await boLoginPage.getPageTitle(page);
-    expect(pageTitle).to.contains(boLoginPage.pageTitle);
+    expect(pageTitle).toContain(boLoginPage.pageTitle);
   });
 
-  it('should click on "X icon"', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'clickOnTwitterLink', baseContext);
+  test('should click on "X icon"', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'clickOnTwitterLink', baseContext);
 
     page = await boLoginPage.clickOnTwitterLink(page);
 
     const url = await boLoginPage.getCurrentURL(page);
-    expect(url).to.contains('https://x.com').and.to.contains('PrestaShop');
+    expect(url).toContain('https://x.com');
+    expect(url).toContain('PrestaShop');
   });
 
-  it('should close the twitter page', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'closeTwitterPage', baseContext);
+  test('should close the twitter page', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'closeTwitterPage', baseContext);
 
     page = await boLoginPage.closePage(browserContext, page, 1);
 
     const pageTitle = await boLoginPage.getPageTitle(page);
-    expect(pageTitle).to.contains(boLoginPage.pageTitle);
+    expect(pageTitle).toContain(boLoginPage.pageTitle);
   });
 
-  it('should click on "Facebook icon"', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'clickOnFacebookLink', baseContext);
+  test('should click on "Facebook icon"', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'clickOnFacebookLink', baseContext);
 
     page = await boLoginPage.clickOnFacebookLink(page);
 
     const url = await boLoginPage.getCurrentURL(page);
-    expect(url).to.contains('https://www.facebook.com/prestashop');
+    expect(url).toContain('https://www.facebook.com/prestashop');
   });
 
-  it('should close the facebook page', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'closeFacebookPage', baseContext);
+  test('should close the facebook page', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'closeFacebookPage', baseContext);
 
     page = await boLoginPage.closePage(browserContext, page, 1);
 
     const pageTitle = await boLoginPage.getPageTitle(page);
-    expect(pageTitle).to.contains(boLoginPage.pageTitle);
+    expect(pageTitle).toContain(boLoginPage.pageTitle);
   });
 
-  it('should click on "Github icon"', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'clickOnGithubLink', baseContext);
+  test('should click on "Github icon"', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'clickOnGithubLink', baseContext);
 
     page = await boLoginPage.clickOnGithubLink(page);
 
     const url = await boLoginPage.getCurrentURL(page);
-    expect(url).to.equal('https://github.com/PrestaShop/PrestaShop');
+    expect(url).toBe('https://github.com/PrestaShop/PrestaShop');
   });
 });
