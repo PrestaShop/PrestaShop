@@ -60,6 +60,7 @@ Each AI tool has its own configuration format (`CLAUDE.md`, `.cursorrules`, `.gi
 | `GOTCHAS.md` | Cross-domain naming traps, identity pitfalls, and legacy mismatches | N/A |
 | `MULTISTORE.md` | Cross-cutting multi-store guide: ShopConstraint, scoped config, multi-shop repositories | N/A |
 | `REVIEW.md` | Review checklist: how a finding is rated and written, read by the `review-pr` skill and by automated reviewers; points to the contexts, never restates them | < 200 lines |
+| `DOCKER-ENV.md` | Docker environment shipped in this repository: install gate, resetting to a clean shop, switching branches, rebuilding assets, building the test database | N/A |
 
 ### CONTEXT.md template
 
