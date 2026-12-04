@@ -204,6 +204,31 @@ describe('BO - Orders - View and edit order : Check order status tab', async () 
       expect(newMail.subject).to.contains('[PrestaShop] Awaiting bank wire payment');
     });
 
+    it('should resend the order confirmation to the customer from the Communication menu', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'resendOrderConfirmation', baseContext);
+      this.timeout(30000);
+
+      // Read the expected values from the order and listen for the next email
+      const reference = await boOrdersViewBlockTabListPage.getOrderReference(page);
+      const total = await page.locator('#orderTotal').innerText();
+      const confirmation = new Promise<MailDevEmail>((resolve) => {
+        mailListener.on('new', resolve);
+      });
+
+      // Send the confirmation and check the result on the order page
+      await page.getByRole('button', {name: 'Communication'}).click();
+      await page.getByRole('button', {name: 'Resend order confirmation'}).click();
+      const message = await boOrdersViewBlockTabListPage.getAlertSuccessBlockContent(page);
+      expect(message).to.contain('The order confirmation was resent to the customer.');
+
+      // Check the recipient, subject and purchased items in the delivered message
+      const email = await confirmation as MailDevEmail & {to: {address: string}[]};
+      expect(email.to.map((recipient) => recipient.address)).to.deep.equal([customerData.email]);
+      expect(email.subject).to.equal(`[${global.INSTALL.SHOP_NAME}] Order confirmation`);
+      expect(email.text).to.contain(reference).and.to.contain(dataProducts.demo_5.name);
+      expect(email.text.replace(/\s/g, '')).to.contain(total.replace(/\s/g, ''));
+    });
+
     it('should click on update status and check the error message', async function () {
       await testContext.addContextItem(this, 'testIdentifier', 'clickOnUpdateStatusAndSeeTheErrorMessage', baseContext);
 
