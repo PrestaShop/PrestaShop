@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\PrestaShopBundle\Form;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShopBundle\Form\FormBuilderModifier;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\ResolvedFormTypeInterface;
@@ -21,12 +22,11 @@ use Symfony\Component\Form\ResolvedFormTypeInterface;
 class FormBuilderModifierTest extends AbstractFormTester
 {
     /**
-     * @dataProvider getAddAfterData
-     *
      * @param string $targetFieldName
      * @param array $childOptions
      * @param array $expectedChildren
      */
+    #[DataProvider('getAddAfterData')]
     public function testAddAfter(string $targetFieldName, array $childOptions, array $expectedChildren)
     {
         $formBuilder = $this->createFormBuilder(AdvancedFormType::class);
@@ -51,12 +51,11 @@ class FormBuilderModifierTest extends AbstractFormTester
     }
 
     /**
-     * @dataProvider getAddAfterData
-     *
      * @param string $targetFieldName
      * @param array $childOptions
      * @param array $expectedChildren
      */
+    #[DataProvider('getAddAfterData')]
     public function testAddAfterChildBuilder(string $targetFieldName, array $childOptions, array $expectedChildren)
     {
         $formBuilder = $this->createFormBuilder(AdvancedFormType::class);
@@ -102,12 +101,11 @@ class FormBuilderModifierTest extends AbstractFormTester
     }
 
     /**
-     * @dataProvider getAddBeforeData
-     *
      * @param string $targetFieldName
      * @param array $childOptions
      * @param array $expectedChildren
      */
+    #[DataProvider('getAddBeforeData')]
     public function testAddBefore(string $targetFieldName, array $childOptions, array $expectedChildren)
     {
         $formBuilder = $this->createFormBuilder(AdvancedFormType::class);
@@ -132,12 +130,11 @@ class FormBuilderModifierTest extends AbstractFormTester
     }
 
     /**
-     * @dataProvider getAddBeforeData
-     *
      * @param string $targetFieldName
      * @param array $childOptions
      * @param array $expectedChildren
      */
+    #[DataProvider('getAddBeforeData')]
     public function testAddBeforeChildBuilder(string $targetFieldName, array $childOptions, array $expectedChildren)
     {
         $formBuilder = $this->createFormBuilder(AdvancedFormType::class);
