@@ -58,6 +58,14 @@ final class ContactDetailsConfiguration extends AbstractMultistoreConfiguration
         $country = $countryId ? new Country($countryId, $langId) : null;
         $state = ($stateId && $countryId) ? new State($stateId) : null;
 
+        // An unchecked State is inherited, while the disabled field still submits the shop's own one.
+        if ($this->isOverriddenForShop($configuration, 'id_country')
+            && !$this->isOverriddenForShop($configuration, 'id_state')
+        ) {
+            $stateId = $this->getInheritedId('PS_SHOP_STATE_ID');
+            $state = ($stateId && $countryId) ? new State($stateId) : null;
+        }
+
         // A Country overridden for the shop alone keeps the State inherited from all shops, which may belong to
         // another country: the State is then overridden along with it, emptied.
         if ($state !== null && (int) $state->id_country !== $countryId
