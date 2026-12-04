@@ -461,13 +461,14 @@ class HookCore extends ObjectModel
         } catch (ModuleErrorInterface $e) {
             // Exceptions that implements ModuleErrorInterface are usefull to display error messages
             throw $e;
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $environment = ServiceLocator::get(
                 '\\PrestaShop\\PrestaShop\\Adapter\\Environment'
             );
             if ($environment->isDebug()) {
                 throw new CoreException($e->getMessage(), $e->getCode(), $e);
             }
+            self::logModuleError($module, $hookName, $e);
         }
 
         return '';
@@ -1230,16 +1231,44 @@ class HookCore extends ObjectModel
 
         try {
             return $module->renderWidget($hook_name, $params);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $environment = ServiceLocator::get(
                 '\\PrestaShop\\PrestaShop\\Adapter\\Environment'
             );
             if ($environment->isDebug()) {
                 throw new CoreException($e->getMessage(), $e->getCode(), $e);
             }
+            self::logModuleError($module, $hook_name, $e);
         }
 
         return '';
+    }
+
+    /**
+     * Without debug mode a failing module must not break the page, but the error is kept in the shop logs
+     * (one entry per distinct error, PrestaShopLogger skips duplicates).
+     */
+    private static function logModuleError(Module $module, string $hookName, Throwable $error): void
+    {
+        try {
+            PrestaShopLogger::addLog(
+                sprintf(
+                    'Hook %s of module %s failed: %s: %s in %s:%d',
+                    $hookName,
+                    $module->name,
+                    get_class($error),
+                    $error->getMessage(),
+                    $error->getFile(),
+                    $error->getLine()
+                ),
+                PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR,
+                null,
+                'Module',
+                (int) $module->id
+            );
+        } catch (Throwable) {
+            // Logging must not break the page either
+        }
     }
 
     /**
