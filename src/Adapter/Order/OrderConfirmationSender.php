@@ -126,6 +126,13 @@ final class OrderConfirmationSender
             ];
         }
 
+        // Let modules adjust the product and discount lists before rendering the confirmation email
+        Hook::exec('actionOrderConfirmationListsModifier', [
+            'order' => $order,
+            'products' => &$products,
+            'discounts' => &$discounts,
+        ]);
+
         // Prepare the mail partial renderer and address styles
         $renderer = new MailPartialTemplateRenderer($context->smarty);
         $addressStyles = [
