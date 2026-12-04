@@ -1,0 +1,10 @@
+{#
+ # For the full copyright and license information, please view the
+ # docs/licenses/LICENSE.txt file that was distributed with this source code.
+ #}
+{% extends '@MailThemes/custom/components/layout.html.twig' %}
+{% block content %}
+  {{ 'Mail theme new wording'|trans({}, 'Emails.Body', locale)|raw_purified }}
+  {{ 'Mail theme custom wording'|trans({}, 'Emails.Body.Custom', locale) }}
+  {{ 'Mail theme existing wording'|trans({}, 'Emails.Body', locale) }}
+{% endblock %}
