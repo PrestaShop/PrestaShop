@@ -11,6 +11,11 @@ namespace PrestaShop\PrestaShop\Core\Crypto;
  */
 class Hashing
 {
+    /**
+     * @var int Maximum length in bytes of a password, PASSWORD_BCRYPT ignores what comes after them
+     */
+    public const MAX_PASSWORD_LENGTH_IN_BYTES = 72;
+
     /** @var array should contain hashing methods */
     private $hashMethods = [];
 
@@ -76,6 +81,19 @@ class Hashing
         $closure = reset($this->hashMethods);
 
         return $closure['hash']($plaintextPassword, $staticSalt, $closure['option']);
+    }
+
+    /**
+     * Check if the `$plaintextPassword` string is longer than what hash() reads:
+     * its end would be ignored, and a password with the same beginning would match the hash.
+     *
+     * @param string $plaintextPassword The password you want to hash
+     *
+     * @return bool
+     */
+    public function isPasswordTooLong(string $plaintextPassword): bool
+    {
+        return strlen($plaintextPassword) > self::MAX_PASSWORD_LENGTH_IN_BYTES;
     }
 
     /**

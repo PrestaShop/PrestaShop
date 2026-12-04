@@ -7,6 +7,7 @@
 namespace PrestaShopBundle\Form\Admin\Login;
 
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
+use PrestaShop\PrestaShop\Core\Crypto\Hashing;
 use PrestaShop\PrestaShop\Core\Domain\Employee\ValueObject\Password;
 use PrestaShop\PrestaShop\Core\Security\PasswordPolicyConfiguration;
 use Symfony\Component\Form\AbstractType;
@@ -16,6 +17,7 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\Sequentially;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ResetPasswordType extends AbstractType
@@ -37,7 +39,16 @@ class ResetPasswordType extends AbstractType
             ->add('new_password', RepeatedType::class, [
                 'type' => PasswordType::class,
                 'constraints' => [
-                    $this->getLengthConstraint($maxLength, $minLength),
+                    // The second length is in bytes: PASSWORD_BCRYPT ignores what comes after the first 72 bytes, so the reset refuses a longer password.
+                    // Sequentially shows a single message when the password is too long in both.
+                    new Sequentially([
+                        $this->getLengthConstraint($maxLength, $minLength),
+                        new Length([
+                            'max' => Hashing::MAX_PASSWORD_LENGTH_IN_BYTES,
+                            'countUnit' => Length::COUNT_BYTES,
+                            'maxMessage' => $this->getMaxLengthValidationMessage(Hashing::MAX_PASSWORD_LENGTH_IN_BYTES),
+                        ]),
+                    ]),
                 ],
                 'required' => true,
                 'first_options' => [
