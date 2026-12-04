@@ -405,8 +405,11 @@ class UpdateDiscountCommand
     /**
      * Note: the parameters names are important here for API serialization.
      * To unset the minimum amount set the first parameter to null (the other parameters can remain empty)
+     *
+     * WHY shipping is excluded by default: it matches the column default, the legacy cart rule form and
+     * the value the discount form sends.
      */
-    public function setMinimumAmount(?DecimalNumber $amount, int $currencyId = 0, bool $taxIncluded = true, bool $shippingIncluded = true): self
+    public function setMinimumAmount(?DecimalNumber $amount, int $currencyId = 0, bool $taxIncluded = true, bool $shippingIncluded = false): self
     {
         if (null === $amount) {
             $this->minimumAmount = null;
