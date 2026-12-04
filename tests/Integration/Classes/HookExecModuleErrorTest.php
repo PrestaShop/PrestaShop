@@ -11,12 +11,12 @@ namespace Tests\Integration\Classes;
 use Cache;
 use Db;
 use Hook;
-use HookCore;
 use Module;
 use PrestaShop\PrestaShop\Adapter\Environment;
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
 use PrestaShop\PrestaShop\Core\Foundation\IoC\Container;
+use PrestaShop\PrestaShop\Core\Module\WidgetInterface;
 use PrestaShopLogger;
 use ReflectionProperty;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -55,8 +55,6 @@ class HookExecModuleErrorTest extends KernelTestCase
     {
         parent::setUp();
         PrestaShopLogger::eraseAllLogs();
-        // Each test runs as a new request
-        (new ReflectionProperty(HookCore::class, 'loggedModuleErrors'))->setValue(null, []);
         $this->initialServiceContainer = ServiceLocator::getContainer();
 
         $moduleInstances = new ReflectionProperty(Module::class, '_INSTANCE');
@@ -71,19 +69,30 @@ class HookExecModuleErrorTest extends KernelTestCase
         parent::tearDown();
     }
 
-    public function testModuleErrorDoesNotBreakTheHookAndIsLoggedOncePerRequestWithoutDebug(): void
+    public function testModuleErrorDoesNotBreakTheHookAndIsLoggedOnceWithoutDebug(): void
     {
         $this->setDebugMode(false);
 
         self::assertSame('', Hook::exec(self::HOOK_NAME));
         self::assertSame('', Hook::exec(self::HOOK_NAME));
+        // Another request: the logger per-request cache is empty
+        (new ReflectionProperty(PrestaShopLogger::class, 'is_present'))->setValue(null, []);
+        self::assertSame('', Hook::exec(self::HOOK_NAME));
 
-        $logs = Db::getInstance()->executeS(
-            'SELECT message, severity, object_type FROM ' . _DB_PREFIX_ . 'log WHERE message LIKE "Hook ' . self::HOOK_NAME . ' of module ' . self::MODULE_NAME . ' failed: TypeError: Simulated module error%"'
-        );
+        $logs = $this->getLogs('Hook ' . self::HOOK_NAME . ' of module ' . self::MODULE_NAME . ' failed: TypeError: Simulated module error');
         self::assertCount(1, $logs);
         self::assertSame(PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR, (int) $logs[0]['severity']);
         self::assertSame('Module', $logs[0]['object_type']);
+    }
+
+    public function testWidgetErrorWithoutHookDoesNotBreakTheRenderingWithoutDebug(): void
+    {
+        $this->setDebugMode(false);
+
+        // {widget name="..."} without hook= renders with a null hook name
+        self::assertSame('', Hook::coreRenderWidget(Module::getInstanceByName(self::MODULE_NAME), null, []));
+
+        self::assertCount(1, $this->getLogs('Widget of module ' . self::MODULE_NAME . ' failed: TypeError: Simulated widget error'));
     }
 
     public function testModuleErrorIsThrownInDebugMode(): void
@@ -105,9 +114,19 @@ class HookExecModuleErrorTest extends KernelTestCase
         ServiceLocator::setServiceContainerInstance($container);
     }
 
+    /**
+     * @return array<int, array<string, string>>
+     */
+    private function getLogs(string $messagePrefix): array
+    {
+        return Db::getInstance()->executeS(
+            'SELECT message, severity, object_type FROM ' . _DB_PREFIX_ . 'log WHERE message LIKE "' . pSQL($messagePrefix) . '%"'
+        );
+    }
+
     private function createFailingModule(): Module
     {
-        return new class(self::MODULE_NAME) extends Module {
+        return new class(self::MODULE_NAME) extends Module implements WidgetInterface {
             public function __construct(string $name)
             {
                 $this->name = $name;
@@ -117,6 +136,16 @@ class HookExecModuleErrorTest extends KernelTestCase
             public function hookActionHookExecModuleErrorTest(): void
             {
                 throw new TypeError('Simulated module error');
+            }
+
+            public function renderWidget($hookName, array $configuration)
+            {
+                throw new TypeError('Simulated widget error');
+            }
+
+            public function getWidgetVariables($hookName, array $configuration)
+            {
+                return [];
             }
         };
     }
