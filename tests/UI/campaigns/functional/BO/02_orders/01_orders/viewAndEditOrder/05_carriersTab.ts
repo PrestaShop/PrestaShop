@@ -155,6 +155,10 @@ describe('BO - Orders - View and edit order : Check order carriers tab', async (
 
       const isModalVisible = await boOrdersViewBlockTabListPage.clickOnEditLink(page);
       expect(isModalVisible, 'Edit shipping modal is not visible!').to.eq(true);
+
+      // Check the default shipping options in the modal.
+      expect(await page.locator('#update_order_shipping_set_shipped_state').isChecked()).to.equal(false);
+      expect(await page.locator('#update_order_shipping_send_in_transit_email').isChecked()).to.equal(true);
     });
 
     it('should update the carrier and add a tracking number', async function () {

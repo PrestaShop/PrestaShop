@@ -8,6 +8,7 @@ namespace PrestaShopBundle\Form\Admin\Sell\Order;
 
 use PrestaShop\PrestaShop\Core\Form\ConfigurableFormChoiceProviderInterface;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -34,6 +35,7 @@ class UpdateOrderShippingType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        // Build the shipping fields with separate options for the status change and tracking email.
         $builder
             ->add('new_carrier_id', ChoiceType::class, [
                 'choices' => $this->carrierForOrderChoiceProvider->getChoices([
@@ -43,6 +45,12 @@ class UpdateOrderShippingType extends AbstractType
             ])
             ->add('current_order_carrier_id', HiddenType::class)
             ->add('tracking_number', TextType::class, [
+                'required' => false,
+            ])
+            ->add('set_shipped_state', CheckboxType::class, [
+                'required' => false,
+            ])
+            ->add('send_in_transit_email', CheckboxType::class, [
                 'required' => false,
             ])
         ;
