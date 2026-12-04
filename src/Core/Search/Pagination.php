@@ -9,11 +9,7 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Core\Search;
 
 /**
- * Resolves paginated offsets that no longer point at any record.
- *
- * A grid keeps its offset in the URL and in the employee's saved filters, so deleting the last rows of
- * the page being viewed leaves an offset past the end of the result set. The query then returns nothing
- * and the grid reports that there is no record at all, while the earlier pages still hold some.
+ * Resolves the offset of a paginated list whose records no longer reach it.
  */
 final class Pagination
 {
