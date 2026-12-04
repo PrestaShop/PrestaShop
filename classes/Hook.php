@@ -1267,17 +1267,13 @@ class HookCore extends ObjectModel
         }
         self::$loggedModuleErrors[$message] = true;
 
-        try {
-            PrestaShopLogger::addLog(
-                $message,
-                PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR,
-                null,
-                'Module',
-                (int) $module->id
-            );
-        } catch (Throwable) {
-            // Logging must not break the page either
-        }
+        PrestaShopLogger::addLog(
+            $message,
+            PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR,
+            null,
+            'Module',
+            (int) $module->id
+        );
     }
 
     /**
