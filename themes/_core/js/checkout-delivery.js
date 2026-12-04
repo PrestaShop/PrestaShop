@@ -26,6 +26,13 @@ export default function () {
     $confirmButton.prop('disabled', true);
 
     $.post($deliveryMethodForm.data('url-update'), requestData)
+      // Registered first so that a throwing listener of the events below cannot leave Continue disabled
+      .always(() => {
+        pendingUpdates -= 1;
+        if (pendingUpdates <= 0) {
+          $confirmButton.prop('disabled', false);
+        }
+      })
       .then((resp) => {
         $(summarySelector).replaceWith(resp.preview);
 
@@ -46,12 +53,6 @@ export default function () {
           eventType: 'updateDeliveryOptions',
           resp,
         });
-      })
-      .always(() => {
-        pendingUpdates -= 1;
-        if (pendingUpdates <= 0) {
-          $confirmButton.prop('disabled', false);
-        }
       });
   };
 
