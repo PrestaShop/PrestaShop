@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Form\IdentifiableObject\CommandBuilder\Product;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Product\Pack\Command\RemoveAllProductsFromPackCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\Pack\Command\SetPackProductsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductType;
@@ -16,11 +17,10 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Pa
 class PackedProductsCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
     /**
-     * @dataProvider getExpectedCommands
-     *
      * @param array $formData
      * @param array $expectedCommands
      */
+    #[DataProvider('getExpectedCommands')]
     public function testBuildCommand(array $formData, array $expectedCommands)
     {
         $builder = new PackedProductsCommandsBuilder();

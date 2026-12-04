@@ -10,6 +10,7 @@ namespace Tests\Integration\Classes;
 
 use Attachment;
 use Db;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Attachment\QueryHandler\GetAttachmentHandler;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\AttachmentNotFoundException;
@@ -54,9 +55,7 @@ class AttachmentFilePathTest extends TestCase
         $this->assertSame(_PS_DOWNLOAD_DIR_ . sha1('attachment'), $attachment->getFilePath());
     }
 
-    /**
-     * @dataProvider getInvalidFileNames
-     */
+    #[DataProvider('getInvalidFileNames')]
     public function testInvalidFileNameIsRejected(string $fileName): void
     {
         $attachment = new Attachment();

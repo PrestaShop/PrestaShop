@@ -6,6 +6,7 @@
 
 namespace Core\Module\Parser;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Module\Parser\ModuleParser;
 use PrestaShop\PrestaShop\Core\Module\Parser\ModuleParserException;
@@ -15,9 +16,7 @@ class ModuleParserTest extends TestCase
 {
     private const PARSED_MODULES_FOLDER = __DIR__ . '/../../../Resources/parsed-modules/';
 
-    /**
-     * @dataProvider getModules
-     */
+    #[DataProvider('getModules')]
     public function testParseModule(string $moduleClassPath, array $expectedInfos, ?array $extractedModuleProperties = null): void
     {
         if (null !== $extractedModuleProperties) {

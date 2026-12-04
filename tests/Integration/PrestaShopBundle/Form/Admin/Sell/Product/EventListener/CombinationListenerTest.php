@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Form\Admin\Sell\Product\EventListener;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShopBundle\Form\Admin\Sell\Product\EventListener\CombinationListener;
 use Symfony\Component\Form\FormEvents;
 use Tests\Integration\PrestaShopBundle\Form\FormListenerTestCase;
@@ -27,11 +28,10 @@ class CombinationListenerTest extends FormListenerTestCase
     }
 
     /**
-     * @dataProvider getStockMovements
-     *
      * @param array $movementsData
      * @param bool $shouldExist
      */
+    #[DataProvider('getStockMovements')]
     public function testStockMovementsRemovedBasedOnItsContent(array $movementsData, bool $shouldExist): void
     {
         $formData = [

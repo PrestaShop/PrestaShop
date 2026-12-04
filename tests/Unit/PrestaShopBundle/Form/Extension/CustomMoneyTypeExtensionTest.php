@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Form\Extension;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Currency\Repository\CurrencyRepository;
 use PrestaShop\PrestaShop\Core\Localization\Locale;
@@ -21,13 +22,12 @@ class CustomMoneyTypeExtensionTest extends TestCase
     private const DEFAULT_CURRENCY_ID = 1;
 
     /**
-     * @dataProvider getDataForTestBuildViewAssignsCorrectMoneyPatternVariable
-     *
      * @param string $currencyIso
      * @param string $symbol
      * @param string $cldrPattern
      * @param string $expectedPattern
      */
+    #[DataProvider('getDataForTestBuildViewAssignsCorrectMoneyPatternVariable')]
     public function testBuildViewAssignsCorrectMoneyPatternVariable(
         string $currencyIso,
         string $symbol,

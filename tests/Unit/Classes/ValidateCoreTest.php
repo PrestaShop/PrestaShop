@@ -6,30 +6,26 @@
 
 namespace Tests\Unit\Classes;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\TestCase;
 use Validate;
 
 class ValidateCoreTest extends TestCase
 {
-    /**
-     * @dataProvider isIp2LongDataProvider
-     */
+    #[DataProvider('isIp2LongDataProvider')]
     public function testIsIp2Long($expected, $input)
     {
         $this->assertEquals($expected, Validate::isIp2Long($input));
     }
 
-    /**
-     * @dataProvider isEmailDataProvider
-     */
+    #[DataProvider('isEmailDataProvider')]
     public function testIsEmail($expected, $input)
     {
         $this->assertSame($expected, Validate::isEmail($input));
     }
 
-    /**
-     * @dataProvider isBirthDateProvider
-     */
+    #[DataProvider('isBirthDateProvider')]
     public function testIsBirthDate($expected, $input)
     {
         // data from isBirthDateProvider provider are in UTC
@@ -42,89 +38,70 @@ class ValidateCoreTest extends TestCase
         }
     }
 
-    /**
-     * @dataProvider isDateOrNullProvider
-     */
+    #[DataProvider('isDateOrNullProvider')]
     public function testIsDateOrNull($expected, $input)
     {
         $this->assertSame($expected, Validate::isDateOrNull($input));
     }
 
-    /**
-     * @dataProvider isMd5DataProvider
-     */
+    #[DataProvider('isMd5DataProvider')]
     public function testIsMd5($expected, $input)
     {
         $this->assertSame($expected, Validate::isMd5($input));
     }
 
-    /**
-     * @dataProvider isSha1DataProvider
-     */
+    #[DataProvider('isSha1DataProvider')]
     public function testIsSha1($expected, $input)
     {
         $this->assertSame($expected, Validate::isSha1($input));
     }
 
-    /**
-     * @dataProvider isNameDataProvider
-     */
+    #[DataProvider('isNameDataProvider')]
     public function testIsName($expected, $input)
     {
         $this->assertSame($expected, Validate::isName($input));
     }
 
-    /**
-     * @dataProvider isCustomerNameDataProvider
-     */
+    #[DataProvider('isCustomerNameDataProvider')]
     public function testIsCustomerName($expected, $input)
     {
         $this->assertSame($expected, Validate::isCustomerName($input));
     }
 
-    /**
-     * @dataProvider isFloatDataProvider
-     */
+    #[DataProvider('isFloatDataProvider')]
     public function testIsFloat($expected, $input)
     {
         $this->assertSame($expected, Validate::isFloat($input));
     }
 
-    /**
-     * @dataProvider isUnsignedFloatDataProvider
-     */
+    #[DataProvider('isUnsignedFloatDataProvider')]
     public function testIsUnsignedFloat($expected, $input)
     {
         $this->assertSame($expected, Validate::isUnsignedFloat($input));
     }
 
-    /**
-     * @depends testIsFloat
-     *
-     * @dataProvider isOptFloatDataProvider
-     */
+    #[DataProvider('isOptFloatDataProvider')]
+    #[Depends('testIsFloat')]
     public function testIsOptFloat($expected, $input)
     {
         $this->assertSame($expected, Validate::isOptFloat($input));
     }
 
     /**
-     * @dataProvider isArrayWithIdsDataProvider
-     *
      * @param bool $expected
      * @param string|int|array<string|int|bool|array> $input
      */
+    #[DataProvider('isArrayWithIdsDataProvider')]
     public function testIsArrayWithIds(bool $expected, $input)
     {
         $this->assertSame($expected, Validate::isArrayWithIds($input));
     }
 
     /**
-     * @dataProvider isUrlDataProvider
-     *
      * @param bool $expected
      * @param string $url
      */
+    #[DataProvider('isUrlDataProvider')]
     public function testIsUrl(bool $expected, string $url): void
     {
         $this->assertEquals($expected, Validate::isUrl($url));
@@ -138,9 +115,7 @@ class ValidateCoreTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider isCarrierTrackingUrlDataProvider
-     */
+    #[DataProvider('isCarrierTrackingUrlDataProvider')]
     public function testIsCarrierTrackingUrl(bool $expected, ?string $url): void
     {
         $this->assertSame($expected, Validate::isCarrierTrackingUrl($url));
@@ -157,9 +132,7 @@ class ValidateCoreTest extends TestCase
         yield 'relative' => [false, 'track.php?num=@'];
     }
 
-    /**
-     * @dataProvider isCoordinateDataProvider
-     */
+    #[DataProvider('isCoordinateDataProvider')]
     public function testIsCoordinate(bool $expected, ?string $coordinate, int $maxAbsoluteValue = 180): void
     {
         $this->assertSame($expected, Validate::isCoordinate($coordinate, $maxAbsoluteValue));
@@ -438,9 +411,7 @@ class ValidateCoreTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider isCleanSVGDataProvider
-     */
+    #[DataProvider('isCleanSVGDataProvider')]
     public function testIsCleanSVG(bool $expected, string $svg): void
     {
         $this->assertSame($expected, Validate::isCleanSVG($svg));

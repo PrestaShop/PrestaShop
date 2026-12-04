@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Form\Admin\Type\Material;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Form\Admin\Type\Material\MaterialChoiceTableType;
 use Symfony\Component\Form\FormInterface;
@@ -17,9 +18,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class MaterialChoiceTableTypeTest extends TestCase
 {
-    /**
-     * @dataProvider providerBuildView
-     */
+    #[DataProvider('providerBuildView')]
     public function testBuildView(
         array $viewData,
         array $choices,

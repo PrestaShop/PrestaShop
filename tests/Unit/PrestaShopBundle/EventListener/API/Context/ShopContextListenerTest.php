@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\EventListener\API\Context;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PrestaShop\PrestaShop\Adapter\Feature\MultistoreFeature;
 use PrestaShop\PrestaShop\Core\Context\ShopContextBuilder;
@@ -62,12 +63,11 @@ class ShopContextListenerTest extends ContextEventListenerTestCase
     }
 
     /**
-     * @dataProvider getMultishopRequests
-     *
      * @param Request $request
      * @param ShopConstraint $expectedShopConstraint
      * @param int $expectedShopId
      */
+    #[DataProvider('getMultishopRequests')]
     public function testListenRequestParametersWhenMultishopIsEnabled(Request $request, ShopConstraint $expectedShopConstraint, int $expectedShopId): void
     {
         // Create request that mimic a call to external API

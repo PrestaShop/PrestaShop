@@ -10,15 +10,14 @@ namespace Tests\Unit\Core\Domain\Product\Stock\QueryResult;
 use DateTimeImmutable;
 use Generator;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Product\Stock\QueryResult\StockMovement;
 use RuntimeException;
 
 class StockMovementTest extends TestCase
 {
-    /**
-     * @dataProvider getSingleHistoryValidValues
-     */
+    #[DataProvider('getSingleHistoryValidValues')]
     public function testSingleHistoryIsSuccessfullyConstructed(
         string $dateAdd,
         int $stockMovementId,
@@ -102,8 +101,6 @@ class StockMovementTest extends TestCase
     }
 
     /**
-     * @dataProvider getGroupHistoryValidValues
-     *
      * @param string $fromDate
      * @param string $toDate
      * @param string[]|int[] $stockMovementIds
@@ -112,6 +109,7 @@ class StockMovementTest extends TestCase
      * @param string[]|int[] $employeeIds
      * @param int $deltaQuantity
      */
+    #[DataProvider('getGroupHistoryValidValues')]
     public function testGroupHistoryIsSuccessfullyConstructed(
         string $fromDate,
         string $toDate,
@@ -190,9 +188,7 @@ class StockMovementTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider getInvalidDateKeyFromHistory
-     */
+    #[DataProvider('getInvalidDateKeyFromHistory')]
     public function testHistoryFailsOnInvalidDateKey(StockMovement $history, string $key): void
     {
         $this->expectException(RuntimeException::class);

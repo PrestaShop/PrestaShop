@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Domain\Currency\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CurrencyConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\AlphaIsoCode;
@@ -15,9 +16,7 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\AlphaIsoCode;
  */
 class CurrencyIsoCodeTest extends TestCase
 {
-    /**
-     * @dataProvider getIncorrectIsoCodes
-     */
+    #[DataProvider('getIncorrectIsoCodes')]
     public function testItThrowsAnExceptionOnIncorrectIsoCodeRegex($incorrectIsoCode)
     {
         $this->expectException(CurrencyConstraintException::class);

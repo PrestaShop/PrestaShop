@@ -10,6 +10,7 @@ namespace Tests\Unit\Core\Util\DateTime;
 use DateTime;
 use DateTimeZone;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Util\DateTime\NullDateTime;
 use RuntimeException;
@@ -17,10 +18,9 @@ use RuntimeException;
 class NullDateTimeTest extends TestCase
 {
     /**
-     * @dataProvider getSupportedDateFormats
-     *
      * @param array<string, string> $expected
      */
+    #[DataProvider('getSupportedDateFormats')]
     public function testItReturnsSupportedFormats(array $expected): void
     {
         $actual = NullDateTime::getSupportedFormats();
@@ -28,11 +28,10 @@ class NullDateTimeTest extends TestCase
     }
 
     /**
-     * @dataProvider getValidDataForDateFormatting
-     *
      * @param string $format
      * @param string $expected
      */
+    #[DataProvider('getValidDataForDateFormatting')]
     public function testItFormatsDateTimeToString(string $format, string $expected): void
     {
         $nullDateTime = new NullDateTime();
@@ -41,10 +40,9 @@ class NullDateTimeTest extends TestCase
     }
 
     /**
-     * @dataProvider getUnsupportedDateFormats
-     *
      * @param string $format
      */
+    #[DataProvider('getUnsupportedDateFormats')]
     public function testItThrowsExceptionWhenUnsupportedFormatIsProvided(string $format): void
     {
         $this->expectException(RuntimeException::class);

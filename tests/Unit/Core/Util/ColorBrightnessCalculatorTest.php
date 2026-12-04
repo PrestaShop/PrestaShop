@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Util;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Util\ColorBrightnessCalculator;
 
@@ -21,9 +22,7 @@ class ColorBrightnessCalculatorTest extends TestCase
         $this->colorBrightnessCalculator = new ColorBrightnessCalculator();
     }
 
-    /**
-     * @dataProvider getColors
-     */
+    #[DataProvider('getColors')]
     public function testColorBrightness($hexColor, $isBright)
     {
         $this->assertEquals($isBright, $this->colorBrightnessCalculator->isBright($hexColor));

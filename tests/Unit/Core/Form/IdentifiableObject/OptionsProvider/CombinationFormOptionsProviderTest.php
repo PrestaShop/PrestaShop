@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\IdentifiableObject\OptionsProvider;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\OptionProvider\CombinationFormOptionsProvider;
 
@@ -21,9 +22,7 @@ class CombinationFormOptionsProviderTest extends TestCase
         $this->assertEquals([], $defaultOptions);
     }
 
-    /**
-     * @dataProvider getTestData
-     */
+    #[DataProvider('getTestData')]
     public function testGetOptions(array $formData, array $expectedOptions): void
     {
         $provider = new CombinationFormOptionsProvider();

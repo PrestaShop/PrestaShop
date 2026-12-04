@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Domain\Currency\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CurrencyConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\ExchangeRate;
@@ -15,9 +16,7 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\ExchangeRate;
  */
 class CurrencyExchangeRateTest extends TestCase
 {
-    /**
-     * @dataProvider getIncorrectExchangeRates
-     */
+    #[DataProvider('getIncorrectExchangeRates')]
     public function testItThrowsAnExceptionOnIncorrectExchangeRate($incorrectExchangeRate)
     {
         $this->expectException(CurrencyConstraintException::class);
@@ -41,9 +40,7 @@ class CurrencyExchangeRateTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider getCorrectExchangeRates
-     */
+    #[DataProvider('getCorrectExchangeRates')]
     public function testItGetsExpectedExchangeRate($correctRate)
     {
         $exchangeRate = new ExchangeRate($correctRate);

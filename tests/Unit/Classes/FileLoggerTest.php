@@ -9,14 +9,13 @@ declare(strict_types=1);
 namespace Tests\Unit\Classes;
 
 use FileLogger;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopException;
 
 class FileLoggerTest extends TestCase
 {
-    /**
-     * @dataProvider providesStreamWrappers
-     */
+    #[DataProvider('providesStreamWrappers')]
     public function testSetFilenameAcceptsStreamWrappers(string $filename): void
     {
         $logger = new FileLogger();
@@ -42,9 +41,7 @@ class FileLoggerTest extends TestCase
         $this->assertSame($filename, $logger->getFilename());
     }
 
-    /**
-     * @dataProvider providesUnwritableFilenames
-     */
+    #[DataProvider('providesUnwritableFilenames')]
     public function testSetFilenameThrowsWhenDirectoryIsNotWritable(string $filename): void
     {
         $logger = new FileLogger();

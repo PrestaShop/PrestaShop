@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Core\ExtraProperty;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinition;
@@ -414,9 +415,8 @@ class ExtraPropertiesFormBuilderModifierTest extends AbstractFormTester
     /**
      * Guards the bug that motivated this change: the builder placed the field in one node while the
      * persister read it from another. Builder + persister must agree for both placement styles.
-     *
-     * @dataProvider roundTripProvider
      */
+    #[DataProvider('roundTripProvider')]
     public function testBuilderAndPersisterAgreeOnFieldLocation(string $formEntry): void
     {
         $definition = $this->definition($formEntry);

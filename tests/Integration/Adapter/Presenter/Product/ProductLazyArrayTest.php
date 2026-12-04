@@ -8,6 +8,7 @@ namespace Tests\Integration\Adapter\Presenter\Product;
 
 use Language;
 use Link;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Configuration;
@@ -167,9 +168,8 @@ class ProductLazyArrayTest extends TestCase
     /**
      * @param array $product
      * @param string $availabilityMessage
-     *
-     * @dataProvider providerQuantityInformationCases
      */
+    #[DataProvider('providerQuantityInformationCases')]
     public function testQuantityInformations(
         array $product,
         string $availabilityMessage
@@ -232,9 +232,8 @@ class ProductLazyArrayTest extends TestCase
      *
      * @param array $product
      * @param string|null $expectedSubmessage
-     *
-     * @dataProvider providerAvailabilitySubmessageCases
      */
+    #[DataProvider('providerAvailabilitySubmessageCases')]
     public function testAvailabilitySubmessage(
         array $product,
         ?string $expectedSubmessage
@@ -299,9 +298,8 @@ class ProductLazyArrayTest extends TestCase
     /**
      * @param array $product
      * @param string|null $deliveryInformationMessage
-     *
-     * @dataProvider providerDeliveryInformationCases
      */
+    #[DataProvider('providerDeliveryInformationCases')]
     public function testDeliveryInformation(
         array $product,
         ?string $deliveryInformationMessage
@@ -905,9 +903,8 @@ class ProductLazyArrayTest extends TestCase
     /**
      * @param array $product
      * @param array $expectedFlags
-     *
-     * @dataProvider provideFlagsCases
      */
+    #[DataProvider('provideFlagsCases')]
     public function testFlags(array $product, array $expectedFlags): void
     {
         $this->setDefaultConfiguration();
@@ -958,9 +955,8 @@ class ProductLazyArrayTest extends TestCase
      * @param array $product
      * @param array $expected
      * @param bool $configOrderOutOfStock
-     *
-     * @dataProvider provideFlagOutOfStockCases
      */
+    #[DataProvider('provideFlagOutOfStockCases')]
     public function testFlagsOutOfStock(
         array $product,
         array $expected,
@@ -1097,9 +1093,8 @@ class ProductLazyArrayTest extends TestCase
      * @param array $product
      * @param array $expected
      * @param bool $settingsCatalogMode
-     *
-     * @dataProvider provideFlagPriceCases
      */
+    #[DataProvider('provideFlagPriceCases')]
     public function testFlagsPrice(
         array $product,
         array $expected,

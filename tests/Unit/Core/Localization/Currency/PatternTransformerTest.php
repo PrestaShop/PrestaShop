@@ -6,17 +6,17 @@
 
 namespace Tests\Unit\Core\Localization\Currency;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Localization\Currency\PatternTransformer;
 
 class PatternTransformerTest extends TestCase
 {
     /**
-     * @dataProvider getDataForTestTransform
-     *
      * @param string $basePattern
      * @param array $transformations
      */
+    #[DataProvider('getDataForTestTransform')]
     public function testTransform(string $basePattern, array $transformations)
     {
         $transformer = new PatternTransformer();
@@ -111,9 +111,8 @@ class PatternTransformerTest extends TestCase
     /**
      * @param string $expectedTransformationType
      * @param array $patterns
-     *
-     * @dataProvider getDataForTestGetTransformationType
      */
+    #[DataProvider('getDataForTestGetTransformationType')]
     public function testGetTransformationType(string $expectedTransformationType, array $patterns)
     {
         $transformer = new PatternTransformer();

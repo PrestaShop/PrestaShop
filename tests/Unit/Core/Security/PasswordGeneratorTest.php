@@ -7,6 +7,7 @@
 namespace Tests\Unit\Core\Security;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Security\OpenSsl\OpenSSLInterface;
@@ -30,9 +31,7 @@ class PasswordGeneratorTest extends TestCase
         $this->passwordGenerator = new PasswordGenerator($this->cryptographyMock);
     }
 
-    /**
-     * @dataProvider getInvalidLengthProvider
-     */
+    #[DataProvider('getInvalidLengthProvider')]
     public function testGeneratePasswordReturnsFalseIfLengthIsInvalid(int $length): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -45,9 +44,7 @@ class PasswordGeneratorTest extends TestCase
         yield '-10' => [-10];
     }
 
-    /**
-     * @dataProvider getTestData
-     */
+    #[DataProvider('getTestData')]
     public function testGeneratePasswordGeneratesRandomPassword(int $length, string $flag, string $expected): void
     {
         $this->cryptographyMock

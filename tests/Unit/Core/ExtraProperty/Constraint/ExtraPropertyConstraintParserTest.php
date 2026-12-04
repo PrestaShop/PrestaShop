@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Constraint;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\DefaultLanguage;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\TypedRegex;
@@ -499,9 +500,8 @@ final class ExtraPropertyConstraintParserTest extends TestCase
     /**
      * groups and payload are never carried by the format: refusing them at parse time surfaces the
      * error on the offending token (BO row, command) instead of as a save-time registry failure.
-     *
-     * @dataProvider nonRenderableOptionProvider
      */
+    #[DataProvider('nonRenderableOptionProvider')]
     public function testANonRenderableOptionIsRejected(string $raw, string $option, string $reason): void
     {
         $decoded = ExtraPropertyConstraintParser::parse($raw);
@@ -520,9 +520,7 @@ final class ExtraPropertyConstraintParserTest extends TestCase
         yield 'payload' => ["NotBlank(payload: 'x')", 'payload', 'carries no payload'];
     }
 
-    /**
-     * @dataProvider propertyPathOptionProvider
-     */
+    #[DataProvider('propertyPathOptionProvider')]
     public function testAPropertyPathOptionIsRejected(string $raw, string $option): void
     {
         $decoded = ExtraPropertyConstraintParser::parse($raw);
@@ -807,9 +805,8 @@ final class ExtraPropertyConstraintParserTest extends TestCase
      * admin-dev/themes/new-theme/tests/pages/extra-property-definition/constraint-dsl.spec.js.
      * The same tails are lexed by the TS typed-option editor: a quoting/splitting rule changed on
      * one side without the other makes the sibling suite fail, surfacing the drift in CI.
-     *
-     * @dataProvider tailParityProvider
      */
+    #[DataProvider('tailParityProvider')]
     public function testTailQuotingParityWithTheClientLexer(string $tail, string $decoded): void
     {
         $constraints = $this->parseValid(sprintf('EqualTo(%s)', $tail));
@@ -920,10 +917,9 @@ final class ExtraPropertyConstraintParserTest extends TestCase
     // -- splitToken() ------------------------------------------------------------------------------
 
     /**
-     * @dataProvider splitTokenProvider
-     *
      * @param array{name: string, options: string|null, children: string|null} $expected
      */
+    #[DataProvider('splitTokenProvider')]
     public function testSplitTokenSeparatesNameOptionsAndChildren(string $token, array $expected): void
     {
         $this->assertSame($expected, ExtraPropertyConstraintParser::splitToken($token));
@@ -944,9 +940,7 @@ final class ExtraPropertyConstraintParserTest extends TestCase
         yield 'delimiter inside a quoted value' => ["TypedRegex('a)b')", ['name' => 'TypedRegex', 'options' => "'a)b'", 'children' => null]];
     }
 
-    /**
-     * @dataProvider malformedTokenProvider
-     */
+    #[DataProvider('malformedTokenProvider')]
     public function testSplitTokenReturnsNullForAMalformedToken(string $token): void
     {
         $this->assertNull(ExtraPropertyConstraintParser::splitToken($token));

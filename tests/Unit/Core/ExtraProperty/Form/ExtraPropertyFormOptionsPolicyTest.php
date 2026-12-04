@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Form;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Form\ExtraPropertyFormOptionsPolicy;
 
@@ -89,9 +90,7 @@ class ExtraPropertyFormOptionsPolicyTest extends TestCase
         $this->assertSame(array_keys($options), $sanitized['dropped']);
     }
 
-    /**
-     * @dataProvider urlProvider
-     */
+    #[DataProvider('urlProvider')]
     public function testLinkTargetsMustBeHttpOrRootRelative(string $url, bool $accepted): void
     {
         $errors = ExtraPropertyFormOptionsPolicy::validate(['download_url' => $url]);
@@ -234,9 +233,8 @@ class ExtraPropertyFormOptionsPolicyTest extends TestCase
      * HTML attribute names are case-insensitive, so every spelling of an event handler or of a
      * denied attribute must be refused: the rules compare the lowercased name instead of matching
      * it literally. A case-sensitive check here would leave "onFocus" and "ONFOCUS" live.
-     *
-     * @dataProvider caseVariantAttributeProvider
      */
+    #[DataProvider('caseVariantAttributeProvider')]
     public function testAttributeRulesAreCaseInsensitive(string $attribute): void
     {
         $options = ['attr' => ['class' => 'ok', $attribute => 'alert(1)']];
@@ -293,9 +291,8 @@ class ExtraPropertyFormOptionsPolicyTest extends TestCase
      * The form theme renders ` {{ attrname }}="{{ attrvalue }}"` and Twig's escaping of the name
      * does not touch whitespace, so a name carrying a space would emit a second, unchecked
      * attribute — and it would not start with "on". The name's shape is checked for that reason.
-     *
-     * @dataProvider malformedAttributeNameProvider
      */
+    #[DataProvider('malformedAttributeNameProvider')]
     public function testMalformedAttributeNamesAreRefusedAndDropped(string $attribute): void
     {
         $options = ['attr' => ['class' => 'ok', $attribute => 'alert(1)']];

@@ -8,18 +8,18 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Util\Url;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Util\Url\UrlCleaner;
 
 class UrlCleanerTest extends TestCase
 {
     /**
-     * @dataProvider getUrlsToClean
-     *
      * @param string $url
      * @param array $removedParams
      * @param string $expectedUrl
      */
+    #[DataProvider('getUrlsToClean')]
     public function testCleanUrl(string $url, array $removedParams, string $expectedUrl): void
     {
         $cleanUrl = UrlCleaner::cleanUrl($url, $removedParams);

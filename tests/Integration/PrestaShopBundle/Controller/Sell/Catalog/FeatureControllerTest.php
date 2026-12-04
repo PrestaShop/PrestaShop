@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Sell\Catalog;
 
+use PHPUnit\Framework\Attributes\Depends;
 use Symfony\Component\DomCrawler\Crawler;
 use Tests\Integration\Core\Form\IdentifiableObject\Handler\FormHandlerChecker;
 use Tests\Integration\PrestaShopBundle\Controller\FormGridControllerTestCase;
@@ -38,12 +39,11 @@ class FeatureControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testIndex
-     *
      * @param int $initialEntityCount
      *
      * @return int
      */
+    #[Depends('testIndex')]
     public function testCreate(int $initialEntityCount): int
     {
         $this->client->disableReboot();
@@ -73,12 +73,11 @@ class FeatureControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testCreate
-     *
      * @param int $featureId
      *
      * @return int
      */
+    #[Depends('testCreate')]
     public function testEdit(int $featureId): int
     {
         $this->client->disableReboot();
@@ -98,13 +97,12 @@ class FeatureControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testIndex
-     * @depends testEdit
-     *
      * @param int $featureId
      *
      * @return int
      */
+    #[Depends('testIndex')]
+    #[Depends('testEdit')]
     public function testFilters(int $initialEntityCount, int $featureId): int
     {
         // These are filters which are only supposed to match the created product, they might need to be updated

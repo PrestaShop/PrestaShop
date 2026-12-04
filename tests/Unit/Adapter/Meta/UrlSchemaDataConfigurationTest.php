@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Meta;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Meta\UrlSchemaDataConfiguration;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Language\LanguageInterface;
@@ -83,10 +84,9 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideShopConstraints
-     *
      * @param ShopConstraint $shopConstraint
      */
+    #[DataProvider('provideShopConstraints')]
     public function testGetConfiguration(ShopConstraint $shopConstraint): void
     {
         $urlSchemaDataConfiguration = new UrlSchemaDataConfiguration(
@@ -124,10 +124,9 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
      * A value stored before a language existed has no entry for it. Returning it unchanged leaves
      * that language's field empty - the same symptom this fix is about - so the default fills the gap.
      *
-     * @dataProvider provideShopConstraints
-     *
      * @param ShopConstraint $shopConstraint
      */
+    #[DataProvider('provideShopConstraints')]
     public function testGetConfigurationFillsLanguagesMissingFromAStoredValue(ShopConstraint $shopConstraint): void
     {
         $urlSchemaDataConfiguration = new UrlSchemaDataConfiguration(
@@ -155,10 +154,9 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
      * The case no test covered: nothing stored for the route, so the default has to be
      * offered for every language. It rendered as an empty field instead.
      *
-     * @dataProvider provideShopConstraints
-     *
      * @param ShopConstraint $shopConstraint
      */
+    #[DataProvider('provideShopConstraints')]
     public function testGetConfigurationFallsBackToTheDefaultRouteForEveryLanguage(ShopConstraint $shopConstraint): void
     {
         $urlSchemaDataConfiguration = new UrlSchemaDataConfiguration(
@@ -189,10 +187,9 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideShopConstraints
-     *
      * @param ShopConstraint $shopConstraint
      */
+    #[DataProvider('provideShopConstraints')]
     public function testGetConfigurationAsArray(ShopConstraint $shopConstraint): void
     {
         $urlSchemaDataConfiguration = new UrlSchemaDataConfiguration(
@@ -248,11 +245,10 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideInvalidConfiguration
-     *
      * @param string $exception
      * @param array $values
      */
+    #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {
         $urlSchemaDataConfiguration = new UrlSchemaDataConfiguration(

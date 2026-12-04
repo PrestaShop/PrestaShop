@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Util\Number;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Util\Number\NumberExtractor;
@@ -27,12 +28,11 @@ class NumberExtractorTest extends TestCase
     }
 
     /**
-     * @dataProvider getValidData
-     *
      * @param array|FakeClass $resource
      * @param string $path
      * @param DecimalNumber $expectedResult
      */
+    #[DataProvider('getValidData')]
     public function testItExtractsNumberFromArrayOrObject($resource, string $path, DecimalNumber $expectedResult)
     {
         $actualResult = $this->numberExtractor->extract($resource, $path);
@@ -41,11 +41,10 @@ class NumberExtractorTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataWithInvalidResourcePropertyType
-     *
      * @param array|FakeClass3 $resource
      * @param string $path
      */
+    #[DataProvider('getDataWithInvalidResourcePropertyType')]
     public function testItThrowsExceptionWhenNonNumericValueIsProvidedInAccessedProperty($resource, string $path)
     {
         $this->expectException(NumberExtractorException::class);

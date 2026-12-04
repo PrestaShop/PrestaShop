@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\ApiPlatform\EndPoint;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShopBundle\Entity\Repository\ApiClientRepository;
 
 class ApiAccessTokenEndpointTest extends ApiTestCase
@@ -42,9 +43,7 @@ class ApiAccessTokenEndpointTest extends ApiTestCase
         ];
     }
 
-    /**
-     * @dataProvider getContentType
-     */
+    #[DataProvider('getContentType')]
     public function testApiAccessToken(string $contentType): void
     {
         $parameters = ['parameters' => [

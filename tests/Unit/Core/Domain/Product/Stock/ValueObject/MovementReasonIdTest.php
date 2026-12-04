@@ -9,6 +9,7 @@ namespace Tests\Unit\Core\Domain\Product\Stock\ValueObject;
 
 use Generator;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Product\Stock\Exception\MovementReasonConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\Stock\ValueObject\MovementReasonId;
@@ -16,10 +17,9 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Stock\ValueObject\MovementReasonId
 class MovementReasonIdTest extends TestCase
 {
     /**
-     * @dataProvider getValidValues
-     *
      * @param int $value
      */
+    #[DataProvider('getValidValues')]
     public function testItIsSuccessfullyConstructed(int $value): void
     {
         $specificPriceId = new MovementReasonId($value);
@@ -28,10 +28,9 @@ class MovementReasonIdTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidValues
-     *
      * @param int $value
      */
+    #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(int $value): void
     {
         $this->expectException(MovementReasonConstraintException::class);

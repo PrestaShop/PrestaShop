@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Localization\CLDR;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Localization\CLDR\ComputingPrecision;
 
@@ -24,9 +25,7 @@ class ComputingPrecisionTest extends TestCase
         $this->computingPrecision = new ComputingPrecision();
     }
 
-    /**
-     * @dataProvider provider
-     */
+    #[DataProvider('provider')]
     public function testGetPrecision($input, $expected)
     {
         $result = $this->computingPrecision->getPrecision($input);

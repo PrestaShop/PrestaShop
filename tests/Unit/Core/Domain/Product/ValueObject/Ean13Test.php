@@ -10,6 +10,7 @@ namespace Tests\Unit\Core\Domain\Product\ValueObject;
 
 use Generator;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Product\Exception\ProductConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\Ean13;
@@ -23,10 +24,9 @@ class Ean13Test extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidValues
-     *
      * @param string $value
      */
+    #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(string $value): void
     {
         $this->expectException(ProductConstraintException::class);

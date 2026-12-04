@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Domain\Order\Payment\Command;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\NegativePaymentAmountException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderConstraintException;
@@ -28,10 +29,9 @@ class AddPaymentCommandTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidChars
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidChars')]
     public function testPaymentMethodWithInvalidCharacters(string $invalidChar): void
     {
         $this->expectException(OrderConstraintException::class);

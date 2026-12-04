@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Adapter\Hook;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Hook\HookDispatcher;
@@ -42,10 +43,9 @@ class HookDispatcherTest extends TestCase
     }
 
     /**
-     * @dataProvider getHookEventNames
-     *
      * @param string $eventName
      */
+    #[DataProvider('getHookEventNames')]
     public function testItCallsHookDispatcherWithCaseInsensitiveEventNames(string $eventName): void
     {
         $lowerCasedEventName = strtolower($eventName);

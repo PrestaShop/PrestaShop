@@ -10,6 +10,7 @@ namespace Tests\Integration\Core\Configuration;
 
 use Configuration as LegacyConfiguration;
 use Doctrine\ORM\EntityManager;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\Shop\Context;
@@ -86,12 +87,11 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider updateDataProvider
-     *
      * @param ShopConstraint $shopConstraint
      * @param array $data
      * @param array $checkList
      */
+    #[DataProvider('updateDataProvider')]
     public function testUpdate(ShopConstraint $shopConstraint, array $data, array $checkList): void
     {
         $testedObject = $this->getDummyMultistoreConfiguration($shopConstraint);
@@ -109,10 +109,9 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideShopConstraints
-     *
      * @param ShopConstraint $shopConstraint
      */
+    #[DataProvider('provideShopConstraints')]
     public function testUndefinedOptionsException(ShopConstraint $shopConstraint): void
     {
         $isAllShopContext = ($shopConstraint->getShopGroupId() === null && $shopConstraint->getShopId() === null);
@@ -129,10 +128,9 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideShopConstraints
-     *
      * @param ShopConstraint $shopConstraint
      */
+    #[DataProvider('provideShopConstraints')]
     public function testInvalidOptionsException(ShopConstraint $shopConstraint): void
     {
         $isAllShopContext = ($shopConstraint->getShopGroupId() === null && $shopConstraint->getShopId() === null);

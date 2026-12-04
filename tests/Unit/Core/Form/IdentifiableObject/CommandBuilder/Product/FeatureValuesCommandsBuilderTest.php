@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\IdentifiableObject\CommandBuilder\Product;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Product\FeatureValue\Command\RemoveAllFeatureValuesFromProductCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\FeatureValue\Command\SetProductFeatureValuesCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\FeatureValue\Exception\InvalidProductFeatureValuesFormatException;
@@ -17,11 +18,10 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Fe
 class FeatureValuesCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
     /**
-     * @dataProvider getExpectedCommands
-     *
      * @param array $formData
      * @param array $expectedCommands
      */
+    #[DataProvider('getExpectedCommands')]
     public function testBuildCommand(array $formData, array $expectedCommands): void
     {
         $builder = new FeatureValuesCommandsBuilder();
@@ -360,11 +360,10 @@ class FeatureValuesCommandsBuilderTest extends AbstractProductCommandBuilderTest
     }
 
     /**
-     * @dataProvider getInvalidCommands
-     *
      * @param array $formData
      * @param string $exceptionClass
      */
+    #[DataProvider('getInvalidCommands')]
     public function testInvalidBuildCommand(array $formData, string $exceptionClass): void
     {
         $this->expectException($exceptionClass);
