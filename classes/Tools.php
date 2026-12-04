@@ -1031,23 +1031,24 @@ class ToolsCore
         $dirname = rtrim($dirname, '/') . '/';
         if (file_exists($dirname)) {
             if ($files = scandir($dirname, SCANDIR_SORT_NONE)) {
+                $deletedEverything = true;
+
                 foreach ($files as $file) {
                     if ($file != '.' && $file != '..' && $file != '.svn') {
                         if (is_dir($dirname . $file)) {
-                            Tools::deleteDirectory($dirname . $file);
-                        } elseif (file_exists($dirname . $file)) {
-                            unlink($dirname . $file);
+                            $deletedEverything = Tools::deleteDirectory($dirname . $file) && $deletedEverything;
+                        } else {
+                            // WHY: silenced because a file held by another process is expected here, and the return value reports it.
+                            $deletedEverything = @unlink($dirname . $file) && $deletedEverything;
                         }
                     }
                 }
 
-                if ($delete_self) {
-                    if (!rmdir($dirname)) {
-                        return false;
-                    }
+                if ($delete_self && !@rmdir($dirname)) {
+                    return false;
                 }
 
-                return true;
+                return $deletedEverything;
             }
         }
 
@@ -1068,8 +1069,9 @@ class ToolsCore
             $exclude_files = [$exclude_files];
         }
 
-        if (file_exists($file) && is_file($file) && array_search(basename($file), $exclude_files) === false) {
-            return unlink($file);
+        // WHY: silenced for the same reason as in deleteDirectory().
+        if (is_file($file) && array_search(basename($file), $exclude_files) === false) {
+            return @unlink($file);
         }
 
         return false;
