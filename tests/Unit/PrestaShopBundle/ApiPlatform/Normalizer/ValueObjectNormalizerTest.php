@@ -7,6 +7,7 @@
 namespace PrestaShopBundle\ApiPlatform\Normalizer;
 
 use DbMySQLi;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\ApiClient\Command\EditApiClientCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductId;
@@ -19,13 +20,12 @@ use Symfony\Component\Serializer\Mapping\Loader\AttributeLoader;
 class ValueObjectNormalizerTest extends TestCase
 {
     /**
-     * @dataProvider getSupportsNormalizationValues
-     *
      * @param mixed $data
      * @param bool $expectedSupport
      *
      * @return void
      */
+    #[DataProvider('getSupportsNormalizationValues')]
     public function testSupportsNormalization(mixed $data, bool $expectedSupport): void
     {
         $normalizer = new ValueObjectNormalizer(new ClassMetadataFactory(new AttributeLoader()));
@@ -42,14 +42,13 @@ class ValueObjectNormalizerTest extends TestCase
     }
 
     /**
-     * @dataProvider getNormalizationValues
-     *
      * @param mixed $data
      * @param mixed $expectedNormalization
      * @param array $context
      *
      * @return void
      */
+    #[DataProvider('getNormalizationValues')]
     public function testNormalize(mixed $data, mixed $expectedNormalization, array $context = []): void
     {
         $normalizer = new ValueObjectNormalizer(new ClassMetadataFactory(new AttributeLoader()));
@@ -69,13 +68,12 @@ class ValueObjectNormalizerTest extends TestCase
     }
 
     /**
-     * @dataProvider getSupportsDenormalizationValues
-     *
      * @param mixed $data
      * @param bool $expectedSupport
      *
      * @return void
      */
+    #[DataProvider('getSupportsDenormalizationValues')]
     public function testSupportsDenormalization(mixed $data, string $type, bool $expectedSupport): void
     {
         $normalizer = new ValueObjectNormalizer(new ClassMetadataFactory(new AttributeLoader()));
@@ -107,8 +105,6 @@ class ValueObjectNormalizerTest extends TestCase
     }
 
     /**
-     * @dataProvider getSupportsDenormalizeValues
-     *
      * @param mixed $data
      * @param string $type
      * @param mixed $expectedDenormalize
@@ -116,6 +112,7 @@ class ValueObjectNormalizerTest extends TestCase
      *
      * @return void
      */
+    #[DataProvider('getSupportsDenormalizeValues')]
     public function testDenormalize(mixed $data, string $type, mixed $expectedDenormalize, array $context = []): void
     {
         $normalizer = new ValueObjectNormalizer(new ClassMetadataFactory(new AttributeLoader()));

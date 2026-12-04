@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\IdentifiableObject\CommandBuilder\Product\Combination;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\FeatureValue\Command\RemoveAllFeatureValuesFromCombinationCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\FeatureValue\Command\SetCombinationFeatureValuesCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\FeatureValue\Exception\InvalidProductFeatureValuesFormatException;
@@ -17,11 +18,10 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Co
 class CombinationFeatureValuesCommandsBuilderTest extends AbstractCombinationCommandBuilderTestCase
 {
     /**
-     * @dataProvider getExpectedCommands
-     *
      * @param array $formData
      * @param array $expectedCommands
      */
+    #[DataProvider('getExpectedCommands')]
     public function testBuildCommand(array $formData, array $expectedCommands): void
     {
         $builder = new CombinationFeatureValuesCommandsBuilder();
@@ -189,11 +189,10 @@ class CombinationFeatureValuesCommandsBuilderTest extends AbstractCombinationCom
     }
 
     /**
-     * @dataProvider getInvalidCommands
-     *
      * @param array $formData
      * @param string $exceptionClass
      */
+    #[DataProvider('getInvalidCommands')]
     public function testInvalidBuildCommand(array $formData, string $exceptionClass): void
     {
         $this->expectException($exceptionClass);

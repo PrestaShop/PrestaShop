@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Core\Form\IdentifiableObject\DataProvider;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\ApiClient\Query\GetApiClientForEditing;
@@ -24,9 +25,7 @@ class ApiClientFormDataProviderTest extends TestCase
         $this->assertEquals(['lifetime' => 3600], $provider->getDefaultData());
     }
 
-    /**
-     * @dataProvider provideApiAccessData
-     */
+    #[DataProvider('provideApiAccessData')]
     public function testGetData(EditableApiClient $apiAccess, array $expectedData): void
     {
         $queryBusMock = $this->createMock(CommandBusInterface::class);

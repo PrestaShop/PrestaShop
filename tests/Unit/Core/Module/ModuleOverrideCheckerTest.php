@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Module;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Module\ModuleOverrideChecker;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -28,9 +29,7 @@ class ModuleOverrideCheckerTest extends TestCase
         $this->modulesTestsDir = dirname(__DIR__, 3) . '/Resources/modules_tests';
     }
 
-    /**
-     * @dataProvider provideTestData
-     */
+    #[DataProvider('provideTestData')]
     public function testHasOverrideConflict(string $moduleName, bool $expectedResult): void
     {
         $moduleOverrideChecker = $this->getModuleOverrideChecker();

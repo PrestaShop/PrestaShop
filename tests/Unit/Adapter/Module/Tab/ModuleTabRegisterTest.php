@@ -7,6 +7,7 @@
 namespace Tests\Unit\Adapter\Module\Tab;
 
 use Exception;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Module\Tab\ModuleTabRegister;
 use PrestaShopBundle\Entity\Repository\LangRepository;
@@ -177,9 +178,7 @@ class ModuleTabRegisterTest extends TestCase
         return $moduleRoutingLoader;
     }
 
-    /**
-     * @dataProvider providerTabs
-     */
+    #[DataProvider('providerTabs')]
     public function testWorkingTabsAreOk(string $moduleName, array $tabs): void
     {
         foreach ($tabs as $tab) {
@@ -192,9 +191,7 @@ class ModuleTabRegisterTest extends TestCase
         }
     }
 
-    /**
-     * @dataProvider providerTabs
-     */
+    #[DataProvider('providerTabs')]
     public function testNonWorkingTabsThrowException(string $moduleName, array $tabs): void
     {
         $filteredTabs = array_filter($tabs, function ($tab) {return array_key_exists('exception', $tab); });
@@ -216,9 +213,7 @@ class ModuleTabRegisterTest extends TestCase
         }
     }
 
-    /**
-     * @dataProvider providerTabs
-     */
+    #[DataProvider('providerTabs')]
     public function testTabsListToRegister(string $moduleName, array $data): void
     {
         $tabs = $this->invokeMethod($this->tabRegister, 'addUndeclaredTabs', [$moduleName, $data]);

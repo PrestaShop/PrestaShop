@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Adapter\SqlManager\QueryHandler;
 
 use Db;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Command\AddSqlRequestCommand;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Exception\SqlRequestConstraintException;
@@ -90,9 +91,7 @@ class GetSqlRequestExecutionResultHandlerTest extends KernelTestCase
         self::assertEquals('*******************', $sqlRequestExecutionResult->getRows()[0]['MyStrongPassword']);
     }
 
-    /**
-     * @dataProvider getSecretColumns
-     */
+    #[DataProvider('getSecretColumns')]
     public function testEveryKnownSecretColumnIsHidden(string $column, string $sql, string $selected): void
     {
         // hideSensitiveData() skips a null value, so the column has to hold something to be a test

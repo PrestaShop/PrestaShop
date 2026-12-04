@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Grid\Filter;
 
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Grid\Filter\FilterCollection;
 use PrestaShop\PrestaShop\Core\Grid\Filter\FilterInterface;
@@ -23,9 +24,7 @@ class FilterCollectionTest extends TestCase
         return $filters;
     }
 
-    /**
-     * @depends testFilterCollectionIsEmptyByDefault
-     */
+    #[Depends('testFilterCollectionIsEmptyByDefault')]
     public function testFilterCanBeAddedToCollection(FilterCollection $filters)
     {
         $filters->add($this->getFilterMock('first'));
@@ -37,9 +36,7 @@ class FilterCollectionTest extends TestCase
         return $filters;
     }
 
-    /**
-     * @depends testFilterCanBeAddedToCollection
-     */
+    #[Depends('testFilterCanBeAddedToCollection')]
     public function testFilterCanBeRemovedFromCollection(FilterCollection $filters)
     {
         $filters->remove('second');

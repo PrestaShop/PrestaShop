@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Classes;
 
 use Meta;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Meta\MetaDataProvider;
 use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\DefaultMetaPageNameChoiceProvider;
@@ -29,9 +30,7 @@ final class MetaTest extends TestCase
         DatabaseDump::restoreTables(['meta', 'meta_lang']);
     }
 
-    /**
-     * @dataProvider listingPageProvider
-     */
+    #[DataProvider('listingPageProvider')]
     public function testConfiguredPageIsExcludedUntilItsRecordIsDeleted(string $page, string $legacyPage): void
     {
         $provider = new MetaDataProvider();
@@ -46,9 +45,7 @@ final class MetaTest extends TestCase
         self::assertNotContains($legacyPage, $provider->getAvailablePages());
     }
 
-    /**
-     * @dataProvider listingPageProvider
-     */
+    #[DataProvider('listingPageProvider')]
     public function testLegacyPageNameRemainsEditable(string $page, string $legacyPage): void
     {
         $provider = new MetaDataProvider();

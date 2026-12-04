@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Improve\International;
 
+use PHPUnit\Framework\Attributes\Depends;
 use Symfony\Component\DomCrawler\Crawler;
 use Tests\Integration\Core\Form\IdentifiableObject\Handler\FormHandlerChecker;
 use Tests\Integration\PrestaShopBundle\Controller\FormGridControllerTestCase;
@@ -25,10 +26,9 @@ class CountryControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testIndex
-     *
      * @param int $initialEntityCount
      */
+    #[Depends('testIndex')]
     public function testCreate(int $initialEntityCount): int
     {
         $this->client->disableReboot();
@@ -71,10 +71,9 @@ class CountryControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testCreate
-     *
      * @param int $countryId
      */
+    #[Depends('testCreate')]
     public function testEdit(int $countryId): int
     {
         $this->client->disableReboot();
@@ -116,12 +115,11 @@ class CountryControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testEdit
-     *
      * @param int $countryId
      *
      * @return int
      */
+    #[Depends('testEdit')]
     public function testFilters(int $countryId): int
     {
         $gridFilters = [
@@ -146,10 +144,9 @@ class CountryControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testFilters
-     *
      * @param int $countryId
      */
+    #[Depends('testFilters')]
     public function testDelete(int $countryId): void
     {
         $this->client->disableReboot();

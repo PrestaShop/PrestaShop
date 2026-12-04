@@ -10,6 +10,7 @@ namespace Tests\Unit\Core\Form\IdentifiableObject\DataProvider;
 
 use DateTime;
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\DecimalNumber;
@@ -56,11 +57,10 @@ class CombinationFormDataProviderTest extends TestCase
     }
 
     /**
-     * @dataProvider getExpectedData
-     *
      * @param array $combinationData
      * @param array $expectedData
      */
+    #[DataProvider('getExpectedData')]
     public function testGetData(array $combinationData, array $expectedData): void
     {
         $queryBusMock = $this->createQueryBusMock($combinationData);

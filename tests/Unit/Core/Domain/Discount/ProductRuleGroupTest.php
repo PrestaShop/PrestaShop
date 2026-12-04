@@ -6,6 +6,7 @@
 
 namespace Core\Domain\Discount;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Discount\ProductRule;
 use PrestaShop\PrestaShop\Core\Domain\Discount\ProductRuleGroup;
@@ -14,9 +15,7 @@ use PrestaShop\PrestaShop\Core\Domain\Discount\ProductRuleType;
 
 class ProductRuleGroupTest extends TestCase
 {
-    /**
-     * @dataProvider getProductRuleGroupArrayData
-     */
+    #[DataProvider('getProductRuleGroupArrayData')]
     public function testFromArray(array $data, ProductRuleGroup $expectedProductRuleGroup): void
     {
         $this->assertEquals($expectedProductRuleGroup, ProductRuleGroup::fromArray($data));

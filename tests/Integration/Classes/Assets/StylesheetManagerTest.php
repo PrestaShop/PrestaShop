@@ -8,15 +8,14 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Classes\Assets;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use StylesheetManager;
 
 class StylesheetManagerTest extends TestCase
 {
-    /**
-     * @dataProvider providerIsAssets
-     */
+    #[DataProvider('providerIsAssets')]
     public function testIsAssets(string $id, bool $toBeFound, $expectedPath): void
     {
         $testsPath = '/tests/Resources/assets_manager/';

@@ -8,17 +8,17 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Adapter\SqlManager;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\SqlManager\SqlQueryValidator;
 
 class SqlQueryValidatorTest extends TestCase
 {
     /**
-     * @dataProvider dataProviderValidate
-     *
      * @param string $sql
      * @param array $errors
      */
+    #[DataProvider('dataProviderValidate')]
     public function testValidate(string $sql, array $errors): void
     {
         $validator = new SqlQueryValidator();

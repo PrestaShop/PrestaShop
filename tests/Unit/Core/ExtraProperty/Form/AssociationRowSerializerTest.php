@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Form;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Form\AssociationRowPresenter;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Form\AssociationRowSerializer;
@@ -28,11 +29,10 @@ class AssociationRowSerializerTest extends TestCase
     }
 
     /**
-     * @dataProvider formEntriesProvider
-     *
      * @param list<array<string, string|null>> $rows
      * @param list<string> $expected
      */
+    #[DataProvider('formEntriesProvider')]
     public function testFormEntries(array $rows, array $expected): void
     {
         $this->assertSame($expected, AssociationRowSerializer::formEntries($rows));
@@ -83,11 +83,10 @@ class AssociationRowSerializerTest extends TestCase
     }
 
     /**
-     * @dataProvider gridEntriesProvider
-     *
      * @param list<array<string, string|null>> $rows
      * @param list<string> $expected
      */
+    #[DataProvider('gridEntriesProvider')]
     public function testGridEntries(array $rows, array $expected): void
     {
         $this->assertSame($expected, AssociationRowSerializer::gridEntries($rows));
@@ -120,11 +119,10 @@ class AssociationRowSerializerTest extends TestCase
     }
 
     /**
-     * @dataProvider apiEntriesProvider
-     *
      * @param list<array<string, string|null>> $rows
      * @param list<string> $expected
      */
+    #[DataProvider('apiEntriesProvider')]
     public function testApiEntries(array $rows, array $expected): void
     {
         $this->assertSame($expected, AssociationRowSerializer::apiEntries($rows));
@@ -154,9 +152,8 @@ class AssociationRowSerializerTest extends TestCase
     /**
      * The presenter -> serializer round trip re-emits the stored entries byte for byte: this is
      * what keeps an untouched form submission from rewriting the definition.
-     *
-     * @dataProvider roundTripProvider
      */
+    #[DataProvider('roundTripProvider')]
     public function testPresenterRoundTrip(string $method, string $stored): void
     {
         $rows = AssociationRowPresenter::{str_replace('Entries', 'Rows', $method)}($stored);

@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Image\Parser;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Image\Parser\ImageTagSourceParser;
 
@@ -21,9 +22,7 @@ class ImageTagSourceParserTest extends TestCase
         $this->parser = new ImageTagSourceParser();
     }
 
-    /**
-     * @dataProvider getTestCases
-     */
+    #[DataProvider('getTestCases')]
     public function testItParsesSourceAsExpected($imageTag, $expectedSource)
     {
         $parsedSource = $this->parser->parse($imageTag);

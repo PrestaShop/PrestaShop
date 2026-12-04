@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Core\Exception;
 
 use Exception;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Employee\ValueObject\EmployeeId;
@@ -22,14 +23,13 @@ class ExceptionBuilderTest extends TestCase
     private const EXCEPTION_CODE = 51;
 
     /**
-     * @dataProvider getExceptionValues
-     *
      * @param Throwable $expectedException
      * @param string $exceptionClass
      * @param string $message
      * @param int $errorCode
      * @param int|null $objectModelId
      */
+    #[DataProvider('getExceptionValues')]
     public function testBuild(Throwable $expectedException, string $exceptionClass, string $message, int $errorCode = 0, ?Throwable $previousException = null, ?int $objectModelId = null): void
     {
         $builtException = ExceptionBuilder::buildException($exceptionClass, $message, $errorCode, $previousException, $objectModelId);

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Image;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Core\Image\Exception\ImageFormatConfigurationException;
@@ -18,13 +19,12 @@ class ImageFormatConfigurationTest extends TestCase
     /**
      * Checks if format list given from configuration will be properly processed
      *
-     * @dataProvider dataProviderGetGenerationFormats
-     *
      * @param string $confData
      * @param array $expectedResult
      *
      * @return void
      */
+    #[DataProvider('dataProviderGetGenerationFormats')]
     public function testGetGenerationFormats(string $confData, array $expectedResult): void
     {
         $configuration = $this->getMockBuilder(Configuration::class)
@@ -59,12 +59,11 @@ class ImageFormatConfigurationTest extends TestCase
     /**
      * Checks that wrong format throw right exception in setListOfGenerationFormats method
      *
-     * @dataProvider setListOfGenerationFormatsProvider
-     *
      * @param array $formatList
      *
      * @return void
      */
+    #[DataProvider('setListOfGenerationFormatsProvider')]
     public function testSetListOfGenerationFormats(array $formatList): void
     {
         $configuration = $this->getMockBuilder(Configuration::class)
@@ -79,14 +78,13 @@ class ImageFormatConfigurationTest extends TestCase
     /**
      * Checks if single provided format will be in the final list of formats returned.
      *
-     * @dataProvider isGenerationFormatSetProvider
-     *
      * @param string $input
      * @param string $confData
      * @param bool $expectedResult
      *
      * @return void
      */
+    #[DataProvider('isGenerationFormatSetProvider')]
     public function testIsGenerationFormatSet(string $input, string $confData, bool $expectedResult): void
     {
         $configuration = $this->getMockBuilder(Configuration::class)

@@ -12,6 +12,7 @@ use DateTime;
 use DateTimeImmutable;
 use Generator;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Constraint\LogicalOr;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\DecimalNumber;
@@ -122,11 +123,10 @@ class ProductFormDataProviderTest extends TestCase
     }
 
     /**
-     * @dataProvider getExpectedData
-     *
      * @param array $productData
      * @param array $expectedData
      */
+    #[DataProvider('getExpectedData')]
     public function testGetData(array $productData, array $expectedData)
     {
         $queryBusMock = $this->createQueryBusMock($productData);
@@ -164,9 +164,7 @@ class ProductFormDataProviderTest extends TestCase
         }
     }
 
-    /**
-     * @dataProvider getShopAssociations
-     */
+    #[DataProvider('getShopAssociations')]
     public function testHasMultipleShops(array $shopIds, bool $expected): void
     {
         $provider = $this->buildProvider($this->createQueryBusMock(['shop_ids' => $shopIds]));

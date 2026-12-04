@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Adapter\Tax;
 
 use Country;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Adapter\Tax\TaxComputer;
 use PrestaShop\PrestaShop\Core\Domain\Country\ValueObject\CountryId;
@@ -34,9 +35,7 @@ class TaxComputerTest extends KernelTestCase
         $this->taxComputer = $container->get(TaxComputer::class);
     }
 
-    /**
-     * @dataProvider getComputePriceData
-     */
+    #[DataProvider('getComputePriceData')]
     public function testComputePriceWithTaxes(float $taxRate, int $countryId, array $stateIds, string $priceWithoutTaxes, string $priceWithTaxes, int $behavior): void
     {
         $taxRuleGroupId = $this->addTaxRuleGroup($taxRate, $countryId, $stateIds, $behavior);
@@ -49,9 +48,7 @@ class TaxComputerTest extends KernelTestCase
         $this->assertEquals(new DecimalNumber($priceWithTaxes), $computedPrice);
     }
 
-    /**
-     * @dataProvider getComputePriceData
-     */
+    #[DataProvider('getComputePriceData')]
     public function testComputePriceWithoutTaxes(float $taxRate, int $countryId, array $stateIds, string $priceWithoutTaxes, string $priceWithTaxes, int $behavior): void
     {
         $taxRuleGroupId = $this->addTaxRuleGroup($taxRate, $countryId, $stateIds, $behavior);

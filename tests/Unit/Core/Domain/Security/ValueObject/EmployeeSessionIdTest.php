@@ -8,15 +8,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\Security\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Security\Exception\SessionException;
 use PrestaShop\PrestaShop\Core\Domain\Security\ValueObject\EmployeeSessionId;
 
 class EmployeeSessionIdTest extends TestCase
 {
-    /**
-     * @dataProvider createsSessionIdWithValidValuesData
-     */
+    #[DataProvider('createsSessionIdWithValidValuesData')]
     public function testItCreatesSessionIdWithValidValues($idValue)
     {
         $sessionId = new EmployeeSessionId($idValue);
@@ -32,9 +31,7 @@ class EmployeeSessionIdTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider exceptionThrownWithInvalidValuesData
-     */
+    #[DataProvider('exceptionThrownWithInvalidValuesData')]
     public function testItExceptionThrownWithInvalidValues($sessionId)
     {
         $this->expectException(SessionException::class);

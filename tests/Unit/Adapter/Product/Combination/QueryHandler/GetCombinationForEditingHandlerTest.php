@@ -10,6 +10,7 @@ namespace Tests\Unit\Adapter\Product\Combination\QueryHandler;
 
 use Combination;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Adapter\Attribute\Repository\AttributeRepository;
@@ -32,9 +33,7 @@ use StockAvailable;
 
 class GetCombinationForEditingHandlerTest extends TestCase
 {
-    /**
-     * @dataProvider provideShopConstraints
-     */
+    #[DataProvider('provideShopConstraints')]
     public function testPricesUseQueryShopConstraint(ShopConstraint $shopConstraint, bool $taxEnabled): void
     {
         $combination = $this->createMock(Combination::class);

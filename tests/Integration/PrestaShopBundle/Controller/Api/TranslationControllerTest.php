@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Api;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
 use Tests\Integration\Utility\LoginTrait;
 
@@ -22,20 +23,18 @@ class TranslationControllerTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider getBadLocales
-     *
      * @param array $params
      */
+    #[DataProvider('getBadLocales')]
     public function testItShouldReturnBadResponseWhenRequestingInvalidLocales(array $params): void
     {
         $this->assertBadRequest('api_translation_domain_catalog', $params);
     }
 
     /**
-     * @dataProvider getGoodLocales
-     *
      * @param array $params
      */
+    #[DataProvider('getGoodLocales')]
     public function testItShouldReturnOkResponseWhenRequestingValidLocales(array $params): void
     {
         $this->assertOkRequest('api_translation_domain_catalog', $params);
@@ -72,20 +71,18 @@ class TranslationControllerTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider getBadDomainsCatalog
-     *
      * @param array $params
      */
+    #[DataProvider('getBadDomainsCatalog')]
     public function testItShouldReturnBadResponseWhenRequestingDomainCatalog(array $params): void
     {
         $this->assertBadRequest('api_translation_domains_tree', $params);
     }
 
     /**
-     * @dataProvider getGoodDomainsCatalog
-     *
      * @param array $params
      */
+    #[DataProvider('getGoodDomainsCatalog')]
     public function testItShouldReturnOkResponseWhenRequestingDomainCatalog(array $params): void
     {
         $this->assertOkRequest('api_translation_domains_tree', $params);
@@ -147,9 +144,7 @@ class TranslationControllerTest extends ApiTestCase
         $this->assertErrorResponseOnTranslationEditionWithData();
     }
 
-    /**
-     * @dataProvider getGoodEditTranslations
-     */
+    #[DataProvider('getGoodEditTranslations')]
     public function testItShouldReturnValidResponseWhenRequestingTranslationsEdition(array $params): void
     {
         $this->assertOkResponseOnTranslationEdition($params);
@@ -191,9 +186,7 @@ class TranslationControllerTest extends ApiTestCase
         $this->assertErrorResponseOnTranslationResetWithData();
     }
 
-    /**
-     * @dataProvider getGoodResetTranslations
-     */
+    #[DataProvider('getGoodResetTranslations')]
     public function testItShouldReturnValidResponseWhenRequestingTranslationsReset(array $params): void
     {
         $this->assertOkResponseOnTranslationReset($params);

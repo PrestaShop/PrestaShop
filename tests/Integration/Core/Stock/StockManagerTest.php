@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Core\Stock;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PrestaShop\PrestaShop\Adapter\Product\PackItemsManager;
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
@@ -59,9 +60,7 @@ class StockManagerTest extends KernelTestCase
         ServiceLocator::setServiceContainerInstance($this->savedContainer);
     }
 
-    /**
-     * @dataProvider dataProviderUpdatePackQuantity
-     */
+    #[DataProvider('dataProviderUpdatePackQuantity')]
     public function testUpdatePackQuantity(
         int $default_stock_type,
         FakeProduct4759 $pack,
@@ -152,9 +151,7 @@ class StockManagerTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @dataProvider dataProviderUpdateProductQuantity
-     */
+    #[DataProvider('dataProviderUpdateProductQuantity')]
     public function testUpdateProductQuantity(
         int $default_stock_type,
         FakeProduct4759 $pack,
@@ -249,9 +246,7 @@ class StockManagerTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @dataProvider dataProviderUpdateQuantity
-     */
+    #[DataProvider('dataProviderUpdateQuantity')]
     public function testUpdateQuantity(
         int $default_stock_type,
         FakeProduct4759 $pack,

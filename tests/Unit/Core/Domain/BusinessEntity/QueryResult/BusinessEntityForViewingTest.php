@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\BusinessEntity\QueryResult;
 
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\AddressForViewing;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\BusinessEntityForViewing;
@@ -86,9 +87,7 @@ class BusinessEntityForViewingTest extends TestCase
         $this->assertNull($businessEntity->getLegalName());
     }
 
-    /**
-     * @dataProvider provideNamesAndInitials
-     */
+    #[DataProvider('provideNamesAndInitials')]
     public function testItDerivesUpToTwoUppercaseInitialsFromTheName(string $name, string $expected): void
     {
         $businessEntity = $this->buildBusinessEntity($name);

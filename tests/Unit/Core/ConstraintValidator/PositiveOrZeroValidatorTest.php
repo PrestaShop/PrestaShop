@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\ConstraintValidator;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\PositiveOrZero;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\PositiveOrZeroValidator;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
@@ -16,10 +17,9 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 class PositiveOrZeroValidatorTest extends ConstraintValidatorTestCase
 {
     /**
-     * @dataProvider getValidValues
-     *
      * @param string|float $value
      */
+    #[DataProvider('getValidValues')]
     public function testItSucceedsWhenValidValueIsGiven($value): void
     {
         $this->validator->validate($value, new PositiveOrZero());
@@ -43,10 +43,9 @@ class PositiveOrZeroValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidValues
-     *
      * @param string|float|bool|array $value
      */
+    #[DataProvider('getInvalidValues')]
     public function testItFailsWhenInvalidValueIsProvided($value)
     {
         $constraint = new PositiveOrZero();

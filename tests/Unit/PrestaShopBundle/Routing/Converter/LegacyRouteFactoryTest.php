@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\PrestaShopBundle\Routing\Converter;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagManager;
 use PrestaShopBundle\Routing\Converter\LegacyRoute;
@@ -15,9 +16,7 @@ use Symfony\Component\Routing\RouteCollection;
 
 class LegacyRouteFactoryTest extends TestCase
 {
-    /**
-     * @dataProvider getRouteDataProviderFeatureFlag
-     */
+    #[DataProvider('getRouteDataProviderFeatureFlag')]
     public function testRouteEnabledWithEnabledFeatureFlags(Route $route): void
     {
         $factory = new LegacyRouteFactory(
@@ -48,9 +47,7 @@ class LegacyRouteFactoryTest extends TestCase
         ])];
     }
 
-    /**
-     * @dataProvider getRoutes
-     */
+    #[DataProvider('getRoutes')]
     public function testRouteWithoutFeatureFlagShouldNeverCallRepository(
         Route $route
     ): void {

@@ -8,14 +8,13 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Classes\Controller;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ProductControllerCore;
 
 class ProductControllerTest extends TestCase
 {
-    /**
-     * @dataProvider productFeaturesProvider
-     */
+    #[DataProvider('productFeaturesProvider')]
     public function testItAddsProductFeaturesToStructuredData(array $features, array $expectedAdditionalProperties): void
     {
         // Add the supplied product features to an otherwise empty product schema

@@ -6,6 +6,7 @@
 
 namespace Tests\Integration\PrestaShopBundle\Translation\Extractor;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShopBundle\Translation\Extractor\LegacyModuleExtractor;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Translation\MessageCatalogueInterface;
@@ -39,9 +40,8 @@ class LegacyModuleExtractorTest extends KernelTestCase
     /**
      * @param string $locale
      * @param array $expected
-     *
-     * @dataProvider provideTestCases
      */
+    #[DataProvider('provideTestCases')]
     public function testExtractedCatalogueContainsTheExpectedWordings($locale, $expected)
     {
         self::bootKernel();

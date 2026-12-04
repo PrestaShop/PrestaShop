@@ -9,14 +9,13 @@ declare(strict_types=1);
 namespace Tests\Unit\Adapter\Debug;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Debug\DebugMode;
 
 class DebugModeTest extends TestCase
 {
-    /**
-     * @dataProvider provideValidConfigurations
-     */
+    #[DataProvider('provideValidConfigurations')]
     public function testCreateDebugModeFromConfiguration(array $configuration, string $expected): void
     {
         $this->assertSame($expected, (new DebugMode())->createDebugModeFromConfiguration($configuration));
@@ -42,9 +41,7 @@ class DebugModeTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideInvalidConfigurations
-     */
+    #[DataProvider('provideInvalidConfigurations')]
     public function testCreateDebugModeFromConfigurationRejectsUnexpectedCharacters(array $configuration): void
     {
         $this->expectException(InvalidArgumentException::class);
@@ -65,9 +62,7 @@ class DebugModeTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideValidDebugModeValues
-     */
+    #[DataProvider('provideValidDebugModeValues')]
     public function testIsValidDebugModeValue(string $value): void
     {
         $this->assertTrue(DebugMode::isValidDebugModeValue($value));
@@ -81,9 +76,7 @@ class DebugModeTest extends TestCase
         yield ["isset(\$_COOKIE['debug']) && \$_COOKIE['debug'] === 'A1B2'"];
     }
 
-    /**
-     * @dataProvider provideInvalidDebugModeValues
-     */
+    #[DataProvider('provideInvalidDebugModeValues')]
     public function testChangePsModeDevValueRejectsUnexpectedValue(string $value): void
     {
         $this->assertFalse(DebugMode::isValidDebugModeValue($value));

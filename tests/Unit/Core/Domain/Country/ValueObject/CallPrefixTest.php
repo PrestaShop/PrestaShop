@@ -8,15 +8,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\Country\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CountryConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Country\ValueObject\CallPrefix;
 
 class CallPrefixTest extends TestCase
 {
-    /**
-     * @dataProvider validCallPrefixProvider
-     */
+    #[DataProvider('validCallPrefixProvider')]
     public function testItAcceptsNonNegativeIntegers(int $callPrefix): void
     {
         $this->assertSame($callPrefix, (new CallPrefix($callPrefix))->getValue());
@@ -33,9 +32,7 @@ class CallPrefixTest extends TestCase
         yield 'three digits' => [262];
     }
 
-    /**
-     * @dataProvider invalidCallPrefixProvider
-     */
+    #[DataProvider('invalidCallPrefixProvider')]
     public function testItRejectsNegativeIntegers(int $callPrefix): void
     {
         $this->expectException(CountryConstraintException::class);

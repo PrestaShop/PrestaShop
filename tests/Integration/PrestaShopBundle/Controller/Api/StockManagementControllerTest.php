@@ -10,6 +10,7 @@ namespace Tests\Integration\PrestaShopBundle\Controller\Api;
 
 use Cache;
 use Doctrine\DBAL\Connection;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShopBundle\Api\QueryStockParamsCollection;
 use Tests\Resources\DatabaseDump;
 
@@ -75,11 +76,10 @@ class StockManagementControllerTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider getProductsStockParams
-     *
      * @param array $params
      * @param int $expectedTotalPages
      */
+    #[DataProvider('getProductsStockParams')]
     public function testItShouldReturnOkResponseWhenRequestingProductsStock(array $params, int $expectedTotalPages): void
     {
         $this->assertOkResponseOnList('api_stock_list_products', $params, $expectedTotalPages);
@@ -119,11 +119,10 @@ class StockManagementControllerTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider getProductsCombinationsParams
-     *
      * @param array $params
      * @param int $expectedTotalPages
      */
+    #[DataProvider('getProductsCombinationsParams')]
     public function testItShouldReturnOkResponseWhenRequestingProductsCombinationsStock(array $params, int $expectedTotalPages): void
     {
         $this->assertOkResponseOnList('api_stock_list_product_combinations', $params, $expectedTotalPages);
@@ -469,11 +468,10 @@ class StockManagementControllerTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider getMovementsStockParams
-     *
      * @param array $params
      * @param int $expectedTotalPages
      */
+    #[DataProvider('getMovementsStockParams')]
     public function itShouldReturnOkResponseWhenRequestingMovementsStock(array $params, int $expectedTotalPages): void
     {
         $this->assertOkResponseOnList('api_stock_list_movements', $params, $expectedTotalPages);

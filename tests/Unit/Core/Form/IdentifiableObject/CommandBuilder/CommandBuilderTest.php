@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\IdentifiableObject\CommandBuilder;
 
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\CommandBuilder;
@@ -22,12 +23,11 @@ class CommandBuilderTest extends TestCase
     private const SHOP_ID = 1;
 
     /**
-     * @dataProvider getSingleCommandParameters
-     *
      * @param CommandBuilderConfig $config
      * @param array $data
      * @param array $expectedCommands
      */
+    #[DataProvider('getSingleCommandParameters')]
     public function testBuildSingleCommand(
         CommandBuilderConfig $config,
         array $data,
@@ -236,12 +236,11 @@ class CommandBuilderTest extends TestCase
     }
 
     /**
-     * @dataProvider getMultiShopCommandsParameters
-     *
      * @param CommandBuilderConfig $config
      * @param array $data
      * @param array $expectedCommands
      */
+    #[DataProvider('getMultiShopCommandsParameters')]
     public function testBuildMultiShopCommands(
         CommandBuilderConfig $config,
         array $data,

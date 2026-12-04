@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Invoice;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PrestaShop\PrestaShop\Adapter\Invoice\InvoiceOptionsConfiguration;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
@@ -67,11 +68,10 @@ class InvoiceOptionsConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideInvalidConfiguration
-     *
      * @param string $exception
      * @param array $values
      */
+    #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {
         $invoiceOptionsConfiguration = new InvoiceOptionsConfiguration($this->mockConfiguration, $this->mockShopConfiguration, $this->mockMultistoreFeature, $this->invoiceModelChoiceProvider);
@@ -107,10 +107,9 @@ class InvoiceOptionsConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideValidConfiguration
-     *
      * @param array $values
      */
+    #[DataProvider('provideValidConfiguration')]
     public function testSuccessfulUpdate(array $values): void
     {
         $invoiceOptionsConfiguration = new InvoiceOptionsConfiguration($this->mockConfiguration, $this->mockShopConfiguration, $this->mockMultistoreFeature, $this->invoiceModelChoiceProvider);

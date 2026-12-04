@@ -7,6 +7,7 @@
 namespace Tests\Unit\Core\FeatureFlag\Layer;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Environment;
 use PrestaShop\PrestaShop\Core\FeatureFlag\Layer\DotEnvLayer;
@@ -85,9 +86,7 @@ class DotEnvLayerTest extends TestCase
         $this->assertFalse($layer->canBeUsed(self::FEATURE_FLAG_TEST));
     }
 
-    /**
-     * @dataProvider provideEnabledValues
-     */
+    #[DataProvider('provideEnabledValues')]
     public function testIsEnabled(string $enabledValue)
     {
         $this->setEnv($enabledValue);
@@ -95,9 +94,7 @@ class DotEnvLayerTest extends TestCase
         $this->assertTrue($layer->isEnabled(self::FEATURE_FLAG_TEST));
     }
 
-    /**
-     * @dataProvider provideDisabledValues
-     */
+    #[DataProvider('provideDisabledValues')]
     public function testIsDisabled(string $disabledValue)
     {
         $this->setEnv($disabledValue);
@@ -105,9 +102,7 @@ class DotEnvLayerTest extends TestCase
         $this->assertFalse($layer->isEnabled(self::FEATURE_FLAG_TEST));
     }
 
-    /**
-     * @dataProvider provideEnabledValues
-     */
+    #[DataProvider('provideEnabledValues')]
     public function testEnable(string $enabledValue)
     {
         file_put_contents(self::DOTENV_PATH, self::VAR_FEATURE_FLAG_TEST . "={$enabledValue}");
@@ -119,9 +114,7 @@ class DotEnvLayerTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider provideDisabledValues
-     */
+    #[DataProvider('provideDisabledValues')]
     public function testDisable(string $disabledValue)
     {
         $this->setEnv(true);

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Entity\Enum;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 
@@ -17,9 +18,7 @@ use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
  */
 class BusinessEntityStatusTest extends TestCase
 {
-    /**
-     * @dataProvider provideStatusesAndBadgeTypes
-     */
+    #[DataProvider('provideStatusesAndBadgeTypes')]
     public function testItMapsEveryStatusToItsBadgeType(BusinessEntityStatus $status, string $expected): void
     {
         $this->assertSame($expected, $status->badgeType());

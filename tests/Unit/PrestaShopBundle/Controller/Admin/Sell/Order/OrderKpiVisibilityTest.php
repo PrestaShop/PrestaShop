@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Controller\Admin\Sell\Order;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
@@ -30,9 +31,8 @@ class OrderKpiVisibilityTest extends TestCase
 {
     /**
      * @param class-string<OrderController|CartController> $controllerClass
-     *
-     * @dataProvider provideVisibility
      */
+    #[DataProvider('provideVisibility')]
     public function testListDoesNotBuildDisabledKpis(string $controllerClass, mixed $storedValue, bool $enabled): void
     {
         $controller = $this->getMockBuilder($controllerClass)->disableOriginalConstructor()->onlyMethods([

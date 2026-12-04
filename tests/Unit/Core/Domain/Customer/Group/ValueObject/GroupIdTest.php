@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\Customer\Group\ValueObject;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
@@ -15,10 +16,9 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 class GroupIdTest extends TestCase
 {
     /**
-     * @dataProvider getValidValues
-     *
      * @param int $value
      */
+    #[DataProvider('getValidValues')]
     public function testCreateWithPositiveValue(int $value): void
     {
         $groupId = new GroupId($value);
@@ -27,10 +27,9 @@ class GroupIdTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidValues
-     *
      * @param int $value
      */
+    #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenProvidingInvalidValue(int $value): void
     {
         $this->expectException(GroupConstraintException::class);

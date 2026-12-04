@@ -6,6 +6,7 @@
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Admin;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\Routing\Router;
 use Symfony\Component\Translation\Translator;
@@ -40,11 +41,10 @@ class PrestaShopAdminControllerTest extends SymfonyIntegrationTestCase
     }
 
     /**
-     * @dataProvider getDataProvider
-     *
      * @param string $pageName
      * @param string $route
      */
+    #[DataProvider('getDataProvider')]
     public function testPagesAreAvailable(string $pageName, string $route): void
     {
         $uri = $this->router->generate($route);
