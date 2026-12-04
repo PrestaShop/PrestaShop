@@ -2463,6 +2463,20 @@ class ProductCore extends ObjectModel
         foreach ($features as $tab) {
             // Delete product custom features
             if ($tab['custom']) {
+                // Several products can share one custom value: setWsProductFeatures() inserts whichever
+                // id_feature_value the webservice sends. This product's own feature_product rows are still
+                // present at this point, hence the id_product exclusion.
+                $usedByAnotherProduct = (bool) Db::getInstance()->getValue(
+                    'SELECT 1
+                    FROM `' . _DB_PREFIX_ . 'feature_product`
+                    WHERE `id_feature_value` = ' . (int) $tab['id_feature_value'] . '
+                    AND `id_product` != ' . (int) $this->id
+                );
+
+                if ($usedByAnotherProduct) {
+                    continue;
+                }
+
                 Db::getInstance()->execute('DELETE FROM `' . _DB_PREFIX_ . 'feature_value` WHERE `id_feature_value` = ' . (int) $tab['id_feature_value']);
                 Db::getInstance()->execute('DELETE FROM `' . _DB_PREFIX_ . 'feature_value_lang` WHERE `id_feature_value` = ' . (int) $tab['id_feature_value']);
             }
