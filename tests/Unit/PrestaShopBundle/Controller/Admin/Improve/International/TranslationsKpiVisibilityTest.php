@@ -59,7 +59,7 @@ class TranslationsKpiVisibilityTest extends TestCase
         $legacyContext->method('getAdminLink')->willReturn('/');
         $request = new Request();
         $request->attributes->set('_legacy_controller', 'AdminTranslations');
-        $controller->showSettingsAction($request, $handler, $handler, $handler, $handler, $legacyContext, $factory);
+        $controller->showSettingsAction($request, $handler, $handler, $handler, $handler, $handler, $legacyContext, $factory);
     }
 
     public static function provideVisibility(): iterable
