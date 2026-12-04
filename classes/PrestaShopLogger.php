@@ -162,14 +162,15 @@ class PrestaShopLoggerCore extends ObjectModel
         $log->id_shop = Shop::getContext() == Shop::CONTEXT_SHOP ? (int) $context->shop->getContextualShopId() : null;
         $log->id_shop_group = Shop::getContext() == Shop::CONTEXT_GROUP ? (int) $context->shop->getContextShopGroupID() : null;
 
-        if ($objectType != 'MailerMessage') {
-            PrestaShopLogger::sendByMail($log);
-        }
-
         if ($allowDuplicate || !$log->isPresent()) {
             $res = $log->add();
             if ($res) {
                 self::$is_present[$log->getHash()] = isset(self::$is_present[$log->getHash()]) ? self::$is_present[$log->getHash()] + 1 : 1;
+
+                // Only for a log actually written: a skipped duplicate must not send one alert per occurrence
+                if ($objectType != 'MailerMessage') {
+                    PrestaShopLogger::sendByMail($log);
+                }
 
                 return true;
             }
@@ -202,6 +203,8 @@ class PrestaShopLoggerCore extends ObjectModel
 
     public static function eraseAllLogs()
     {
+        self::$is_present = [];
+
         return Db::getInstance()->execute('TRUNCATE TABLE ' . _DB_PREFIX_ . 'log');
     }
 
@@ -212,19 +215,19 @@ class PrestaShopLoggerCore extends ObjectModel
      */
     protected function isPresent()
     {
-        if (!isset(self::$is_present[md5($this->message)])) {
+        if (!isset(self::$is_present[$this->getHash()])) {
             self::$is_present[$this->getHash()] = Db::getInstance()->getValue(
                 (new DbQuery())
                     ->select('COUNT(*)')
                     ->from('log', 'l')
                     ->where('message = "' . pSQL($this->message) . '"')
                     ->where('severity = ' . (int) $this->severity)
-                    ->where('error_code = ' . (int) $this->error_code)
-                    ->where('object_type = "' . pSQL($this->object_type) . '"')
-                    ->where('object_id = ' . (int) $this->object_id)
-                    ->where('id_shop = ' . (int) $this->id_shop)
-                    ->where('id_shop_group = ' . (int) $this->id_shop_group)
-                    ->where('id_lang = ' . (int) $this->id_lang)
+                    ->where('IFNULL(error_code, 0) = ' . (int) $this->error_code)
+                    ->where('IFNULL(object_type, "") = "' . pSQL($this->object_type) . '"')
+                    ->where('IFNULL(object_id, 0) = ' . (int) $this->object_id)
+                    ->where('IFNULL(id_shop, 0) = ' . (int) $this->id_shop)
+                    ->where('IFNULL(id_shop_group, 0) = ' . (int) $this->id_shop_group)
+                    ->where('IFNULL(id_lang, 0) = ' . (int) $this->id_lang)
                     ->where('in_all_shops = ' . (int) $this->in_all_shops)
             );
         }
