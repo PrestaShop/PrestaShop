@@ -296,6 +296,11 @@ class Theme implements AddonInterface
             if (!isset($entry['inline'])) {
                 $entry['inline'] = false;
             }
+            // theme.yml documents the singular "attribute" key,
+            // FrontController::registerJavascript() reads "attributes"
+            if (!isset($entry['attributes']) && isset($entry['attribute'])) {
+                $entry['attributes'] = $entry['attribute'];
+            }
             if (!isset($entry['attribute'])) {
                 $entry['attribute'] = false;
             }
