@@ -621,7 +621,8 @@ class HookCore extends ObjectModel
             ]);
 
             // Get hook id
-            $id_hook = Hook::getIdByName($hook_name, false);
+            // WHY: the readers of a registration resolve aliases, so it has to be attached to the canonical hook.
+            $id_hook = Hook::getIdByName($hook_name);
 
             // If hook does not exist, we create it
             if (!$id_hook) {
@@ -733,7 +734,8 @@ class HookCore extends ObjectModel
             }
         } else {
             // If we received hook name as a string, we try to find it's ID
-            $hook_id = Hook::getIdByName($hook_identifier, false);
+            // WHY: resolved as in registerHook(), so a registration made under an alias can be undone under it.
+            $hook_id = Hook::getIdByName($hook_identifier);
             $hook_name = $hook_identifier;
         }
 
