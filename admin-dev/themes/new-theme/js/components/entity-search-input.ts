@@ -13,6 +13,11 @@ import {escape} from 'lodash';
 
 const EntitySearchInputMap = ComponentsMap.entitySearchInput;
 
+/**
+ * jQuery data key under which a widget container carries its EntitySearchInput instance.
+ */
+export const ENTITY_SEARCH_INPUT_DATA_KEY = 'entitySearchInput';
+
 type RemoveFunction = (item: any) => void;
 type SelectFunction = ($node: JQuery, item: any) => void;
 type SuggestionFunction = (entity: any) => string;
@@ -81,6 +86,7 @@ export default class EntitySearchInput {
     this.$entitySearchInputContainer = $entitySearchInputContainer;
     this.options = <EntitySearchInputOptions>{};
     this.buildOptions(options);
+    this.$entitySearchInputContainer.data(ENTITY_SEARCH_INPUT_DATA_KEY, this);
 
     this.$entitySearchInput = $(this.options.searchInputSelector, this.$entitySearchInputContainer);
     this.$entitiesContainer = $(this.options.entitiesContainerSelector, this.$entitySearchInputContainer);
