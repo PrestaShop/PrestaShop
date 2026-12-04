@@ -235,6 +235,28 @@ class CombinationImagesShopScopeTest extends KernelTestCase
         );
     }
 
+    /**
+     * The webservice sets the option values before the images.
+     */
+    public function testWebserviceSettersKeepAnotherShopsSelection(): void
+    {
+        self::bootKernel();
+        $this->associateOneImagePerShop(self::getContainer()->get('prestashop.core.command_bus'));
+
+        $previousContext = LegacyShop::getContext();
+        LegacyShop::setContext(LegacyShop::CONTEXT_SHOP, 1);
+
+        try {
+            $combination = new Combination(self::COMBINATION_ID);
+            $combination->setWsProductOptionValues($combination->getWsProductOptionValues());
+            $combination->setWsImages([['id' => self::SHOP_1_IMAGE_ID]]);
+        } finally {
+            LegacyShop::setContext($previousContext, 1);
+        }
+
+        self::assertSame([self::SHOP_1_IMAGE_ID, self::SHOP_2_IMAGE_ID], $this->getAssociatedImageIds());
+    }
+
     public function testSavingAnImageTheShopDoesNotHoldTwice(): void
     {
         self::bootKernel();

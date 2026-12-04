@@ -82,7 +82,7 @@ class ProductImagesChoiceProviderTest extends TestCase
                 [],
                 'image42.jpg',
                 'thumbnail42.jpg',
-                []
+                [1, 2]
             ),
             new ProductImage(
                 51,
@@ -91,7 +91,16 @@ class ProductImagesChoiceProviderTest extends TestCase
                 [],
                 'image51.jpg',
                 'thumbnail51.jpg',
-                []
+                [1, 2]
+            ),
+            new ProductImage(
+                63,
+                false,
+                3,
+                [],
+                'image63.jpg',
+                'thumbnail63.jpg',
+                [3]
             ),
         ];
     }
