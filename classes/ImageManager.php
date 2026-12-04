@@ -43,6 +43,16 @@ class ImageManagerCore
      */
     protected const SVG_MIMETYPES = ['image/svg+xml', 'image/svg'];
 
+    private static ?array $decodedSource = null;
+
+    /**
+     * Frees the source image kept in memory to generate its next thumbnails.
+     */
+    public static function clearDecodedSource(): void
+    {
+        self::$decodedSource = null;
+    }
+
     /**
      * Generate a cached thumbnail for object lists (eg. carrier, order statuses...etc).
      *
@@ -113,6 +123,17 @@ class ImageManagerCore
         return _PS_TMP_IMG_ . $cacheImage . $cacheParam;
     }
 
+    private static function hasMemoryForThumbnail(int $width, int $height): bool
+    {
+        $memoryLimit = (int) Tools::getMemoryLimit();
+        if ($memoryLimit === -1) {
+            return true;
+        }
+
+        // A truecolor GD image takes 4 bytes per pixel
+        return $width * $height * 4 + 65536 + memory_get_usage() <= $memoryLimit - 1048576;
+    }
+
     /**
      * Check if memory limit is too long or not.
      *
@@ -122,6 +143,7 @@ class ImageManagerCore
      */
     public static function checkImageMemoryLimit($image)
     {
+        self::$decodedSource = null;
         $infos = @getimagesize($image);
 
         if (!is_array($infos) || !isset($infos['bits'])) {
@@ -233,7 +255,34 @@ class ImageManagerCore
             $imageFitment
         );
 
-        if (!ImageManager::checkImageMemoryLimit($sourceFile)) {
+        $nextX = (int) (($destinationWidth - $nextWidth) / 2);
+        $nextY = (int) (($destinationHeight - $nextHeight) / 2);
+        $sharedKey = [$nextWidth, $nextHeight, $nextX, $nextY, $destinationWidth, $destinationHeight, $quality];
+        $transparentCanvas = in_array($destinationFileType, ['png', 'webp', 'avif']);
+        $sharedThumbnail = null;
+
+        $sourceHash = hash_file('xxh128', $sourceFile);
+        if ($sourceHash === (self::$decodedSource[0] ?? null)) {
+            $previous = self::$decodedSource[2] ?? null;
+            // Formats of the same thumbnail size reuse the previous resampled pixels. Those were blended
+            // on the previous canvas background, so only an opaque source can switch background.
+            if ($previous !== null && $previous[0] === $sharedKey
+                && ($previous[2] === $transparentCanvas || $sourceFileType === IMAGETYPE_JPEG)) {
+                $sharedThumbnail = $previous[1];
+            }
+            // A thumbnail that cannot be reused is freed before the next one is allocated
+            unset($previous);
+            if ($sharedThumbnail === null) {
+                unset(self::$decodedSource[2]);
+            }
+            // Short on memory: give up the decoded source and resize as if nothing was kept
+            if (!self::hasMemoryForThumbnail($destinationWidth, $destinationHeight)) {
+                $sharedThumbnail = null;
+                self::$decodedSource = null;
+            }
+        }
+
+        if ($sourceHash !== (self::$decodedSource[0] ?? null) && !ImageManager::checkImageMemoryLimit($sourceFile)) {
             $error = self::ERROR_MEMORY_LIMIT;
 
             return false;
@@ -260,16 +309,34 @@ class ImageManagerCore
             imagefilledrectangle($destImage, 0, 0, $destinationWidth, $destinationHeight, $white);
         }
 
-        $srcImage = ImageManager::create($sourceFileType, $sourceFile);
-        if ($rotationToApply) {
-            /** @phpstan-ignore-next-line */
-            $srcImage = imagerotate($srcImage, $rotationToApply, 0);
+        if ($sourceHash !== (self::$decodedSource[0] ?? null)) {
+            self::$decodedSource = null;
+            $srcImage = ImageManager::create($sourceFileType, $sourceFile);
+            if ($srcImage && $rotationToApply) {
+                /** @phpstan-ignore-next-line */
+                $srcImage = imagerotate($srcImage, $rotationToApply, 0);
+            }
+            if (!$srcImage) {
+                return false;
+            }
+            self::$decodedSource = [$sourceHash, [$srcImage]];
         }
+        $srcImage = self::$decodedSource[1][0];
 
         if ($destinationWidth >= $sourceWidth && $destinationHeight >= $sourceHeight) {
-            imagecopyresized($destImage, $srcImage, (int) (($destinationWidth - $nextWidth) / 2), (int) (($destinationHeight - $nextHeight) / 2), 0, 0, $nextWidth, $nextHeight, $sourceWidth, $sourceHeight);
+            imagecopyresized($destImage, $srcImage, $nextX, $nextY, 0, 0, $nextWidth, $nextHeight, $sourceWidth, $sourceHeight);
         } else {
-            ImageManager::imagecopyresampled($destImage, $srcImage, (int) (($destinationWidth - $nextWidth) / 2), (int) (($destinationHeight - $nextHeight) / 2), 0, 0, $nextWidth, $nextHeight, $sourceWidth, $sourceHeight, $quality);
+            $shareable = imageistruecolor($destImage);
+
+            if ($shareable && $sharedThumbnail !== null) {
+                // Cropped fitments overflow the canvas, only its visible part holds resampled pixels
+                $visibleX = max(0, $nextX);
+                $visibleY = max(0, $nextY);
+                imagecopy($destImage, $sharedThumbnail, $visibleX, $visibleY, $visibleX, $visibleY, min($nextWidth, $destinationWidth - $visibleX), min($nextHeight, $destinationHeight - $visibleY));
+            } else {
+                ImageManager::imagecopyresampled($destImage, $srcImage, $nextX, $nextY, 0, 0, $nextWidth, $nextHeight, $sourceWidth, $sourceHeight, $quality);
+                self::$decodedSource[2] = $shareable ? [$sharedKey, $destImage, $transparentCanvas] : null;
+            }
         }
         $writeFile = ImageManager::write($destinationFileType, $destImage, $destinationFile);
         Hook::exec('actionOnImageResizeAfter', ['dst_file' => $destinationFile, 'file_type' => $destinationFileType]);
@@ -661,7 +728,7 @@ class ImageManagerCore
      * Generate and write image.
      *
      * @param string $type
-     * @param resource $resource
+     * @param GdImage $resource
      * @param string $filename
      *
      * @return bool
@@ -672,6 +739,7 @@ class ImageManagerCore
         static $psJpegQuality = null;
         static $psWebpQuality = null;
         static $psAvifQuality = null;
+        static $psAvifSpeed = null;
 
         if ($psPngQuality === null) {
             $psPngQuality = Configuration::get('PS_PNG_QUALITY');
@@ -689,32 +757,32 @@ class ImageManagerCore
             $psAvifQuality = Configuration::get('PS_AVIF_QUALITY');
         }
 
+        if ($psAvifSpeed === null) {
+            $psAvifSpeed = Configuration::get('PS_AVIF_SPEED');
+        }
+
         $success = false;
         switch ($type) {
             case 'gif':
-                // @phpstan-ignore-next-line
                 $success = imagegif($resource, $filename);
 
                 break;
 
             case 'png':
                 $quality = ($psPngQuality === false ? 7 : $psPngQuality);
-                // @phpstan-ignore-next-line
                 $success = imagepng($resource, $filename, (int) $quality);
 
                 break;
 
             case 'webp':
                 $quality = ($psWebpQuality === false ? 80 : $psWebpQuality);
-                // @phpstan-ignore-next-line
                 $success = imagewebp($resource, $filename, (int) $quality);
 
                 break;
 
             case 'avif':
                 $quality = ($psAvifQuality === false ? 80 : $psAvifQuality);
-                // @phpstan-ignore-next-line
-                $success = imageavif($resource, $filename, $quality);
+                $success = imageavif($resource, $filename, (int) $quality, $psAvifSpeed === false ? -1 : (int) $psAvifSpeed);
 
                 break;
 
@@ -722,9 +790,7 @@ class ImageManagerCore
             case 'jpeg':
             default:
                 $quality = ($psJpegQuality === false ? 90 : $psJpegQuality);
-                // @phpstan-ignore-next-line
                 imageinterlace($resource, true); // / make it PROGRESSIVE
-                // @phpstan-ignore-next-line
                 $success = imagejpeg($resource, $filename, (int) $quality);
 
                 break;
@@ -907,6 +973,7 @@ class ImageManagerCore
             return false;
         }
         unlink($orig_tmpfile);
+        ImageManager::clearDecodedSource();
 
         return true;
     }
