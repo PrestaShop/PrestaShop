@@ -99,12 +99,11 @@ class HookExecModuleErrorTest extends KernelTestCase
     {
         $this->setDebugMode(true);
 
-        try {
-            Hook::exec(self::HOOK_NAME);
-            self::fail('Hook::exec() should have thrown in debug mode.');
-        } catch (CoreException $exception) {
-            self::assertInstanceOf(TypeError::class, $exception->getPrevious());
-        }
+        // CoreException wraps the module error and keeps its message
+        $this->expectException(CoreException::class);
+        $this->expectExceptionMessage('Simulated module error');
+
+        Hook::exec(self::HOOK_NAME);
     }
 
     private function setDebugMode(bool $isDebug): void
