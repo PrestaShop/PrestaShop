@@ -447,7 +447,9 @@ class LanguageCore extends ObjectModel implements LanguageInterface
 
         // Theme files
         if (!$check || ((string) $iso_from) != 'en') {
-            $files_theme[$tPath_from . 'lang/' . (string) $iso_from . '.php'] = ($copy ? $tPath_to . 'lang/' . (string) $iso_to . '.php' : ++$number);
+            if (file_exists($tPath_from . 'lang/' . (string) $iso_from . '.php')) {
+                $files_theme[$tPath_from . 'lang/' . (string) $iso_from . '.php'] = ($copy ? $tPath_to . 'lang/' . (string) $iso_to . '.php' : ++$number);
+            }
 
             // Override for pdf files in the theme
             if (file_exists($pPath_from . 'lang/' . (string) $iso_from . '.php')) {
