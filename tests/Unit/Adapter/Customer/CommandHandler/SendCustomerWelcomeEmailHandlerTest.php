@@ -23,6 +23,7 @@ use PrestaShopException;
 class SendCustomerWelcomeEmailHandlerTest extends TestCase
 {
     private const CUSTOMER_ID = 42;
+    private const RESET_TOKEN = 'a-reset-token';
 
     public static function getFailures(): iterable
     {
@@ -34,7 +35,7 @@ class SendCustomerWelcomeEmailHandlerTest extends TestCase
     public function testItReportsTokenSaveFailure(?PrestaShopException $failure): void
     {
         $customer = $this->mockCustomer();
-        $customer->expects($this->once())->method('stampResetPasswordToken');
+        $customer->expects($this->once())->method('stampResetPasswordToken')->willReturn(self::RESET_TOKEN);
         $update = $customer->expects($this->once())->method('update');
         if (null === $failure) {
             $update->willReturn(false);
@@ -52,13 +53,14 @@ class SendCustomerWelcomeEmailHandlerTest extends TestCase
     public function testItReportsMailFailure(?PrestaShopException $failure): void
     {
         $customer = $this->mockCustomer();
+        $customer->expects($this->once())->method('stampResetPasswordToken')->willReturn(self::RESET_TOKEN);
         $customer->method('update')->willReturn(true);
 
         $mailer = $this->createMock(CustomerWelcomeMailer::class);
         $send = $mailer
             ->expects($this->once())
             ->method('send')
-            ->with($customer, CustomerAccountOrigin::BACK_OFFICE);
+            ->with($customer, CustomerAccountOrigin::BACK_OFFICE, self::RESET_TOKEN);
 
         if (null === $failure) {
             $send->willReturn(false);
@@ -76,7 +78,7 @@ class SendCustomerWelcomeEmailHandlerTest extends TestCase
         $customer->active = true;
         $customer->deleted = false;
         $customer->method('isGuest')->willReturn(false);
-        $customer->method('hasRecentResetPasswordToken')->willReturn(false);
+        $customer->method('hasRecentResetPasswordToken')->willReturn(true);
 
         return $customer;
     }
