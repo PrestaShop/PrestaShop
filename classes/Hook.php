@@ -51,6 +51,9 @@ class HookCore extends ObjectModel
 
     protected static $disabledHookModules = [];
 
+    /** @var array<string, bool> Module errors already logged during this request */
+    private static array $loggedModuleErrors = [];
+
     /**
      * @see ObjectModel::$definition
      */
@@ -1245,22 +1248,28 @@ class HookCore extends ObjectModel
     }
 
     /**
-     * Without debug mode a failing module must not break the page, but the error is kept in the shop logs
-     * (one entry per distinct error, PrestaShopLogger skips duplicates).
+     * Without debug mode a failing module must not break the page, but the error is kept in the shop logs,
+     * once per request: a hook can be called many times (e.g. once per product of a bulk action).
      */
     private static function logModuleError(Module $module, string $hookName, Throwable $error): void
     {
+        $message = sprintf(
+            'Hook %s of module %s failed: %s: %s in %s:%d',
+            $hookName,
+            $module->name,
+            get_class($error),
+            $error->getMessage(),
+            $error->getFile(),
+            $error->getLine()
+        );
+        if (isset(self::$loggedModuleErrors[$message])) {
+            return;
+        }
+        self::$loggedModuleErrors[$message] = true;
+
         try {
             PrestaShopLogger::addLog(
-                sprintf(
-                    'Hook %s of module %s failed: %s: %s in %s:%d',
-                    $hookName,
-                    $module->name,
-                    get_class($error),
-                    $error->getMessage(),
-                    $error->getFile(),
-                    $error->getLine()
-                ),
+                $message,
                 PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR,
                 null,
                 'Module',

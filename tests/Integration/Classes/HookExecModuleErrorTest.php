@@ -11,6 +11,7 @@ namespace Tests\Integration\Classes;
 use Cache;
 use Db;
 use Hook;
+use HookCore;
 use Module;
 use PrestaShop\PrestaShop\Adapter\Environment;
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
@@ -54,6 +55,8 @@ class HookExecModuleErrorTest extends KernelTestCase
     {
         parent::setUp();
         PrestaShopLogger::eraseAllLogs();
+        // Each test runs as a new request
+        (new ReflectionProperty(HookCore::class, 'loggedModuleErrors'))->setValue(null, []);
         $this->initialServiceContainer = ServiceLocator::getContainer();
 
         $moduleInstances = new ReflectionProperty(Module::class, '_INSTANCE');
@@ -68,7 +71,7 @@ class HookExecModuleErrorTest extends KernelTestCase
         parent::tearDown();
     }
 
-    public function testModuleErrorDoesNotBreakTheHookAndIsLoggedOnceWithoutDebug(): void
+    public function testModuleErrorDoesNotBreakTheHookAndIsLoggedOncePerRequestWithoutDebug(): void
     {
         $this->setDebugMode(false);
 
