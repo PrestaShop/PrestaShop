@@ -6,7 +6,7 @@ How the bootstrap decides to install, how to get back to a clean shop, and how t
 
 ## The install gate: `app/config/parameters.php`
 
-`.docker/docker_run_git.sh:118` decides everything from one file test:
+The `app/config/parameters.php` test of `.docker/docker_run_git.sh` decides everything from one file:
 
 ```sh
 if [ ! -f ./app/config/parameters.php ]; then
@@ -56,7 +56,7 @@ Whoever runs this against a checkout that is not their own, a setup script or an
 
 To keep the volume instead, set `PS_ERASE_DB=1` and remove `parameters.php`: the bootstrap drops and recreates the database itself.
 
-`docker compose down` without `-v` removes the containers but keeps the named volume, so the shop database survives. That is the right choice when freeing resources rather than resetting. It still costs the test dumps: `DatabaseDump` writes them to `sys_get_temp_dir()` inside the container (`tests/Resources/DatabaseDump.php:101`), which is neither a volume nor a bind mount, so removing the container takes them and the next integration or Behat run needs `composer create-test-db` again.
+`docker compose down` without `-v` removes the containers but keeps the named volume, so the shop database survives. That is the right choice when freeing resources rather than resetting. It still costs the test dumps: `DatabaseDump` writes them to `sys_get_temp_dir()` inside the container (the constructor of `tests/Resources/DatabaseDump.php`), which is neither a volume nor a bind mount, so removing the container takes them and the next integration or Behat run needs `composer create-test-db` again.
 
 ### Full rebuild
 
@@ -82,13 +82,13 @@ Whoever runs this against a checkout that is not their own, a setup script or an
 
 **Keep `docker-compose.override.yml` out of the `git clean`.** It is gitignored, so `-x` takes it, and `USER_ID`, `GROUP_ID`, the port mapping, `INSTALL_XDEBUG` and `DISABLE_MAKE` go with it. `USER_ID` and `GROUP_ID` are build args consumed by `groupmod` and `usermod` (`Dockerfile:12-13` and `:21-22`), so the `build` on the next line then bakes the default uid into the image and every file the container writes comes back owned by the wrong user. `.env.local` is gitignored too. `.env` is tracked, so it survives.
 
-`--no-cache` only reaches what the image holds: the base PHP image, the uid and gid remap, xdebug, the timezone. **Node is not in the image**, nvm installs it at container start (`docker_run_git.sh:41-49`), so no image rebuild ever fixes a node or an asset problem. A plain `docker compose build` already picks up changed build args on its own; `--no-cache` is for refreshing the base image and the `apt` layer.
+`--no-cache` only reaches what the image holds: the base PHP image, the uid and gid remap, xdebug, the timezone. **Node is not in the image**, nvm installs it at container start (the `Install node` step of `docker_run_git.sh`), so no image rebuild ever fixes a node or an asset problem. A plain `docker compose build` already picks up changed build args on its own; `--no-cache` is for refreshing the base image and the `apt` layer.
 
 The cost is in the first line, not the third: `git clean -x` takes `vendor/`, `node_modules/` and every built asset, so the next start redoes `composer install` and builds all five assets from scratch. Read what `git clean -x` costs, further down, before reaching for this.
 
 ## The asset build gate
 
-`.docker/docker_run_git.sh:77-81` runs `tools/assets/build.sh` on **every container start**, unless `DISABLE_MAKE=1`. It does not rebuild everything each time: exactly like the install gate, it decides from one output file per theme (`build.sh:69-96`).
+The `Build assets` step of `.docker/docker_run_git.sh` runs `tools/assets/build.sh` on **every container start**, unless `DISABLE_MAKE=1`. It does not rebuild everything each time: exactly like the install gate, it decides from one output file per theme (`should_build_asset()` in `build.sh`).
 
 | Asset | Build directory | Output file the gate tests |
 |-------|-----------------|----------------------------|
@@ -121,7 +121,7 @@ docker compose exec -u www-data prestashop-git \
 
 While iterating on a page, `npm run dev` in the same directory watches the sources and rebuilds on save.
 
-`tools/assets/build.sh admin-new-theme --force` reaches the same result through the bootstrap, but its `build()` runs `rm -rf node_modules` then `npm ci` first (`build.sh:49-61`), so it costs minutes where `npm run build` costs seconds. Keep `--force` for the case it is meant for: the dependencies themselves changed, which shows up as `package-lock.json` moving in the diff.
+`tools/assets/build.sh admin-new-theme --force` reaches the same result through the bootstrap, but its `build()` runs `rm -rf node_modules` then `npm ci` first (the `build` function of `build.sh`), so it costs minutes where `npm run build` costs seconds. Keep `--force` for the case it is meant for: the dependencies themselves changed, which shows up as `package-lock.json` moving in the diff.
 
 ### Interrupted builds leave a `buildLock`
 
@@ -140,7 +140,7 @@ rm -f admin-dev/themes/default/buildLock \
 
 ### Skipping the build entirely
 
-`DISABLE_MAKE=1` skips the node install, `composer install` and the asset build in one go (`docker_run_git.sh:37`). Restarts become near instant once everything is built, at the cost of never picking up a dependency change on its own. Set it in `docker-compose.override.yml`, which is gitignored.
+`DISABLE_MAKE=1` skips the node install, `composer install` and the asset build in one go (the `DISABLE_MAKE` block of `docker_run_git.sh`). Restarts become near instant once everything is built, at the cost of never picking up a dependency change on its own. Set it in `docker-compose.override.yml`, which is gitignored.
 
 ## Working on several branches from one clone
 
@@ -148,7 +148,7 @@ Reviewing a pull request against `9.2.x` and then one against `develop` does not
 
 | Part | On a container restart | Why |
 |------|------------------------|-----|
-| `vendor/` | follows the branch | `composer install` runs on every start (`docker_run_git.sh:73`), unconditionally |
+| `vendor/` | follows the branch | `composer install` runs on every start (the `Running composer` step of `docker_run_git.sh`), unless `DISABLE_MAKE=1` |
 | The image | usually nothing to do | check it rather than assume it: `git diff <other-branch> -- docker-compose.yml .docker/` |
 | Assets | stale | the gate above tests the output file, never the sources |
 | `var/cache/` | stale | the compiled container still points at the other branch's services |
@@ -175,7 +175,7 @@ Rebuild the assets on top when the diff touches them, which `git diff --stat <pr
 
 The schema is only ever created by the branch's own `install-dev/data/db_structure.sql`. The core repository carries no upgrade scripts, those live in the autoupgrade module, so a database installed from one branch and used on another is simply missing whatever the other branch added since.
 
-Nothing stops you, and that is the problem. `PS_VERSION_DB` is written once by the installer (`Install.php:457`) and never read at runtime, so no version check refuses to boot. A feature flag with no row in `ps_feature_flag` reads as disabled rather than raising (`FeatureFlagRepository::isEnabled`). The shop comes up, and a page is quietly absent or a column quietly missing: the same silent failure as everything else in this file.
+Nothing stops you, and that is the problem. `PS_VERSION_DB` is written once by the installer (`Install::installDefaultData()`) and never read at runtime, so no version check refuses to boot. A feature flag with no row in `ps_feature_flag` reads as disabled rather than raising (`FeatureFlagRepository::isEnabled`). The shop comes up, and a page is quietly absent or a column quietly missing: the same silent failure as everything else in this file.
 
 Reinstalling on each switch removes the question instead of leaving you to track how far two branches have drifted. The price is shop state. The installer puts the demo fixtures back, but anything set up by hand is gone, including enabled feature flags:
 
@@ -212,7 +212,7 @@ The message is accurate: it means the composer script, not the file it starts wi
 | `composer restore-test-db` | Restore the test database from the dump |
 | `composer check-test-db` | Verify the dump exists before running a suite |
 
-Dumps are written to `sys_get_temp_dir()` (`DatabaseDump.php:101` and `:287`), which is the **container's** `/tmp`, not a volume. They are lost whenever the container is recreated, while the database itself survives in the volume. After recreating containers, re-run `composer create-test-db`.
+Dumps are written to `sys_get_temp_dir()` (the constructor and `getTableDumpPath()` of `DatabaseDump`), which is the **container's** `/tmp`, not a volume. They are lost whenever the container is recreated, while the database itself survives in the volume. After recreating containers, re-run `composer create-test-db`.
 
 Dumps also carry the database name and `Version::VERSION` in their filename, so they do not carry across a version bump.
 
@@ -225,7 +225,7 @@ tests/Resources/modules/ps_emailsubscription/mails/fr/*
 tests/Resources/modules/translationtest/translations/fr.php
 ```
 
-`tests/bin/create-test-db.php:48` redefines `_PS_MODULE_DIR_` to `tests/Resources/modules/`, and the install removes the languages it does not keep. `Language::delete()` (`classes/Language.php:628-652`) then walks `_PS_MODULE_DIR_` and deletes each module's `mails/<iso>` directory and per-language translation files, hitting the committed fixtures.
+`tests/bin/create-test-db.php` redefines `_PS_MODULE_DIR_` to `tests/Resources/modules/`, and the install removes the languages it does not keep. `Language::delete()` (`classes/Language.php`) then walks `_PS_MODULE_DIR_` and deletes each module's `mails/<iso>` directory and per-language translation files, hitting the committed fixtures.
 
 These are tracked files, so `git clean` does not restore them:
 
@@ -268,9 +268,10 @@ rm -rf var/cache/*  # clears the Symfony caches only
 
 `var/cache/`, `var/logs/`, `var/sessions/` and `var/modules/` each hold a **tracked `.gitkeep`**. The glob leaves it alone, since `*` matches no leading dot in bash or zsh, but `rm -rf var/cache/` without the glob takes the directory and the `.gitkeep` with it, and the deletion then shows up in `git status` and lands in the next diff.
 
-`var/sessions/` is not worth clearing anyway: `framework.session.handler_id` is null (`app/config/config.yml:60-61`), so sessions go to the PHP native save path inside the container and never to that directory.
+`var/sessions/` is not worth clearing anyway: `framework.session.handler_id` is null (`app/config/config.yml`), so sessions go to the PHP native save path inside the container and never to that directory.
 
 ## Related
 
 - [CONTAINERS.md](CONTAINERS.md) for the service container and kernel topology (unrelated to Docker containers, despite the name)
-- [Component/Behat/CONTEXT.md](Component/Behat/CONTEXT.md) and [Component/Playwright/CONTEXT.md](Component/Playwright/CONTEXT.md) for the suites that depend on the test database
+- [Component/Behat/CONTEXT.md](Component/Behat/CONTEXT.md) for the suite that depends on the test database, with the PHPUnit integration tests
+- [Component/Playwright/CONTEXT.md](Component/Playwright/CONTEXT.md) for the UI suites, which run against the shop database, not the test database
