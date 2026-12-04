@@ -8,7 +8,17 @@ services:
       - '@prestashop.adapter.legacy.configuration'
       - '@=service("prestashop.adapter.legacy.context").getContext().language.id'
 
-  PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository: ~
+  PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository:
+    arguments:
+      $connection: '@doctrine.dbal.default_connection'
+      $dbPrefix: '%database_prefix%'
+
+  PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\DefaultCustomerGroupsRepository:
+    public: false
+    autowire: true
+    arguments:
+      $connection: '@doctrine.dbal.default_connection'
+      $dbPrefix: '%database_prefix%'
 
   PrestaShop\PrestaShop\Adapter\Group\GroupDataProvider: ~
 
@@ -28,6 +38,11 @@ services:
     autowire: true
     autoconfigure: true
 
+  PrestaShop\PrestaShop\Adapter\Customer\Group\CommandHandler\BulkDeleteCustomerGroupsHandler:
+    public: false
+    autowire: true
+    autoconfigure: true
+
   PrestaShop\PrestaShop\Adapter\Customer\Group\CommandHandler\EditCustomerGroupHandler:
     public: false
     autowire: true
@@ -39,6 +54,11 @@ services:
     autoconfigure: true
 
   PrestaShop\PrestaShop\Adapter\Customer\Group\QueryHandler\GetCustomerGroupForEditingHandler:
+    public: false
+    autowire: true
+    autoconfigure: true
+
+  PrestaShop\PrestaShop\Adapter\Customer\Group\QueryHandler\GetDefaultCustomerGroupsHandler:
     public: false
     autowire: true
     autoconfigure: true

@@ -1,0 +1,193 @@
+<?php
+/**
+ * For the full copyright and license information, please view the
+ * docs/licenses/LICENSE.txt file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
+namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Configure\ShopParameters;
+
+use Configuration;
+use Db;
+use PrestaShop\Decimal\DecimalNumber;
+use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
+use PrestaShop\PrestaShop\Core\Multistore\MultistoreConfig;
+use Shop;
+use ShopGroup;
+use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Component\DomCrawler\Form;
+use Tests\Integration\Utility\LoginTrait;
+use Tests\Resources\Resetter\CustomerGroupResetter;
+use Tests\Resources\Resetter\ShopResetter;
+use Tests\TestCase\SymfonyIntegrationTestCase;
+
+class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
+{
+    use LoginTrait;
+
+    private const DEFAULT_LANGUAGE_ID = 1;
+    private const DEFAULT_SHOP_ID = 1;
+    private const DEFAULT_SHOP_GROUP_ID = 1;
+    private const DEFAULT_CATEGORY_ID = 2;
+    private const CUSTOMERS_GROUP_ID = 3;
+    private const SECOND_SHOP_NAME = 'Customer groups second shop';
+
+    private const FORM_NAME = 'customer-groups-default-groups';
+    private const SAVE_BUTTON = 'form-default-groups-options-save-button';
+
+    private static int $firstShopOnlyGroupId;
+    private static int $secondShopId;
+    private static int $wholesaleGroupId;
+
+    public static function setUpBeforeClass(): void
+    {
+        parent::setUpBeforeClass();
+        ShopResetter::resetShops();
+        CustomerGroupResetter::resetCustomerGroups();
+
+        Configuration::updateGlobalValue(MultistoreConfig::FEATURE_STATUS, 1);
+        $secondShop = new Shop();
+        $secondShop->name = self::SECOND_SHOP_NAME;
+        $secondShop->id_shop_group = (int) (new ShopGroup(self::DEFAULT_SHOP_GROUP_ID))->id;
+        $secondShop->id_category = self::DEFAULT_CATEGORY_ID;
+        $secondShop->save();
+        self::$secondShopId = (int) $secondShop->id;
+
+        /** @var CommandBusInterface $commandBus */
+        $commandBus = self::bootKernel()->getContainer()->get('prestashop.core.command_bus');
+        self::$wholesaleGroupId = self::addGroup($commandBus, 'Wholesale', [self::DEFAULT_SHOP_ID, self::$secondShopId]);
+        self::$firstShopOnlyGroupId = self::addGroup($commandBus, 'First shop only', [self::DEFAULT_SHOP_ID]);
+        self::ensureKernelShutdown();
+    }
+
+    public static function tearDownAfterClass(): void
+    {
+        parent::tearDownAfterClass();
+        CustomerGroupResetter::resetCustomerGroups();
+        ShopResetter::resetShops();
+    }
+
+    public function testDefaultGroupIsOverriddenThenInheritedAgainInShopContext(): void
+    {
+        $this->loginInSecondShopContext();
+
+        $form = $this->getDefaultGroupsForm();
+        $this->assertSame('PATCH', $form->get('_method')->getValue());
+        $this->assertTrue($form->has(self::FORM_NAME . '[multistore_customers_group]'));
+
+        $this->assertSaved($this->submitDefaultGroups($form, ['customers_group' => self::$wholesaleGroupId, 'multistore_customers_group' => '1']));
+        $this->assertSame(self::$wholesaleGroupId, $this->getShopCustomersGroup());
+        $this->assertSame(self::CUSTOMERS_GROUP_ID, (int) Configuration::getGlobalValue('PS_CUSTOMER_GROUP'));
+
+        // The browser does not submit a field whose override checkbox is unchecked, nor the checkbox itself
+        $this->assertSaved($this->submitDefaultGroups($this->getDefaultGroupsForm(), [], ['customers_group', 'multistore_customers_group']));
+        $this->assertNull($this->getShopCustomersGroup());
+    }
+
+    public function testGroupOfAnotherShopCannotBeTheShopDefaultGroup(): void
+    {
+        $this->loginInSecondShopContext();
+
+        $crawler = $this->submitDefaultGroups(
+            $this->getDefaultGroupsForm(),
+            ['customers_group' => self::$firstShopOnlyGroupId, 'multistore_customers_group' => '1']
+        );
+
+        $this->assertGreaterThan(0, $crawler->filter('.alert-danger .alert-text')->count());
+        $this->assertCount(0, $crawler->filter('.alert-success .alert-text'));
+        $this->assertNull($this->getShopCustomersGroup());
+    }
+
+    public function testDefaultGroupOfAnotherShopCannotBeDeletedFromTheGrid(): void
+    {
+        Configuration::updateValue('PS_CUSTOMER_GROUP', self::$wholesaleGroupId, false, self::DEFAULT_SHOP_GROUP_ID, self::$secondShopId);
+        try {
+            $this->client->disableReboot();
+            $this->loginUser($this->client, ShopConstraint::shop(self::DEFAULT_SHOP_ID));
+            $crawler = $this->client->request('GET', $this->client->getContainer()->get('router')->generate('admin_customer_groups_index'));
+            $this->assertResponseIsSuccessful();
+
+            $rows = $crawler->filter('#customer_groups_grid_table tbody tr')->reduce(
+                fn (Crawler $row): bool => (int) trim($row->filter('.column-id_group')->text('0')) === self::$wholesaleGroupId
+            );
+            $this->assertCount(1, $rows);
+            $this->assertCount(0, $rows->filter('.js-bulk-action-checkbox'), 'The default group of the second shop has a bulk checkbox in the first shop');
+            $this->assertStringNotContainsString(
+                $this->client->getContainer()->get('router')->generate('admin_customer_groups_delete', ['groupId' => self::$wholesaleGroupId]),
+                $rows->html(),
+                'The default group of the second shop has a delete action in the first shop'
+            );
+        } finally {
+            Db::getInstance()->delete('configuration', sprintf('name = "PS_CUSTOMER_GROUP" AND id_shop = %d', self::$secondShopId));
+            Configuration::resetStaticCache();
+        }
+    }
+
+    private static function addGroup(CommandBusInterface $commandBus, string $name, array $shopIds): int
+    {
+        /** @var GroupId $groupId */
+        $groupId = $commandBus->handle(new AddCustomerGroupCommand(
+            [self::DEFAULT_LANGUAGE_ID => $name],
+            new DecimalNumber('0'),
+            false,
+            true,
+            $shopIds
+        ));
+
+        return $groupId->getValue();
+    }
+
+    private function loginInSecondShopContext(): void
+    {
+        $this->client->disableReboot();
+        $this->loginUser($this->client, ShopConstraint::shop(self::$secondShopId));
+        Shop::resetStaticCache();
+        Shop::resetContext();
+    }
+
+    private function getDefaultGroupsForm(): Form
+    {
+        $crawler = $this->client->request('GET', $this->client->getContainer()->get('router')->generate('admin_customer_groups_index'));
+        $this->assertResponseIsSuccessful();
+
+        return $crawler->selectButton(self::SAVE_BUTTON)->form();
+    }
+
+    /**
+     * Sends what the browser sends once the JS enabled the overridden fields: the test client cannot run it.
+     */
+    private function submitDefaultGroups(Form $form, array $values, array $removedFields = []): Crawler
+    {
+        $data = $form->getPhpValues();
+        $data[self::FORM_NAME] = array_merge($data[self::FORM_NAME] ?? [], $values);
+        foreach ($removedFields as $removedField) {
+            unset($data[self::FORM_NAME][$removedField]);
+        }
+
+        // The form is rendered as POST with a _method override, which the browser request is routed as
+        $this->client->request($data['_method'], $form->getUri(), $data);
+
+        return $this->client->followRedirect();
+    }
+
+    private function assertSaved(Crawler $crawler): void
+    {
+        $this->assertCount(0, $crawler->filter('.alert-danger .alert-text'), $crawler->filter('.alert-danger')->text(''));
+        $this->assertCount(1, $crawler->filter('.alert-success .alert-text'));
+    }
+
+    private function getShopCustomersGroup(): ?int
+    {
+        $value = Db::getInstance()->getValue(sprintf(
+            'SELECT value FROM `%sconfiguration` WHERE name = "PS_CUSTOMER_GROUP" AND id_shop = %d',
+            _DB_PREFIX_,
+            self::$secondShopId
+        ));
+
+        return false === $value ? null : (int) $value;
+    }
+}

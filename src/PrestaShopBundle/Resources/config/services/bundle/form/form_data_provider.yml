@@ -17,6 +17,11 @@ services:
     arguments:
       - '@prestashop.adapter.country.country_options_configuration'
 
+  prestashop.admin.customer_groups.default_groups.form_data_provider:
+    class: 'PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\DefaultCustomerGroupsFormDataProvider'
+    arguments:
+      - '@PrestaShop\PrestaShop\Adapter\Customer\Group\DefaultCustomerGroupsConfiguration'
+
   prestashop.admin.order.invoices.by_date.data_provider:
     class: 'PrestaShopBundle\Form\Admin\Sell\Order\Invoices\InvoicesByDateDataProvider'
     arguments:
