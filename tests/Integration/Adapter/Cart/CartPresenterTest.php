@@ -63,7 +63,7 @@ class CartPresenterTest extends TestCase
         );
     }
 
-    public function providerProductAttributes(): iterable
+    public static function providerProductAttributes(): iterable
     {
         yield [
             'Taille : S- Couleur : Noir',

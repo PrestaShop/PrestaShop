@@ -66,7 +66,7 @@ class ProductCombinationFiltersBuilderTest extends TestCase
         $this->assertEquals(45, $filters['category_id']);
     }
 
-    public function getSupportsValues(): Generator
+    public static function getSupportsValues(): Generator
     {
         yield [
             ProductCombinationFilters::class,

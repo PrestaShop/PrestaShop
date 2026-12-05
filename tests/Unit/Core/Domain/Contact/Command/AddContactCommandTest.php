@@ -28,7 +28,7 @@ class AddContactCommandTest extends TestCase
         $command = new AddContactCommand($incorrectTitle, false);
     }
 
-    public function getIncorrectTitles(): array
+    public static function getIncorrectTitles(): array
     {
         return [
             [
@@ -68,7 +68,7 @@ class AddContactCommandTest extends TestCase
         $command->setShopAssociation($incorrectShopAssociation);
     }
 
-    public function getIncorrectShopAssociations(): array
+    public static function getIncorrectShopAssociations(): array
     {
         return [
             [

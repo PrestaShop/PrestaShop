@@ -28,7 +28,7 @@ class ImagePathFactoryTest extends TestCase
     /**
      * @return Generator
      */
-    public function getArgumentsForSmokeTest(): Generator
+    public static function getArgumentsForSmokeTest(): Generator
     {
         yield ['/img/p/'];
         yield ['/img/c'];
@@ -49,7 +49,7 @@ class ImagePathFactoryTest extends TestCase
         $this->assertEquals($expected, $imagePathFactory->getPath($entityId));
     }
 
-    public function getDataForBaseImagePathBuilding(): Generator
+    public static function getDataForBaseImagePathBuilding(): Generator
     {
         yield ['/img/p', 42, '/img/p/42.jpg'];
         yield ['/img/p', 51, '/img/p/51.jpg'];

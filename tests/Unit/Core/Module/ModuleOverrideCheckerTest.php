@@ -48,7 +48,7 @@ class ModuleOverrideCheckerTest extends TestCase
         return new ModuleOverrideChecker($translatorMock, $this->psOverrideDir);
     }
 
-    public function provideTestData(): array
+    public static function provideTestData(): array
     {
         return [
             [

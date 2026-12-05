@@ -66,7 +66,7 @@ class AttachmentFilePathTest extends TestCase
         $this->assertNotTrue($attachment->validateField('file', $fileName));
     }
 
-    public function getInvalidFileNames(): iterable
+    public static function getInvalidFileNames(): iterable
     {
         yield 'parent directory' => ['../var/file'];
         yield 'parent directory in the middle' => ['folder/../../var/file'];

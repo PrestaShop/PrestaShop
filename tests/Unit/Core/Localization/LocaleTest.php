@@ -124,7 +124,7 @@ class LocaleTest extends TestCase
      *               [...],
      *               ]
      */
-    public function provideValidNumbers()
+    public static function provideValidNumbers()
     {
         return [
             [123456.789, '123 456,789'],
@@ -169,7 +169,7 @@ class LocaleTest extends TestCase
      *               [...],
      *               ]
      */
-    public function provideValidPriceData()
+    public static function provideValidPriceData()
     {
         return [
             [123456.789, 'EUR', '123 456,79 €'],
@@ -196,7 +196,7 @@ class LocaleTest extends TestCase
         $this->cldrLocale->formatPrice($number, $currency);
     }
 
-    public function provideInvalidPriceData()
+    public static function provideInvalidPriceData()
     {
         return [
             'Invalid number' => ['foobar', 'EUR'],

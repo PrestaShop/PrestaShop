@@ -32,7 +32,7 @@ class TagIETFTest extends TestCase
         new TagIETF($invalidTagIETFValue);
     }
 
-    public function getValidTagIETFValues()
+    public static function getValidTagIETFValues()
     {
         yield ['fr'];
         yield ['lt-LT'];
@@ -41,7 +41,7 @@ class TagIETFTest extends TestCase
         yield ['EN-AU'];
     }
 
-    public function getInvalidTagIETFValues()
+    public static function getInvalidTagIETFValues()
     {
         yield ['enUS'];
         yield ['ENGB'];

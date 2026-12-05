@@ -24,7 +24,7 @@ class EmployeeSessionIdTest extends TestCase
         $this->assertEquals((int) $idValue, $sessionId->getValue());
     }
 
-    public function createsSessionIdWithValidValuesData()
+    public static function createsSessionIdWithValidValuesData()
     {
         return [
             [1],
@@ -41,7 +41,7 @@ class EmployeeSessionIdTest extends TestCase
         new EmployeeSessionId($sessionId);
     }
 
-    public function exceptionThrownWithInvalidValuesData()
+    public static function exceptionThrownWithInvalidValuesData()
     {
         return [
             [0],

@@ -37,7 +37,7 @@ class DefaultLanguageToFilledArrayDataTransformerTest extends TestCase
         $this->assertEquals($item, $result);
     }
 
-    public function getInvalidValuesForModification()
+    public static function getInvalidValuesForModification()
     {
         return [
             [

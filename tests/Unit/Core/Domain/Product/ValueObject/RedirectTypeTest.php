@@ -46,7 +46,7 @@ class RedirectTypeTest extends TestCase
     /**
      * @return Generator
      */
-    public function getValidDataForCreation(): Generator
+    public static function getValidDataForCreation(): Generator
     {
         yield ['404', false, false, true, false];
         yield ['410', false, false, false, true];
@@ -71,7 +71,7 @@ class RedirectTypeTest extends TestCase
         new RedirectType($type);
     }
 
-    public function getInvalidDataForCreation(): Generator
+    public static function getInvalidDataForCreation(): Generator
     {
         yield ['500'];
         yield ['303-category'];

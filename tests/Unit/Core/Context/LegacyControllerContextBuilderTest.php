@@ -71,7 +71,7 @@ class LegacyControllerContextBuilderTest extends TestCase
         $this->assertTrue($legacyController->ajax);
     }
 
-    public function getControllerValues(): iterable
+    public static function getControllerValues(): iterable
     {
         yield 'AdminCarts default generic behaviour for all controllers' => [
             'AdminCarts',

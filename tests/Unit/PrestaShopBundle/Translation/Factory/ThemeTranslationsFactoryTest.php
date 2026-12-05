@@ -70,7 +70,7 @@ class ThemeTranslationsFactoryTest extends TestCase
     /**
      * @return array
      */
-    public function getThemeAndLocale(): array
+    public static function getThemeAndLocale(): array
     {
         return [
             [

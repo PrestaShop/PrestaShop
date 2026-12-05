@@ -35,7 +35,7 @@ class RedirectTargetTest extends TestCase
     /**
      * @return Generator
      */
-    public function getValidDataForCreation(): Generator
+    public static function getValidDataForCreation(): Generator
     {
         yield [1, false];
         yield [0, true];
@@ -59,7 +59,7 @@ class RedirectTargetTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidDataForCreation(): Generator
+    public static function getInvalidDataForCreation(): Generator
     {
         yield [-1];
         yield [-500];

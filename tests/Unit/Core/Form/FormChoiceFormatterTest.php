@@ -28,7 +28,7 @@ class FormChoiceFormatterTest extends TestCase
         $this->assertEquals($expectedFormattedChoices, $returnedFormattedChoices);
     }
 
-    public function getFormOptionsToFormat(): iterable
+    public static function getFormOptionsToFormat(): iterable
     {
         yield 'manufacturer list with duplicates' => [
             [

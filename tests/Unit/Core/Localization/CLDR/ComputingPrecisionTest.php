@@ -33,7 +33,7 @@ class ComputingPrecisionTest extends TestCase
         $this->assertEquals($expected, $result);
     }
 
-    public function provider()
+    public static function provider()
     {
         return [
             [1, 1],

@@ -40,7 +40,7 @@ class CacheAdapterFactoryTest extends TestCase
         $this->assertTrue($this->cacheAdapterFactory->getCacheAdapter($driver) instanceof $expectedClass);
     }
 
-    public function getAdapterClassesForDriver(): array
+    public static function getAdapterClassesForDriver(): array
     {
         return [
             ['apcu', ApcuAdapter::class],

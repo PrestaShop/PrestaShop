@@ -29,7 +29,7 @@ class FeatureValueIdTest extends TestCase
         new FeatureValueId($featureValueId);
     }
 
-    public function getInvalidInput()
+    public static function getInvalidInput()
     {
         yield [
             0,
