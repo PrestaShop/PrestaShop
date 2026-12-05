@@ -261,7 +261,7 @@ class ModuleTabRegisterTest extends TestCase
         $this->assertEquals($expectedResult, $this->invokeMethod($this->tabRegister, 'getTabNames', [$names]));
     }
 
-    public function providerTabs(): iterable
+    public static function providerTabs(): iterable
     {
         yield [
             'gamification',

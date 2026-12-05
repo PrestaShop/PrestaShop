@@ -86,7 +86,7 @@ class ModuleRepositoryTest extends TestCase
         self::assertNotContains($moduleName, $this->moduleRepository->getNonNativeModules());
     }
 
-    public function dataProviderNativeModules(): iterable
+    public static function dataProviderNativeModules(): iterable
     {
         // Native modules
         yield ['blockwishlist', true];
@@ -99,7 +99,7 @@ class ModuleRepositoryTest extends TestCase
         yield ['', false];
     }
 
-    public function dataProviderOnlyNativeModules(): iterable
+    public static function dataProviderOnlyNativeModules(): iterable
     {
         yield ['blockwishlist'];
         yield ['ps_banner'];

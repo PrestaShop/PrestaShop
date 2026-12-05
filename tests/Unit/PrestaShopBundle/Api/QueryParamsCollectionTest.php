@@ -59,7 +59,7 @@ class QueryParamsCollectionTest extends TestCase
     /**
      * @return array
      */
-    public function getInvalidPaginationParams(): array
+    public static function getInvalidPaginationParams(): array
     {
         return [
             [
@@ -149,7 +149,7 @@ class QueryParamsCollectionTest extends TestCase
     /**
      * @return array
      */
-    public function getQueryParams()
+    public static function getQueryParams()
     {
         return [
             ['product', null, '1', [
@@ -224,7 +224,7 @@ class QueryParamsCollectionTest extends TestCase
     /**
      * @return array
      */
-    public function getFilterParams()
+    public static function getFilterParams()
     {
         $supplierFilterMessage = 'It should provide with a SQL condition clause on supplier';
         $categoryFilterMessage = 'It should provide with a SQL condition clause on category';

@@ -36,7 +36,7 @@ class MoneyTest extends TestCase
         $this->assertSame($taxIncluded, $money->isTaxIncluded());
     }
 
-    public function getValidDataForCreatingMoneyClass(): iterable
+    public static function getValidDataForCreatingMoneyClass(): iterable
     {
         yield ['100', 10, true];
         yield ['100.5', 5, false];

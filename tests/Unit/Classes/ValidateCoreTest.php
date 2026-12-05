@@ -130,7 +130,7 @@ class ValidateCoreTest extends TestCase
         $this->assertEquals($expected, Validate::isUrl($url));
     }
 
-    public function isUrlDataProvider(): iterable
+    public static function isUrlDataProvider(): iterable
     {
         yield 'test quick access link' => [
             true,
@@ -185,7 +185,7 @@ class ValidateCoreTest extends TestCase
         yield 'empty' => [false, ''];
     }
 
-    public function isIp2LongDataProvider()
+    public static function isIp2LongDataProvider()
     {
         return [
             [false, 'toto'],
@@ -193,7 +193,7 @@ class ValidateCoreTest extends TestCase
         ];
     }
 
-    public function isMd5DataProvider()
+    public static function isMd5DataProvider()
     {
         return [
             [1, md5('SomeRandomString')],
@@ -205,7 +205,7 @@ class ValidateCoreTest extends TestCase
         ];
     }
 
-    public function isSha1DataProvider()
+    public static function isSha1DataProvider()
     {
         return [
             [1, sha1('SomeRandomString')],
@@ -217,7 +217,7 @@ class ValidateCoreTest extends TestCase
         ];
     }
 
-    public function isNameDataProvider()
+    public static function isNameDataProvider()
     {
         return [
             [1, 'Mathieu'],
@@ -250,7 +250,7 @@ class ValidateCoreTest extends TestCase
         ];
     }
 
-    public function isCustomerNameDataProvider()
+    public static function isCustomerNameDataProvider()
     {
         return [
             [true, 'Mathieu'],
@@ -283,7 +283,7 @@ class ValidateCoreTest extends TestCase
         ];
     }
 
-    public function isEmailDataProvider()
+    public static function isEmailDataProvider()
     {
         return [
             [true, 'john.doe@prestashop.com'],
@@ -304,7 +304,7 @@ class ValidateCoreTest extends TestCase
         ];
     }
 
-    public function isBirthDateProvider()
+    public static function isBirthDateProvider()
     {
         return [
             [true, '1991-04-19'],
@@ -346,7 +346,7 @@ class ValidateCoreTest extends TestCase
         ];
     }
 
-    public function isDateOrNullProvider()
+    public static function isDateOrNullProvider()
     {
         return [
             [true, '1991-04-19'],
@@ -416,7 +416,7 @@ class ValidateCoreTest extends TestCase
         );
     }
 
-    public function isArrayWithIdsDataProvider(): array
+    public static function isArrayWithIdsDataProvider(): array
     {
         return [
             [false, 'This is not an array'],

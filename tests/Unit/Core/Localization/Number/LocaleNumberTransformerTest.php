@@ -50,7 +50,7 @@ class LocaleNumberTransformerTest extends TestCase
      *
      * @return array[]
      */
-    public function provideTransformerTest(): array
+    public static function provideTransformerTest(): array
     {
         return [
             ['ar_SA', 'en'],

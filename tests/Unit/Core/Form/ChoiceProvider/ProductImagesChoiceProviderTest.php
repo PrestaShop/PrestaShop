@@ -61,7 +61,7 @@ class ProductImagesChoiceProviderTest extends TestCase
         $this->assertEquals($expectedChoices, $imageChoices);
     }
 
-    public function getChoicesProvider(): array
+    public static function getChoicesProvider(): array
     {
         return [
             [42, 1, 2, ShopConstraint::shop(2)],

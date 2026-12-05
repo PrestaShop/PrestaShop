@@ -80,7 +80,7 @@ class ModuleTemplateLoaderTest extends TestCase
     /**
      * @return array
      */
-    public function getSourceContextsProvider(): array
+    public static function getSourceContextsProvider(): array
     {
         return [
             ['module1', '@ShopParameters/test.html.twig', 'Module 1 wins as Module 3 is loaded after.'],

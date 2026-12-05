@@ -37,7 +37,7 @@ class GetCombinationStockMovementsTest extends TestCase
         Assert::assertSame($limit, $query->getLimit());
     }
 
-    public function getValidValues(): Generator
+    public static function getValidValues(): Generator
     {
         yield 'nominal case' => [
             'combinationId' => 1,
@@ -73,7 +73,7 @@ class GetCombinationStockMovementsTest extends TestCase
         );
     }
 
-    public function getInvalidValues(): Generator
+    public static function getInvalidValues(): Generator
     {
         yield 'combinationId is zero' => [
             'exceptionClass' => CombinationConstraintException::class,

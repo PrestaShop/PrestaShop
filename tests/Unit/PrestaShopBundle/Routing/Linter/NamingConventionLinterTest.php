@@ -66,7 +66,7 @@ class NamingConventionLinterTest extends TestCase
         $this->namingConventionLinter->lint($routeName, $route);
     }
 
-    public function getRoutesThatFollowNamingConventions()
+    public static function getRoutesThatFollowNamingConventions()
     {
         yield [
             'admin_tests_index',
@@ -83,7 +83,7 @@ class NamingConventionLinterTest extends TestCase
         ];
     }
 
-    public function getRoutesThatDoNotFollowNamingConventions()
+    public static function getRoutesThatDoNotFollowNamingConventions()
     {
         yield [
             'admin_test_index',
@@ -100,7 +100,7 @@ class NamingConventionLinterTest extends TestCase
         ];
     }
 
-    public function getRoutesThatDoNotFollowSymfonyConventions(): iterable
+    public static function getRoutesThatDoNotFollowSymfonyConventions(): iterable
     {
         yield [
             'admin_tests_do_something',
@@ -110,7 +110,7 @@ class NamingConventionLinterTest extends TestCase
         ];
     }
 
-    public function getRoutesThatUseControllerNotFound(): iterable
+    public static function getRoutesThatUseControllerNotFound(): iterable
     {
         yield [
             'admin_tests_do_something',

@@ -69,7 +69,7 @@ class FeatureFlagManagerTest extends TestCase
         $featureFlagManager->disable($featureFlag->getName());
     }
 
-    public function provideLayersTestsData(): Generator
+    public static function provideLayersTestsData(): Generator
     {
         yield 'EnvLayer must be in used & feature flag is enabled' => [[
             'layers' => [

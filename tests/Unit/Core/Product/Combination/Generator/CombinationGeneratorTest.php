@@ -45,7 +45,7 @@ class CombinationGeneratorTest extends TestCase
     /**
      * @return Generator
      */
-    public function getValidData(): Generator
+    public static function getValidData(): Generator
     {
         yield [
             [

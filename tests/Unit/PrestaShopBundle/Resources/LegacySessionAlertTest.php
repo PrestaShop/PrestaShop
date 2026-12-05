@@ -35,7 +35,7 @@ class LegacySessionAlertTest extends TestCase
         $this->assertStringNotContainsString('&lt;a href', $html, sprintf('%s should not be escaped', $channel));
     }
 
-    public function getMessageChannels(): iterable
+    public static function getMessageChannels(): iterable
     {
         $message = 'Message - ' . self::LINK;
 

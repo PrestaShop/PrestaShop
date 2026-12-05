@@ -43,7 +43,7 @@ class AdminFilterTest extends TestCase
         $this->assertSame($expected, $setFilter['filter_column_name']);
     }
 
-    public function productFilterProviderByName(): array
+    public static function productFilterProviderByName(): array
     {
         return [
             'quote_in_name' => [['filter_column_name' => 't\'est'], 't\'est'],

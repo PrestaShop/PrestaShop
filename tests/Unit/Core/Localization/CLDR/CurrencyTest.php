@@ -163,7 +163,7 @@ class CurrencyTest extends TestCase
         );
     }
 
-    public function getEmptyDisplayNames(): iterable
+    public static function getEmptyDisplayNames(): iterable
     {
         yield 'empty array' => [[]];
         yield 'null values' => [null];

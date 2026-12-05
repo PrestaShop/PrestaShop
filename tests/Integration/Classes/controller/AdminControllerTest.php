@@ -127,7 +127,7 @@ class AdminControllerTest extends TestCase
      * @return array list of all legacy controllers (Back Office)
      *               If you have migrated a page on Symfony, please remove the related test
      */
-    public function getControllersClasses(): array
+    public static function getControllersClasses(): array
     {
         return [
             ['AdminCarriersController'],
