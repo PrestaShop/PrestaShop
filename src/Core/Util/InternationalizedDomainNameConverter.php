@@ -20,7 +20,7 @@ class InternationalizedDomainNameConverter
     public function emailToUtf8(string $email): string
     {
         $parts = explode('@', $email);
-        if (count($parts) !== 2) {
+        if (count($parts) !== 2 || $parts[1] === '') {
             return $email;
         }
 
