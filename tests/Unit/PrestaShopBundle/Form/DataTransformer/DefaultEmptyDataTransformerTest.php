@@ -69,7 +69,7 @@ class DefaultEmptyDataTransformerTest extends TestCase
         $this->assertTrue(0 === $reverseTransformedValue);
     }
 
-    public function getTransformValues()
+    public static function getTransformValues()
     {
         yield [0, null, 0];
         yield [1, null, 1];

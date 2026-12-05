@@ -33,7 +33,7 @@ class PasswordTest extends TestCase
         $this->assertEquals($passwordValue, $password->getValue());
     }
 
-    public function getTooShortOrTooLongPasswords()
+    public static function getTooShortOrTooLongPasswords()
     {
         yield [''];
         yield ['p'];
@@ -44,7 +44,7 @@ class PasswordTest extends TestCase
         yield ['very_long_and_super_secret_password_which_is_one_char_longer_than_allowed'];
     }
 
-    public function getValidPasswords()
+    public static function getValidPasswords()
     {
         yield ['short'];
         yield [12345];

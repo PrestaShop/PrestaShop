@@ -29,7 +29,7 @@ class SqlRequestIdTest extends TestCase
         new SqlRequestId($sqlRequestId);
     }
 
-    public function getInvalidValues(): iterable
+    public static function getInvalidValues(): iterable
     {
         return [
             [0],

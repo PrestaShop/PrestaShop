@@ -34,7 +34,7 @@ class GetSqlRequestSettingsHandlerTest extends TestCase
         $this->assertEquals($expectedValue, $sqlRequestSettings->getFileEncoding());
     }
 
-    public function getInvalidConfiguration(): array
+    public static function getInvalidConfiguration(): array
     {
         return [
             [

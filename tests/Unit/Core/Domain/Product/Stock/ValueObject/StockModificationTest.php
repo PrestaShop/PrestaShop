@@ -53,7 +53,7 @@ class StockModificationTest extends TestCase
         StockModification::buildDeltaQuantity($deltaQuantity);
     }
 
-    public function getValidDeltaQuantityValues(): iterable
+    public static function getValidDeltaQuantityValues(): iterable
     {
         yield [1];
         yield [10];
@@ -62,7 +62,7 @@ class StockModificationTest extends TestCase
         yield [-500];
     }
 
-    public function getValidFixedQuantityValues(): iterable
+    public static function getValidFixedQuantityValues(): iterable
     {
         yield [1];
         yield [10];
@@ -72,7 +72,7 @@ class StockModificationTest extends TestCase
         yield [0];
     }
 
-    public function getInvalidDeltaQuantityValues(): iterable
+    public static function getInvalidDeltaQuantityValues(): iterable
     {
         yield [0];
     }

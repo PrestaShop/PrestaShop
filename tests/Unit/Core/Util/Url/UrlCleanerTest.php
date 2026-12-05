@@ -26,7 +26,7 @@ class UrlCleanerTest extends TestCase
         $this->assertEquals($expectedUrl, $cleanUrl);
     }
 
-    public function getUrlsToClean(): iterable
+    public static function getUrlsToClean(): iterable
     {
         yield 'clean absolute url _token' => [
             'http://localhost/admin-dev/product/page?_token=sdfgsdfgsdfgsdfg',

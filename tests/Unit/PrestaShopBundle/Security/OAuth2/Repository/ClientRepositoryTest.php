@@ -70,7 +70,7 @@ class ClientRepositoryTest extends TestCase
         $this->assertSame($expected, $clientRepository->validateClient('myclientid', 'myclientsecret', 'client_credentials'));
     }
 
-    public function apiClientProvider(): iterable
+    public static function apiClientProvider(): iterable
     {
         yield 'enabled client' => [true, true];
         yield 'disabled client' => [false, false];
@@ -97,7 +97,7 @@ class ClientRepositoryTest extends TestCase
         );
     }
 
-    public function userDataProvider(): iterable
+    public static function userDataProvider(): iterable
     {
         yield ['myclientid', null, true, false];
         yield ['myclientid', 'myclientsecret', true, true];
@@ -105,7 +105,7 @@ class ClientRepositoryTest extends TestCase
         yield ['notexistingclientid', 'myclientsecret', false, false];
     }
 
-    public function grantTypeProvider(): iterable
+    public static function grantTypeProvider(): iterable
     {
         yield ['client_credentials', true];
         yield ['refresh_token', false];

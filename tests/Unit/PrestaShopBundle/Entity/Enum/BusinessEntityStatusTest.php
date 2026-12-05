@@ -25,7 +25,7 @@ class BusinessEntityStatusTest extends TestCase
         $this->assertSame($expected, $status->badgeType());
     }
 
-    public function provideStatusesAndBadgeTypes(): iterable
+    public static function provideStatusesAndBadgeTypes(): iterable
     {
         yield 'pending' => [BusinessEntityStatus::PENDING, 'info'];
         yield 'active' => [BusinessEntityStatus::ACTIVE, 'success'];

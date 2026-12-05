@@ -38,7 +38,7 @@ class UpcTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidValues(): Generator
+    public static function getInvalidValues(): Generator
     {
         yield ['1234567890013'];
         yield ['what'];

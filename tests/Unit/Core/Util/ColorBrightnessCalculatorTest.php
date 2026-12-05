@@ -29,7 +29,7 @@ class ColorBrightnessCalculatorTest extends TestCase
         $this->assertEquals($isBright, $this->colorBrightnessCalculator->isBright($hexColor));
     }
 
-    public function getColors()
+    public static function getColors()
     {
         yield ['#8B0000', false];
         yield ['#FFD700', true];

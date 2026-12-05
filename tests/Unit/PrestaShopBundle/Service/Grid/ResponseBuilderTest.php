@@ -72,7 +72,7 @@ class ResponseBuilderTest extends TestCase
         self::assertEquals($redirectParams, $query);
     }
 
-    public function dataProviderBuildSearchResponse(): array
+    public static function dataProviderBuildSearchResponse(): array
     {
         return [
             [

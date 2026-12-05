@@ -34,7 +34,7 @@ class CarrierReferenceIdTest extends TestCase
     /**
      * @return iterable
      */
-    public function getInvalidValues(): iterable
+    public static function getInvalidValues(): iterable
     {
         yield [0];
         yield [-5];

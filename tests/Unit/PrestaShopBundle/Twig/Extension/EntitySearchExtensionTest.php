@@ -29,7 +29,7 @@ class EntitySearchExtensionTest extends TestCase
         $this->assertEquals($expectedValue, $fieldValue);
     }
 
-    public function getEntityFieldData(): Generator
+    public static function getEntityFieldData(): Generator
     {
         $formView = new FormView();
         $formView->vars['value']['name'] = 'Test';

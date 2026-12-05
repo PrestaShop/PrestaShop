@@ -24,7 +24,7 @@ class ModifyAllShopsUtilTest extends TestCase
         self::assertSame($expectedResult, ModifyAllShopsUtil::prefixFieldPathWithAllShops($fieldPath, $prefix));
     }
 
-    public function getTestPrefixFieldPathData(): iterable
+    public static function getTestPrefixFieldPathData(): iterable
     {
         yield [
             '',

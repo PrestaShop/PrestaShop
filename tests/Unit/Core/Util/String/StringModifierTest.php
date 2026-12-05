@@ -106,7 +106,7 @@ class StringModifierTest extends TestCase
     /**
      * @return Generator
      */
-    public function getTooLongStringsForEndCutting(): Generator
+    public static function getTooLongStringsForEndCutting(): Generator
     {
         yield ['test', 3, 'tes'];
         yield ['testable', 7, 'testabl'];
@@ -116,7 +116,7 @@ class StringModifierTest extends TestCase
     /**
      * @return Generator
      */
-    public function getNotTooLongStringsForEndCutting(): Generator
+    public static function getNotTooLongStringsForEndCutting(): Generator
     {
         yield ['test', 4];
         yield ['testable', 20];
@@ -131,7 +131,7 @@ class StringModifierTest extends TestCase
         self::assertSame($expected, $this->stringModifier->htmlToText($input));
     }
 
-    public function htmlToTextProvider(): Generator
+    public static function htmlToTextProvider(): Generator
     {
         yield 'plain text' => [
             'Plain text',
@@ -177,7 +177,7 @@ class StringModifierTest extends TestCase
         self::assertSame($expected, $this->stringModifier->str2url($input, $allow_accented_chars));
     }
 
-    public function str2UrlProvider(): Generator
+    public static function str2UrlProvider(): Generator
     {
         yield ['!@#$%^&*()_+-={}[]|:;"<>,.?/', '-', false];
         yield ['Some !@#$%^&*()_+-={}[]|:;"<>,.?/ text', 'some-text', false];
@@ -198,7 +198,7 @@ class StringModifierTest extends TestCase
         self::assertSame($expected, $this->stringModifier->replaceAccentedChars($input));
     }
 
-    public function getTestReplaceAccentedCharactersData(): Generator
+    public static function getTestReplaceAccentedCharactersData(): Generator
     {
         yield 'empty string' => ['', ''];
         yield 'Test a variations' => ['aaâæaa', 'aaaaeaa'];

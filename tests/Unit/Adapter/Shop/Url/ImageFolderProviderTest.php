@@ -33,7 +33,7 @@ class ImageFolderProviderTest extends TestCase
         $this->assertEquals($expectedUrl, $generatedUrl);
     }
 
-    public function getTestData(): Generator
+    public static function getTestData(): Generator
     {
         yield ['http://superurl', 'img/p', 'http://superurl/img/p'];
         yield ['http://superurl/', 'img/p', 'http://superurl/img/p'];

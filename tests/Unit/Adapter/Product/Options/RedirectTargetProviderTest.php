@@ -49,7 +49,7 @@ class RedirectTargetProviderTest extends TestCase
         $this->assertEquals($expectedTarget, $redirectTarget);
     }
 
-    public function getRedirectTargetData(): Generator
+    public static function getRedirectTargetData(): Generator
     {
         $breadcrumb = 'Category > Path';
         $categoryImage = 'path/to/c/1.jpg';

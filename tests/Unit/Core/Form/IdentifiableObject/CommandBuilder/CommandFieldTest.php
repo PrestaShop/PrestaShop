@@ -35,7 +35,7 @@ class CommandFieldTest extends TestCase
         $this->assertSame($isMultiShopField, $field->isMultiShopField());
     }
 
-    public function getValidParameters(): iterable
+    public static function getValidParameters(): iterable
     {
         $dataFields = [
             new DataField('foo', DataField::TYPE_STRING),
@@ -67,7 +67,7 @@ class CommandFieldTest extends TestCase
         CommandField::createAsSingleShop($commandSetter, $dataFields);
     }
 
-    public function getInvalidParameters(): iterable
+    public static function getInvalidParameters(): iterable
     {
         yield 'no data fields' => [
             'setMyField',

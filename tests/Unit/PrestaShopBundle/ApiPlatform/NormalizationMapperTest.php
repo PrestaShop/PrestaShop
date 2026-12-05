@@ -21,7 +21,7 @@ class NormalizationMapperTest extends TestCase
         $this->assertEquals($expectedData, $normalizedData);
     }
 
-    public function getDataToMap(): iterable
+    public static function getDataToMap(): iterable
     {
         yield 'handle renaming of field names' => [
             [

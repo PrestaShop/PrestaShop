@@ -84,7 +84,7 @@ class SortOrderTest extends TestCase
     /**
      * dataProvider for test_serialization
      */
-    public function serialization_examples()
+    public static function serialization_examples()
     {
         return [
             [['entity' => 'product',

@@ -23,7 +23,7 @@ class FeatureIdTest extends TestCase
         $this->assertEquals($featureValueId, $vo->getValue());
     }
 
-    public function getValidInput(): iterable
+    public static function getValidInput(): iterable
     {
         yield [1000];
         yield [1];
@@ -39,7 +39,7 @@ class FeatureIdTest extends TestCase
         new FeatureId($featureValueId);
     }
 
-    public function getInvalidInput(): iterable
+    public static function getInvalidInput(): iterable
     {
         yield [0];
         yield [-1];
