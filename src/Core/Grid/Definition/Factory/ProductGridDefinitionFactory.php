@@ -39,6 +39,7 @@ use PrestaShop\PrestaShop\Core\Security\AccessCheckerInterface;
 use PrestaShop\PrestaShop\Core\Security\Permission;
 use PrestaShop\PrestaShop\Core\Shop\ShopConstraintContextInterface;
 use PrestaShopBundle\Form\Admin\Sell\Product\ProductSearchAndResetType;
+use PrestaShopBundle\Form\Admin\Sell\Product\ProductTypeChoiceType;
 use PrestaShopBundle\Form\Admin\Type\IntegerMinMaxFilterType;
 use PrestaShopBundle\Form\Admin\Type\NumberMinMaxFilterType;
 use PrestaShopBundle\Form\Admin\Type\ReorderPositionsButtonType;
@@ -185,6 +186,14 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                     ->setName($this->trans('Category', [], 'Admin.Catalog.Feature'))
                     ->setOptions([
                         'field' => 'category',
+                    ])
+            )
+            ->add(
+                (new DataColumn('product_type'))
+                    ->setName($this->trans('Type', [], 'Admin.Catalog.Feature'))
+                    ->setOptions([
+                        'field' => 'product_type_label',
+                        'sortable' => false,
                     ])
             )
             ->add(
@@ -560,6 +569,10 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                         ],
                     ])
                     ->setAssociatedColumn('category')
+            )
+            ->add(
+                (new Filter('product_type', ProductTypeChoiceType::class))
+                    ->setAssociatedColumn('product_type')
             )
             ->add(
                 (new Filter('final_price_tax_excluded', NumberMinMaxFilterType::class))
