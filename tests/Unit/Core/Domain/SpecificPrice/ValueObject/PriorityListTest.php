@@ -56,7 +56,7 @@ class PriorityListTest extends TestCase
     /**
      * @return Generator
      */
-    public function getValidPriorities(): Generator
+    public static function getValidPriorities(): Generator
     {
         yield [
             ['id_country', 'id_currency', 'id_group', 'id_shop'],
@@ -70,7 +70,7 @@ class PriorityListTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidPriorities(): Generator
+    public static function getInvalidPriorities(): Generator
     {
         yield [
             ['id_random', 'id_currency', 'id_group', 'id_shop'],
@@ -81,7 +81,7 @@ class PriorityListTest extends TestCase
     /**
      * @return Generator
      */
-    public function getDuplicatePriorities(): Generator
+    public static function getDuplicatePriorities(): Generator
     {
         yield [
             ['id_currency', 'id_currency', 'id_group', 'id_shop'],

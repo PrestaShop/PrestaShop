@@ -33,14 +33,14 @@ class ApeCodeTest extends TestCase
         new ApeCode($code);
     }
 
-    public function getValidApeCodes()
+    public static function getValidApeCodes()
     {
         yield [''];
         yield ['001A'];
         yield ['1039B'];
     }
 
-    public function getInvalidApeCodes()
+    public static function getInvalidApeCodes()
     {
         yield ['not_valid'];
         yield ['1236'];

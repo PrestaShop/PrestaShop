@@ -24,7 +24,7 @@ class EmployeeIdTest extends TestCase
         $this->assertEquals($employeId, $employeeId->getValue());
     }
 
-    public function getValidValues(): iterable
+    public static function getValidValues(): iterable
     {
         yield [0];
         yield [1];
@@ -39,7 +39,7 @@ class EmployeeIdTest extends TestCase
         new EmployeeId($employeId);
     }
 
-    public function getInvalidValues(): iterable
+    public static function getInvalidValues(): iterable
     {
         yield ['-1'];
         yield ['1.1'];

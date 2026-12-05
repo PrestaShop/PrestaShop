@@ -44,7 +44,7 @@ class ToolsTest extends TestCase
         $this->assertEquals($expected, Tools::sanitizeAdminUrl($url));
     }
 
-    public function getUrlsToSanitize(): iterable
+    public static function getUrlsToSanitize(): iterable
     {
         yield 'url starting with index.php' => [
             'index.php?controller=AdminModules',

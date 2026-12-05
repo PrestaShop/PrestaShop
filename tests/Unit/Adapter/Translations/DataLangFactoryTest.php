@@ -25,7 +25,7 @@ class DataLangFactoryTest extends TestCase
         $this->assertSame($expected, $factory->getClassNameFromTable($tableName));
     }
 
-    public function provideTableNames()
+    public static function provideTableNames()
     {
         return [
             ['ps_', 'ps_tab_lang', 'TabLang'],

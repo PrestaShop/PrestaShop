@@ -44,7 +44,7 @@ class RouteValidatorTest extends TestCase
         $this->assertEquals($expected, $result);
     }
 
-    public function routeValidationProvider()
+    public static function routeValidationProvider()
     {
         return [
             // Valid route

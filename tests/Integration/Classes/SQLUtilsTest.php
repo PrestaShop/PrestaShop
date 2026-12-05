@@ -22,7 +22,7 @@ class SQLUtilsTest extends TestCase
         $this->assertEquals($expected, $actual);
     }
 
-    public function providerSQLRetrieveFilter(): iterable
+    public static function providerSQLRetrieveFilter(): iterable
     {
         yield [
             ['name', 'a'],

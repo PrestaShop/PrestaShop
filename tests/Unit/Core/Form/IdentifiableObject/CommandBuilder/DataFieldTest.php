@@ -29,7 +29,7 @@ class DataFieldTest extends TestCase
         $this->assertFalse($dataField->hasDefaultValue());
     }
 
-    public function getValidParametersWithoutDefaultValue(): iterable
+    public static function getValidParametersWithoutDefaultValue(): iterable
     {
         yield 'array path' => [
             '[child][field]',
@@ -74,7 +74,7 @@ class DataFieldTest extends TestCase
         $this->assertSame($defaultValue, $dataField->getDefaultValue());
     }
 
-    public function getValidParametersWithDefaultValue(): iterable
+    public static function getValidParametersWithDefaultValue(): iterable
     {
         yield 'null default value' => [
             'field',
@@ -108,7 +108,7 @@ class DataFieldTest extends TestCase
         new DataField($path, $type);
     }
 
-    public function getInvalidParameters(): iterable
+    public static function getInvalidParameters(): iterable
     {
         yield 'empty path' => [
             '',

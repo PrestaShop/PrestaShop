@@ -29,7 +29,7 @@ class PatternTransformerTest extends TestCase
     /**
      * @return array[]
      */
-    public function getDataForTestTransform(): array
+    public static function getDataForTestTransform(): array
     {
         return [
             'fr' => [
@@ -127,7 +127,7 @@ class PatternTransformerTest extends TestCase
     /**
      * @return array[]
      */
-    public function getDataForTestGetTransformationType()
+    public static function getDataForTestGetTransformationType()
     {
         return [
             PatternTransformer::TYPE_LEFT_SYMBOL_WITH_SPACE => [

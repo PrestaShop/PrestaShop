@@ -40,7 +40,7 @@ class SetCombinationFeatureValuesCommandTest extends TestCase
         new SetCombinationFeatureValuesCommand($combinationId, $featureValues);
     }
 
-    public function getInvalidInput()
+    public static function getInvalidInput()
     {
         yield [
             42,
@@ -85,7 +85,7 @@ class SetCombinationFeatureValuesCommandTest extends TestCase
         ];
     }
 
-    public function getValidInput()
+    public static function getValidInput()
     {
         yield [
             42,

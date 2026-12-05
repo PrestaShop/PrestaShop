@@ -100,7 +100,7 @@ class ImageFormatConfigurationTest extends TestCase
     /**
      * @return array[]
      */
-    public function dataProviderGetGenerationFormats(): array
+    public static function dataProviderGetGenerationFormats(): array
     {
         return [
             ['jpg,png,webp', ['jpg', 'png', 'webp']],
@@ -112,7 +112,7 @@ class ImageFormatConfigurationTest extends TestCase
     /**
      * @return array[]
      */
-    public function setListOfGenerationFormatsProvider(): array
+    public static function setListOfGenerationFormatsProvider(): array
     {
         return [
             [['jpg', 'png', 'fake']],
@@ -123,7 +123,7 @@ class ImageFormatConfigurationTest extends TestCase
     /**
      * @return array[]
      */
-    public function isGenerationFormatSetProvider()
+    public static function isGenerationFormatSetProvider()
     {
         return [
             ['jpg', 'png,avif,webp', true], // JPG is always added as a base format

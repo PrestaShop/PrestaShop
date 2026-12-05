@@ -31,7 +31,7 @@ class ImageManagerTest extends TestCase
         );
     }
 
-    public function dataProviderIsCorrectImageFileExt(): array
+    public static function dataProviderIsCorrectImageFileExt(): array
     {
         return [
             ['name', null, false],
@@ -64,7 +64,7 @@ class ImageManagerTest extends TestCase
         );
     }
 
-    public function dataProviderGetMimeTypeByExtension(): array
+    public static function dataProviderGetMimeTypeByExtension(): array
     {
         return [
             ['file.gif', 'image/gif'],

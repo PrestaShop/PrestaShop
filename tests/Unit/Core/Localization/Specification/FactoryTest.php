@@ -52,7 +52,7 @@ class FactoryTest extends TestCase
         );
     }
 
-    public function getNumberData(): array
+    public static function getNumberData(): array
     {
         return [
             [
@@ -244,7 +244,7 @@ class FactoryTest extends TestCase
         self::assertEquals($specification->getMaxFractionDigits(), $maxFractionDigits);
     }
 
-    public function getPriceDataWithPrecisions(): array
+    public static function getPriceDataWithPrecisions(): array
     {
         // if maxFractionDigits < minFractionDigits, minFractionDigits = maxFractionDigits
         // see PrestaShop\PrestaShop\Core\Localization\Specification\Number

@@ -13,7 +13,7 @@ use PrestaShop\PrestaShop\Adapter\Database;
 
 class DatabaseTest extends TestCase
 {
-    public function providerEscape(): iterable
+    public static function providerEscape(): iterable
     {
         yield ['hello', 'hello'];
         yield ['\\\'inject', '\'inject'];

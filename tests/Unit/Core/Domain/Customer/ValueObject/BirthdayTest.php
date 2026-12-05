@@ -32,7 +32,7 @@ class BirthdayTest extends TestCase
         new Birthday($invalidBirthday);
     }
 
-    public function getInvalidBirthdays()
+    public static function getInvalidBirthdays()
     {
         yield ['2150-25-100'];
         yield [new stdClass()];
