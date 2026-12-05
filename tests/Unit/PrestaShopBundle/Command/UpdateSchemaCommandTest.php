@@ -273,7 +273,7 @@ class UpdateSchemaCommandTest extends TestCase
         ];
     }
 
-    public function getQueriesForClear(): array
+    public static function getQueriesForClear(): array
     {
         return [
             [

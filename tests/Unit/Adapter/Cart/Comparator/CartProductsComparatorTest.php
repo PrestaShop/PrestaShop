@@ -38,7 +38,7 @@ class CartProductsComparatorTest extends TestCase
         Assert::assertEquals($expectedModifiedProducts, $modifiedProducts);
     }
 
-    public function getExpectedModifiedProducts()
+    public static function getExpectedModifiedProducts()
     {
         yield [
             // Previous products

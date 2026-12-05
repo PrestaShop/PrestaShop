@@ -74,7 +74,7 @@ class ImageValidatorTest extends TestCase
         $this->imageValidator->assertIsValidImageType($filePath);
     }
 
-    public function getInvalidMaxUploadSizesForFile(): Generator
+    public static function getInvalidMaxUploadSizesForFile(): Generator
     {
         $logoPath = DummyFileUploader::getDummyFilesPath() . 'logo.jpg';
         $appIconPath = DummyFileUploader::getDummyFilesPath() . 'app_icon.png';
@@ -85,7 +85,7 @@ class ImageValidatorTest extends TestCase
         yield [$appIconPath, 100];
     }
 
-    public function getUnsupportedImageTypes(): Generator
+    public static function getUnsupportedImageTypes(): Generator
     {
         // mime type of logo.jpg is "image/jpeg" (not image/jpg) that is why logo.jpg should not be allowed in following case
         yield [DummyFileUploader::getDummyFilesPath() . 'logo.jpg', ['image/jpg', 'image/png', 'image/gif']];
@@ -93,7 +93,7 @@ class ImageValidatorTest extends TestCase
         yield [DummyFileUploader::getDummyFilesPath() . 'test_text_file.txt', null];
     }
 
-    public function getInvalidPathsToAFile(): Generator
+    public static function getInvalidPathsToAFile(): Generator
     {
         yield ['its/definately/notafile', __DIR__];
     }

@@ -33,7 +33,7 @@ class ExtraPropertyFormTypeMapTest extends TestCase
         $this->assertSame($expectedFormType, $formType);
     }
 
-    public function defaultTypeProvider(): iterable
+    public static function defaultTypeProvider(): iterable
     {
         yield 'int' => [ExtraPropertyType::INT, IntegerType::class];
         yield 'bool' => [ExtraPropertyType::BOOL, SwitchType::class];

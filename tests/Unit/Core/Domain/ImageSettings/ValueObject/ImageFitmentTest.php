@@ -27,7 +27,7 @@ class ImageFitmentTest extends TestCase
     /**
      * @return iterable<array{string}>
      */
-    public function getValidImageFitments(): iterable
+    public static function getValidImageFitments(): iterable
     {
         yield [ImageFitment::FIT];
         yield [ImageFitment::CROP];

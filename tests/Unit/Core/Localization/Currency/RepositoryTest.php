@@ -105,7 +105,7 @@ class RepositoryTest extends TestCase
      *
      * @return array
      */
-    public function provideValidCurrencyCodes()
+    public static function provideValidCurrencyCodes()
     {
         return [
             'French euro' => [

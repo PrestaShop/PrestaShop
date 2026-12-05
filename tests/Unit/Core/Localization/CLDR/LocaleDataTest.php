@@ -51,7 +51,7 @@ class LocaleDataTest extends TestCase
         $this->assertEquals($decimalPatternsExpected, $result->getDecimalPatterns());
     }
 
-    public function providerDecimalPatterns(): array
+    public static function providerDecimalPatterns(): array
     {
         return [
             [
@@ -109,7 +109,7 @@ class LocaleDataTest extends TestCase
         $this->assertEquals($decimalPatternsExpected, $result->getDecimalPatterns());
     }
 
-    public function providerPercentPatterns(): array
+    public static function providerPercentPatterns(): array
     {
         return [
             [

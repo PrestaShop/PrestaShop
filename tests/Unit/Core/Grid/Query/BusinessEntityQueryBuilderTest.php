@@ -140,7 +140,7 @@ class BusinessEntityQueryBuilderTest extends TestCase
         $this->assertSame('%' . $value . '%', $qb->getParameter($filterName));
     }
 
-    public function provideTextFilters(): iterable
+    public static function provideTextFilters(): iterable
     {
         yield 'name' => ['name', 'Acme', 'be.name LIKE :name'];
         yield 'legal_name' => ['legal_name', 'Acme Ltd', 'be.legal_name LIKE :legal_name'];
@@ -180,7 +180,7 @@ class BusinessEntityQueryBuilderTest extends TestCase
         }
     }
 
-    public function provideSortableColumns(): iterable
+    public static function provideSortableColumns(): iterable
     {
         yield 'id' => ['id_business_entity', 'be.id_business_entity'];
         yield 'name' => ['name', 'be.`name`'];
@@ -214,7 +214,7 @@ class BusinessEntityQueryBuilderTest extends TestCase
         $this->assertSame($expectedParameter, $qb->getParameter($filterName));
     }
 
-    public function providePercentFilters(): iterable
+    public static function providePercentFilters(): iterable
     {
         yield 'name with percent' => ['name', 'da%ta', '%da\%ta%'];
         yield 'legal_name with percent' => ['legal_name', 'da%ta', '%da\%ta%'];
@@ -271,7 +271,7 @@ class BusinessEntityQueryBuilderTest extends TestCase
         $this->assertEquals($expectedParameters, $qb->getParameters());
     }
 
-    public function dataProviderQueryBuilder(): iterable
+    public static function dataProviderQueryBuilder(): iterable
     {
         yield 'no filter in all shop context' => [
             [],

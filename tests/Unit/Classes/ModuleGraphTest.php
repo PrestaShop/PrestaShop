@@ -46,7 +46,7 @@ class ModuleGraphTest extends TestCase
         );
     }
 
-    public function getEscapeCellValues()
+    public static function getEscapeCellValues()
     {
         return [
             ['=CMD', '"\'=CMD"'],

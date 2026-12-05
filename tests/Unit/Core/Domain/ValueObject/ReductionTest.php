@@ -72,7 +72,7 @@ class ReductionTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidTypes(): Generator
+    public static function getInvalidTypes(): Generator
     {
         yield ['random'];
         yield ['NOK'];
@@ -84,7 +84,7 @@ class ReductionTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidAmounts(): Generator
+    public static function getInvalidAmounts(): Generator
     {
         yield ['-10'];
         yield ['-0.33'];
@@ -93,7 +93,7 @@ class ReductionTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidPercentages(): Generator
+    public static function getInvalidPercentages(): Generator
     {
         yield ['-10'];
         yield ['200'];
@@ -102,7 +102,7 @@ class ReductionTest extends TestCase
     /**
      * @return Generator
      */
-    public function getValidValuesForClassCreation(): Generator
+    public static function getValidValuesForClassCreation(): Generator
     {
         yield ['amount', '10'];
         yield ['amount', '0.33'];

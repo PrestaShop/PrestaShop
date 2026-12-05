@@ -26,7 +26,7 @@ class CurrencyIsoCodeTest extends TestCase
         $currencyIsoCode = new AlphaIsoCode($incorrectIsoCode);
     }
 
-    public function getIncorrectIsoCodes()
+    public static function getIncorrectIsoCodes()
     {
         return [
             [

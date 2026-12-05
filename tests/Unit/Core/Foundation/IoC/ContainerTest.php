@@ -157,7 +157,7 @@ class ContainerTest extends TestCase
     /**
      * data provider for test_container_can_bind_values_directly
      */
-    public function valuesToBind()
+    public static function valuesToBind()
     {
         return [
             [new Dummy()],

@@ -25,7 +25,7 @@ class SqlQueryValidatorTest extends TestCase
         self::assertEquals($errors, $validator->validate($sql));
     }
 
-    public function dataProviderValidate(): iterable
+    public static function dataProviderValidate(): iterable
     {
         // Valid queries
         yield [

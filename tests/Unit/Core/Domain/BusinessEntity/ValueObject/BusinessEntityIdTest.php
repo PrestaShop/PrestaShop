@@ -34,7 +34,7 @@ class BusinessEntityIdTest extends TestCase
     /**
      * @return array<int, array{int}>
      */
-    public function provideInvalidIds(): array
+    public static function provideInvalidIds(): array
     {
         return [
             [0],

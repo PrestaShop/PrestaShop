@@ -47,7 +47,7 @@ class ToolsPurifyHtml5Test extends TestCase
     /**
      * @return iterable<string, array{string, string}>
      */
-    public function provideHtml5Elements(): iterable
+    public static function provideHtml5Elements(): iterable
     {
         // Sectioning and grouping content.
         yield 'section' => ['section', '<section class="intro"><p>text</p></section>'];
@@ -97,7 +97,7 @@ class ToolsPurifyHtml5Test extends TestCase
     /**
      * @return iterable<string, array{string, string}>
      */
-    public function provideMarkupThatMustBeSanitized(): iterable
+    public static function provideMarkupThatMustBeSanitized(): iterable
     {
         yield 'onclick on a new sectioning element' => ['onclick', '<section onclick="alert(1)">text</section>'];
         yield 'onerror on a new sectioning element' => ['onerror', '<article onerror="alert(1)">text</article>'];

@@ -48,7 +48,7 @@ class JavascriptManagerTest extends TestCase
         }
     }
 
-    public function providerIsAssets(): iterable
+    public static function providerIsAssets(): iterable
     {
         yield ['corejs-ok-1', true, 'core.js'];
         yield ['corejs-fail-1', false, false];

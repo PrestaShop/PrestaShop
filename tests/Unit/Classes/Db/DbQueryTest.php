@@ -94,7 +94,7 @@ class DbQueryTest extends TestCase
         $this->assertSame(trim($dbQuery->build()), trim($expectedValue));
     }
 
-    public function providerType(): array
+    public static function providerType(): array
     {
         return [
             ['SELECT', 'SELECT'],
@@ -108,7 +108,7 @@ class DbQueryTest extends TestCase
         ];
     }
 
-    public function providerSelect(): array
+    public static function providerSelect(): array
     {
         return [
             ['FIELD1', [
@@ -122,7 +122,7 @@ class DbQueryTest extends TestCase
         ];
     }
 
-    public function providerFrom(): array
+    public static function providerFrom(): array
     {
         return [
             ['table_name', 'alias', [
@@ -134,7 +134,7 @@ class DbQueryTest extends TestCase
         ];
     }
 
-    public function providerFromWithDbQuery(): array
+    public static function providerFromWithDbQuery(): array
     {
         return [
             [

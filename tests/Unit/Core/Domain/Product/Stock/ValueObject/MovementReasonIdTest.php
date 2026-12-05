@@ -39,14 +39,14 @@ class MovementReasonIdTest extends TestCase
         new MovementReasonId($value);
     }
 
-    public function getValidValues(): Generator
+    public static function getValidValues(): Generator
     {
         yield [1];
         yield [10];
         yield [5000000001];
     }
 
-    public function getInvalidValues(): Generator
+    public static function getInvalidValues(): Generator
     {
         yield [0];
         yield [-1];

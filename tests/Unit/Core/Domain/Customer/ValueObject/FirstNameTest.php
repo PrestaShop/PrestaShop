@@ -43,7 +43,7 @@ class FirstNameTest extends TestCase
         $this->assertEquals($validFirstName, $firstName->getValue());
     }
 
-    public function getInvalidFirstNames()
+    public static function getInvalidFirstNames()
     {
         yield ['First123Name'];
         yield ['My !@# name'];
@@ -52,7 +52,7 @@ class FirstNameTest extends TestCase
         yield ['@My@first%name'];
     }
 
-    public function getValidFirstNames()
+    public static function getValidFirstNames()
     {
         yield ['Demo Demo'];
         yield ['MyNameIsPrettyLong'];

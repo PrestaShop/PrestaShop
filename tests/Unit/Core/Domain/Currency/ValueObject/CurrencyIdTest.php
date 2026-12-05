@@ -42,7 +42,7 @@ class CurrencyIdTest extends TestCase
     /**
      * @return Generator
      */
-    public function getValidValues(): Generator
+    public static function getValidValues(): Generator
     {
         yield [
             10,
@@ -56,7 +56,7 @@ class CurrencyIdTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidValues(): Generator
+    public static function getInvalidValues(): Generator
     {
         yield [
             0,

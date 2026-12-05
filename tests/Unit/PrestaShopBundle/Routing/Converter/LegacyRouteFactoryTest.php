@@ -40,7 +40,7 @@ class LegacyRouteFactoryTest extends TestCase
         self::assertContainsOnlyInstancesOf(LegacyRoute::class, $routes);
     }
 
-    public function getRouteDataProviderFeatureFlag(): iterable
+    public static function getRouteDataProviderFeatureFlag(): iterable
     {
         yield [new Route('/', [
             '_legacy_link' => 'AdminController',
@@ -70,7 +70,7 @@ class LegacyRouteFactoryTest extends TestCase
         self::assertContainsOnlyInstancesOf(LegacyRoute::class, $routes);
     }
 
-    public function getRoutes(): iterable
+    public static function getRoutes(): iterable
     {
         yield [new Route('/')];
         yield [new Route('/', [

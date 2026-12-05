@@ -65,7 +65,7 @@ class SpecificPriceFormDataProviderTest extends TestCase
         $this->assertSame($expectedData, $formData);
     }
 
-    public function getExpectedData(): Generator
+    public static function getExpectedData(): Generator
     {
         yield [
             new SpecificPriceForEditing(

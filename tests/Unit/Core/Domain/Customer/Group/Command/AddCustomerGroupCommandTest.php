@@ -54,7 +54,7 @@ class AddCustomerGroupCommandTest extends TestCase
     /**
      * @return Generator
      */
-    public function getValidValues(): Generator
+    public static function getValidValues(): Generator
     {
         yield [new DecimalNumber('-0.00')];
         yield [new DecimalNumber('-0')];
@@ -73,7 +73,7 @@ class AddCustomerGroupCommandTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidValues(): Generator
+    public static function getInvalidValues(): Generator
     {
         yield [new DecimalNumber('-0.001')];
         yield [new DecimalNumber('-0.01')];

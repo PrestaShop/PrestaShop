@@ -39,7 +39,7 @@ class PasswordGeneratorTest extends TestCase
         $this->passwordGenerator->generatePassword($length);
     }
 
-    public function getInvalidLengthProvider(): iterable
+    public static function getInvalidLengthProvider(): iterable
     {
         yield '0' => [0];
         yield '-10' => [-10];
@@ -58,7 +58,7 @@ class PasswordGeneratorTest extends TestCase
         self::assertSame($this->passwordGenerator->generatePassword($length, $flag), $expected);
     }
 
-    public function getTestData(): iterable
+    public static function getTestData(): iterable
     {
         yield '16-random' => [16, PasswordGenerator::PASSWORDGEN_FLAG_RANDOM, 'cmFuZG9tYnl0ZXNy'];
         yield '8-random' => [8, PasswordGenerator::PASSWORDGEN_FLAG_RANDOM, 'cmFuZG9t'];
