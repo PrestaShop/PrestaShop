@@ -11,9 +11,11 @@ use PrestaShop\PrestaShop\Core\Addon\Theme\ThemeRepository;
 use PrestaShop\PrestaShop\Core\Translation\Exception\UnexpectedTranslationTypeException;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Extractor\ExtraPropertyTranslationExtractor;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Extractor\LegacyModuleExtractorInterface;
+use PrestaShop\PrestaShop\Core\Translation\Storage\Extractor\MailThemeExtractor;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Extractor\ThemeExtractor;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Loader\DatabaseTranslationLoader;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\AbstractCoreProviderDefinition;
+use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\CoreDomainProviderDefinition;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\FrontofficeProviderDefinition;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\ModuleProviderDefinition;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\ModulesProviderDefinition;
@@ -64,6 +66,11 @@ class CatalogueProviderFactory
     private $extraPropertyTranslationExtractor;
 
     /**
+     * Optional to preserve direct construction by existing callers.
+     */
+    private ?MailThemeExtractor $mailThemeExtractor;
+
+    /**
      * @var ThemeExtractor
      */
     private $themeExtractor;
@@ -99,6 +106,7 @@ class CatalogueProviderFactory
      * @param string $modulesDirectory
      * @param string $translationsDirectory
      * @param ExtraPropertyTranslationExtractor $extraPropertyTranslationExtractor
+     * @param MailThemeExtractor|null $mailThemeExtractor
      */
     public function __construct(
         DatabaseTranslationLoader $databaseTranslationLoader,
@@ -110,7 +118,8 @@ class CatalogueProviderFactory
         string $themesDirectory,
         string $modulesDirectory,
         string $translationsDirectory,
-        ExtraPropertyTranslationExtractor $extraPropertyTranslationExtractor
+        ExtraPropertyTranslationExtractor $extraPropertyTranslationExtractor,
+        ?MailThemeExtractor $mailThemeExtractor = null,
     ) {
         $this->databaseTranslationLoader = $databaseTranslationLoader;
         $this->legacyModuleExtractor = $legacyModuleExtractor;
@@ -122,6 +131,7 @@ class CatalogueProviderFactory
         $this->filesystem = $filesystem;
         $this->themesDirectory = $themesDirectory;
         $this->extraPropertyTranslationExtractor = $extraPropertyTranslationExtractor;
+        $this->mailThemeExtractor = $mailThemeExtractor;
         $this->moduleCatalogueProviderFactory = new ModuleCatalogueProviderFactory(
             $this->databaseTranslationLoader,
             $this->legacyModuleExtractor,
@@ -165,17 +175,24 @@ class CatalogueProviderFactory
      */
     private function getCoreCatalogueProvider(ProviderDefinitionInterface $providerDefinition): CatalogueLayersProviderInterface
     {
-        if (!isset($this->providers[$providerDefinition->getType()])) {
-            $this->providers[$providerDefinition->getType()] = new CoreCatalogueLayersProvider(
+        $providerKey = $providerDefinition->getType();
+        if ($providerDefinition instanceof CoreDomainProviderDefinition) {
+            $providerKey .= ':' . $providerDefinition->getDomainName();
+        }
+
+        if (!isset($this->providers[$providerKey])) {
+            $this->providers[$providerKey] = new CoreCatalogueLayersProvider(
                 $this->databaseTranslationLoader,
                 $this->translationsDirectory,
                 $providerDefinition->getFilenameFilters(),
                 $providerDefinition->getTranslationDomains(),
-                $this->extraPropertyTranslationExtractor
+                $this->extraPropertyTranslationExtractor,
+                $this->mailThemeExtractor,
+                $providerDefinition instanceof CoreDomainProviderDefinition ? $providerDefinition->getDomainName() : null,
             );
         }
 
-        return $this->providers[$providerDefinition->getType()];
+        return $this->providers[$providerKey];
     }
 
     /**
