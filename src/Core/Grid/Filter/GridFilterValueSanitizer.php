@@ -11,14 +11,18 @@ namespace PrestaShop\PrestaShop\Core\Grid\Filter;
 use PrestaShop\PrestaShop\Core\Grid\Search\SearchCriteriaInterface;
 use PrestaShop\PrestaShop\Core\Search\Filters;
 use Symfony\Component\Form\Button;
+use Symfony\Component\Form\Exception\TransformationFailedException;
+use Symfony\Component\Form\Extension\Core\DataMapper\DataMapper;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\FormConfigInterface;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormInterface;
 
 /**
- * Removes the array filter values that the matching field of the grid filter form cannot hold.
- * Scalar values and filters unknown to the form are left untouched.
+ * Removes the filter values that the matching field of the grid filter form cannot hold.
+ * A scalar value is only removed when the field's own data transformers reject it, so a value the form
+ * accepts is always kept, whatever its locale. Filters unknown to the form are left untouched.
  */
 final class GridFilterValueSanitizer
 {
@@ -46,12 +50,22 @@ final class GridFilterValueSanitizer
      */
     public function sanitize(FormInterface $filterForm, array $filterValues): array
     {
+        $checkScalarValues = $this->mapsDataToChildrenAsIs($filterForm);
         foreach ($filterValues as $filterName => $filterValue) {
-            if (!is_array($filterValue) || !$filterForm->has((string) $filterName)) {
+            if (!$filterForm->has((string) $filterName)) {
                 continue;
             }
 
-            $sanitizedValue = $this->sanitizeArrayValue($filterForm->get((string) $filterName), $filterValue);
+            $field = $filterForm->get((string) $filterName);
+            if (!is_array($filterValue)) {
+                if ($checkScalarValues && !$this->canHoldScalarValue($field, $filterValue)) {
+                    unset($filterValues[$filterName]);
+                }
+
+                continue;
+            }
+
+            $sanitizedValue = $this->sanitizeArrayValue($field, $filterValue);
             if (null === $sanitizedValue) {
                 unset($filterValues[$filterName]);
             } else {
@@ -89,6 +103,7 @@ final class GridFilterValueSanitizer
             return empty($config->getModelTransformers()) ? null : $value;
         }
 
+        $checkScalarValues = $this->mapsDataToChildrenAsIs($field);
         $sanitizedValue = [];
         foreach ($value as $childName => $childValue) {
             if (!$field->has((string) $childName)) {
@@ -100,6 +115,8 @@ final class GridFilterValueSanitizer
                 $childValue = $this->sanitizeArrayValue($child, $childValue);
             } elseif ($child instanceof Button) {
                 $childValue = null;
+            } elseif ($checkScalarValues && !$this->canHoldScalarValue($child, $childValue)) {
+                $childValue = null;
             }
 
             if (null !== $childValue) {
@@ -108,6 +125,80 @@ final class GridFilterValueSanitizer
         }
 
         return empty($sanitizedValue) ? null : $sanitizedValue;
+    }
+
+    /**
+     * Mirrors Form::setData(): returns false only when setting this value as the field data would throw.
+     * When the value would not reach the field as is, or could be changed before being transformed, it is kept.
+     */
+    private function canHoldScalarValue(FormInterface $field, mixed $value): bool
+    {
+        // Every field accepts null, and buttons ignore their data
+        if (null === $value || $field instanceof Button || !$this->receivesParentDataAsIs($field)) {
+            return true;
+        }
+
+        $config = $field->getConfig();
+        // A PRE_SET_DATA listener may change the value before it is transformed, so it cannot be predicted
+        if ($config->getEventDispatcher()->hasListeners(FormEvents::PRE_SET_DATA)) {
+            return true;
+        }
+
+        try {
+            foreach ($config->getModelTransformers() as $transformer) {
+                $value = $transformer->transform($value);
+            }
+            foreach ($config->getViewTransformers() as $transformer) {
+                $value = $transformer->transform($value);
+            }
+        } catch (TransformationFailedException) {
+            // e.g. text on a number field, or a scalar on a multiple choice field
+            return false;
+        }
+
+        // The default data mapper only maps an array, an object or empty data to the children of a compound field
+        return !$config->getCompound()
+            || 0 === count($field)
+            || !$this->usesDefaultDataMapper($config)
+            || null === $value
+            || is_array($value)
+            || is_object($value);
+    }
+
+    /**
+     * Whether the parent data mapper passes the parent data entry named after the field to its setData(), unchanged.
+     */
+    private function receivesParentDataAsIs(FormInterface $field): bool
+    {
+        $config = $field->getConfig();
+
+        return $config->getMapped()
+            && !$config->getInheritData()
+            && !$config->getDataLocked()
+            && '[' . $field->getName() . ']' === (string) $field->getPropertyPath();
+    }
+
+    /**
+     * Whether the entries of a value set as this form data reach its children unchanged.
+     */
+    private function mapsDataToChildrenAsIs(FormInterface $form): bool
+    {
+        $config = $form->getConfig();
+
+        return $this->usesDefaultDataMapper($config)
+            && empty($config->getModelTransformers())
+            && empty($config->getViewTransformers())
+            && !$config->getEventDispatcher()->hasListeners(FormEvents::PRE_SET_DATA);
+    }
+
+    /**
+     * Other data mappers (e.g. the ones of expanded choices, or a subclass) may accept other values.
+     */
+    private function usesDefaultDataMapper(FormConfigInterface $config): bool
+    {
+        $dataMapper = $config->getDataMapper();
+
+        return null !== $dataMapper && DataMapper::class === get_class($dataMapper);
     }
 
     /**
