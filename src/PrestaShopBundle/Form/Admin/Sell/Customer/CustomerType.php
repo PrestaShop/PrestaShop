@@ -11,6 +11,7 @@ use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\CustomerName;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\FirstName;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\LastName;
+use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\Password;
 use PrestaShop\PrestaShop\Core\Domain\ValueObject\Email as DomainEmail;
 use PrestaShop\PrestaShop\Core\Security\PasswordPolicyConfiguration;
 use PrestaShopBundle\Form\Admin\Type\ApeType;
@@ -33,6 +34,7 @@ use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Range;
+use Symfony\Component\Validator\Constraints\Sequentially;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Validate;
 
@@ -115,19 +117,32 @@ class CustomerType extends TranslatorAwareType
          * was provided and the merchant actually wants to change the password.
          */
         $passwordConstraints = [
-            new Length([
-                'max' => $maxLength,
-                'maxMessage' => $this->trans(
-                    'This field cannot be longer than %limit% characters',
-                    'Admin.Notifications.Error',
-                    ['%limit%' => $maxLength]
-                ),
-                'min' => $minLength,
-                'minMessage' => $this->trans(
-                    'This field cannot be shorter than %limit% characters',
-                    'Admin.Notifications.Error',
-                    ['%limit%' => $minLength]
-                ),
+            // The second length is in bytes: PASSWORD_BCRYPT ignores what comes after them, so the password object refuses a longer password.
+            // Sequentially shows a single message when the password is too long in both.
+            new Sequentially([
+                new Length([
+                    'max' => $maxLength,
+                    'maxMessage' => $this->trans(
+                        'This field cannot be longer than %limit% characters',
+                        'Admin.Notifications.Error',
+                        ['%limit%' => $maxLength]
+                    ),
+                    'min' => $minLength,
+                    'minMessage' => $this->trans(
+                        'This field cannot be shorter than %limit% characters',
+                        'Admin.Notifications.Error',
+                        ['%limit%' => $minLength]
+                    ),
+                ]),
+                new Length([
+                    'max' => Password::MAX_LENGTH,
+                    'countUnit' => Length::COUNT_BYTES,
+                    'maxMessage' => $this->trans(
+                        'This field cannot be longer than %limit% characters',
+                        'Admin.Notifications.Error',
+                        ['%limit%' => Password::MAX_LENGTH]
+                    ),
+                ]),
             ]),
         ];
         if ($options['is_password_required']) {

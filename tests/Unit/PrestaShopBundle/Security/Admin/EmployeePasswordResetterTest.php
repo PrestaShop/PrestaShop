@@ -13,6 +13,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Crypto\Hashing;
+use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeConstraintException;
 use PrestaShopBundle\Entity\Employee\Employee;
 use PrestaShopBundle\Entity\Repository\EmployeeRepository;
 use PrestaShopBundle\Routing\AdminUrlGenerator;
@@ -75,6 +76,28 @@ class EmployeePasswordResetterTest extends TestCase
         return (new Employee())
             ->setResetPasswordToken($token)
             ->setResetPasswordValidity($validity);
+    }
+
+    public function testResetPasswordRefusesAPasswordLongerThan72Bytes(): void
+    {
+        $employee = $this->createEmployeeWithToken(self::TOKEN, new DateTime('+1 hour'));
+        $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager->expects($this->never())->method('flush');
+        $resetter = new EmployeePasswordResetter(
+            $this->createMock(EmployeeRepository::class),
+            $this->createMock(ConfigurationInterface::class),
+            $entityManager,
+            $this->createMock(TranslatorInterface::class),
+            $this->createMock(AdminUrlGenerator::class),
+            new Hashing(),
+            'cookie_key'
+        );
+
+        $this->expectException(EmployeeConstraintException::class);
+        $this->expectExceptionCode(EmployeeConstraintException::INVALID_PASSWORD);
+
+        // 37 characters in 74 bytes
+        $resetter->resetPassword($employee, str_repeat('é', 37));
     }
 
     private function createResetterFinding(Employee $employee): EmployeePasswordResetter
