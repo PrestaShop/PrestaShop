@@ -48,7 +48,7 @@ class OrderReturnController extends PrestaShopAdminController
     /**
      * Render the order returns grid and the options block.
      */
-    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_merchandise_returns_index')]
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
         Request $request,
         #[Autowire(service: 'prestashop.core.grid.factory.order_return')]
