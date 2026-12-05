@@ -25,6 +25,7 @@ use PrestaShop\PrestaShop\Core\Grid\Record\RecordCollection;
 use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
 use PrestaShop\PrestaShop\Core\Search\Filters;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -83,6 +84,46 @@ class GridFactoryTest extends TestCase
         $this->assertNull($grid->getFilterForm()->get('name')->getData());
     }
 
+    public function testInvalidScalarFilterValuesAreRemovedBeforeFetchingData(): void
+    {
+        $filters = new Filters([
+            'filters' => [
+                'id_product' => 'abc',
+                'carriers' => '1',
+                'reference' => 'demo',
+                'quantity' => '12',
+            ],
+        ], 'product');
+
+        $hookDispatcher = $this->createMock(HookDispatcherInterface::class);
+        $dataFactory = $this->createMock(GridDataFactoryInterface::class);
+        $dataFactory
+            ->expects($this->once())
+            ->method('getData')
+            ->with($this->callback(static fn (Filters $searchCriteria): bool => ['reference' => 'demo', 'quantity' => '12'] === $searchCriteria->getFilters()))
+            ->willReturn(new GridData(new RecordCollection(), 0))
+        ;
+
+        $gridFactory = new GridFactory(
+            $this->createDefinitionFactory(),
+            $dataFactory,
+            new GridFilterFormFactory(
+                Forms::createFormFactoryBuilder()
+                    ->addExtension(new ValidatorExtension(Validation::createValidator()))
+                    ->getFormFactory(),
+                $hookDispatcher
+            ),
+            $hookDispatcher
+        );
+
+        $grid = $gridFactory->getGrid($filters);
+
+        $this->assertSame(['reference' => 'demo', 'quantity' => '12'], $filters->getFilters());
+        $this->assertEquals(12, $grid->getFilterForm()->get('quantity')->getData());
+        $this->assertNull($grid->getFilterForm()->get('id_product')->getData());
+        $this->assertEmpty($grid->getFilterForm()->get('carriers')->getData());
+    }
+
     private function createDefinitionFactory(): GridDefinitionFactoryInterface
     {
         $filters = (new FilterCollection())
@@ -90,6 +131,12 @@ class GridFactoryTest extends TestCase
             ->add(new Filter('reference', TextType::class))
             ->add((new Filter('active', ChoiceType::class))->setTypeOptions([
                 'choices' => ['Yes' => '1', 'No' => '0'],
+            ]))
+            ->add(new Filter('id_product', NumberType::class))
+            ->add(new Filter('quantity', NumberType::class))
+            ->add((new Filter('carriers', ChoiceType::class))->setTypeOptions([
+                'choices' => ['A' => '1', 'B' => '2'],
+                'multiple' => true,
             ]))
         ;
 
