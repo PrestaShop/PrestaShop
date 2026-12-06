@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "official_url": "https://assets.prestashop3.com/dst/edition/corporate/9.2.1-6.1/prestashop_edition_classic_version_9.2.1-6.1.zip",
+  "classic_version": "9.2.1-6.1",
+  "ask_ai_version": "2.0.0",
+  "archive_sha256": "eb9d701e11baa5bf13f7afbd9179ef8653d6a99e50713cbf4ba85b73910c289b",
+  "inner_archive_sha256": "49aa86eaa54fa8f1a022e4b336ed8f615dba8a4786febed279b7d18ebb02d36d",
+  "official_service_sha256": "73c4963f27e6aa74db80d99f8c21b41a8c286dda3408deea5d28857923ca2f17",
+  "patched_service_sha256": "9c3ec2f5a9e0d49cc4e5a3f259270e03f51a627da1301d7e522f935273a20f9d",
+  "patch_sha256": "40519bb49bf802f1ea17a6bb8b328f081c6c696fd2dd1f6989dbd38ce8a4a198",
+  "patch_applies": true,
+  "patch_reverses": true,
+  "files_changed": [
+    "src/Service/NeuronAiService.php"
+  ],
+  "patch_format": "zero-context unified diff; git apply --unidiff-zero"
+}
