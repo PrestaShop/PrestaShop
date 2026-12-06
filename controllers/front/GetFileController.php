@@ -248,7 +248,14 @@ class GetFileControllerCore extends FrontController
             }
 
             /* Access is authorized -> increment download value for the customer */
-            OrderDetail::incrementDownload($info['id_order_detail']);
+            if ((int) $info['nb_downloadable'] > 0) {
+                // Record the download and check the limit in one query, so parallel requests cannot all pass the check above
+                if (!OrderDetail::claimLimitedDownload((int) $info['id_order_detail'], (int) $info['nb_downloadable'])) {
+                    $this->displayCustomError('You have reached the maximum number of allowed downloads.');
+                }
+            } else {
+                OrderDetail::incrementDownload($info['id_order_detail']);
+            }
 
             $file = _PS_DOWNLOAD_DIR_ . $info['filename'];
             $filename = $info['display_filename'];
