@@ -5,7 +5,9 @@
 
 /* eslint-disable no-param-reassign */
 
-import _ from 'lodash';
+import find from 'lodash/find';
+import findIndex from 'lodash/findIndex';
+import forEach from 'lodash/forEach';
 import * as types from './mutation-types';
 
 export default {
@@ -53,18 +55,18 @@ export default {
   [types.ADD_PRODUCTS](state: Record<string, any>, products: Record<string, any>): void {
     state.productsToUpdate = [];
     state.selectedProducts = [];
-    _.forEach(products.data.data, (product) => {
+    forEach(products.data.data, (product) => {
       product.qty = 0;
     });
     state.editBulkUrl = products.data.info.edit_bulk_url;
     state.products = products.data.data;
   },
   [types.UPDATE_PRODUCT](state: Record<string, any>, updatedProduct: Record<string, any>): void {
-    const index = _.findIndex(state.products, {
+    const index = findIndex(state.products, {
       product_id: updatedProduct.product_id,
       combination_id: updatedProduct.combination_id,
     });
-    const updatedIndex = _.findIndex(state.productsToUpdate, {
+    const updatedIndex = findIndex(state.productsToUpdate, {
       product_id: updatedProduct.product_id,
       combination_id: updatedProduct.combination_id,
     });
@@ -75,8 +77,8 @@ export default {
   [types.UPDATE_PRODUCTS_QTY](state: Record<string, any>, updatedProducts: Record<string, any>): void {
     state.productsToUpdate = [];
     state.selectedProducts = [];
-    _.forEach(updatedProducts, (product) => {
-      const index = _.findIndex(state.products, {
+    forEach(updatedProducts, (product) => {
+      const index = findIndex(state.products, {
         product_id: product.product_id,
         combination_id: product.combination_id,
       });
@@ -88,12 +90,12 @@ export default {
   [types.UPDATE_PRODUCT_QTY](state: Record<string, any>, updatedProduct: Record<string, any>): void {
     let hasQty = false;
 
-    const productToUpdate = _.find(state.products, {
+    const productToUpdate = find(state.products, {
       product_id: updatedProduct.product_id,
       combination_id: updatedProduct.combination_id,
     });
 
-    _.forEach(state.products, (product) => {
+    forEach(state.products, (product) => {
       productToUpdate.qty = updatedProduct.delta;
       if (product.qty) {
         hasQty = true;
@@ -103,7 +105,7 @@ export default {
     state.hasQty = hasQty;
   },
   [types.ADD_PRODUCT_TO_UPDATE](state: Record<string, any>, updatedProduct: Record<string, any>): void {
-    const index = _.findIndex(state.productsToUpdate, {
+    const index = findIndex(state.productsToUpdate, {
       product_id: updatedProduct.product_id,
       combination_id: updatedProduct.combination_id,
     });
@@ -115,7 +117,7 @@ export default {
     }
   },
   [types.REMOVE_PRODUCT_TO_UPDATE](state: Record<string, any>, updatedProduct: Record<string, any>): void {
-    const index = _.findIndex(state.productsToUpdate, {
+    const index = findIndex(state.productsToUpdate, {
       product_id: updatedProduct.product_id,
       combination_id: updatedProduct.combination_id,
     });
@@ -124,8 +126,8 @@ export default {
   [types.UPDATE_BULK_EDIT_QTY](state: Record<string, any>, value: number): void {
     state.bulkEditQty = value;
     if (value) {
-      _.forEach(state.selectedProducts, (product: Record<string, any>) => {
-        const index = _.findIndex(state.productsToUpdate, {
+      forEach(state.selectedProducts, (product: Record<string, any>) => {
+        const index = findIndex(state.productsToUpdate, {
           product_id: product.product_id,
           combination_id: product.combination_id,
         });
@@ -141,14 +143,14 @@ export default {
       return;
     }
     if (value === 0) {
-      _.forEach(state.selectedProducts, (product) => {
+      forEach(state.selectedProducts, (product) => {
         product.qty = 0;
       });
       state.hasQty = false;
       return;
     }
     if (value === null) {
-      _.forEach(state.selectedProducts, (product) => {
+      forEach(state.selectedProducts, (product) => {
         product.qty = 0;
       });
       state.productsToUpdate = [];
@@ -157,7 +159,7 @@ export default {
     }
   },
   [types.ADD_SELECTED_PRODUCT](state: Record<string, any>, product: Record<string, any>): void {
-    const index = _.findIndex(state.selectedProducts, {
+    const index = findIndex(state.selectedProducts, {
       product_id: product.product_id,
       combination_id: product.combination_id,
     });
@@ -169,7 +171,7 @@ export default {
     }
   },
   [types.REMOVE_SELECTED_PRODUCT](state: Record<string, any>, product: Record<string, any>): void {
-    const index = _.findIndex(state.selectedProducts, {
+    const index = findIndex(state.selectedProducts, {
       product_id: product.product_id,
       combination_id: product.combination_id,
     });

@@ -6,9 +6,8 @@ import {Commit} from 'vuex/types';
 import * as types from '@app/pages/stock/store/mutation-types';
 import {showGrowl} from '@app/utils/growl';
 import {EventEmitter} from '@components/event-emitter';
-import {
-  omitBy, isNil,
-} from 'lodash';
+import isNil from 'lodash/isNil';
+import omitBy from 'lodash/omitBy';
 
 const isParamInvalid = (value: any) => isNil(value) || value.length <= 0;
 
