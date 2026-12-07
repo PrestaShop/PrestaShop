@@ -130,7 +130,7 @@ export default class OrderProductCancel {
       const guessedAmount = productUnitPrice * productQuantity < amountRefundable
         ? productUnitPrice * productQuantity
         : amountRefundable;
-      const amountValue = parseFloat(<string>$productAmount.val());
+      const amountValue = this.parseAmount(<string>$productAmount.val());
 
       if (this.useAmountInputs) {
         this.updateAmountInput($productQuantityInput);
@@ -179,11 +179,18 @@ export default class OrderProductCancel {
     const guessedAmount = productUnitPrice * productQuantity < amountRefundable
       ? productUnitPrice * productQuantity
       : amountRefundable;
-    const amountValue = parseFloat(<string>$productAmount.val());
+    const amountValue = this.parseAmount(<string>$productAmount.val());
 
     if ($productAmount.val() === '' || amountValue === 0 || amountValue > guessedAmount) {
       $productAmount.val(guessedAmount);
     }
+  }
+
+  /**
+   * An amount as typed in the form: with a comma or a dot as decimal separator.
+   */
+  parseAmount(value: string): number {
+    return parseFloat(value.replace(',', '.'));
   }
 
   getRefundAmount(): number {
@@ -192,7 +199,7 @@ export default class OrderProductCancel {
     if (this.useAmountInputs) {
       $(OrderViewPageMap.cancelProduct.inputs.amount).each((index, amount) => {
         const input = <HTMLInputElement>amount;
-        const floatValue = parseFloat(input.value);
+        const floatValue = this.parseAmount(input.value);
         totalAmount += !Number.isNaN(floatValue) ? floatValue : 0;
       });
     } else {
