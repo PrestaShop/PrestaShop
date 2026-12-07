@@ -123,7 +123,7 @@ class ProductSaleCore
 
         if ($finalOrderBy != 'price') {
             $sql .= '
-					ORDER BY ' . (!empty($orderTable) ? '`' . pSQL($orderTable) . '`.' : '') . '`' . pSQL($orderBy) . '` ' . pSQL($orderWay) . '
+					ORDER BY ' . (!empty($orderTable) ? '`' . bqSQL($orderTable) . '`.' : '') . '`' . bqSQL($orderBy) . '` ' . pSQL($orderWay) . '
 					LIMIT ' . (int) (($pageNumber - 1) * $nbProducts) . ', ' . (int) $nbProducts;
         }
 

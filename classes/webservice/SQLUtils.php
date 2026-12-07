@@ -32,7 +32,7 @@ class SQLUtils
                     $ret .= ' AND (';
                     $temp = '';
                     foreach ($values as $value) {
-                        $temp .= $tableAlias . '`' . bqSQL($sqlId) . '` = "' . bqSQL($value) . '" OR ';
+                        $temp .= $tableAlias . '`' . bqSQL($sqlId) . '` = "' . pSQL($value) . '" OR ';
                     }
                     $ret .= rtrim($temp, 'OR ') . ')' . "\n";
                 } elseif (preg_match('/^([\d\.:\-\s]+),([\d\.:\-\s]+)$/', $matches[2], $matches3)) {

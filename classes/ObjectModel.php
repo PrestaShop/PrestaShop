@@ -758,7 +758,7 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
         // Validate extra properties before any update to avoid partial writes.
         $this->validateExtraProperties();
 
-        if (!$result = Db::getInstance()->update($this->def['table'], $fieldsToUpdate, '`' . pSQL($this->def['primary']) . '` = ' . (int) $this->id, 0, $null_values)) {
+        if (!$result = Db::getInstance()->update($this->def['table'], $fieldsToUpdate, '`' . bqSQL($this->def['primary']) . '` = ' . (int) $this->id, 0, $null_values)) {
             return false;
         }
 
@@ -1733,7 +1733,7 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
             $associated = (bool) Db::getInstance()->getValue(
                 '
 				SELECT id_shop
-				FROM `' . pSQL(_DB_PREFIX_ . $this->def['table']) . '_shop`
+				FROM `' . bqSQL(_DB_PREFIX_ . $this->def['table']) . '_shop`
 				WHERE `' . $this->def['primary'] . '` = ' . (int) $this->id . '
 				AND id_shop = ' . (int) $id_shop
             );

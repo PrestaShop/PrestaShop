@@ -2074,7 +2074,7 @@ abstract class ModuleCore implements ModuleInterface
 
             $createMissingPositionSql = 'UPDATE `' . _DB_PREFIX_ . 'hook_module`
                 SET `position`=' . (int) $to['position'] . '
-                WHERE `' . pSQL($this->identifier) . '` = ' . (int) $from[$this->identifier] . '
+                WHERE `' . bqSQL($this->identifier) . '` = ' . (int) $from[$this->identifier] . '
                 AND `id_hook` = ' . (int) $to['id_hook'] . ' AND `id_shop` = ' . $shop_id;
             if (!Db::getInstance()->execute($createMissingPositionSql)) {
                 return false;
