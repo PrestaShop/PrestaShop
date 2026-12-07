@@ -211,6 +211,32 @@ class CustomerCore extends ObjectModel
     }
 
     /**
+     * {@inheritdoc}
+     *
+     * A field hidden by its own setting is never submitted, so it cannot be required.
+     */
+    public function getCachedFieldsRequiredDatabase($all = false)
+    {
+        $requiredFields = parent::getCachedFieldsRequiredDatabase($all);
+
+        if ($all) {
+            return $requiredFields;
+        }
+
+        $notCollected = [];
+
+        if (!Configuration::get('PS_CUSTOMER_OPTIN')) {
+            $notCollected[] = 'optin';
+        }
+
+        if (!Configuration::get('PS_CUSTOMER_BIRTHDATE')) {
+            $notCollected[] = 'birthday';
+        }
+
+        return $notCollected === [] ? $requiredFields : array_diff($requiredFields, $notCollected);
+    }
+
+    /**
      * Adds current Customer as a new Object to the database.
      *
      * @param bool $autoDate Automatically set `date_upd` and `date_add` columns
