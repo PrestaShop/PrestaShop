@@ -27,6 +27,7 @@ class HookExecModuleErrorTest extends KernelTestCase
 {
     private const TABLES_TO_RESTORE = ['hook', 'hook_module', 'log'];
     private const HOOK_NAME = 'actionHookExecModuleErrorTest';
+    private const LOGGER_HOOK_NAME = 'actionObjectPrestaShopLoggerAddBefore';
     private const MODULE_NAME = 'ps_banner';
 
     private ?Container $initialServiceContainer;
@@ -85,6 +86,19 @@ class HookExecModuleErrorTest extends KernelTestCase
         self::assertSame('Module', $logs[0]['object_type']);
     }
 
+    public function testModuleFailingWhileTheErrorIsLoggedDoesNotLoop(): void
+    {
+        $this->setDebugMode(false);
+        // Writing the log runs this hook, where the module fails again
+        Module::getInstanceByName(self::MODULE_NAME)->registerHook(self::LOGGER_HOOK_NAME, [1]);
+        Cache::clean('*');
+
+        self::assertSame('', Hook::exec(self::HOOK_NAME));
+
+        self::assertCount(1, $this->getLogs('Hook ' . self::HOOK_NAME . ' of module ' . self::MODULE_NAME . ' failed'));
+        self::assertCount(0, $this->getLogs('Hook ' . self::LOGGER_HOOK_NAME . ' of module'));
+    }
+
     public function testWidgetErrorWithoutHookDoesNotBreakTheRenderingWithoutDebug(): void
     {
         $this->setDebugMode(false);
@@ -135,6 +149,11 @@ class HookExecModuleErrorTest extends KernelTestCase
             public function hookActionHookExecModuleErrorTest(): void
             {
                 throw new TypeError('Simulated module error');
+            }
+
+            public function hookActionObjectPrestaShopLoggerAddBefore(): void
+            {
+                throw new TypeError('Simulated module error while logging');
             }
 
             public function renderWidget($hookName, array $configuration)
