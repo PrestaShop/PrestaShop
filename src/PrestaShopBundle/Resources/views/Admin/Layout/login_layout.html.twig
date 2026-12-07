@@ -2,6 +2,26 @@
  # For the full copyright and license information, please view the
  # docs/licenses/LICENSE.txt file that was distributed with this source code.
  #}
+{% macro alert(type, flashbagContent) %}
+  <div class="alert alert-{{ type }} d-print-none" role="alert">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+      <span aria-hidden="true"><i class="material-icons">close</i></span>
+    </button>
+    {% if flashbagContent|length > 1 %}
+      <ul class="alert-text">
+        {% for flashMessage in flashbagContent %}
+          <li>{{ flashMessage|raw_purified }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="alert-text">
+        {% for flashMessage in flashbagContent %}
+          <p>{{ flashMessage|raw_purified }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}
 <!DOCTYPE html>
 <!--[if lt IE 7]> <html class="no-js lt-ie9 lt-ie8 lt-ie7 lt-ie6"> <![endif]-->
 <!--[if IE 7]>    <html class="no-js lt-ie9 lt-ie8 ie7"> <![endif]-->
@@ -32,26 +52,6 @@
 
           <div class="card-body">
             {% block session_alert %}
-              {% macro alert(type, flashbagContent) %}
-                <div class="alert alert-{{ type }} d-print-none" role="alert">
-                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                    <span aria-hidden="true"><i class="material-icons">close</i></span>
-                  </button>
-                  {% if flashbagContent|length > 1 %}
-                    <ul class="alert-text">
-                      {% for flashMessage in flashbagContent %}
-                        <li>{{ flashMessage|raw_purified }}</li>
-                      {% endfor %}
-                    </ul>
-                  {% else %}
-                    <div class="alert-text">
-                      {% for flashMessage in flashbagContent %}
-                        <p>{{ flashMessage|raw_purified }}</p>
-                      {% endfor %}
-                    </div>
-                  {% endif %}
-                </div>
-              {% endmacro %}
               {% import _self as layout %}
 
               {% if app.session.flashbag.peek('error')|length() > 0 %}

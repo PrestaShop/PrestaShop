@@ -13,18 +13,23 @@ jobs:
   js-unit-tests:
     if: github.event_name != 'push' || !github.event.repository.private
     runs-on: ubuntu-latest
+    # No matrix: the check name must not carry the Node version, the branch rulesets require it by name
     name: Run unit tests
-    strategy:
-      matrix:
-        js: [ '26' ]
     steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Read the Node version of the setup-env action
+        id: node
+        run: |
+          version=$(awk '/^  [A-Za-z_]+:/ { block = ($1 == "NODE_VERSION:") } block && $1 == "default:" { print $2; exit }' .github/actions/setup-env/action.yml | tr -d "'\"")
+          [ -n "$version" ] || { echo "::error::No NODE_VERSION default in .github/actions/setup-env/action.yml"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: ${{ matrix.js }}
-
-      - name: Checkout
-        uses: actions/checkout@v5
+          node-version: ${{ steps.node.outputs.version }}
 
       - name: Cache Node Directory
         uses: actions/cache@v4

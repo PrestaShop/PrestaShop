@@ -13,11 +13,14 @@ services:
     tags:
       - { name: kernel.event_listener, event: kernel.request, method: onKernelRequest }
 
+  # The logger is wired explicitly: a module can redefine Psr\Log\LoggerInterface (ps_checkout does),
+  # and the login log would then go to the module's own log file instead of ps_log.
   PrestaShopBundle\EventListener\Admin\EmployeeSessionSubscriber:
     autowire: true
     autoconfigure: true
     arguments:
       $entityManager: '@doctrine.orm.default_entity_manager'
+      $logger: '@logger'
 
   # Priority 40 to be called before the RouterListener (which has priority 32)
   PrestaShopBundle\EventListener\Admin\LegacyUrlListener:

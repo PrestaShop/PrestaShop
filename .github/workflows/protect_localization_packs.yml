@@ -6,9 +6,9 @@ name: Protect localization packs
 # edits to those files in a normal PR are rejected: changes must go through
 # LocalizationFiles and be brought in by the automated sync.
 #
-# This check always runs (so it can safely be marked a required status check)
-# and only fails when a PR actually touches localization/*.xml and is not the
-# automated sync PR.
+# This check only runs on PRs that touch localization/*.xml, and fails unless
+# the PR is the automated sync PR. Do not mark it as a required status check:
+# it is not reported on the other PRs, which would stay pending forever.
 #
 # Exemptions (any one of):
 #   - PR title is exactly "Sync localization packs from LocalizationFiles"
@@ -21,10 +21,18 @@ name: Protect localization packs
 
 on:
   pull_request:
-    types: [ opened, synchronize, reopened, edited, labeled, unlabeled ]
+    # labeled / unlabeled re-evaluate the override label; with the paths filter
+    # they only trigger on PRs that touch a pack.
+    types: [ opened, synchronize, reopened, labeled, unlabeled ]
+    paths:
+      - 'localization/*.xml'
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   protect-localization-packs:

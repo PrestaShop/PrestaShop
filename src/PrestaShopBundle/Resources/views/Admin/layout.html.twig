@@ -22,31 +22,32 @@
   </script>
 {% endblock %}
 
+{% macro alert(type, flashbagContent) %}
+  <div class="alert alert-{{ type }} d-print-none" role="alert">
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+      <span aria-hidden="true"><i class="material-icons">close</i></span>
+    </button>
+    {% if flashbagContent|length > 1 %}
+      <ul class="alert-text">
+        {% for flashMessage in flashbagContent %}
+          <li>{{ flashMessage|raw_purified }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="alert-text">
+        {% for flashMessage in flashbagContent %}
+          <p>{{ flashMessage|raw_purified }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}
+
 {% block content_header %}
   {{ block('session_alert') }}
 {% endblock %}
 
 {% block session_alert %}
-  {% macro alert(type, flashbagContent) %}
-    <div class="alert alert-{{ type }} d-print-none" role="alert">
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-        <span aria-hidden="true"><i class="material-icons">close</i></span>
-      </button>
-      {% if flashbagContent|length > 1 %}
-        <ul class="alert-text">
-          {% for flashMessage in flashbagContent %}
-            <li>{{ flashMessage|raw_purified }}</li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        <div class="alert-text">
-          {% for flashMessage in flashbagContent %}
-            <p>{{ flashMessage|raw_purified }}</p>
-          {% endfor %}
-        </div>
-      {% endif %}
-    </div>
-  {% endmacro %}
   {% import _self as layout %}
 
   {% if app.session.flashbag.peek('error')|length() > 0 %}
