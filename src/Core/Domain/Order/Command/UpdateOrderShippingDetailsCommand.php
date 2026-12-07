@@ -90,7 +90,7 @@ class UpdateOrderShippingDetailsCommand
     /**
      * Returns whether to mark the order as shipped.
      */
-    public function shouldSetShippedState(): bool
+    public function getSetShippedState(): bool
     {
         return $this->setShippedState;
     }
@@ -98,7 +98,7 @@ class UpdateOrderShippingDetailsCommand
     /**
      * Returns whether to send the in-transit email.
      */
-    public function shouldSendInTransitEmail(): bool
+    public function getSendInTransitEmail(): bool
     {
         return $this->sendInTransitEmail;
     }

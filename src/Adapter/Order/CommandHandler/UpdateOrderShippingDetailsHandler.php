@@ -102,7 +102,7 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
             }
 
             // Use the standard status change to record order history and include the saved tracking link in the status email.
-            if ($command->shouldSetShippedState()) {
+            if ($command->getSetShippedState()) {
                 $shippedStatusId = (int) Configuration::get('PS_OS_SHIPPING');
                 if ((int) $order->current_state !== $shippedStatusId) {
                     $this->orderStatusUpdater->update($order, $shippedStatusId);
@@ -111,7 +111,7 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
 
             // Notify integrations of a new tracking number and send the in-transit email if requested.
             if (!empty($trackingNumber) && $oldTrackingNumber != $trackingNumber) {
-                if ($command->shouldSendInTransitEmail() && !$orderCarrier->sendInTransitEmail($order)) {
+                if ($command->getSendInTransitEmail() && !$orderCarrier->sendInTransitEmail($order)) {
                     throw new TransistEmailSendingException('An error occurred while sending an email to the customer.');
                 }
 
