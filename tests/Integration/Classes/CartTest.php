@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Classes;
 
 use Address;
+use Cache;
 use Carrier;
 use Cart;
 use CartRule;
@@ -189,6 +190,44 @@ class CartTest extends KernelTestCase
         Context::getContext()->cart = $cart;
 
         return $cart;
+    }
+
+    /**
+     * Makes a cart which is not the one of the context, like a cart handled by a module, a script or the back office.
+     */
+    private static function makeCartOutOfContext(): Cart
+    {
+        $cart = self::makeCart();
+        // makeCart() puts the new cart in the context, put another one instead
+        self::makeCart();
+        self::assertNotSame((int) $cart->id, (int) Context::getContext()->cart->id);
+
+        return $cart;
+    }
+
+    /**
+     * Automatic cart rule (without code) applied from a minimum amount of products, tax excluded.
+     */
+    private static function makeMinimumAmountCartRule(int $minimumAmount): CartRule
+    {
+        $cartRule = self::makeCartRule(5, '%');
+        $cartRule->minimum_amount = $minimumAmount;
+        $cartRule->minimum_amount_currency = Currency::getDefaultCurrencyId();
+        $cartRule->minimum_amount_tax = false;
+        $cartRule->minimum_amount_shipping = false;
+        self::assertTrue($cartRule->save());
+
+        return $cartRule;
+    }
+
+    private static function hasCartRule(Cart $cart, CartRule $cartRule): bool
+    {
+        $cartRuleIds = array_map(
+            static fn (array $row): int => (int) $row['id_cart_rule'],
+            $cart->getCartRules(CartRule::FILTER_ACTION_ALL, false)
+        );
+
+        return in_array((int) $cartRule->id, $cartRuleIds, true);
     }
 
     /**
@@ -522,5 +561,73 @@ class CartTest extends KernelTestCase
             $cart->getOrderTotal(false, Cart::ONLY_DISCOUNTS),
             $cart->getOrderTotal(true, Cart::ONLY_DISCOUNTS)
         );
+    }
+
+    /**
+     * An automatic cart rule which is no longer valid must be removed from the updated cart,
+     * even when it is not the cart of the context.
+     */
+    public function testAutomaticCartRuleIsRemovedWhenQuantityDecreasesOnCartOutOfContext(): void
+    {
+        $product = self::makeProduct('Minimum amount product', 300, self::getIdTaxRulesGroup(20));
+        $cartRule = self::makeMinimumAmountCartRule(500);
+        $cart = self::makeCartOutOfContext();
+
+        $cart->updateQty(2, $product->id);
+        $this->assertTrue(self::hasCartRule($cart, $cartRule), 'The cart rule should be added above the minimum amount');
+
+        $cart->updateQty(1, $product->id, null, false, 'down');
+        $this->assertFalse(self::hasCartRule($cart, $cartRule), 'The cart rule should be removed below the minimum amount');
+    }
+
+    public function testAutomaticCartRuleIsRemovedWhenProductIsDeletedFromCartOutOfContext(): void
+    {
+        $productA = self::makeProduct('Minimum amount product A', 300, self::getIdTaxRulesGroup(20));
+        $productB = self::makeProduct('Minimum amount product B', 300, self::getIdTaxRulesGroup(20));
+        $cartRule = self::makeMinimumAmountCartRule(500);
+        $cart = self::makeCartOutOfContext();
+
+        $cart->updateQty(1, $productA->id);
+        $cart->updateQty(1, $productB->id);
+        $this->assertTrue(self::hasCartRule($cart, $cartRule), 'The cart rule should be added above the minimum amount');
+
+        $cart->deleteProduct($productB->id);
+        $this->assertFalse(self::hasCartRule($cart, $cartRule), 'The cart rule should be removed below the minimum amount');
+    }
+
+    public function testAutomaticCartRuleIsRemovedWhenCarrierChangesOnCartOutOfContext(): void
+    {
+        $product = self::makeProduct('Carrier restricted product', 10, self::getIdTaxRulesGroup(20));
+        $allowedCarrierId = self::getIdCarrier('Cart rule allowed carrier', 2);
+        $otherCarrierId = self::getIdCarrier('Cart rule other carrier', 3);
+        // Make both carriers available in the delivery options of the cart
+        $groupIds = array_column(Group::getGroups((int) Configuration::get('PS_LANG_DEFAULT')), 'id_group');
+        foreach ([$allowedCarrierId, $otherCarrierId] as $carrierId) {
+            self::assertTrue((new Carrier($carrierId))->setGroups($groupIds));
+        }
+        // A previous test may have cached the carrier list before these carriers existed
+        Cache::clean('Carrier::getCarriers_*');
+
+        $cartRule = self::makeCartRule(5, '%');
+        $cartRule->carrier_restriction = true;
+        self::assertTrue($cartRule->save());
+        // Cart rules are restricted by carrier reference, which is the carrier ID of a new carrier
+        self::assertTrue(Db::getInstance()->insert('cart_rule_carrier', [
+            'id_cart_rule' => (int) $cartRule->id,
+            'id_carrier' => $allowedCarrierId,
+        ]));
+
+        $cart = self::makeCartOutOfContext();
+        $cart->id_address_delivery = self::$id_address;
+        self::assertTrue($cart->update());
+        $cart->updateQty(1, $product->id);
+
+        $cart->setDeliveryOption([self::$id_address => $allowedCarrierId . ',']);
+        $this->assertSame($allowedCarrierId, (int) $cart->id_carrier);
+        $this->assertTrue(self::hasCartRule($cart, $cartRule), 'The cart rule should be added with the allowed carrier');
+
+        $cart->setDeliveryOption([self::$id_address => $otherCarrierId . ',']);
+        $this->assertSame($otherCarrierId, (int) $cart->id_carrier);
+        $this->assertFalse(self::hasCartRule($cart, $cartRule), 'The cart rule should be removed with another carrier');
     }
 }
