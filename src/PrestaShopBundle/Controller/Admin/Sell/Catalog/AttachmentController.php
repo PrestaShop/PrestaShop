@@ -9,6 +9,7 @@ namespace PrestaShopBundle\Controller\Admin\Sell\Catalog;
 use Exception;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Command\BulkDeleteAttachmentsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Command\DeleteAttachmentCommand;
+use PrestaShop\PrestaShop\Core\Domain\Attachment\Command\RemoveProductsFromAttachmentCommand;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\AttachmentConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\AttachmentNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\AttachmentUploadFailedException;
@@ -28,8 +29,10 @@ use PrestaShop\PrestaShop\Core\Domain\Attachment\QueryResult\AttachmentInformati
 use PrestaShop\PrestaShop\Core\Domain\Attachment\QueryResult\EditableAttachment;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Handler\FormHandlerInterface;
+use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\AttachmentProductGridDefinitionFactory;
 use PrestaShop\PrestaShop\Core\Grid\GridFactoryInterface;
 use PrestaShop\PrestaShop\Core\Search\Filters\AttachmentFilters;
+use PrestaShop\PrestaShop\Core\Search\Filters\AttachmentProductFilters;
 use PrestaShopBundle\Controller\Admin\PrestaShopAdminController;
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
 use PrestaShopBundle\Security\Attribute\DemoRestricted;
@@ -166,6 +169,54 @@ class AttachmentController extends PrestaShopAdminController
             'attachmentForm' => $attachmentForm->createView(),
             'attachmentId' => $attachmentId,
             'help_link' => $this->generateSidebarLink($request->attributes->get('_legacy_controller')),
+            'layoutHeaderToolbarBtn' => [
+                'products' => [
+                    'href' => $this->generateUrl('admin_attachments_products', ['attachmentId' => $attachmentId]),
+                    'desc' => $this->trans('Products', [], 'Admin.Global'),
+                    'icon' => 'list',
+                ],
+            ],
+        ]);
+    }
+
+    /**
+     * The products a file is attached to, on a page of their own.
+     */
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_attachments_index')]
+    public function productsAction(
+        int $attachmentId,
+        Request $request,
+        AttachmentProductFilters $attachmentProductFilters,
+        #[Autowire(service: 'prestashop.core.grid.factory.attachment_product')]
+        GridFactoryInterface $attachmentProductGridFactory
+    ): Response {
+        try {
+            /** @var EditableAttachment $attachmentInformation */
+            $attachmentInformation = $this->dispatchQuery(new GetAttachmentForEditing($attachmentId));
+        } catch (Exception $e) {
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
+
+            return $this->redirectToRoute('admin_attachments_index');
+        }
+
+        $names = $attachmentInformation->getName();
+
+        return $this->render('@PrestaShop/Admin/Sell/Catalog/Attachment/products.html.twig', [
+            'enableSidebar' => true,
+            'layoutTitle' => $this->trans(
+                'Products of file %value%',
+                ['%value%' => reset($names)],
+                'Admin.Navigation.Menu'
+            ),
+            'attachmentProductGrid' => $this->presentGrid($attachmentProductGridFactory->getGrid($attachmentProductFilters)),
+            'help_link' => $this->generateSidebarLink($request->attributes->get('_legacy_controller')),
+            'layoutHeaderToolbarBtn' => [
+                'edit' => [
+                    'href' => $this->generateUrl('admin_attachments_edit', ['attachmentId' => $attachmentId]),
+                    'desc' => $this->trans('Edit', [], 'Admin.Actions'),
+                    'icon' => 'mode_edit',
+                ],
+            ],
         ]);
     }
 
@@ -226,6 +277,23 @@ class AttachmentController extends PrestaShopAdminController
         }
 
         return $this->redirectToRoute('admin_attachments_index');
+    }
+
+    #[DemoRestricted(redirectRoute: 'admin_attachments_products', redirectQueryParamsToKeep: ['attachmentId'])]
+    #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_attachments_products', redirectQueryParamsToKeep: ['attachmentId'])]
+    public function removeProductAction(int $attachmentId, int $productId): RedirectResponse
+    {
+        return $this->removeProducts($attachmentId, [$productId]);
+    }
+
+    #[DemoRestricted(redirectRoute: 'admin_attachments_products', redirectQueryParamsToKeep: ['attachmentId'])]
+    #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_attachments_products', redirectQueryParamsToKeep: ['attachmentId'])]
+    public function removeProductsBulkAction(Request $request, int $attachmentId): RedirectResponse
+    {
+        return $this->removeProducts(
+            $attachmentId,
+            array_map('intval', $request->request->all(AttachmentProductGridDefinitionFactory::GRID_ID . '_bulk'))
+        );
     }
 
     /**
@@ -365,6 +433,21 @@ class AttachmentController extends PrestaShopAdminController
             ),
             EmptyFileException::class => $this->trans('No file has been selected', [], 'Admin.Notifications.Error'),
         ];
+    }
+
+    /**
+     * @param int[] $productIds
+     */
+    private function removeProducts(int $attachmentId, array $productIds): RedirectResponse
+    {
+        try {
+            $this->dispatchCommand(new RemoveProductsFromAttachmentCommand($attachmentId, $productIds));
+            $this->addFlash('success', $this->trans('Successful update', [], 'Admin.Notifications.Success'));
+        } catch (Exception $e) {
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
+        }
+
+        return $this->redirectToRoute('admin_attachments_products', ['attachmentId' => $attachmentId]);
     }
 
     /**
