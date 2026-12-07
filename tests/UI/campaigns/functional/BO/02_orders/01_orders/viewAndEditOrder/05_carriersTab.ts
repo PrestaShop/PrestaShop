@@ -12,6 +12,7 @@ import {
   type BrowserContext,
   dataCarriers,
   dataCustomers,
+  dataOrderStatuses,
   dataPaymentMethods,
   dataProducts,
   FakerOrder,
@@ -166,6 +167,8 @@ describe('BO - Orders - View and edit order : Check order carriers tab', async (
 
       const textResult = await boOrdersViewBlockTabListPage.setShippingDetails(page, shippingDetailsData);
       expect(textResult).to.equal(boOrdersViewBlockTabListPage.successfulUpdateMessage);
+      expect(await boOrdersViewBlockTabListPage.getOrderStatus(page)).to.equal(dataOrderStatuses.awaitingBankWire.name);
+      expect(await boOrdersViewBlockTabListPage.getStatusesNumber(page)).to.equal(1);
     });
 
     it('should check the updated carrier details', async function () {
@@ -181,6 +184,22 @@ describe('BO - Orders - View and edit order : Check order carriers tab', async (
         expect(result.shippingCost).to.equal(shippingDetailsCost),
         expect(result.trackingNumber).to.equal(shippingDetailsData.trackingNumber),
       ]);
+    });
+
+    it('should mark the order as shipped only once across two shipping updates', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'markAsShippedOnce', baseContext);
+
+      // Reopening the form exercises both the status change and a submission on an already shipped order.
+      for (let submission = 0; submission < 2; submission++) {
+        await boOrdersViewBlockTabListPage.goToCarriersTab(page);
+        await boOrdersViewBlockTabListPage.clickOnEditLink(page);
+        await page.getByText('Mark order as shipped', {exact: true}).click();
+
+        const result = await boOrdersViewBlockTabListPage.setShippingDetails(page, shippingDetailsData);
+        expect(result).to.equal(boOrdersViewBlockTabListPage.successfulUpdateMessage);
+        expect(await boOrdersViewBlockTabListPage.getOrderStatus(page)).to.equal(dataOrderStatuses.shipped.name);
+        expect(await boOrdersViewBlockTabListPage.getStatusesNumber(page)).to.equal(2);
+      }
     });
   });
 });

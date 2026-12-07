@@ -11,6 +11,7 @@ use Exception;
 use InvalidArgumentException;
 use PrestaShop\PrestaShop\Adapter\Currency\CurrencyDataProvider;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
+use PrestaShop\PrestaShop\Adapter\Order\Repository\OrderRepository;
 use PrestaShop\PrestaShop\Adapter\PDF\DeliverySlipPdfGenerator;
 use PrestaShop\PrestaShop\Adapter\PDF\OrderInvoicePdfGenerator;
 use PrestaShop\PrestaShop\Adapter\Tools;
@@ -1326,7 +1327,7 @@ class OrderController extends PrestaShopAdminController
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
-    public function updateShippingAction(int $orderId, Request $request): RedirectResponse
+    public function updateShippingAction(int $orderId, Request $request, OrderRepository $orderRepository): RedirectResponse
     {
         $form = $this->createForm(UpdateOrderShippingType::class, [], [
             'order_id' => $orderId,
@@ -1343,10 +1344,18 @@ class OrderController extends PrestaShopAdminController
                         (int) $data['current_order_carrier_id'],
                         (int) $data['new_carrier_id'],
                         $data['tracking_number'],
-                        $data['set_shipped_state'],
                         $data['send_in_transit_email'],
                     )
                 );
+
+                // Use the standard status change to record order history and include the saved tracking link in the status email.
+                if ($data['set_shipped_state']) {
+                    $shippedStatusId = (int) $this->getConfiguration()->get('PS_OS_SHIPPING');
+                    $order = $orderRepository->get(new OrderId($orderId));
+                    if ((int) $order->getCurrentState() !== $shippedStatusId) {
+                        $this->dispatchCommand(new UpdateOrderStatusCommand($orderId, $shippedStatusId));
+                    }
+                }
 
                 $this->addFlash('success', $this->trans('Successful update', [], 'Admin.Notifications.Success'));
             } catch (TransistEmailSendingException) {

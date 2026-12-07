@@ -35,7 +35,6 @@ class UpdateOrderShippingType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        // Build the shipping fields with separate options for the status change and tracking email.
         $builder
             ->add('new_carrier_id', ChoiceType::class, [
                 'choices' => $this->carrierForOrderChoiceProvider->getChoices([

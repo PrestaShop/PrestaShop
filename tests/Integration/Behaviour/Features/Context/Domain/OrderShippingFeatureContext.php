@@ -22,22 +22,19 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier
-     * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier with in-transit email :sendInTransitEmail and mark as shipped :setShippedState
+     * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier with in-transit email :sendInTransitEmail
      *
      * @param string $orderReference
      * @param string $trackingNumber
      * @param string $carrierReference
      * @param bool $sendInTransitEmail
-     * @param bool $setShippedState
      */
     public function updateOrderTrackingNumberToAndCarrierTo(
         string $orderReference,
         string $trackingNumber,
         string $carrierReference,
         bool $sendInTransitEmail = true,
-        bool $setShippedState = false,
     ): void {
-        // Submit the tracking number and selected options for the current order carrier.
         $orderId = SharedStorage::getStorage()->get($orderReference);
         $order = new Order($orderId);
 
@@ -49,7 +46,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
                 $order->getIdOrderCarrier(),
                 $newCarrierId,
                 $trackingNumber,
-                $setShippedState,
                 $sendInTransitEmail,
             )
         );
@@ -68,7 +64,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
      */
     public function assertInTransitEmail(string $email, string $trackingUrl): void
     {
-        // Check the recipient, subject, and tracking link of the delivered message.
         $emails = $this->getMailDevClient()->waitForEmails(1);
         Assert::assertCount(1, $emails);
         Assert::assertSame($email, $emails[0]['to'][0]['address']);
@@ -81,7 +76,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
      */
     public function assertNoAdditionalEmails(int $emailCount): void
     {
-        // Allow MailDev time to list any message accepted by its SMTP server.
         $emails = $this->getMailDevClient()->waitForEmails($emailCount + 1);
         Assert::assertCount($emailCount, $emails);
     }
