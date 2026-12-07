@@ -248,6 +248,11 @@ module.exports = {
         use: [
           {
             loader: 'esbuild-loader',
+            // Since esbuild-loader 3 the loader is inferred from the file extension,
+            // which fails on the `lang=js` blocks extracted from .vue files.
+            options: {
+              loader: 'js',
+            },
           },
         ],
       },
