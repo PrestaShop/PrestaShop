@@ -33,6 +33,7 @@ Feature: Address
       | Postal code      | 12345                              |
 
   Scenario: edit customer address not assigned to any order
+    Given address "test-customer-address" has extra properties to preserve during duplication
     When I edit address "test-customer-address" with following details:
       | Address alias    | test-edited-customer-address |
       | First name       | testFirstNameuh              |
@@ -52,11 +53,13 @@ Feature: Address
       | State            | Florida                      |
       | Postal code      | 12345                        |
     # The address is not assigned to an order, so it is not duplicated nor deleted, simply updated
+    And address "test-customer-address" should retain its stored extra properties
     And customer "testFirstName" should have 1 addresses
     And customer "testFirstName" should have 0 deleted addresses
 
   Scenario: edit customer address assigned to an order
-    Given address "test-customer-address" is assigned to an order "test-customer-order" for "testFirstName"
+    Given address "test-customer-address" has extra properties to preserve during duplication
+    And address "test-customer-address" is assigned to an order "test-customer-order" for "testFirstName"
     When I edit address "test-customer-address" with following details:
       | Address alias    | test-order-address                 |
       | First name       | testFirstNameuhmeuh                |
@@ -85,6 +88,8 @@ Feature: Address
       | Country          | United States                      |
       | State            | Florida                            |
       | Postal code      | 12345                              |
+    And address "test-customer-address" should retain its stored extra properties
+    And address "test-order-address" should retain its stored extra properties
     # The former address has been soft deleted, and a new one has been created
     And customer "testFirstName" should have 1 addresses
     And customer "testFirstName" should have 1 deleted addresses

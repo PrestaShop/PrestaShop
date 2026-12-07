@@ -7,8 +7,11 @@
 namespace PrestaShop\PrestaShop\Adapter\Address\CommandHandler;
 
 use Address;
+use Context;
 use Country;
 use PrestaShop\PrestaShop\Adapter\Address\AbstractAddressHandler;
+use PrestaShop\PrestaShop\Adapter\Address\AddressExtraPropertiesCopier;
+use PrestaShop\PrestaShop\Adapter\ContainerFinder;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Address\Command\EditCustomerAddressCommand;
 use PrestaShop\PrestaShop\Core\Domain\Address\CommandHandler\EditCustomerAddressHandlerInterface;
@@ -27,6 +30,10 @@ use PrestaShopException;
 #[AsCommandHandler]
 final class EditCustomerAddressHandler extends AbstractAddressHandler implements EditCustomerAddressHandlerInterface
 {
+    public function __construct(private readonly ?AddressExtraPropertiesCopier $extraPropertiesCopier = null)
+    {
+    }
+
     /**
      * {@inheritdoc}
      *
@@ -45,6 +52,11 @@ final class EditCustomerAddressHandler extends AbstractAddressHandler implements
                 // Get a copy of current address
                 $copyAddress = new Address($editedAddress->id);
 
+                // Keep direct instantiation without arguments compatible with existing callers.
+                $extraPropertiesCopier = $this->extraPropertiesCopier
+                    ?? (new ContainerFinder(Context::getContext()))->getContainer()->get(AddressExtraPropertiesCopier::class);
+                $editedAddress->prepareExtraPropertiesForDuplication($extraPropertiesCopier);
+
                 // Reset ID to force recreating a new address
                 $editedAddress->id = $editedAddress->id_address = null;
 
@@ -54,6 +66,7 @@ final class EditCustomerAddressHandler extends AbstractAddressHandler implements
                 if (false === $editedAddress->save()) {
                     throw new CannotAddAddressException(sprintf('Failed to add new address "%s"', $command->getAddress()));
                 }
+
                 // Soft delete the former address
                 if (false === $copyAddress->delete()) {
                     throw new DeleteAddressException(sprintf('Cannot delete Address object with id "%s".', $copyAddress->id), DeleteAddressException::FAILED_DELETE);

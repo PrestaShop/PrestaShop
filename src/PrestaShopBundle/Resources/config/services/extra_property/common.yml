@@ -102,3 +102,10 @@ services:
   PrestaShop\PrestaShop\Core\ExtraProperty\Value\ExtraPropertyWriterInterface:
     alias: 'PrestaShop\PrestaShop\Core\ExtraProperty\Value\ExtraPropertyWriter'
     public: true
+
+  PrestaShop\PrestaShop\Adapter\Address\AddressExtraPropertiesCopier:
+    public: true
+    arguments:
+      $connection: '@doctrine.dbal.default_connection'
+      $prefix: '%database_prefix%'
+      $logger: '@logger'
