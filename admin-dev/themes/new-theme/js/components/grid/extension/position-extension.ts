@@ -208,20 +208,19 @@ export default class PositionExtension {
   private computeMappingBetweenOldAndNewPositions(
     rowsData: Array<RowDatas>,
   ): Array<DNDPositions> {
-    const regex = /^row_(?<rowId>\d+)_(?<oldPosition>\d+)$/;
+    // Numbered groups: named groups need an ES2018 target, the tsconfig targets ES5.
+    const regex = /^row_(\d+)_(\d+)$/;
     const mapping: Array<DNDPositions> = [];
 
     // First loop is to create the mapping objects with old positions
     for (let i = 0; i < rowsData.length; i += 1) {
       const regexResult = regex.exec(rowsData[i].rowMarker);
 
-      if (regexResult
-        && !isUndefined(regexResult.groups)
-        && !isUndefined(regexResult.groups.rowId)
-        && !isUndefined(regexResult.groups.oldPosition)) {
-        const oldPosition: number = parseInt(regexResult?.groups?.oldPosition, 10);
+      if (regexResult) {
+        const [, rowId, oldPositionValue] = regexResult;
+        const oldPosition: number = parseInt(oldPositionValue, 10);
         mapping[i] = {
-          rowId: regexResult.groups.rowId,
+          rowId,
           oldPosition,
           newPosition: oldPosition,
         };
