@@ -944,8 +944,8 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
     }
 
     /**
-     * Does a soft delete on current object, using the "deleted" field in DB
-     * If the model object has no "deleted" property or no "deleted" definition field it will throw an exception
+     * Does a soft delete on current object, using the "deleted" or "is_deleted" field in DB
+     * If the model object has no such property or definition field it will throw an exception
      *
      * @return bool
      *
@@ -956,20 +956,24 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
     {
         $definitions = ObjectModel::getDefinition($this);
 
-        if (empty($definitions['fields']['deleted'])) {
-            throw new PrestaShopException('Field "deleted" is missing from definition in object model ' . get_class($this));
+        if (!empty($definitions['fields']['deleted'])) {
+            $field = 'deleted';
+        } elseif (!empty($definitions['fields']['is_deleted'])) {
+            $field = 'is_deleted';
+        } else {
+            throw new PrestaShopException('Field "deleted" or "is_deleted" is missing from definition in object model ' . get_class($this));
         }
-        if (!array_key_exists('deleted', get_object_vars($this))) {
-            throw new PrestaShopException('Property "deleted" is missing in object model ' . get_class($this));
+        if (!array_key_exists($field, get_object_vars($this))) {
+            throw new PrestaShopException('Property "' . $field . '" is missing in object model ' . get_class($this));
         }
         /* @phpstan-ignore-next-line */
-        $this->deleted = true;
+        $this->{$field} = true;
 
         // Only the flag is written. An object whose other fields are already invalid, an address
         // left behind by an import or an older version for instance, can then still be soft deleted
         // instead of being impossible to remove or to correct.
         $previousFieldsToUpdate = $this->getFieldsToUpdate();
-        $this->setFieldsToUpdate(['deleted' => true]);
+        $this->setFieldsToUpdate([$field => true]);
 
         try {
             return $this->update();

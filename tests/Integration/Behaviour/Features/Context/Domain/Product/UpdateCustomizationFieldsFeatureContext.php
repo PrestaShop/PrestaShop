@@ -9,6 +9,9 @@ declare(strict_types=1);
 namespace Tests\Integration\Behaviour\Features\Context\Domain\Product;
 
 use Behat\Gherkin\Node\TableNode;
+use Cart;
+use Configuration;
+use CustomizationField as LegacyCustomizationField;
 use Language;
 use PHPUnit\Framework\Assert;
 use PrestaShop\PrestaShop\Core\Domain\Product\Customization\Command\RemoveAllCustomizationFieldsFromProductCommand;
@@ -20,6 +23,7 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Customization\ValueObject\Customiz
 use PrestaShop\PrestaShop\Core\Domain\Product\Exception\ProductException;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
+use Product;
 use RuntimeException;
 use Tests\Integration\Behaviour\Features\Context\Util\PrimitiveUtils;
 
@@ -127,6 +131,48 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
         } catch (ProductException $e) {
             $this->setLastException($e);
         }
+    }
+
+    /**
+     * @Given customization field :fieldReference of product :productReference is used in a cart
+     */
+    public function useCustomizationFieldInCart(string $fieldReference, string $productReference): void
+    {
+        $cart = new Cart();
+        $cart->id_currency = (int) Configuration::get('PS_CURRENCY_DEFAULT');
+        $cart->id_lang = $this->getDefaultLangId();
+        $cart->id_shop = $this->getDefaultShopId();
+        $cart->add();
+
+        $customizationId = $cart->addTextFieldToProduct(
+            $this->getSharedStorage()->get($productReference),
+            $this->getSharedStorage()->get($fieldReference),
+            Product::CUSTOMIZE_TEXTFIELD,
+            'customized text',
+            true
+        );
+        Assert::assertNotFalse($customizationId, sprintf('Could not use customization field "%s" in a cart', $fieldReference));
+    }
+
+    /**
+     * @Then customization field :fieldReference should be soft deleted
+     */
+    public function assertCustomizationFieldIsSoftDeleted(string $fieldReference): void
+    {
+        $customizationField = new LegacyCustomizationField($this->getSharedStorage()->get($fieldReference));
+
+        Assert::assertNotNull($customizationField->id, sprintf('Customization field "%s" was deleted instead of being soft deleted', $fieldReference));
+        Assert::assertTrue((bool) $customizationField->is_deleted, sprintf('Customization field "%s" is not soft deleted', $fieldReference));
+    }
+
+    /**
+     * @Then customization field :fieldReference should not exist
+     */
+    public function assertCustomizationFieldDoesNotExist(string $fieldReference): void
+    {
+        $customizationField = new LegacyCustomizationField($this->getSharedStorage()->get($fieldReference));
+
+        Assert::assertNull($customizationField->id, sprintf('Customization field "%s" still exists', $fieldReference));
     }
 
     /**
