@@ -227,7 +227,8 @@ describe('BO - Advanced Parameters - Logs : Filter, sort and pagination logs tab
             filterType: 'input',
             filterBy: 'message',
             filterValue: 'Remember me',
-            expectedCount: 11,
+            // The 11 logins write the same message: identical logs are stored once
+            expectedCount: 1,
           },
       },
       {

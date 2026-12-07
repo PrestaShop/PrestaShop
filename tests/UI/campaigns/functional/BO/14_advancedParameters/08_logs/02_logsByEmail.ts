@@ -1,18 +1,13 @@
 import testContext from '@utils/testContext';
 import {resetSmtpConfigTest, setupSmtpConfigTest} from '@commonTests/BO/advancedParameters/smtp';
-import {createProductTest} from '@commonTests/BO/catalog/product';
 import {expect} from 'chai';
-import {faker} from '@faker-js/faker';
 
 import {
   boDashboardPage,
   boLoginPage,
   boLogsPage,
-  boProductsPage,
-  boProductsCreatePage,
   type BrowserContext,
   dataEmployees,
-  FakerProduct,
   type MailDev,
   type MailDevEmail,
   type Page,
@@ -28,18 +23,9 @@ describe('BO - Advanced Parameters - Logs : Logs by email', async () => {
   let allEmails: MailDevEmail[];
   let numberOfEmails: number;
   let mailListener: MailDev;
-  // Data to create product
-  const productData: FakerProduct = new FakerProduct({
-    type: 'standard',
-    taxRule: 'No tax',
-    quantity: 1,
-  });
 
   // Pre-Condition : Setup config SMTP
   setupSmtpConfigTest(`${baseContext}_preTest_1`);
-
-  // Pre-condition : Create product
-  createProductTest(productData, `${baseContext}_preTest_2`);
 
   // before and after functions
   before(async function () {
@@ -106,35 +92,24 @@ describe('BO - Advanced Parameters - Logs : Logs by email', async () => {
       expect(errorMessage).to.eq(boLogsPage.successfulUpdateMessage);
     });
 
-    it('should go to \'Catalog > Products\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToProductsPage', baseContext);
+    it('should logout from BO', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'logoutBO', baseContext);
 
-      await boDashboardPage.goToSubMenu(
-        page,
-        boDashboardPage.catalogParentLink,
-        boDashboardPage.productsLink,
-      );
+      await boDashboardPage.logoutBO(page);
 
-      const pageTitle = await boProductsPage.getPageTitle(page);
-      expect(pageTitle).to.contains(boProductsPage.pageTitle);
+      const pageTitle = await boLoginPage.getPageTitle(page);
+      expect(pageTitle).to.contains(boLoginPage.pageTitle);
     });
 
-    it('should go to the first product page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToEditPage', baseContext);
+    // Each login writes an "Informative only" log, never skipped as a duplicate
+    it('should login in BO again to write a log', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'loginBOAgain', baseContext);
 
-      await boProductsPage.goToProductPage(page, 1);
+      await boLoginPage.goTo(page, global.BO.URL);
+      await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
 
-      const pageTitle = await boProductsCreatePage.getPageTitle(page);
-      expect(pageTitle).to.contains(boProductsCreatePage.pageTitle);
-    });
-
-    it('should edit the product name', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'editProductNameEn', baseContext);
-
-      await boProductsCreatePage.setProductName(page, faker.commerce.productName(), 'en');
-
-      const message = await boProductsCreatePage.saveProduct(page);
-      expect(message).to.eq(boProductsCreatePage.successfulUpdateMessage);
+      const pageTitle = await boDashboardPage.getPageTitle(page);
+      expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
     it('should check the confirmation email', async function () {
@@ -143,15 +118,6 @@ describe('BO - Advanced Parameters - Logs : Logs by email', async () => {
       numberOfEmails = allEmails.length;
       expect(allEmails[numberOfEmails - 1].subject)
         .to.equal(`[${global.INSTALL.SHOP_NAME}] Log: You have a new alert from your store`);
-    });
-  });
-
-  describe('Delete created product', async () => {
-    it('should delete product', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'deleteProduct', baseContext);
-
-      const createProductMessage = await boProductsCreatePage.deleteProduct(page);
-      expect(createProductMessage).to.equal(boProductsPage.successfulDeleteMessage);
     });
   });
 

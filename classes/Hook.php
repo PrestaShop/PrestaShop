@@ -51,6 +51,8 @@ class HookCore extends ObjectModel
 
     protected static $disabledHookModules = [];
 
+    private static bool $isLoggingModuleError = false;
+
     /**
      * @see ObjectModel::$definition
      */
@@ -461,13 +463,14 @@ class HookCore extends ObjectModel
         } catch (ModuleErrorInterface $e) {
             // Exceptions that implements ModuleErrorInterface are usefull to display error messages
             throw $e;
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $environment = ServiceLocator::get(
                 '\\PrestaShop\\PrestaShop\\Adapter\\Environment'
             );
             if ($environment->isDebug()) {
                 throw new CoreException($e->getMessage(), $e->getCode(), $e);
             }
+            self::logModuleError($module, $hookName, $e);
         }
 
         return '';
@@ -1230,16 +1233,52 @@ class HookCore extends ObjectModel
 
         try {
             return $module->renderWidget($hook_name, $params);
-        } catch (Exception $e) {
+        } catch (Throwable $e) {
             $environment = ServiceLocator::get(
                 '\\PrestaShop\\PrestaShop\\Adapter\\Environment'
             );
             if ($environment->isDebug()) {
                 throw new CoreException($e->getMessage(), $e->getCode(), $e);
             }
+            self::logModuleError($module, $hook_name, $e);
         }
 
         return '';
+    }
+
+    /**
+     * Without debug mode a failing module must not break the page, but the error is kept in the shop logs
+     * (once: PrestaShopLogger skips identical logs).
+     *
+     * @param string|null $hookName null for a widget rendered without hook ({widget name="..."})
+     */
+    private static function logModuleError(Module $module, ?string $hookName, Throwable $error): void
+    {
+        // Writing the log runs hooks too (actionObjectAddBefore...): a module failing there would loop forever
+        if (self::$isLoggingModuleError) {
+            return;
+        }
+
+        self::$isLoggingModuleError = true;
+        try {
+            PrestaShopLogger::addLog(
+                sprintf(
+                    '%s of module %s failed: %s: %s in %s:%d',
+                    $hookName !== null ? 'Hook ' . $hookName : 'Widget',
+                    $module->name,
+                    get_class($error),
+                    $error->getMessage(),
+                    $error->getFile(),
+                    $error->getLine()
+                ),
+                PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR,
+                null,
+                'Module',
+                (int) $module->id
+            );
+        } finally {
+            self::$isLoggingModuleError = false;
+        }
     }
 
     /**
