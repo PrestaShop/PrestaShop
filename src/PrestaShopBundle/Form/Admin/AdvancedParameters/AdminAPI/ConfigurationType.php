@@ -63,7 +63,7 @@ class ConfigurationType extends TranslatorAwareType
             ])
             ->add('force_debug_secured', SwitchType::class, [
                 'label' => $this->trans('Force security in debug mode', 'Admin.Advparameters.Feature'),
-                'help' => $this->trans('Admin API forces the use of HTTPS with TLSv1.2 or higher, you can disable this check for debug mode only.', 'Admin.Advparameters.Help'),
+                'help' => $this->trans('Admin API forces the use of HTTPS with TLSv1.2 or higher and blocks the debug tools (Symfony profiler and toolbar), you can disable these protections for debug mode only. The debug tools are then accessible without authentication, do not disable them on a public shop.', 'Admin.Advparameters.Help'),
                 'required' => false,
                 'choices' => [
                     'Disabled' => false,

@@ -60,8 +60,10 @@ services:
     autowire: true
     arguments:
       $isDebug: '%kernel.debug%'
+      $profiler: '@?profiler'
     tags:
       - { name: kernel.event_listener, event: kernel.request, method: onKernelRequest }
+      - { name: kernel.event_listener, event: kernel.request, method: disableProfilerWhenSecured, priority: 256 }
 
   # Serializer modifications, the following services are automatically injected in the serializer Symfony service,
   # to limit their impact on the Admin they are only defined for the API context.
