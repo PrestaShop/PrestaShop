@@ -69,7 +69,7 @@ abstract class AbstractAttachmentHandler
      */
     protected function getUniqueFileName(): string
     {
-        $uniqueFileName = sha1(uniqid());
+        $uniqueFileName = bin2hex(random_bytes(20));
 
         return $uniqueFileName;
     }
