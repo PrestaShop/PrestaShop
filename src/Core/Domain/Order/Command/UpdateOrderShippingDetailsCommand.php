@@ -38,6 +38,7 @@ class UpdateOrderShippingDetailsCommand
      * @param int $currentOrderCarrierId
      * @param int $newCarrierId
      * @param string|null $trackingNumber
+     * @param bool $setShippedState whether to mark the order as shipped
      * @param bool $sendInTransitEmail whether to email the customer when the tracking number changes
      */
     public function __construct(
@@ -45,6 +46,7 @@ class UpdateOrderShippingDetailsCommand
         int $currentOrderCarrierId,
         int $newCarrierId,
         ?string $trackingNumber = '',
+        private bool $setShippedState = false,
         private bool $sendInTransitEmail = true,
     ) {
         $this->orderId = new OrderId($orderId);
@@ -83,6 +85,14 @@ class UpdateOrderShippingDetailsCommand
     public function getCurrentOrderCarrierId(): int
     {
         return $this->currentOrderCarrierId;
+    }
+
+    /**
+     * Returns whether to mark the order as shipped.
+     */
+    public function shouldSetShippedState(): bool
+    {
+        return $this->setShippedState;
     }
 
     /**

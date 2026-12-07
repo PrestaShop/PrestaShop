@@ -22,18 +22,20 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier
-     * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier with in-transit email :sendInTransitEmail
+     * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier with in-transit email :sendInTransitEmail and mark as shipped :setShippedState
      *
      * @param string $orderReference
      * @param string $trackingNumber
      * @param string $carrierReference
      * @param bool $sendInTransitEmail
+     * @param bool $setShippedState
      */
     public function updateOrderTrackingNumberToAndCarrierTo(
         string $orderReference,
         string $trackingNumber,
         string $carrierReference,
         bool $sendInTransitEmail = true,
+        bool $setShippedState = false,
     ): void {
         $orderId = SharedStorage::getStorage()->get($orderReference);
         $order = new Order($orderId);
@@ -46,6 +48,7 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
                 $order->getIdOrderCarrier(),
                 $newCarrierId,
                 $trackingNumber,
+                $setShippedState,
                 $sendInTransitEmail,
             )
         );

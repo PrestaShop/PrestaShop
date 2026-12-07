@@ -158,8 +158,10 @@ describe('BO - Orders - View and edit order : Check order carriers tab', async (
       expect(isModalVisible, 'Edit shipping modal is not visible!').to.eq(true);
 
       // Check the default shipping options in the modal.
-      expect(await page.locator('#update_order_shipping_set_shipped_state').isChecked()).to.equal(false);
-      expect(await page.locator('#update_order_shipping_send_in_transit_email').isChecked()).to.equal(true);
+      expect(await boOrdersViewBlockTabListPage.getShippingOptions(page)).to.deep.equal({
+        markAsShipped: false,
+        sendInTransitEmail: true,
+      });
     });
 
     it('should update the carrier and add a tracking number', async function () {
@@ -193,9 +195,8 @@ describe('BO - Orders - View and edit order : Check order carriers tab', async (
       for (let submission = 0; submission < 2; submission++) {
         await boOrdersViewBlockTabListPage.goToCarriersTab(page);
         await boOrdersViewBlockTabListPage.clickOnEditLink(page);
-        await page.getByText('Mark order as shipped', {exact: true}).click();
 
-        const result = await boOrdersViewBlockTabListPage.setShippingDetails(page, shippingDetailsData);
+        const result = await boOrdersViewBlockTabListPage.setShippingDetails(page, shippingDetailsData, true);
         expect(result).to.equal(boOrdersViewBlockTabListPage.successfulUpdateMessage);
         expect(await boOrdersViewBlockTabListPage.getOrderStatus(page)).to.equal(dataOrderStatuses.shipped.name);
         expect(await boOrdersViewBlockTabListPage.getStatusesNumber(page)).to.equal(2);

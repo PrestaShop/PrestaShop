@@ -8,6 +8,7 @@ namespace PrestaShop\PrestaShop\Adapter\Order\CommandHandler;
 
 use Carrier;
 use Cart;
+use Configuration;
 use Customer;
 use Hook;
 use Language;
@@ -15,6 +16,7 @@ use OrderCarrier;
 use PrestaShop\PrestaShop\Adapter\ContextStateManager;
 use PrestaShop\PrestaShop\Adapter\Order\AbstractOrderHandler;
 use PrestaShop\PrestaShop\Adapter\Order\OrderAmountUpdater;
+use PrestaShop\PrestaShop\Adapter\Order\OrderStatusUpdater;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\UpdateOrderShippingDetailsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\CommandHandler\UpdateOrderShippingDetailsHandlerInterface;
@@ -40,8 +42,11 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
     /**
      * @param OrderAmountUpdater $orderAmountUpdater
      */
-    public function __construct(OrderAmountUpdater $orderAmountUpdater, ContextStateManager $contextStateManager)
-    {
+    public function __construct(
+        OrderAmountUpdater $orderAmountUpdater,
+        ContextStateManager $contextStateManager,
+        private readonly OrderStatusUpdater $orderStatusUpdater,
+    ) {
         $this->orderAmountUpdater = $orderAmountUpdater;
         $this->contextStateManager = $contextStateManager;
     }
@@ -94,6 +99,14 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
             $orderCarrier->tracking_number = pSQL($trackingNumber);
             if (!$orderCarrier->update()) {
                 throw new OrderException('The order carrier cannot be updated.');
+            }
+
+            // Use the standard status change to record order history and include the saved tracking link in the status email.
+            if ($command->shouldSetShippedState()) {
+                $shippedStatusId = (int) Configuration::get('PS_OS_SHIPPING');
+                if ((int) $order->current_state !== $shippedStatusId) {
+                    $this->orderStatusUpdater->update($order, $shippedStatusId);
+                }
             }
 
             // Notify integrations of a new tracking number and send the in-transit email if requested.
