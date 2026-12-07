@@ -4715,7 +4715,7 @@ class CartCore extends ObjectModel
                 $customized_value = $custom['value'];
 
                 if ((int) $custom['type'] == Product::CUSTOMIZE_FILE) {
-                    $customized_value = md5(uniqid((string) mt_rand(0, mt_getrandmax()), true));
+                    $customized_value = bin2hex(random_bytes(16));
                     Tools::copy(_PS_UPLOAD_DIR_ . $custom['value'], _PS_UPLOAD_DIR_ . $customized_value);
                     Tools::copy(_PS_UPLOAD_DIR_ . $custom['value'] . '_small', _PS_UPLOAD_DIR_ . $customized_value . '_small');
                 }

@@ -106,7 +106,7 @@ class FileUploader implements FileUploaderInterface
     protected function generateFileName(): string
     {
         do {
-            $uniqid = sha1(uniqid()); // must be a sha1
+            $uniqid = bin2hex(random_bytes(20)); // must look like a sha1 (40 hex characters)
         } while (file_exists($this->downloadDirectory . $uniqid));
 
         return $uniqid;

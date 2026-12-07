@@ -122,7 +122,7 @@ final class AddCustomizationHandler extends AbstractCartHandler implements AddCu
         if (!($tmpName = tempnam(_PS_TMP_IMG_DIR_, 'PS')) || !copy($file->getPathname(), $tmpName)) {
             throw new FileUploadException('An error occurred during the image upload process.');
         }
-        $fileName = md5(uniqid('', true));
+        $fileName = bin2hex(random_bytes(16));
         $resized = ImageManager::resize($tmpName, _PS_UPLOAD_DIR_ . $fileName)
             && ImageManager::resize(
                 $tmpName,
