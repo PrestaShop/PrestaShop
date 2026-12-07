@@ -44,7 +44,12 @@ class AdminSearchControllerCore extends AdminController
 
     public function getTabSlug()
     {
-        return 'ROLE_MOD_TAB_ADMINSEARCHCONF_';
+        // Indexing is managed from the shop's search settings.
+        if ($this->isCronTask()) {
+            return 'ROLE_MOD_TAB_ADMINSEARCHCONF_';
+        }
+
+        return parent::getTabSlug();
     }
 
     public function postProcess()
