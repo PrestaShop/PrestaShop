@@ -468,6 +468,11 @@ class OrderStateController extends PrestaShopAdminController
                     [sprintf('"%s"', $this->trans('Name', [], 'Admin.Global'))],
                     'Admin.Notifications.Error',
                 ),
+                OrderStateConstraintException::INVALID_TEMPLATE => $this->trans(
+                    'The %s field is invalid.',
+                    [sprintf('"%s"', $this->trans('Template', [], 'Admin.Shopparameters.Feature'))],
+                    'Admin.Notifications.Error',
+                ),
             ],
             MissingOrderStateRequiredFieldsException::class => $this->trans(
                 'The %s field is required.',
