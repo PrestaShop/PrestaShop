@@ -165,7 +165,8 @@ class PrestaShopLoggerCore extends ObjectModel
         if ($allowDuplicate || !$log->isPresent()) {
             $res = $log->add();
             if ($res) {
-                self::$is_present[$log->getHash()] = isset(self::$is_present[$log->getHash()]) ? self::$is_present[$log->getHash()] + 1 : 1;
+                $presenceKey = $log->getPresenceKey();
+                self::$is_present[$presenceKey] = isset(self::$is_present[$presenceKey]) ? self::$is_present[$presenceKey] + 1 : 1;
 
                 // Only for a log actually written: a skipped duplicate must not send one alert per occurrence
                 if ($objectType != 'MailerMessage') {
@@ -185,17 +186,18 @@ class PrestaShopLoggerCore extends ObjectModel
     public function getHash()
     {
         if (empty($this->hash)) {
-            $this->hash = md5(
-                $this->message .
-                $this->severity .
-                $this->error_code .
-                $this->object_type .
-                $this->object_id .
-                $this->id_shop .
-                $this->id_shop_group .
-                $this->id_lang .
-                $this->in_all_shops
-            );
+            // Separated fields: "Foo1" + 2 and "Foo" + 12 must not give the same hash
+            $this->hash = md5(serialize([
+                $this->message,
+                $this->severity,
+                $this->error_code,
+                $this->object_type,
+                $this->object_id,
+                $this->id_shop,
+                $this->id_shop_group,
+                $this->id_lang,
+                $this->in_all_shops,
+            ]));
         }
 
         return $this->hash;
@@ -215,8 +217,9 @@ class PrestaShopLoggerCore extends ObjectModel
      */
     protected function isPresent()
     {
-        if (!isset(self::$is_present[$this->getHash()])) {
-            self::$is_present[$this->getHash()] = Db::getInstance()->getValue(
+        $presenceKey = $this->getPresenceKey();
+        if (!isset(self::$is_present[$presenceKey])) {
+            self::$is_present[$presenceKey] = Db::getInstance()->getValue(
                 (new DbQuery())
                     ->select('COUNT(*)')
                     ->from('log', 'l')
@@ -234,7 +237,15 @@ class PrestaShopLoggerCore extends ObjectModel
             );
         }
 
-        return self::$is_present[$this->getHash()];
+        return self::$is_present[$presenceKey];
+    }
+
+    /**
+     * Dated: a process running past midnight must log again the next day.
+     */
+    protected function getPresenceKey(): string
+    {
+        return date('Y-m-d') . '_' . $this->getHash();
     }
 
     protected static function getMinimumLevelInDB(): int

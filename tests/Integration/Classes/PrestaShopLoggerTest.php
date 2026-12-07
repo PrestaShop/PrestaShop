@@ -81,6 +81,13 @@ class PrestaShopLoggerTest extends KernelTestCase
         self::assertSame(2, $this->countLogs());
     }
 
+    public function testLogsWithFieldsGivingTheSameConcatenationAreBothWritten(): void
+    {
+        // Both concatenate to "<message>330"
+        self::assertTrue(PrestaShopLogger::addLog(self::MESSAGE . '3', PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR, 0));
+        self::assertTrue(PrestaShopLogger::addLog(self::MESSAGE, PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR, 30));
+    }
+
     public function testDuplicateIsWrittenWhenAllowed(): void
     {
         PrestaShopLogger::addLog(self::MESSAGE, PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR);
