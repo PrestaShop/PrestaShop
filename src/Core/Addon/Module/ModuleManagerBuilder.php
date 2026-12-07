@@ -28,6 +28,7 @@ use PrestaShop\PrestaShop\Core\Module\ModuleManager;
 use PrestaShop\PrestaShop\Core\Module\ModuleRepository;
 use PrestaShop\PrestaShop\Core\Module\SourceHandler\SourceHandlerFactory;
 use PrestaShopBundle\Event\Dispatcher\NullDispatcher;
+use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\Routing\Loader\YamlFileLoader;
@@ -53,7 +54,11 @@ class ModuleManagerBuilder
     protected static $moduleDataProvider = null;
     protected static $translator = null;
     protected static $instance = null;
+    /**
+     * @deprecated since 9.3, the module repository now uses a PSR-6 cache pool
+     */
     protected static $cacheProvider = null;
+    private static ?CacheItemPoolInterface $cachePool = null;
     /**
      * @var ApiClientContext
      */
@@ -125,7 +130,7 @@ class ModuleManagerBuilder
                 self::$modulesRepository = new ModuleRepository(
                     self::$moduleDataProvider,
                     self::$adminModuleDataProvider,
-                    self::$cacheProvider,
+                    self::$cachePool,
                     new HookManager(),
                     _PS_MODULE_DIR_,
                     $this->getLanguageContext(),
@@ -158,13 +163,12 @@ class ModuleManagerBuilder
 
         $kernelDir = realpath($this->getConfigDir() . '/../../var');
         $cacheDir = $kernelDir . ($this->isDebug ? '/cache/dev' : '/cache/prod');
-        self::$cacheProvider = DoctrineProvider::wrap(
-            new FilesystemAdapter(
-                '',
-                0,
-                $cacheDir . '/doctrine'
-            )
+        self::$cachePool = new FilesystemAdapter(
+            '',
+            0,
+            $cacheDir . '/doctrine'
         );
+        self::$cacheProvider = DoctrineProvider::wrap(self::$cachePool);
 
         self::$legacyLogger = new LegacyLogger();
 
