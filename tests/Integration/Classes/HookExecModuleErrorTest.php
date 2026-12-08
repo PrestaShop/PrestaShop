@@ -74,11 +74,11 @@ class HookExecModuleErrorTest extends KernelTestCase
     {
         $this->setDebugMode(false);
 
-        self::assertSame('', Hook::exec(self::HOOK_NAME));
-        self::assertSame('', Hook::exec(self::HOOK_NAME));
+        self::assertSame('', $this->execHook());
+        self::assertSame('', $this->execHook());
         // Another request: the logger per-request cache is empty
         (new ReflectionProperty(PrestaShopLogger::class, 'is_present'))->setValue(null, []);
-        self::assertSame('', Hook::exec(self::HOOK_NAME));
+        self::assertSame('', $this->execHook());
 
         $logs = $this->getLogs('Hook ' . self::HOOK_NAME . ' of module ' . self::MODULE_NAME . ' failed: TypeError: Simulated module error');
         self::assertCount(1, $logs);
@@ -93,7 +93,7 @@ class HookExecModuleErrorTest extends KernelTestCase
         Module::getInstanceByName(self::MODULE_NAME)->registerHook(self::LOGGER_HOOK_NAME, [1]);
         Cache::clean('*');
 
-        self::assertSame('', Hook::exec(self::HOOK_NAME));
+        self::assertSame('', $this->execHook());
 
         self::assertCount(1, $this->getLogs('Hook ' . self::HOOK_NAME . ' of module ' . self::MODULE_NAME . ' failed'));
         self::assertCount(0, $this->getLogs('Hook ' . self::LOGGER_HOOK_NAME . ' of module'));
@@ -118,6 +118,14 @@ class HookExecModuleErrorTest extends KernelTestCase
         $this->expectExceptionMessage('Simulated module error');
 
         Hook::exec(self::HOOK_NAME);
+    }
+
+    /**
+     * @phpstan-impure
+     */
+    private function execHook(): mixed
+    {
+        return Hook::exec(self::HOOK_NAME);
     }
 
     private function setDebugMode(bool $isDebug): void

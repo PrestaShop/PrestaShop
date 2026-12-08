@@ -24,4 +24,8 @@ class OrderStateConstraintException extends OrderStateException
      * @var int
      */
     public const INVALID_FILE_SIZE = 3;
+    /**
+     * @var int Code is used when a mail template does not exist for its language
+     */
+    public const INVALID_TEMPLATE = 4;
 }

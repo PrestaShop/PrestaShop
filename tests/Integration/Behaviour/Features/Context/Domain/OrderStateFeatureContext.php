@@ -18,6 +18,7 @@ use PrestaShop\PrestaShop\Core\Domain\OrderState\Command\EditOrderStateCommand;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\BulkDeleteOrderStateException;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\DeleteOrderStateException;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\MissingOrderStateRequiredFieldsException;
+use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\OrderStateConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\OrderStateException;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\OrderStateNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Query\GetOrderStateForEditing;
@@ -171,6 +172,15 @@ class OrderStateFeatureContext extends AbstractDomainFeatureContext
         /** @var MissingOrderStateRequiredFieldsException $exception */
         $exception = $this->assertLastErrorIs(MissingOrderStateRequiredFieldsException::class);
         Assert::assertSame(['template'], $exception->getMissingRequiredFields());
+    }
+
+    /**
+     * @Then I should get an order state constraint error with code :errorCode
+     */
+    public function assertOrderStateConstraintError(string $errorCode): void
+    {
+        $code = constant(OrderStateConstraintException::class . '::' . $errorCode);
+        $this->assertLastErrorIs(OrderStateConstraintException::class, $code);
     }
 
     /**
