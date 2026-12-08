@@ -6,6 +6,7 @@
 
 namespace PrestaShop\PrestaShop\Core\Form\ChoiceProvider;
 
+use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 use PrestaShop\PrestaShop\Core\Module\ModuleCollection;
 use PrestaShop\PrestaShop\Core\Module\ModuleInterface;
@@ -41,7 +42,7 @@ final class ModuleByNameChoiceProvider implements FormChoiceProviderInterface
         }
 
         // Order modules alphabetically
-        ksort($moduleChoices);
+        FormChoiceFormatter::sortChoicesByLabel($moduleChoices);
 
         return $moduleChoices;
     }

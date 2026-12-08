@@ -6,6 +6,7 @@
 
 namespace PrestaShop\PrestaShop\Core\Form\ChoiceProvider;
 
+use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 use PrestaShop\PrestaShop\Core\Localization\CLDR\CurrencyData;
 
@@ -49,7 +50,9 @@ final class CurrencyNameByIsoCodeChoiceProvider implements FormChoiceProviderInt
 
             $result[$displayName] = $isoCode;
         }
-        ksort($result);
+
+        // Order currencies by their displayed names.
+        FormChoiceFormatter::sortChoicesByLabel($result);
 
         return $result;
     }

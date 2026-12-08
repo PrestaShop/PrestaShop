@@ -8,6 +8,9 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Form;
 
+use Collator;
+use Locale;
+
 /**
  * Class that formats choices for Symfony forms.
  */
@@ -78,10 +81,28 @@ class FormChoiceFormatter
 
         // Order data by displayed value, if desired
         if ($sortByName) {
-            ksort($finalChoices);
+            self::sortChoicesByLabel($finalChoices);
         }
 
         return $finalChoices;
+    }
+
+    /**
+     * Sorts choices by their displayed labels using the current locale by default.
+     */
+    public static function sortChoicesByLabel(array &$choices, ?string $locale = null): void
+    {
+        // Compare labels in the selected language and order embedded numbers naturally.
+        $collator = new Collator($locale ?? Locale::getDefault());
+        $collator->setStrength(Collator::SECONDARY);
+        $collator->setAttribute(Collator::NUMERIC_COLLATION, Collator::ON);
+
+        // ICU can only compare valid UTF-8 labels.
+        uksort($choices, static function (string $left, string $right) use ($collator): int {
+            $result = $collator->compare($left, $right);
+
+            return $result === false ? strnatcasecmp($left, $right) : $result;
+        });
     }
 
     /*

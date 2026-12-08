@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Form;
 
+use Locale;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 
@@ -25,10 +26,43 @@ class FormChoiceFormatterTest extends TestCase
     public function testFormatFormChoices(array $rawOptions, string $idKey, string $nameKey, bool $sortByName, array $expectedFormattedChoices): void
     {
         $returnedFormattedChoices = FormChoiceFormatter::formatFormChoices($rawOptions, $idKey, $nameKey, $sortByName);
-        $this->assertEquals($expectedFormattedChoices, $returnedFormattedChoices);
+        $this->assertSame($expectedFormattedChoices, $returnedFormattedChoices);
     }
 
-    public function getFormOptionsToFormat(): iterable
+    /**
+     * @dataProvider localizedChoiceOrders
+     */
+    public function testSortChoicesInCurrentLocale(string $locale, array $expectedLabels): void
+    {
+        // Use the same labels and IDs for both languages.
+        $labels = ['Šedá', 'Chata', 'Zelená', 'Černá 10', 'Sada', 'Iris', 'Černá 2', 'Hnědá', 'Cihlová', 'Dub'];
+        $choices = [];
+        foreach ($labels as $id => $label) {
+            $choices[] = ['id' => $id, 'label' => $label];
+        }
+
+        // Format the choices in the language selected for the request.
+        $previousLocale = Locale::getDefault();
+        try {
+            Locale::setDefault($locale);
+            $formattedChoices = FormChoiceFormatter::formatFormChoices($choices, 'id', 'label');
+        } finally {
+            Locale::setDefault($previousLocale);
+        }
+
+        // Check the displayed order of the choices.
+        $this->assertSame($expectedLabels, array_keys($formattedChoices));
+    }
+
+    public static function localizedChoiceOrders(): array
+    {
+        return [
+            'Czech' => ['cs-CZ', ['Cihlová', 'Černá 2', 'Černá 10', 'Dub', 'Hnědá', 'Chata', 'Iris', 'Sada', 'Šedá', 'Zelená']],
+            'English' => ['en-US', ['Černá 2', 'Černá 10', 'Chata', 'Cihlová', 'Dub', 'Hnědá', 'Iris', 'Sada', 'Šedá', 'Zelená']],
+        ];
+    }
+
+    public static function getFormOptionsToFormat(): iterable
     {
         yield 'manufacturer list with duplicates' => [
             [
