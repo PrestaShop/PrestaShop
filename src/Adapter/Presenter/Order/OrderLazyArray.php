@@ -25,7 +25,6 @@ use PrestaShop\PrestaShop\Adapter\Presenter\AbstractLazyArray;
 use PrestaShop\PrestaShop\Adapter\Presenter\Cart\CartPresenter;
 use PrestaShop\PrestaShop\Adapter\Presenter\LazyArrayAttribute;
 use PrestaShop\PrestaShop\Adapter\Presenter\Object\ObjectPresenter;
-use PrestaShop\PrestaShop\Adapter\Presenter\Product\ProductImagesTrait;
 use PrestaShop\PrestaShop\Adapter\Product\PriceFormatter;
 use PrestaShop\PrestaShop\Adapter\Shipment\ShipmentTotalsCalculatorInterface;
 use PrestaShop\PrestaShop\Core\Util\ColorBrightnessCalculator;
@@ -38,11 +37,10 @@ use ProductDownload;
 use ReflectionException;
 use TaxConfiguration;
 use Tools;
+use Validate;
 
 class OrderLazyArray extends AbstractLazyArray
 {
-    use ProductImagesTrait;
-
     /** @var CartPresenter */
     private $cartPresenter;
 
@@ -172,19 +170,14 @@ class OrderLazyArray extends AbstractLazyArray
     #[LazyArrayAttribute(arrayAccess: true)]
     public function getProducts()
     {
-        // Load the purchased lines and payment state from the order.
         $order = $this->order;
+
         $orderProducts = $order->getProducts();
         $orderPaid = $order->getCurrentOrderState() && $order->getCurrentOrderState()->paid;
 
-        // Load display settings and the currency used at checkout.
-        $includeTaxes = $this->includeTaxes();
-        $currency = Currency::getCurrencyInstance((int) $order->id_currency);
         $context = Context::getContext();
         $imageRetriever = new ImageRetriever($context->link);
-        $useCombinationImage = (bool) Configuration::get('PS_USE_COMBINATION_IMAGE_IN_LISTING');
-
-        // Present each purchased line with its recorded price and available catalog details.
+        $includeTaxes = $this->includeTaxes();
         foreach ($orderProducts as &$orderProduct) {
             // Use data from OrderDetail in case that the Product has been deleted
             $orderProduct['name'] = $orderProduct['product_name'];
@@ -192,26 +185,51 @@ class OrderLazyArray extends AbstractLazyArray
             $orderProduct['id_product'] = $orderProduct['product_id'];
             $orderProduct['id_product_attribute'] = $orderProduct['product_attribute_id'];
 
-            // Load attributes and price impacts for the purchased combination.
-            $combinationId = (int) $orderProduct['product_attribute_id'];
-            $attributes = [];
-            if ($combinationId) {
-                $product = new Product((int) $orderProduct['product_id'], false, (int) $order->id_lang, (int) $order->id_shop);
-                $attributes = $product->getAttributesGroups((int) $order->id_lang, $combinationId);
+            // The order detail keeps the purchased product ID even after the product is deleted.
+            $orderProduct['attributes'] = [];
+            $orderProduct['default_image'] = false;
+            $orderProduct['cover'] = false;
+            $orderProduct['unit_price_full'] = '';
+            $product = new Product((int) $orderProduct['product_id'], false, (int) $order->id_lang, (int) $order->id_shop);
+            if (Validate::isLoadedObject($product) && $product->isAssociatedToShop((int) $order->id_shop)) {
+                // Load the attributes and price impacts of the purchased combination.
+                $attributes = [];
+                if ($orderProduct['product_attribute_id']) {
+                    $attributes = $product->getAttributesGroups((int) $order->id_lang, (int) $orderProduct['product_attribute_id']);
+                }
+                $orderProduct['attributes'] = array_column($attributes, 'attribute_name', 'public_group_name');
+
+                // Use the product cover and the first image assigned to the purchased combination.
+                $images = $imageRetriever->getAllProductImages($orderProduct, $context->language);
+                foreach ($images as $image) {
+                    if ($image['cover']) {
+                        $orderProduct['cover'] = $image;
+                    }
+                    if (!$orderProduct['default_image'] && in_array($orderProduct['product_attribute_id'], $image['associatedVariants'])) {
+                        $orderProduct['default_image'] = $image;
+                    }
+                }
+
+                // Fall back to the first product image when the combination has no image of its own.
+                $orderProduct['default_image'] = $orderProduct['default_image'] ?: reset($images);
+                $orderProduct['cover'] = $orderProduct['cover'] ?: $orderProduct['default_image'];
+
+                // Format the price paid per measurement unit using the available catalog ratio.
+                $orderProduct['unit_price_full'] = $this->getFormattedUnitPrice($orderProduct, $attributes[0] ?? null, $includeTaxes, Currency::getCurrencyInstance((int) $order->id_currency));
             }
-            $orderProduct['attributes'] = array_column($attributes, 'attribute_name', 'public_group_name');
 
-            // Select the combination image and listing cover from the product's images.
-            $images = $this->getProductImageFields($imageRetriever->getAllProductImages($orderProduct, $context->language), $combinationId, $useCombinationImage);
-            $orderProduct['cover'] = $images['cover'];
-            $orderProduct['default_image'] = $images['default_image'];
+            $productPrice = $includeTaxes ? 'product_price_wt' : 'product_price';
+            $totalPrice = $includeTaxes ? 'total_wt' : 'total_price';
 
-            // Format the recorded prices in the order currency, including the price per measurement unit when available.
-            $orderProduct['unit_price_full'] = $this->getFormattedUnitPrice($orderProduct, $attributes[0] ?? null, $includeTaxes, $currency);
-            $orderProduct['price'] = $this->priceFormatter->format($orderProduct[$includeTaxes ? 'product_price_wt' : 'product_price'], $currency);
-            $orderProduct['total'] = $this->priceFormatter->format($orderProduct[$includeTaxes ? 'total_wt' : 'total_price'], $currency);
+            $orderProduct['price'] = $this->priceFormatter->format(
+                $orderProduct[$productPrice],
+                Currency::getCurrencyInstance((int) $order->id_currency)
+            );
+            $orderProduct['total'] = $this->priceFormatter->format(
+                $orderProduct[$totalPrice],
+                Currency::getCurrencyInstance((int) $order->id_currency)
+            );
 
-            // Add the download link for paid virtual products.
             if ($orderPaid && $orderProduct['is_virtual']) {
                 $id_product_download = ProductDownload::getIdFromIdProduct($orderProduct['product_id']);
                 $product_download = new ProductDownload($id_product_download);
