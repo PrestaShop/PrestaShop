@@ -177,6 +177,8 @@ class OrderProductForViewing implements JsonSerializable
      * @param OrderProductCustomizationsForViewing|null $customizations
      * @param string $mpn
      * @param int[] $shipmentIds
+     * @param bool $productExistsInCatalog
+     * @param bool $combinationExistsInCatalog
      */
     public function __construct(
         ?int $orderDetailId,
@@ -205,7 +207,9 @@ class OrderProductForViewing implements JsonSerializable
         array $packItems = [],
         ?OrderProductCustomizationsForViewing $customizations = null,
         string $mpn = '',
-        array $shipmentIds = []
+        array $shipmentIds = [],
+        private readonly bool $productExistsInCatalog = true,
+        private readonly bool $combinationExistsInCatalog = true
     ) {
         $this->id = $id;
         $this->combinationId = $combinationId;
@@ -270,6 +274,16 @@ class OrderProductForViewing implements JsonSerializable
     public function getCombinationId(): int
     {
         return $this->combinationId;
+    }
+
+    public function productExistsInCatalog(): bool
+    {
+        return $this->productExistsInCatalog;
+    }
+
+    public function combinationExistsInCatalog(): bool
+    {
+        return $this->combinationExistsInCatalog;
     }
 
     /**

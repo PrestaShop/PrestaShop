@@ -591,15 +591,17 @@ class OrderCore extends ObjectModel
 
     public function getProductsDetail()
     {
-        // The `od.ecotax` is a newly added at end as ecotax is used in multiples columns but it's the ecotax value we need
-        $sql = 'SELECT p.*, ps.*, od.*';
-        $sql .= ' FROM `%sorder_detail` od';
-        $sql .= ' LEFT JOIN `%sproduct` p ON (p.id_product = od.product_id)';
-        $sql .= ' LEFT JOIN `%sproduct_shop` ps ON (ps.id_product = p.id_product AND ps.id_shop = od.id_shop)';
-        $sql .= ' WHERE od.`id_order` = %d';
-        $sql = sprintf($sql, _DB_PREFIX_, _DB_PREFIX_, _DB_PREFIX_, (int) $this->id);
-
-        return Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS($sql);
+        // Select order detail fields last so shared columns such as ecotax use the value recorded on the order.
+        return Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
+            SELECT p.*, ps.*, od.*,
+                p.id_product IS NOT NULL AS product_exists_in_catalog,
+                pa.id_product_attribute IS NOT NULL AS combination_exists_in_catalog
+            FROM `' . _DB_PREFIX_ . 'order_detail` od
+            LEFT JOIN `' . _DB_PREFIX_ . 'product` p ON (p.id_product = od.product_id)
+            LEFT JOIN `' . _DB_PREFIX_ . 'product_shop` ps ON (ps.id_product = p.id_product AND ps.id_shop = od.id_shop)
+            LEFT JOIN `' . _DB_PREFIX_ . 'product_attribute` pa ON (pa.id_product_attribute = od.product_attribute_id)
+            WHERE od.id_order = ' . (int) $this->id
+        );
     }
 
     public function getFirstMessage()

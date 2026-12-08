@@ -11,34 +11,46 @@
     {% endif %}
   </td>
   <td class="cellProductName">
-    <a href="{{ path('admin_products_edit', {productId: product.id}) }}" target="_blank">
-      <p class="mb-0 productName">{{ product.name }}</p>
-      {% if product.reference %}
-        <p class="mb-0 productReference">
-          {{ 'Reference number:'|trans({}, 'Admin.Orderscustomers.Feature') }}
-          {{ product.reference }}
-        </p>
+    {# Link the product name to its catalog entry. #}
+    <p class="mb-0 productName">
+      {% if product.productExistsInCatalog %}
+        <a href="{{ path('admin_products_edit', {productId: product.id}) }}" target="_blank">{{ product.name }}</a>
+      {% else %}
+        {{ product.name }}
       {% endif %}
-      {% if product.mpn is not empty %}
-        <p class="mb-0 productSupplierReference">
-          {{ 'MPN:'|trans({}, 'Admin.Orderscustomers.Feature') }}
-          {{ product.mpn }}
-        </p>
-      {% endif %}
-      {% if product.supplierReference is not empty %}
-        <p class="mb-0 productSupplierReference">
-          {{ 'Supplier reference:'|trans({}, 'Admin.Orderscustomers.Feature') }}
-          {{ product.supplierReference }}
-        </p>
-      {% endif %}
-      {% if isImprovedShipmentFeatureFlagEnabled is defined and isImprovedShipmentFeatureFlagEnabled and product.shipmentIds is not empty %}
-        <p class="mb-0 productShipmentNumber">
-          {{ 'Shipment number: %shipment_id%'|trans({
-              '%shipment_id%': product.shipmentIds|join(', '),
-          }, 'Admin.Orderscustomers.Feature') }}
-        </p>
-      {% endif %}
-    </a>
+    </p>
+    {% if product.reference %}
+      <p class="mb-0 productReference">
+        {{ 'Reference number:'|trans({}, 'Admin.Orderscustomers.Feature') }}
+        {{ product.reference }}
+      </p>
+    {% endif %}
+    {% if product.mpn is not empty %}
+      <p class="mb-0 productSupplierReference">
+        {{ 'MPN:'|trans({}, 'Admin.Orderscustomers.Feature') }}
+        {{ product.mpn }}
+      </p>
+    {% endif %}
+    {% if product.supplierReference is not empty %}
+      <p class="mb-0 productSupplierReference">
+        {{ 'Supplier reference:'|trans({}, 'Admin.Orderscustomers.Feature') }}
+        {{ product.supplierReference }}
+      </p>
+    {% endif %}
+    {% if isImprovedShipmentFeatureFlagEnabled is defined and isImprovedShipmentFeatureFlagEnabled and product.shipmentIds is not empty %}
+      <p class="mb-0 productShipmentNumber">
+        {{ 'Shipment number: %shipment_id%'|trans({
+            '%shipment_id%': product.shipmentIds|join(', '),
+        }, 'Admin.Orderscustomers.Feature') }}
+      </p>
+    {% endif %}
+
+    {# Identify the catalog item missing from the order line. #}
+    {% if not product.productExistsInCatalog %}
+      <span class="badge badge-dark">{{ 'Deleted product'|trans({}, 'Admin.Orderscustomers.Feature') }}</span>
+    {% elseif product.combinationId and not product.combinationExistsInCatalog %}
+      <span class="badge badge-dark">{{ 'Deleted combination'|trans({}, 'Admin.Orderscustomers.Feature') }}</span>
+    {% endif %}
     {% if product.type == constant('PrestaShop\\PrestaShop\\Core\\Domain\\Order\\QueryResult\\OrderProductForViewing::TYPE_PACK') and product.customizations is null %}
       <span class="btn-product-pack-modal d-print-none" data-toggle="modal" data-target="#product-pack-modal" data-pack-items="{{ product.packItems|json_encode }}">
         <strong>{{ 'View pack content'|trans({}, 'Admin.Actions') }}</strong>
