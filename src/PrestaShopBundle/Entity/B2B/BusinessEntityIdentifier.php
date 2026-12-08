@@ -11,59 +11,36 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * BusinessEntityIdentifier.
- *
- * @ORM\Table(indexes={
- *
- *     @ORM\Index(name="business_entity_identifier_id_business_entity_idx", columns={"id_business_entity"}),
- *     @ORM\Index(name="business_entity_identifier_id_business_identifier_idx", columns={"id_business_identifier"}),
- *     @ORM\Index(name="business_entity_identifier_value_idx", columns={"value"})
- * }, uniqueConstraints={
- *
- *     @ORM\UniqueConstraint(name="uniq_business_entity_identifier", columns={"id_business_entity", "id_business_identifier"})
- * })
- *
- * @ORM\HasLifecycleCallbacks
- *
- * @ORM\Entity()
  */
+#[ORM\Table]
+#[ORM\Index(name: 'business_entity_identifier_id_business_entity_idx', columns: ['id_business_entity'])]
+#[ORM\Index(name: 'business_entity_identifier_id_business_identifier_idx', columns: ['id_business_identifier'])]
+#[ORM\Index(name: 'business_entity_identifier_value_idx', columns: ['value'])]
+#[ORM\UniqueConstraint(name: 'uniq_business_entity_identifier', columns: ['id_business_entity', 'id_business_identifier'])]
+#[ORM\HasLifecycleCallbacks]
+#[ORM\Entity]
 class BusinessEntityIdentifier
 {
-    /**
-     * @ORM\Id
-     *
-     * @ORM\Column(name="id_identifier", type="integer", options={"unsigned"=true})
-     *
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Id]
+    #[ORM\Column(name: 'id_identifier', type: 'integer', options: ['unsigned' => true])]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private int $id;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntity", inversedBy="businessEntityIdentifiers")
-     *
-     * @ORM\JoinColumn(name="id_business_entity", referencedColumnName="id_business_entity", nullable=false)
-     */
+    #[ORM\JoinColumn(name: 'id_business_entity', referencedColumnName: 'id_business_entity', nullable: false)]
+    #[ORM\ManyToOne(targetEntity: BusinessEntity::class, inversedBy: 'businessEntityIdentifiers')]
     private BusinessEntity $businessEntity;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="PrestaShopBundle\Entity\B2B\BusinessIdentifier", inversedBy="businessEntityIdentifiers")
-     *
-     * @ORM\JoinColumn(name="id_business_identifier", referencedColumnName="id_business_identifier", nullable=false)
-     */
+    #[ORM\JoinColumn(name: 'id_business_identifier', referencedColumnName: 'id_business_identifier', nullable: false)]
+    #[ORM\ManyToOne(targetEntity: BusinessIdentifier::class, inversedBy: 'businessEntityIdentifiers')]
     private BusinessIdentifier $businessIdentifier;
 
-    /**
-     * @ORM\Column(name="value", type="string", length=255)
-     */
+    #[ORM\Column(name: 'value', type: 'string', length: 255)]
     private string $value;
 
-    /**
-     * @ORM\Column(name="created_at", type="datetime")
-     */
+    #[ORM\Column(name: 'created_at', type: 'datetime')]
     private DateTime $createdAt;
 
-    /**
-     * @ORM\Column(name="updated_at", type="datetime")
-     */
+    #[ORM\Column(name: 'updated_at', type: 'datetime')]
     private DateTime $updatedAt;
 
     public function getId(): int
@@ -131,11 +108,8 @@ class BusinessEntityIdentifier
         return $this;
     }
 
-    /**
-     * @ORM\PrePersist
-     *
-     * @ORM\PreUpdate
-     */
+    #[ORM\PrePersist]
+    #[ORM\PreUpdate]
     public function updateTimestamps(): void
     {
         $this->updatedAt = new DateTime();

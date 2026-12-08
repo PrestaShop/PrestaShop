@@ -14,64 +14,37 @@ use PrestaShopBundle\Entity\Enum\AddressTypeEnum;
 
 /**
  * BusinessEntityAddress.
- *
- * @ORM\Table(
- *     indexes={
- *
- *         @ORM\Index(name="business_entity_address_be_idx", columns={"id_business_entity"}),
- *         @ORM\Index(name="business_entity_address_address_idx", columns={"id_address"})
- *     },
- *     uniqueConstraints={
- *
- *         @ORM\UniqueConstraint(name="uniq_be_address", columns={"id_business_entity", "id_address", "address_type"})
- *     }
- * )
- *
- * @ORM\HasLifecycleCallbacks
- *
- * @ORM\Entity()
  */
+#[ORM\Table]
+#[ORM\Index(name: 'business_entity_address_be_idx', columns: ['id_business_entity'])]
+#[ORM\Index(name: 'business_entity_address_address_idx', columns: ['id_address'])]
+#[ORM\UniqueConstraint(name: 'uniq_be_address', columns: ['id_business_entity', 'id_address', 'address_type'])]
+#[ORM\HasLifecycleCallbacks]
+#[ORM\Entity]
 class BusinessEntityAddress
 {
-    /**
-     * @ORM\Id
-     *
-     * @ORM\Column(name="id_business_entity_address", type="integer", options={"unsigned"=true})
-     *
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Id]
+    #[ORM\Column(name: 'id_business_entity_address', type: 'integer', options: ['unsigned' => true])]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private ?int $id = null;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntity", inversedBy="businessEntityAddresses")
-     *
-     * @ORM\JoinColumn(name="id_business_entity", referencedColumnName="id_business_entity", nullable=false)
-     */
+    #[ORM\JoinColumn(name: 'id_business_entity', referencedColumnName: 'id_business_entity', nullable: false)]
+    #[ORM\ManyToOne(targetEntity: BusinessEntity::class, inversedBy: 'businessEntityAddresses')]
     private BusinessEntity $businessEntity;
 
-    /**
-     * @ORM\Column(name="id_address", type="integer", options={"unsigned"=true})
-     */
+    #[ORM\Column(name: 'id_address', type: 'integer', options: ['unsigned' => true])]
     private int $idAddress;
 
-    /**
-     * @ORM\Column(name="is_default", type="boolean", options={"default"=false})
-     */
+    #[ORM\Column(name: 'is_default', type: 'boolean', options: ['default' => false])]
     private bool $isDefault = false;
 
-    /**
-     * @ORM\Column(name="address_type", enumType=AddressTypeEnum::class, length=50)
-     */
+    #[ORM\Column(name: 'address_type', enumType: AddressTypeEnum::class, length: 50)]
     private AddressTypeEnum $addressType = AddressTypeEnum::BOTH;
 
-    /**
-     * @ORM\Column(name="created_at", type="datetime")
-     */
+    #[ORM\Column(name: 'created_at', type: 'datetime')]
     private DateTime $createdAt;
 
-    /**
-     * @ORM\Column(name="updated_at", type="datetime")
-     */
+    #[ORM\Column(name: 'updated_at', type: 'datetime')]
     private DateTime $updatedAt;
 
     public function getId(): ?int
@@ -151,11 +124,8 @@ class BusinessEntityAddress
         return $this;
     }
 
-    /**
-     * @ORM\PrePersist
-     *
-     * @ORM\PreUpdate
-     */
+    #[ORM\PrePersist]
+    #[ORM\PreUpdate]
     public function updateTimestamps(): void
     {
         $this->updatedAt = new DateTime();

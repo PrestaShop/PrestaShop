@@ -11,69 +11,40 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * BusinessEntityCustomerB2b.
- *
- * @ORM\Table(
- *     indexes={
- *
- *         @ORM\Index(name="business_entity_customer_b2b_be_idx", columns={"id_business_entity"}),
- *         @ORM\Index(name="business_entity_customer_b2b_customer_idx", columns={"id_customer_b2b"}),
- *         @ORM\Index(name="business_entity_customer_b2b_role_idx", columns={"id_role"})
- *     },
- *     uniqueConstraints={
- *
- *         @ORM\UniqueConstraint(name="uniq_be_customer", columns={"id_business_entity", "id_customer_b2b"})
- *     }
- * )
- *
- * @ORM\HasLifecycleCallbacks
- *
- * @ORM\Entity()
  */
+#[ORM\Table]
+#[ORM\Index(name: 'business_entity_customer_b2b_be_idx', columns: ['id_business_entity'])]
+#[ORM\Index(name: 'business_entity_customer_b2b_customer_idx', columns: ['id_customer_b2b'])]
+#[ORM\Index(name: 'business_entity_customer_b2b_role_idx', columns: ['id_role'])]
+#[ORM\UniqueConstraint(name: 'uniq_be_customer', columns: ['id_business_entity', 'id_customer_b2b'])]
+#[ORM\HasLifecycleCallbacks]
+#[ORM\Entity]
 class BusinessEntityCustomerB2b
 {
-    /**
-     * @ORM\Id
-     *
-     * @ORM\Column(name="id_business_entity_customer_b2b", type="integer", options={"unsigned"=true})
-     *
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Id]
+    #[ORM\Column(name: 'id_business_entity_customer_b2b', type: 'integer', options: ['unsigned' => true])]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private ?int $id = null;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntity", inversedBy="businessEntityCustomerB2bs")
-     *
-     * @ORM\JoinColumn(name="id_business_entity", referencedColumnName="id_business_entity", nullable=false)
-     */
+    #[ORM\JoinColumn(name: 'id_business_entity', referencedColumnName: 'id_business_entity', nullable: false)]
+    #[ORM\ManyToOne(targetEntity: BusinessEntity::class, inversedBy: 'businessEntityCustomerB2bs')]
     private BusinessEntity $businessEntity;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="PrestaShopBundle\Entity\B2B\CustomerB2b", inversedBy="businessEntityCustomerB2bs")
-     *
-     * @ORM\JoinColumn(name="id_customer_b2b", referencedColumnName="id_customer_b2b", nullable=false)
-     */
+    #[ORM\JoinColumn(name: 'id_customer_b2b', referencedColumnName: 'id_customer_b2b', nullable: false)]
+    #[ORM\ManyToOne(targetEntity: CustomerB2b::class, inversedBy: 'businessEntityCustomerB2bs')]
     private CustomerB2b $customerB2b;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="PrestaShopBundle\Entity\B2B\B2bRole", inversedBy="businessEntityCustomerB2bs")
-     *
-     * @ORM\JoinColumn(name="id_role", referencedColumnName="id_role", nullable=false)
-     */
+    #[ORM\JoinColumn(name: 'id_role', referencedColumnName: 'id_role', nullable: false)]
+    #[ORM\ManyToOne(targetEntity: B2bRole::class, inversedBy: 'businessEntityCustomerB2bs')]
     private B2bRole $b2bRole;
 
-    /**
-     * @ORM\Column(name="is_default", type="boolean", options={"default"=false})
-     */
+    #[ORM\Column(name: 'is_default', type: 'boolean', options: ['default' => false])]
     private bool $isDefault = false;
 
-    /**
-     * @ORM\Column(name="created_at", type="datetime")
-     */
+    #[ORM\Column(name: 'created_at', type: 'datetime')]
     private DateTime $createdAt;
 
-    /**
-     * @ORM\Column(name="updated_at", type="datetime")
-     */
+    #[ORM\Column(name: 'updated_at', type: 'datetime')]
     private DateTime $updatedAt;
 
     public function getId(): ?int
@@ -153,11 +124,8 @@ class BusinessEntityCustomerB2b
         return $this;
     }
 
-    /**
-     * @ORM\PrePersist
-     *
-     * @ORM\PreUpdate
-     */
+    #[ORM\PrePersist]
+    #[ORM\PreUpdate]
     public function updateTimestamps(): void
     {
         $this->updatedAt = new DateTime();

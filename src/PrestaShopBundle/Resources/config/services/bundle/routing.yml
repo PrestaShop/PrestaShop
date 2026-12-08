@@ -50,8 +50,6 @@ services:
 
   prestashop.bundle.routing.linter.security_annotation_linter:
     class: 'PrestaShopBundle\Routing\Linter\SecurityAttributeLinter'
-    arguments:
-      - '@annotation_reader'
     public: true
 
   prestashop.bundle.routing.linter.naming_convention_linter:
