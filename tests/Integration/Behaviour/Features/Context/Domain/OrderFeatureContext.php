@@ -20,6 +20,7 @@ use Order;
 use OrderInvoice;
 use OrderState;
 use PHPUnit\Framework\Assert;
+use PrestaShop\PrestaShop\Adapter\Presenter\Order\OrderPresenter;
 use PrestaShop\PrestaShop\Core\Domain\Cart\ValueObject\CartId;
 use PrestaShop\PrestaShop\Core\Domain\CartRule\Exception\InvalidCartRuleDiscountValueException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\AddCartRuleToOrderCommand;
@@ -1935,6 +1936,25 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
         }
 
         throw new RuntimeException(sprintf('Combination "%s" of product "%s" was not found', $combinationReference, $productReference));
+    }
+
+    /**
+     * @Then the confirmation for order :orderReference should display the deleted combination from its order detail
+     */
+    public function assertDeletedCombinationOnConfirmation(string $orderReference): void
+    {
+        // Read the purchased line and present the products used by the confirmation template.
+        $order = new Order((int) SharedStorage::getStorage()->get($orderReference));
+        $details = $order->getOrderDetailList();
+        $products = (new OrderPresenter())->present($order)['products'];
+
+        // The historical name and quantity remain available when the combination attributes and unit are gone.
+        Assert::assertCount(1, $products);
+        $product = reset($products);
+        Assert::assertSame($details[0]['product_name'], $product['name']);
+        Assert::assertSame((int) $details[0]['product_quantity'], (int) $product['quantity']);
+        Assert::assertSame([], $product['attributes']);
+        Assert::assertSame('', $product['unit_price_full']);
     }
 
     /**

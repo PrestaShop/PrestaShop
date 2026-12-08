@@ -75,3 +75,4 @@ Feature: Edit an order whose combination was removed from the catalogue
     And I change order "bo_order1" shipping address to "deleted-combination-address"
     Then order "bo_order1" should have following details:
       | total_products | 20.00 |
+    And the confirmation for order "bo_order1" should display the deleted combination from its order detail

@@ -43,6 +43,8 @@ use Validate;
  */
 class ProductLazyArray extends AbstractLazyArray
 {
+    use ProductImagesTrait;
+
     /**
      * @var ImageRetriever
      */
@@ -953,67 +955,13 @@ class ProductLazyArray extends AbstractLazyArray
             $language
         );
 
-        // Get filtered product images matching the specified id_product_attribute
-        $this->product['images'] = $this->filterImagesForCombination(
+        // Select the images and cover for the displayed combination.
+        $this->product = array_replace($this->product, $this->getProductImageFields(
             $productImages,
-            $product['id_product_attribute']
-        );
-
-        /*
-         * Get default image for the current product/combination.
-         * This image is usually used on places where we 100% need to show the image of the combination (cart, order confirmation).
-         * It's always the first image associated to that product/combination.
-         */
-        $this->product['default_image'] = reset($this->product['images']);
-
-        /*
-         * Now let's define product's cover - the image used in listings.
-         *
-         * For products without combinations, it's simple. It's always the cover.
-         *
-         * For products with combinations, we can configure it. Two options:
-         * 1) Always use the cover, even if it's not assigned to the combination (for example some general image with color palette).
-         * 2) Use first image assigned to the combination passed to the presenter.
-         * This setting is controlled by PS_USE_COMBINATION_IMAGE_IN_LISTING property.
-         */
-        if (
-            empty($product['id_product_attribute'])
-            || !$this->configuration->get('PS_USE_COMBINATION_IMAGE_IN_LISTING')
-        ) {
-            foreach ($productImages as $image) {
-                if (isset($image['cover'])) {
-                    $this->product['cover'] = $image;
-
-                    break;
-                }
-            }
-        }
-
-        // In other cases or if cover was not found, we use the first image
-        if (!isset($this->product['cover'])) {
-            $this->product['cover'] = $this->product['default_image'];
-        }
-    }
-
-    /**
-     * @param array $images
-     * @param int $productAttributeId
-     *
-     * @return array
-     */
-    protected function filterImagesForCombination(
-        array $images,
-        int $productAttributeId,
-    ) {
-        $filteredImages = [];
-
-        foreach ($images as $image) {
-            if (in_array($productAttributeId, $image['associatedVariants'])) {
-                $filteredImages[] = $image;
-            }
-        }
-
-        return 0 === count($filteredImages) ? $images : $filteredImages;
+            (int) $product['id_product_attribute'],
+            (bool) $this->configuration->get('PS_USE_COMBINATION_IMAGE_IN_LISTING'),
+            $this->product['cover'] ?? null
+        ));
     }
 
     /**

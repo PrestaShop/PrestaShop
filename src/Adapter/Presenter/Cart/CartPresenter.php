@@ -62,10 +62,18 @@ class CartPresenter implements PresenterInterface
      */
     public function addCustomizedData(array $products, Cart $cart)
     {
-        return array_map(function ($product) use ($cart) {
+        return $this->addCustomizedDataByCartId($products, (int) $cart->id);
+    }
+
+    /**
+     * Add the customization fields and links recorded for the cart.
+     */
+    public function addCustomizedDataByCartId(array $products, int $cartId): array
+    {
+        return array_map(function ($product) use ($cartId) {
             $customizations = [];
 
-            $data = Product::getAllCustomizedDatas($cart->id, null, true, null, (int) $product['id_customization']);
+            $data = Product::getAllCustomizedDatas($cartId, null, true, null, (int) $product['id_customization']);
 
             if (!$data) {
                 $data = [];
