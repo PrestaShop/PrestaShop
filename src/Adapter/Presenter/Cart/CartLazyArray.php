@@ -441,6 +441,10 @@ class CartLazyArray extends AbstractLazyArray
                     : $discountApplied->getTaxExcluded();
             }
 
+            if ($this->cartVoucherReducesNothing($cartVoucher, $freeShippingOnly, $totalCartVoucherReduction)) {
+                continue;
+            }
+
             $vouchers[$cartVoucher['id_cart_rule']]['id_cart_rule'] = $cartVoucher['id_cart_rule'];
             $vouchers[$cartVoucher['id_cart_rule']]['name'] = $cartVoucher['name'];
             $vouchers[$cartVoucher['id_cart_rule']]['code'] = $cartVoucher['code'];
@@ -485,6 +489,24 @@ class CartLazyArray extends AbstractLazyArray
     private function cartVoucherHasGiftProductReduction(array $cartVoucher): bool
     {
         return !empty($cartVoucher['gift_product']);
+    }
+
+    /**
+     * For example a gift rule whose product has been deleted.
+     *
+     * @param array $cartVoucher
+     * @param bool $freeShippingOnly
+     * @param float|int|string $reduction
+     *
+     * @return bool
+     */
+    private function cartVoucherReducesNothing(array $cartVoucher, bool $freeShippingOnly, $reduction): bool
+    {
+        if ($freeShippingOnly || !empty($cartVoucher['free_shipping'])) {
+            return false;
+        }
+
+        return (float) $reduction === 0.0;
     }
 
     private function cartVoucherHasFreeShippingOnly(array $cartVoucher): bool
