@@ -11,7 +11,7 @@ namespace PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception;
 use PrestaShop\PrestaShop\Core\Domain\Exception\BulkCommandExceptionInterface;
 use Throwable;
 
-final class BulkCustomerGroupException extends GroupException implements BulkCommandExceptionInterface
+class BulkCustomerGroupException extends GroupException implements BulkCommandExceptionInterface
 {
     public const FAILED_BULK_DELETE = 10;
 
