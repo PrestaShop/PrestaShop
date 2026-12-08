@@ -9,10 +9,10 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Adapter\Customer\Group;
 
 use PrestaShop\PrestaShop\Adapter\Configuration;
-use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Validate\CustomerGroupValidator;
 use PrestaShop\PrestaShop\Adapter\Shop\Context;
 use PrestaShop\PrestaShop\Core\Configuration\AbstractMultistoreConfiguration;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\CustomerGroupSettings;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundException;
@@ -32,9 +32,9 @@ final class DefaultCustomerGroupsConfiguration extends AbstractMultistoreConfigu
     public const FIELD_VISITORS_GROUP = 'visitors_group';
 
     public const CONFIGURATION_KEYS = [
-        self::FIELD_VISITORS_GROUP => GroupRepository::VISITORS_GROUP_KEY,
-        self::FIELD_GUESTS_GROUP => GroupRepository::GUESTS_GROUP_KEY,
-        self::FIELD_CUSTOMERS_GROUP => GroupRepository::CUSTOMERS_GROUP_KEY,
+        self::FIELD_VISITORS_GROUP => CustomerGroupSettings::VISITORS_GROUP_KEY,
+        self::FIELD_GUESTS_GROUP => CustomerGroupSettings::GUESTS_GROUP_KEY,
+        self::FIELD_CUSTOMERS_GROUP => CustomerGroupSettings::CUSTOMERS_GROUP_KEY,
     ];
 
     public function __construct(

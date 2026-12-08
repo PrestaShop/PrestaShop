@@ -12,6 +12,7 @@ use Doctrine\DBAL\Connection;
 use Group as CustomerGroup;
 use PrestaShop\PrestaShop\Adapter\CoreException;
 use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\CustomerGroupSettings;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotAddGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotUpdateGroupException;
@@ -27,10 +28,6 @@ use PrestaShop\PrestaShop\Core\Repository\AbstractMultiShopObjectModelRepository
  */
 class GroupRepository extends AbstractMultiShopObjectModelRepository
 {
-    public const VISITORS_GROUP_KEY = 'PS_UNIDENTIFIED_GROUP';
-    public const GUESTS_GROUP_KEY = 'PS_GUEST_GROUP';
-    public const CUSTOMERS_GROUP_KEY = 'PS_CUSTOMER_GROUP';
-
     public function __construct(
         private readonly Connection $connection,
         private readonly string $dbPrefix,
@@ -134,9 +131,9 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     public function getDefaultGroupIds(ShopConstraint $shopConstraint): array
     {
         return [
-            'visitors' => (int) $this->configuration->get(self::VISITORS_GROUP_KEY, null, $shopConstraint),
-            'guests' => (int) $this->configuration->get(self::GUESTS_GROUP_KEY, null, $shopConstraint),
-            'customers' => (int) $this->configuration->get(self::CUSTOMERS_GROUP_KEY, null, $shopConstraint),
+            'visitors' => (int) $this->configuration->get(CustomerGroupSettings::VISITORS_GROUP_KEY, null, $shopConstraint),
+            'guests' => (int) $this->configuration->get(CustomerGroupSettings::GUESTS_GROUP_KEY, null, $shopConstraint),
+            'customers' => (int) $this->configuration->get(CustomerGroupSettings::CUSTOMERS_GROUP_KEY, null, $shopConstraint),
         ];
     }
 
@@ -180,7 +177,7 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
             ->select('DISTINCT c.value')
             ->from($this->dbPrefix . 'configuration', 'c')
             ->where('c.name IN (:keys)')
-            ->setParameter('keys', [self::VISITORS_GROUP_KEY, self::GUESTS_GROUP_KEY, self::CUSTOMERS_GROUP_KEY], ArrayParameterType::STRING)
+            ->setParameter('keys', [CustomerGroupSettings::VISITORS_GROUP_KEY, CustomerGroupSettings::GUESTS_GROUP_KEY, CustomerGroupSettings::CUSTOMERS_GROUP_KEY], ArrayParameterType::STRING)
             ->executeQuery()
             ->fetchFirstColumn();
 
