@@ -56,7 +56,7 @@ class FormChoiceFormatter
             // append the option ID before the name.
             if (in_array($rawChoice[$nameKey], $alreadyProcessedKeys)) {
                 // We store it with ID prepended before the name.
-                $finalChoices[sprintf('%s (%d)', $rawChoice[$nameKey], $rawChoice[$idKey])] = $rawChoice[$idKey];
+                $finalChoices[sprintf('%s (%s)', $rawChoice[$nameKey], $rawChoice[$idKey])] = $rawChoice[$idKey];
 
                 // And if it's the first duplicate (second occurence), we also modify the previous normal one.
                 if (isset($finalChoices[$rawChoice[$nameKey]])) {
@@ -64,7 +64,7 @@ class FormChoiceFormatter
                     $finalChoices = self::replaceArrayKey(
                         $finalChoices,
                         $rawChoice[$nameKey],
-                        sprintf('%s (%d)', $rawChoice[$nameKey], $previousId)
+                        sprintf('%s (%s)', $rawChoice[$nameKey], $previousId)
                     );
                 }
             } else {

@@ -64,6 +64,17 @@ class FormChoiceFormatterTest extends TestCase
 
     public static function getFormOptionsToFormat(): iterable
     {
+        yield 'modules with the same display name' => [
+            [
+                ['name' => 'pay_bank', 'displayName' => 'Payment'],
+                ['name' => 'pay_card', 'displayName' => 'Payment'],
+            ],
+            'name',
+            'displayName',
+            true,
+            ['Payment (pay_bank)' => 'pay_bank', 'Payment (pay_card)' => 'pay_card'],
+        ];
+
         yield 'manufacturer list with duplicates' => [
             [
                 [

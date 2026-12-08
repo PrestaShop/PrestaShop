@@ -33,13 +33,16 @@ final class CurrencyNameByIsoCodeChoiceProvider implements FormChoiceProviderInt
      */
     public function getChoices()
     {
-        $result = [];
+        // Collect the active currencies and their labels from CLDR.
+        $currencies = [];
         foreach ($this->cldrAllCurrencies as $cldrCurrency) {
             // filter only on active currency
             // we dont need here currencies which were deactivated in all territories
             if (!$cldrCurrency->isActive()) {
                 continue;
             }
+
+            // Include the ISO code in the label when a translated name is available.
             $currencyNames = $cldrCurrency->getDisplayNames();
             $isoCode = $cldrCurrency->getIsoCode();
             if (!empty($currencyNames['default'])) {
@@ -48,12 +51,10 @@ final class CurrencyNameByIsoCodeChoiceProvider implements FormChoiceProviderInt
                 $displayName = $isoCode;
             }
 
-            $result[$displayName] = $isoCode;
+            $currencies[] = ['iso_code' => $isoCode, 'name' => $displayName];
         }
 
         // Order currencies by their displayed names.
-        FormChoiceFormatter::sortChoicesByLabel($result);
-
-        return $result;
+        return FormChoiceFormatter::formatFormChoices($currencies, 'iso_code', 'name');
     }
 }

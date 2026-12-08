@@ -34,16 +34,15 @@ final class ModuleByNameChoiceProvider implements FormChoiceProviderInterface
      */
     public function getChoices()
     {
+        // Collect the technical name and display name of each installed module.
         $moduleChoices = [];
 
         /** @var ModuleInterface $module */
         foreach ($this->installedModules as $module) {
-            $moduleChoices[$module->get('displayName')] = $module->get('name');
+            $moduleChoices[] = ['name' => $module->get('name'), 'displayName' => $module->get('displayName')];
         }
 
         // Order modules alphabetically
-        FormChoiceFormatter::sortChoicesByLabel($moduleChoices);
-
-        return $moduleChoices;
+        return FormChoiceFormatter::formatFormChoices($moduleChoices, 'name', 'displayName');
     }
 }
