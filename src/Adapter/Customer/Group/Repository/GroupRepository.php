@@ -7,13 +7,19 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\Customer\Group\Repository;
 
+use Doctrine\DBAL\ArrayParameterType;
+use Doctrine\DBAL\Connection;
 use Group as CustomerGroup;
 use PrestaShop\PrestaShop\Adapter\CoreException;
+use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\CustomerGroupSettings;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotAddGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotUpdateGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
+use PrestaShop\PrestaShop\Core\Domain\Language\ValueObject\LanguageId;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 use PrestaShop\PrestaShop\Core\Repository\AbstractMultiShopObjectModelRepository;
 
@@ -22,6 +28,13 @@ use PrestaShop\PrestaShop\Core\Repository\AbstractMultiShopObjectModelRepository
  */
 class GroupRepository extends AbstractMultiShopObjectModelRepository
 {
+    public function __construct(
+        private readonly Connection $connection,
+        private readonly string $dbPrefix,
+        private readonly ShopConfigurationInterface $configuration,
+    ) {
+    }
+
     /**
      * @param GroupId $customerGroupId
      *
@@ -82,6 +95,93 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     public function getAssociatedShopIds(int $customerGroupId): array
     {
         return $this->getObjectModelAssociatedShopIds($customerGroupId, CustomerGroup::class);
+    }
+
+    /**
+     * @param int[] $shopIds
+     *
+     * @return array<int, array{id_group: string, name: string}> groups associated to at least one of the shops, sorted by name
+     */
+    public function getNamesAssociatedToShops(LanguageId $languageId, array $shopIds): array
+    {
+        $shopAssociationQuery = $this->connection->createQueryBuilder()
+            ->select('1')
+            ->from($this->dbPrefix . 'group_shop', 'gs')
+            ->where('gs.id_group = g.id_group')
+            ->andWhere('gs.id_shop IN (:shopIds)')
+        ;
+
+        $qb = $this->connection->createQueryBuilder()
+            ->select('g.id_group', 'gl.name')
+            ->from($this->dbPrefix . 'group', 'g')
+            ->innerJoin('g', $this->dbPrefix . 'group_lang', 'gl', 'gl.id_group = g.id_group AND gl.id_lang = :languageId')
+            ->where('EXISTS (' . $shopAssociationQuery->getSQL() . ')')
+            ->setParameter('languageId', $languageId->getValue())
+            ->setParameter('shopIds', $shopIds, ArrayParameterType::INTEGER)
+            ->orderBy('gl.name', 'ASC')
+            ->addOrderBy('g.id_group', 'ASC')
+        ;
+
+        return $qb->executeQuery()->fetchAllAssociative();
+    }
+
+    /**
+     * @return array{visitors: int, guests: int, customers: int} the default groups of the constraint
+     */
+    public function getDefaultGroupIds(ShopConstraint $shopConstraint): array
+    {
+        return [
+            'visitors' => (int) $this->configuration->get(CustomerGroupSettings::VISITORS_GROUP_KEY, null, $shopConstraint),
+            'guests' => (int) $this->configuration->get(CustomerGroupSettings::GUESTS_GROUP_KEY, null, $shopConstraint),
+            'customers' => (int) $this->configuration->get(CustomerGroupSettings::CUSTOMERS_GROUP_KEY, null, $shopConstraint),
+        ];
+    }
+
+    /**
+     * @param int[] $groupIds
+     *
+     * @return array<int, string> names indexed by group ID, a group that does not exist is left out
+     */
+    public function getNames(array $groupIds, int $languageId): array
+    {
+        $rows = $this->connection->createQueryBuilder()
+            ->select('gl.id_group', 'gl.name')
+            ->from($this->dbPrefix . 'group_lang', 'gl')
+            ->where('gl.id_group IN (:groupIds)')
+            ->andWhere('gl.id_lang = :languageId')
+            ->setParameter('groupIds', $groupIds, ArrayParameterType::INTEGER)
+            ->setParameter('languageId', $languageId)
+            ->executeQuery()
+            ->fetchAllAssociative();
+
+        return array_column($rows, 'name', 'id_group');
+    }
+
+    /**
+     * Deleting a group affects every shop, so every stored value is checked, not only the one of the context.
+     */
+    public function isUsedAsDefaultGroup(int $groupId): bool
+    {
+        return in_array($groupId, $this->getIdsUsedAsDefaultGroup(), true);
+    }
+
+    /**
+     * Every stored value counts, at every level: a shop group value overridden by all its shops is inherited again
+     * as soon as one of them drops its override, or by a shop added to the group later.
+     *
+     * @return int[] the visitors, guests and customers default groups for all shops, every shop group and every shop
+     */
+    public function getIdsUsedAsDefaultGroup(): array
+    {
+        $values = $this->connection->createQueryBuilder()
+            ->select('DISTINCT c.value')
+            ->from($this->dbPrefix . 'configuration', 'c')
+            ->where('c.name IN (:keys)')
+            ->setParameter('keys', [CustomerGroupSettings::VISITORS_GROUP_KEY, CustomerGroupSettings::GUESTS_GROUP_KEY, CustomerGroupSettings::CUSTOMERS_GROUP_KEY], ArrayParameterType::STRING)
+            ->executeQuery()
+            ->fetchFirstColumn();
+
+        return array_values(array_unique(array_map('intval', $values)));
     }
 
     /**

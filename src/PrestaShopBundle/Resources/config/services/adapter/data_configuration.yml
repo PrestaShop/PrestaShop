@@ -354,3 +354,10 @@ services:
       - '@prestashop.adapter.legacy.configuration'
       - '@prestashop.adapter.shop.context'
       - '@prestashop.adapter.multistore_feature'
+
+  PrestaShop\PrestaShop\Adapter\Customer\Group\DefaultCustomerGroupsConfiguration:
+    arguments:
+      - '@prestashop.adapter.legacy.configuration'
+      - '@prestashop.adapter.shop.context'
+      - '@prestashop.adapter.multistore_feature'
+      - '@PrestaShop\PrestaShop\Adapter\Customer\Group\Validate\CustomerGroupValidator'

@@ -4,6 +4,8 @@
  */
 
 $(() => {
+  window.prestashop.component.initComponents(['MultistoreConfigField']);
+
   const customerGroups = new window.prestashop.component.Grid('customer_groups');
 
   customerGroups.addExtension(new window.prestashop.component.GridExtensions.BulkActionCheckboxExtension());
