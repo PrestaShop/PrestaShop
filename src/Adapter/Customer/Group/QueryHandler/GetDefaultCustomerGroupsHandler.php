@@ -25,11 +25,16 @@ final class GetDefaultCustomerGroupsHandler implements GetDefaultCustomerGroupsH
     public function handle(GetDefaultCustomerGroups $query): DefaultCustomerGroups
     {
         $defaultGroupIds = $this->groupRepository->getDefaultGroupIds($query->getShopConstraint());
+        // A default group can point to a deleted group (deleted from another shop context through the legacy page)
+        $names = $this->groupRepository->getNames(array_values($defaultGroupIds), $query->getLanguageId()->getValue());
 
         return new DefaultCustomerGroups(
             $defaultGroupIds['visitors'],
+            $names[$defaultGroupIds['visitors']] ?? '',
             $defaultGroupIds['guests'],
-            $defaultGroupIds['customers']
+            $names[$defaultGroupIds['guests']] ?? '',
+            $defaultGroupIds['customers'],
+            $names[$defaultGroupIds['customers']] ?? ''
         );
     }
 }

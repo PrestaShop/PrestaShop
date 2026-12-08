@@ -141,6 +141,26 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
+     * @param int[] $groupIds
+     *
+     * @return array<int, string> names indexed by group ID, a group that does not exist is left out
+     */
+    public function getNames(array $groupIds, int $languageId): array
+    {
+        $rows = $this->connection->createQueryBuilder()
+            ->select('gl.id_group', 'gl.name')
+            ->from($this->dbPrefix . 'group_lang', 'gl')
+            ->where('gl.id_group IN (:groupIds)')
+            ->andWhere('gl.id_lang = :languageId')
+            ->setParameter('groupIds', $groupIds, ArrayParameterType::INTEGER)
+            ->setParameter('languageId', $languageId)
+            ->executeQuery()
+            ->fetchAllAssociative();
+
+        return array_column($rows, 'name', 'id_group');
+    }
+
+    /**
      * Deleting a group affects every shop, so every stored value is checked, not only the one of the context.
      */
     public function isUsedAsDefaultGroup(int $groupId): bool

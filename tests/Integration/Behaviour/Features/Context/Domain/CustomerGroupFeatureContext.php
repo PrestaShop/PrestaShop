@@ -22,6 +22,7 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetCustomerGroupForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetDefaultCustomerGroups;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\DefaultCustomerGroups;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
@@ -146,7 +147,7 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
      */
     public function referenceDefaultCustomerGroups(string $visitorsReference, string $guestsReference, string $customersReference): void
     {
-        $defaultGroups = $this->getQueryBus()->handle(new GetDefaultCustomerGroups(ShopConstraint::allShops()));
+        $defaultGroups = $this->getQueryBus()->handle(new GetDefaultCustomerGroups(ShopConstraint::allShops(), $this->getDefaultLangId()));
 
         $this->getSharedStorage()->set($visitorsReference, $defaultGroups->getVisitorsGroupId());
         $this->getSharedStorage()->set($guestsReference, $defaultGroups->getGuestsGroupId());
@@ -185,6 +186,26 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
         $configuration->set('PS_UNIDENTIFIED_GROUP', $this->referenceToId($visitorsReference), $shopConstraint);
         $configuration->set('PS_GUEST_GROUP', $this->referenceToId($guestsReference), $shopConstraint);
         $configuration->set('PS_CUSTOMER_GROUP', $this->referenceToId($customersReference), $shopConstraint);
+    }
+
+    /**
+     * @Then the default customer groups for shop :shopReference should be named :visitorsName, :guestsName and :customersName
+     */
+    public function assertShopDefaultCustomerGroupNames(
+        string $shopReference,
+        string $visitorsName,
+        string $guestsName,
+        string $customersName
+    ): void {
+        /** @var DefaultCustomerGroups $defaultGroups */
+        $defaultGroups = $this->getQueryBus()->handle(new GetDefaultCustomerGroups(
+            ShopConstraint::shop($this->referenceToId($shopReference)),
+            $this->getDefaultLangId()
+        ));
+
+        Assert::assertSame($visitorsName, $defaultGroups->getVisitorsGroupName());
+        Assert::assertSame($guestsName, $defaultGroups->getGuestsGroupName());
+        Assert::assertSame($customersName, $defaultGroups->getCustomersGroupName());
     }
 
     /**

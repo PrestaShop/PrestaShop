@@ -43,6 +43,7 @@ Feature: Customer groups listing actions
       | showPrice               | true        |
       | shopIds                 | shop2       |
     And the default customer groups for shop "shop2" are "shop2_visitors_group", "shop2_other_group" and "shop2_other_group"
+    Then the default customer groups for shop "shop2" should be named "Shop2 visitors", "Shop2 other" and "Shop2 other"
     And single shop "shop1" context is loaded
     When I delete customer group "shop2_visitors_group"
     Then I should get an error that a default customer group cannot be deleted

@@ -16,10 +16,8 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroup
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetCustomerGroupForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetDefaultCustomerGroups;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\DefaultCustomerGroups;
-use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
 use PrestaShop\PrestaShop\Core\Feature\FeatureInterface;
 use PrestaShop\PrestaShop\Core\Form\FormHandlerInterface as ConfigurationFormHandlerInterface;
 use PrestaShop\PrestaShop\Core\Grid\GridFactoryInterface;
@@ -169,27 +167,16 @@ class CustomerGroupsController extends PrestaShopAdminController
     private function getDefaultGroupNames(): array
     {
         /** @var DefaultCustomerGroups $defaultGroups */
-        $defaultGroups = $this->dispatchQuery(new GetDefaultCustomerGroups($this->getShopContext()->getShopConstraint()));
+        $defaultGroups = $this->dispatchQuery(new GetDefaultCustomerGroups(
+            $this->getShopContext()->getShopConstraint(),
+            $this->getLanguageContext()->getId()
+        ));
 
         return [
-            'visitors' => $this->getGroupName($defaultGroups->getVisitorsGroupId()),
-            'guests' => $this->getGroupName($defaultGroups->getGuestsGroupId()),
-            'customers' => $this->getGroupName($defaultGroups->getCustomersGroupId()),
+            'visitors' => $defaultGroups->getVisitorsGroupName(),
+            'guests' => $defaultGroups->getGuestsGroupName(),
+            'customers' => $defaultGroups->getCustomersGroupName(),
         ];
-    }
-
-    private function getGroupName(int $groupId): string
-    {
-        try {
-            /** @var EditableCustomerGroup $group */
-            $group = $this->dispatchQuery(new GetCustomerGroupForEditing($groupId));
-        } catch (GroupNotFoundException) {
-            // A default key can point to a deleted group (deleted from another shop context through the legacy page)
-            return '';
-        }
-        $names = $group->getLocalizedNames();
-
-        return $names[$this->getLanguageContext()->getId()] ?? (string) reset($names);
     }
 
     private function getErrorMessages(): array
