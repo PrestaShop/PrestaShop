@@ -15,7 +15,6 @@ use Configuration;
 use Context;
 use Currency;
 use CustomerMessage;
-use Doctrine\Common\Annotations\AnnotationException;
 use Order;
 use OrderDetail;
 use OrderReturn;
@@ -69,7 +68,6 @@ class OrderLazyArray extends AbstractLazyArray
     /**
      * OrderArray constructor.
      *
-     * @throws AnnotationException
      * @throws ReflectionException
      */
     public function __construct(Order $order)

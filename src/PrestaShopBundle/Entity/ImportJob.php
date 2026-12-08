@@ -27,100 +27,85 @@ use Doctrine\ORM\Mapping as ORM;
  * ImportJobRepository::transitionStatus(), one conditional UPDATE, so a progress write can never
  * erase a cancellation another request landed mid-batch. There are no transactions (see
  * ImportJobSequencer).
- *
- * @ORM\Entity(repositoryClass="PrestaShopBundle\Entity\Repository\ImportJobRepository")
- *
- * @ORM\Table(indexes={@ORM\Index(name="date_upd", columns={"date_upd"})})
- *
- * @ORM\HasLifecycleCallbacks
  */
+#[ORM\Table]
+#[ORM\Index(name: 'date_upd', columns: ['date_upd'])]
+#[ORM\Entity(repositoryClass: Repository\ImportJobRepository::class)]
+#[ORM\HasLifecycleCallbacks]
 class ImportJob
 {
     /**
      * Binary collation: ImportJobUuid canonicalises to lowercase, and the column must not let two
      * spellings match one row should a raw string ever bypass it — the lock key and the working
      * file name would not.
-     *
-     * @ORM\Id
-     *
-     * @ORM\Column(name="import_job_uuid", type="string", length=36, options={"fixed": true, "collation": "utf8mb4_bin"})
      */
+    #[ORM\Id]
+    #[ORM\Column(name: 'import_job_uuid', type: 'string', length: 36, options: ['fixed' => true, 'collation' => 'utf8mb4_bin'])]
     private string $uuid;
 
-    /**
-     * @ORM\Column(name="entity_type", type="string", length=64)
-     */
+    #[ORM\Column(name: 'entity_type', type: 'string', length: 64)]
     private string $entityType;
 
     /**
      * Only single-shop scopes are accepted, so the resolved id is enough and the context factory
      * rebuilds the ShopConstraint from it.
-     *
-     * @ORM\Column(name="id_shop", type="integer", options={"unsigned": true})
      */
+    #[ORM\Column(name: 'id_shop', type: 'integer', options: ['unsigned' => true])]
     private int $shopId;
 
     /**
      * Written by the INSERT only. setStatus() keeps the in-memory copy in step with what
      * ImportJobRepository::transitionStatus() wrote; Doctrine never puts the column in an UPDATE.
-     *
-     * @ORM\Column(name="status", type="string", length=32, enumType="PrestaShopBundle\Entity\ImportJobStatus", updatable=false)
      */
+    #[ORM\Column(name: 'status', type: 'string', length: 32, enumType: 'PrestaShopBundle\Entity\ImportJobStatus', updatable: false)]
     private ImportJobStatus $status = ImportJobStatus::PENDING;
 
     /**
      * The name the caller gave the upload, for the report: the source is never read again and may
      * be gone. It is not bound by the filesystem's 255 bytes, so the Start command refuses a longer
      * one rather than shortening it.
-     *
-     * @ORM\Column(name="file_name", type="string", length=255)
      */
+    #[ORM\Column(name: 'file_name', type: 'string', length: 255)]
     private string $fileName;
 
     /**
      * Header lines stripped at normalization. Kept because a presenter adds it back to record
      * indexes to show source-file line numbers.
-     *
-     * @ORM\Column(name="skip_rows", type="integer", options={"default": 0})
      */
+    #[ORM\Column(name: 'skip_rows', type: 'integer', options: ['default' => 0])]
     private int $skipRows = 0;
 
     /**
      * Data records in the working file, measured once during normalization. Not "rows": the header
      * is already gone.
-     *
-     * @ORM\Column(name="data_record_count", type="integer", options={"default": 0})
      */
+    #[ORM\Column(name: 'data_record_count', type: 'integer', options: ['default' => 0])]
     private int $dataRecordCount;
 
     /**
      * Kept after a terminal status, so the report can name the phase the job stopped in.
-     *
-     * @ORM\Column(name="current_phase_id", type="string", length=64, nullable=true)
      */
+    #[ORM\Column(name: 'current_phase_id', type: 'string', length: 64, nullable: true)]
     private ?string $currentPhaseId = null;
 
     /**
      * Units consumed in the current phase, NOT a position in the file — it accumulates the count
      * each batch reports, and rewinds to zero on phase entry. The file position is resume_cursor.
-     *
-     * @ORM\Column(name="current_offset", type="integer", options={"default": 0})
      */
+    #[ORM\Column(name: 'current_offset', type: 'integer', options: ['default' => 0])]
     private int $currentOffset = 0;
 
     /**
      * Where the reader resumes: opaque, meaningful only to the reader that produced it (a byte
      * offset for CSV). Stored verbatim and never parsed.
-     *
-     * @ORM\Column(name="resume_cursor", type="string", length=255, nullable=true)
      */
+    #[ORM\Column(name: 'resume_cursor', type: 'string', length: 255, nullable: true)]
     private ?string $resumeCursor = null;
 
     /**
      * Survives terminal cleanup, unlike skipped_rows, so the final report can still report it.
-     *
-     * @ORM\Column(name="skipped_row_count", type="integer", options={"default": 0})
      */
+    #[ORM\Column(name: 'skipped_row_count', type: 'integer', options: ['default' => 0])]
     private int $skippedRowCount = 0;
 
     /**
@@ -128,9 +113,8 @@ class ImportJob
      * earlier phases skipped, so it cannot be computed upfront. An unentered phase is absent.
      *
      * @var array<string, int> phase id => unit count
-     *
-     * @ORM\Column(name="phase_totals", type="json")
      */
+    #[ORM\Column(name: 'phase_totals', type: 'json')]
     private array $phaseTotals = [];
 
     /**
@@ -138,16 +122,14 @@ class ImportJob
      * dead, never which phase killed it (that is on the error message the row produced).
      *
      * @var list<int>
-     *
-     * @ORM\Column(name="skipped_rows", type="json")
      */
+    #[ORM\Column(name: 'skipped_rows', type: 'json')]
     private array $skippedRows = [];
 
     /**
      * @var array{items?: list<array<string, mixed>>, droppedMessages?: array<string, int>}
-     *
-     * @ORM\Column(name="messages", type="json")
      */
+    #[ORM\Column(name: 'messages', type: 'json')]
     private array $messages = [];
 
     /**
@@ -158,9 +140,8 @@ class ImportJob
      * afterwards.
      *
      * @var array<string, mixed>
-     *
-     * @ORM\Column(name="context", type="json")
      */
+    #[ORM\Column(name: 'context', type: 'json')]
     private array $context;
 
     /**
@@ -168,19 +149,14 @@ class ImportJob
      * batchLimit, plus any key a module importer declared, round-tripped untouched.
      *
      * @var array<string, mixed>
-     *
-     * @ORM\Column(name="options", type="json")
      */
+    #[ORM\Column(name: 'options', type: 'json')]
     private array $options;
 
-    /**
-     * @ORM\Column(name="date_add", type="datetime")
-     */
+    #[ORM\Column(name: 'date_add', type: 'datetime')]
     private DateTimeInterface $dateAdd;
 
-    /**
-     * @ORM\Column(name="date_upd", type="datetime")
-     */
+    #[ORM\Column(name: 'date_upd', type: 'datetime')]
     private DateTimeInterface $dateUpd;
 
     /**
@@ -207,18 +183,14 @@ class ImportJob
         $this->options = $options;
     }
 
-    /**
-     * @ORM\PrePersist
-     */
+    #[ORM\PrePersist]
     public function onPrePersist(): void
     {
         $this->dateAdd = new DateTime();
         $this->dateUpd = new DateTime();
     }
 
-    /**
-     * @ORM\PreUpdate
-     */
+    #[ORM\PreUpdate]
     public function onPreUpdate(): void
     {
         $this->dateUpd = new DateTime();
