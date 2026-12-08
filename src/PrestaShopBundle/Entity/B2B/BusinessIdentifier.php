@@ -13,64 +13,40 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * BusinessIdentifier.
- *
- * @ORM\Table(
- *     indexes={
- *
- *         @ORM\Index(name="business_identifier_zone_idx", columns={"id_zone"})
- *     }
- * )
- *
- * @ORM\HasLifecycleCallbacks
- *
- * @ORM\Entity()
  */
+#[ORM\Table]
+#[ORM\Index(name: 'business_identifier_zone_idx', columns: ['id_zone'])]
+#[ORM\HasLifecycleCallbacks]
+#[ORM\Entity]
 class BusinessIdentifier
 {
-    /**
-     * @ORM\Id
-     *
-     * @ORM\Column(name="id_business_identifier", type="integer", options={"unsigned"=true})
-     *
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Id]
+    #[ORM\Column(name: 'id_business_identifier', type: 'integer', options: ['unsigned' => true])]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private int $id;
 
-    /**
-     * @ORM\Column(name="unremovable", type="boolean", options={"default"=false})
-     */
+    #[ORM\Column(name: 'unremovable', type: 'boolean', options: ['default' => false])]
     private bool $unremovable = false;
 
-    /**
-     * @ORM\Column(name="id_zone", type="integer", nullable=true, options={"unsigned"=true})
-     */
+    #[ORM\Column(name: 'id_zone', type: 'integer', nullable: true, options: ['unsigned' => true])]
     private ?int $idZone = null;
 
-    /**
-     * @ORM\Column(name="deleted", type="boolean", options={"default"=false})
-     */
+    #[ORM\Column(name: 'deleted', type: 'boolean', options: ['default' => false])]
     private bool $deleted = false;
 
-    /**
-     * @ORM\Column(name="label", type="string", length=255)
-     */
+    #[ORM\Column(name: 'label', type: 'string', length: 255)]
     private string $label;
 
-    /**
-     * @ORM\Column(name="created_at", type="datetime")
-     */
+    #[ORM\Column(name: 'created_at', type: 'datetime')]
     private DateTime $createdAt;
 
-    /**
-     * @ORM\Column(name="updated_at", type="datetime")
-     */
+    #[ORM\Column(name: 'updated_at', type: 'datetime')]
     private DateTime $updatedAt;
 
     /**
-     * @ORM\OneToMany(targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntityIdentifier", mappedBy="businessIdentifier")
-     *
      * @var Collection<BusinessEntityIdentifier>
      */
+    #[ORM\OneToMany(targetEntity: BusinessEntityIdentifier::class, mappedBy: 'businessIdentifier')]
     private Collection $businessEntityIdentifiers;
 
     public function __construct()
@@ -177,11 +153,8 @@ class BusinessIdentifier
         return $this;
     }
 
-    /**
-     * @ORM\PrePersist
-     *
-     * @ORM\PreUpdate
-     */
+    #[ORM\PrePersist]
+    #[ORM\PreUpdate]
     public function updateTimestamps(): void
     {
         $this->updatedAt = new DateTime();

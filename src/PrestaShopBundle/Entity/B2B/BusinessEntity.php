@@ -13,109 +13,71 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
+use PrestaShopBundle\Entity\Repository\BusinessEntityRepository;
 
 /**
  * BusinessEntity.
- *
- * @ORM\Table(
- *     indexes={
- *
- *         @ORM\Index(name="business_entity_shop_idx", columns={"id_shop"}),
- *         @ORM\Index(name="business_entity_customer_group_idx", columns={"id_customer_group"}),
- *         @ORM\Index(name="business_entity_external_ref_idx", columns={"external_ref"}),
- *         @ORM\Index(name="business_entity_deleted_idx", columns={"deleted"})
- *     }
- *  )
- *
- * @ORM\HasLifecycleCallbacks
- *
- * @ORM\Entity(repositoryClass="PrestaShopBundle\Entity\Repository\BusinessEntityRepository")
  */
+#[ORM\Table]
+#[ORM\Index(name: 'business_entity_shop_idx', columns: ['id_shop'])]
+#[ORM\Index(name: 'business_entity_customer_group_idx', columns: ['id_customer_group'])]
+#[ORM\Index(name: 'business_entity_external_ref_idx', columns: ['external_ref'])]
+#[ORM\Index(name: 'business_entity_deleted_idx', columns: ['deleted'])]
+#[ORM\HasLifecycleCallbacks]
+#[ORM\Entity(repositoryClass: BusinessEntityRepository::class)]
 class BusinessEntity
 {
-    /**
-     * @ORM\Id
-     *
-     * @ORM\Column(name="id_business_entity", type="integer", options={"unsigned"=true})
-     *
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Id]
+    #[ORM\Column(name: 'id_business_entity', type: 'integer', options: ['unsigned' => true])]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private int $id;
 
-    /**
-     * @ORM\Column(name="id_shop", type="integer", options={"unsigned"=true})
-     */
+    #[ORM\Column(name: 'id_shop', type: 'integer', options: ['unsigned' => true])]
     private int $idShop;
 
-    /**
-     * @ORM\Column(name="id_customer_group", type="integer", options={"unsigned"=true})
-     */
+    #[ORM\Column(name: 'id_customer_group', type: 'integer', options: ['unsigned' => true])]
     private int $idCustomerGroup;
 
-    /**
-     * @ORM\Column(name="external_ref", type="string", length=255, nullable=true)
-     */
+    #[ORM\Column(name: 'external_ref', type: 'string', length: 255, nullable: true)]
     private ?string $externalRef;
 
-    /**
-     * @ORM\Column(name="name", type="string", length=255)
-     */
+    #[ORM\Column(name: 'name', type: 'string', length: 255)]
     private string $name;
 
-    /**
-     * @ORM\Column(name="legal_name", type="string", length=255, nullable=true)
-     */
+    #[ORM\Column(name: 'legal_name', type: 'string', length: 255, nullable: true)]
     private ?string $legalName;
 
-    /**
-     * @ORM\Column(name="delivery_authorized", type="boolean", options={"default"=false})
-     */
+    #[ORM\Column(name: 'delivery_authorized', type: 'boolean', options: ['default' => false])]
     private bool $deliveryAuthorized = false;
 
-    /**
-     * @ORM\Column(name="status", enumType=BusinessEntityStatus::class, options={"default"="pending"})
-     */
+    #[ORM\Column(name: 'status', enumType: BusinessEntityStatus::class, options: ['default' => 'pending'])]
     private BusinessEntityStatus $status;
 
-    /**
-     * @ORM\Column(name="deleted", type="boolean", options={"default"=false})
-     */
+    #[ORM\Column(name: 'deleted', type: 'boolean', options: ['default' => false])]
     private bool $deleted = false;
 
-    /**
-     * @ORM\Column(name="created_at", type="datetime")
-     */
+    #[ORM\Column(name: 'created_at', type: 'datetime')]
     private DateTime $createdAt;
 
-    /**
-     * @ORM\Column(name="updated_at", type="datetime")
-     */
+    #[ORM\Column(name: 'updated_at', type: 'datetime')]
     private DateTime $updatedAt;
 
     /**
-     * @ORM\OneToMany(targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntityAddress", mappedBy="businessEntity", cascade={"persist"})
-     *
      * @var Collection<BusinessEntityAddress>
      */
+    #[ORM\OneToMany(targetEntity: BusinessEntityAddress::class, mappedBy: 'businessEntity', cascade: ['persist'])]
     private Collection $businessEntityAddresses;
 
     /**
-     * @ORM\OneToMany(targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntityIdentifier", mappedBy="businessEntity")
-     *
      * @var Collection<BusinessEntityIdentifier>
      */
+    #[ORM\OneToMany(targetEntity: BusinessEntityIdentifier::class, mappedBy: 'businessEntity')]
     private Collection $businessEntityIdentifiers;
 
     /**
-     * @ORM\OneToMany(
-     *     targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntityCustomerB2b",
-     *     mappedBy="businessEntity",
-     *     orphanRemoval=true,
-     *     cascade={"persist","remove"}
-     * )
-     *
      * @var Collection<BusinessEntityCustomerB2b>
      */
+    #[ORM\OneToMany(targetEntity: BusinessEntityCustomerB2b::class, mappedBy: 'businessEntity', orphanRemoval: true, cascade: ['persist', 'remove'])]
     private Collection $businessEntityCustomerB2bs;
 
     public function __construct()
@@ -326,11 +288,8 @@ class BusinessEntity
         return $this;
     }
 
-    /**
-     * @ORM\PrePersist
-     *
-     * @ORM\PreUpdate
-     */
+    #[ORM\PrePersist]
+    #[ORM\PreUpdate]
     public function updatedTimestamps(): void
     {
         $this->updatedAt = new DateTime();
