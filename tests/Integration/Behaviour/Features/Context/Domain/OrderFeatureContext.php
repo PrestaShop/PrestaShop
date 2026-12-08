@@ -2260,6 +2260,30 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @Then the order line with reference :productReference in order :orderReference should have the following catalog status:
+     */
+    public function assertOrderLineCatalogStatus(string $productReference, string $orderReference, TableNode $table): void
+    {
+        // Read the products displayed on the order.
+        $orderId = SharedStorage::getStorage()->get($orderReference);
+        $orderForViewing = $this->getQueryBus()->handle(new GetOrderForViewing($orderId));
+
+        // Find the order line by its recorded reference and check its catalog status.
+        foreach ($orderForViewing->getProducts()->getProducts() as $product) {
+            if ($product->getReference() === $productReference) {
+                $expected = $table->getRowsHash();
+                Assert::assertSame((int) $expected['product_exists_in_catalog'], (int) $product->productExistsInCatalog());
+                Assert::assertSame((int) $expected['combination_exists_in_catalog'], (int) $product->combinationExistsInCatalog());
+
+                return;
+            }
+        }
+
+        // Report a missing order line.
+        Assert::fail(sprintf('Product reference "%s" was not found in order "%s".', $productReference, $orderReference));
+    }
+
+    /**
      * @Then /^the order "(.+)" should have following customizations:$/
      *
      * @param string $orderReference
