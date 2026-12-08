@@ -236,7 +236,7 @@ services:
     arguments:
       - '@PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionRepositoryInterface'
 
-  # Each extractor owns its lexer and visitors; only the loader is shared with the renderer.
+  # Each extractor owns its lexer and visitors; missing callables use the renderer's definitions.
   prestashop.translation.extractor.mail_theme.twig:
     class: Twig\Environment
     shared: false
@@ -248,6 +248,9 @@ services:
     calls:
       - [ addExtension, [ '@prestashop.translation.extractor.mail_theme.translation_extension' ] ]
       - [ addExtension, [ '@PrestaShopBundle\Twig\RawPurifiedExtension' ] ]
+      - [ registerUndefinedFunctionCallback, [ [ '@twig', 'getFunction' ] ] ]
+      - [ registerUndefinedFilterCallback, [ [ '@twig', 'getFilter' ] ] ]
+      - [ registerUndefinedTestCallback, [ [ '@twig', 'getTest' ] ] ]
 
   prestashop.translation.extractor.mail_theme.translation_extension:
     class: PrestaShop\TranslationToolsBundle\Twig\Extension\TranslationExtension

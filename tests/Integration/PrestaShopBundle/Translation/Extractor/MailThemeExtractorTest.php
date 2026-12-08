@@ -21,16 +21,21 @@ use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\CoreDomai
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\MailsBodyProviderDefinition;
 use PrestaShop\TranslationToolsBundle\Translation\Extractor\TwigExtractor;
 use PrestaShop\TranslationToolsBundle\Twig\Extension\TranslationExtension;
+use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Translation\MessageCatalogue;
 use Twig\Environment;
+use Twig\Error\SyntaxError;
 use Twig\Lexer;
 use Twig\Loader\ChainLoader;
 use Twig\Loader\FilesystemLoader;
 use Twig\Source;
 use Twig\Token;
+use Twig\TwigFilter;
+use Twig\TwigFunction;
+use Twig\TwigTest;
 
 final class MailThemeExtractorTest extends KernelTestCase
 {
@@ -95,6 +100,130 @@ final class MailThemeExtractorTest extends KernelTestCase
         } finally {
             $visitor->disable();
         }
+    }
+
+    public function testResolvesRendererCallablesWithoutExecutingThem(): void
+    {
+        $container = self::getContainer();
+        // Build the extraction services first to exercise their dependency on the renderer.
+        self::assertInstanceOf(MailThemeExtractor::class, $container->get('prestashop.translation.extractor.mail_theme'));
+        /** @var Environment $sharedTwig */
+        $sharedTwig = $container->get('twig');
+        $calls = 0;
+        $sharedTwig->addFunction(new TwigFunction('mail_extraction_function', static function () use (&$calls): string {
+            ++$calls;
+
+            return 'renderer';
+        }));
+        $sharedTwig->addFilter(new TwigFilter('mail_extraction_filter', static function (string $value) use (&$calls): string {
+            ++$calls;
+
+            return $value . ' filter';
+        }));
+        $sharedTwig->addTest(new TwigTest('mail_extraction_test', static function (string $value) use (&$calls): bool {
+            ++$calls;
+
+            return 'renderer filter' === $value;
+        }));
+
+        $directory = sys_get_temp_dir() . '/ps-mail-callables-' . bin2hex(random_bytes(6));
+        $filesystem = new Filesystem();
+        $filesystem->mirror($this->fixtures . '/themes', $directory);
+        $this->fixtureLoader->prependPath($directory, 'MailThemes');
+        try {
+            $filesystem->dumpFile($directory . '/custom/core/callbacks.html.twig', <<<'TWIG'
+{{ mail_extraction_function()|mail_extraction_filter is mail_extraction_test }}
+{{ path('admin_mail_theme_index') }}
+{{ asset('test.css') }}
+{{ 'Renderer callable wording'|trans({}, 'Emails.Body') }}
+{% include '@MailThemes/custom/components/callbacks.html.twig' %}
+TWIG
+            );
+            $filesystem->dumpFile($directory . '/custom/components/callbacks.html.twig', "{{ 'Renderer dependency wording'|trans({}, 'Emails.Body') }}\n");
+
+            /** @var Environment $twig */
+            $twig = $container->get('prestashop.translation.extractor.mail_theme.twig');
+            self::assertSame($sharedTwig->getFunction('mail_extraction_function'), $twig->getFunction('mail_extraction_function'));
+            self::assertSame($sharedTwig->getFilter('mail_extraction_filter'), $twig->getFilter('mail_extraction_filter'));
+            self::assertSame($sharedTwig->getTest('mail_extraction_test'), $twig->getTest('mail_extraction_test'));
+            self::assertNotSame($sharedTwig->getFilter('trans'), $twig->getFilter('trans'));
+            self::assertNotNull($sharedTwig->getTokenParser('form_theme'));
+            self::assertNull($twig->getTokenParser('form_theme'));
+
+            $catalogue = $this->createExtractor(true, $directory)->extract('fr-FR');
+            self::assertTrue($catalogue->defines('Renderer callable wording', 'Emails.Body'));
+            self::assertTrue($catalogue->defines('Renderer dependency wording', 'Emails.Body'));
+            self::assertSame('Custom theme comment', $catalogue->getMetadata('Custom theme commented wording', 'Emails.Body')['comment']);
+            self::assertSame('Module theme comment', $catalogue->getMetadata('Module theme commented wording', 'Emails.Body')['comment']);
+            self::assertSame(0, $calls);
+            self::assertSame('yes', $sharedTwig->createTemplate('{% if mail_extraction_function()|mail_extraction_filter is mail_extraction_test %}yes{% endif %}')->render());
+            self::assertSame(3, $calls);
+        } finally {
+            $filesystem->remove($directory);
+        }
+    }
+
+    public function testExtractionServicesKeepIndependentParsingState(): void
+    {
+        $container = self::getContainer();
+        $first = $container->get('prestashop.translation.extractor.mail_theme.twig');
+        $second = $container->get('prestashop.translation.extractor.mail_theme.twig');
+        $renderer = $container->get('twig');
+        self::assertInstanceOf(Environment::class, $first);
+        self::assertInstanceOf(Environment::class, $second);
+        self::assertInstanceOf(Environment::class, $renderer);
+        self::assertNotSame($first, $second);
+        self::assertNotSame($renderer, $first);
+        self::assertNotSame($first->getExtension(TranslationExtension::class), $second->getExtension(TranslationExtension::class));
+        self::assertNotSame($renderer->getExtension(TranslationExtension::class), $first->getExtension(TranslationExtension::class));
+        self::assertNotSame(
+            $container->get('prestashop.translation.extractor.mail_theme.twig_extractor'),
+            $container->get('prestashop.translation.extractor.mail_theme.twig_extractor')
+        );
+    }
+
+    /**
+     * @dataProvider getUnsupportedSyntax
+     */
+    public function testUnknownDefinitionsStillFailWithoutBlockingValidResources(string $syntax): void
+    {
+        $directory = sys_get_temp_dir() . '/ps-mail-unknown-' . bin2hex(random_bytes(6));
+        $filesystem = new Filesystem();
+        $filesystem->mkdir($directory);
+        $this->fixtureLoader->addPath($directory, 'UnsupportedMailSyntax');
+        try {
+            $filesystem->dumpFile($directory . '/valid.twig', "{{ 'Valid wording'|trans({}, 'Emails.Body') }}");
+            $filesystem->dumpFile($directory . '/invalid.twig', $syntax);
+            $container = self::getContainer();
+            $logger = $this->createMock(LoggerInterface::class);
+            $logger->expects(self::once())->method('warning')->with(
+                'Cannot resolve a Twig template for translation extraction.',
+                self::callback(static fn (array $context): bool => $context['exception'] instanceof SyntaxError)
+            );
+            $resolver = new TwigTemplateResourcesResolver($container->get('prestashop.translation.extractor.mail_theme.twig'), $logger);
+            self::assertSame([realpath($directory . '/valid.twig')], $resolver->resolve([
+                '@UnsupportedMailSyntax/valid.twig', '@UnsupportedMailSyntax/invalid.twig',
+            ]));
+            self::assertSame([], $resolver->resolve(['@UnsupportedMailSyntax/invalid.twig']));
+
+            /** @var TwigExtractor $extractor */
+            $extractor = $container->get('prestashop.translation.extractor.mail_theme.twig_extractor');
+            $this->expectException(SyntaxError::class);
+            $extractor->extract($directory . '/invalid.twig', new MessageCatalogue('fr-FR'));
+        } finally {
+            $filesystem->remove($directory);
+        }
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function getUnsupportedSyntax(): iterable
+    {
+        yield 'function' => ['{{ mail_extraction_unknown_function() }}'];
+        yield 'filter' => ["{{ 'value'|mail_extraction_unknown_filter }}"];
+        yield 'test' => ["{{ 'value' is mail_extraction_unknown_test }}"];
+        yield 'renderer tag' => ["{% form_theme form 'form.html.twig' %}"];
     }
 
     public function testANewInstanceDiscoversAddedTemplates(): void
