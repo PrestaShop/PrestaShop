@@ -44,7 +44,7 @@ class ModuleRepositoryTest extends TestCase
         'bankwire',
     ];
 
-    private const MODULE_COUNT = 13;
+    private const MODULE_COUNT = 12;
 
     /** @var ModuleRepository */
     private $moduleRepository;
