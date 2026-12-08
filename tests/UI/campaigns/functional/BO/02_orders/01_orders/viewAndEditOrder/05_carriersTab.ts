@@ -157,7 +157,6 @@ describe('BO - Orders - View and edit order : Check order carriers tab', async (
       const isModalVisible = await boOrdersViewBlockTabListPage.clickOnEditLink(page);
       expect(isModalVisible, 'Edit shipping modal is not visible!').to.eq(true);
 
-      // Check the default shipping options in the modal.
       expect(await boOrdersViewBlockTabListPage.getShippingOptions(page)).to.deep.equal({
         markAsShipped: false,
         sendInTransitEmail: true,

@@ -101,7 +101,7 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
                 throw new OrderException('The order carrier cannot be updated.');
             }
 
-            // Use the standard status change to record order history and include the saved tracking link in the status email.
+            // Save tracking first so status email templates that use {followup} receive the updated link.
             if ($command->getSetShippedState()) {
                 $shippedStatusId = (int) Configuration::get('PS_OS_SHIPPING');
                 if ((int) $order->current_state !== $shippedStatusId) {

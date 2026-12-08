@@ -37,7 +37,6 @@ final class OrderStatusUpdater
      */
     public function update(Order $order, int $newStatusId): void
     {
-        // Load the target order status.
         $orderState = new OrderState($newStatusId);
         if ($orderState->id !== $newStatusId) {
             throw new OrderException(sprintf('Order status with id "%s" was not found.', $newStatusId));
@@ -55,14 +54,12 @@ final class OrderStatusUpdater
         $history->id_employee = (int) $this->employeeContext->getEmployee()?->getId();
         $history->changeIdOrderState($newStatusId, $order, !$order->hasInvoice());
 
-        // Include the carrier tracking link in the shipped status email.
         $templateVars = [];
         if ($history->id_order_state == Configuration::get('PS_OS_SHIPPING') && $order->getShippingNumber()) {
             $carrier = new Carrier($order->id_carrier, (int) $order->getAssociatedLanguage()->getId());
             $templateVars['{followup}'] = TrackingUrlFormatter::format($carrier->url, $order->getShippingNumber(), $order);
         }
 
-        // Save the history and its status email before recording the API mutation.
         if (!$history->addWithemail(true, $templateVars)) {
             throw new ChangeOrderStatusException([], [new OrderId((int) $order->id)], [], 'Failed to update status or sent email when changing order status.');
         }

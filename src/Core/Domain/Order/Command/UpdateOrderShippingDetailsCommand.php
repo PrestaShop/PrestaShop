@@ -87,17 +87,11 @@ class UpdateOrderShippingDetailsCommand
         return $this->currentOrderCarrierId;
     }
 
-    /**
-     * Returns whether to mark the order as shipped.
-     */
     public function getSetShippedState(): bool
     {
         return $this->setShippedState;
     }
 
-    /**
-     * Returns whether to send the in-transit email.
-     */
     public function getSendInTransitEmail(): bool
     {
         return $this->sendInTransitEmail;
