@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Grid\Data\Factory;
 
-use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\DefaultCustomerGroupsRepository;
+use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Core\Grid\Data\GridData;
 use PrestaShop\PrestaShop\Core\Grid\Record\RecordCollection;
 use PrestaShop\PrestaShop\Core\Grid\Search\SearchCriteriaInterface;
@@ -21,14 +21,14 @@ final class CustomerGroupsGridDataFactory implements GridDataFactoryInterface
 {
     public function __construct(
         private readonly GridDataFactoryInterface $customerGroupsDataFactory,
-        private readonly DefaultCustomerGroupsRepository $defaultCustomerGroupsRepository,
+        private readonly GroupRepository $groupRepository,
     ) {
     }
 
     public function getData(SearchCriteriaInterface $searchCriteria): GridData
     {
         $gridData = $this->customerGroupsDataFactory->getData($searchCriteria);
-        $defaultGroupIds = $this->defaultCustomerGroupsRepository->getIdsUsedAsDefaultGroup();
+        $defaultGroupIds = $this->groupRepository->getIdsUsedAsDefaultGroup();
 
         $records = [];
         foreach ($gridData->getRecords() as $record) {

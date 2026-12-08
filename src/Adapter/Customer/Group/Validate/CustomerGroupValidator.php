@@ -8,7 +8,6 @@ namespace PrestaShop\PrestaShop\Adapter\Customer\Group\Validate;
 
 use Group as CustomerGroup;
 use PrestaShop\PrestaShop\Adapter\AbstractObjectModelValidator;
-use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\DefaultCustomerGroupsRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroupException;
@@ -23,7 +22,6 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
     public function __construct(
         private readonly ShopRepository $shopRepository,
         private readonly GroupRepository $groupRepository,
-        private readonly DefaultCustomerGroupsRepository $defaultCustomerGroupsRepository,
     ) {
     }
 
@@ -32,7 +30,7 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
      */
     public function assertIsNotDefaultGroup(GroupId $groupId): void
     {
-        if ($this->defaultCustomerGroupsRepository->isUsedAsDefaultGroup($groupId)) {
+        if ($this->groupRepository->isUsedAsDefaultGroup($groupId->getValue())) {
             throw new CannotDeleteGroupException(
                 sprintf('Customer group #%d is used as a default group and cannot be deleted', $groupId->getValue()),
                 CannotDeleteGroupException::GROUP_USED_AS_DEFAULT

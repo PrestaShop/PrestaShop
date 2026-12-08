@@ -12,13 +12,7 @@ services:
     arguments:
       $connection: '@doctrine.dbal.default_connection'
       $dbPrefix: '%database_prefix%'
-
-  PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\DefaultCustomerGroupsRepository:
-    public: false
-    autowire: true
-    arguments:
-      $connection: '@doctrine.dbal.default_connection'
-      $dbPrefix: '%database_prefix%'
+      $configuration: '@PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface'
 
   PrestaShop\PrestaShop\Adapter\Group\GroupDataProvider: ~
 
