@@ -108,6 +108,34 @@ class ReleaseCreatorTest extends TestCase
     }
 
     // -------------------------------------------------------------------------
+    // AI tool configuration files that SHOULD be excluded
+    // -------------------------------------------------------------------------
+
+    /**
+     * @dataProvider provideAiToolFiles
+     */
+    public function testAiToolFilesAreRemovedFromTheRelease(string $path): void
+    {
+        $patterns = (new ReflectionClass(ReleaseCreator::class))->getDefaultProperties()['patternsRemoveList'];
+        $matching = array_filter($patterns, function (string $pattern) use ($path): bool {
+            return $this->patternMatches($pattern, $path);
+        });
+
+        $this->assertNotEmpty($matching, "Expected '{$path}' to be excluded from the release");
+    }
+
+    public static function provideAiToolFiles(): array
+    {
+        return [
+            '.ai/'                   => ['/tmp/build/prestashop/.ai'],
+            '.claude/'               => ['/tmp/build/prestashop/.claude'],
+            '.coderabbit.yaml'       => ['/tmp/build/prestashop/.coderabbit.yaml'],
+            '.cursor/'               => ['/tmp/build/prestashop/.cursor'],
+            '.windsurf/'             => ['/tmp/build/prestashop/.windsurf'],
+        ];
+    }
+
+    // -------------------------------------------------------------------------
     // Regression: old pattern was too broad
     // -------------------------------------------------------------------------
 
