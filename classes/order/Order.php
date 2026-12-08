@@ -2406,7 +2406,8 @@ class OrderCore extends ObjectModel
         $orderCarrier = new OrderCarrier($idOrderCarrier);
         $orderCarrier->tracking_number = $shipping_number;
 
-        return $orderCarrier->update();
+        // Same behaviour as writing the number through the order_carriers resource
+        return $orderCarrier->updateWs();
     }
 
     public function setWsCurrentState($state)
