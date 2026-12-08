@@ -175,13 +175,86 @@ class StockRepository extends StockManagementRepository
      */
     public function getData(QueryParamsCollection $queryParams)
     {
-        $this->stockManager->updatePhysicalProductQuantity(
-            $this->getContextualShopId(),
-            $this->orderStates['error'],
-            $this->orderStates['cancellation']
-        );
+        return $this->refreshQuantitiesOfDisplayedProducts(parent::getData($queryParams));
+    }
 
-        return parent::getData($queryParams);
+    /**
+     * Every path that changes the reserved or physical quantity already updates stock_available for the
+     * order or product it touches, so this is a repair pass. It is scoped to the displayed products
+     * because the unscoped update evaluates a correlated sub-select over the order tables for every
+     * stock_available row of the shop.
+     *
+     * @param array $rows
+     *
+     * @return array
+     */
+    private function refreshQuantitiesOfDisplayedProducts(array $rows)
+    {
+        $productIds = array_values(array_unique(array_map('intval', array_column($rows, 'product_id'))));
+
+        if (empty($productIds)) {
+            return $rows;
+        }
+
+        $shopId = $this->getContextualShopId();
+
+        foreach ($productIds as $productId) {
+            $this->stockManager->updatePhysicalProductQuantity(
+                $shopId,
+                $this->orderStates['error'],
+                $this->orderStates['cancellation'],
+                $productId
+            );
+        }
+
+        return $this->applyStoredQuantities($rows, $productIds);
+    }
+
+    /**
+     * Copies the two columns the repair pass writes into the rows, which were fetched before it ran.
+     *
+     * @param array $rows
+     * @param int[] $productIds
+     *
+     * @return array
+     */
+    private function applyStoredQuantities(array $rows, array $productIds)
+    {
+        $shop = $this->getCurrentShop();
+        $shopGroup = $shop->getGroup();
+
+        // Same scoping as the grid's own query: a group sharing its stock stores it under id_shop 0.
+        $stockShopId = $shopGroup->share_stock ? 0 : $shop->getContextualShopId();
+        $stockGroupId = $shopGroup->share_stock ? (int) $shopGroup->id : 0;
+
+        $refreshed = $this->connection->executeQuery(
+            'SELECT id_product, id_product_attribute, physical_quantity, reserved_quantity
+             FROM ' . $this->tablePrefix . 'stock_available
+             WHERE id_shop = :stockShopId AND id_shop_group = :stockGroupId AND id_product IN (:productIds)',
+            [
+                'stockShopId' => $stockShopId,
+                'stockGroupId' => $stockGroupId,
+                'productIds' => $productIds,
+            ],
+            ['productIds' => Connection::PARAM_INT_ARRAY]
+        )->fetchAllAssociative();
+
+        $quantitiesByProduct = [];
+        foreach ($refreshed as $quantities) {
+            $quantitiesByProduct[(int) $quantities['id_product']][(int) $quantities['id_product_attribute']] = $quantities;
+        }
+
+        foreach ($rows as &$row) {
+            $quantities = $quantitiesByProduct[(int) $row['product_id']][(int) $row['combination_id']] ?? null;
+
+            if (null !== $quantities) {
+                $row['product_physical_quantity'] = (int) $quantities['physical_quantity'];
+                $row['product_reserved_quantity'] = (int) $quantities['reserved_quantity'];
+            }
+        }
+        unset($row);
+
+        return $rows;
     }
 
     /**
