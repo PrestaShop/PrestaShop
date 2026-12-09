@@ -103,6 +103,8 @@ admin_categories_edit:
       id_category: categoryId
   requirements:
     categoryId: \d+
+  options:
+    expose: true
 
 admin_categories_edit_root:
   path: /{categoryId}/edit-root

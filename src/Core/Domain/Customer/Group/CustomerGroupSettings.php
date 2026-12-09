@@ -16,4 +16,6 @@ final class CustomerGroupSettings
     public const VISITORS_GROUP_KEY = 'PS_UNIDENTIFIED_GROUP';
     public const GUESTS_GROUP_KEY = 'PS_GUEST_GROUP';
     public const CUSTOMERS_GROUP_KEY = 'PS_CUSTOMER_GROUP';
+
+    public const MAX_NAME_LENGTH = 32;
 }

@@ -40,6 +40,20 @@ class ModuleRepository
     }
 
     /**
+     * @return int[]
+     */
+    public function getInstalledModuleIds(): array
+    {
+        return array_map('intval', $this->connection->createQueryBuilder()
+            ->select('m.id_module')
+            ->from($this->table, 'm')
+            ->orderBy('m.id_module', 'ASC')
+            ->executeQuery()
+            ->fetchFirstColumn()
+        );
+    }
+
+    /**
      * Find enabled countries for module in shop.
      *
      * @param int $moduleId

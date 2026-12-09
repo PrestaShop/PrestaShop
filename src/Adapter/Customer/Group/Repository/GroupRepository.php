@@ -18,7 +18,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroup
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotUpdateGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
-use PrestaShop\PrestaShop\Core\Domain\Language\ValueObject\LanguageId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 use PrestaShop\PrestaShop\Core\Repository\AbstractMultiShopObjectModelRepository;
@@ -102,7 +101,7 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
      *
      * @return array<int, array{id_group: string, name: string}> groups associated to at least one of the shops, sorted by name
      */
-    public function getNamesAssociatedToShops(LanguageId $languageId, array $shopIds): array
+    public function getNamesAssociatedToShops(int $languageId, array $shopIds): array
     {
         $shopAssociationQuery = $this->connection->createQueryBuilder()
             ->select('1')
@@ -116,7 +115,7 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
             ->from($this->dbPrefix . 'group', 'g')
             ->innerJoin('g', $this->dbPrefix . 'group_lang', 'gl', 'gl.id_group = g.id_group AND gl.id_lang = :languageId')
             ->where('EXISTS (' . $shopAssociationQuery->getSQL() . ')')
-            ->setParameter('languageId', $languageId->getValue())
+            ->setParameter('languageId', $languageId)
             ->setParameter('shopIds', $shopIds, ArrayParameterType::INTEGER)
             ->orderBy('gl.name', 'ASC')
             ->addOrderBy('g.id_group', 'ASC')
@@ -168,6 +167,7 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     /**
      * Every stored value counts, at every level: a shop group value overridden by all its shops is inherited again
      * as soon as one of them drops its override, or by a shop added to the group later.
+     * Deleting a shop or a shop group leaves its configuration rows behind, so those are ignored.
      *
      * @return int[] the visitors, guests and customers default groups for all shops, every shop group and every shop
      */
@@ -176,12 +176,81 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
         $values = $this->connection->createQueryBuilder()
             ->select('DISTINCT c.value')
             ->from($this->dbPrefix . 'configuration', 'c')
+            ->leftJoin('c', $this->dbPrefix . 'shop', 's', 's.id_shop = c.id_shop')
+            ->leftJoin('c', $this->dbPrefix . 'shop_group', 'sg', 'sg.id_shop_group = c.id_shop_group')
             ->where('c.name IN (:keys)')
+            ->andWhere('c.id_shop IS NULL OR s.id_shop IS NOT NULL')
+            ->andWhere('c.id_shop_group IS NULL OR sg.id_shop_group IS NOT NULL')
             ->setParameter('keys', [CustomerGroupSettings::VISITORS_GROUP_KEY, CustomerGroupSettings::GUESTS_GROUP_KEY, CustomerGroupSettings::CUSTOMERS_GROUP_KEY], ArrayParameterType::STRING)
             ->executeQuery()
             ->fetchFirstColumn();
 
         return array_values(array_unique(array_map('intval', $values)));
+    }
+
+    /**
+     * @param int[] $shopIds
+     *
+     * @return int[] modules authorized on at least one of the shops
+     */
+    public function getAuthorizedModuleIds(int $groupId, array $shopIds): array
+    {
+        if (empty($shopIds)) {
+            return [];
+        }
+
+        return array_map('intval', $this->connection->createQueryBuilder()
+            ->select('DISTINCT mg.id_module')
+            ->from($this->dbPrefix . 'module_group', 'mg')
+            ->where('mg.id_group = :groupId')
+            ->andWhere('mg.id_shop IN (:shopIds)')
+            ->setParameter('groupId', $groupId)
+            ->setParameter('shopIds', $shopIds, ArrayParameterType::INTEGER)
+            ->orderBy('mg.id_module', 'ASC')
+            ->executeQuery()
+            ->fetchFirstColumn()
+        );
+    }
+
+    /**
+     * Replaces the modules authorized for the group on the given shops.
+     *
+     * @param int[] $moduleIds
+     * @param int[] $shopIds
+     */
+    public function setAuthorizedModules(int $groupId, array $moduleIds, array $shopIds): void
+    {
+        if (empty($shopIds)) {
+            return;
+        }
+
+        $this->connection->transactional(function () use ($groupId, $moduleIds, $shopIds): void {
+            $this->connection->createQueryBuilder()
+                ->delete($this->dbPrefix . 'module_group')
+                ->where('id_group = :groupId')
+                ->andWhere('id_shop IN (:shopIds)')
+                ->setParameter('groupId', $groupId)
+                ->setParameter('shopIds', $shopIds, ArrayParameterType::INTEGER)
+                ->executeStatement()
+            ;
+
+            foreach ($moduleIds as $moduleId) {
+                foreach ($shopIds as $shopId) {
+                    $this->connection->createQueryBuilder()
+                        ->insert($this->dbPrefix . 'module_group')
+                        ->values([
+                            'id_module' => ':moduleId',
+                            'id_shop' => ':shopId',
+                            'id_group' => ':groupId',
+                        ])
+                        ->setParameter('moduleId', $moduleId)
+                        ->setParameter('shopId', $shopId)
+                        ->setParameter('groupId', $groupId)
+                        ->executeStatement()
+                    ;
+                }
+            }
+        });
     }
 
     /**
