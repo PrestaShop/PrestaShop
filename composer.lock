@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "46b4c4fac6207a7058fe16d1bd1b8a96",
+    "content-hash": "14a34dd48397abdefecca150c1f5494e",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -4724,16 +4724,16 @@
         },
         {
             "name": "prestashop/blockwishlist",
-            "version": "v4.0.0",
+            "version": "v4.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/blockwishlist.git",
-                "reference": "3da71216f920910265cf78b806dccea5eb2aca23"
+                "reference": "0379a1952970a8ddf06b1701984c5e72e4394c73"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/blockwishlist/zipball/3da71216f920910265cf78b806dccea5eb2aca23",
-                "reference": "3da71216f920910265cf78b806dccea5eb2aca23",
+                "url": "https://api.github.com/repos/PrestaShop/blockwishlist/zipball/0379a1952970a8ddf06b1701984c5e72e4394c73",
+                "reference": "0379a1952970a8ddf06b1701984c5e72e4394c73",
                 "shasum": ""
             },
             "require-dev": {
@@ -4764,9 +4764,10 @@
             "homepage": "https://github.com/PrestaShop/blockwishlist",
             "support": {
                 "issues": "https://github.com/PrestaShop/blockwishlist/issues",
-                "source": "https://github.com/PrestaShop/blockwishlist/tree/v4.0.0"
+                "source": "https://github.com/PrestaShop/blockwishlist/tree/v4.0.2"
             },
-            "time": "2026-07-02T09:36:57+00:00"
+            "time": "2026-12-08T12:28:58+00:00",
+            "published-time": "2026-12-08T12:52:06+00:00"
         },
         {
             "name": "prestashop/circuit-breaker",
@@ -5774,16 +5775,16 @@
         },
         {
             "name": "prestashop/ps_contactinfo",
-            "version": "v3.3.3",
+            "version": "v4.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/ps_contactinfo.git",
-                "reference": "0e513345714bd67cd5444c506e335f628284e267"
+                "reference": "4f70e50c6e0cdd76dac40450978adf51346d3bf9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_contactinfo/zipball/0e513345714bd67cd5444c506e335f628284e267",
-                "reference": "0e513345714bd67cd5444c506e335f628284e267",
+                "url": "https://api.github.com/repos/PrestaShop/ps_contactinfo/zipball/4f70e50c6e0cdd76dac40450978adf51346d3bf9",
+                "reference": "4f70e50c6e0cdd76dac40450978adf51346d3bf9",
                 "shasum": ""
             },
             "require": {
@@ -5806,9 +5807,11 @@
             "description": "PrestaShop module ps_contactinfo",
             "homepage": "https://github.com/PrestaShop/ps_contactinfo",
             "support": {
-                "source": "https://github.com/PrestaShop/ps_contactinfo/tree/v3.3.3"
+                "issues": "https://github.com/PrestaShop/ps_contactinfo/issues",
+                "source": "https://github.com/PrestaShop/ps_contactinfo/tree/v4.0.1"
             },
-            "time": "2025-01-22T14:29:18+00:00"
+            "time": "2026-12-08T12:28:02+00:00",
+            "published-time": "2026-12-08T12:51:29+00:00"
         },
         {
             "name": "prestashop/ps_crossselling",
@@ -6775,16 +6778,16 @@
         },
         {
             "name": "prestashop/ps_socialfollow",
-            "version": "v2.3.3",
+            "version": "v3.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/ps_socialfollow.git",
-                "reference": "8e1a7ad91805360c611b709db5ecd6ec51d7080f"
+                "reference": "ea9f195b7d3812ad83242d52ac5d9baa179f4281"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_socialfollow/zipball/8e1a7ad91805360c611b709db5ecd6ec51d7080f",
-                "reference": "8e1a7ad91805360c611b709db5ecd6ec51d7080f",
+                "url": "https://api.github.com/repos/PrestaShop/ps_socialfollow/zipball/ea9f195b7d3812ad83242d52ac5d9baa179f4281",
+                "reference": "ea9f195b7d3812ad83242d52ac5d9baa179f4281",
                 "shasum": ""
             },
             "require": {
@@ -6807,9 +6810,11 @@
             "description": "PrestaShop module ps_socialfollow",
             "homepage": "https://github.com/PrestaShop/ps_socialfollow",
             "support": {
-                "source": "https://github.com/PrestaShop/ps_socialfollow/tree/v2.3.3"
+                "issues": "https://github.com/PrestaShop/ps_socialfollow/issues",
+                "source": "https://github.com/PrestaShop/ps_socialfollow/tree/v3.0.0"
             },
-            "time": "2025-11-12T09:26:29+00:00"
+            "time": "2026-12-09T10:04:39+00:00",
+            "published-time": "2026-12-09T10:14:11+00:00"
         },
         {
             "name": "prestashop/ps_specials",
