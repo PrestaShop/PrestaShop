@@ -8,6 +8,7 @@ namespace PrestaShop\PrestaShop\Adapter\Order\CommandHandler;
 
 use Carrier;
 use Cart;
+use Configuration;
 use Customer;
 use Hook;
 use Language;
@@ -15,6 +16,7 @@ use OrderCarrier;
 use PrestaShop\PrestaShop\Adapter\ContextStateManager;
 use PrestaShop\PrestaShop\Adapter\Order\AbstractOrderHandler;
 use PrestaShop\PrestaShop\Adapter\Order\OrderAmountUpdater;
+use PrestaShop\PrestaShop\Adapter\Order\OrderStatusUpdater;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\UpdateOrderShippingDetailsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\CommandHandler\UpdateOrderShippingDetailsHandlerInterface;
@@ -40,8 +42,11 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
     /**
      * @param OrderAmountUpdater $orderAmountUpdater
      */
-    public function __construct(OrderAmountUpdater $orderAmountUpdater, ContextStateManager $contextStateManager)
-    {
+    public function __construct(
+        OrderAmountUpdater $orderAmountUpdater,
+        ContextStateManager $contextStateManager,
+        private readonly OrderStatusUpdater $orderStatusUpdater,
+    ) {
         $this->orderAmountUpdater = $orderAmountUpdater;
         $this->contextStateManager = $contextStateManager;
     }
@@ -96,9 +101,17 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
                 throw new OrderException('The order carrier cannot be updated.');
             }
 
-            // send mail only if tracking number is different AND not empty
+            // Save tracking first so status email templates that use {followup} receive the updated link.
+            if ($command->getSetShippedState()) {
+                $shippedStatusId = (int) Configuration::get('PS_OS_SHIPPING');
+                if ((int) $order->current_state !== $shippedStatusId) {
+                    $this->orderStatusUpdater->update($order, $shippedStatusId);
+                }
+            }
+
+            // Notify integrations of a new tracking number and send the in-transit email if requested.
             if (!empty($trackingNumber) && $oldTrackingNumber != $trackingNumber) {
-                if (!$orderCarrier->sendInTransitEmail($order)) {
+                if ($command->getSendInTransitEmail() && !$orderCarrier->sendInTransitEmail($order)) {
                     throw new TransistEmailSendingException('An error occurred while sending an email to the customer.');
                 }
 

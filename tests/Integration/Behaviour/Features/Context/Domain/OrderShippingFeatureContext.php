@@ -22,14 +22,21 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier
+     * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier with in-transit email :sendInTransitEmail and mark as shipped :setShippedState
      *
      * @param string $orderReference
      * @param string $trackingNumber
      * @param string $carrierReference
+     * @param bool $sendInTransitEmail
+     * @param bool $setShippedState
      */
     public function updateOrderTrackingNumberToAndCarrierTo(
-        string $orderReference, string $trackingNumber, string $carrierReference
-    ) {
+        string $orderReference,
+        string $trackingNumber,
+        string $carrierReference,
+        bool $sendInTransitEmail = true,
+        bool $setShippedState = false,
+    ): void {
         $orderId = SharedStorage::getStorage()->get($orderReference);
         $order = new Order($orderId);
 
@@ -40,9 +47,40 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
                 $orderId,
                 $order->getIdOrderCarrier(),
                 $newCarrierId,
-                $trackingNumber
+                $trackingNumber,
+                $setShippedState,
+                $sendInTransitEmail,
             )
         );
+    }
+
+    /**
+     * @Given the test mailbox is empty
+     */
+    public function emptyTestMailbox(): void
+    {
+        $this->getMailDevClient()->deleteAllEmails();
+    }
+
+    /**
+     * @Then the test mailbox receives a package in transit email for :email with the tracking link :trackingUrl
+     */
+    public function assertInTransitEmail(string $email, string $trackingUrl): void
+    {
+        $emails = $this->getMailDevClient()->waitForEmails(1);
+        Assert::assertCount(1, $emails);
+        Assert::assertSame($email, $emails[0]['to'][0]['address']);
+        Assert::assertStringContainsString('Package in transit', $emails[0]['subject']);
+        Assert::assertStringContainsString($trackingUrl, $emails[0]['html']);
+    }
+
+    /**
+     * @Then the test mailbox still contains :emailCount email(s)
+     */
+    public function assertNoAdditionalEmails(int $emailCount): void
+    {
+        $emails = $this->getMailDevClient()->waitForEmails($emailCount + 1);
+        Assert::assertCount($emailCount, $emails);
     }
 
     /**
