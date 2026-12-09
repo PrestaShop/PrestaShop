@@ -64,7 +64,7 @@ describe('API : Check endpoints', async () => {
     '/attributes/attributes/{attributeId}: DELETE',
     // tests/UI/campaigns/functional/API/02_endpoints/attribute/02_getAttributesAttributeId.ts
     '/attributes/attributes/{attributeId}: GET',
-    // @todo: add tests
+    // tests/UI/campaigns/functional/API/02_endpoints/attribute/03_patchAttributesAttributeId.ts
     '/attributes/attributes/{attributeId}: PATCH',
     // tests/UI/campaigns/functional/API/02_endpoints/attributes/04_postAttributesAttribute.ts
     '/attributes/attributes: POST',
