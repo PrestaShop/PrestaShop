@@ -101,10 +101,8 @@ class GeneralSettings extends TranslatorAwareType
                 'constraints' => [
                     new File([
                         'maxSize' => $maximumFileSize,
-                        'mimeTypes' => [
-                            'image/jpeg',
-                        ],
-                        'mimeTypesMessage' => $this->trans('Please upload a valid jpeg file', 'Admin.Shipping.Feature'),
+                        'mimeTypes' => ['image/jpeg', 'image/png'],
+                        'mimeTypesMessage' => $this->trans('Image format not recognized, allowed formats are: %s', 'Admin.Notifications.Error', ['%s' => '.jpg, .jpeg, .png']),
                         'maxSizeMessage' => $this->trans('The file is too large. Allowed maximum size is 8MB.', 'Admin.Shipping.Feature'),
                     ]),
                 ],

@@ -28,7 +28,7 @@ use PrestaShop\PrestaShop\Core\Image\Uploader\Exception\UploadedImageSizeExcepti
  */
 class CarrierValidator extends AbstractObjectModelValidator
 {
-    protected const AVAILABLE_IMAGE_MIMETYPE = ['image/jpeg'];
+    protected const AVAILABLE_IMAGE_MIMETYPE = ['image/jpeg', 'image/png'];
 
     protected const MAX_IMAGE_SIZE_IN_BYTES = 8 * 1000000;
 
