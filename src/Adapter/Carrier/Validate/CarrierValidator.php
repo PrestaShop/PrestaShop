@@ -28,8 +28,6 @@ use PrestaShop\PrestaShop\Core\Image\Uploader\Exception\UploadedImageSizeExcepti
  */
 class CarrierValidator extends AbstractObjectModelValidator
 {
-    protected const AVAILABLE_IMAGE_MIMETYPE = ['image/jpeg', 'image/png'];
-
     protected const MAX_IMAGE_SIZE_IN_BYTES = 8 * 1000000;
 
     public function __construct(
@@ -59,13 +57,15 @@ class CarrierValidator extends AbstractObjectModelValidator
             throw UploadedImageSizeException::build(self::MAX_IMAGE_SIZE_IN_BYTES);
         }
 
-        $extension = mime_content_type($filePath);
-        if (!in_array($extension, self::AVAILABLE_IMAGE_MIMETYPE, true)) {
+        // Detect the image format from the contents because temporary uploads can have extensionless filenames.
+        $imageInfo = @getimagesize($filePath);
+        $extension = $imageInfo ? image_type_to_extension($imageInfo[2], false) : null;
+        if (!in_array($extension, ImageManager::EXTENSIONS_SUPPORTED, true)) {
             throw new NotSupportedLogoImageExtensionException(sprintf(
-                'Not supported "%s" image logo mime type. Supported mime types are "%s"',
-                $extension,
-                implode(',', self::AVAILABLE_IMAGE_MIMETYPE
-                )));
+                'Unsupported carrier logo MIME type "%s". Supported extensions are: %s.',
+                ImageManager::getMimeType($filePath),
+                implode(', ', ImageManager::EXTENSIONS_SUPPORTED)
+            ));
         }
 
         if (!ImageManager::checkImageMemoryLimit($filePath)) {

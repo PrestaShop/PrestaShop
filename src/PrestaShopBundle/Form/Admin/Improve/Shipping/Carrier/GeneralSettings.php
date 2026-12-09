@@ -6,6 +6,7 @@
 
 namespace PrestaShopBundle\Form\Admin\Improve\Shipping\Carrier;
 
+use ImageManager;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\CleanHtml;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\DefaultLanguage;
 use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\GroupByIdChoiceProvider;
@@ -39,6 +40,9 @@ class GeneralSettings extends TranslatorAwareType
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $maximumFileSize = (int) str_replace('M', '', strval(self::MAX_IMAGE_SIZE_IN_BYTES));
+
+        // Show the supported image extensions for filename and content validation errors.
+        $imageFormatError = $this->trans('Image format not recognized, allowed formats are: %s', 'Admin.Notifications.Error', [implode(', ', ImageManager::EXTENSIONS_SUPPORTED)]);
 
         parent::buildForm($builder, $options);
         $builder
@@ -101,8 +105,9 @@ class GeneralSettings extends TranslatorAwareType
                 'constraints' => [
                     new File([
                         'maxSize' => $maximumFileSize,
-                        'mimeTypes' => ['image/jpeg', 'image/png'],
-                        'mimeTypesMessage' => $this->trans('Image format not recognized, allowed formats are: %s', 'Admin.Notifications.Error', ['%s' => '.jpg, .jpeg, .png']),
+                        'extensions' => ImageManager::EXTENSIONS_SUPPORTED,
+                        'extensionsMessage' => $imageFormatError,
+                        'mimeTypesMessage' => $imageFormatError,
                         'maxSizeMessage' => $this->trans('The file is too large. Allowed maximum size is 8MB.', 'Admin.Shipping.Feature'),
                     ]),
                 ],
