@@ -20,7 +20,8 @@ class InternationalizedDomainNameConverter
     public function emailToUtf8(string $email): string
     {
         $parts = explode('@', $email);
-        if (count($parts) !== 2) {
+        // idn_to_utf8() throws a ValueError on an empty domain since PHP 8.4
+        if (count($parts) !== 2 || $parts[1] === '') {
             return $email;
         }
 
