@@ -15,8 +15,15 @@ rate and write a finding, and how to keep the automated review right.
 - **Scope**: the files the PR changes. Other files are read only to verify a finding (the classes a changed
   line calls, the sibling classes of the domain). A defect in a line the PR does not touch is a follow-up,
   reported once, never a finding.
-- **The description first**: the base branch, the BC breaks, the deviations it explains, the "How to test".
-  A finding the description already answers is judged on that answer.
+- **The description and the threads first**: the base branch, the BC breaks, the deviations it explains,
+  the "How to test", then the review comments. A point the description or a maintainer in a thread already
+  settled is judged on that answer, never asked again.
+- **The PR as a whole before its lines**: the target branch against the type of the change (a bug fix on
+  `develop` with no reason in the description is a wrong target branch), the test, the backward
+  compatibility. These rows of the Checks table are not visible on any single line of the diff.
+- **The sibling path before a behaviour finding**: compare with the existing code doing the same job (the
+  back-office handler for an Admin API endpoint, the legacy controller for a migrated page, the other
+  branch of the same method). A behaviour the PR keeps identical to it is a follow-up, not a finding.
 
 ## Checks
 
@@ -41,8 +48,9 @@ below and the section disagree, the section wins and this file is fixed.
   job on the base branch, never restated as a finding.
 - What the bots check: the table of the PR description, the title and the milestone (the PR metadata
   workflow), the labels (kanbanbot).
-- The `FAIL` and `CHECK` lines of `php .ai/bin/check-conventions.php`: the reviewer who runs the script
-  reports its `FAIL` lines (Severity table); an automated reviewer leaves them out.
+- The `CHECK` lines of `php .ai/bin/check-conventions.php`: worth a look, not defects. Its `FAIL` lines are
+  findings (Severity table); the CI does not run the script, so an automated reviewer finds the same
+  defects on the diff.
 - A deviation the description explains with a reason that holds: it is no finding.
 - A fix kept in place in a legacy file (`classes/`, `controllers/`) when moving it would change behaviour:
   the "do not add logic" rule is about new logic.
@@ -57,6 +65,9 @@ below and the section disagree, the section wins and this file is fixed.
 | 🟡 Minor | naming, wording, taste; optional, and only when few | Approve, with the points listed |
 | 💡 Follow-up | a defect found on the way that the PR did not introduce, an idea out of its scope | none: never blocks |
 
+- The level comes from the table, for a real input: a regression the PR introduces on a path in use is a
+  Blocker however small the diff; a case no caller reaches, or a hardening idea, is a Minor or a follow-up.
+  The proposed fix stays in proportion to the defect.
 - The level says how much the finding matters; it is never raised to match the event. A review asking for
   a Blocker or a Major requests changes; a review left with Minor points only approves, so the author is
   not held up; follow-ups never change the event.
