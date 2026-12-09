@@ -80,7 +80,7 @@ class AddCatalogPriceRuleCommand
      * @param int $groupId
      * @param int $fromQuantity
      * @param string $reductionType
-     * @param string $reductionValue
+     * @param string|int|float $reductionValue
      * @param int $shopId
      * @param bool $includeTax
      * @param float $price
@@ -94,7 +94,7 @@ class AddCatalogPriceRuleCommand
         int $groupId,
         int $fromQuantity,
         string $reductionType,
-        string $reductionValue,
+        string|int|float $reductionValue,
         int $shopId,
         bool $includeTax,
         float $price
@@ -104,7 +104,7 @@ class AddCatalogPriceRuleCommand
         $this->countryId = $countryId;
         $this->groupId = $groupId;
         $this->fromQuantity = $fromQuantity;
-        $this->reduction = new Reduction($reductionType, $reductionValue);
+        $this->reduction = new Reduction($reductionType, (string) $reductionValue);
         $this->shopId = $shopId;
         $this->price = new DecimalNumber((string) $price);
         $this->includeTax = $includeTax;

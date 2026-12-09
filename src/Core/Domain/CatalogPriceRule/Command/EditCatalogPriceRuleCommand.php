@@ -269,11 +269,11 @@ class EditCatalogPriceRuleCommand
 
     /**
      * @param string $type
-     * @param string $value
+     * @param string|int|float $value
      */
-    public function setReduction(string $type, string $value)
+    public function setReduction(string $type, string|int|float $value)
     {
-        $this->reduction = new Reduction($type, $value);
+        $this->reduction = new Reduction($type, (string) $value);
     }
 
     /**
