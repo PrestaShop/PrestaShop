@@ -10,7 +10,10 @@ namespace PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command;
 
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\CategoryReduction;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
+use PrestaShop\PrestaShop\Core\Domain\Module\ValueObject\ModuleId;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 
 class EditCustomerGroupCommand
@@ -32,6 +35,18 @@ class EditCustomerGroupCommand
      * @var ShopId[]|null
      */
     private ?array $shopIds = null;
+
+    /**
+     * @var CategoryReduction[]|null
+     */
+    private ?array $categoryReductions = null;
+
+    /**
+     * @var ModuleId[]|null
+     */
+    private ?array $authorizedModuleIds = null;
+
+    private ?ShopConstraint $authorizedModulesShopConstraint = null;
 
     public function __construct(int $customerGroupId)
     {
@@ -112,6 +127,72 @@ class EditCustomerGroupCommand
         $this->shopIds = array_map(function (int $shopId) {
             return new ShopId($shopId);
         }, $shopIds);
+
+        return $this;
+    }
+
+    /**
+     * @return CategoryReduction[]|null
+     */
+    public function getCategoryReductions(): ?array
+    {
+        return $this->categoryReductions;
+    }
+
+    /**
+     * Replaces all the category reductions of the group.
+     *
+     * @param array<int, CategoryReduction|array{category_id: int, reduction: DecimalNumber|string}> $categoryReductions
+     */
+    public function setCategoryReductions(array $categoryReductions): self
+    {
+        $reductionsByCategoryId = [];
+        foreach ($categoryReductions as $categoryReduction) {
+            if (is_array($categoryReduction)) {
+                $reduction = $categoryReduction['reduction'];
+                $categoryReduction = new CategoryReduction(
+                    (int) $categoryReduction['category_id'],
+                    $reduction instanceof DecimalNumber ? $reduction : new DecimalNumber((string) $reduction)
+                );
+            }
+
+            $categoryId = $categoryReduction->getCategoryId()->getValue();
+            if (isset($reductionsByCategoryId[$categoryId])) {
+                throw new GroupConstraintException(
+                    sprintf('Category #%d has more than one reduction', $categoryId),
+                    GroupConstraintException::DUPLICATE_CATEGORY_REDUCTION
+                );
+            }
+            $reductionsByCategoryId[$categoryId] = $categoryReduction;
+        }
+        $this->categoryReductions = array_values($reductionsByCategoryId);
+
+        return $this;
+    }
+
+    /**
+     * @return ModuleId[]|null
+     */
+    public function getAuthorizedModuleIds(): ?array
+    {
+        return $this->authorizedModuleIds;
+    }
+
+    public function getAuthorizedModulesShopConstraint(): ?ShopConstraint
+    {
+        return $this->authorizedModulesShopConstraint;
+    }
+
+    /**
+     * Replaces the modules authorized for the group on the shops of the constraint the group is associated to,
+     * the other shops of the group keep their own modules.
+     *
+     * @param int[] $moduleIds
+     */
+    public function setAuthorizedModuleIds(array $moduleIds, ShopConstraint $shopConstraint): self
+    {
+        $this->authorizedModuleIds = array_map(static fn (int $moduleId): ModuleId => new ModuleId($moduleId), array_values(array_unique($moduleIds)));
+        $this->authorizedModulesShopConstraint = $shopConstraint;
 
         return $this;
     }

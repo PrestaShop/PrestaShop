@@ -11,7 +11,6 @@ namespace PrestaShop\PrestaShop\Core\Form\ChoiceProvider;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
-use PrestaShop\PrestaShop\Core\Domain\Language\ValueObject\LanguageId;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 
@@ -30,7 +29,7 @@ final class CustomerGroupChoiceProvider implements FormChoiceProviderInterface
     public function getChoices(): array
     {
         $groups = $this->groupRepository->getNamesAssociatedToShops(
-            new LanguageId($this->languageContext->getId()),
+            $this->languageContext->getId(),
             $this->shopContext->getAssociatedShopIds()
         );
 

@@ -8,11 +8,16 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\Customer\Group\CommandHandler;
 
+use Cache;
+use Hook;
+use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\CategoryReductionRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Validate\CustomerGroupValidator;
+use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\CommandHandler\EditCustomerGroupHandlerInterface;
+use PrestaShop\PrestaShop\Core\Domain\Module\ValueObject\ModuleId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 
 #[AsCommandHandler]
@@ -20,7 +25,9 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
 {
     public function __construct(
         private readonly CustomerGroupValidator $customerGroupValidator,
-        private readonly GroupRepository $customerGroupRepository
+        private readonly GroupRepository $customerGroupRepository,
+        private readonly CategoryReductionRepository $categoryReductionRepository,
+        private readonly ShopRepository $shopRepository,
     ) {
     }
 
@@ -57,6 +64,33 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
         }
 
         $this->customerGroupValidator->validate($customerGroup);
+        if (null !== $command->getCategoryReductions()) {
+            $this->customerGroupValidator->validateCategoryReductions($command->getCategoryReductions());
+        }
+        if (null !== $command->getAuthorizedModuleIds()) {
+            $this->customerGroupValidator->validateModules($command->getAuthorizedModuleIds());
+        }
+
         $this->customerGroupRepository->partialUpdate($customerGroup, $propertiesToUpdate);
+
+        if (null !== $command->getCategoryReductions()) {
+            $reductionPercents = [];
+            foreach ($command->getCategoryReductions() as $categoryReduction) {
+                $reductionPercents[$categoryReduction->getCategoryId()->getValue()] = $categoryReduction->getReductionPercent();
+            }
+            $this->categoryReductionRepository->setCategoryReductions($command->getCustomerGroupId()->getValue(), $reductionPercents);
+        }
+        if (null !== $command->getAuthorizedModuleIds() && null !== $command->getAuthorizedModulesShopConstraint()) {
+            $this->customerGroupRepository->setAuthorizedModules(
+                $command->getCustomerGroupId()->getValue(),
+                array_map(static fn (ModuleId $moduleId): int => $moduleId->getValue(), $command->getAuthorizedModuleIds()),
+                array_values(array_intersect(
+                    array_map('intval', $customerGroup->id_shop_list),
+                    $this->shopRepository->getAssociatedShopIds($command->getAuthorizedModulesShopConstraint())
+                ))
+            );
+            // The front office caches the modules executed per hook, filtered on the customer groups
+            Cache::clean(Hook::MODULE_LIST_BY_HOOK_KEY . '*');
+        }
     }
 }

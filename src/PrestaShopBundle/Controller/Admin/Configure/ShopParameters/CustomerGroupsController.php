@@ -9,17 +9,23 @@ declare(strict_types=1);
 namespace PrestaShopBundle\Controller\Admin\Configure\ShopParameters;
 
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
+use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\BulkDeleteCustomerGroupsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\DeleteCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\BulkCustomerGroupException;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotAddGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroupException;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotUpdateGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetDefaultCustomerGroups;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\DefaultCustomerGroups;
+use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
 use PrestaShop\PrestaShop\Core\Feature\FeatureInterface;
 use PrestaShop\PrestaShop\Core\Form\FormHandlerInterface as ConfigurationFormHandlerInterface;
+use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
+use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Handler\FormHandlerInterface;
 use PrestaShop\PrestaShop\Core\Grid\GridFactoryInterface;
 use PrestaShop\PrestaShop\Core\Search\Filters\CustomerGroupsFilters;
 use PrestaShopBundle\Controller\Admin\PrestaShopAdminController;
@@ -103,15 +109,100 @@ class CustomerGroupsController extends PrestaShopAdminController
     }
 
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_customer_groups_index', message: 'You need permission to create this.')]
-    public function createAction(LegacyContext $legacyContext): Response
-    {
-        return $this->redirect($legacyContext->getAdminLink('AdminGroups', true, ['addgroup' => '']));
+    public function createAction(
+        Request $request,
+        #[Autowire(service: 'prestashop.core.form.identifiable_object.builder.customer_group_form_builder')]
+        FormBuilderInterface $customerGroupFormBuilder,
+        #[Autowire(service: 'prestashop.core.form.identifiable_object.handler.customer_group_form_handler')]
+        FormHandlerInterface $customerGroupFormHandler,
+        #[Autowire(service: 'prestashop.adapter.feature.group_feature')]
+        FeatureInterface $groupFeature,
+    ): Response {
+        $templateParameters = [
+            'layoutTitle' => $this->trans('New group', [], 'Admin.Navigation.Menu'),
+            'help_link' => $this->generateSidebarLink($request->attributes->get('_legacy_controller')),
+            'enableSidebar' => true,
+            'showDisabledFeatureWarning' => !$groupFeature->isActive(),
+        ];
+
+        // Like the legacy page, nothing can be saved while the customer groups feature is disabled
+        if (!$groupFeature->isActive()) {
+            return $this->render('@PrestaShop/Admin/Configure/ShopParameters/CustomerSettings/Groups/create.html.twig', $templateParameters);
+        }
+
+        $customerGroupForm = $customerGroupFormBuilder->getForm();
+        $customerGroupForm->handleRequest($request);
+
+        try {
+            $handlerResult = $customerGroupFormHandler->handle($customerGroupForm);
+
+            if (null !== $handlerResult->getIdentifiableObjectId()) {
+                $this->addFlash('success', $this->trans('Successful creation', [], 'Admin.Notifications.Success'));
+
+                return $this->redirectToRoute('admin_customer_groups_index');
+            }
+        } catch (GroupException $e) {
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+        }
+
+        return $this->render('@PrestaShop/Admin/Configure/ShopParameters/CustomerSettings/Groups/create.html.twig', $templateParameters + [
+            'customerGroupForm' => $customerGroupForm->createView(),
+        ]);
     }
 
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_customer_groups_index', message: 'You need permission to edit this.')]
-    public function editAction(int $groupId, LegacyContext $legacyContext): Response
-    {
-        return $this->redirect($legacyContext->getAdminLink('AdminGroups', true, ['updategroup' => '', 'id_group' => $groupId]));
+    public function editAction(
+        int $groupId,
+        Request $request,
+        #[Autowire(service: 'prestashop.core.form.identifiable_object.builder.customer_group_form_builder')]
+        FormBuilderInterface $customerGroupFormBuilder,
+        #[Autowire(service: 'prestashop.core.form.identifiable_object.handler.customer_group_form_handler')]
+        FormHandlerInterface $customerGroupFormHandler,
+        #[Autowire(service: 'prestashop.adapter.feature.group_feature')]
+        FeatureInterface $groupFeature,
+    ): Response {
+        try {
+            $customerGroupForm = $customerGroupFormBuilder->getFormFor($groupId, [], ['is_edition' => true]);
+        } catch (GroupException $e) {
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+
+            return $this->redirectToRoute('admin_customer_groups_index');
+        }
+
+        $names = $customerGroupForm->get('name')->getData();
+        $templateParameters = [
+            'layoutTitle' => $this->trans(
+                'Editing %name%',
+                ['%name%' => $names[$this->getLanguageContext()->getId()] ?? (string) reset($names)],
+                'Admin.Navigation.Menu'
+            ),
+            'help_link' => $this->generateSidebarLink($request->attributes->get('_legacy_controller')),
+            'enableSidebar' => true,
+            'showDisabledFeatureWarning' => !$groupFeature->isActive(),
+        ];
+
+        // Like the legacy page, nothing can be saved while the customer groups feature is disabled
+        if (!$groupFeature->isActive()) {
+            return $this->render('@PrestaShop/Admin/Configure/ShopParameters/CustomerSettings/Groups/edit.html.twig', $templateParameters);
+        }
+
+        $customerGroupForm->handleRequest($request);
+
+        try {
+            $handlerResult = $customerGroupFormHandler->handleFor($groupId, $customerGroupForm);
+
+            if ($handlerResult->isSubmitted() && $handlerResult->isValid()) {
+                $this->addFlash('success', $this->trans('Successful update', [], 'Admin.Notifications.Success'));
+
+                return $this->redirectToRoute('admin_customer_groups_index');
+            }
+        } catch (GroupException|CategoryNotFoundException|ModuleNotFoundException $e) {
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+        }
+
+        return $this->render('@PrestaShop/Admin/Configure/ShopParameters/CustomerSettings/Groups/edit.html.twig', $templateParameters + [
+            'customerGroupForm' => $customerGroupForm->createView(),
+        ]);
     }
 
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_customer_groups_index')]
@@ -197,17 +288,43 @@ class CustomerGroupsController extends PrestaShopAdminController
                 ),
                 0 => $this->trans('An error occurred while deleting the object.', [], 'Admin.Notifications.Error'),
             ],
-            GroupConstraintException::class => $this->trans(
-                'The object cannot be loaded (the identifier is missing or invalid)',
-                [],
-                'Admin.Notifications.Error'
-            ),
+            CannotAddGroupException::class => $this->trans('An error occurred while creating an object.', [], 'Admin.Notifications.Error'),
+            CannotUpdateGroupException::class => $this->trans('An error occurred while updating an object.', [], 'Admin.Notifications.Error'),
+            CategoryNotFoundException::class => $this->trans('Wrong category ID.', [], 'Admin.Shopparameters.Notification'),
+            GroupConstraintException::class => [
+                GroupConstraintException::INVALID_ID => $this->trans(
+                    'The object cannot be loaded (the identifier is missing or invalid)',
+                    [],
+                    'Admin.Notifications.Error'
+                ),
+                GroupConstraintException::INVALID_REDUCTION => $this->trans(
+                    'The discount value is incorrect (must be a percentage).',
+                    [],
+                    'Admin.Shopparameters.Notification'
+                ),
+                GroupConstraintException::INVALID_CATEGORY_REDUCTION => $this->trans(
+                    'The discount value is incorrect (must be a percentage).',
+                    [],
+                    'Admin.Shopparameters.Notification'
+                ),
+                GroupConstraintException::DUPLICATE_CATEGORY_REDUCTION => $this->trans(
+                    'This category already exists for this group.',
+                    [],
+                    'Admin.Shopparameters.Feature'
+                ),
+                GroupConstraintException::EMPTY_SHOP_LIST => $this->trans(
+                    'The %s field is required.',
+                    [sprintf('"%s"', $this->trans('Store association', [], 'Admin.Global'))],
+                    'Admin.Notifications.Error'
+                ),
+            ],
             GroupException::class => $this->trans('An unexpected error occurred.', [], 'Admin.Notifications.Error'),
             GroupNotFoundException::class => $this->trans(
                 'The object cannot be loaded (or found).',
                 [],
                 'Admin.Notifications.Error'
             ),
+            ModuleNotFoundException::class => $this->trans('The object cannot be loaded (or found).', [], 'Admin.Notifications.Error'),
         ];
     }
 }

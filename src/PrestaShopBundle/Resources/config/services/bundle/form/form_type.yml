@@ -599,6 +599,16 @@ services:
     arguments:
       $customerGroupChoiceProvider: '@PrestaShop\PrestaShop\Core\Form\ChoiceProvider\CustomerGroupChoiceProvider'
 
+  PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\CustomerGroupType:
+    arguments:
+      $multistoreFeature: '@prestashop.adapter.multistore_feature'
+      $moduleByIdChoiceProvider: '@PrestaShop\PrestaShop\Adapter\Form\ChoiceProvider\ModuleByIdChoiceProvider'
+      $defaultLanguageToFilledArrayDataTransformer: '@PrestaShopBundle\Form\DataTransformer\DefaultLanguageToFilledArrayDataTransformer'
+
+  PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\CategoryReductionType: ~
+
+  PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\CategoryReductionPickerType: ~
+
   PrestaShopBundle\Form\Admin\Sell\CustomerService\OrderReturn\OrderReturnOptionsType:
 
   PrestaShopBundle\Form\Admin\Type\CarrierChoiceType:

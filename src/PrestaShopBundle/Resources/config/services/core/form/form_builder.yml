@@ -450,3 +450,10 @@ services:
     arguments:
       - 'PrestaShopBundle\Form\Admin\Configure\ShopParameters\Store\StoreType'
       - '@PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider\StoreFormDataProvider'
+
+  prestashop.core.form.identifiable_object.builder.customer_group_form_builder:
+    class: 'PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilder'
+    factory: [ '@prestashop.core.form.builder.form_builder_factory', 'create' ]
+    arguments:
+      - 'PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\CustomerGroupType'
+      - '@PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider\CustomerGroupFormDataProvider'
