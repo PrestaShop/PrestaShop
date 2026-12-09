@@ -62,7 +62,7 @@
       </button>
       <div class="dropdown-menu" aria-labelledby="order-communication">
         <form method="post" action="{{ path('admin_orders_send_confirmation', {orderId: orderForViewing.id}) }}">
-          <button type="submit" class="dropdown-item">{{ 'Resend order confirmation'|trans({}, 'Admin.Orderscustomers.Feature') }}</button>
+          <button type="submit" class="dropdown-item" data-role="resend-order-confirmation">{{ 'Resend order confirmation'|trans({}, 'Admin.Orderscustomers.Feature') }}</button>
         </form>
       </div>
     </div>
