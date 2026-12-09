@@ -6,6 +6,8 @@ services:
     arguments:
       - "@prestashop.adapter.shop.context"
       - "@=service('kernel').getRootDir()"
+      - !service_closure '@doctrine.dbal.default_connection'
+      - '%database_prefix%'
     tags:
       - { name: kernel.event_listener, event: console.command, method: onConsoleCommand }
 

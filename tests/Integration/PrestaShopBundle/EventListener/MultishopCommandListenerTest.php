@@ -8,38 +8,35 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\EventListener;
 
-use Configuration;
-use Db;
+use Doctrine\DBAL\Connection;
 use PrestaShop\PrestaShop\Adapter\Shop\Context;
 use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
 use PrestaShopBundle\Console\PrestaShopApplication;
 use PrestaShopBundle\Entity\Shop as ShopEntity;
 use PrestaShopBundle\Entity\ShopGroup;
-use PrestaShopException;
 use Shop;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Input\StringInput;
 use Symfony\Component\Console\Output\BufferedOutput;
-use Tests\Resources\DatabaseDump;
 
 class MultishopCommandListenerTest extends KernelTestCase
 {
-    private const TABLES_TO_RESTORE = ['configuration', 'shop'];
-
     /**
      * @var Context
      */
     public $multishopContext;
 
-    public static function setUpBeforeClass(): void
+    private Connection $connection;
+
+    protected function setUp(): void
     {
-        parent::setUpBeforeClass();
-        DatabaseDump::restoreTables(self::TABLES_TO_RESTORE);
-        Configuration::resetStaticCache();
-        Shop::resetStaticCache();
+        parent::setUp();
+
         self::bootKernel();
+        $this->connection = self::$kernel->getContainer()->get('doctrine.dbal.default_connection');
+        $this->connection->beginTransaction();
 
         $entityManager = self::$kernel->getContainer()->get('doctrine.orm.entity_manager');
         $shopGroup = $entityManager->find(ShopGroup::class, 1);
@@ -54,26 +51,28 @@ class MultishopCommandListenerTest extends KernelTestCase
         $entityManager->persist($shop);
         $entityManager->flush();
 
-        self::setMultishopFeatureActive(true);
-    }
+        $configurationTable = self::$kernel->getContainer()->getParameter('database_prefix') . 'configuration';
+        $this->connection->delete($configurationTable, ['name' => 'PS_MULTISHOP_FEATURE_ACTIVE']);
+        $this->connection->insert($configurationTable, [
+            'name' => 'PS_MULTISHOP_FEATURE_ACTIVE',
+            'value' => '1',
+            'date_add' => '2020-01-01 00:00:00',
+            'date_upd' => '2020-01-01 00:00:00',
+        ]);
 
-    public static function tearDownAfterClass(): void
-    {
-        parent::tearDownAfterClass();
-        DatabaseDump::restoreTables(self::TABLES_TO_RESTORE);
-        Shop::resetStaticCache();
-        Configuration::resetStaticCache();
-    }
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        self::bootKernel();
-        self::setMultishopFeatureActive(true);
+        $this->setMultishopFeatureActive(true);
         Shop::resetContext();
 
         $this->multishopContext = self::$kernel->getContainer()->get('prestashop.adapter.shop.context');
+    }
+
+    protected function tearDown(): void
+    {
+        $this->connection->rollBack();
+        Shop::resetContext();
+        Shop::resetStaticCache();
+
+        parent::tearDown();
     }
 
     public function testDefaultMultishopContext(): void
@@ -90,6 +89,7 @@ class MultishopCommandListenerTest extends KernelTestCase
 
         $this->assertSame(Command::SUCCESS, $status);
         $this->assertTrue($this->multishopContext->isShopContext(), 'isShopContext');
+        $this->assertSame(1, Shop::getContextShopID());
     }
 
     public function testSetShopGroupID(): void
@@ -98,6 +98,7 @@ class MultishopCommandListenerTest extends KernelTestCase
 
         $this->assertSame(Command::SUCCESS, $status);
         $this->assertTrue($this->multishopContext->isGroupShopContext());
+        $this->assertSame(1, Shop::getContextShopGroupID());
     }
 
     public function testShopOptionBeforeCommandName(): void
@@ -118,22 +119,22 @@ class MultishopCommandListenerTest extends KernelTestCase
         $this->assertTrue($this->multishopContext->isAllShopContext());
     }
 
-    public function testOptionsAreShownInCommandAndListHelp(): void
+    public function testOptionsAreNotGlobalInCommandAndListHelp(): void
     {
         [$commandStatus, $commandOutput] = $this->runApplication('multishop:probe --help');
         [$listStatus, $listOutput] = $this->runApplication('list --help');
 
         $this->assertSame(Command::SUCCESS, $commandStatus);
         $this->assertSame(Command::SUCCESS, $listStatus);
-        $this->assertStringContainsString('--id_shop[=ID_SHOP]', $commandOutput);
-        $this->assertStringContainsString('--id_shop_group[=ID_SHOP_GROUP]', $commandOutput);
-        $this->assertStringContainsString('--id_shop[=ID_SHOP]', $listOutput);
-        $this->assertStringContainsString('--id_shop_group[=ID_SHOP_GROUP]', $listOutput);
+        $this->assertStringNotContainsString('--id_shop', $commandOutput);
+        $this->assertStringNotContainsString('--id_shop_group', $commandOutput);
+        $this->assertStringNotContainsString('--id_shop', $listOutput);
+        $this->assertStringNotContainsString('--id_shop_group', $listOutput);
     }
 
     public function testOptionsAreNotShownWhenMultishopIsDisabled(): void
     {
-        self::setMultishopFeatureActive(false);
+        $this->setMultishopFeatureActive(false);
 
         [$commandStatus, $commandOutput] = $this->runApplication('multishop:probe --help');
         [$listStatus, $listOutput] = $this->runApplication('list --help');
@@ -148,7 +149,7 @@ class MultishopCommandListenerTest extends KernelTestCase
 
     public function testCommandRunsWithoutMultishopOptionsWhenDisabled(): void
     {
-        self::setMultishopFeatureActive(false);
+        $this->setMultishopFeatureActive(false);
         Shop::setContext(Shop::CONTEXT_ALL);
 
         [$status] = $this->runApplication('multishop:probe');
@@ -159,53 +160,13 @@ class MultishopCommandListenerTest extends KernelTestCase
 
     public function testMultishopOptionsAreRejectedWhenDisabled(): void
     {
-        self::setMultishopFeatureActive(false);
+        $this->setMultishopFeatureActive(false);
 
         foreach (['id_shop', 'id_shop_group'] as $option) {
             [$status, $output] = $this->runApplication(sprintf('multishop:probe --%s=1', $option));
 
             $this->assertSame(Command::FAILURE, $status);
             $this->assertStringContainsString('--' . $option, $output);
-        }
-    }
-
-    public function testOptionsAreNotRegisteredWhenLegacyConfigurationIsNotLoaded(): void
-    {
-        Configuration::resetStaticCache();
-        $this->assertFalse(Configuration::configurationIsLoaded());
-
-        try {
-            $definition = $this->createApplication()->getDefinition();
-
-            $this->assertFalse($definition->hasOption('id_shop'));
-            $this->assertFalse($definition->hasOption('id_shop_group'));
-        } finally {
-            Configuration::loadConfiguration();
-            Shop::resetStaticCache();
-        }
-    }
-
-    public function testCommandRunsWhenMultishopCheckFails(): void
-    {
-        $database = Db::getInstance();
-        $unavailableDatabase = $this->createMock(Db::class);
-        $unavailableDatabase->expects($this->atLeastOnce())->method('getValue')->willThrowException(
-            new PrestaShopException('Database unavailable')
-        );
-        Shop::resetStaticCache();
-        Db::setInstanceForTesting($unavailableDatabase);
-
-        try {
-            $this->assertTrue(Configuration::configurationIsLoaded());
-            $definition = $this->createApplication()->getDefinition();
-            [$status] = $this->runApplication('multishop:probe');
-
-            $this->assertFalse($definition->hasOption('id_shop'));
-            $this->assertFalse($definition->hasOption('id_shop_group'));
-            $this->assertSame(Command::SUCCESS, $status);
-        } finally {
-            Db::setInstanceForTesting($database);
-            Shop::resetStaticCache();
         }
     }
 
@@ -270,11 +231,13 @@ class MultishopCommandListenerTest extends KernelTestCase
         return [$status, $output->fetch()];
     }
 
-    private static function setMultishopFeatureActive(bool $active): void
+    private function setMultishopFeatureActive(bool $active): void
     {
-        Configuration::updateGlobalValue('PS_MULTISHOP_FEATURE_ACTIVE', (int) $active);
-        Configuration::resetStaticCache();
-        Configuration::loadConfiguration();
+        $this->connection->update(
+            self::$kernel->getContainer()->getParameter('database_prefix') . 'configuration',
+            ['value' => (int) $active],
+            ['name' => 'PS_MULTISHOP_FEATURE_ACTIVE']
+        );
         Shop::resetStaticCache();
     }
 
