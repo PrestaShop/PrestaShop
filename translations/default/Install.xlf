@@ -10,12 +10,12 @@
       <trans-unit id="13cd0b09fa253a2b524ca2345638aacf">
         <source>%file% file is not writable (check permissions)</source>
         <target>%file% file is not writable (check permissions)</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 242]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 243]</note>
       </trans-unit>
       <trans-unit id="5b0aceda64c33fa187bdd138c42de909">
         <source>%folder% folder is not writable (check permissions)</source>
         <target>%folder% folder is not writable (check permissions)</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 165]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 166]</note>
       </trans-unit>
       <trans-unit id="e1a83d307c77f54bc40ff911943669f1">
         <source><![CDATA[<b>Warning: You cannot use this tool to upgrade your store anymore.</b><br /><br />You already have <b>PrestaShop version %version% installed</b>.<br /><br />If you want to upgrade to the latest version, please use the 1-Click Upgrade module and follow its instructions.]]></source>
@@ -70,17 +70,17 @@
       <trans-unit id="258057c839ab36aa9e3bb60550348c5e">
         <source>Cannot copy flag language "%flag%"</source>
         <target>Cannot copy flag language "%flag%"</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 663]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 664]</note>
       </trans-unit>
       <trans-unit id="27654955bc85150712aa0bc53bcc6224">
         <source>Cannot create admin account</source>
         <target>Cannot create admin account</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 889]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 890]</note>
       </trans-unit>
       <trans-unit id="f726c29f41d9b6ab3d61f6f4e41959a3">
         <source>Cannot create group shop</source>
         <target>Cannot create group shop</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 543]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 544]</note>
       </trans-unit>
       <trans-unit id="44a700a0c9496b4436c16c5e46351707">
         <source>Cannot create image "%1$s" for entity "%2$s"</source>
@@ -110,12 +110,12 @@
       <trans-unit id="19de782cabcc5cc12fa9730264cd5325">
         <source>Cannot create shop</source>
         <target>Cannot create shop</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 558]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 559]</note>
       </trans-unit>
       <trans-unit id="90ae323fee3fa743290c6ebdbd7fea65">
         <source>Cannot create shop URL</source>
         <target>Cannot create shop URL</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 574]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 575]</note>
       </trans-unit>
       <trans-unit id="8532ab270c96503d3d646da3485c251a">
         <source>Cannot create the database automatically</source>
@@ -125,22 +125,22 @@
       <trans-unit id="54c23cef7fbebba7ee1267cc0cf97b2a">
         <source>Cannot download language pack "%iso%"</source>
         <target>Cannot download language pack "%iso%"</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 642]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 643]</note>
       </trans-unit>
       <trans-unit id="c2c8925b8e5c7cfc0d83fa3f7342b48d">
         <source>Cannot execute post install on module "%module%"</source>
         <target>Cannot execute post install on module "%module%"</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 1031]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 1032]</note>
       </trans-unit>
       <trans-unit id="9d321a378efc308c33c5f345f623dd90">
         <source>Cannot install language "%iso%"</source>
         <target>Cannot install language "%iso%"</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 652]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 653]</note>
       </trans-unit>
       <trans-unit id="26b901ba3ecdcb91823f05ce15a70ce4">
         <source>Cannot install module "%module%"</source>
         <target>Cannot install module "%module%"</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 1005]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 1006]</note>
       </trans-unit>
       <trans-unit id="a69c52258e44151f43f0d4bf17526d3e">
         <source>Cannot open external URLs (requires allow_url_fopen as On)</source>
@@ -155,7 +155,7 @@
       <trans-unit id="da766b8e6f70454b5fdde126ba5c761c">
         <source>Cannot write app/config/parameters.yml file</source>
         <target>Cannot write app/config/parameters.yml file</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 256]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 257]</note>
       </trans-unit>
       <trans-unit id="fa6724c724e5524034b09c9bbac81f07">
         <source>Choose your language</source>
@@ -245,7 +245,7 @@
       <trans-unit id="453faec2c85b2b9c0b9c2b474b30bd21">
         <source>Database structure file not found</source>
         <target>Database structure file not found</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 309]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 310]</note>
       </trans-unit>
       <trans-unit id="75b105f67d0774e4bb7b69de06d20dbb">
         <source>Demo products are a good way to learn how to use PrestaShop. You should install them if you are not familiar with it.</source>
@@ -320,12 +320,12 @@
       <trans-unit id="53d7a51998faa87f513eb974a2a596f2">
         <source>File "language.xml" not found for language iso "%iso%"</source>
         <target>File "language.xml" not found for language iso "%iso%"</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 611]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 612]</note>
       </trans-unit>
       <trans-unit id="9972ad1ade2906747dbb39490a96b191">
         <source>File "language.xml" not valid for language iso "%iso%"</source>
         <target>File "language.xml" not valid for language iso "%iso%"</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 615]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 616]</note>
       </trans-unit>
       <trans-unit id="110b26012a01ad5604e5b9ac39b585ba">
         <source>Fileinfo extension is not enabled</source>
@@ -720,7 +720,7 @@
       <trans-unit id="c331bfefd5fde2616161931bcc9e0c3c">
         <source>The admin folder could not be renamed into %folderName%</source>
         <target>The admin folder could not be renamed into %folderName%</target>
-        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 1237]</note>
+        <note>File: src/PrestaShopBundle/Install/Install.php [Line: 1250]</note>
       </trans-unit>
       <trans-unit id="bc4b85255c14de3bf09748a093c63529">
         <source>The default port is 3306. To use a different port, add the port number at the end of your server's address i.e ":4242".</source>
@@ -731,6 +731,11 @@
         <source>The field %field% is limited to %limit% characters</source>
         <target>The field %field% is limited to %limit% characters</target>
         <note>File: install-dev/controllers/http/configure.php [Line: 95]</note>
+      </trans-unit>
+      <trans-unit id="ac58f665b88ea5e66cdffde22681474a">
+        <source>The file app/config/parameters.php from a previous installation targets the database "%name%" on "%server%", which cannot be reached. Delete it and the var/cache folder, then run the installation again.</source>
+        <target>The file app/config/parameters.php from a previous installation targets the database "%name%" on "%server%", which cannot be reached. Delete it and the var/cache folder, then run the installation again.</target>
+        <note>File: install-dev/controllers/console/process.php [Line: 218]</note>
       </trans-unit>
       <trans-unit id="239e971a06ff313e2b8aafa9b51286c9">
         <source>The language selection above only applies to the Installation Assistant. Once your store is installed, you can choose the language of your store from over %d% translations, all for free!</source>

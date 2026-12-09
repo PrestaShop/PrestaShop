@@ -50,7 +50,7 @@
       <trans-unit id="fb52feac670f0252be93737558eebdb7">
         <source>Successful creation.</source>
         <target>Successful creation.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Configure/ShopParameters/SearchAliasController.php [Line: 73]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Configure/ShopParameters/SearchAliasController.php [Line: 74]</note>
       </trans-unit>
       <trans-unit id="7173e38e8a10ed379625687638ddfe74">
         <source>Successful deletion</source>
@@ -60,7 +60,7 @@
       <trans-unit id="149cd107b688af7a007e739fd51ac919">
         <source>Successful deletion.</source>
         <target>Successful deletion.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 200]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 202]</note>
       </trans-unit>
       <trans-unit id="63cca4f457cad586dc9495a2e671b745">
         <source>Successful duplication</source>

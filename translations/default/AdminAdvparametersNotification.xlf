@@ -5,7 +5,7 @@
       <trans-unit id="b06766963f3b27f47f5e6ddf68d8f07e">
         <source>"%email%" is not a valid email address.</source>
         <target>"%email%" is not a valid email address.</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 3021]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 3030]</note>
       </trans-unit>
       <trans-unit id="8ff8844bb02822975904934598298987">
         <source>"%key%" is an unauthorized keyword.</source>
@@ -30,12 +30,12 @@
       <trans-unit id="597cf702e07f3b35431d2a499b00cefd">
         <source>%1$s does not exist in database %2$s (ID: %3$s), and therefore cannot be saved</source>
         <target>%1$s does not exist in database %2$s (ID: %3$s), and therefore cannot be saved</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 3045]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 3054]</note>
       </trans-unit>
       <trans-unit id="14118fbc7d8c233f0ac36ffb31716605">
         <source>%1$s does not exist in database %2$s (ID: %3$s), and therefore cannot be validated</source>
         <target>%1$s does not exist in database %2$s (ID: %3$s), and therefore cannot be validated</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 3035]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 3044]</note>
       </trans-unit>
       <trans-unit id="1123af3eab25b7475419fcaecc6c3beb">
         <source>%category_name% (ID: %id%) cannot be saved</source>
@@ -65,7 +65,7 @@
       <trans-unit id="5b8f192b08644fdc9fd1fd86bcbbc57b">
         <source>(click to open "Generators" page)</source>
         <target>(click to open "Generators" page)</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 678]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 685]</note>
       </trans-unit>
       <trans-unit id="02b5205ddff3073efc5c8b5b9cc165ba">
         <source>(from %s to %s)</source>
@@ -130,7 +130,7 @@
       <trans-unit id="3cc21b7970c348679cb6a1323a2dc173">
         <source>Alias is invalid</source>
         <target>Alias is invalid</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 3472]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 3481]</note>
       </trans-unit>
       <trans-unit id="fd4adc19ae7e0f0391f617451f3729cf">
         <source>All caches cleared successfully</source>
@@ -180,7 +180,7 @@
       <trans-unit id="50844c635a86264cc59d737d532df573">
         <source>An error occurred while uploading / copying the file.</source>
         <target>An error occurred while uploading / copying the file.</target>
-        <note>File: src/Core/Import/File/FileUploader.php [Line: 70]</note>
+        <note>File: src/Core/Import/File/FileUploader.php [Line: 79]</note>
       </trans-unit>
       <trans-unit id="91150f2cf4c2c5e1551838b9b9ea0bf3">
         <source>Another extra property already stores its values in the same database column. Use the same entity name as the existing property, or a different property name.</source>
@@ -220,12 +220,12 @@
       <trans-unit id="fae40e95d9558caac76c035cd93da2a2">
         <source>Cannot disable SSL configuration due to the Cookie SameSite=None.</source>
         <target>Cannot disable SSL configuration due to the Cookie SameSite=None.</target>
-        <note>File: src/Adapter/Preferences/PreferencesConfiguration.php [Line: 70]</note>
+        <note>File: src/Adapter/Preferences/PreferencesConfiguration.php [Line: 71]</note>
       </trans-unit>
       <trans-unit id="243c959202a4f6ce7f1ccba6bc19ff08">
         <source>Cannot read the .CSV file</source>
         <target>Cannot read the .CSV file</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 3715]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 3724]</note>
       </trans-unit>
       <trans-unit id="c49d6d58d1c98f34a15bbd169f82961a">
         <source>Changed/missing files have been detected.</source>
@@ -280,17 +280,17 @@
       <trans-unit id="e8b6f82eaf10566aa372329388e13e39">
         <source>EAN-13 "%ean13%" has incorrect value for product with ID %id%.</source>
         <target>EAN-13 "%ean13%" has incorrect value for product with ID %id%.</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 2439]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 2448]</note>
       </trans-unit>
       <trans-unit id="9a19980e3db9fa010269bb72d31ee42a">
         <source>Email address %1$s (ID: %2$s) cannot be saved.</source>
         <target>Email address %1$s (ID: %2$s) cannot be saved.</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 2847]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 2856]</note>
       </trans-unit>
       <trans-unit id="fd6d9d3ba7d4aaacc49f53c2e8c082c0">
         <source>Email address %1$s (ID: %2$s) cannot be validated.</source>
         <target>Email address %1$s (ID: %2$s) cannot be validated.</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 2838]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 2847]</note>
       </trans-unit>
       <trans-unit id="4a344651fb10eb9e339838fab7bb97ae">
         <source>Enable GZIP compression on your server.</source>
@@ -375,12 +375,12 @@
       <trans-unit id="d4fb191ef219af010cc664bf47393e97">
         <source>Error: Could not find whether debug mode is enabled. Make sure that the correct permissions are set on the file %s</source>
         <target>Error: Could not find whether debug mode is enabled. Make sure that the correct permissions are set on the file %s</target>
-        <note>File: src/Adapter/Debug/DebugModeConfiguration.php [Line: 91]</note>
+        <note>File: src/Adapter/Debug/DebugModeConfiguration.php [Line: 94]</note>
       </trans-unit>
       <trans-unit id="41925db348bd432023308554f2cde943">
         <source>Error: Could not find whether debug profiling is enabled. Make sure that the correct permissions are set on the file %s</source>
         <target>Error: Could not find whether debug profiling is enabled. Make sure that the correct permissions are set on the file %s</target>
-        <note>File: src/Adapter/Debug/DebugModeConfiguration.php [Line: 117]</note>
+        <note>File: src/Adapter/Debug/DebugModeConfiguration.php [Line: 120]</note>
       </trans-unit>
       <trans-unit id="667685497be44ab0fc2d4334a512405b">
         <source>Error: Could not write to file. Make sure that the correct permissions are set on the file %s</source>
@@ -390,7 +390,7 @@
       <trans-unit id="cb2149fee22deb71d4eca9f25e4ab432">
         <source>Error: The cookie name is required when the cookie value is set.</source>
         <target>Error: The cookie name is required when the cookie value is set.</target>
-        <note>File: src/Adapter/Debug/DebugModeConfiguration.php [Line: 68]</note>
+        <note>File: src/Adapter/Debug/DebugModeConfiguration.php [Line: 71]</note>
       </trans-unit>
       <trans-unit id="4959a069997257077022c1b96b3b8001">
         <source>Errors occurred:</source>
@@ -460,7 +460,7 @@
       <trans-unit id="931bbbb741d025e3ff25ee3c2e72f414">
         <source>Linking Accessories...</source>
         <target>Linking Accessories...</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 3991]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 4000]</note>
       </trans-unit>
       <trans-unit id="f438c83e3ff4dd40a3fc1bf4bb3e79f5">
         <source>Linking accessories...</source>
@@ -540,7 +540,7 @@
       <trans-unit id="5c8707f79dbdd3abb28a8aa09e34f02f">
         <source>No image was found for combination with id_product = %s and image position = %s.</source>
         <target>No image was found for combination with id_product = %s and image position = %s.</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 2318]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 2327]</note>
       </trans-unit>
       <trans-unit id="a12b8823ac5b71b9d09f9c7b09e54c48">
         <source>No valid tables were found to backup.</source>
@@ -605,7 +605,7 @@
       <trans-unit id="0d96ef3283e08deb509dfe7bdf2a03ef">
         <source>Product with reference %1$s (ID: %2$s) could not be saved because the product name is missing.</source>
         <target>Product with reference %1$s (ID: %2$s) could not be saved because the product name is missing.</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 1526]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 1535]</note>
       </trans-unit>
       <trans-unit id="1ab2368d1bd33a9b66abd347d1c9b530">
         <source>Registered by the module "%module%" — definitions owned by modules are read-only.</source>
@@ -710,12 +710,12 @@
       <trans-unit id="52629716aa86c04b8d81bc7e9522463f">
         <source>Store is invalid</source>
         <target>Store is invalid</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 3647]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 3656]</note>
       </trans-unit>
       <trans-unit id="964e5a863ba051181f8f537626f5c953">
         <source>Supplier is invalid</source>
         <target>Supplier is invalid</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 3394]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 3403]</note>
       </trans-unit>
       <trans-unit id="664d4132fc8dc3a158be4692b4246528">
         <source>Tags list is invalid</source>
@@ -800,7 +800,7 @@
       <trans-unit id="32de857e46ef2b55ce3582004fef7a95">
         <source>The confirmation email couldn't be sent, but the import is successful. Yay!</source>
         <target>The confirmation email couldn't be sent, but the import is successful. Yay!</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 4199]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 4208]</note>
       </trans-unit>
       <trans-unit id="b0df7a86aa1ae776ccf35e2cd0445f8f">
         <source>The constraint name is required.</source>
@@ -810,12 +810,12 @@
       <trans-unit id="608ec99cc3ef74d962769c1958a1fa62">
         <source>The customer ID #%d does not exist in the database, and therefore cannot be saved.</source>
         <target>The customer ID #%d does not exist in the database, and therefore cannot be saved.</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 3066]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 3075]</note>
       </trans-unit>
       <trans-unit id="4a69d9da990728e003654d32a0b283a4">
         <source>The customer ID #%d does not exist in the database, and therefore cannot be validated.</source>
         <target>The customer ID #%d does not exist in the database, and therefore cannot be validated.</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 3058]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 3067]</note>
       </trans-unit>
       <trans-unit id="944e3e42b3f96443b82752517320aa99">
         <source>The database column for this extra property could not be created or updated.</source>
@@ -840,7 +840,7 @@
       <trans-unit id="519a3cfe5400ef0f781671c700aaed05">
         <source>The extension of your file should be ".csv".</source>
         <target>The extension of your file should be ".csv".</target>
-        <note>File: src/Core/Import/File/FileUploader.php [Line: 114]</note>
+        <note>File: src/Core/Import/File/FileUploader.php [Line: 123]</note>
       </trans-unit>
       <trans-unit id="22ff9bc2f114bfebfd9f3cf01b880ba9">
         <source>The extra property definition could not be saved to the registry.</source>
@@ -940,17 +940,22 @@
       <trans-unit id="0bedafc96db94da3f85caa7101944eb5">
         <source>The uploaded file exceeds the post_max_size directive in php.ini. If your server configuration allows it, you may add a directive in your .htaccess, for example:</source>
         <target>The uploaded file exceeds the post_max_size directive in php.ini. If your server configuration allows it, you may add a directive in your .htaccess, for example:</target>
-        <note>File: src/Core/Import/File/FileUploader.php [Line: 95]</note>
+        <note>File: src/Core/Import/File/FileUploader.php [Line: 104]</note>
       </trans-unit>
       <trans-unit id="68e8d36b17584f88614fb3201925a7ac">
         <source>The uploaded file exceeds the upload_max_filesize directive in php.ini. If your server configuration allows it, you may add a directive in your .htaccess.</source>
         <target>The uploaded file exceeds the upload_max_filesize directive in php.ini. If your server configuration allows it, you may add a directive in your .htaccess.</target>
-        <note>File: src/Core/Import/File/FileUploader.php [Line: 91]</note>
+        <note>File: src/Core/Import/File/FileUploader.php [Line: 100]</note>
+      </trans-unit>
+      <trans-unit id="53a5ff10333a649efabf3a1cc864988d">
+        <source>The uploaded file is not a valid import file.</source>
+        <target>The uploaded file is not a valid import file.</target>
+        <note>File: src/Core/Import/File/FileUploader.php [Line: 125]</note>
       </trans-unit>
       <trans-unit id="4f12b222c9659d62afa795987259933f">
         <source>The uploaded file was only partially uploaded.</source>
         <target>The uploaded file was only partially uploaded.</target>
-        <note>File: src/Core/Import/File/FileUploader.php [Line: 100]</note>
+        <note>File: src/Core/Import/File/FileUploader.php [Line: 109]</note>
       </trans-unit>
       <trans-unit id="9fdf939a69b673b5f5de3d1870e985ff">
         <source>The validation constraints could not be saved: they contain a constraint, an option or a value that is not supported. Use only the constraints and options offered by the validation builder.</source>
@@ -1140,7 +1145,7 @@
       <trans-unit id="613260718349db00d0b7b9c1eb77c76c">
         <source>Your file has been successfully imported into your shop. Don't forget to re-build the products' search index.</source>
         <target>Your file has been successfully imported into your shop. Don't forget to re-build the products' search index.</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 548]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 555]</note>
       </trans-unit>
       <trans-unit id="95fdb0ead4798ff27cce78fac3fd3c11">
         <source>[1]%percentage%[/1]% validated</source>

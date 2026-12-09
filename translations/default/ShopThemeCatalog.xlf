@@ -40,7 +40,7 @@
       <trans-unit id="c02b687d04b8e1704093d84fc7dc7e28">
         <source>%price% tax excluded</source>
         <target>%price% tax excluded</target>
-        <note>File: themes/hummingbird/templates/catalog/_partials/product-prices.tpl [Line: 91]</note>
+        <note>File: themes/hummingbird/templates/catalog/_partials/product-prices.tpl [Line: 95]</note>
       </trans-unit>
       <trans-unit id="3605da2a04dbf2ce98fe0f265a5696e5">
         <source>%product_price% (x%product_quantity%)</source>
@@ -74,7 +74,7 @@
       <trans-unit id="a134618182b99ff9151d7e0b6b92410a">
         <source>(not impacted by the discount)</source>
         <target>(not impacted by the discount)</target>
-        <note>File: themes/hummingbird/templates/catalog/_partials/product-prices.tpl [Line: 81]</note>
+        <note>File: themes/hummingbird/templates/catalog/_partials/product-prices.tpl [Line: 85]</note>
       </trans-unit>
       <trans-unit id="035749e4c50392a661c0f1b220ae0516">
         <source>1 person is currently watching this product.</source>
@@ -204,7 +204,7 @@
       <trans-unit id="aa89fd8bf65df5c1a1c11474bf2c16b5">
         <source>Category: %category_name%</source>
         <target>Category: %category_name%</target>
-        <note>File: controllers/front/listing/CategoryController.php [Line: 357]</note>
+        <note>File: controllers/front/listing/CategoryController.php [Line: 361]</note>
       </trans-unit>
       <trans-unit id="89c5ab6aca01b547fa7ff01445298e1b">
         <source>Check the spelling of your search term.</source>
@@ -287,7 +287,7 @@
       <trans-unit id="98508b5a9b590896cc627beb46d86b96">
         <source>Including %amount% for ecotax</source>
         <target>Including %amount% for ecotax</target>
-        <note>File: themes/hummingbird/templates/catalog/_partials/product-prices.tpl [Line: 79]</note>
+        <note>File: themes/hummingbird/templates/catalog/_partials/product-prices.tpl [Line: 83]</note>
       </trans-unit>
       <trans-unit id="a72a454b308052ed277f7b69ab307caa">
         <source>Instead of %price%</source>
@@ -302,17 +302,17 @@
       <trans-unit id="7d74f3b92b19da5e606d737d339a9679">
         <source>Item</source>
         <target>Item</target>
-        <note>File: controllers/front/ProductController.php [Line: 1274]</note>
+        <note>File: controllers/front/ProductController.php [Line: 1276]</note>
       </trans-unit>
       <trans-unit id="9dea4016dbcc290b773ab2fae678aaa8">
         <source>Items</source>
         <target>Items</target>
-        <note>File: controllers/front/ProductController.php [Line: 1274]</note>
+        <note>File: controllers/front/ProductController.php [Line: 1276]</note>
       </trans-unit>
       <trans-unit id="348325afced7f3da215310efbe21f1c1">
         <source>Last items in stock</source>
         <target>Last items in stock</target>
-        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1433]</note>
+        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1414]</note>
       </trans-unit>
       <trans-unit id="160b4798999cb85c815beeb40ac268cc">
         <source>Last time this product was added to a cart: %date_last_cart%</source>
@@ -357,7 +357,7 @@
       <trans-unit id="294598238a4d88a9920c7e6fba9bb843">
         <source>MPN</source>
         <target>MPN</target>
-        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1603]</note>
+        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1584]</note>
       </trans-unit>
       <trans-unit id="4edfd10d0bb5f51e0fd2327df608b5a8">
         <source>My alerts</source>
@@ -547,7 +547,7 @@
       <trans-unit id="cb3c718c905f00adbb6735f55bfb38ef">
         <source>Product available with different options</source>
         <target>Product available with different options</target>
-        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1515]</note>
+        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1496]</note>
       </trans-unit>
       <trans-unit id="04c06765e76fdf5efd32d865bb1e9210">
         <source>Product brand: %brand_name%</source>
@@ -621,7 +621,7 @@
       <trans-unit id="4d8adffdc001189e0202c01ac529a3a9">
         <source>Regular price</source>
         <target>Regular price</target>
-        <note>File: themes/hummingbird/templates/catalog/_partials/miniatures/product.tpl [Line: 64]</note>
+        <note>File: themes/hummingbird/templates/catalog/_partials/miniatures/product.tpl [Line: 63]</note>
       </trans-unit>
       <trans-unit id="9bbd21b823a4dcab93bfec753e48b418">
         <source>Regular price: </source>
@@ -775,7 +775,7 @@
       <trans-unit id="af342023e90ca45b0d69be497168ac56">
         <source>Unit discount</source>
         <target>Unit discount</target>
-        <note>File: classes/controller/FrontController.php [Line: 1653]</note>
+        <note>File: classes/controller/FrontController.php [Line: 1697]</note>
       </trans-unit>
       <trans-unit id="6c957f72dc8cdacc75762f2cbdcdfaf2">
         <source>Unit price</source>
@@ -850,7 +850,7 @@
       <trans-unit id="a3b6a4d0897451813950029a3066f219">
         <source>ean13</source>
         <target>ean13</target>
-        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1585]</note>
+        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1566]</note>
       </trans-unit>
       <trans-unit id="59b514174bffe4ae402b3d63aad79fe0">
         <source>images</source>
@@ -860,7 +860,7 @@
       <trans-unit id="6496117322fd76fa12ac1b87d8a4db6c">
         <source>isbn</source>
         <target>isbn</target>
-        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1591]</note>
+        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1572]</note>
       </trans-unit>
       <trans-unit id="f286999e8dee46f02dbd9f8f523220f5">
         <source>quick view</source>
@@ -870,7 +870,7 @@
       <trans-unit id="2f9e567efb6a38663162f65eaac2d73b">
         <source>upc</source>
         <target>upc</target>
-        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1597]</note>
+        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1578]</note>
       </trans-unit>
       <trans-unit id="4f4adcbf8c6f66dcfc8a3282ac2bf10a">
         <source>404</source>

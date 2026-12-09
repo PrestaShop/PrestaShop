@@ -15,7 +15,7 @@
       <trans-unit id="0fec856489067e4d21aa315324c441dc">
         <source>%1$s is too long. Maximum length: %2$d</source>
         <target>%1$s is too long. Maximum length: %2$d</target>
-        <note>File: classes/ObjectModel.php [Line: 1347]</note>
+        <note>File: classes/ObjectModel.php [Line: 1360]</note>
       </trans-unit>
       <trans-unit id="ecdb1f330299c20ac9897cd73f92c8cd">
         <source>%1$s on line %2$s in file %3$s</source>
@@ -40,7 +40,7 @@
       <trans-unit id="8f2569cb25ecb7b7540661a20ac65e68">
         <source>%s is invalid. Please enter an integer greater than %s.</source>
         <target>%s is invalid. Please enter an integer greater than %s.</target>
-        <note>File: modules/productcomments/productcomments.php [Line: 177]</note>
+        <note>File: modules/productcomments/productcomments.php [Line: 178]</note>
       </trans-unit>
       <trans-unit id="5d4ab8176c670bbb26380353630c90e4">
         <source>%s is invalid. Please enter an integer greater than or equal to 0.</source>
@@ -55,7 +55,7 @@
       <trans-unit id="b4186b9ed7c957a1cd9f4e7ce916e603">
         <source>%s: Incorrect value</source>
         <target>%s: Incorrect value</target>
-        <note>File: classes/controller/AdminController.php [Line: 3840]</note>
+        <note>File: classes/controller/AdminController.php [Line: 3849]</note>
       </trans-unit>
       <trans-unit id="77ae44aa6c998166fcf1a87496278ad5">
         <source>(cannot load object)</source>
@@ -120,12 +120,12 @@
       <trans-unit id="efb49241363bce74c7d7899333cdebb5">
         <source>An error occurred when attempting to update the required fields.</source>
         <target>An error occurred when attempting to update the required fields.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 325]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 336]</note>
       </trans-unit>
       <trans-unit id="c87956ad745e55231c633c03fe0f0d5b">
         <source>An error occurred while assigning a zone to the selection.</source>
         <target>An error occurred while assigning a zone to the selection.</target>
-        <note>File: classes/controller/AdminController.php [Line: 4105]</note>
+        <note>File: classes/controller/AdminController.php [Line: 4114]</note>
       </trans-unit>
       <trans-unit id="83379252d4737a0b2a63a9388bb36890">
         <source>An error occurred while attempting to delete the image. (cannot load object).</source>
@@ -150,7 +150,7 @@
       <trans-unit id="6c3609de8769a4456305ec22e764573d">
         <source>An error occurred while copying this image: %s</source>
         <target>An error occurred while copying this image: %s</target>
-        <note>File: classes/webservice/WebserviceSpecificManagementImages.php [Line: 1205]</note>
+        <note>File: classes/webservice/WebserviceSpecificManagementImages.php [Line: 1204]</note>
       </trans-unit>
       <trans-unit id="d9b5b2302d57f3d13d5387ba9c99daae">
         <source>An error occurred while creating an object.</source>
@@ -175,7 +175,7 @@
       <trans-unit id="e541ffe359f08b7e4ba16136ee27382b">
         <source>An error occurred while saving.</source>
         <target>An error occurred while saving.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/CommonController.php [Line: 145]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/CommonController.php [Line: 151]</note>
       </trans-unit>
       <trans-unit id="9764b5693aa5cfa087814309050c34ad">
         <source>An error occurred while toggling this selection.</source>
@@ -189,7 +189,7 @@
       <trans-unit id="954b49d26a3a0986aca720a7095f2aa9">
         <source>An error occurred while updating an object.</source>
         <target>An error occurred while updating an object.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/CatalogPriceRuleController.php [Line: 280]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/CatalogPriceRuleController.php [Line: 281]</note>
       </trans-unit>
       <trans-unit id="32f301ecad189ab63743501849b67991">
         <source>An error occurred while updating the discount.</source>
@@ -219,7 +219,7 @@
       <trans-unit id="1da2e8106b3a2171fbb7193a24b91526">
         <source>An unexpected error occurred.</source>
         <target>An unexpected error occurred.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/StateController.php [Line: 443]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/StateController.php [Line: 444]</note>
       </trans-unit>
       <trans-unit id="e8ae00af8575f645bf6e4358f120cba3">
         <source>An unexpected error occurred. [%type% code %code%]</source>
@@ -284,7 +284,7 @@
       <trans-unit id="9c79588566c8069eb2bd441da9a27be1">
         <source>Can't update #%id% status</source>
         <target>Can't update #%id% status</target>
-        <note>File: classes/controller/AdminController.php [Line: 4075]</note>
+        <note>File: classes/controller/AdminController.php [Line: 4084]</note>
       </trans-unit>
       <trans-unit id="c2c0e06097c62422199e29a5574e9fc4">
         <source>Cannot add configuration %s</source>
@@ -299,12 +299,12 @@
       <trans-unit id="eb98c1e496a76fc9a930ed4731977498">
         <source>Cannot generate email templates: %s.</source>
         <target>Cannot generate email templates: %s.</target>
-        <note>File: classes/Language.php [Line: 1345]</note>
+        <note>File: classes/Language.php [Line: 1350]</note>
       </trans-unit>
       <trans-unit id="c1c3fb9e8ca710c7a958c50d03829415">
         <source>Cannot generate emails because the Symfony container is unavailable.</source>
         <target>Cannot generate emails because the Symfony container is unavailable.</target>
-        <note>File: classes/Language.php [Line: 1324]</note>
+        <note>File: classes/Language.php [Line: 1329]</note>
       </trans-unit>
       <trans-unit id="bf413509dac07690b304373338fc1149">
         <source>Cannot open export file for writing</source>
@@ -389,12 +389,12 @@
       <trans-unit id="da819cb8d5fcace59e5ec77b43b12b0a">
         <source>Error while uploading image; please change your server's settings.</source>
         <target>Error while uploading image; please change your server's settings.</target>
-        <note>File: classes/ImageManager.php [Line: 546]</note>
+        <note>File: classes/ImageManager.php [Line: 566]</note>
       </trans-unit>
       <trans-unit id="198dabd328b3e93b2eec2f6d76ab3eb1">
         <source>Error while uploading image; please change your server's settings. (Error code: %s)</source>
         <target>Error while uploading image; please change your server's settings. (Error code: %s)</target>
-        <note>File: classes/ImageManager.php [Line: 523]</note>
+        <note>File: classes/ImageManager.php [Line: 543]</note>
       </trans-unit>
       <trans-unit id="45ebc64529137a007889ee445d64611c">
         <source>Failed to update the position.</source>
@@ -414,12 +414,12 @@
       <trans-unit id="355f26b47eff3302c93a1c49676f078e">
         <source>Fatal error</source>
         <target>Fatal error</target>
-        <note>File: classes/Tools.php [Line: 1116]</note>
+        <note>File: classes/Tools.php [Line: 1118]</note>
       </trans-unit>
       <trans-unit id="bcfa9fd034fffbe5aa1a9c9e306386f1">
         <source>Fatal error: The module directory does not exist.</source>
         <target>Fatal error: The module directory does not exist.</target>
-        <note>File: controllers/admin/AdminTranslationsController.php [Line: 1980]</note>
+        <note>File: controllers/admin/AdminTranslationsController.php [Line: 1984]</note>
       </trans-unit>
       <trans-unit id="c839647d452118c441886bd4e812caa5">
         <source>Field not found.</source>
@@ -498,12 +498,12 @@
       <trans-unit id="2ab146a83f61d2896a472f52f353b321">
         <source>Image format not recognized, allowed formats are: .ico</source>
         <target>Image format not recognized, allowed formats are: .ico</target>
-        <note>File: classes/ImageManager.php [Line: 543]</note>
+        <note>File: classes/ImageManager.php [Line: 563]</note>
       </trans-unit>
       <trans-unit id="30fb35f3cf2b6e6e599b30dacc6c19c8">
         <source>Image is too large (%1$d kB). Maximum allowed: %2$d kB</source>
         <target>Image is too large (%1$d kB). Maximum allowed: %2$d kB</target>
-        <note>File: classes/ImageManager.php [Line: 540]</note>
+        <note>File: classes/ImageManager.php [Line: 560]</note>
       </trans-unit>
       <trans-unit id="acdcc688155bd653f51eaf710cac8af5">
         <source>Internal error #%s</source>
@@ -518,7 +518,7 @@
       <trans-unit id="f9c7939a8397ee022fefee2bdb3407af">
         <source>Invalid URL</source>
         <target>Invalid URL</target>
-        <note>File: modules/ps_socialfollow/ps_socialfollow.php [Line: 400]</note>
+        <note>File: modules/ps_socialfollow/ps_socialfollow.php [Line: 476]</note>
       </trans-unit>
       <trans-unit id="dbf373dd3565accf2d2fd19700f6a5ae">
         <source>Invalid action</source>
@@ -638,7 +638,7 @@
       <trans-unit id="5569135c321c16866b524ec82dcd2b2a">
         <source>No file has been selected</source>
         <target>No file has been selected</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 366]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 377]</note>
       </trans-unit>
       <trans-unit id="298883b17e36ee3a18d73e835c0b44fc">
         <source>No file was uploaded</source>
@@ -716,17 +716,17 @@
       <trans-unit id="872d428c40b36bba9fc5fafaa76c6f22">
         <source>Property %1$s has a bad value (allowed values are: %2$s).</source>
         <target>Property %1$s has a bad value (allowed values are: %2$s).</target>
-        <note>File: classes/ObjectModel.php [Line: 1188]</note>
+        <note>File: classes/ObjectModel.php [Line: 1201]</note>
       </trans-unit>
       <trans-unit id="fed3c8d832129d27b64c34fe410e7346">
         <source>Property %s is empty.</source>
         <target>Property %s is empty.</target>
-        <note>File: classes/ObjectModel.php [Line: 1174]</note>
+        <note>File: classes/ObjectModel.php [Line: 1187]</note>
       </trans-unit>
       <trans-unit id="6938fc7c0e5b0b07a6ba370bcb84bbd3">
         <source>Property %s is not valid</source>
         <target>Property %s is not valid</target>
-        <note>File: classes/ObjectModel.php [Line: 1255]</note>
+        <note>File: classes/ObjectModel.php [Line: 1268]</note>
       </trans-unit>
       <trans-unit id="2fe13fdedc51b372d555f49493993a7e">
         <source>Reduction value "%value%" is invalid. Allowed values from 0 to %max%</source>
@@ -881,12 +881,12 @@
       <trans-unit id="2782e6f430c2658c79aecfcecdc0d0e8">
         <source>The field %field_name% is required at least in %lang%.</source>
         <target>The field %field_name% is required at least in %lang%.</target>
-        <note>File: classes/controller/AdminController.php [Line: 3622]</note>
+        <note>File: classes/controller/AdminController.php [Line: 3631]</note>
       </trans-unit>
       <trans-unit id="7c67bd3f540cf0ec5e7346bcea963013">
         <source>The field %field_name% is required at least in your default language.</source>
         <target>The field %field_name% is required at least in your default language.</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/Details/FeatureValueType.php [Line: 62]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/Details/FeatureValueType.php [Line: 64]</note>
       </trans-unit>
       <trans-unit id="708e8bb5546888ed29df354fa76fb962">
         <source>The field is invalid. Please enter a positive integer.</source>
@@ -911,7 +911,7 @@
       <trans-unit id="4c5a77e114a577bca066d292aeef02bc">
         <source>The file you are trying to upload is %2$d KB, which is larger than the maximum size allowed of %1$d KB.</source>
         <target>The file you are trying to upload is %2$d KB, which is larger than the maximum size allowed of %1$d KB.</target>
-        <note>File: classes/webservice/WebserviceSpecificManagementAttachments.php [Line: 337]</note>
+        <note>File: classes/webservice/WebserviceSpecificManagementAttachments.php [Line: 338]</note>
       </trans-unit>
       <trans-unit id="69468dd9222a2f7c9630338f3399a8ef">
         <source>The form contains errors. Please fix them and save again.</source>
@@ -921,7 +921,7 @@
       <trans-unit id="2674ff1d6f5ff826dae13cd4db1ca9b0">
         <source>The length of property %1$s is currently %2$d chars. It must be between %3$d and %4$d chars.</source>
         <target>The length of property %1$s is currently %2$d chars. It must be between %3$d and %4$d chars.</target>
-        <note>File: classes/ObjectModel.php [Line: 1211]</note>
+        <note>File: classes/ObjectModel.php [Line: 1224]</note>
       </trans-unit>
       <trans-unit id="c2c0814b9cbcdf57b426000de541d20f">
         <source>The object cannot be loaded (or found).</source>
@@ -961,7 +961,7 @@
       <trans-unit id="36fa50f9470229a5409dead853a3ad60">
         <source>The range of property %1$s is currently %2$d. It must be between %3$d and %4$d.</source>
         <target>The range of property %1$s is currently %2$d. It must be between %3$d and %4$d.</target>
-        <note>File: classes/ObjectModel.php [Line: 1229]</note>
+        <note>File: classes/ObjectModel.php [Line: 1242]</note>
       </trans-unit>
       <trans-unit id="cc8f0fe2d629bd1810331b1a265914ec">
         <source>The selected condition must be different in each field to set an order of priority.</source>
@@ -1110,7 +1110,7 @@
       <trans-unit id="e0a602c130d12d57cd4ca2a8b9240917">
         <source>This file must be writable:</source>
         <target>This file must be writable:</target>
-        <note>File: controllers/admin/AdminTranslationsController.php [Line: 1553]</note>
+        <note>File: controllers/admin/AdminTranslationsController.php [Line: 1557]</note>
       </trans-unit>
       <trans-unit id="f0566c73cce29920f99fda8819745804">
         <source>This file must be writable: %file%</source>
@@ -1205,7 +1205,7 @@
       <trans-unit id="1448270fc6dbabe70584c87fa27cc96f">
         <source>Validation function not found: %s.</source>
         <target>Validation function not found: %s.</target>
-        <note>File: classes/ObjectModel.php [Line: 1269]</note>
+        <note>File: classes/ObjectModel.php [Line: 1282]</note>
       </trans-unit>
       <trans-unit id="7b59b1211b3e9edf7619901949bce29b">
         <source>Value cannot be 0.</source>
@@ -1225,7 +1225,7 @@
       <trans-unit id="ec5f6f7f65190788d12ef16ab6135009">
         <source>You cannot delete all of the items.</source>
         <target>You cannot delete all of the items.</target>
-        <note>File: classes/controller/AdminController.php [Line: 3956]</note>
+        <note>File: classes/controller/AdminController.php [Line: 3965]</note>
       </trans-unit>
       <trans-unit id="e91077be3c46fd0d3fd8e972e8ca1e48">
         <source>You cannot delete or disable a shop group in use.</source>
@@ -1256,6 +1256,11 @@
         <source>You cannot edit the price of a product that no longer exists in your catalog.</source>
         <target>You cannot edit the price of a product that no longer exists in your catalog.</target>
         <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Order/OrderController.php [Line: 2453]</note>
+      </trans-unit>
+      <trans-unit id="cc113ee155fdb3b844b7e95a864910ab">
+        <source>You do not have permission to access this page or perform this action. If you believe this is an error, please ask your shop administrator to grant you the necessary permissions.</source>
+        <target>You do not have permission to access this page or perform this action. If you believe this is an error, please ask your shop administrator to grant you the necessary permissions.</target>
+        <note>File: src/PrestaShopBundle/Resources/views/Admin/Error/error403.html.twig [Line: 29]</note>
       </trans-unit>
       <trans-unit id="d8d4c3b79181fdcca8cb5159208fa56a">
         <source>You do not have permission to add this.</source>
@@ -1300,7 +1305,7 @@
       <trans-unit id="93463ceee9a3d376b18ee618bc2fffe4">
         <source>You must select at least one element to assign a new zone.</source>
         <target>You must select at least one element to assign a new zone.</target>
-        <note>File: classes/controller/AdminController.php [Line: 4107]</note>
+        <note>File: classes/controller/AdminController.php [Line: 4116]</note>
       </trans-unit>
       <trans-unit id="ddd4e7f16c2032d59cb4fb4b86576bc5">
         <source>You must select at least one element to delete.</source>
@@ -1315,7 +1320,7 @@
       <trans-unit id="b1367942aa02ea8c9d4aa07cdf5e473c">
         <source>You need at least one object.</source>
         <target>You need at least one object.</target>
-        <note>File: classes/controller/AdminController.php [Line: 3954]</note>
+        <note>File: classes/controller/AdminController.php [Line: 3963]</note>
       </trans-unit>
       <trans-unit id="b3f69fdbd12765a4667492d013ea3d81">
         <source>You need permission to edit this.</source>
@@ -1330,7 +1335,7 @@
       <trans-unit id="9599d22695068a773c0f10ea1fd26a74">
         <source>Your entry in field %1$s (language %2$s) exceeds max length %3$d chars (incl. html tags).</source>
         <target>Your entry in field %1$s (language %2$s) exceeds max length %3$d chars (incl. html tags).</target>
-        <note>File: classes/ObjectModel.php [Line: 1205]</note>
+        <note>File: classes/ObjectModel.php [Line: 1218]</note>
       </trans-unit>
       <trans-unit id="2b73839c76b07fdd994e444e0c7e75ad">
         <source>Your uploaded file might exceed the [1]upload_max_filesize[/1] and the [1]post_max_size[/1] directives in [1]php.ini[/1], please check your server configuration.</source>
@@ -1345,7 +1350,7 @@
       <trans-unit id="a9de928286071f457fcbc45656353761">
         <source>directory (%s) not writable</source>
         <target>directory (%s) not writable</target>
-        <note>File: classes/module/Module.php [Line: 3163]</note>
+        <note>File: classes/module/Module.php [Line: 3164]</note>
       </trans-unit>
       <trans-unit id="204c3558e41366f3d558ce8e01426a22">
         <source>field %s is required.</source>
@@ -1355,12 +1360,12 @@
       <trans-unit id="fdc746e5693df31cf4f6ef789a8846c5">
         <source>file (%s) not writable</source>
         <target>file (%s) not writable</target>
-        <note>File: classes/module/Module.php [Line: 3063]</note>
+        <note>File: classes/module/Module.php [Line: 3064]</note>
       </trans-unit>
       <trans-unit id="ee66f9c9930cb33d2a5dde9b240d3f7e">
         <source>is required.</source>
         <target>is required.</target>
-        <note>File: classes/ObjectModel.php [Line: 1340]</note>
+        <note>File: classes/ObjectModel.php [Line: 1353]</note>
       </trans-unit>
     </body>
   </file>

@@ -402,6 +402,11 @@
         <target>Avoid years that are associated with you</target>
         <note>File: src/PrestaShopBundle/Resources/views/Admin/Helpers/password_feedback.html.twig [Line: 37]</note>
       </trans-unit>
+      <trans-unit id="60e3ee398aa0ee3498c68914b5d5fb1a">
+        <source>Back office connection from %ip%</source>
+        <target>Back office connection from %ip%</target>
+        <note>File: src/PrestaShopBundle/EventListener/Admin/EmployeeSessionSubscriber.php [Line: 135]</note>
+      </trans-unit>
       <trans-unit id="a2ab0795ff399f2fbaccc3184a702c91">
         <source>Back office token protection</source>
         <target>Back office token protection</target>
@@ -1205,7 +1210,7 @@
       <trans-unit id="2415390fb5052bb8221a93c9fc51b17f">
         <source>Import .CSV data</source>
         <target>Import .CSV data</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 770]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 779]</note>
       </trans-unit>
       <trans-unit id="c8cfbbbe4253e14390b2b14d7e60d9c8">
         <source>Import data</source>
@@ -1664,7 +1669,7 @@
       <trans-unit id="3b0649c72650c313a357338dcdfb64ec">
         <source>Note</source>
         <target>Note</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 482]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 489]</note>
       </trans-unit>
       <trans-unit id="a274f4d4670213a9045ce258c6c56b80">
         <source>Notifications</source>
@@ -1839,7 +1844,7 @@
       <trans-unit id="fa4ecc0168c2a9e448f469e3835d2a68">
         <source>Product Reference</source>
         <target>Product Reference</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 104]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 111]</note>
       </trans-unit>
       <trans-unit id="d24a6864b6139a2423c8f3004c8f7751">
         <source>Product availability date</source>
