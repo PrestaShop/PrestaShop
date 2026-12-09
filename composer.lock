@@ -6346,16 +6346,16 @@
         },
         {
             "name": "prestashop/ps_googleanalytics",
-            "version": "v6.0.0",
+            "version": "v6.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/ps_googleanalytics.git",
-                "reference": "a07bea1c3ef8bb14b130bdf6dc0cba1149a7125f"
+                "reference": "a4416250f626273821dc15738b4186b1ddbb4a4e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_googleanalytics/zipball/a07bea1c3ef8bb14b130bdf6dc0cba1149a7125f",
-                "reference": "a07bea1c3ef8bb14b130bdf6dc0cba1149a7125f",
+                "url": "https://api.github.com/repos/PrestaShop/ps_googleanalytics/zipball/a4416250f626273821dc15738b4186b1ddbb4a4e",
+                "reference": "a4416250f626273821dc15738b4186b1ddbb4a4e",
                 "shasum": ""
             },
             "require": {
@@ -6386,9 +6386,10 @@
             "homepage": "https://github.com/PrestaShop/ps_googleanalytics",
             "support": {
                 "issues": "https://github.com/PrestaShop/ps_googleanalytics/issues",
-                "source": "https://github.com/PrestaShop/ps_googleanalytics/tree/v6.0.0"
+                "source": "https://github.com/PrestaShop/ps_googleanalytics/tree/v6.1.0"
             },
-            "time": "2026-06-22T15:02:13+00:00"
+            "time": "2026-12-09T10:21:36+00:00",
+            "published-time": "2026-12-09T10:26:21+00:00"
         },
         {
             "name": "prestashop/ps_imageslider",
