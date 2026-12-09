@@ -15,21 +15,19 @@ use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Adapter\Zone\Repository\ZoneRepository;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Exception\CarrierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
-use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\NotSupportedLogoImageExtensionException;
 use PrestaShop\PrestaShop\Core\Domain\Zone\Exception\ZoneNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Zone\ValueObject\ZoneId;
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
 use PrestaShop\PrestaShop\Core\Image\Uploader\Exception\ImageFileNotFoundException;
 use PrestaShop\PrestaShop\Core\Image\Uploader\Exception\MemoryLimitException;
-use PrestaShop\PrestaShop\Core\Image\Uploader\Exception\UploadedImageSizeException;
+use PrestaShop\PrestaShop\Core\Image\Uploader\Exception\UploadedImageConstraintException;
+use Tools;
 
 /**
  * Validates carrier properties using legacy object model
  */
 class CarrierValidator extends AbstractObjectModelValidator
 {
-    protected const MAX_IMAGE_SIZE_IN_BYTES = 8 * 1000000;
-
     public function __construct(
         private readonly GroupRepository $groupRepository,
         private readonly ZoneRepository $zoneRepository,
@@ -53,19 +51,21 @@ class CarrierValidator extends AbstractObjectModelValidator
             throw new ImageFileNotFoundException('The uploaded image does not exist.');
         }
 
-        if (filesize($filePath) > self::MAX_IMAGE_SIZE_IN_BYTES) {
-            throw UploadedImageSizeException::build(self::MAX_IMAGE_SIZE_IN_BYTES);
+        // Check the logo against the server upload limit.
+        $maxFileSize = Tools::getMaxUploadSize();
+        if ($maxFileSize > 0 && filesize($filePath) > $maxFileSize) {
+            throw new UploadedImageConstraintException(sprintf('Max file size allowed is "%s" bytes.', $maxFileSize), UploadedImageConstraintException::EXCEEDED_SIZE);
         }
 
         // Detect the image format from the contents because temporary uploads can have extensionless filenames.
         $imageInfo = @getimagesize($filePath);
         $extension = $imageInfo ? image_type_to_extension($imageInfo[2], false) : null;
         if (!in_array($extension, ImageManager::EXTENSIONS_SUPPORTED, true)) {
-            throw new NotSupportedLogoImageExtensionException(sprintf(
+            throw new UploadedImageConstraintException(sprintf(
                 'Unsupported carrier logo MIME type "%s". Supported extensions are: %s.',
                 ImageManager::getMimeType($filePath),
                 implode(', ', ImageManager::EXTENSIONS_SUPPORTED)
-            ));
+            ), UploadedImageConstraintException::UNRECOGNIZED_FORMAT);
         }
 
         if (!ImageManager::checkImageMemoryLimit($filePath)) {
