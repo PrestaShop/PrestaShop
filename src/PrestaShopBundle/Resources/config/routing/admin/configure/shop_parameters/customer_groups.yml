@@ -33,6 +33,7 @@ admin_customer_groups_create:
   defaults:
     _controller: 'PrestaShopBundle\Controller\Admin\Configure\ShopParameters\CustomerGroupsController::createAction'
     _legacy_controller: AdminGroups
+    _legacy_link: AdminGroups:addgroup
     _legacy_feature_flag: customer_group
 
 admin_customer_groups_edit:
@@ -41,7 +42,10 @@ admin_customer_groups_edit:
   defaults:
     _controller: 'PrestaShopBundle\Controller\Admin\Configure\ShopParameters\CustomerGroupsController::editAction'
     _legacy_controller: AdminGroups
+    _legacy_link: AdminGroups:updategroup
     _legacy_feature_flag: customer_group
+    _legacy_parameters:
+      id_group: groupId
   requirements:
     groupId: \d+
 
