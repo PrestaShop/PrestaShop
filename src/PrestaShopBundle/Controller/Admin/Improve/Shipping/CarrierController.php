@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Controller\Admin\Improve\Shipping;
 
+use Exception;
 use ImageManager;
 use PrestaShop\PrestaShop\Adapter\Carrier\CarrierModuleAdviceAlertChecker;
 use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
@@ -124,7 +125,7 @@ class CarrierController extends PrestaShopAdminController
 
                 return $this->redirectToRoute('admin_carriers_edit', ['carrierId' => $result->getIdentifiableObjectId()]);
             }
-        } catch (CarrierException|UploadedImageConstraintException $e) {
+        } catch (Exception $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
         }
 
@@ -154,7 +155,7 @@ class CarrierController extends PrestaShopAdminController
 
                 return $this->redirectToRoute('admin_carriers_edit', ['carrierId' => $result->getIdentifiableObjectId()]);
             }
-        } catch (CarrierException|UploadedImageConstraintException $e) {
+        } catch (Exception $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
         }
 
