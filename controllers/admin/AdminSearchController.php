@@ -360,7 +360,9 @@ class AdminSearchControllerCore extends AdminController
 
     public function initToolbarTitle()
     {
+        // Use the search results title for the toolbar and the browser tab.
         $this->toolbar_title = $this->trans('Search results', [], 'Admin.Global');
+        $this->meta_title = [$this->toolbar_title];
     }
 
     public function renderView()
