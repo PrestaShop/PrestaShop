@@ -182,6 +182,46 @@
       }
     }
 
+    .order-product-pagination {
+      align-items: flex-end;
+
+      .form-group,
+      .pagination {
+        margin-bottom: 0;
+      }
+
+      .form-group {
+        flex-shrink: 0;
+
+        label {
+          white-space: nowrap;
+        }
+      }
+
+      .pagination {
+        align-items: center;
+        min-height: $input-height;
+      }
+
+      .order-products-pagination-jump {
+        margin-left: 0.5rem;
+
+        .form-control {
+          width: 4.5rem;
+          padding-right: 0.5rem;
+          padding-left: 0.5rem;
+          text-align: center;
+          appearance: textfield;
+
+          &::-webkit-inner-spin-button,
+          &::-webkit-outer-spin-button {
+            margin: 0;
+            appearance: none;
+          }
+        }
+      }
+    }
+
     .info-block {
       .col-sm:not(:last-child) {
         .text-muted {
