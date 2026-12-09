@@ -57,7 +57,7 @@ final class EditCatalogPriceRuleHandler extends AbstractCatalogPriceRuleHandler 
      */
     private function fetchSpecificPriceRuleFromCommand(EditCatalogPriceRuleCommand $command): SpecificPriceRule
     {
-        $specificPriceRule = new SpecificPriceRule($command->getCatalogPriceRuleId()->getValue());
+        $specificPriceRule = $this->getSpecificPriceRule($command->getCatalogPriceRuleId());
         $this->fetchDateRange($command, $specificPriceRule);
 
         if (null !== $command->getName()) {

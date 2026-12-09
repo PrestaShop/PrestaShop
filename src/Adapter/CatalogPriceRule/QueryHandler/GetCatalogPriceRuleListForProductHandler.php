@@ -10,6 +10,7 @@ namespace PrestaShop\PrestaShop\Adapter\CatalogPriceRule\QueryHandler;
 
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Adapter\CatalogPriceRule\Repository\CatalogPriceRuleRepository;
+use PrestaShop\PrestaShop\Adapter\Product\Repository\ProductRepository;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsQueryHandler;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Query\GetCatalogPriceRuleListForProduct;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\QueryHandler\GetCatalogPriceRuleListForProductHandlerInterface;
@@ -32,7 +33,8 @@ class GetCatalogPriceRuleListForProductHandler implements GetCatalogPriceRuleLis
      * @param CatalogPriceRuleRepository $catalogPriceRuleRepository
      */
     public function __construct(
-        CatalogPriceRuleRepository $catalogPriceRuleRepository
+        CatalogPriceRuleRepository $catalogPriceRuleRepository,
+        private readonly ProductRepository $productRepository
     ) {
         $this->catalogPriceRuleRepository = $catalogPriceRuleRepository;
     }
@@ -42,6 +44,8 @@ class GetCatalogPriceRuleListForProductHandler implements GetCatalogPriceRuleLis
      */
     public function handle(GetCatalogPriceRuleListForProduct $query): CatalogPriceRuleList
     {
+        $this->productRepository->assertProductExists($query->getProductId());
+
         $catalogPriceRules = $this->catalogPriceRuleRepository->getByProductId(
             $query->getProductId(),
             $query->getLangId(),

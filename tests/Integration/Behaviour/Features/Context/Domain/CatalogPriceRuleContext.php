@@ -18,9 +18,12 @@ use Language;
 use PHPUnit\Framework\Assert;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\AddCatalogPriceRuleCommand;
+use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\BulkDeleteCatalogPriceRuleCommand;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\EditCatalogPriceRuleCommand;
+use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\BulkCatalogPriceRuleException;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CatalogPriceRuleConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CatalogPriceRuleException;
+use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CatalogPriceRuleNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Query\GetCatalogPriceRuleForEditing;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Query\GetCatalogPriceRuleListForProduct;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\QueryResult\CatalogPriceRuleForListing;
@@ -29,6 +32,7 @@ use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\QueryResult\EditableCatal
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\ValueObject\CatalogPriceRuleId;
 use PrestaShop\PrestaShop\Core\Domain\Exception\DomainConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\Exception\ProductConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\Product\Exception\ProductNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\ValueObject\Reduction;
 use PrestaShop\PrestaShop\Core\Util\DateTime\DateTime as DateTimeUtil;
 use PrestaShopException;
@@ -408,5 +412,94 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
         }
         $catalogPriceRule->addConditions($conditions);
         $catalogPriceRule->apply();
+    }
+
+    /**
+     * @When I edit the catalog price rule with id :catalogPriceRuleId setting the name :name
+     */
+    public function editCatalogPriceRuleById(int $catalogPriceRuleId, string $name): void
+    {
+        try {
+            $command = new EditCatalogPriceRuleCommand($catalogPriceRuleId);
+            $command->setName($name);
+            $this->getCommandBus()->handle($command);
+        } catch (CatalogPriceRuleException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @Then I should get error that catalog price rule was not found
+     */
+    public function assertLastErrorIsCatalogPriceRuleNotFound(): void
+    {
+        $this->assertLastErrorIs(CatalogPriceRuleNotFoundException::class);
+    }
+
+    /**
+     * A value that is not a stored reference is used as the id, to target a rule that does not exist.
+     *
+     * @When I bulk delete catalog price rules :catalogPriceRuleReferences
+     */
+    public function bulkDeleteCatalogPriceRules(string $catalogPriceRuleReferences): void
+    {
+        $catalogPriceRuleIds = array_map(
+            fn (string $reference): int => (int) ($this->getSharedStorage()->exists($reference) ? $this->getSharedStorage()->get($reference) : $reference),
+            PrimitiveUtils::castStringArrayIntoArray($catalogPriceRuleReferences)
+        );
+
+        try {
+            $this->getCommandBus()->handle(new BulkDeleteCatalogPriceRuleCommand($catalogPriceRuleIds));
+        } catch (CatalogPriceRuleException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @Then I should get a bulk error that catalog price rule with id :catalogPriceRuleId was not found
+     */
+    public function assertLastErrorIsBulkCatalogPriceRuleNotFound(int $catalogPriceRuleId): void
+    {
+        /** @var BulkCatalogPriceRuleException $bulkException */
+        $bulkException = $this->assertLastErrorIs(BulkCatalogPriceRuleException::class, BulkCatalogPriceRuleException::FAILED_BULK_DELETE);
+        $exceptions = $bulkException->getExceptions();
+
+        Assert::assertCount(1, $exceptions);
+        Assert::assertInstanceOf(CatalogPriceRuleNotFoundException::class, $exceptions[0]);
+        Assert::assertStringContainsString(sprintf('"%d"', $catalogPriceRuleId), $exceptions[0]->getMessage());
+    }
+
+    /**
+     * @Then catalog price rule :catalogPriceRuleReference should not exist
+     */
+    public function assertCatalogPriceRuleDoesNotExist(string $catalogPriceRuleReference): void
+    {
+        try {
+            $this->getQueryBus()->handle(new GetCatalogPriceRuleForEditing($this->getSharedStorage()->get($catalogPriceRuleReference)));
+        } catch (CatalogPriceRuleNotFoundException) {
+            return;
+        }
+
+        throw new RuntimeException(sprintf('Catalog price rule "%s" still exists', $catalogPriceRuleReference));
+    }
+
+    /**
+     * @When I list the catalog price rules with language :langIso of the product with id :productId
+     */
+    public function listCatalogPriceRulesOfProductId(string $langIso, int $productId): void
+    {
+        try {
+            $this->getQueryBus()->handle(new GetCatalogPriceRuleListForProduct($productId, (int) Language::getIdByIso($langIso)));
+        } catch (ProductNotFoundException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @Then I should get error that the product of the catalog price rules was not found
+     */
+    public function assertLastErrorIsProductOfCatalogPriceRulesNotFound(): void
+    {
+        $this->assertLastErrorIs(ProductNotFoundException::class);
     }
 }

@@ -27,6 +27,7 @@ services:
     autoconfigure: true
     arguments:
       - '@prestashop.adapter.catalog_price_rule.repository.catalog_price_rule_repository'
+      - '@PrestaShop\PrestaShop\Adapter\Product\Repository\ProductRepository'
 
   prestashop.adapter.catalog_price_rule.repository.catalog_price_rule_repository:
     class: PrestaShop\PrestaShop\Adapter\CatalogPriceRule\Repository\CatalogPriceRuleRepository
