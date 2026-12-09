@@ -105,12 +105,12 @@
       <trans-unit id="d2bea8f0552d424dcb7180b873eb7b3a">
         <source>Newsletter subscription: no email to delete, this customer has not registered.</source>
         <target>Newsletter subscription: no email to delete, this customer has not registered.</target>
-        <note>File: modules/ps_emailsubscription/ps_emailsubscription.php [Line: 1492]</note>
+        <note>File: modules/ps_emailsubscription/ps_emailsubscription.php [Line: 1518]</note>
       </trans-unit>
       <trans-unit id="6915ab8f41e7f6f7805fd3f94117804a">
         <source>Newsletter subscription: no email to export, this customer has not registered.</source>
         <target>Newsletter subscription: no email to export, this customer has not registered.</target>
-        <note>File: modules/ps_emailsubscription/ps_emailsubscription.php [Line: 1504]</note>
+        <note>File: modules/ps_emailsubscription/ps_emailsubscription.php [Line: 1530]</note>
       </trans-unit>
       <trans-unit id="82e5e0bc0f9c776c98253d569c111c0f">
         <source>No customers found with these filters!</source>

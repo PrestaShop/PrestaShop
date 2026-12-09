@@ -60,12 +60,12 @@
       <trans-unit id="482836cce404046ca7dc34fb0a6fc526">
         <source>Apply the cost of the highest defined range</source>
         <target>Apply the cost of the highest defined range</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 117]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 118]</note>
       </trans-unit>
       <trans-unit id="f4669bd40b65315b54caa4d61e4df2ed">
         <source>Based on the order's total price</source>
         <target>Based on the order's total price</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 101]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 102]</note>
       </trans-unit>
       <trans-unit id="d2716866a1d558fd4d707f592c9c90b8">
         <source>Based on the order's total weight</source>
@@ -150,7 +150,7 @@
       <trans-unit id="4f890cf6a72112cad95093baecf39831">
         <source>Disable carrier</source>
         <target>Disable carrier</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 118]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 119]</note>
       </trans-unit>
       <trans-unit id="272175e18b4f5f142e1afc94698df9e3">
         <source>Finally, this carrier will be proposed in those shops:</source>
@@ -165,7 +165,7 @@
       <trans-unit id="b00b85425e74ed2c85dc3119b78ff2c3">
         <source>Free Shipping</source>
         <target>Free Shipping</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 70]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 71]</note>
       </trans-unit>
       <trans-unit id="29aa46cc3d2677c7e0f216910df600ff">
         <source>Free shipping</source>
@@ -200,7 +200,7 @@
       <trans-unit id="04fc88e3eb09f1440cdf0b9b60dc1e58">
         <source>Handling costs</source>
         <target>Handling costs</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 86]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 87]</note>
       </trans-unit>
       <trans-unit id="2a28ff68d6e69bd4d2ee2d8c11a78823">
         <source>If the order is out of range, the behavior is to %3$s.</source>
@@ -300,7 +300,7 @@
       <trans-unit id="11fbcc6cf7c92c543857f1431f72ddb6">
         <source>Out of range behavior</source>
         <target>Out of range behavior</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 115]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 116]</note>
       </trans-unit>
       <trans-unit id="082ebbb29b5ba59c293a00a55581679b">
         <source>Out-of-range behavior</source>
@@ -320,12 +320,12 @@
       <trans-unit id="2ae7cf0472e9c76dee8c098e635b4c87">
         <source>Price (VAT excl.)</source>
         <target>Price (VAT excl.)</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/Type/CostsRangeType.php [Line: 45]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/Type/CostsRangeType.php [Line: 54]</note>
       </trans-unit>
       <trans-unit id="87ba2ecc8b6915e8bd6f5089918229fd">
         <source>Range</source>
         <target>Range</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/Type/CostsRangeType.php [Line: 28]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/Type/CostsRangeType.php [Line: 37]</note>
       </trans-unit>
       <trans-unit id="92711ef5b0215a076fef4a3abbfc2258">
         <source>Ranges</source>
@@ -335,7 +335,7 @@
       <trans-unit id="7e172d83d9c63ed2e7692f73bd91c175">
         <source>Set ranges and prices</source>
         <target>Set ranges and prices</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 124]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 125]</note>
       </trans-unit>
       <trans-unit id="5ebb0b7b0f6589c76c134c303df2ffaf">
         <source>Shipments ([1]%shipment_count%[/1])</source>
@@ -355,7 +355,7 @@
       <trans-unit id="9f06b28a40790c4c4df5739bce3c1eb0">
         <source>Shipping costs</source>
         <target>Shipping costs</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 99]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 100]</note>
       </trans-unit>
       <trans-unit id="756eb8cebeb953f5ae47235ff2e183b5">
         <source>Shipping locations and costs</source>
@@ -385,7 +385,7 @@
       <trans-unit id="4b78ac8eb158840e9638a3aeb26c4a9d">
         <source>Tax</source>
         <target>Tax</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 74]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 75]</note>
       </trans-unit>
       <trans-unit id="f39b85edce7f4e450d01829da2b70c44">
         <source>The file is too large. Allowed maximum size is 8MB.</source>
@@ -450,7 +450,7 @@
       <trans-unit id="dad1f8d794ee0dd7753fe75e73b78f31">
         <source>Zones</source>
         <target>Zones</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 65]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 66]</note>
       </trans-unit>
       <trans-unit id="5d33afb3d9e6ed27733f96f8188068cd">
         <source><![CDATA[[1]A new, improved version of this page is ready.[/1] You can enable it with a single click in the [2]New & Experimental Features[/2] section.]]></source>
@@ -460,17 +460,17 @@
       <trans-unit id="b62c378b7439b8fac0cbbb678d8bf7d0">
         <source>[1]Manage handling costs[/1]</source>
         <target>[1]Manage handling costs[/1]</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 90]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 91]</note>
       </trans-unit>
       <trans-unit id="c41d3aae9e95b460f33a4890422e9e30">
         <source>[1]Manage locations[/1]</source>
         <target>[1]Manage locations[/1]</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 57]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 58]</note>
       </trans-unit>
       <trans-unit id="144240922dde7ebda925e78532ab654b">
         <source>[1]Manage taxes[/1]</source>
         <target>[1]Manage taxes[/1]</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 76]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 77]</note>
       </trans-unit>
       <trans-unit id="0ea5b002f2959687c7ff926ca01a47a3">
         <source>according to the price</source>

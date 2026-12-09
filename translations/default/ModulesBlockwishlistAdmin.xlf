@@ -10,7 +10,7 @@
       <trans-unit id="38293ed85898c2774399fe6761edf452">
         <source>Allow customers to create wishlists to save their favorite products for later.</source>
         <target>Allow customers to create wishlists to save their favorite products for later.</target>
-        <note>File: modules/blockwishlist/blockwishlist.php [Line: 82]</note>
+        <note>File: modules/blockwishlist/blockwishlist.php [Line: 83]</note>
       </trans-unit>
       <trans-unit id="07682d2c509f6990f4d7c963027e097d">
         <source>Available Qty</source>
@@ -95,7 +95,7 @@
       <trans-unit id="641254d77e7a473aa5910574f3f9453c">
         <source>Wishlist</source>
         <target>Wishlist</target>
-        <note>File: modules/blockwishlist/blockwishlist.php [Line: 81]</note>
+        <note>File: modules/blockwishlist/blockwishlist.php [Line: 82]</note>
       </trans-unit>
       <trans-unit id="e0f19919476adfb83acbba4852907b54">
         <source>Wording</source>

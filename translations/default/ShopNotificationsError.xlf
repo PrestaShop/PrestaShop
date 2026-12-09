@@ -10,7 +10,7 @@
       <trans-unit id="7cc92687130ea12abb80556681538001">
         <source>An error occurred during the image upload process.</source>
         <target>An error occurred during the image upload process.</target>
-        <note>File: controllers/front/ProductController.php [Line: 978]</note>
+        <note>File: controllers/front/ProductController.php [Line: 980]</note>
       </trans-unit>
       <trans-unit id="636ae3559a19937ca8e53781d804a34d">
         <source>An error occurred while deleting the selected picture.</source>
@@ -40,7 +40,7 @@
       <trans-unit id="e199546c0a1d80f1bf116b131ee02e22">
         <source>Cart is empty</source>
         <target>Cart is empty</target>
-        <note>File: classes/CartRule.php [Line: 1061]</note>
+        <note>File: classes/CartRule.php [Line: 1062]</note>
       </trans-unit>
       <trans-unit id="2af64b8ece83492468fbc41f9b692556">
         <source>Could not delete address.</source>
@@ -65,7 +65,7 @@
       <trans-unit id="cb3bf6b78b0297d94c00187dcafd77a3">
         <source>Expiration date has passed, you cannot download this product.</source>
         <target>Expiration date has passed, you cannot download this product.</target>
-        <note>File: controllers/front/GetFileController.php [Line: 331]</note>
+        <note>File: controllers/front/GetFileController.php [Line: 330]</note>
       </trans-unit>
       <trans-unit id="1819b587867a9c604a4d21c753756b4a">
         <source>For each product you wish to add, please specify the desired quantity.</source>
@@ -85,7 +85,7 @@
       <trans-unit id="456e77e04e2e26231ee352304627b26d">
         <source>Invalid key.</source>
         <target>Invalid key.</target>
-        <note>File: controllers/front/GetFileController.php [Line: 324]</note>
+        <note>File: controllers/front/GetFileController.php [Line: 323]</note>
       </trans-unit>
       <trans-unit id="dd6b089a49908d671c3e9cc8dc5899ae">
         <source>Invalid message</source>
@@ -95,7 +95,7 @@
       <trans-unit id="e14005ecaeec15e1019f543a379b83cc">
         <source>Invalid message.</source>
         <target>Invalid message.</target>
-        <note>File: controllers/front/ProductController.php [Line: 1004]</note>
+        <note>File: controllers/front/ProductController.php [Line: 1006]</note>
       </trans-unit>
       <trans-unit id="6b9cc232bf4044274ec42062b60736fb">
         <source>Invoices are disabled in this shop.</source>
@@ -150,7 +150,7 @@
       <trans-unit id="3fb396b59440efc171f576e02ecfa88a">
         <source>Please log in first</source>
         <target>Please log in first</target>
-        <note>File: classes/CartRule.php [Line: 971]</note>
+        <note>File: classes/CartRule.php [Line: 972]</note>
       </trans-unit>
       <trans-unit id="229ca46a5d762e19a428f59449c916ad">
         <source>Please provide an explanation for your RMA.</source>
@@ -220,17 +220,17 @@
       <trans-unit id="4baa4e35a1173de37bce58af05803bda">
         <source>The gift product does not meet the minimum quantity.</source>
         <target>The gift product does not meet the minimum quantity.</target>
-        <note>File: classes/CartRule.php [Line: 941]</note>
+        <note>File: classes/CartRule.php [Line: 942]</note>
       </trans-unit>
       <trans-unit id="0364c76b309bba9067ed6ef5e7d97682">
         <source>The gift product is not available for order.</source>
         <target>The gift product is not available for order.</target>
-        <note>File: classes/CartRule.php [Line: 937]</note>
+        <note>File: classes/CartRule.php [Line: 938]</note>
       </trans-unit>
       <trans-unit id="ed56a97de28eeeda0a69ab1b81076ff9">
         <source>The gift product is out of stock.</source>
         <target>The gift product is out of stock.</target>
-        <note>File: classes/CartRule.php [Line: 957]</note>
+        <note>File: classes/CartRule.php [Line: 958]</note>
       </trans-unit>
       <trans-unit id="2ef90fa1b9369f1ad3ca66852ca464a2">
         <source>The invoice was not found.</source>
@@ -250,7 +250,7 @@
       <trans-unit id="a5e06c56adb314048d97a666db5c1d5a">
         <source>The minimum amount to benefit from this promo code is %s.</source>
         <target>The minimum amount to benefit from this promo code is %s.</target>
-        <note>File: classes/CartRule.php [Line: 1008]</note>
+        <note>File: classes/CartRule.php [Line: 1009]</note>
       </trans-unit>
       <trans-unit id="feb34b89eb5bf8066025f508b9b86ab2">
         <source>The minimum purchase order quantity for the product %product% is %quantity%.</source>
@@ -285,12 +285,12 @@
       <trans-unit id="2d30f823fe8f59bbcbec1fec853e4549">
         <source>The product deadline is in the past.</source>
         <target>The product deadline is in the past.</target>
-        <note>File: controllers/front/GetFileController.php [Line: 329]</note>
+        <note>File: controllers/front/GetFileController.php [Line: 328]</note>
       </trans-unit>
       <trans-unit id="d5304279c07642327b2909efd15ff539">
         <source>The product expiration date has passed, preventing you from download this product.</source>
         <target>The product expiration date has passed, preventing you from download this product.</target>
-        <note>File: controllers/front/GetFileController.php [Line: 330]</note>
+        <note>File: controllers/front/GetFileController.php [Line: 329]</note>
       </trans-unit>
       <trans-unit id="417d63b1effb110e438d4b4b9f0fbd95">
         <source>The voucher code is invalid.</source>
@@ -305,7 +305,7 @@
       <trans-unit id="a923575984949608ce04c4984806ec2a">
         <source>There are not enough products in stock</source>
         <target>There are not enough products in stock</target>
-        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1482]</note>
+        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1463]</note>
       </trans-unit>
       <trans-unit id="5f377de6cd38d0577c9628eeaecb3d0f">
         <source>There seems to be an issue with your account, please contact support</source>
@@ -315,22 +315,22 @@
       <trans-unit id="914aabd65a536be202b28dc1ac5dd1af">
         <source>This cart has expired.</source>
         <target>This cart has expired.</target>
-        <note>File: classes/controller/FrontController.php [Line: 1366]</note>
+        <note>File: classes/controller/FrontController.php [Line: 1410]</note>
       </trans-unit>
       <trans-unit id="1e65dae319656efa0e4d3f49be9fdfda">
         <source>This cart was already used in an order and has expired.</source>
         <target>This cart was already used in an order and has expired.</target>
-        <note>File: classes/controller/FrontController.php [Line: 1373]</note>
+        <note>File: classes/controller/FrontController.php [Line: 1417]</note>
       </trans-unit>
       <trans-unit id="79658ac80c7883992c8a1963edf9a15b">
         <source>This category is no longer available.</source>
         <target>This category is no longer available.</target>
-        <note>File: controllers/front/listing/CategoryController.php [Line: 125]</note>
+        <note>File: controllers/front/listing/CategoryController.php [Line: 129]</note>
       </trans-unit>
       <trans-unit id="c9615dc36879116ef8c5f1ab08543191">
         <source>This file no longer exists.</source>
         <target>This file no longer exists.</target>
-        <note>File: controllers/front/GetFileController.php [Line: 327]</note>
+        <note>File: controllers/front/GetFileController.php [Line: 326]</note>
       </trans-unit>
       <trans-unit id="a3c5d3c6953c588760d90657e4f0b790">
         <source>This order cannot be returned</source>
@@ -345,22 +345,22 @@
       <trans-unit id="1347119d36ae31564a89763f21476c1a">
         <source>This product does not exist in our store.</source>
         <target>This product does not exist in our store.</target>
-        <note>File: controllers/front/GetFileController.php [Line: 325]</note>
+        <note>File: controllers/front/GetFileController.php [Line: 324]</note>
       </trans-unit>
       <trans-unit id="38d5595927b80b331239ef904341b07c">
         <source>This product has been deleted.</source>
         <target>This product has been deleted.</target>
-        <note>File: controllers/front/GetFileController.php [Line: 326]</note>
+        <note>File: controllers/front/GetFileController.php [Line: 325]</note>
       </trans-unit>
       <trans-unit id="b1046eaca37cbbd3b53d17c33299bfab">
         <source>This product has been refunded.</source>
         <target>This product has been refunded.</target>
-        <note>File: controllers/front/GetFileController.php [Line: 328]</note>
+        <note>File: controllers/front/GetFileController.php [Line: 327]</note>
       </trans-unit>
       <trans-unit id="80d889c08e270f0016d61b963e13fec1">
         <source>This product is no longer available for sale.</source>
         <target>This product is no longer available for sale.</target>
-        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1403]</note>
+        <note>File: src/Adapter/Presenter/Product/ProductLazyArray.php [Line: 1384]</note>
       </trans-unit>
       <trans-unit id="91e6cde963af2000218553722fc7a093">
         <source>This product is no longer available.</source>
@@ -375,7 +375,7 @@
       <trans-unit id="8232b04735bff65500e6fcc378ba1f4a">
         <source>This voucher has already been used</source>
         <target>This voucher has already been used</target>
-        <note>File: classes/CartRule.php [Line: 795]</note>
+        <note>File: classes/PaymentModule.php [Line: 400]</note>
       </trans-unit>
       <trans-unit id="098eb45965b4097a844451b00737e89b">
         <source>This voucher has expired</source>
@@ -385,7 +385,7 @@
       <trans-unit id="d0f1560c5d1b13b1e64fa87a301dd83b">
         <source>This voucher is already in your cart</source>
         <target>This voucher is already in your cart</target>
-        <note>File: classes/CartRule.php [Line: 1030]</note>
+        <note>File: classes/CartRule.php [Line: 1031]</note>
       </trans-unit>
       <trans-unit id="5a6448a8d8e77fa43df91db2eea79fb1">
         <source>This voucher is disabled</source>
@@ -395,7 +395,7 @@
       <trans-unit id="4837d38bc896f38c39d6f7024e466967">
         <source>This voucher is not combinable with an other voucher already in your cart: %s</source>
         <target>This voucher is not combinable with an other voucher already in your cart: %s</target>
-        <note>File: classes/CartRule.php [Line: 1050]</note>
+        <note>File: classes/CartRule.php [Line: 1051]</note>
       </trans-unit>
       <trans-unit id="b38f15cfb6f5640c4ff55cd72c7575f6">
         <source>This voucher is not valid yet</source>
@@ -410,7 +410,7 @@
       <trans-unit id="ed939db0f58724536e02ee865759f6aa">
         <source>Unknown type of product restriction</source>
         <target>Unknown type of product restriction</target>
-        <note>File: classes/CartRule.php [Line: 1398]</note>
+        <note>File: classes/CartRule.php [Line: 1399]</note>
       </trans-unit>
       <trans-unit id="909179695703d6a048fab0bcc9af4758">
         <source>We cannot regenerate your password with the data you've submitted</source>
@@ -445,7 +445,7 @@
       <trans-unit id="8fe66c3c46ecf419981de3f251abc7e3">
         <source>You cannot have a customizable gift.</source>
         <target>You cannot have a customizable gift.</target>
-        <note>File: classes/CartRule.php [Line: 945]</note>
+        <note>File: classes/CartRule.php [Line: 946]</note>
       </trans-unit>
       <trans-unit id="194496a52d41fba1c9e6140c4eb34f83">
         <source>You cannot regenerate the password for this account.</source>
@@ -455,7 +455,7 @@
       <trans-unit id="097d067ff8635d1496467ce7dd236c07">
         <source>You cannot use this voucher</source>
         <target>You cannot use this voucher</target>
-        <note>File: classes/CartRule.php [Line: 974]</note>
+        <note>File: classes/CartRule.php [Line: 975]</note>
       </trans-unit>
       <trans-unit id="6da9714ab9db11108de5b4a82bf7f59e">
         <source>You cannot use this voucher anymore (usage limit reached)</source>
@@ -465,12 +465,12 @@
       <trans-unit id="1a0c8c4e381164295f1e06d777411d11">
         <source>You cannot use this voucher because it has manually been removed.</source>
         <target>You cannot use this voucher because it has manually been removed.</target>
-        <note>File: classes/CartRule.php [Line: 1073]</note>
+        <note>File: classes/CartRule.php [Line: 1074]</note>
       </trans-unit>
       <trans-unit id="f6b43936fe8476614100c342b9c4750d">
         <source>You cannot use this voucher in an empty cart</source>
         <target>You cannot use this voucher in an empty cart</target>
-        <note>File: classes/CartRule.php [Line: 1142]</note>
+        <note>File: classes/CartRule.php [Line: 1143]</note>
       </trans-unit>
       <trans-unit id="fd6034a1544218709264bfa5c70ffb69">
         <source>You cannot use this voucher in your country of delivery</source>
@@ -485,7 +485,7 @@
       <trans-unit id="f9330b1b2afa3c4dbc8e31e14a0b150a">
         <source>You cannot use this voucher with these products</source>
         <target>You cannot use this voucher with these products</target>
-        <note>File: classes/CartRule.php [Line: 1410]</note>
+        <note>File: classes/CartRule.php [Line: 1411]</note>
       </trans-unit>
       <trans-unit id="1a7bdc2c01aaa7757d475e204f2bc6f9">
         <source>You cannot use this voucher with this carrier</source>
@@ -495,7 +495,7 @@
       <trans-unit id="ba2bfa3216ea97ec1e454239610d089a">
         <source>You do not have access to this category.</source>
         <target>You do not have access to this category.</target>
-        <note>File: controllers/front/listing/CategoryController.php [Line: 140]</note>
+        <note>File: controllers/front/listing/CategoryController.php [Line: 144]</note>
       </trans-unit>
       <trans-unit id="a5df8bfce318a15ea55f18082b9b56c0">
         <source>You do not have access to this product.</source>
@@ -515,7 +515,7 @@
       <trans-unit id="98bc3b9df6852d17661209b9c969128b">
         <source>You have reached the maximum number of downloads allowed.</source>
         <target>You have reached the maximum number of downloads allowed.</target>
-        <note>File: controllers/front/GetFileController.php [Line: 332]</note>
+        <note>File: controllers/front/GetFileController.php [Line: 331]</note>
       </trans-unit>
       <trans-unit id="8b84452c494aa9106d26b20c9df0e431">
         <source>You must add %quantity% minimum quantity</source>

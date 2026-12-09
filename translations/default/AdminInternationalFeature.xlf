@@ -75,7 +75,7 @@
       <trans-unit id="7ec515dc1920404871d8180791d589f2">
         <source>Add a new tax rule</source>
         <target>Add a new tax rule</target>
-        <note>File: controllers/admin/AdminTaxRulesGroupController.php [Line: 210]</note>
+        <note>File: controllers/admin/AdminTaxRulesGroupController.php [Line: 217]</note>
       </trans-unit>
       <trans-unit id="359593261d0dfc13c5ed46497dfdcc04">
         <source>Add a tax rule</source>
@@ -90,7 +90,7 @@
       <trans-unit id="21e6a1298ab4cd040464d67a19d0f957">
         <source>Add new country</source>
         <target>Add new country</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 324]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 332]</note>
       </trans-unit>
       <trans-unit id="076b68505282c6c0654708db343d6673">
         <source>Add new currency</source>
@@ -105,7 +105,7 @@
       <trans-unit id="71777469a202cba33a8985f7d5bf1d97">
         <source>Add new state</source>
         <target>Add new state</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/StateController.php [Line: 413]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/StateController.php [Line: 414]</note>
       </trans-unit>
       <trans-unit id="7c545d3243860a144f6d3410fadd3c08">
         <source>Add new tax</source>
@@ -160,17 +160,17 @@
       <trans-unit id="58263e5359cbdfced64abff365f60dd3">
         <source>An error occurred when updating the status for one or several countries.</source>
         <target>An error occurred when updating the status for one or several countries.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 342]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 350]</note>
       </trans-unit>
       <trans-unit id="816ee63c5ebc7553dc2f85b3f86aab6c">
         <source>An error occurred when updating the zone for one or several countries.</source>
         <target>An error occurred when updating the zone for one or several countries.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 347]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 355]</note>
       </trans-unit>
       <trans-unit id="58862ec561d9fe0335ffe6ca0b389963">
         <source>An error occurred while deleting one or several countries.</source>
         <target>An error occurred while deleting one or several countries.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 352]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 360]</note>
       </trans-unit>
       <trans-unit id="295f305c2f0a555ffa8d0898fa133dc7">
         <source>Are you sure you want to delete this tax rule?</source>
@@ -250,7 +250,7 @@
       <trans-unit id="e1686cbdbfefdc838c58469866922b6c">
         <source>Close all fieldsets</source>
         <target>Close all fieldsets</target>
-        <note>File: controllers/admin/AdminTranslationsController.php [Line: 1573]</note>
+        <note>File: controllers/admin/AdminTranslationsController.php [Line: 1577]</note>
       </trans-unit>
       <trans-unit id="e7b3c0acb7168c7969b03e8aebc67ce7">
         <source>Combine</source>
@@ -295,12 +295,12 @@
       <trans-unit id="1d40db0964731f29566d9f3a01f11234">
         <source>Country cannot be deleted.</source>
         <target>Country cannot be deleted.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 395]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 403]</note>
       </trans-unit>
       <trans-unit id="6fed2860ce9dd89dd6b6411a99430015">
         <source>Country contains invalid field values.</source>
         <target>Country contains invalid field values.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 385]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 393]</note>
       </trans-unit>
       <trans-unit id="a86844187775f3d99ab7bad450a61d78">
         <source>Country identifier</source>
@@ -440,7 +440,7 @@
       <trans-unit id="b040fe53badd6b3784735f3d102df0bd">
         <source>Edit HTML version</source>
         <target>Edit HTML version</target>
-        <note>File: controllers/admin/AdminTranslationsController.php [Line: 2264]</note>
+        <note>File: controllers/admin/AdminTranslationsController.php [Line: 2268]</note>
       </trans-unit>
       <trans-unit id="f7b45c7bf4ddee5d2270a74866d3fb52">
         <source>Edit symbol / format</source>
@@ -470,7 +470,7 @@
       <trans-unit id="80ab38b942fb2da88ca496f8bbe237f7">
         <source>Email subject</source>
         <target>Email subject</target>
-        <note>File: controllers/admin/AdminTranslationsController.php [Line: 2240]</note>
+        <note>File: controllers/admin/AdminTranslationsController.php [Line: 2244]</note>
       </trans-unit>
       <trans-unit id="6df6a1378a5ddcdef978aadf494cef5d">
         <source>Email translations</source>
@@ -500,7 +500,7 @@
       <trans-unit id="6e4fd86b4ea240672daa3c2fe1118fe0">
         <source>Expand all fieldsets</source>
         <target>Expand all fieldsets</target>
-        <note>File: controllers/admin/AdminTranslationsController.php [Line: 1570]</note>
+        <note>File: controllers/admin/AdminTranslationsController.php [Line: 1574]</note>
       </trans-unit>
       <trans-unit id="6700e23ddf33bd4421249c9ef94d6295">
         <source>Export a language</source>
@@ -515,17 +515,17 @@
       <trans-unit id="592eea5fa2eb6016d8421ce2b4a02b77">
         <source>Failed to update country status.</source>
         <target>Failed to update country status.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 380]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 388]</note>
       </trans-unit>
       <trans-unit id="bfeab9aac025ec2f22fe88a524f738bc">
         <source>Failed to update country.</source>
         <target>Failed to update country.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 369]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 377]</note>
       </trans-unit>
       <trans-unit id="3844dd0af7316e6af6bc69aa2c406b60">
         <source>Failed to update country. An unexpected error occurred.</source>
         <target>Failed to update country. An unexpected error occurred.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 374]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 382]</note>
       </trans-unit>
       <trans-unit id="c5836008c1649301e29351a55db8f65c">
         <source>Flag</source>
@@ -660,7 +660,7 @@
       <trans-unit id="c1aaec25c6e16ac8f28fdc652f1986ec">
         <source>Main Country</source>
         <target>Main Country</target>
-        <note>File: src/Adapter/Kpi/MainCountryKpi.php [Line: 61]</note>
+        <note>File: src/Adapter/Kpi/MainCountryKpi.php [Line: 68]</note>
       </trans-unit>
       <trans-unit id="2303c057afcbe798a5d9811d36e88050">
         <source>Modify translations</source>
@@ -680,7 +680,7 @@
       <trans-unit id="af4a7a1f7975e2f67b0dbefb21a2a94d">
         <source>New tax rule</source>
         <target>New tax rule</target>
-        <note>File: controllers/admin/AdminTaxRulesGroupController.php [Line: 228]</note>
+        <note>File: controllers/admin/AdminTaxRulesGroupController.php [Line: 235]</note>
       </trans-unit>
       <trans-unit id="09cc3525ccfd408b092f9e01445c1034">
         <source>No fields match your search.</source>
@@ -885,7 +885,7 @@
       <trans-unit id="4442216adca4f675cc2498139bae625d">
         <source>Tax rules</source>
         <target>Tax rules</target>
-        <note>File: controllers/admin/AdminTaxRulesGroupController.php [Line: 157]</note>
+        <note>File: controllers/admin/AdminTaxRulesGroupController.php [Line: 164]</note>
       </trans-unit>
       <trans-unit id="05f05f48915ab32c322f3f99c47640fc">
         <source>Template name</source>
@@ -920,7 +920,7 @@
       <trans-unit id="5f84bb6ac28a101588f1b2876198f811">
         <source>This country does not exist.</source>
         <target>This country does not exist.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 363]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 371]</note>
       </trans-unit>
       <trans-unit id="14e4d5e97b5a2c7780c4f23b7612a67b">
         <source>This tax only</source>
@@ -1000,12 +1000,12 @@
       <trans-unit id="673a349a39148b988e9aabf651d31a96">
         <source>View HTML version</source>
         <target>View HTML version</target>
-        <note>File: controllers/admin/AdminTranslationsController.php [Line: 2263]</note>
+        <note>File: controllers/admin/AdminTranslationsController.php [Line: 2267]</note>
       </trans-unit>
       <trans-unit id="5f986174fa9cf6c0ddd927e11b68254a">
         <source>View/Edit TXT version</source>
         <target>View/Edit TXT version</target>
-        <note>File: controllers/admin/AdminTranslationsController.php [Line: 2265]</note>
+        <note>File: controllers/admin/AdminTranslationsController.php [Line: 2269]</note>
       </trans-unit>
       <trans-unit id="3850c8049741085bef77450dc5f0dc9a">
         <source>Visitors can see your catalog but cannot place an order.</source>
@@ -1050,7 +1050,7 @@
       <trans-unit id="0d62505403d96a8d1925feae972eea16">
         <source>Zip/Postal code range</source>
         <target>Zip/Postal code range</target>
-        <note>File: controllers/admin/AdminTaxRulesGroupController.php [Line: 269]</note>
+        <note>File: controllers/admin/AdminTaxRulesGroupController.php [Line: 276]</note>
       </trans-unit>
       <trans-unit id="b3ff996fe5c77610359114835baf9b38">
         <source>Zone</source>

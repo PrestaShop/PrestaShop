@@ -410,7 +410,7 @@
       <trans-unit id="805770b4d5275340eea669259671e8ed">
         <source>Display email address</source>
         <target>Display email address</target>
-        <note>File: modules/ps_contactinfo/ps_contactinfo.php [Line: 149]</note>
+        <note>File: modules/ps_contactinfo/ps_contactinfo.php [Line: 147]</note>
       </trans-unit>
       <trans-unit id="f92965e2c8a7afb3c1b9a5c09a263636">
         <source>Done</source>
@@ -445,7 +445,7 @@
       <trans-unit id="ed75712b0eb1913c28a3872731ffd48d">
         <source>Duplicate</source>
         <target>Duplicate</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 97]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 98]</note>
       </trans-unit>
       <trans-unit id="a321af8d01df4e048d991f25883fa7a4">
         <source>Duplicate all stores</source>
@@ -460,7 +460,7 @@
       <trans-unit id="8fd2671b48c70424d8a77bb26515c8af">
         <source>Duplicate for current store</source>
         <target>Duplicate for current store</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 99]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 100]</note>
       </trans-unit>
       <trans-unit id="748010ad83c088b58e6bd2a34b6acb40">
         <source>Duplicate group</source>
@@ -535,7 +535,7 @@
       <trans-unit id="7f77e3d7178f0b1979d13c101a456450">
         <source>Enable debug mode</source>
         <target>Enable debug mode</target>
-        <note>File: src/PrestaShopBundle/Resources/views/Admin/Error/error403.html.twig [Line: 45]</note>
+        <note>File: src/PrestaShopBundle/Resources/views/Admin/Error/error.html.twig [Line: 45]</note>
       </trans-unit>
       <trans-unit id="6fea30723d77ed0ce44ab2a93ed64590">
         <source>Enable for group</source>
@@ -655,7 +655,7 @@
       <trans-unit id="49274687586eb8d893f65eac34a95fef">
         <source>Learn more about debug mode</source>
         <target>Learn more about debug mode</target>
-        <note>File: src/PrestaShopBundle/Resources/views/Admin/Error/error403.html.twig [Line: 55]</note>
+        <note>File: src/PrestaShopBundle/Resources/views/Admin/Error/error.html.twig [Line: 55]</note>
       </trans-unit>
       <trans-unit id="4ee29ca12c7d126654bd0e5275de6135">
         <source>List</source>
@@ -714,7 +714,7 @@
       <trans-unit id="31fde7b05ac8952dacf4af8a704074ec">
         <source>Preview</source>
         <target>Preview</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 162]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 165]</note>
       </trans-unit>
       <trans-unit id="d5cce4256994565db2817227a42a6bd9">
         <source>Previous (arrow left)</source>

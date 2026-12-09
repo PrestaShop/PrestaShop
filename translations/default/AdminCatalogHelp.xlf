@@ -283,7 +283,7 @@
       <trans-unit id="82e3cb7a4be4e299701a182197dc9410">
         <source>Save the product and stay on the current page: ALT+SHIFT+S</source>
         <target>Save the product and stay on the current page: ALT+SHIFT+S</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 193]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 196]</note>
       </trans-unit>
       <trans-unit id="c5abe76b24973299661ce389d1a092e1">
         <source>Search categories</source>
