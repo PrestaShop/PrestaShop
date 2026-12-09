@@ -1068,6 +1068,8 @@ class CQRSApiSerializerTest extends KernelTestCase
                 'shopIds' => [
                     1,
                 ],
+                'categoryReductions' => [],
+                'authorizedModuleIds' => [],
             ],
         ];
 
@@ -1086,6 +1088,8 @@ class CQRSApiSerializerTest extends KernelTestCase
                 'shopIds' => [
                     1,
                 ],
+                'categoryReductions' => [],
+                'authorizedModuleIds' => [],
             ],
             [
                 '[reduction]' => '[reductionPercent]',
