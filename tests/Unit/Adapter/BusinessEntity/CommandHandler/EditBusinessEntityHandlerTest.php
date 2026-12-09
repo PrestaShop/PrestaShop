@@ -11,6 +11,7 @@ namespace Tests\Unit\Adapter\BusinessEntity\CommandHandler;
 use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\ORM\Exception\ORMException;
 use PHPUnit\Framework\TestCase;
+use PrestaShop\PrestaShop\Adapter\BusinessEntity\BusinessEntityAuditTrail;
 use PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler\EditBusinessEntityHandler;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityCommand;
@@ -393,7 +394,7 @@ class EditBusinessEntityHandlerTest extends TestCase
         return new EditBusinessEntityHandler(
             $repository,
             $shopContext ?? $this->getMockShopContext(),
-            $logger ?? $this->createMock(LoggerInterface::class),
+            new BusinessEntityAuditTrail($logger ?? $this->createMock(LoggerInterface::class)),
         );
     }
 

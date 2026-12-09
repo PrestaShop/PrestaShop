@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler;
 
 use DateTime;
+use PrestaShop\PrestaShop\Adapter\BusinessEntity\BusinessEntityAuditTrail;
 use PrestaShop\PrestaShop\Adapter\BusinessEntity\Identifier\BusinessEntityIdentifierUpdater;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\SetBusinessEntityIdentifiersCommand;
@@ -18,8 +19,6 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessIdentifie
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotUpdateBusinessEntityException;
 use PrestaShop\PrestaShop\Core\Shop\ShopListResolverInterface;
 use PrestaShopBundle\Entity\Repository\BusinessEntityRepository;
-use Psr\Log\LoggerInterface;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Throwable;
 
 #[AsCommandHandler]
@@ -29,8 +28,7 @@ final class SetBusinessEntityIdentifiersHandler implements SetBusinessEntityIden
         private readonly BusinessEntityRepository $businessEntityRepository,
         private readonly BusinessEntityIdentifierUpdater $identifierUpdater,
         private readonly ShopListResolverInterface $shopListResolver,
-        #[Autowire(service: 'prestashop.adapter.legacy.logger')]
-        private readonly LoggerInterface $logger,
+        private readonly BusinessEntityAuditTrail $auditTrail,
     ) {
     }
 
@@ -66,28 +64,6 @@ final class SetBusinessEntityIdentifiersHandler implements SetBusinessEntityIden
             throw new CannotUpdateBusinessEntityException('Could not update business entity', 0, $e);
         }
 
-        $this->writeAuditTrail($businessEntityId, $storedValues, $submittedValues);
-    }
-
-    /**
-     * @param array<int, string> $storedValues
-     * @param array<int, string> $submittedValues
-     */
-    private function writeAuditTrail(int $businessEntityId, array $storedValues, array $submittedValues): void
-    {
-        try {
-            $this->logger->info(
-                'Business entity updated successfully ' . json_encode(
-                    ['identifiers' => ['old' => $storedValues, 'new' => $submittedValues]],
-                    JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE | JSON_UNESCAPED_UNICODE
-                ),
-                [
-                    'object_type' => 'BusinessEntity',
-                    'object_id' => $businessEntityId,
-                    'allow_duplicate' => true,
-                ]
-            );
-        } catch (Throwable) {
-        }
+        $this->auditTrail->logUpdate($businessEntityId, ['identifiers' => ['old' => $storedValues, 'new' => $submittedValues]]);
     }
 }

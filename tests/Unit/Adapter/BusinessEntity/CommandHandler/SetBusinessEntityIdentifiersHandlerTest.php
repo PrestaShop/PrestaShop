@@ -11,6 +11,7 @@ namespace Tests\Unit\Adapter\BusinessEntity\CommandHandler;
 use DateTime;
 use Doctrine\DBAL\Exception as DBALException;
 use PHPUnit\Framework\TestCase;
+use PrestaShop\PrestaShop\Adapter\BusinessEntity\BusinessEntityAuditTrail;
 use PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler\SetBusinessEntityIdentifiersHandler;
 use PrestaShop\PrestaShop\Adapter\BusinessEntity\Identifier\BusinessEntityIdentifierUpdater;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\SetBusinessEntityIdentifiersCommand;
@@ -135,7 +136,7 @@ class SetBusinessEntityIdentifiersHandlerTest extends TestCase
             $repository,
             $this->buildIdentifierUpdater(),
             $shopListResolver,
-            $this->createMock(LoggerInterface::class)
+            new BusinessEntityAuditTrail($this->createMock(LoggerInterface::class))
         );
         $handler->handle(new SetBusinessEntityIdentifiersCommand(
             self::BUSINESS_ENTITY_ID,
@@ -202,7 +203,7 @@ class SetBusinessEntityIdentifiersHandlerTest extends TestCase
             $repository,
             $this->buildIdentifierUpdater(),
             $shopListResolver,
-            $logger ?? $this->createMock(LoggerInterface::class)
+            new BusinessEntityAuditTrail($logger ?? $this->createMock(LoggerInterface::class))
         );
     }
 

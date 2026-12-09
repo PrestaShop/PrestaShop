@@ -1,0 +1,50 @@
+{#
+ # For the full copyright and license information, please view the
+ # docs/licenses/LICENSE.txt file that was distributed with this source code.
+ #}
+
+{%- block business_entity_addresses_row -%}
+  <div class="card">
+    <h3 class="card-header d-flex justify-content-between">
+      <span>
+        <i class="material-icons">place</i>
+        {{ label }}
+      </span>
+      {{- form_widget(form.add_address) -}}
+    </h3>
+    <div class="card-body">
+      <div class="form-wrapper">
+        {{- form_errors(form) -}}
+        {{- form_widget(form) -}}
+      </div>
+    </div>
+  </div>
+{%- endblock business_entity_addresses_row -%}
+
+{%- block business_entity_address_collection_widget -%}
+  {%- set attr = attr|merge({'data-prototype': form_row(prototype, {position: prototype.vars.name}), 'data-index': next_index}) -%}
+  <ul {{ block('widget_container_attributes') }}>
+    {%- for address in form -%}
+      <li>{{ form_row(address, {position: loop.index}) }}</li>
+    {%- endfor -%}
+    {%- for mirroredAddress in mirrored_addresses ?? [] -%}
+      <li class="js-business-entity-mirrored-address" data-address-id="{{ mirroredAddress.addressId }}">
+        {{- include('@PrestaShop/Admin/Sell/BusinessEntity/Blocks/address_card.html.twig', {
+          index: 'both-' ~ mirroredAddress.addressId,
+          position: form|length + loop.index,
+          address: null,
+          linkedAddress: mirroredAddress,
+        }) -}}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endblock business_entity_address_collection_widget -%}
+
+{%- block business_entity_address_row -%}
+  {{- include('@PrestaShop/Admin/Sell/BusinessEntity/Blocks/address_card.html.twig', {
+    index: name,
+    position: position,
+    address: form,
+    linkedAddress: linked_address ?? null,
+  }) -}}
+{%- endblock business_entity_address_row -%}

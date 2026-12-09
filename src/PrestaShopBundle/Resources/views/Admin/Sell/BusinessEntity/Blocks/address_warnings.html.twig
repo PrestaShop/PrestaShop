@@ -1,0 +1,16 @@
+{#
+ # For the full copyright and license information, please view the
+ # docs/licenses/LICENSE.txt file that was distributed with this source code.
+ #}
+
+{% if businessEntity.missingInvoiceAddress %}
+  <div class="alert alert-warning" role="alert">
+    <p class="alert-text">{{ 'No invoice address defined for this Business Entity.'|trans({}, 'Admin.Orderscustomers.Notification') }}</p>
+  </div>
+{% endif %}
+
+{% if businessEntity.missingDefaultDeliveryAddress and not (defaultDeliveryAddressPreselected is defined and defaultDeliveryAddressPreselected) %}
+  <div class="alert alert-warning" role="alert">
+    <p class="alert-text">{{ 'Delivery is authorized but no default delivery address is set.'|trans({}, 'Admin.Orderscustomers.Notification') }}</p>
+  </div>
+{% endif %}

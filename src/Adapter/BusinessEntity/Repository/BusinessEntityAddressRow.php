@@ -10,10 +10,6 @@ namespace PrestaShop\PrestaShop\Adapter\BusinessEntity\Repository;
 
 use PrestaShopBundle\Entity\Enum\AddressTypeEnum;
 
-/**
- * A business entity to address link, with the alias resolved from the address table.
- * Typed counterpart of what BusinessEntityAddressRepository::getAddresses() selects.
- */
 class BusinessEntityAddressRow
 {
     public function __construct(
@@ -21,6 +17,7 @@ class BusinessEntityAddressRow
         private readonly string $alias,
         private readonly AddressTypeEnum $addressType,
         private readonly bool $isDefault,
+        private readonly int $countryId,
     ) {
     }
 
@@ -42,5 +39,10 @@ class BusinessEntityAddressRow
     public function isDefault(): bool
     {
         return $this->isDefault;
+    }
+
+    public function getCountryId(): int
+    {
+        return $this->countryId;
     }
 }

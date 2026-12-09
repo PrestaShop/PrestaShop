@@ -12,7 +12,6 @@ use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\AddBusinessEntityCommand;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityId;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Command\AddCustomerCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId;
@@ -389,7 +388,7 @@ class CustomerB2bControllerTest extends SymfonyIntegrationTestCase
             self::SHOP_ID,
             self::BUSINESS_ENTITY_GROUP_ID,
             true,
-            [new BusinessEntityBillingAddress('Billing', '123 Street', null, 'Paris', '75001', self::COUNTRY_ID, true, null)],
+            [['alias' => 'Billing', 'address1' => '123 Street', 'city' => 'Paris', 'postcode' => '75001', 'countryId' => self::COUNTRY_ID, 'default' => true]],
             [],
             [['businessIdentifierId' => self::getVatNumberIdentifierId(), 'value' => 'FR12345678901']],
         ));

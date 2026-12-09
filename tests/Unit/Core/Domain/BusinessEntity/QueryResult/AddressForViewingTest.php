@@ -22,6 +22,7 @@ class AddressForViewingTest extends TestCase
             "Tan Emporium SAS\n1 Place des Ternes\n75017 Paris\nFrance",
             AddressTypeEnum::BOTH,
             true,
+            8,
         );
 
         $this->assertSame(12, $address->getAddressId());
@@ -29,6 +30,7 @@ class AddressForViewingTest extends TestCase
         $this->assertSame("Tan Emporium SAS\n1 Place des Ternes\n75017 Paris\nFrance", $address->getFormattedAddress());
         $this->assertSame(AddressTypeEnum::BOTH, $address->getAddressType());
         $this->assertTrue($address->isDefault());
+        $this->assertSame(8, $address->getCountryId());
     }
 
     public function testItKeepsTheFormattedAddressLineBreaksForRendering(): void
@@ -39,6 +41,7 @@ class AddressForViewingTest extends TestCase
             "123 Main St\nNew York, New York 10001\nUnited States",
             AddressTypeEnum::INVOICE,
             false,
+            21,
         );
 
         $this->assertSame(

@@ -8,17 +8,26 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject;
 
+use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CountryConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Country\ValueObject\CountryId;
+use PrestaShop\PrestaShop\Core\Domain\State\Exception\StateConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\State\ValueObject\NoStateId;
 use PrestaShop\PrestaShop\Core\Domain\State\ValueObject\StateId;
 use PrestaShop\PrestaShop\Core\Domain\State\ValueObject\StateIdInterface;
 
+/**
+ * @phpstan-type NewAddressData array{alias: string, address1: string, address2?: ?string, city: string, postcode: string, countryId: int, default: bool, stateId?: ?int, phone?: ?string, phoneMobile?: ?string, dni?: ?string}
+ */
 abstract class AbstractBusinessEntityAddress
 {
     private readonly CountryId $countryId;
     private readonly StateIdInterface $stateId;
 
-    public function __construct(
+    /**
+     * @throws CountryConstraintException
+     * @throws StateConstraintException
+     */
+    final public function __construct(
         private readonly string $alias,
         private readonly string $address1,
         private readonly ?string $address2,
@@ -29,9 +38,33 @@ abstract class AbstractBusinessEntityAddress
         ?int $stateId,
         private readonly ?string $phone = null,
         private readonly ?string $phoneMobile = null,
+        private readonly ?string $dni = null,
     ) {
         $this->countryId = new CountryId($countryId);
         $this->stateId = $stateId !== null ? new StateId($stateId) : new NoStateId();
+    }
+
+    /**
+     * @param NewAddressData $address
+     *
+     * @throws CountryConstraintException
+     * @throws StateConstraintException
+     */
+    public static function fromArray(array $address): static
+    {
+        return new static(
+            $address['alias'],
+            $address['address1'],
+            $address['address2'] ?? null,
+            $address['city'],
+            $address['postcode'],
+            $address['countryId'],
+            $address['default'],
+            $address['stateId'] ?? null,
+            $address['phone'] ?? null,
+            $address['phoneMobile'] ?? null,
+            $address['dni'] ?? null,
+        );
     }
 
     public function getCountryId(): CountryId
@@ -77,6 +110,11 @@ abstract class AbstractBusinessEntityAddress
     public function getPhoneMobile(): ?string
     {
         return $this->phoneMobile;
+    }
+
+    public function getDni(): ?string
+    {
+        return $this->dni;
     }
 
     public function isDefault(): bool
