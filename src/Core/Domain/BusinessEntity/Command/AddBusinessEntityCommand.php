@@ -14,7 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIde
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\AbstractBusinessEntityAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierCollection;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityShippingAddress;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 
@@ -30,7 +29,7 @@ class AddBusinessEntityCommand
     /**
      * @param array<BusinessEntityBillingAddress> $billingAddresses
      * @param array<BusinessEntityShippingAddress> $shippingAddresses
-     * @param array<BusinessEntityIdentifierData> $identifiers
+     * @param array<array{businessIdentifierId: int, value: string}> $identifiers
      *
      * @throws BusinessEntityBillingAddressConstraintException
      * @throws BusinessEntityIdentifierConstraintException

@@ -447,22 +447,18 @@ Feature: Manage business entities
       | label      | value         |
       | VAT number | FR55555555555 |
     And I add the business entity
-    When I look for the following business identifiers in country 8:
+    Then the following business identifiers should already be used in country 8 by the business entity "Duplicate Holder":
       | label      | value         |
       | VAT number | FR55555555555 |
-    Then they should already be used by the business entity "Duplicate Holder"
-    When I look for the following business identifiers in country 3:
+    And the following business identifiers should not be used in country 3 by any other business entity:
       | label      | value         |
       | VAT number | FR55555555555 |
-    Then they should not be used by any other business entity
-    When I look for the following business identifiers in country 8:
+    And the following business identifiers should not be used in country 8 by any other business entity:
       | label | value         |
       | SIRET | FR55555555555 |
-    Then they should not be used by any other business entity
-    When I check the following business identifiers of "Duplicate Holder" against country 8:
+    And the following business identifiers of "Duplicate Holder" should not be used in country 8 by any other business entity:
       | label      | value         |
       | VAT number | FR55555555555 |
-    Then they should not be used by any other business entity
 
   Scenario: An identifier the edited business entity already carries is not reported again
     Given there is a business entity with the following details:
@@ -492,11 +488,10 @@ Feature: Manage business entities
       | SIRET      | 77777777700077 |
       | DUNS       | 66666666600066 |
     And I add the business entity
-    When I check the following business identifiers of "Second Holder" against country 8:
+    Then the following business identifiers of "Second Holder" should already be used in country 8 by the business entity "First Holder":
       | label      | value          |
       | VAT number | FR66666666666  |
       | SIRET      | 66666666600066 |
-    Then they should already be used by the business entity "First Holder"
 
   Scenario: Without a country, the default billing country of the edited business entity is used
     Given there is a business entity with the following details:
@@ -530,14 +525,12 @@ Feature: Manage business entities
       | Old billing | 3 Main St   | Paris  | 75001    | 8          | 0          |
       | Billing     | 4 Main St   | Berlin | 10115    | 1          | 1          |
     And I add the business entity
-    When I check the following business identifiers of "French Editor" without country:
+    Then the following business identifiers of "French Editor" should already be used without country by the business entity "French Holder":
       | label      | value         |
       | VAT number | FR77777777777 |
-    Then they should already be used by the business entity "French Holder"
-    When I check the following business identifiers of "Moved Editor" without country:
+    And the following business identifiers of "Moved Editor" should not be used without country by any other business entity:
       | label      | value         |
       | VAT number | FR77777777777 |
-    Then they should not be used by any other business entity
 
   Scenario: Without a country, a deleted billing address does not give the billing country
     Given there is a business entity with the following details:
@@ -563,10 +556,9 @@ Feature: Manage business entities
       | Billing     | 3 Main St | Berlin | 10115    | 1          | 0          |
     And I add the business entity
     When the address with alias "Old billing" for business entity "Relocated Editor" is soft deleted
-    And I check the following business identifiers of "Relocated Editor" without country:
+    Then the following business identifiers of "Relocated Editor" should not be used without country by any other business entity:
       | label      | value         |
       | VAT number | FR20202020202 |
-    Then they should not be used by any other business entity
 
   Scenario: A deleted business entity is not reported as using a business identifier
     Given there is a business entity with the following details:
@@ -582,10 +574,9 @@ Feature: Manage business entities
       | VAT number | FR88888888888 |
     And I add the business entity
     When I delete the business entity "Deleted Holder"
-    And I look for the following business identifiers in country 8:
+    Then the following business identifiers should not be used in country 8 by any other business entity:
       | label      | value         |
       | VAT number | FR88888888888 |
-    Then they should not be used by any other business entity
 
   Scenario: A business entity whose billing address was deleted is not reported in that country
     Given there is a business entity with the following details:
@@ -601,10 +592,9 @@ Feature: Manage business entities
       | VAT number | FR99999999999 |
     And I add the business entity
     When the address with alias "Billing" for business entity "Unaddressed Holder" is soft deleted
-    And I look for the following business identifiers in country 8:
+    Then the following business identifiers should not be used in country 8 by any other business entity:
       | label      | value         |
       | VAT number | FR99999999999 |
-    Then they should not be used by any other business entity
 
   Scenario: A business entity that only delivers to a country is not reported in that country
     Given there is a business entity with the following details:
@@ -622,16 +612,14 @@ Feature: Manage business entities
       | label      | value         |
       | VAT number | DE10101010101 |
     And I add the business entity
-    When I look for the following business identifiers in country 8:
+    Then the following business identifiers should not be used in country 8 by any other business entity:
       | label      | value         |
       | VAT number | DE10101010101 |
-    Then they should not be used by any other business entity
-    When I look for the following business identifiers in country 1:
+    And the following business identifiers should already be used in country 1 by the business entity "Delivering Holder":
       | label      | value         |
       | VAT number | DE10101010101 |
-    Then they should already be used by the business entity "Delivering Holder"
 
-  Scenario: A soft-deleted business identifier type cannot be attached, and nothing of the edit is applied
+  Scenario: A soft-deleted business identifier type cannot be attached
     Given there is a business entity with the following details:
       | name                | Retired Type Holder     |
       | legal_name          | Retired Type Holder SAS |
@@ -646,12 +634,11 @@ Feature: Manage business entities
     And I add the business entity
     And the business identifier type "LEI" is soft deleted
     And the business identifier type "LEI" should not be offered
-    When I rename the business entity "Retired Type Holder" to "Renamed Holder" with the business identifiers:
+    When I edit the business identifiers of the business entity "Retired Type Holder" with:
       | label      | value                |
       | VAT number | FR13131313131        |
       | LEI        | 5493001KJTIIGC8Y1R12 |
     Then I should get an error that the business identifier type was not found
-    And the business entity "Renamed Holder" should not exist in the database
     And the business entity "Retired Type Holder" should carry the following business identifiers:
       | label      | value         |
       | VAT number | FR13131313131 |
@@ -731,14 +718,12 @@ Feature: Manage business entities
       | label      | value         |
       | VAT number | FR34343434343 |
     And I add the business entity
-    When I look for the following business identifiers in country 1:
+    Then the following business identifiers should not be used in country 1 by any other business entity:
       | label      | value         |
       | VAT number | FR34343434343 |
-    Then they should not be used by any other business entity
-    When I look for the following business identifiers in country 8:
+    And the following business identifiers should already be used in country 8 by the business entity "Two Countries Holder":
       | label      | value         |
       | VAT number | FR34343434343 |
-    Then they should already be used by the business entity "Two Countries Holder"
 
   Scenario: Without a country, a shipping address does not give the billing country
     Given there is a business entity with the following details:
@@ -766,10 +751,9 @@ Feature: Manage business entities
       | Shipping | 3 Main St | Berlin | 10115    | 1          | 1          | 0499887766 | 0655443322   |
     And I add the business entity
     When the address with alias "Old billing" for business entity "Shipping Editor" is soft deleted
-    And I check the following business identifiers of "Shipping Editor" without country:
+    Then the following business identifiers of "Shipping Editor" should not be used without country by any other business entity:
       | label      | value         |
       | VAT number | DE35353535353 |
-    Then they should not be used by any other business entity
 
   Scenario: Several submitted business identifiers are each matched against their own type
     Given there is a business entity with the following details:
@@ -785,13 +769,11 @@ Feature: Manage business entities
       | VAT number | FR40404040404  |
       | SIRET      | 12345678900099 |
     And I add the business entity
-    When I look for the following business identifiers in country 8:
+    Then the following business identifiers should already be used in country 8 by the business entity "Multi Holder":
       | label      | value          |
       | VAT number | FR41414141414  |
       | SIRET      | 12345678900099 |
-    Then they should already be used by the business entity "Multi Holder"
-    When I look for the following business identifiers in country 8:
+    And the following business identifiers should not be used in country 8 by any other business entity:
       | label      | value          |
       | SIRET      | FR40404040404  |
       | VAT number | 12345678900099 |
-    Then they should not be used by any other business entity

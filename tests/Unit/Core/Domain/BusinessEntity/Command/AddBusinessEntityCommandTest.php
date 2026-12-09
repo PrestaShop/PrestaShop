@@ -57,7 +57,7 @@ class AddBusinessEntityCommandTest extends TestCase
             true,
             [$billingAddress],
             [],
-            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
+            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
         );
     }
 
@@ -95,7 +95,7 @@ class AddBusinessEntityCommandTest extends TestCase
             false,
             [$billingAddress],
             [$shippingAddress],
-            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
+            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
         );
 
         $this->assertSame(self::DEFAULT_BUSINESS_ENTITY_NAME, $command->getName());
@@ -147,7 +147,7 @@ class AddBusinessEntityCommandTest extends TestCase
             false,
             [$billingAddress],
             [$shippingAddress],
-            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
+            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
         );
     }
 
@@ -167,7 +167,7 @@ class AddBusinessEntityCommandTest extends TestCase
             true,
             [],
             [],
-            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
+            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
         );
     }
 
@@ -198,7 +198,7 @@ class AddBusinessEntityCommandTest extends TestCase
             true,
             [$billingAddress],
             [],
-            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
+            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
         );
     }
 
@@ -229,7 +229,7 @@ class AddBusinessEntityCommandTest extends TestCase
             false,
             [$billingAddress],
             [],
-            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
+            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
         );
     }
 
@@ -271,7 +271,7 @@ class AddBusinessEntityCommandTest extends TestCase
             false,
             [$billingAddress],
             [$shippingAddress],
-            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
+            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
         );
     }
 
@@ -312,7 +312,7 @@ class AddBusinessEntityCommandTest extends TestCase
             true,
             [$firstDefaultBillingAddress, $secondDefaultBillingAddress],
             [],
-            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
+            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
         );
     }
 
@@ -363,17 +363,20 @@ class AddBusinessEntityCommandTest extends TestCase
             false,
             [$billingAddress],
             [$firstDefaultShippingAddress, $secondDefaultShippingAddress],
-            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
+            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
         );
     }
 
     public function testItExposesTheIdentifiers(): void
     {
-        $identifier = new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE);
+        $identifier = ['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE];
 
         $command = $this->createCommandWithIdentifiers([$identifier]);
 
-        $this->assertSame([$identifier], $command->getIdentifiers()->toArray());
+        $this->assertEquals(
+            [new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)],
+            $command->getIdentifiers()->toArray()
+        );
     }
 
     public function testItThrowsExceptionWhenNoIdentifierIsGiven(): void
@@ -390,13 +393,13 @@ class AddBusinessEntityCommandTest extends TestCase
         $this->expectExceptionCode(BusinessEntityIdentifierConstraintException::DUPLICATE_IDENTIFIER_TYPE);
 
         $this->createCommandWithIdentifiers([
-            new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'FR111'),
-            new BusinessEntityIdentifierData(self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'FR222'),
+            ['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => 'FR111'],
+            ['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => 'FR222'],
         ]);
     }
 
     /**
-     * @param array<BusinessEntityIdentifierData> $identifiers
+     * @param array<array{businessIdentifierId: int, value: string}> $identifiers
      */
     private function createCommandWithIdentifiers(array $identifiers): AddBusinessEntityCommand
     {

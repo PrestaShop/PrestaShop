@@ -18,16 +18,24 @@ final class BusinessEntityIdentifierCollection
     private readonly array $identifiers;
 
     /**
-     * @param array<BusinessEntityIdentifierData> $identifiers
+     * @param array<array{businessIdentifierId: int, value: string}> $identifiers
      *
      * @throws BusinessEntityIdentifierConstraintException
      */
     public function __construct(array $identifiers)
     {
-        $this->assertAtLeastOneIdentifier($identifiers);
-        $this->assertIdentifierTypesAreUnique($identifiers);
+        $identifierData = array_map(
+            static fn (array $identifier): BusinessEntityIdentifierData => new BusinessEntityIdentifierData(
+                $identifier['businessIdentifierId'],
+                $identifier['value']
+            ),
+            array_values($identifiers)
+        );
 
-        $this->identifiers = array_values($identifiers);
+        $this->assertAtLeastOneIdentifier($identifierData);
+        $this->assertIdentifierTypesAreUnique($identifierData);
+
+        $this->identifiers = $identifierData;
     }
 
     /**

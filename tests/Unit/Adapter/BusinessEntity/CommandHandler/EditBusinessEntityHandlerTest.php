@@ -8,32 +8,23 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\BusinessEntity\CommandHandler;
 
-use DateTime;
 use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\ORM\Exception\ORMException;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler\EditBusinessEntityHandler;
-use PrestaShop\PrestaShop\Adapter\BusinessEntity\Identifier\BusinessEntityIdentifierUpdater;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessIdentifierNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotUpdateBusinessEntityException;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShopBundle\Entity\B2B\BusinessEntity;
-use PrestaShopBundle\Entity\B2B\BusinessEntityIdentifier;
-use PrestaShopBundle\Entity\B2B\BusinessIdentifier;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 use PrestaShopBundle\Entity\Repository\BusinessEntityRepository;
-use PrestaShopBundle\Entity\Repository\BusinessIdentifierRepository;
 use Psr\Log\LoggerInterface;
 use Throwable;
 
 class EditBusinessEntityHandlerTest extends TestCase
 {
     private const SHOP_ID = 1;
-    private const VAT_ID = 4;
-    private const SIRET_ID = 11;
 
     public function testItUpdatesAllFieldsAndSaves(): void
     {
@@ -116,79 +107,6 @@ class EditBusinessEntityHandlerTest extends TestCase
             ->setCustomerGroupId(3));
     }
 
-    public function testItLogsTheIdentifiersWhenTheyChange(): void
-    {
-        $businessEntity = $this->buildBusinessEntity();
-        $this->attachIdentifier($businessEntity, self::VAT_ID, 'FR00000000000');
-        $this->attachIdentifier($businessEntity, self::SIRET_ID, '12345678900012');
-
-        $repository = $this->createMock(BusinessEntityRepository::class);
-        $repository->method('findById')->willReturn($businessEntity);
-
-        $logger = $this->createMock(LoggerInterface::class);
-        $logger->expects($this->once())
-            ->method('info')
-            ->with(
-                'Business entity updated successfully {"identifiers":{'
-                . '"old":{"4":"FR00000000000","11":"12345678900012"},'
-                . '"new":{"4":"FR12345678901","11":"12345678900012"}}}',
-                $this->anything()
-            );
-
-        $handler = $this->buildHandler($repository, $logger);
-        $handler->handle((new EditBusinessEntityCommand(7))->setIdentifiers([
-            new BusinessEntityIdentifierData(self::VAT_ID, 'FR12345678901'),
-            new BusinessEntityIdentifierData(self::SIRET_ID, '12345678900012'),
-        ]));
-    }
-
-    public function testItDoesNotLogIdentifiersResubmittedUnchanged(): void
-    {
-        $lastUpdate = new DateTime('2026-01-01 10:00:00');
-        $businessEntity = $this->buildBusinessEntity();
-        $businessEntity->setUpdatedAt($lastUpdate);
-        $this->attachIdentifier($businessEntity, self::VAT_ID, 'FR12345678901');
-        $this->attachIdentifier($businessEntity, self::SIRET_ID, '12345678900012');
-
-        $repository = $this->createMock(BusinessEntityRepository::class);
-        $repository->method('findById')->willReturn($businessEntity);
-
-        $logger = $this->createMock(LoggerInterface::class);
-        $logger->expects($this->never())->method('info');
-
-        $handler = $this->buildHandler($repository, $logger);
-        $handler->handle((new EditBusinessEntityCommand(7))->setIdentifiers([
-            new BusinessEntityIdentifierData(self::SIRET_ID, '12345678900012'),
-            new BusinessEntityIdentifierData(self::VAT_ID, 'FR12345678901'),
-        ]));
-
-        $this->assertSame($lastUpdate, $businessEntity->getUpdatedAt());
-    }
-
-    public function testAnUnknownIdentifierTypeLeavesTheEntityUntouched(): void
-    {
-        $businessEntity = $this->buildBusinessEntity();
-        $this->attachIdentifier($businessEntity, self::VAT_ID, 'FR12345678901');
-
-        $repository = $this->createMock(BusinessEntityRepository::class);
-        $repository->method('findById')->willReturn($businessEntity);
-        $repository->expects($this->never())->method('save');
-
-        $handler = $this->buildHandler($repository);
-
-        try {
-            $handler->handle((new EditBusinessEntityCommand(7))
-                ->setName('New name')
-                ->setIdentifiers([
-                    new BusinessEntityIdentifierData(self::VAT_ID, 'FR12345678901'),
-                    new BusinessEntityIdentifierData(self::SIRET_ID, '12345678900012'),
-                ]));
-            $this->fail(sprintf('A %s should have been thrown.', BusinessIdentifierNotFoundException::class));
-        } catch (BusinessIdentifierNotFoundException) {
-            $this->assertSame('Old name', $businessEntity->getName());
-        }
-    }
-
     public function testItLooksUpWithoutShopScopeInAllShopContext(): void
     {
         $businessEntity = $this->buildBusinessEntity();
@@ -260,16 +178,6 @@ class EditBusinessEntityHandlerTest extends TestCase
             ->setDeliveryAuthorized(false)
             ->setStatus(BusinessEntityStatus::PENDING)
             ->setCustomerGroupId(3));
-    }
-
-    private function getIdentifierUpdater(): BusinessEntityIdentifierUpdater
-    {
-        $businessIdentifierRepository = $this->createMock(BusinessIdentifierRepository::class);
-        $businessIdentifierRepository
-            ->method('findByIdsIndexedById')
-            ->willReturn([]);
-
-        return new BusinessEntityIdentifierUpdater($businessIdentifierRepository);
     }
 
     private function getMockShopContext(): ShopContext
@@ -484,21 +392,9 @@ class EditBusinessEntityHandlerTest extends TestCase
     ): EditBusinessEntityHandler {
         return new EditBusinessEntityHandler(
             $repository,
-            $this->getIdentifierUpdater(),
             $shopContext ?? $this->getMockShopContext(),
             $logger ?? $this->createMock(LoggerInterface::class),
         );
-    }
-
-    private function attachIdentifier(BusinessEntity $businessEntity, int $businessIdentifierId, string $value): void
-    {
-        $businessIdentifier = $this->createMock(BusinessIdentifier::class);
-        $businessIdentifier->method('getId')->willReturn($businessIdentifierId);
-
-        $businessEntityIdentifier = new BusinessEntityIdentifier();
-        $businessEntityIdentifier->setBusinessIdentifier($businessIdentifier);
-        $businessEntityIdentifier->setValue($value);
-        $businessEntity->addBusinessEntityIdentifier($businessEntityIdentifier);
     }
 
     private function buildBusinessEntity(): BusinessEntity

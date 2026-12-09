@@ -13,10 +13,10 @@ use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\AddBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityCommand;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\SetBusinessEntityIdentifiersCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\AbstractBusinessEntityAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityGeneralInformation;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityShippingAddress;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityAddressType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityGeneralInformationType;
@@ -109,17 +109,17 @@ final class BusinessEntityFormDataHandler implements FormDataHandlerInterface
     /**
      * @param array<string, mixed> $generalInformationData
      *
-     * @return array<BusinessEntityIdentifierData>
+     * @return array<array{businessIdentifierId: int, value: string}>
      */
     private function buildIdentifiers(array $generalInformationData): array
     {
         $identifiers = [];
 
         foreach ($generalInformationData[BusinessEntityGeneralInformationType::FIELD_IDENTIFIERS] ?? [] as $identifierData) {
-            $identifiers[] = new BusinessEntityIdentifierData(
-                (int) ($identifierData[BusinessEntityIdentifierType::FIELD_BUSINESS_IDENTIFIER_ID] ?? 0),
-                (string) ($identifierData[BusinessEntityIdentifierType::FIELD_VALUE] ?? '')
-            );
+            $identifiers[] = [
+                'businessIdentifierId' => (int) ($identifierData[BusinessEntityIdentifierType::FIELD_BUSINESS_IDENTIFIER_ID] ?? 0),
+                'value' => (string) ($identifierData[BusinessEntityIdentifierType::FIELD_VALUE] ?? ''),
+            ];
         }
 
         return $identifiers;
@@ -142,15 +142,21 @@ final class BusinessEntityFormDataHandler implements FormDataHandlerInterface
         $generalInformationData = $data[BusinessEntityType::GENERAL_INFORMATION];
         $externalRef = $generalInformationData[BusinessEntityGeneralInformationType::FIELD_EXTERNAL_REF];
 
+        $identifiersCommand = new SetBusinessEntityIdentifiersCommand(
+            (int) $id,
+            $this->buildIdentifiers($generalInformationData),
+            $this->shopContext->getShopConstraint()
+        );
+
         $command = (new EditBusinessEntityCommand((int) $id))
             ->setName($generalInformationData[BusinessEntityGeneralInformationType::FIELD_NAME])
             ->setLegalName($generalInformationData[BusinessEntityGeneralInformationType::FIELD_LEGAL_NAME])
             ->setExternalRef('' === $externalRef ? null : $externalRef)
             ->setDeliveryAuthorized((bool) $generalInformationData[BusinessEntityGeneralInformationType::FIELD_DELIVERY_AUTHORIZED])
             ->setStatus($generalInformationData[BusinessEntityGeneralInformationType::FIELD_STATUS])
-            ->setCustomerGroupId((int) $generalInformationData[BusinessEntityGeneralInformationType::FIELD_CUSTOMER_GROUP_ID])
-            ->setIdentifiers($this->buildIdentifiers($generalInformationData));
+            ->setCustomerGroupId((int) $generalInformationData[BusinessEntityGeneralInformationType::FIELD_CUSTOMER_GROUP_ID]);
 
+        $this->commandBus->handle($identifiersCommand);
         $this->commandBus->handle($command);
     }
 }

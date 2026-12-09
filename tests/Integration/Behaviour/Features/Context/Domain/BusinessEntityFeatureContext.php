@@ -18,6 +18,7 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\AddBusinessEntityCo
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\BulkDeleteBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\DeleteBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityCommand;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\SetBusinessEntityIdentifiersCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BulkDeleteBusinessEntityException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIdentifierConstraintException;
@@ -33,7 +34,6 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\DuplicateBusine
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\EditableBusinessEntity;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityId;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityShippingAddress;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShopBundle\Entity\B2B\B2bRole;
@@ -67,8 +67,6 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
     private array $billingAddresses = [];
     private array $shippingAddresses = [];
     private ?array $identifiers = null;
-    /** @var array<DuplicateBusinessIdentifier> */
-    private array $duplicates = [];
     private ?BusinessEntityId $lastBusinessEntityId;
     private int $linkedCustomerSequence = 0;
 
@@ -516,9 +514,11 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
         $businessEntity = $this->getBusinessEntityByName($name);
 
         try {
-            $this->getCommandBus()->handle(
-                (new EditBusinessEntityCommand($businessEntity->getId()))->setIdentifiers($this->buildIdentifiers($table))
-            );
+            $this->getCommandBus()->handle(new SetBusinessEntityIdentifiersCommand(
+                $businessEntity->getId(),
+                $this->buildIdentifiers($table),
+                ShopConstraint::shop(self::DEFAULT_SHOP_ID)
+            ));
         } catch (BusinessEntityException $e) {
             $this->setLastException($e);
         }
@@ -609,91 +609,92 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @When I rename the business entity :name to :newName with the business identifiers:
+     * @Then the following business identifiers should already be used in country :countryId by the business entity :holder:
      */
-    public function iRenameTheBusinessEntityWithTheBusinessIdentifiers(string $name, string $newName, TableNode $table): void
+    public function theBusinessIdentifiersShouldAlreadyBeUsedInCountry(int $countryId, string $holder, TableNode $table): void
     {
-        $businessEntity = $this->getBusinessEntityByName($name);
-
-        try {
-            $this->getCommandBus()->handle(
-                (new EditBusinessEntityCommand($businessEntity->getId()))
-                    ->setName($newName)
-                    ->setIdentifiers($this->buildIdentifiers($table))
-            );
-        } catch (BusinessEntityException $e) {
-            $this->setLastException($e);
-        }
+        $this->assertDuplicateHolders([$holder], $table, $countryId);
     }
 
     /**
-     * @When I look for the following business identifiers in country :countryId:
+     * @Then the following business identifiers should not be used in country :countryId by any other business entity:
      */
-    public function iLookForTheFollowingBusinessIdentifiersInCountry(int $countryId, TableNode $table): void
+    public function theBusinessIdentifiersShouldNotBeUsedInCountry(int $countryId, TableNode $table): void
     {
-        $this->duplicates = $this->getQueryBus()->handle(
-            new GetDuplicateBusinessIdentifiers($this->buildIdentifiers($table), $countryId)
-        );
+        $this->assertDuplicateHolders([], $table, $countryId);
     }
 
     /**
-     * @When I check the following business identifiers of :name against country :countryId:
+     * @Then the following business identifiers of :name should already be used in country :countryId by the business entity :holder:
      */
-    public function iCheckTheBusinessIdentifiersOfAgainstCountry(string $name, ?int $countryId, TableNode $table): void
+    public function theBusinessIdentifiersOfShouldAlreadyBeUsedInCountry(string $name, int $countryId, string $holder, TableNode $table): void
     {
-        $this->duplicates = $this->getQueryBus()->handle(
-            new GetDuplicateBusinessIdentifiers(
-                $this->buildIdentifiers($table),
-                $countryId,
-                $this->getBusinessEntityByName($name)->getId()
-            )
-        );
+        $this->assertDuplicateHolders([$holder], $table, $countryId, $name);
     }
 
     /**
-     * @When I check the following business identifiers of :name without country:
+     * @Then the following business identifiers of :name should not be used in country :countryId by any other business entity:
      */
-    public function iCheckTheBusinessIdentifiersOfWithoutCountry(string $name, TableNode $table): void
+    public function theBusinessIdentifiersOfShouldNotBeUsedInCountry(string $name, int $countryId, TableNode $table): void
     {
-        $this->iCheckTheBusinessIdentifiersOfAgainstCountry($name, null, $table);
+        $this->assertDuplicateHolders([], $table, $countryId, $name);
     }
 
     /**
-     * @Then they should already be used by the business entity :name
+     * @Then the following business identifiers of :name should already be used without country by the business entity :holder:
      */
-    public function theyShouldAlreadyBeUsedByTheBusinessEntity(string $name): void
+    public function theBusinessIdentifiersOfShouldAlreadyBeUsedWithoutCountry(string $name, string $holder, TableNode $table): void
     {
+        $this->assertDuplicateHolders([$holder], $table, null, $name);
+    }
+
+    /**
+     * @Then the following business identifiers of :name should not be used without country by any other business entity:
+     */
+    public function theBusinessIdentifiersOfShouldNotBeUsedWithoutCountry(string $name, TableNode $table): void
+    {
+        $this->assertDuplicateHolders([], $table, null, $name);
+    }
+
+    /**
+     * @param array<string> $expectedHolders
+     */
+    private function assertDuplicateHolders(array $expectedHolders, TableNode $table, ?int $countryId, ?string $editedName = null): void
+    {
+        /** @var array<DuplicateBusinessIdentifier> $duplicates */
+        $duplicates = $this->getQueryBus()->handle(new GetDuplicateBusinessIdentifiers(
+            $this->buildIdentifiers($table),
+            ShopConstraint::shop(self::DEFAULT_SHOP_ID),
+            $countryId,
+            null === $editedName ? null : $this->getBusinessEntityByName($editedName)->getId()
+        ));
+
         Assert::assertSame(
-            [$name],
+            $expectedHolders,
             array_map(
                 static fn (DuplicateBusinessIdentifier $duplicate): string => $duplicate->getBusinessEntityName(),
-                $this->duplicates
+                $duplicates
             )
         );
     }
 
     /**
-     * @Then they should not be used by any other business entity
-     */
-    public function theyShouldNotBeUsedByAnyOtherBusinessEntity(): void
-    {
-        Assert::assertSame([], $this->duplicates);
-    }
-
-    /**
-     * @return array<BusinessEntityIdentifierData>
+     * @return array<array{businessIdentifierId: int, value: string}>
      */
     private function buildIdentifiers(TableNode $table): array
     {
         return array_map(
-            fn (array $row): BusinessEntityIdentifierData => $this->buildIdentifier($row['label'], $row['value']),
+            fn (array $row): array => $this->buildIdentifier($row['label'], $row['value']),
             $table->getColumnsHash()
         );
     }
 
-    private function buildIdentifier(string $label, string $value): BusinessEntityIdentifierData
+    /**
+     * @return array{businessIdentifierId: int, value: string}
+     */
+    private function buildIdentifier(string $label, string $value): array
     {
-        return new BusinessEntityIdentifierData($this->resolveBusinessIdentifierId($label), $value);
+        return ['businessIdentifierId' => $this->resolveBusinessIdentifierId($label), 'value' => $value];
     }
 
     private function resolveBusinessIdentifierId(string $label): int

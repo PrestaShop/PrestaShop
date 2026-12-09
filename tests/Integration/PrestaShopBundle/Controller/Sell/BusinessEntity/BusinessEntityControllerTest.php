@@ -78,7 +78,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
             self::PENDING_COMPANY_NAME,
             'Grid pending legal name',
             BusinessEntityStatus::PENDING,
-            [new BusinessEntityIdentifierData(self::resolveIdentifierId('SIRET'), self::PENDING_SIRET_VALUE)]
+            [['businessIdentifierId' => self::resolveIdentifierId('SIRET'), 'value' => self::PENDING_SIRET_VALUE]]
         );
         self::ensureKernelShutdown();
     }
@@ -541,7 +541,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
     /**
      * @depends testIndex
      */
-    public function testTheDuplicateCheckEndpointIgnoresAValueTooLongToBeStored(): void
+    public function testTheDuplicateCheckEndpointReportsNothingWhenAValueIsTooLongToBeStored(): void
     {
         $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
             'countryId' => self::DEFAULT_COUNTRY_ID,
@@ -555,10 +555,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         ]);
 
         $this->assertResponseIsSuccessful();
-        $this->assertEqualsCanonicalizing(
-            [self::ACTIVE_COMPANY_NAME, self::PENDING_COMPANY_NAME],
-            array_column(json_decode($this->client->getResponse()->getContent(), true)['duplicates'], 'businessEntityName')
-        );
+        $this->assertSame([], json_decode($this->client->getResponse()->getContent(), true)['duplicates']);
     }
 
     /**
@@ -1390,7 +1387,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
     }
 
     /**
-     * @param array<BusinessEntityIdentifierData> $additionalIdentifiers
+     * @param array<array{businessIdentifierId: int, value: string}> $additionalIdentifiers
      */
     private static function createBusinessEntity(
         CommandBusInterface $commandBus,
@@ -1422,7 +1419,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
             ],
             [],
             [
-                new BusinessEntityIdentifierData(self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), self::VAT_IDENTIFIER_VALUE),
+                ['businessIdentifierId' => self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), 'value' => self::VAT_IDENTIFIER_VALUE],
                 ...$additionalIdentifiers,
             ]
         ));

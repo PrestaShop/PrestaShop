@@ -11,10 +11,10 @@ namespace PrestaShop\PrestaShop\Adapter\BusinessEntity\QueryHandler;
 use PrestaShop\PrestaShop\Adapter\BusinessEntity\Repository\BusinessEntityAddressRepository;
 use PrestaShop\PrestaShop\Adapter\BusinessEntity\Repository\BusinessEntityIdentifierRepository;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsQueryHandler;
-use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetDuplicateBusinessIdentifiers;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryHandler\GetDuplicateBusinessIdentifiersHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\DuplicateBusinessIdentifier;
+use PrestaShop\PrestaShop\Core\Shop\ShopListResolverInterface;
 
 #[AsQueryHandler]
 final class GetDuplicateBusinessIdentifiersHandler implements GetDuplicateBusinessIdentifiersHandlerInterface
@@ -22,7 +22,7 @@ final class GetDuplicateBusinessIdentifiersHandler implements GetDuplicateBusine
     public function __construct(
         private readonly BusinessEntityIdentifierRepository $businessEntityIdentifierRepository,
         private readonly BusinessEntityAddressRepository $businessEntityAddressRepository,
-        private readonly ShopContext $shopContext,
+        private readonly ShopListResolverInterface $shopListResolver,
     ) {
     }
 
@@ -31,7 +31,8 @@ final class GetDuplicateBusinessIdentifiersHandler implements GetDuplicateBusine
      */
     public function handle(GetDuplicateBusinessIdentifiers $query): array
     {
-        $shopIds = $this->shopContext->isAllShopContext() ? null : $this->shopContext->getAssociatedShopIds();
+        $shopConstraint = $query->getShopConstraint();
+        $shopIds = $shopConstraint->forAllShops() ? null : $this->shopListResolver->resolveShopIds($shopConstraint);
         $countryId = $this->resolveCountryId($query, $shopIds);
 
         if (null === $countryId) {

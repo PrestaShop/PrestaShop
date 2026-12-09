@@ -15,14 +15,25 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityI
 
 class BusinessEntityIdentifierCollectionTest extends TestCase
 {
-    public function testItKeepsTheSubmittedIdentifiers(): void
+    public function testItBuildsAnIdentifierFromEachSubmittedArray(): void
     {
-        $vat = new BusinessEntityIdentifierData(4, 'FR12345678901');
-        $siret = new BusinessEntityIdentifierData(11, '12345678900012');
+        $collection = new BusinessEntityIdentifierCollection([
+            ['businessIdentifierId' => 4, 'value' => 'FR12345678901'],
+            ['businessIdentifierId' => 11, 'value' => '12345678900012'],
+        ]);
 
-        $collection = new BusinessEntityIdentifierCollection([$vat, $siret]);
+        $this->assertEquals(
+            [new BusinessEntityIdentifierData(4, 'FR12345678901'), new BusinessEntityIdentifierData(11, '12345678900012')],
+            $collection->toArray()
+        );
+    }
 
-        $this->assertSame([$vat, $siret], $collection->toArray());
+    public function testItRejectsAnInvalidIdentifier(): void
+    {
+        $this->expectException(BusinessEntityIdentifierConstraintException::class);
+        $this->expectExceptionCode(BusinessEntityIdentifierConstraintException::EMPTY_VALUE);
+
+        new BusinessEntityIdentifierCollection([['businessIdentifierId' => 4, 'value' => ' ']]);
     }
 
     public function testItRejectsAnEmptyCollection(): void
@@ -39,16 +50,16 @@ class BusinessEntityIdentifierCollectionTest extends TestCase
         $this->expectExceptionCode(BusinessEntityIdentifierConstraintException::DUPLICATE_IDENTIFIER_TYPE);
 
         new BusinessEntityIdentifierCollection([
-            new BusinessEntityIdentifierData(4, 'FR11111111111'),
-            new BusinessEntityIdentifierData(4, 'FR22222222222'),
+            ['businessIdentifierId' => 4, 'value' => 'FR11111111111'],
+            ['businessIdentifierId' => 4, 'value' => 'FR22222222222'],
         ]);
     }
 
     public function testItAcceptsTheSameValueUnderTwoDifferentTypes(): void
     {
         $collection = new BusinessEntityIdentifierCollection([
-            new BusinessEntityIdentifierData(4, 'SAME'),
-            new BusinessEntityIdentifierData(11, 'SAME'),
+            ['businessIdentifierId' => 4, 'value' => 'SAME'],
+            ['businessIdentifierId' => 11, 'value' => 'SAME'],
         ]);
 
         $this->assertCount(2, $collection->toArray());
@@ -56,12 +67,10 @@ class BusinessEntityIdentifierCollectionTest extends TestCase
 
     public function testItReindexesTheSubmittedIdentifiers(): void
     {
-        $identifiers = [
-            2 => new BusinessEntityIdentifierData(4, 'FR12345678901'),
-            7 => new BusinessEntityIdentifierData(11, '12345678900012'),
-        ];
-
-        $collection = new BusinessEntityIdentifierCollection($identifiers);
+        $collection = new BusinessEntityIdentifierCollection([
+            2 => ['businessIdentifierId' => 4, 'value' => 'FR12345678901'],
+            7 => ['businessIdentifierId' => 11, 'value' => '12345678900012'],
+        ]);
 
         $this->assertSame([0, 1], array_keys($collection->toArray()));
     }

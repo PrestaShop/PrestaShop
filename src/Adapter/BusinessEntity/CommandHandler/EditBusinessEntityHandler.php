@@ -8,14 +8,11 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler;
 
-use DateTime;
-use PrestaShop\PrestaShop\Adapter\BusinessEntity\Identifier\BusinessEntityIdentifierUpdater;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\CommandHandler\EditBusinessEntityHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessIdentifierNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotUpdateBusinessEntityException;
 use PrestaShopBundle\Entity\B2B\BusinessEntity;
 use PrestaShopBundle\Entity\Repository\BusinessEntityRepository;
@@ -28,7 +25,6 @@ final class EditBusinessEntityHandler implements EditBusinessEntityHandlerInterf
 {
     public function __construct(
         private readonly BusinessEntityRepository $businessEntityRepository,
-        private readonly BusinessEntityIdentifierUpdater $identifierUpdater,
         private readonly ShopContext $shopContext,
         #[Autowire(service: 'prestashop.adapter.legacy.logger')]
         private readonly LoggerInterface $logger,
@@ -37,7 +33,6 @@ final class EditBusinessEntityHandler implements EditBusinessEntityHandlerInterf
 
     /**
      * @throws BusinessEntityNotFoundException
-     * @throws BusinessIdentifierNotFoundException
      * @throws CannotUpdateBusinessEntityException
      */
     public function handle(EditBusinessEntityCommand $command): void
@@ -52,14 +47,6 @@ final class EditBusinessEntityHandler implements EditBusinessEntityHandlerInterf
         }
 
         $modifiedFields = $this->getModifiedFields($businessEntity, $command);
-
-        if (null !== $command->getIdentifiers()) {
-            $this->identifierUpdater->update($businessEntity, $command->getIdentifiers());
-        }
-
-        if (isset($modifiedFields['identifiers'])) {
-            $businessEntity->setUpdatedAt(new DateTime());
-        }
 
         if (null !== $command->getName()) {
             $businessEntity->setName($command->getName());
@@ -158,15 +145,6 @@ final class EditBusinessEntityHandler implements EditBusinessEntityHandlerInterf
 
         if (null !== $command->getCustomerGroupId() && $businessEntity->getIdCustomerGroup() !== $command->getCustomerGroupId()) {
             $modifiedFields['customer_group_id'] = ['old' => $businessEntity->getIdCustomerGroup(), 'new' => $command->getCustomerGroupId()];
-        }
-
-        if (null !== $command->getIdentifiers()) {
-            $storedValues = $businessEntity->getIdentifierValues();
-            $submittedValues = $this->identifierUpdater->extractSubmittedValues($command->getIdentifiers());
-
-            if ($storedValues !== $submittedValues) {
-                $modifiedFields['identifiers'] = ['old' => $storedValues, 'new' => $submittedValues];
-            }
         }
 
         return $modifiedFields;

@@ -29,7 +29,6 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetPendingBusinessEnt
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\BusinessEntityForViewing;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\DuplicateBusinessIdentifier;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\EditableBusinessEntity;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Handler\FormHandlerInterface;
 use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\BusinessEntityGridDefinitionFactory;
@@ -399,12 +398,19 @@ class BusinessEntitiesController extends PrestaShopAdminController
         $countryId = $request->request->getInt('countryId');
         $businessEntityId = $request->request->getInt('businessEntityId');
 
+        try {
+            $query = new GetDuplicateBusinessIdentifiers(
+                $identifiers,
+                $this->getShopContext()->getShopConstraint(),
+                $countryId > 0 ? $countryId : null,
+                $businessEntityId > 0 ? $businessEntityId : null
+            );
+        } catch (BusinessEntityIdentifierConstraintException) {
+            return $this->json(['duplicates' => []]);
+        }
+
         /** @var array<DuplicateBusinessIdentifier> $duplicates */
-        $duplicates = $this->dispatchQuery(new GetDuplicateBusinessIdentifiers(
-            $identifiers,
-            $countryId > 0 ? $countryId : null,
-            $businessEntityId > 0 ? $businessEntityId : null
-        ));
+        $duplicates = $this->dispatchQuery($query);
 
         return $this->json([
             'duplicates' => array_map(
@@ -419,7 +425,7 @@ class BusinessEntitiesController extends PrestaShopAdminController
     }
 
     /**
-     * @return array<BusinessEntityIdentifierData>
+     * @return array<array{businessIdentifierId: int, value: string}>
      */
     private function getSubmittedIdentifiers(Request $request): array
     {
@@ -432,11 +438,7 @@ class BusinessEntitiesController extends PrestaShopAdminController
                 continue;
             }
 
-            try {
-                $identifiers[] = new BusinessEntityIdentifierData((int) $businessIdentifierId, trim((string) $value));
-            } catch (BusinessEntityIdentifierConstraintException) {
-                continue;
-            }
+            $identifiers[] = ['businessIdentifierId' => (int) $businessIdentifierId, 'value' => trim((string) $value)];
         }
 
         return $identifiers;

@@ -14,7 +14,6 @@ use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\AddBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityId;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Command\AddCustomerCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId;
 use PrestaShop\PrestaShop\Core\Domain\CustomerB2b\Command\AddCustomerB2bCommand;
@@ -392,7 +391,7 @@ class CustomerB2bControllerTest extends SymfonyIntegrationTestCase
             true,
             [new BusinessEntityBillingAddress('Billing', '123 Street', null, 'Paris', '75001', self::COUNTRY_ID, true, null)],
             [],
-            [new BusinessEntityIdentifierData(self::getVatNumberIdentifierId(), 'FR12345678901')],
+            [['businessIdentifierId' => self::getVatNumberIdentifierId(), 'value' => 'FR12345678901']],
         ));
 
         return $id->getValue();

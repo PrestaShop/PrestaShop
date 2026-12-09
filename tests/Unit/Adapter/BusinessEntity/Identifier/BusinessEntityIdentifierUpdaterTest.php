@@ -12,7 +12,6 @@ use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\BusinessEntity\Identifier\BusinessEntityIdentifierUpdater;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessIdentifierNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierCollection;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShopBundle\Entity\B2B\BusinessEntity;
 use PrestaShopBundle\Entity\B2B\BusinessEntityIdentifier;
 use PrestaShopBundle\Entity\B2B\BusinessIdentifier;
@@ -29,8 +28,8 @@ class BusinessEntityIdentifierUpdaterTest extends TestCase
         $businessEntity = new BusinessEntity();
 
         $this->buildUpdater([self::VAT_ID, self::SIRET_ID])->update($businessEntity, new BusinessEntityIdentifierCollection([
-            new BusinessEntityIdentifierData(self::VAT_ID, 'FR12345678901'),
-            new BusinessEntityIdentifierData(self::SIRET_ID, '12345678900012'),
+            ['businessIdentifierId' => self::VAT_ID, 'value' => 'FR12345678901'],
+            ['businessIdentifierId' => self::SIRET_ID, 'value' => '12345678900012'],
         ]));
 
         $this->assertSame(
@@ -45,7 +44,7 @@ class BusinessEntityIdentifierUpdaterTest extends TestCase
         $existingRow = $this->attach($businessEntity, self::VAT_ID, 'FR00000000000');
 
         $this->buildUpdater([self::VAT_ID])->update($businessEntity, new BusinessEntityIdentifierCollection([
-            new BusinessEntityIdentifierData(self::VAT_ID, 'FR12345678901'),
+            ['businessIdentifierId' => self::VAT_ID, 'value' => 'FR12345678901'],
         ]));
 
         $this->assertSame([self::VAT_ID => 'FR12345678901'], $this->readAttached($businessEntity));
@@ -59,7 +58,7 @@ class BusinessEntityIdentifierUpdaterTest extends TestCase
         $this->attach($businessEntity, self::SIRET_ID, '12345678900012');
 
         $this->buildUpdater([self::VAT_ID])->update($businessEntity, new BusinessEntityIdentifierCollection([
-            new BusinessEntityIdentifierData(self::VAT_ID, 'FR12345678901'),
+            ['businessIdentifierId' => self::VAT_ID, 'value' => 'FR12345678901'],
         ]));
 
         $this->assertSame([self::VAT_ID => 'FR12345678901'], $this->readAttached($businessEntity));
@@ -72,8 +71,8 @@ class BusinessEntityIdentifierUpdaterTest extends TestCase
         $this->attach($businessEntity, self::SIRET_ID, '12345678900012');
 
         $this->buildUpdater([self::VAT_ID, self::DUNS_ID])->update($businessEntity, new BusinessEntityIdentifierCollection([
-            new BusinessEntityIdentifierData(self::VAT_ID, 'FR12345678901'),
-            new BusinessEntityIdentifierData(self::DUNS_ID, '12-345-6789'),
+            ['businessIdentifierId' => self::VAT_ID, 'value' => 'FR12345678901'],
+            ['businessIdentifierId' => self::DUNS_ID, 'value' => '12-345-6789'],
         ]));
 
         $this->assertSame(
@@ -88,8 +87,8 @@ class BusinessEntityIdentifierUpdaterTest extends TestCase
         $this->expectExceptionMessage(sprintf('Business identifier with id %d was not found.', self::SIRET_ID));
 
         $this->buildUpdater([self::VAT_ID])->update(new BusinessEntity(), new BusinessEntityIdentifierCollection([
-            new BusinessEntityIdentifierData(self::VAT_ID, 'FR12345678901'),
-            new BusinessEntityIdentifierData(self::SIRET_ID, '12345678900012'),
+            ['businessIdentifierId' => self::VAT_ID, 'value' => 'FR12345678901'],
+            ['businessIdentifierId' => self::SIRET_ID, 'value' => '12345678900012'],
         ]));
     }
 
@@ -99,7 +98,7 @@ class BusinessEntityIdentifierUpdaterTest extends TestCase
         $this->attach($businessEntity, self::VAT_ID, 'FR00000000000');
 
         $this->buildUpdater([])->update($businessEntity, new BusinessEntityIdentifierCollection([
-            new BusinessEntityIdentifierData(self::VAT_ID, 'FR12345678901'),
+            ['businessIdentifierId' => self::VAT_ID, 'value' => 'FR12345678901'],
         ]));
 
         $this->assertSame([self::VAT_ID => 'FR12345678901'], $this->readAttached($businessEntity));
@@ -110,8 +109,8 @@ class BusinessEntityIdentifierUpdaterTest extends TestCase
         $this->assertSame(
             [self::VAT_ID, self::SIRET_ID],
             array_keys($this->buildUpdater([])->extractSubmittedValues(new BusinessEntityIdentifierCollection([
-                new BusinessEntityIdentifierData(self::SIRET_ID, '12345678900012'),
-                new BusinessEntityIdentifierData(self::VAT_ID, 'FR12345678901'),
+                ['businessIdentifierId' => self::SIRET_ID, 'value' => '12345678900012'],
+                ['businessIdentifierId' => self::VAT_ID, 'value' => 'FR12345678901'],
             ])))
         );
     }

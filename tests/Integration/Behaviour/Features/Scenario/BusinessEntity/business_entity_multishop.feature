@@ -29,10 +29,9 @@ Feature: Business identifiers already used in another shop
       | label      | value         |
       | VAT number | FR66666666666 |
     And I add the business entity
-    When I look for the following business identifiers in country 8:
+    Then the following business identifiers should not be used in country 8 by any other business entity:
       | label      | value         |
       | VAT number | FR66666666666 |
-    Then they should not be used by any other business entity
 
   Scenario: A business identifier also carried by a business entity of another shop is still reported
     Given I add a shop "shop4" with name "test_shop4" and color "red" for the group "default_shop_group"
@@ -62,10 +61,9 @@ Feature: Business identifiers already used in another shop
       | label      | value         |
       | VAT number | FR68686868686 |
     And I add the business entity
-    When I check the following business identifiers of "Shop4 Editor" against country 8:
+    Then the following business identifiers of "Shop4 Editor" should already be used in country 8 by the business entity "Shop1 Carrier":
       | label      | value         |
       | VAT number | FR68686868686 |
-    Then they should already be used by the business entity "Shop1 Carrier"
 
   Scenario: Without a country, a business entity of another shop resolves no billing country
     Given I add a shop "shop3" with name "test_shop3" and color "green" for the group "default_shop_group"
@@ -92,7 +90,6 @@ Feature: Business identifiers already used in another shop
       | alias   | address1  | city  | postcode | country_id | is_default |
       | Billing | 3 Main St | Paris | 75001    | 8          | 1          |
     And I add the business entity
-    When I check the following business identifiers of "Shop3 Editor" without country:
+    Then the following business identifiers of "Shop3 Editor" should not be used without country by any other business entity:
       | label      | value         |
       | VAT number | FR67676767676 |
-    Then they should not be used by any other business entity

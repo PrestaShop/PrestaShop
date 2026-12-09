@@ -10,6 +10,8 @@ services:
 
   PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler\EditBusinessEntityHandler: ~
 
+  PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler\SetBusinessEntityIdentifiersHandler: ~
+
   PrestaShop\PrestaShop\Adapter\BusinessEntity\Address\BusinessEntityAddressFormatter: ~
 
   PrestaShop\PrestaShop\Adapter\BusinessEntity\Identifier\BusinessEntityIdentifierUpdater: ~
