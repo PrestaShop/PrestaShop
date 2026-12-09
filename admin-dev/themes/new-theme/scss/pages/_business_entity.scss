@@ -219,15 +219,15 @@
       font-weight: $font-weight-bold;
     }
   }
+}
 
-  .business-entity-view-address__default-badge {
-    padding: var(--#{$cdk}size-2) var(--#{$cdk}size-8);
-    font-weight: $font-weight-semibold;
-    color: var(--#{$cdk}primary-800);
-    background-color: var(--#{$cdk}ocean-blue-50);
-    border: var(--#{$cdk}size-1) solid var(--#{$cdk}ocean-blue-700);
-    border-radius: var(--#{$cdk}size-10);
-  }
+.business-entity-address__default-badge {
+  padding: var(--#{$cdk}size-2) var(--#{$cdk}size-8);
+  font-weight: $font-weight-semibold;
+  color: var(--#{$cdk}primary-800);
+  background-color: var(--#{$cdk}ocean-blue-50);
+  border: var(--#{$cdk}size-1) solid var(--#{$cdk}ocean-blue-700);
+  border-radius: var(--#{$cdk}size-10);
 }
 
 .business-entity-pending-banner {

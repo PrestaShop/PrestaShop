@@ -13,12 +13,14 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\BulkDeleteBusinessE
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\DeleteBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BulkDeleteBusinessEntityException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityAddressNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityBillingAddressConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIdentifierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessIdentifierNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotAddBusinessEntityException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotDeleteBusinessEntityException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotUpdateBusinessEntityException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\UnableToCreateBusinessEntityAddress;
@@ -37,7 +39,6 @@ use PrestaShop\PrestaShop\Core\Grid\GridFactoryInterface;
 use PrestaShop\PrestaShop\Core\Search\Filters\BusinessEntityFilters;
 use PrestaShopBundle\Controller\Admin\PrestaShopAdminController;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
-use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityAddressType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\EditBusinessEntityStatusType;
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
@@ -149,23 +150,8 @@ class BusinessEntitiesController extends PrestaShopAdminController
         FormBuilderInterface $formBuilder,
         #[Autowire(service: 'prestashop.core.form.identifiable_object.business_entity_form_handler')]
         FormHandlerInterface $formHandler,
-        #[Autowire(expression: 'service("prestashop.adapter.legacy.context").getContext().country.id')]
-        int $defaultCountryId
     ): Response {
-        $submittedData = $request->request->all('business_entity');
-
-        // Pre-fill each submitted address with a country so the State choices can be rebuilt
-        // for validation (defaults to the shop country when none was submitted).
-        $formData = [];
-        foreach ([BusinessEntityType::BILLING_ADDRESS_TYPE, BusinessEntityType::SHIPPING_ADDRESS_TYPE] as $addressType) {
-            foreach ($submittedData[$addressType] ?? [] as $index => $address) {
-                $formData[$addressType][$index][BusinessEntityAddressType::FIELD_COUNTRY_ID] =
-                    $address[BusinessEntityAddressType::FIELD_COUNTRY_ID] ?? $defaultCountryId;
-            }
-        }
-
-        $form = $formBuilder->getForm($formData);
-
+        $form = $formBuilder->getForm();
         $form->handleRequest($request);
 
         try {
@@ -203,7 +189,13 @@ class BusinessEntitiesController extends PrestaShopAdminController
         FormHandlerInterface $formHandler,
     ): Response {
         try {
-            $form = $formBuilder->getFormFor($businessEntityId);
+            /** @var BusinessEntityForViewing $businessEntityForViewing */
+            $businessEntityForViewing = $this->dispatchQuery(new GetBusinessEntityForViewing($businessEntityId));
+            $form = $formBuilder->getFormFor($businessEntityId, [], [
+                BusinessEntityType::OPTION_BILLING_ADDRESS_REQUIRED => false,
+                BusinessEntityType::OPTION_DELIVERY_ADDRESSES => $businessEntityForViewing->getDeliveryAddresses(),
+                BusinessEntityType::OPTION_INVOICE_ADDRESSES => $businessEntityForViewing->getInvoiceAddresses(),
+            ]);
         } catch (BusinessEntityException $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
 
@@ -223,18 +215,16 @@ class BusinessEntitiesController extends PrestaShopAdminController
         } catch (Exception $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
 
-            if ($e instanceof BusinessEntityNotFoundException || $e instanceof CannotUpdateBusinessEntityException) {
+            if ($e instanceof BusinessEntityNotFoundException) {
                 return $this->redirectToRoute('admin_business_entities_list');
             }
-        }
 
-        try {
-            /** @var BusinessEntityForViewing $businessEntityForViewing */
-            $businessEntityForViewing = $this->dispatchQuery(new GetBusinessEntityForViewing($businessEntityId));
-        } catch (BusinessEntityException $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
-
-            return $this->redirectToRoute('admin_business_entities_list');
+            if ($e instanceof BusinessEntityAddressNotFoundException
+                || $e instanceof BusinessIdentifierNotFoundException
+                || $e instanceof CannotUpdateBusinessEntityException
+            ) {
+                return $this->redirectToRoute('admin_business_entities_edit', ['businessEntityId' => $businessEntityId]);
+            }
         }
 
         return $this->render(
@@ -488,8 +478,13 @@ class BusinessEntitiesController extends PrestaShopAdminController
                     'Admin.Notifications.Error'
                 ),
             ],
-            UnableToCreateBusinessEntityAddress::class => $this->trans(
+            CannotAddBusinessEntityException::class => $this->trans(
                 'An error occurred while creating the business entity.',
+                [],
+                'Admin.Notifications.Error'
+            ),
+            UnableToCreateBusinessEntityAddress::class => $this->trans(
+                'An error occurred while creating the address.',
                 [],
                 'Admin.Notifications.Error'
             ),
@@ -505,6 +500,11 @@ class BusinessEntitiesController extends PrestaShopAdminController
             ),
             BusinessEntityBillingAddressConstraintException::class => [
                 BusinessEntityBillingAddressConstraintException::MISSING_BILLING_ADDRESS => $this->trans(
+                    'At least one billing address is required.',
+                    [],
+                    'Admin.Notifications.Error'
+                ),
+                BusinessEntityBillingAddressConstraintException::MISSING_BILLING_ADDRESS_USED_AS_SHIPPING => $this->trans(
                     'At least one billing address is required if you want to use default billing address as shipping address.',
                     [],
                     'Admin.Notifications.Error'
@@ -551,6 +551,11 @@ class BusinessEntitiesController extends PrestaShopAdminController
                 'The selected business ID could not be found.',
                 [],
                 'Admin.Notifications.Error'
+            ),
+            BusinessEntityAddressNotFoundException::class => $this->trans(
+                'The selected address is not linked to this business entity.',
+                [],
+                'Admin.Orderscustomers.Notification'
             ),
         ];
     }

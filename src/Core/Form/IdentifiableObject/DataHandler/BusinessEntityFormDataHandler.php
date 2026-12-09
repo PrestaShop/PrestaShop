@@ -13,16 +13,18 @@ use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\AddBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityCommand;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\SetBusinessEntityAddressesCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\SetBusinessEntityIdentifiersCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\AbstractBusinessEntityAddress;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityGeneralInformation;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityShippingAddress;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityAddressType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityGeneralInformationType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityIdentifierType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityType;
 
+/**
+ * @phpstan-import-type NewAddressData from AbstractBusinessEntityAddress
+ */
 final class BusinessEntityFormDataHandler implements FormDataHandlerInterface
 {
     public function __construct(
@@ -60,12 +62,10 @@ final class BusinessEntityFormDataHandler implements FormDataHandlerInterface
             $generalInformation->getCustomerGroupId(),
             (bool) $data[BusinessEntityType::BILLING_ADDRESS_AS_SHIPPING_ADDRESS],
             $this->buildAddresses(
-                BusinessEntityBillingAddress::class,
                 $data[BusinessEntityType::BILLING_ADDRESS_TYPE] ?? [],
                 (int) ($data[BusinessEntityType::DEFAULT_BILLING_ADDRESS] ?? 0)
             ),
             $this->buildAddresses(
-                BusinessEntityShippingAddress::class,
                 $data[BusinessEntityType::SHIPPING_ADDRESS_TYPE] ?? [],
                 (int) ($data[BusinessEntityType::DEFAULT_SHIPPING_ADDRESS] ?? 0)
             ),
@@ -76,34 +76,60 @@ final class BusinessEntityFormDataHandler implements FormDataHandlerInterface
     }
 
     /**
-     * @template T of AbstractBusinessEntityAddress
-     *
-     * @param class-string<T> $addressClass
      * @param array<int|string, array<string, mixed>> $addressesData
      *
-     * @return T[]
+     * @return array<NewAddressData>
      */
-    private function buildAddresses(string $addressClass, array $addressesData, int $defaultIndex): array
+    private function buildAddresses(array $addressesData, int $defaultIndex): array
     {
         $addresses = [];
         foreach ($addressesData as $index => $addressData) {
-            $addresses[] = new $addressClass(
-                $addressData[BusinessEntityAddressType::FIELD_ALIAS] ?? '',
-                $addressData[BusinessEntityAddressType::FIELD_ADDRESS_1] ?? '',
-                $addressData[BusinessEntityAddressType::FIELD_ADDRESS_2] ?? null,
-                $addressData[BusinessEntityAddressType::FIELD_CITY] ?? '',
-                $addressData[BusinessEntityAddressType::FIELD_POSTCODE] ?? '',
-                (int) ($addressData[BusinessEntityAddressType::FIELD_COUNTRY_ID] ?? 0),
-                (int) $index === $defaultIndex,
-                !empty($addressData[BusinessEntityAddressType::FIELD_STATE_ID])
-                    ? (int) $addressData[BusinessEntityAddressType::FIELD_STATE_ID]
-                    : null,
-                $addressData[BusinessEntityAddressType::FIELD_PHONE] ?? null,
-                $addressData[BusinessEntityAddressType::FIELD_PHONE_MOBILE] ?? null,
-            );
+            $addresses[] = $this->buildAddress($addressData, (int) $index === $defaultIndex);
         }
 
         return $addresses;
+    }
+
+    /**
+     * @param array<int|string, array<string, mixed>> $addressesData
+     *
+     * @return array<NewAddressData|array{addressId: int, default: bool}>
+     */
+    private function buildSubmittedAddresses(array $addressesData, int $defaultIndex): array
+    {
+        $addresses = [];
+        foreach ($addressesData as $index => $addressData) {
+            $isDefault = (int) $index === $defaultIndex;
+            $addresses[] = !empty($addressData[BusinessEntityAddressType::FIELD_ADDRESS_ID])
+                ? ['addressId' => (int) $addressData[BusinessEntityAddressType::FIELD_ADDRESS_ID], 'default' => $isDefault]
+                : $this->buildAddress($addressData, $isDefault);
+        }
+
+        return $addresses;
+    }
+
+    /**
+     * @param array<string, mixed> $addressData
+     *
+     * @return NewAddressData
+     */
+    private function buildAddress(array $addressData, bool $isDefault): array
+    {
+        return [
+            'alias' => $addressData[BusinessEntityAddressType::FIELD_ALIAS] ?? '',
+            'address1' => $addressData[BusinessEntityAddressType::FIELD_ADDRESS_1] ?? '',
+            'address2' => $addressData[BusinessEntityAddressType::FIELD_ADDRESS_2] ?? null,
+            'city' => $addressData[BusinessEntityAddressType::FIELD_CITY] ?? '',
+            'postcode' => $addressData[BusinessEntityAddressType::FIELD_POSTCODE] ?? '',
+            'countryId' => (int) ($addressData[BusinessEntityAddressType::FIELD_COUNTRY_ID] ?? 0),
+            'default' => $isDefault,
+            'stateId' => !empty($addressData[BusinessEntityAddressType::FIELD_STATE_ID])
+                ? (int) $addressData[BusinessEntityAddressType::FIELD_STATE_ID]
+                : null,
+            'phone' => $addressData[BusinessEntityAddressType::FIELD_PHONE] ?? null,
+            'phoneMobile' => $addressData[BusinessEntityAddressType::FIELD_PHONE_MOBILE] ?? null,
+            'dni' => $addressData[BusinessEntityAddressType::FIELD_DNI] ?? null,
+        ];
     }
 
     /**
@@ -148,7 +174,7 @@ final class BusinessEntityFormDataHandler implements FormDataHandlerInterface
             $this->shopContext->getShopConstraint()
         );
 
-        $command = (new EditBusinessEntityCommand((int) $id))
+        $editCommand = (new EditBusinessEntityCommand((int) $id))
             ->setName($generalInformationData[BusinessEntityGeneralInformationType::FIELD_NAME])
             ->setLegalName($generalInformationData[BusinessEntityGeneralInformationType::FIELD_LEGAL_NAME])
             ->setExternalRef('' === $externalRef ? null : $externalRef)
@@ -156,7 +182,22 @@ final class BusinessEntityFormDataHandler implements FormDataHandlerInterface
             ->setStatus($generalInformationData[BusinessEntityGeneralInformationType::FIELD_STATUS])
             ->setCustomerGroupId((int) $generalInformationData[BusinessEntityGeneralInformationType::FIELD_CUSTOMER_GROUP_ID]);
 
+        $setAddressesCommand = new SetBusinessEntityAddressesCommand(
+            (int) $id,
+            (bool) $data[BusinessEntityType::BILLING_ADDRESS_AS_SHIPPING_ADDRESS],
+            $this->buildSubmittedAddresses(
+                $data[BusinessEntityType::BILLING_ADDRESS_TYPE] ?? [],
+                (int) ($data[BusinessEntityType::DEFAULT_BILLING_ADDRESS] ?? 0)
+            ),
+            $this->buildSubmittedAddresses(
+                $data[BusinessEntityType::SHIPPING_ADDRESS_TYPE] ?? [],
+                (int) ($data[BusinessEntityType::DEFAULT_SHIPPING_ADDRESS] ?? 0)
+            ),
+            $this->shopContext->getShopConstraint(),
+        );
+
+        $this->commandBus->handle($setAddressesCommand);
         $this->commandBus->handle($identifiersCommand);
-        $this->commandBus->handle($command);
+        $this->commandBus->handle($editCommand);
     }
 }

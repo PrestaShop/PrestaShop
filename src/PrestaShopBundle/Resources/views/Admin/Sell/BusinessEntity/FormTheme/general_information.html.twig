@@ -1,0 +1,11 @@
+{#
+ # For the full copyright and license information, please view the
+ # docs/licenses/LICENSE.txt file that was distributed with this source code.
+ #}
+
+{%- block business_entity_general_information_widget -%}
+  {%- for section in form -%}
+    {%- if not loop.first %}<hr>{% endif -%}
+    {{- form_widget(section) -}}
+  {%- endfor -%}
+{%- endblock business_entity_general_information_widget -%}

@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\BusinessEntity\QueryHandler;
 
+use PrestaShop\PrestaShop\Adapter\BusinessEntity\Repository\BusinessEntityAddressRepository;
+use PrestaShop\PrestaShop\Adapter\BusinessEntity\Repository\BusinessEntityAddressRow;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsQueryHandler;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityNotFoundException;
@@ -21,6 +23,7 @@ final class GetBusinessEntityForEditingHandler implements GetBusinessEntityForEd
 {
     public function __construct(
         private readonly BusinessEntityRepository $businessEntityRepository,
+        private readonly BusinessEntityAddressRepository $businessEntityAddressRepository,
         private readonly ShopContext $shopContext,
     ) {
     }
@@ -49,6 +52,14 @@ final class GetBusinessEntityForEditingHandler implements GetBusinessEntityForEd
             $businessEntity->getIdCustomerGroup(),
             $businessEntity->getIdShop(),
             $businessEntity->getIdentifierValues(),
+            array_map(
+                static fn (BusinessEntityAddressRow $address): array => [
+                    'id_address' => $address->getAddressId(),
+                    'address_type' => $address->getAddressType(),
+                    'is_default' => $address->isDefault(),
+                ],
+                $this->businessEntityAddressRepository->getAddresses($businessEntityId)
+            ),
         );
     }
 }

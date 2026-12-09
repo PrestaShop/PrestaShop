@@ -127,9 +127,6 @@ class GetBusinessEntityForViewingHandlerTest extends TestCase
 
     public function testItMapsTheDefaultFlagAndSplitsAddressesByTypeWithoutCountingTheSharedOneTwice(): void
     {
-        // AC10 asks for the billing address "with default indicator if applicable": the is_default
-        // column must reach AddressForViewing::isDefault(), which is what the Default badge of
-        // View/address_list.html.twig renders. A "both" address belongs to the two lists but counts once.
         $entity = $this->getMockBusinessEntity();
         $entity->method('getBusinessEntityIdentifiers')->willReturn(new ArrayCollection());
 
@@ -139,8 +136,8 @@ class GetBusinessEntityForViewingHandlerTest extends TestCase
 
         $addressRepository = $this->createMock(BusinessEntityAddressRepository::class);
         $addressRepository->method('getAddresses')->willReturn([
-            new BusinessEntityAddressRow(10, 'HQ', AddressTypeEnum::BOTH, true),
-            new BusinessEntityAddressRow(11, 'Warehouse', AddressTypeEnum::DELIVERY, false),
+            new BusinessEntityAddressRow(10, 'HQ', AddressTypeEnum::BOTH, true, 8),
+            new BusinessEntityAddressRow(11, 'Warehouse', AddressTypeEnum::DELIVERY, false, 1),
         ]);
 
         $handler = new GetBusinessEntityForViewingHandler(
@@ -159,6 +156,7 @@ class GetBusinessEntityForViewingHandlerTest extends TestCase
         $this->assertCount(1, $invoiceAddresses, 'a "both" address is a billing address too');
         $this->assertSame(10, $invoiceAddresses[0]->getAddressId());
         $this->assertSame('HQ', $invoiceAddresses[0]->getAlias());
+        $this->assertSame(8, $invoiceAddresses[0]->getCountryId());
         $this->assertTrue($invoiceAddresses[0]->isDefault(), 'AC10 default indicator must reach the DTO');
 
         $deliveryAddresses = $result->getDeliveryAddresses();

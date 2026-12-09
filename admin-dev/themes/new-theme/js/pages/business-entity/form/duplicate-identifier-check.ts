@@ -161,9 +161,14 @@ export default class DuplicateIdentifierCheck {
       `${this.map.businessEntityBillingAddress} ${this.map.businessEntityAddressId}`,
     )).find((card) => card.dataset.addressIndex === defaultIndex);
 
+    if (defaultCard?.dataset.countryId) {
+      return defaultCard.dataset.countryId;
+    }
+
     const firstCountrySelect = document.querySelector<HTMLSelectElement>(
       `${this.map.businessEntityBillingAddress} ${this.map.businessEntityAddressCountrySelect}`,
     );
+
     const countrySelect = defaultCard?.querySelector<HTMLSelectElement>(this.map.businessEntityAddressCountrySelect)
       ?? firstCountrySelect;
 

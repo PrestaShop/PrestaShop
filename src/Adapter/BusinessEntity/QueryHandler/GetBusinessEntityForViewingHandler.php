@@ -45,22 +45,6 @@ final class GetBusinessEntityForViewingHandler implements GetBusinessEntityForVi
     }
 
     /**
-     * @return AddressTypeEnum[]
-     */
-    private static function invoiceAddressTypes(): array
-    {
-        return [AddressTypeEnum::INVOICE, AddressTypeEnum::BOTH];
-    }
-
-    /**
-     * @return AddressTypeEnum[]
-     */
-    private static function deliveryAddressTypes(): array
-    {
-        return [AddressTypeEnum::DELIVERY, AddressTypeEnum::BOTH];
-    }
-
-    /**
      * @throws BusinessEntityNotFoundException
      */
     public function handle(GetBusinessEntityForViewing $query): BusinessEntityForViewing
@@ -76,8 +60,8 @@ final class GetBusinessEntityForViewingHandler implements GetBusinessEntityForVi
 
         $languageId = $this->languageContext->getId();
         $addresses = $this->mapAddresses($this->businessEntityAddressRepository->getAddresses($businessEntityId));
-        $invoiceAddresses = $this->filterAddressesByType($addresses, self::invoiceAddressTypes());
-        $deliveryAddresses = $this->filterAddressesByType($addresses, self::deliveryAddressTypes());
+        $invoiceAddresses = $this->filterAddressesByType($addresses, AddressTypeEnum::billingTypes());
+        $deliveryAddresses = $this->filterAddressesByType($addresses, AddressTypeEnum::deliveryTypes());
         $identifiers = $this->mapIdentifiers($businessEntity);
         $linkedCustomersCount = $this->businessEntityRepository->getLinkedCustomersCount($businessEntityId);
         $addressesCount = $this->countUniqueAddresses($addresses);
@@ -155,6 +139,7 @@ final class GetBusinessEntityForViewingHandler implements GetBusinessEntityForVi
                 $this->addressFormatter->format(new AddressId($row->getAddressId())),
                 $row->getAddressType(),
                 $row->isDefault(),
+                $row->getCountryId(),
             );
         }
 

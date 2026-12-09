@@ -3,6 +3,7 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 import BusinessEntityFormMap from '@pages/business-entity/form/business-entity-form-map';
+import CountryDniRequiredToggler from '@components/country-dni-required-toggler';
 import CountryPostcodeRequiredToggler from '@components/country-postcode-required-toggler';
 import CountryStateSelectionToggler from '@components/country-state-selection-toggler';
 
@@ -26,10 +27,36 @@ export default class BusinessEntityAddressCollection {
 
   private readonly map: { [key: string]: string } = BusinessEntityFormMap;
 
+  private readonly billingCollection: HTMLElement;
+
+  private readonly shippingCollection: HTMLElement;
+
+  private readonly defaultBillingInput: HTMLInputElement;
+
+  private readonly defaultShippingInput: HTMLInputElement;
+
   constructor() {
+    const billingCollection = document.querySelector<HTMLElement>(this.map.businessEntityBillingAddressCollection);
+    const shippingCollection = document.querySelector<HTMLElement>(this.map.businessEntityShippingAddressCollection);
+    const defaultBillingInput = document.querySelector<HTMLInputElement>(this.map.businessEntityDefaultBillingAddress);
+    const defaultShippingInput = document.querySelector<HTMLInputElement>(this.map.businessEntityDefaultShippingAddress);
+
+    if (billingCollection === null || shippingCollection === null) {
+      throw new Error('BusinessEntityAddressCollection: billing or shipping addresses not found');
+    }
+
+    if (defaultBillingInput === null || defaultShippingInput === null) {
+      throw new Error('BusinessEntityAddressCollection: default address input not found');
+    }
+
+    this.billingCollection = billingCollection;
+    this.shippingCollection = shippingCollection;
+    this.defaultBillingInput = defaultBillingInput;
+    this.defaultShippingInput = defaultShippingInput;
+
     this.attachEventListeners();
-    this.initDefaultBillingAddress();
-    this.initDefaultShippingAddress();
+    this.initAddresses(AddressTypeEnum.BILLING);
+    this.initAddresses(AddressTypeEnum.SHIPPING);
     this.initShippingVisibilityToggle();
   }
 
@@ -43,7 +70,7 @@ export default class BusinessEntityAddressCollection {
     );
 
     if (toggles.length === 0) {
-      return;
+      throw new Error('BusinessEntityAddressCollection: shipping address switch not found');
     }
 
     toggles.forEach((toggle) => toggle.addEventListener('change', () => this.updateShippingFormVisibility()));
@@ -61,6 +88,9 @@ export default class BusinessEntityAddressCollection {
     for (let index = 0; index < elements.length; index += 1) {
       elements[index].classList.toggle('d-none', useBillingAsShipping);
     }
+
+    document.querySelectorAll<HTMLFieldSetElement>(this.map.businessEntityNewShippingAddressFields)
+      .forEach((fields) => fields.toggleAttribute('disabled', useBillingAsShipping));
   }
 
   private handleClick = (event: Event): void => {
@@ -74,7 +104,7 @@ export default class BusinessEntityAddressCollection {
       const addressType = addBtn.matches(this.map.addBusinessEntityBillingAddress)
         ? AddressTypeEnum.BILLING
         : AddressTypeEnum.SHIPPING;
-      this.addFormToCollection(addBtn, addressType);
+      this.addFormToCollection(addressType);
       return;
     }
 
@@ -92,120 +122,95 @@ export default class BusinessEntityAddressCollection {
     }
   };
 
-  private initDefaultShippingAddress(): void {
-    const defaultElement = document
-      .querySelector(this.map.businessEntityDefaultShippingAddress) as HTMLInputElement;
-    const defaultValue = defaultElement?.value ?? '1';
+  private initAddresses(addressType: AddressTypeEnum): void {
+    const isBilling = addressType === AddressTypeEnum.BILLING;
+    const itemSelector = isBilling ? this.map.businessEntityBillingAddress : this.map.businessEntityShippingAddress;
+    const defaultInput = isBilling ? this.defaultBillingInput : this.defaultShippingInput;
+    const addressCards: AddressCard[] = [];
 
-    document.querySelectorAll<HTMLElement>(this.map.businessEntityShippingAddress)
-      .forEach((input) => {
-        const addressCard = input.querySelector<AddressCard>(this.map.businessEntityAddressId);
+    document.querySelectorAll<HTMLElement>(itemSelector).forEach((item) => {
+      const addressCard = item.querySelector<AddressCard>(this.map.businessEntityAddressId);
 
-        if (addressCard === null) {
-          return;
-        }
+      if (addressCard === null || item.matches(this.map.businessEntityMirroredAddress)) {
+        return;
+      }
 
-        this.addRequiredToggler(addressCard);
-        this.addDeleteLink(input);
+      this.addRequiredToggler(addressCard);
+      this.toggleDefault(addressCard, false);
+      addressCards.push(addressCard);
+    });
 
-        if (addressCard.dataset.addressIndex !== defaultValue) {
-          this.addSetAsDefaultBtn(input);
-        } else {
-          this.selectedShippingAddress = input.querySelector('div.card');
-          BusinessEntityAddressCollection.addBgLightToCard(this.selectedShippingAddress);
-        }
-      });
-  }
+    const defaultCard = addressCards.find((card) => card.dataset.addressIndex === defaultInput.value) ?? addressCards[0];
 
-  private initDefaultBillingAddress(): void {
-    const defaultElement = document
-      .querySelector(this.map.businessEntityDefaultBillingAddress) as HTMLInputElement;
-    const defaultValue = defaultElement?.value ?? '1';
-
-    document.querySelectorAll<HTMLElement>(this.map.businessEntityBillingAddress)
-      .forEach((input) => {
-        const addressCard = input.querySelector<AddressCard>(this.map.businessEntityAddressId);
-
-        if (addressCard === null) {
-          return;
-        }
-
-        this.addRequiredToggler(addressCard);
-        this.addDeleteLink(input);
-
-        if (addressCard.dataset.addressIndex !== defaultValue) {
-          this.addSetAsDefaultBtn(input);
-        } else {
-          this.selectedBillingAddress = input.querySelector('div.card');
-          BusinessEntityAddressCollection.addBgLightToCard(this.selectedBillingAddress);
-        }
-      });
+    if (defaultCard) {
+      this.setDefaultAddress(defaultCard, addressType);
+    }
   }
 
   private addRequiredToggler(addressCard: AddressCard): void {
-    this.addCountryPostcodeRequiredToggler(addressCard);
-    this.addCountryStateSelectionToggler(addressCard);
+    if (addressCard.querySelector(this.map.businessEntityAddressCountrySelect) === null) {
+      return;
+    }
+
+    const cardSelector = this.getAddressCardSelector(addressCard);
+    const countrySelector = cardSelector + this.map.businessEntityAddressCountrySelect;
+
+    new CountryDniRequiredToggler(
+      countrySelector,
+      cardSelector + this.map.businessEntityAddressDniInput,
+      cardSelector + this.map.businessEntityAddressDniLabel,
+    );
+    new CountryPostcodeRequiredToggler(
+      countrySelector,
+      cardSelector + this.map.businessEntityAddressPostcodeSelect,
+      cardSelector + this.map.businessEntityAddressPostcodeLabel,
+    );
+    new CountryStateSelectionToggler(
+      countrySelector,
+      cardSelector + this.map.businessEntityAddressStateSelect,
+      cardSelector + this.map.businessEntityAddressStateBlock,
+    );
   }
 
-  private addFormToCollection(addBtn: HTMLElement, addressType: AddressTypeEnum): void {
-    const collectionHolder = document.querySelector(`.${addBtn.dataset.collectionHolderClass}`) as HTMLElement;
+  private addFormToCollection(addressType: AddressTypeEnum): void {
+    const collectionHolder = addressType === AddressTypeEnum.BILLING ? this.billingCollection : this.shippingCollection;
+    const index = collectionHolder.dataset.index ?? '0';
+    const template = document.createElement('template');
+    template.innerHTML = (collectionHolder.dataset.prototype ?? '').replace(/__name__/g, index).trim();
+
+    const addressCard = <AddressCard | null>template.content.firstElementChild;
+
+    if (addressCard === null || !addressCard.matches(this.map.businessEntityAddressId)) {
+      throw new Error('BusinessEntityAddressCollection: address prototype not found');
+    }
 
     const item = document.createElement('li');
-
-    item.innerHTML = collectionHolder
-      .dataset
-      .prototype!
-      .replace(
-        /__name__/g,
-        collectionHolder.dataset.index!,
-      );
-
-    this.addDeleteLink(item);
-    const addressCard = item.querySelector('div.card') as AddressCard;
+    item.appendChild(addressCard);
 
     if (addressType === AddressTypeEnum.BILLING && !this.selectedBillingAddress) {
       this.setDefaultAddress(addressCard, AddressTypeEnum.BILLING);
     } else if (addressType === AddressTypeEnum.SHIPPING && !this.selectedShippingAddress) {
       this.setDefaultAddress(addressCard, AddressTypeEnum.SHIPPING);
-    } else {
-      this.addSetAsDefaultBtn(item);
     }
 
-    collectionHolder.appendChild(item);
+    collectionHolder.insertBefore(item, collectionHolder.querySelector(this.map.businessEntityMirroredAddress));
 
     this.addRequiredToggler(addressCard);
 
-    collectionHolder.dataset.index = String(Number(collectionHolder.dataset.index) + 1);
+    collectionHolder.dataset.index = String(Number(index) + 1);
 
     this.renumberAddresses(collectionHolder);
+
+    addressCard.querySelector<HTMLInputElement>(this.map.businessEntityAddressAliasInput)?.focus();
   }
 
   private renumberAddresses(collectionHolder: HTMLElement): void {
     const template = collectionHolder.dataset.addressLabelTemplate ?? '';
     const labels = collectionHolder
-      .querySelectorAll<HTMLElement>(`li ${this.map.businessEntityAddressPosition}`);
+      .querySelectorAll<HTMLElement>(`li:not(.d-none) ${this.map.businessEntityAddressPosition}`);
 
     for (let index = 0; index < labels.length; index += 1) {
       labels[index].textContent = template.replace('%position%', String(index + 1));
-    }
-  }
-
-  private addDeleteLink(item: HTMLElement): void {
-    const removeFormButton = document.createElement('button');
-    removeFormButton.type = 'button';
-    removeFormButton.className = `btn btn-link ${this.map.deleteBusinessEntityAddress.slice(1)}`;
-
-    const icon = document.createElement('i');
-    icon.className = 'material-icons text-danger';
-    icon.textContent = 'delete';
-
-    removeFormButton.appendChild(icon);
-
-    const selector = this.map.deleteBusinessEntityAddressBtnPlaceholder;
-    const removeFormButtonLocation = item.querySelector(selector);
-
-    if (removeFormButtonLocation) {
-      removeFormButtonLocation.replaceChildren(removeFormButton);
     }
   }
 
@@ -216,52 +221,83 @@ export default class BusinessEntityAddressCollection {
       return;
     }
 
+    const addressCard = item.querySelector(this.map.businessEntityAddressId);
+    const isDefaultBilling = addressCard !== null && addressCard === this.selectedBillingAddress;
+    const isDefaultShipping = addressCard !== null && addressCard === this.selectedShippingAddress;
+
+    if (isDefaultBilling || isDefaultShipping) {
+      if (!this.canRemoveDefaultAddress(item)) {
+        window.showErrorMessage(item.parentElement?.dataset.defaultAddressRemovalError ?? '');
+        return;
+      }
+
+      if (isDefaultBilling) {
+        this.selectedBillingAddress = null;
+      } else {
+        this.selectedShippingAddress = null;
+      }
+    }
+
+    const addButtonSelector = item.matches(this.map.businessEntityBillingAddress)
+      ? this.map.addBusinessEntityBillingAddress
+      : this.map.addBusinessEntityShippingAddress;
+    const linkedAddressId = this.getLinkedAddressId(item);
+    const twins = linkedAddressId !== null ? this.findTwins(item, linkedAddressId) : [];
+    [item, ...twins].forEach((removedItem) => this.removeItem(removedItem));
+
+    this.updateMirroredAddresses();
+
+    document.querySelector<HTMLElement>(addButtonSelector)?.focus();
+  }
+
+  private canRemoveDefaultAddress(item: HTMLElement): boolean {
+    const ownItems = Array.from(item.parentElement?.children ?? [])
+      .filter((sibling) => !sibling.matches(this.map.businessEntityMirroredAddress));
+
+    return ownItems.length === 1 && item.querySelector(this.map.businessEntityStoredDefaultAddress) === null;
+  }
+
+  private getLinkedAddressId(item: HTMLElement): string | null {
+    if (item.matches(this.map.businessEntityMirroredAddress)) {
+      return item.dataset.addressId ?? null;
+    }
+
+    const addressIdInput = item.querySelector<HTMLInputElement>(this.map.businessEntityLinkedAddressIdInput);
+
+    return addressIdInput?.value || null;
+  }
+
+  private findTwins(item: HTMLElement, addressId: string): HTMLElement[] {
+    const isMirrored = item.matches(this.map.businessEntityMirroredAddress);
+
+    if (!isMirrored && !item.matches(this.map.businessEntityBillingAddress)) {
+      return [];
+    }
+
+    const twinSelector = isMirrored ? this.map.businessEntityBillingAddress : this.map.businessEntityMirroredAddress;
+
+    return Array.from(document.querySelectorAll<HTMLElement>(twinSelector))
+      .filter((twin) => this.getLinkedAddressId(twin) === addressId);
+  }
+
+  private updateMirroredAddresses(): void {
+    const defaultBillingItem = this.selectedBillingAddress?.closest('li') ?? null;
+    const defaultBillingAddressId = defaultBillingItem ? this.getLinkedAddressId(defaultBillingItem) : null;
+
+    document.querySelectorAll<HTMLElement>(this.map.businessEntityMirroredAddress).forEach((mirroredItem) => {
+      mirroredItem.classList.toggle('d-none', mirroredItem.dataset.addressId === defaultBillingAddressId);
+    });
+
+    this.renumberAddresses(this.shippingCollection);
+  }
+
+  private removeItem(item: HTMLElement): void {
     const collectionHolder = item.parentElement;
-
-    if (item.querySelector(this.map.businessEntityAddressId) === this.selectedShippingAddress) {
-      const addressIndex = this.selectedShippingAddress?.dataset.addressIndex;
-      const addressCardElementSelector = `${this.map.businessEntityShippingAddress} `
-        + `div.card:not([data-address-index="${addressIndex}"])`;
-      this.setDefaultAddress(
-        document.querySelector(addressCardElementSelector) as AddressCard,
-        AddressTypeEnum.SHIPPING,
-      );
-    }
-
-    if (item.querySelector(this.map.businessEntityAddressId) === this.selectedBillingAddress) {
-      const addressIndex = this.selectedBillingAddress?.dataset.addressIndex;
-      const addressCardElementSelector = `${this.map.businessEntityBillingAddress} `
-        + `div.card:not([data-address-index="${addressIndex}"])`;
-      this.setDefaultAddress(
-        document.querySelector(addressCardElementSelector) as AddressCard,
-        AddressTypeEnum.BILLING,
-      );
-    }
 
     item.remove();
 
     if (collectionHolder) {
       this.renumberAddresses(collectionHolder);
-    }
-  }
-
-  private addSetAsDefaultBtn(item: HTMLElement): void {
-    const setAsDefaultBtn = document.createElement('button');
-    setAsDefaultBtn.type = 'button';
-    setAsDefaultBtn.className = `btn btn-link ${this.map.setAsDefaultBusinessEntityAddress.slice(1)}`;
-    setAsDefaultBtn.textContent = window.translate_javascripts['Set as default'];
-
-    const setAsDefaultBtnLocation = item.querySelector(
-      this.map.setAsDefaultBusinessEntityAddressBtnPlaceholder,
-    );
-
-    // `item` may be the <li> wrapper or the card itself: target the card to mirror addBgLightToCard.
-    const card = item.matches('div.card') ? item : item.querySelector('div.card');
-    card?.classList.remove('bg-light');
-    card?.querySelector('div.card-header')?.classList.remove('bg-light');
-
-    if (setAsDefaultBtnLocation) {
-      setAsDefaultBtnLocation.replaceChildren(setAsDefaultBtn);
     }
   }
 
@@ -279,64 +315,38 @@ export default class BusinessEntityAddressCollection {
     this.setDefaultAddress(addressCard, addressType);
   }
 
-  private static addBgLightToCard(element: AddressCard | null): void {
-    element?.classList.add('bg-light');
-    element?.querySelector('div.card-header')?.classList.add('bg-light');
+  private toggleDefault(addressCard: AddressCard, isDefault: boolean): void {
+    addressCard.classList.toggle('bg-light', isDefault);
+    addressCard.querySelector(this.map.businessEntityAddressCardHeader)?.classList.toggle('bg-light', isDefault);
+    addressCard.querySelector(this.map.businessEntityDefaultAddressBadge)?.classList.toggle('d-none', !isDefault);
+    addressCard.querySelector(this.map.setAsDefaultBusinessEntityAddress)?.classList.toggle('d-none', isDefault);
   }
 
-  private setDefaultAddress(element: AddressCard, addressType: AddressTypeEnum): void {
-    let selector: string;
+  private setDefaultAddress(addressCard: AddressCard, addressType: AddressTypeEnum): void {
+    const isBilling = addressType === AddressTypeEnum.BILLING;
+    const previousDefaultCard = isBilling ? this.selectedBillingAddress : this.selectedShippingAddress;
 
-    switch (addressType) {
-      case AddressTypeEnum.BILLING:
-        selector = this.map.businessEntityDefaultBillingAddress;
-        break;
-      default:
-        selector = this.map.businessEntityDefaultShippingAddress;
+    if (previousDefaultCard) {
+      this.toggleDefault(previousDefaultCard, false);
     }
 
-    if (element) {
-      const defaultBtnPlaceholder = element
-        .querySelector(this.map.setAsDefaultBusinessEntityAddressBtnPlaceholder) as HTMLElement;
-      defaultBtnPlaceholder.innerHTML = '';
-      BusinessEntityAddressCollection.addBgLightToCard(element);
-    }
+    this.toggleDefault(addressCard, true);
 
-    if (addressType === AddressTypeEnum.BILLING) {
-      if (this.selectedBillingAddress) {
-        this.addSetAsDefaultBtn(this.selectedBillingAddress);
-      }
-      this.selectedBillingAddress = element;
-    } else if (addressType === AddressTypeEnum.SHIPPING) {
-      if (this.selectedShippingAddress) {
-        this.addSetAsDefaultBtn(this.selectedShippingAddress);
-      }
-      this.selectedShippingAddress = element;
+    if (isBilling) {
+      this.selectedBillingAddress = addressCard;
+      this.defaultBillingInput.value = addressCard.dataset.addressIndex;
+      this.updateMirroredAddresses();
+    } else {
+      this.selectedShippingAddress = addressCard;
+      this.defaultShippingInput.value = addressCard.dataset.addressIndex;
     }
-
-    const defaultAddressElement = document.querySelector(selector) as HTMLInputElement;
-    defaultAddressElement.value = element?.dataset.addressIndex ?? '0';
   }
 
-  private addCountryPostcodeRequiredToggler(item: AddressCard): void {
-    const {addressIndex} = item.dataset;
-    const itemSelector = `[data-address-index="${addressIndex}"] `;
+  private getAddressCardSelector(item: AddressCard): string {
+    const collectionSelector = item.closest(this.map.businessEntityBillingAddressCollection)
+      ? this.map.businessEntityBillingAddressCollection
+      : this.map.businessEntityShippingAddressCollection;
 
-    new CountryPostcodeRequiredToggler(
-      itemSelector + this.map.businessEntityAddressCountrySelect,
-      itemSelector + this.map.businessEntityAddressPostcodeSelect,
-      itemSelector + this.map.businessEntityAddressPostcodeLabel,
-    );
-  }
-
-  private addCountryStateSelectionToggler(item: AddressCard): void {
-    const {addressIndex} = item.dataset;
-    const itemSelector = `[data-address-index="${addressIndex}"] `;
-
-    new CountryStateSelectionToggler(
-      itemSelector + this.map.businessEntityAddressCountrySelect,
-      itemSelector + this.map.businessEntityAddressStateSelect,
-      itemSelector + this.map.businessEntityAddressStateBlock,
-    );
+    return `${collectionSelector} [data-address-index="${item.dataset.addressIndex}"] `;
   }
 }

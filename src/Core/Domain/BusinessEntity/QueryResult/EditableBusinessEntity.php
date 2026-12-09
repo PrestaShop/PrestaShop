@@ -8,15 +8,17 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult;
 
+use PrestaShopBundle\Entity\Enum\AddressTypeEnum;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 
 /**
- * Transfers the editable general-information fields of a business entity to the edit form.
+ * @phpstan-type AddressValue array{id_address: int, address_type: AddressTypeEnum, is_default: bool}
  */
 class EditableBusinessEntity
 {
     /**
      * @param array<int, string> $identifierValues values indexed by business identifier id
+     * @param array<int, AddressValue> $addressValues
      */
     public function __construct(
         private readonly int $businessEntityId,
@@ -28,6 +30,7 @@ class EditableBusinessEntity
         private readonly int $customerGroupId,
         private readonly int $shopId,
         private readonly array $identifierValues,
+        private readonly array $addressValues,
     ) {
     }
 
@@ -77,5 +80,13 @@ class EditableBusinessEntity
     public function getIdentifierValues(): array
     {
         return $this->identifierValues;
+    }
+
+    /**
+     * @return array<int, AddressValue>
+     */
+    public function getAddressValues(): array
+    {
+        return $this->addressValues;
     }
 }
