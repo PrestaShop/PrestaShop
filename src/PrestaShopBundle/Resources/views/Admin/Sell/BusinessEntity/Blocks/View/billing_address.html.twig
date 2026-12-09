@@ -3,7 +3,7 @@
  # docs/licenses/LICENSE.txt file that was distributed with this source code.
  #}
 
-{{ include('@PrestaShop/Admin/Sell/BusinessEntity/Blocks/View/_address_card.html.twig', {
+{{ include('@PrestaShop/Admin/Sell/BusinessEntity/Blocks/View/address_list.html.twig', {
   addresses: businessEntity.invoiceAddresses,
   title: 'Billing address'|trans({}, 'Admin.Orderscustomers.Feature'),
   emptyLabel: 'No billing addresses configured'|trans({}, 'Admin.Orderscustomers.Feature'),
