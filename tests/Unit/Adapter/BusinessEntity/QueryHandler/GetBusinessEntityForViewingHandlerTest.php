@@ -129,7 +129,7 @@ class GetBusinessEntityForViewingHandlerTest extends TestCase
     {
         // AC10 asks for the billing address "with default indicator if applicable": the is_default
         // column must reach AddressForViewing::isDefault(), which is what the Default badge of
-        // _address_card.html.twig renders. A "both" address belongs to the two lists but counts once.
+        // View/address_list.html.twig renders. A "both" address belongs to the two lists but counts once.
         $entity = $this->getMockBusinessEntity();
         $entity->method('getBusinessEntityIdentifiers')->willReturn(new ArrayCollection());
 
