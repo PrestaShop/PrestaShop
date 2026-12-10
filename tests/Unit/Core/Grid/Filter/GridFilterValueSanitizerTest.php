@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Grid\Filter;
 
+use ArrayObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Grid\Action\Bulk\BulkActionCollection;
 use PrestaShop\PrestaShop\Core\Grid\Action\GridActionCollection;
@@ -38,6 +39,7 @@ use PrestaShopBundle\Form\FormCloner;
 use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
+use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
@@ -174,6 +176,11 @@ class GridFilterValueSanitizerTest extends TestCase
                 'price' => ['min_field' => '1,5'],
             ],
             ['id_product' => ['max_field' => '10']],
+        ];
+
+        yield 'scalar not matching the data class of a field is removed' => [
+            ['period' => 'x', 'reference' => 'demo'],
+            ['reference' => 'demo'],
         ];
 
         // Symfony sets an empty data on a single choice field when the value is not a choice
@@ -334,6 +341,8 @@ class GridFilterValueSanitizerTest extends TestCase
                     })
                 );
                 $formBuilder->add('unmapped_number', NumberType::class, ['mapped' => false]);
+                // A module field holding an object, without children to map it to
+                $formBuilder->add('period', FormType::class, ['data_class' => ArrayObject::class]);
                 // A module compound field whose listener normalizes decimal commas before they reach its children
                 $formBuilder->add(
                     $formBuilder->create('dimensions', IntegerMinMaxFilterType::class)
