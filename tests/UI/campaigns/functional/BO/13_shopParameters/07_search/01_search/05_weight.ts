@@ -578,7 +578,7 @@ describe('BO - Shop Parameters - Search: Weight', async () => {
         await testContext.addContextItem(this, 'testIdentifier', 'clickRebuildEntireIndex', baseContext);
 
         const result = await boSearchPage.clickRebuildEntireIndex(page);
-        expect(result).to.contains(boSearchPage.successfulUpdateMessage);
+        expect(result).to.contains(boSearchPage.successfulIndexRebuildMessage);
       });
 
       it('should view my shop', async function () {
@@ -655,7 +655,7 @@ describe('BO - Shop Parameters - Search: Weight', async () => {
         await testContext.addContextItem(this, 'testIdentifier', 'clickRebuildEntireIndexWeightOrder', baseContext);
 
         const result = await boSearchPage.clickRebuildEntireIndex(page);
-        expect(result).to.contains(boSearchPage.successfulUpdateMessage);
+        expect(result).to.contains(boSearchPage.successfulIndexRebuildMessage);
       });
 
       it('should view my shop', async function () {
@@ -783,7 +783,7 @@ describe('BO - Shop Parameters - Search: Weight', async () => {
         await testContext.addContextItem(this, 'testIdentifier', 'clickRebuildEntireIndexWeightReverseOrder', baseContext);
 
         const result = await boSearchPage.clickRebuildEntireIndex(page);
-        expect(result).to.contains(boSearchPage.successfulUpdateMessage);
+        expect(result).to.contains(boSearchPage.successfulIndexRebuildMessage);
       });
 
       it('should view my shop', async function () {
@@ -887,7 +887,7 @@ describe('BO - Shop Parameters - Search: Weight', async () => {
         await testContext.addContextItem(this, 'testIdentifier', 'clickRebuildEntireIndexEmptyWeight', baseContext);
 
         const result = await boSearchPage.clickRebuildEntireIndex(page);
-        expect(result).to.contains(boSearchPage.successfulUpdateMessage);
+        expect(result).to.contains(boSearchPage.successfulIndexRebuildMessage);
       });
 
       it('should view my shop', async function () {

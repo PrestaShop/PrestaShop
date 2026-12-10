@@ -177,11 +177,11 @@ describe('BO - Shop Parameters - Search : Maximum word length (in characters)', 
     expect(textResult).to.contains(boSearchPage.errorFillFieldMessage);
   });
 
-  it('should set the maximum word length to "vhgfud"', async function () {
+  it('should set the maximum word length to "-1"', async function () {
     await testContext.addContextItem(this, 'testIdentifier', 'setMaxWordLengthToError', baseContext);
 
     page = await foHummingbirdSearchResultsPage.changePage(browserContext, 0);
-    const textResult = await boSearchPage.setMaximumWordLength(page, 'vhgfud');
+    const textResult = await boSearchPage.setMaximumWordLength(page, -1);
     expect(textResult).to.contains(boSearchPage.errorMaxWordLengthInvalidMessage);
   });
 
