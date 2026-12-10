@@ -28,6 +28,8 @@ describe('BO - Modules - GDPR: Customer activity tracking', async () => {
   let browserContext: BrowserContext;
   let page: Page;
   const customerData: FakerCustomer = new FakerCustomer();
+  // Rows logged by the previous campaigns, like the consents of their newsletter subscriptions
+  let numRowsBefore: number = 0;
 
   describe('Customer activity tracking', async () => {
     before(async function () {
@@ -89,8 +91,8 @@ describe('BO - Modules - GDPR: Customer activity tracking', async () => {
     it('should check the Customer Activity list', async function () {
       await testContext.addContextItem(this, 'testIdentifier', 'checkCustomerActivityList', baseContext);
 
-      const numRows = await modPsGdprBoTabCustomerActivity.getNumberOfElementInGrid(page);
-      expect(numRows).to.equal(1);
+      numRowsBefore = await modPsGdprBoTabCustomerActivity.getNumberOfElementInGrid(page);
+      expect(numRowsBefore).to.be.at.least(0);
     });
 
     it('should go to FO', async function () {
@@ -177,7 +179,7 @@ describe('BO - Modules - GDPR: Customer activity tracking', async () => {
       await modPsGdprBoTabCustomerActivity.reloadPage(page);
 
       const numRows = await modPsGdprBoTabCustomerActivity.getNumberOfElementInGrid(page);
-      expect(numRows).to.equal(3);
+      expect(numRows).to.equal(numRowsBefore + 2);
 
       const row1Name = await modPsGdprBoTabCustomerActivity.getTextColumnFromTable(page, 1, 1);
       expect(row1Name).to.equal(`${dataCustomers.johnDoe.firstName} ${dataCustomers.johnDoe.lastName}`);
@@ -227,7 +229,7 @@ describe('BO - Modules - GDPR: Customer activity tracking', async () => {
       await modPsGdprBoTabCustomerActivity.reloadPage(page);
 
       const numRows = await modPsGdprBoTabCustomerActivity.getNumberOfElementInGrid(page);
-      expect(numRows).to.equal(4);
+      expect(numRows).to.equal(numRowsBefore + 3);
 
       const row1Name = await modPsGdprBoTabCustomerActivity.getTextColumnFromTable(page, 1, 1);
       expect(row1Name).to.equal(`${customerData.firstName} ${customerData.lastName}`);

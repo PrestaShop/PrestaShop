@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "14a34dd48397abdefecca150c1f5494e",
+    "content-hash": "bef41104d39c37972a4662153666b8e4",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -5382,16 +5382,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "dev-dev",
+            "version": "v0.10.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/ps_apiresources.git",
-                "reference": "fbb99ce676be889aae4d6a6b72c03c6409db97fe"
+                "reference": "480839a978238dca70d5c9709ee526d9eaccc027"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/fbb99ce676be889aae4d6a6b72c03c6409db97fe",
-                "reference": "fbb99ce676be889aae4d6a6b72c03c6409db97fe",
+                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/480839a978238dca70d5c9709ee526d9eaccc027",
+                "reference": "480839a978238dca70d5c9709ee526d9eaccc027",
                 "shasum": ""
             },
             "require": {
@@ -5405,7 +5405,6 @@
                 "prestashop/php-dev-tools": "^4.3",
                 "rector/rector": "^2.0"
             },
-            "default-branch": true,
             "type": "prestashop-module",
             "autoload": {
                 "psr-4": {
@@ -5476,10 +5475,10 @@
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
             "support": {
-                "source": "https://github.com/PrestaShop/ps_apiresources/tree/dev",
+                "source": "https://github.com/PrestaShop/ps_apiresources/tree/v0.10.1",
                 "issues": "https://github.com/PrestaShop/ps_apiresources/issues"
             },
-            "time": "2026-11-16T16:43:12+00:00"
+            "time": "2026-12-09T19:26:33+00:00"
         },
         {
             "name": "prestashop/ps_banner",
@@ -6161,16 +6160,16 @@
         },
         {
             "name": "prestashop/ps_emailsubscription",
-            "version": "v3.0.1",
+            "version": "v3.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/ps_emailsubscription.git",
-                "reference": "0dc8168e5c058adb9e16a72f3bbdbb0b2b36145e"
+                "reference": "9cf8f9a4fb68871a17eb4152e28710d6cf8e2b39"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_emailsubscription/zipball/0dc8168e5c058adb9e16a72f3bbdbb0b2b36145e",
-                "reference": "0dc8168e5c058adb9e16a72f3bbdbb0b2b36145e",
+                "url": "https://api.github.com/repos/PrestaShop/ps_emailsubscription/zipball/9cf8f9a4fb68871a17eb4152e28710d6cf8e2b39",
+                "reference": "9cf8f9a4fb68871a17eb4152e28710d6cf8e2b39",
                 "shasum": ""
             },
             "require": {
@@ -6199,9 +6198,10 @@
             "homepage": "https://github.com/PrestaShop/ps_emailsubscription",
             "support": {
                 "issues": "https://github.com/PrestaShop/ps_emailsubscription/issues",
-                "source": "https://github.com/PrestaShop/ps_emailsubscription/tree/v3.0.1"
+                "source": "https://github.com/PrestaShop/ps_emailsubscription/tree/v3.0.2"
             },
-            "time": "2026-10-28T10:26:55+00:00"
+            "time": "2026-12-09T17:21:14+00:00",
+            "published-time": "2026-12-09T17:53:56+00:00"
         },
         {
             "name": "prestashop/ps_facetedsearch",
@@ -7026,16 +7026,16 @@
         },
         {
             "name": "prestashop/psgdpr",
-            "version": "v1.4.4",
+            "version": "v1.4.6",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/psgdpr.git",
-                "reference": "4d25dc92b4c65c89d94331951db8118955ad580c"
+                "reference": "b17da31565ea3f486a8502c3764b6a03c68c4fdd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/psgdpr/zipball/4d25dc92b4c65c89d94331951db8118955ad580c",
-                "reference": "4d25dc92b4c65c89d94331951db8118955ad580c",
+                "url": "https://api.github.com/repos/PrestaShop/psgdpr/zipball/b17da31565ea3f486a8502c3764b6a03c68c4fdd",
+                "reference": "b17da31565ea3f486a8502c3764b6a03c68c4fdd",
                 "shasum": ""
             },
             "require-dev": {
@@ -7063,9 +7063,10 @@
             "homepage": "https://github.com/PrestaShopCorp/psgdpr",
             "support": {
                 "issues": "https://github.com/PrestaShop/psgdpr/issues",
-                "source": "https://github.com/PrestaShop/psgdpr/tree/v1.4.4"
+                "source": "https://github.com/PrestaShop/psgdpr/tree/v1.4.6"
             },
-            "time": "2026-11-03T12:42:54+00:00"
+            "time": "2026-12-09T18:59:27+00:00",
+            "published-time": "2026-12-09T19:07:44+00:00"
         },
         {
             "name": "prestashop/statsbestcategories",
@@ -18752,9 +18753,7 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {
-        "prestashop/ps_apiresources": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
