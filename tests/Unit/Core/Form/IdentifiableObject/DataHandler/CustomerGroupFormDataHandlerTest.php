@@ -13,6 +13,8 @@ use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\SetCustomerGroupAuthorizedModulesCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\SetCustomerGroupCategoryReductionsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\CategoryReduction;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 use PrestaShop\PrestaShop\Core\Domain\Module\ValueObject\ModuleId;
@@ -25,7 +27,10 @@ class CustomerGroupFormDataHandlerTest extends TestCase
 {
     private const CONTEXT_SHOP_IDS = [1, 2];
 
-    private ?object $dispatchedCommand = null;
+    /**
+     * @var object[]
+     */
+    private array $dispatchedCommands = [];
 
     public function testCreate(): void
     {
@@ -38,7 +43,8 @@ class CustomerGroupFormDataHandlerTest extends TestCase
         ]);
 
         $this->assertSame(42, $groupId);
-        $command = $this->dispatchedCommand;
+        $this->assertCount(1, $this->dispatchedCommands);
+        $command = $this->dispatchedCommands[0];
         $this->assertInstanceOf(AddCustomerGroupCommand::class, $command);
         $this->assertSame([1 => 'Wholesale', 2 => 'Grossiste'], $command->getLocalizedNames());
         $this->assertSame('12.5', (string) $command->getReductionPercent());
@@ -56,7 +62,8 @@ class CustomerGroupFormDataHandlerTest extends TestCase
             'show_prices' => true,
         ]);
 
-        $command = $this->dispatchedCommand;
+        $this->assertCount(1, $this->dispatchedCommands);
+        $command = $this->dispatchedCommands[0];
         $this->assertInstanceOf(AddCustomerGroupCommand::class, $command);
         $this->assertFalse($command->displayPriceTaxExcluded());
         $this->assertSame(self::CONTEXT_SHOP_IDS, $this->getShopIdValues($command->getShopIds()));
@@ -78,7 +85,19 @@ class CustomerGroupFormDataHandlerTest extends TestCase
             'authorized_modules' => ['12', '7'],
         ]);
 
-        $command = $this->dispatchedCommand;
+        // The modules come first: the shops the edition adds to the group get every installed module
+        $this->assertCount(3, $this->dispatchedCommands);
+        [$modulesCommand, $command, $reductionsCommand] = $this->dispatchedCommands;
+
+        $this->assertInstanceOf(SetCustomerGroupAuthorizedModulesCommand::class, $modulesCommand);
+        $this->assertSame(7, $modulesCommand->getCustomerGroupId()->getValue());
+        $this->assertSame(
+            [12, 7],
+            array_map(static fn (ModuleId $moduleId): int => $moduleId->getValue(), $modulesCommand->getModuleIds())
+        );
+        // The modules are only set on the shops of the context
+        $this->assertEquals(ShopConstraint::shop(2), $modulesCommand->getShopConstraint());
+
         $this->assertInstanceOf(EditCustomerGroupCommand::class, $command);
         $this->assertSame(7, $command->getCustomerGroupId()->getValue());
         $this->assertSame([1 => 'Wholesale'], $command->getLocalizedNames());
@@ -86,6 +105,9 @@ class CustomerGroupFormDataHandlerTest extends TestCase
         $this->assertFalse($command->displayPriceTaxExcluded());
         $this->assertTrue($command->showPrice());
         $this->assertSame([1, 2], $this->getShopIdValues($command->getShopIds()));
+
+        $this->assertInstanceOf(SetCustomerGroupCategoryReductionsCommand::class, $reductionsCommand);
+        $this->assertSame(7, $reductionsCommand->getCustomerGroupId()->getValue());
         $this->assertSame(
             [[4, '10.5'], [9, '20']],
             array_map(
@@ -93,15 +115,9 @@ class CustomerGroupFormDataHandlerTest extends TestCase
                     $categoryReduction->getCategoryId()->getValue(),
                     (string) $categoryReduction->getReductionPercent(),
                 ],
-                $command->getCategoryReductions()
+                $reductionsCommand->getCategoryReductions()
             )
         );
-        $this->assertSame(
-            [12, 7],
-            array_map(static fn (ModuleId $moduleId): int => $moduleId->getValue(), $command->getAuthorizedModuleIds())
-        );
-        // The modules are only replaced on the shops of the context
-        $this->assertEquals(ShopConstraint::shop(2), $command->getAuthorizedModulesShopConstraint());
     }
 
     public function testUpdateWithoutTheEditionFieldsKeepsThemUnchanged(): void
@@ -113,11 +129,10 @@ class CustomerGroupFormDataHandlerTest extends TestCase
             'show_prices' => true,
         ]);
 
-        $command = $this->dispatchedCommand;
+        $this->assertCount(1, $this->dispatchedCommands);
+        $command = $this->dispatchedCommands[0];
         $this->assertInstanceOf(EditCustomerGroupCommand::class, $command);
         $this->assertNull($command->getShopIds());
-        $this->assertNull($command->getCategoryReductions());
-        $this->assertNull($command->getAuthorizedModuleIds());
     }
 
     public function testUpdateWithAnEmptyListRemovesEveryCategoryReductionAndModule(): void
@@ -131,20 +146,21 @@ class CustomerGroupFormDataHandlerTest extends TestCase
             'authorized_modules' => [],
         ]);
 
-        $command = $this->dispatchedCommand;
-        $this->assertInstanceOf(EditCustomerGroupCommand::class, $command);
-        $this->assertSame([], $command->getCategoryReductions());
-        $this->assertSame([], $command->getAuthorizedModuleIds());
+        $this->assertCount(3, $this->dispatchedCommands);
+        [$modulesCommand, , $reductionsCommand] = $this->dispatchedCommands;
+        $this->assertInstanceOf(SetCustomerGroupAuthorizedModulesCommand::class, $modulesCommand);
+        $this->assertSame([], $modulesCommand->getModuleIds());
+        $this->assertInstanceOf(SetCustomerGroupCategoryReductionsCommand::class, $reductionsCommand);
+        $this->assertSame([], $reductionsCommand->getCategoryReductions());
     }
 
     private function buildDataHandler(?GroupId $createdGroupId = null): CustomerGroupFormDataHandler
     {
         $commandBus = $this->createMock(CommandBusInterface::class);
         $commandBus
-            ->expects($this->once())
             ->method('handle')
             ->willReturnCallback(function (object $command) use ($createdGroupId): ?GroupId {
-                $this->dispatchedCommand = $command;
+                $this->dispatchedCommands[] = $command;
 
                 return $createdGroupId;
             })
