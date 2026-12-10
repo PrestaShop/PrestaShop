@@ -95,6 +95,9 @@ final class AddCartRuleToOrderHandler extends AbstractOrderHandler implements Ad
             if (!Validate::isLoadedObject($orderInvoice)) {
                 throw new OrderException('Can\'t load Order Invoice object');
             }
+            if ((int) $orderInvoice->id_order !== (int) $order->id) {
+                throw new OrderException('You cannot use this invoice for the order');
+            }
         }
         $this->assertAmountCartRule($command, $order, $orderInvoice);
         $this->assertFreeShippingCartRule($command, $order, $orderInvoice);

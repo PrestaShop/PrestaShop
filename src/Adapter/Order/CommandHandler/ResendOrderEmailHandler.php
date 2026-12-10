@@ -36,6 +36,10 @@ final class ResendOrderEmailHandler extends AbstractOrderCommandHandler implemen
         }
 
         $history = new OrderHistory($command->getOrderHistoryId());
+        // The e-mail goes to the customer of the history entry's order, with the content of $order
+        if (!Validate::isLoadedObject($history) || (int) $history->id_order !== (int) $order->id) {
+            throw new OrderException('The order history entry does not belong to the order.');
+        }
 
         $carrier = new Carrier($order->id_carrier, (int) $order->getAssociatedLanguage()->getId());
         $templateVars = [];

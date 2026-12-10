@@ -36,12 +36,7 @@ Feature: Edit an order whose combination was removed from the catalogue
   Scenario: CONTROL changing the shipping address of an order whose combination still exists
     Given order "bo_order1" should have following details:
       | total_products | 20.00 |
-    And I create customer "controlCombinationCustomer" with following details:
-      | firstName | testFirstName                     |
-      | lastName  | testLastName                      |
-      | email     | control-combination@mailexample.eu |
-      | password  | secret                            |
-    And I add new address to customer "controlCombinationCustomer" with following details:
+    And I add new address to customer "testCustomer" with following details:
       | Address alias | control-combination-address |
       | First name    | testFirstName               |
       | Last name     | testLastName                |
@@ -57,12 +52,7 @@ Feature: Edit an order whose combination was removed from the catalogue
   Scenario: Changing the shipping address still works once the ordered combination is deleted
     Given order "bo_order1" should have following details:
       | total_products | 20.00 |
-    And I create customer "deletedCombinationCustomer" with following details:
-      | firstName | testFirstName                      |
-      | lastName  | testLastName                       |
-      | email     | deleted-combination@mailexample.eu |
-      | password  | secret                             |
-    And I add new address to customer "deletedCombinationCustomer" with following details:
+    And I add new address to customer "testCustomer" with following details:
       | Address alias | deleted-combination-address |
       | First name    | testFirstName               |
       | Last name     | testLastName                |

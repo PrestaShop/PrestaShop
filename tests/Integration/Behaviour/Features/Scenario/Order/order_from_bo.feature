@@ -499,12 +499,7 @@ Feature: Order from Back Office (BO)
     And order "bo_order3" has status "Delivered"
 
   Scenario: Change order shipping address
-    Given I create customer "testFirstName" with following details:
-      | firstName        | testFirstName                      |
-      | lastName         | testLastName                       |
-      | email            | test@mailexample.eu                |
-      | password         | secret                             |
-    When I add new address to customer "testFirstName" with following details:
+    Given I add new address to customer "testCustomer" with following details:
       | Address alias    | test-address                       |
       | First name       | testFirstName                      |
       | Last name        | testLastName                       |
