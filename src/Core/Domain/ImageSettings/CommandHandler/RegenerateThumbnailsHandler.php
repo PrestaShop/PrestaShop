@@ -9,9 +9,11 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Core\Domain\ImageSettings\CommandHandler;
 
 use PrestaShop\PrestaShop\Adapter\Domain\AbstractObjectModelHandler;
+use PrestaShop\PrestaShop\Adapter\Image\ThumbnailRegenerationStorage;
 use PrestaShop\PrestaShop\Adapter\ImageThumbnailsRegenerator;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Command\RegenerateThumbnailsCommand;
+use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\ImageNotDeletedException;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\ImageTypeException;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\RegenerateThumbnailsException;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\RegenerateThumbnailsTimeoutException;
@@ -25,11 +27,16 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[AsCommandHandler]
 final class RegenerateThumbnailsHandler extends AbstractObjectModelHandler implements RegenerateThumbnailsHandlerInterface
 {
+    /**
+     * The optional storage preserves existing constructor calls;
+     * instances created without it do not participate in regeneration locking.
+     */
     public function __construct(
         private readonly TranslatorInterface $translator,
         private readonly ImageTypeRepository $imageTypeRepository,
         private readonly LanguageRepositoryInterface $langRepository,
         private readonly ImageThumbnailsRegenerator $imageThumbnailsRegenerator,
+        private readonly ?ThumbnailRegenerationStorage $thumbnailRegenerationStorage = null,
     ) {
     }
 
@@ -40,6 +47,22 @@ final class RegenerateThumbnailsHandler extends AbstractObjectModelHandler imple
      * @throws RegenerateThumbnailsException
      */
     public function handle(RegenerateThumbnailsCommand $command): void
+    {
+        $lock = $this->thumbnailRegenerationStorage?->acquire();
+
+        try {
+            $this->thumbnailRegenerationStorage?->assertAvailable();
+
+            $this->regenerate($command);
+        } finally {
+            $lock?->release();
+        }
+    }
+
+    /**
+     * Full synchronous pipeline; handle() applies locking when storage is configured.
+     */
+    private function regenerate(RegenerateThumbnailsCommand $command): void
     {
         // Get all languages
         $languages = $this->langRepository->findAll();
@@ -67,11 +90,13 @@ final class RegenerateThumbnailsHandler extends AbstractObjectModelHandler imple
 
             // If user asked to erase images, let's do it first
             if ($command->erasePreviousImages()) {
-                $this->imageThumbnailsRegenerator->deletePreviousImages(
+                if (!$this->imageThumbnailsRegenerator->deletePreviousImages(
                     $imageDomain->getDirectory(),
                     $imageTypes,
                     $imageDomain->isProduct()
-                );
+                )) {
+                    throw new ImageNotDeletedException(sprintf('Unable to delete images in "%s"', $imageDomain->getDirectory()));
+                }
             }
 
             // Regenerate images
@@ -93,13 +118,7 @@ final class RegenerateThumbnailsHandler extends AbstractObjectModelHandler imple
                 if (in_array('timeout', $errors, true)) {
                     throw new RegenerateThumbnailsTimeoutException($this->translator->trans('Only part of the images have been regenerated. The server timed out before finishing.', [], 'Admin.Design.Notification'));
                 }
-                throw new RegenerateThumbnailsWriteException(
-                    $this->translator->trans(
-                        'Cannot write images for this type: %1$s. Please check the %2$s folder\'s writing permissions.',
-                        [$imageDomain->value, $imageDomain->getDirectory()],
-                        'Admin.Design.Notification'
-                    )
-                );
+                throw new RegenerateThumbnailsWriteException(implode("\n", $errors));
             }
 
             if (

@@ -115,6 +115,47 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
+     * Bound a regeneration run without materializing the product image list.
+     *
+     * @return array{maximumId: int, count: int}
+     */
+    public function getThumbnailGenerationBounds(): array
+    {
+        $row = $this->connection->createQueryBuilder()
+            ->select('MAX(i.id_image) AS maximum_id', 'COUNT(i.id_image) AS image_count')
+            ->from($this->dbPrefix . 'image', 'i')
+            ->executeQuery()
+            ->fetchAssociative();
+
+        return ['maximumId' => (int) $row['maximum_id'], 'count' => (int) $row['image_count']];
+    }
+
+    /**
+     * Files are shared between shops, as in the complete iterator above.
+     *
+     * @return ProductImageForThumbnailGeneration[]
+     */
+    public function getImagesForThumbnailGeneration(int $lastId, int $maximumId, int $limit): array
+    {
+        $rows = $this->connection->createQueryBuilder()
+            ->select('i.id_image', 'i.id_product')
+            ->from($this->dbPrefix . 'image', 'i')
+            ->where('i.id_image > :last_id')
+            ->andWhere('i.id_image <= :maximum_id')
+            ->setParameter('last_id', $lastId)
+            ->setParameter('maximum_id', $maximumId)
+            ->orderBy('i.id_image', 'ASC')
+            ->setMaxResults(max(1, min(100, $limit)))
+            ->executeQuery()
+            ->fetchAllNumeric();
+
+        return array_map(static fn (array $row): ProductImageForThumbnailGeneration => new ProductImageForThumbnailGeneration(
+            new ImageId((int) $row[0]),
+            new ProductId((int) $row[1]),
+        ), $rows);
+    }
+
+    /**
      * @param ProductId $productId
      *
      * @return Image[]

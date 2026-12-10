@@ -4,6 +4,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace PrestaShop\PrestaShop\Adapter;
 
 use Db;
@@ -14,13 +16,19 @@ use PrestaShop\PrestaShop\Adapter\Product\Image\Repository\ProductImageRepositor
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\ImageNotDeletedException;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\ImageTypeException;
+use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\RegenerateThumbnailsWriteException;
+use PrestaShop\PrestaShop\Core\Domain\Product\Image\QueryResult\ProductImageForThumbnailGeneration;
+use PrestaShop\PrestaShop\Core\Domain\Product\Image\ValueObject\ImageId;
 use PrestaShop\PrestaShop\Core\Image\ImageFormatConfiguration;
+use PrestaShop\PrestaShop\Core\Language\LanguageInterface;
 use PrestaShop\PrestaShop\Core\Language\LanguageRepositoryInterface;
+use PrestaShopBundle\Entity\ImageType;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Class responsible for regenerating images by image type.
+ * Provides thumbnail regeneration operations shared by the synchronous
+ * and batch regeneration pipelines.
  */
 class ImageThumbnailsRegenerator
 {
@@ -45,11 +53,7 @@ class ImageThumbnailsRegenerator
     /**
      * Delete previous resized images.
      *
-     * @param string $dir
-     * @param array $types
-     * @param bool $isProduct
-     *
-     * @return bool
+     * @param ImageType[] $types
      */
     public function deletePreviousImages(string $dir, array $types, bool $isProduct = false): bool
     {
@@ -57,43 +61,14 @@ class ImageThumbnailsRegenerator
             return false;
         }
 
-        // Prepare regular expression to use when deleting thumbnails
-        $regexTypes = [];
-        foreach ($types as $type) {
-            $regexTypes[] = $type->getName();
-        }
-        $regexStandard = '/^[0-9]+(|_thumb)\-(' . implode('|', $regexTypes) . ')(|2x)\.(' . implode('|', ImageFormatConfiguration::SUPPORTED_FORMATS) . ')$/';
-        $regexPlaceholders = '/^([[:lower:]]{2})\-default\-(' . implode('|', $regexTypes) . ')(|2x)\.(' . implode('|', ImageFormatConfiguration::SUPPORTED_FORMATS) . ')$/';
-        $regexProducts = '/^[0-9]+\-(' . implode('|', $regexTypes) . ')(|2x)\.(' . implode('|', ImageFormatConfiguration::SUPPORTED_FORMATS) . ')$/';
-
-        /*
-         * Scan all files in the given folder.
-         * We do this also in case of products, because it will take care of placeholder thumbnails, hence the second regex.
-         */
-        $filesToDelete = scandir($dir, SCANDIR_SORT_NONE);
-        foreach ($filesToDelete as $file) {
-            if ((preg_match($regexStandard, $file) || preg_match($regexPlaceholders, $file)) && file_exists($dir . $file)) {
-                unlink($dir . $file);
-            }
+        // Scan the root for thumbnails and placeholders, including for products.
+        foreach ($this->getThumbnailNames($dir, $types) as $file) {
+            $this->deleteThumbnail($dir . $file);
         }
 
-        // Delete product images
         if ($isProduct) {
-            // Get all product images in the shop
-            $productsImages = $this->productImageRepository->iterateImagesForThumbnailGeneration();
-            foreach ($productsImages as $image) {
-                // Get path to current image folder, example: /img/p/1/2/3
-                $pathToImageFolder = $this->productImagePathFactory->getImageFolder($image->getImageId());
-                if (file_exists($pathToImageFolder)) {
-                    // Scan all files in the given folder
-                    $filesToDelete = scandir($pathToImageFolder, SCANDIR_SORT_NONE);
-                    foreach ($filesToDelete as $d) {
-                        $pathToThumbnail = $pathToImageFolder . '/' . $d;
-                        if (preg_match($regexProducts, $d) && file_exists($pathToThumbnail)) {
-                            unlink($pathToThumbnail);
-                        }
-                    }
-                }
+            foreach ($this->productImageRepository->iterateImagesForThumbnailGeneration() as $image) {
+                $this->deleteProductImageThumbnails($image->getImageId(), $types);
             }
         }
 
@@ -101,13 +76,99 @@ class ImageThumbnailsRegenerator
     }
 
     /**
+     * List thumbnail names matching the selected image types.
+     * Root directories may also contain placeholders and category thumbnails.
+     *
+     * @param ImageType[] $types
+     *
+     * @return string[]
+     */
+    public function getThumbnailNames(string $dir, array $types, bool $isProductFolder = false): array
+    {
+        // Prepare regular expression to use when deleting thumbnails.
+        $regexTypes = [];
+
+        foreach ($types as $type) {
+            $regexTypes[] = $type->getName();
+        }
+
+        $regexStandard = '/^[0-9]+(|_thumb)\-(' . implode('|', $regexTypes) . ')(|2x)\.(' . implode('|', ImageFormatConfiguration::SUPPORTED_FORMATS) . ')$/';
+        $regexPlaceholders = '/^([[:lower:]]{2})\-default\-(' . implode('|', $regexTypes) . ')(|2x)\.(' . implode('|', ImageFormatConfiguration::SUPPORTED_FORMATS) . ')$/';
+        $regexProducts = '/^[0-9]+\-(' . implode('|', $regexTypes) . ')(|2x)\.(' . implode('|', ImageFormatConfiguration::SUPPORTED_FORMATS) . ')$/';
+
+        $files = @scandir($dir, SCANDIR_SORT_NONE);
+
+        if ($files === false) {
+            throw new ImageNotDeletedException(sprintf('Unable to read image folder "%s"', $dir));
+        }
+
+        return array_values(array_filter(
+            $files,
+            static fn (string $file): bool => $isProductFolder
+                ? (bool) preg_match($regexProducts, $file)
+                : (bool) (preg_match($regexStandard, $file) || preg_match($regexPlaceholders, $file)),
+        ));
+    }
+
+    /**
+     * A file removed since enumeration is already in the desired state.
+     */
+    public function deleteThumbnail(string $path): void
+    {
+        if (!file_exists($path)) {
+            return;
+        }
+
+        if (!@unlink($path)) {
+            clearstatcache(true, $path);
+
+            if (file_exists($path)) {
+                throw new ImageNotDeletedException(sprintf('Unable to delete image "%s"', $path));
+            }
+        }
+    }
+
+    /**
+     * Delete thumbnails in one product image folder, without visiting orphan folders.
+     *
+     * @param ImageType[] $types
+     */
+    public function deleteProductImageThumbnails(ImageId $imageId, array $types): void
+    {
+        // Get path to current image folder, example: /img/p/1/2/3.
+        $pathToImageFolder = $this->productImagePathFactory->getImageFolder($imageId);
+
+        if (file_exists($pathToImageFolder)) {
+            foreach ($this->getThumbnailNames($pathToImageFolder, $types, true) as $file) {
+                $this->deleteThumbnail($pathToImageFolder . '/' . $file);
+            }
+        }
+    }
+
+    /**
+     * @return string[]
+     */
+    public function getOriginalImageNames(string $dir): array
+    {
+        $files = @scandir($dir, SCANDIR_SORT_NONE);
+
+        if ($files === false) {
+            throw new RegenerateThumbnailsWriteException(sprintf('Unable to read image folder "%s"', $dir));
+        }
+
+        // Originals are ID.jpg or ID_thumb.jpg in case of category thumbnails.
+        return array_values(array_filter(
+            $files,
+            static fn (string $file): bool => (bool) preg_match('/^[0-9]*(|_thumb)\.jpg$/', $file),
+        ));
+    }
+
+    /**
      * Regenerate images.
      *
-     * @param string $dir
-     * @param array $type
-     * @param bool $productsImages
+     * @param ImageType[] $type
      *
-     * @return bool|array
+     * @return false|string[] false for a missing directory; otherwise errors (empty on success), or ['timeout']
      */
     public function regenerateNewImages(string $dir, array $type, bool $productsImages = false): bool|array
     {
@@ -116,129 +177,28 @@ class ImageThumbnailsRegenerator
         }
 
         $errors = [];
-
-        /*
-         * Let's resolve which formats we will use for image generation.
-         *
-         * In case of .jpg images, the actual format inside is decided by ImageManager.
-         */
         $configuredImageFormats = $this->imageFormatConfiguration->getGenerationFormats();
 
         if (!$productsImages) {
-            foreach (scandir($dir, SCANDIR_SORT_NONE) as $originalImageName) {
-                /*
-                 * Let's find all original image files in this folder.
-                 * They are either ID.jpg or ID_thumb.jpg in case of category thumbnails
-                 */
-                if (preg_match('/^[0-9]*(|_thumb)\.jpg$/', $originalImageName)) {
-                    foreach ($type as $imageType) {
-                        // Customizable writing dir
-                        $newDir = $dir;
-                        if (!file_exists($newDir)) {
-                            continue;
-                        }
+            foreach ($this->getOriginalImageNames($dir) as $originalImageName) {
+                $imageErrors = $this->regenerateImage($dir, $originalImageName, $type, true, $configuredImageFormats);
 
-                        foreach ($configuredImageFormats as $imageFormat) {
-                            $thumbnailName = substr($originalImageName, 0, -4) . '-' . stripslashes($imageType->getName()) . '.' . $imageFormat;
-                            // If thumbnail does not exist
-                            if (!file_exists($newDir . $thumbnailName)) {
-                                // Check if original image exists
-                                if (!file_exists($dir . $originalImageName) || !filesize($dir . $originalImageName)) {
-                                    $errors[] = $this->translator->trans('Source file does not exist or is empty (%filepath%)', ['%filepath%' => $dir . $originalImageName], 'Admin.Design.Notification');
-                                } else {
-                                    $error = 0;
-                                    $targetWidth = null;
-                                    $targetHeight = null;
-                                    $sourceWidth = null;
-                                    $sourceHeight = null;
+                if (in_array('timeout', $imageErrors, true)) {
+                    return ['timeout'];
+                }
 
-                                    if (!LegacyImageManager::resize(
-                                        $dir . $originalImageName,
-                                        $newDir . $thumbnailName,
-                                        (int) $imageType->getWidth(),
-                                        (int) $imageType->getHeight(),
-                                        $imageFormat,
-                                        false,
-                                        $error,
-                                        $targetWidth,
-                                        $targetHeight,
-                                        5,
-                                        $sourceWidth,
-                                        $sourceHeight,
-                                        $imageType->getImageFitment()
-                                    )) {
-                                        $errors[] = $this->translator->trans('Failed to resize image file (%filepath%)', ['%filepath%' => $dir . $originalImageName], 'Admin.Design.Notification');
-                                    }
-                                }
-                            }
-                        }
-
-                        // stop 4 seconds before the timeout, just enough time to process the end of the page on a slow server
-                        if (time() - $this->startTime > $this->maxExecutionTime - 4) {
-                            return ['timeout'];
-                        }
-                    }
+                foreach ($imageErrors as $error) {
+                    $errors[] = $error;
                 }
             }
         } else {
-            foreach ($this->productImageRepository->iterateImagesForThumbnailGeneration() as $imageForThumbnailGeneration) {
-                $originalImagePath = $this->productImagePathFactory->getPath(
-                    $imageForThumbnailGeneration->getImageId()
-                );
-                if (file_exists($originalImagePath) && filesize($originalImagePath)) {
-                    foreach ($type as $imageType) {
-                        foreach ($configuredImageFormats as $imageFormat) {
-                            $thumbnailPath = $this->productImagePathFactory->getPathByType(
-                                $imageForThumbnailGeneration->getImageId(),
-                                $imageType->getName(),
-                                $imageFormat
-                            );
-
-                            if (!file_exists($thumbnailPath)) {
-                                $error = 0;
-                                $targetWidth = null;
-                                $targetHeight = null;
-                                $sourceWidth = null;
-                                $sourceHeight = null;
-
-                                if (!LegacyImageManager::resize(
-                                    $originalImagePath,
-                                    $thumbnailPath,
-                                    (int) $imageType->getWidth(),
-                                    (int) $imageType->getHeight(),
-                                    $imageFormat,
-                                    false,
-                                    $error,
-                                    $targetWidth,
-                                    $targetHeight,
-                                    5,
-                                    $sourceWidth,
-                                    $sourceHeight,
-                                    $imageType->getImageFitment()
-                                )) {
-                                    $errors[] = $this->translator->trans(
-                                        'Original image is corrupt (%filename%) for product ID %id% or bad permission on folder.',
-                                        [
-                                            '%filename%' => $originalImagePath,
-                                            '%id%' => $imageForThumbnailGeneration->getProductId()->getValue(),
-                                        ],
-                                        'Admin.Design.Notification'
-                                    );
-                                }
-                            }
-                        }
-                    }
-                } else {
-                    $errors[] = $this->translator->trans(
-                        'Original image is missing or empty (%filename%) for product ID %id%',
-                        [
-                            '%filename%' => $originalImagePath,
-                            '%id%' => $imageForThumbnailGeneration->getProductId()->getValue(),
-                        ],
-                        'Admin.Design.Notification'
-                    );
+            foreach ($this->productImageRepository->iterateImagesForThumbnailGeneration() as $image) {
+                foreach ($this->regenerateProductImage($image, $type, $configuredImageFormats) as $error) {
+                    $errors[] = $error;
                 }
-                if (time() - $this->startTime > $this->maxExecutionTime - 4) { // stop 4 seconds before the tiemout, just enough time to process the end of the page on a slow server
+
+                // Stop 4 seconds before the timeout, as in the synchronous process.
+                if (time() - $this->startTime > $this->maxExecutionTime - 4) {
                     return ['timeout'];
                 }
             }
@@ -247,36 +207,152 @@ class ImageThumbnailsRegenerator
         return $errors;
     }
 
-    /* Hook watermark optimization */
+    /**
+     * Regenerate missing thumbnails for all selected types and formats of one non-product source.
+     * When enabled, this primitive checks the synchronous timeout after each type.
+     *
+     * @param ImageType[] $types
+     * @param string[]|null $configuredImageFormats
+     *
+     * @return string[] errors (empty on success), or ['timeout'] when the check expires
+     */
+    public function regenerateImage(
+        string $dir,
+        string $originalImageName,
+        array $types,
+        bool $checkExecutionTime = false,
+        ?array $configuredImageFormats = null,
+    ): array {
+        // The complete synchronous path keeps its historical skip behavior.
+        if (!$checkExecutionTime) {
+            clearstatcache(true, $dir);
+
+            if (!is_dir($dir)) {
+                throw new RegenerateThumbnailsWriteException(sprintf('Missing image directory "%s".', $dir));
+            }
+        }
+
+        $errors = [];
+        $configuredImageFormats ??= $this->imageFormatConfiguration->getGenerationFormats();
+
+        foreach ($types as $imageType) {
+            if (!file_exists($dir)) {
+                continue;
+            }
+
+            foreach ($configuredImageFormats as $imageFormat) {
+                $thumbnailName = substr($originalImageName, 0, -4)
+                    . '-' . stripslashes($imageType->getName()) . '.' . $imageFormat;
+
+                if (!file_exists($dir . $thumbnailName)) {
+                    if (!file_exists($dir . $originalImageName) || !filesize($dir . $originalImageName)) {
+                        $errors[] = $this->translator->trans(
+                            'Source file does not exist or is empty (%filepath%)',
+                            ['%filepath%' => $dir . $originalImageName],
+                            'Admin.Design.Notification'
+                        );
+                    } elseif (!$this->resizeImage($dir . $originalImageName, $dir . $thumbnailName, $imageType, $imageFormat)) {
+                        $errors[] = $this->translator->trans(
+                            'Failed to resize image file (%filepath%)',
+                            ['%filepath%' => $dir . $originalImageName],
+                            'Admin.Design.Notification'
+                        );
+                    }
+                }
+            }
+
+            if ($checkExecutionTime && time() - $this->startTime > $this->maxExecutionTime - 4) {
+                return ['timeout'];
+            }
+        }
+
+        return $errors;
+    }
+
+    /**
+     * Regenerate missing thumbnails for all selected types and formats of one product image.
+     *
+     * @param ImageType[] $types
+     * @param string[]|null $configuredImageFormats
+     *
+     * @return string[]
+     */
+    public function regenerateProductImage(
+        ProductImageForThumbnailGeneration $image,
+        array $types,
+        ?array $configuredImageFormats = null,
+    ): array {
+        $errors = [];
+        $configuredImageFormats ??= $this->imageFormatConfiguration->getGenerationFormats();
+        $originalImagePath = $this->productImagePathFactory->getPath($image->getImageId());
+
+        if (!file_exists($originalImagePath) || !filesize($originalImagePath)) {
+            $errors[] = $this->translator->trans(
+                'Original image is missing or empty (%filename%) for product ID %id%',
+                [
+                    '%filename%' => $originalImagePath,
+                    '%id%' => $image->getProductId()->getValue(),
+                ],
+                'Admin.Design.Notification'
+            );
+
+            return $errors;
+        }
+
+        foreach ($types as $imageType) {
+            foreach ($configuredImageFormats as $imageFormat) {
+                $thumbnailPath = $this->productImagePathFactory->getPathByType(
+                    $image->getImageId(),
+                    $imageType->getName(),
+                    $imageFormat
+                );
+
+                if (
+                    !file_exists($thumbnailPath)
+                    && !$this->resizeImage($originalImagePath, $thumbnailPath, $imageType, $imageFormat)
+                ) {
+                    $errors[] = $this->translator->trans(
+                        'Original image is corrupt (%filename%) for product ID %id% or bad permission on folder.',
+                        [
+                            '%filename%' => $originalImagePath,
+                            '%id%' => $image->getProductId()->getValue(),
+                        ],
+                        'Admin.Design.Notification'
+                    );
+                }
+            }
+        }
+
+        return $errors;
+    }
+
+    /**
+     * Preserve module selection and duplicate rows from the existing watermark query.
+     *
+     * @return array<array{name: string}>
+     */
+    public function getWatermarkModules(): array
+    {
+        return Db::getInstance()->executeS('
+        SELECT m.`name` FROM `' . _DB_PREFIX_ . 'module` m
+        LEFT JOIN `' . _DB_PREFIX_ . 'hook_module` hm ON hm.`id_module` = m.`id_module`
+        LEFT JOIN `' . _DB_PREFIX_ . 'hook` h ON hm.`id_hook` = h.`id_hook`
+        WHERE h.`name` = \'actionWatermark\' AND m.`active` = 1') ?: [];
+    }
+
+    /**
+     * @param ImageType[]|null $formats image types passed to watermark modules, not file extensions
+     *
+     * @return true|'timeout'
+     */
     public function regenerateWatermark(string $dir, ?array $formats = null): bool|string
     {
-        $result = Db::getInstance()->executeS('
-		SELECT m.`name` FROM `' . _DB_PREFIX_ . 'module` m
-		LEFT JOIN `' . _DB_PREFIX_ . 'hook_module` hm ON hm.`id_module` = m.`id_module`
-		LEFT JOIN `' . _DB_PREFIX_ . 'hook` h ON hm.`id_hook` = h.`id_hook`
-		WHERE h.`name` = \'actionWatermark\' AND m.`active` = 1');
+        $modules = $this->getWatermarkModules();
 
-        if ($result && count($result)) {
-            $productsImages = $this->productImageRepository->iterateImagesForThumbnailGeneration();
-            foreach ($productsImages as $imageForThumbnailGeneration) {
-                if (file_exists($this->productImagePathFactory->getPath($imageForThumbnailGeneration->getImageId()))) {
-                    foreach ($result as $module) {
-                        $moduleInstance = LegacyModule::getInstanceByName($module['name']);
-                        if ($moduleInstance && is_callable([$moduleInstance, 'hookActionWatermark'])) {
-                            call_user_func(
-                                [$moduleInstance, 'hookActionWatermark'],
-                                [
-                                    'id_image' => $imageForThumbnailGeneration->getImageId()->getValue(),
-                                    'id_product' => $imageForThumbnailGeneration->getProductId()->getValue(),
-                                    'image_type' => $formats,
-                                ]
-                            );
-                        }
-
-                        if (time() - $this->startTime > $this->maxExecutionTime - 4) { // stop 4 seconds before the tiemout, just enough time to process the end of the page on a slow server
-                            return 'timeout';
-                        }
-                    }
+        if ($modules) {
+            foreach ($this->productImageRepository->iterateImagesForThumbnailGeneration() as $image) {
+                if ($this->regenerateImageWatermark($image, $modules, $formats, true) === 'timeout') {
+                    return 'timeout';
                 }
             }
         }
@@ -285,72 +361,135 @@ class ImageThumbnailsRegenerator
     }
 
     /**
-     * Regenerate no-pictures images.
+     * Apply all watermark modules for an image in their existing invocation order.
+     * When enabled, this primitive checks the synchronous timeout after each module.
      *
-     * @param string $dir
-     * @param array $type
-     * @param array $languages
+     * @param array<array{name: string}> $modules
+     * @param ImageType[]|null $formats image types passed to modules, not file extensions
      *
-     * @return bool
+     * @return true|'timeout'
+     */
+    public function regenerateImageWatermark(
+        ProductImageForThumbnailGeneration $image,
+        array $modules,
+        ?array $formats = null,
+        bool $checkExecutionTime = false,
+    ): bool|string {
+        if (!file_exists($this->productImagePathFactory->getPath($image->getImageId()))) {
+            return true;
+        }
+
+        // Preserve the legacy direct module invocation rather than dispatching the hook.
+        foreach ($modules as $module) {
+            $moduleInstance = LegacyModule::getInstanceByName($module['name']);
+
+            if ($moduleInstance && is_callable([$moduleInstance, 'hookActionWatermark'])) {
+                call_user_func(
+                    [$moduleInstance, 'hookActionWatermark'],
+                    [
+                        'id_image' => $image->getImageId()->getValue(),
+                        'id_product' => $image->getProductId()->getValue(),
+                        'image_type' => $formats,
+                    ]
+                );
+            }
+
+            if ($checkExecutionTime && time() - $this->startTime > $this->maxExecutionTime - 4) {
+                return 'timeout';
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * Regenerate no-picture images. Returns true if any placeholder has a write error.
+     *
+     * @param ImageType[] $type
+     * @param LanguageInterface[] $languages
      */
     public function regenerateNoPictureImages(string $dir, array $type, array $languages): bool
     {
         $defaultLang = $this->langRepository->findOneBy(['id' => (int) $this->configuration->get('PS_LANG_DEFAULT')]);
+        $configuredImageFormats = $this->imageFormatConfiguration->getGenerationFormats();
         $errors = false;
 
-        /*
-         * Let's resolve which formats we will use for image generation.
-         *
-         * In case of .jpg images, the actual format inside is decided by ImageManager.
-         */
-        $configuredImageFormats = $this->imageFormatConfiguration->getGenerationFormats();
-
-        foreach ($type as $image_type) {
+        foreach ($type as $imageType) {
             foreach ($languages as $language) {
-                // We get the "no image available" in the folder of the object
-                $file = $dir . $language->getIsoCode() . '.jpg';
-
-                if (!file_exists($file)) {
-                    // If it doesn't exist, we use an image for default language
-                    $file = $dir . $defaultLang->getIsoCode() . '.jpg';
-
-                    if (!file_exists($file)) {
-                        // If it doesn't exist, we use a fallback one in the root of img directory
-                        $file = _PS_IMG_DIR_ . 'noimageavailable.jpg';
-                    }
-                }
-
-                foreach ($configuredImageFormats as $imageFormat) {
-                    if (!file_exists($dir . $language->getIsoCode() . '-default-' . stripslashes($image_type->getName()) . '.' . $imageFormat)) {
-                        $error = 0;
-                        $targetWidth = null;
-                        $targetHeight = null;
-                        $sourceWidth = null;
-                        $sourceHeight = null;
-
-                        if (!LegacyImageManager::resize(
-                            $file,
-                            $dir . $language->getIsoCode() . '-default-' . stripslashes($image_type->getName()) . '.' . $imageFormat,
-                            (int) $image_type->getWidth(),
-                            (int) $image_type->getHeight(),
-                            $imageFormat,
-                            false,
-                            $error,
-                            $targetWidth,
-                            $targetHeight,
-                            5,
-                            $sourceWidth,
-                            $sourceHeight,
-                            $image_type->getImageFitment()
-                        )) {
-                            $errors = true;
-                        }
-                    }
+                if ($this->regenerateNoPictureImage($dir, $imageType, $language, $defaultLang, $configuredImageFormats)) {
+                    $errors = true;
                 }
             }
         }
 
         return $errors;
+    }
+
+    /**
+     * Regenerate one type/language placeholder. Returns true on a write error.
+     *
+     * @param string[]|null $configuredImageFormats
+     */
+    public function regenerateNoPictureImage(
+        string $dir,
+        ImageType $imageType,
+        LanguageInterface $language,
+        ?LanguageInterface $defaultLanguage = null,
+        ?array $configuredImageFormats = null,
+    ): bool {
+        $configuredImageFormats ??= $this->imageFormatConfiguration->getGenerationFormats();
+        $defaultLanguage ??= $this->langRepository->findOneBy(['id' => (int) $this->configuration->get('PS_LANG_DEFAULT')]);
+
+        // Use the language image, then the default language, then the root fallback.
+        $file = $dir . $language->getIsoCode() . '.jpg';
+
+        if (!file_exists($file)) {
+            $file = $dir . $defaultLanguage->getIsoCode() . '.jpg';
+
+            if (!file_exists($file)) {
+                $file = _PS_IMG_DIR_ . 'noimageavailable.jpg';
+            }
+        }
+
+        $errors = false;
+
+        foreach ($configuredImageFormats as $imageFormat) {
+            $destination = $dir . $language->getIsoCode() . '-default-' . stripslashes($imageType->getName()) . '.' . $imageFormat;
+
+            if (!file_exists($destination) && !$this->resizeImage($file, $destination, $imageType, $imageFormat)) {
+                $errors = true;
+            }
+        }
+
+        return $errors;
+    }
+
+    /**
+     * Keep the legacy encoder, fitment and resize hook shared by all entry points.
+     */
+    private function resizeImage(string $source, string $destination, ImageType $type, string $format): bool
+    {
+        $error = 0;
+        $targetWidth = null;
+        $targetHeight = null;
+        $sourceWidth = null;
+        $sourceHeight = null;
+
+        return LegacyImageManager::resize(
+            $source,
+            $destination,
+            (int) $type->getWidth(),
+            (int) $type->getHeight(),
+            $format,
+            false,
+            $error,
+            $targetWidth,
+            $targetHeight,
+            5,
+            $sourceWidth,
+            $sourceHeight,
+            $type->getImageFitment()
+        );
     }
 
     /**
