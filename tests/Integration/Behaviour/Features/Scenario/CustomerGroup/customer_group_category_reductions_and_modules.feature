@@ -132,13 +132,27 @@ Feature: Customer group category reductions and authorized modules
     And customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner" for shop "shop1"
     # All shops reads the modules authorized in at least one shop of the group
     And customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner,ps_emailsubscription"
+    # Saving from all shops only applies the modules switched on or off, the other differences between the shops are kept
+    When I update customer group "MultiShopGroup" with the following details:
+      | name[en-US]       | Renamed multi shop group                |
+      | authorizedModules | bankwire,ps_banner,ps_emailsubscription |
+    Then customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner" for shop "shop1"
+    And customer group "MultiShopGroup" should have the authorized modules "ps_emailsubscription" for shop "shop2"
+    When I update customer group "MultiShopGroup" with the following details:
+      | authorizedModules | bankwire,ps_emailsubscription |
+    Then customer group "MultiShopGroup" should have the authorized modules "bankwire" for shop "shop1"
+    And customer group "MultiShopGroup" should have the authorized modules "ps_emailsubscription" for shop "shop2"
+    When I update customer group "MultiShopGroup" with the following details:
+      | authorizedModules | bankwire,ps_banner,ps_emailsubscription |
+    Then customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner" for shop "shop1"
+    And customer group "MultiShopGroup" should have the authorized modules "ps_banner,ps_emailsubscription" for shop "shop2"
     # A shop the group is not associated to gets no modules
     When I set the authorized modules of customer group "MultiShopGroup" to "bankwire" for shop "shop3"
     Then customer group "MultiShopGroup" should have no authorized modules for shop "shop3"
-    And customer group "MultiShopGroup" should have the authorized modules "ps_emailsubscription" for shop "shop2"
+    And customer group "MultiShopGroup" should have the authorized modules "ps_banner,ps_emailsubscription" for shop "shop2"
     # A shop added to the group authorizes every installed module, like on creation, the other shops keep theirs
     When I update customer group "MultiShopGroup" with the following details:
       | shopIds | shop1,shop2,shop3 |
     Then customer group "MultiShopGroup" should have all the installed modules authorized for shop "shop3"
-    And customer group "MultiShopGroup" should have the authorized modules "ps_emailsubscription" for shop "shop2"
+    And customer group "MultiShopGroup" should have the authorized modules "ps_banner,ps_emailsubscription" for shop "shop2"
     And customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner" for shop "shop1"

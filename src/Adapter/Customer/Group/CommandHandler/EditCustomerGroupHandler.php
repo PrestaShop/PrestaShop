@@ -92,19 +92,53 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
             $modulesChanged = true;
         }
         if (null !== $command->getAuthorizedModuleIds() && null !== $command->getAuthorizedModulesShopConstraint()) {
-            $this->customerGroupRepository->setAuthorizedModules(
+            $modulesChanged = $this->updateAuthorizedModules(
                 $groupId,
                 array_map(static fn (ModuleId $moduleId): int => $moduleId->getValue(), $command->getAuthorizedModuleIds()),
-                array_values(array_intersect(
-                    array_map('intval', $customerGroup->id_shop_list),
-                    $this->shopRepository->getAssociatedShopIds($command->getAuthorizedModulesShopConstraint())
-                ))
-            );
-            $modulesChanged = true;
+                $this->shopRepository->getAssociatedShopIds($command->getAuthorizedModulesShopConstraint()),
+                $previousShopIds,
+                array_map('intval', $customerGroup->id_shop_list)
+            ) || $modulesChanged;
         }
         if ($modulesChanged) {
             // The front office caches the modules executed per hook, filtered on the customer groups
             Cache::clean(Hook::MODULE_LIST_BY_HOOK_KEY . '*');
         }
+    }
+
+    /**
+     * The submitted list is compared with the one the group had on the shops of the constraint (the modules
+     * authorized on at least one of them), and only the modules switched on or off are applied to each shop,
+     * so the differences between the shops are kept.
+     *
+     * @param int[] $moduleIds
+     * @param int[] $constraintShopIds
+     * @param int[] $previousShopIds
+     * @param int[] $groupShopIds
+     *
+     * @return bool whether the authorized modules changed
+     */
+    private function updateAuthorizedModules(int $groupId, array $moduleIds, array $constraintShopIds, array $previousShopIds, array $groupShopIds): bool
+    {
+        $previousModuleIds = $this->customerGroupRepository->getAuthorizedModuleIds(
+            $groupId,
+            array_values(array_intersect($previousShopIds, $constraintShopIds))
+        );
+        $addedModuleIds = array_diff($moduleIds, $previousModuleIds);
+        $removedModuleIds = array_diff($previousModuleIds, $moduleIds);
+        if (empty($addedModuleIds) && empty($removedModuleIds)) {
+            return false;
+        }
+
+        foreach (array_intersect($groupShopIds, $constraintShopIds) as $shopId) {
+            $shopModuleIds = $this->customerGroupRepository->getAuthorizedModuleIds($groupId, [$shopId]);
+            $this->customerGroupRepository->setAuthorizedModules(
+                $groupId,
+                array_values(array_diff(array_unique(array_merge($shopModuleIds, $addedModuleIds)), $removedModuleIds)),
+                [$shopId]
+            );
+        }
+
+        return true;
     }
 }

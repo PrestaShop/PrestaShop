@@ -184,8 +184,10 @@ class EditCustomerGroupCommand
     }
 
     /**
-     * Replaces the modules authorized for the group on the shops of the constraint the group is associated to,
-     * the other shops of the group keep their own modules.
+     * Sets the modules authorized for the group on the shops of the constraint the group is associated to, the other
+     * shops of the group keep their own modules. Like GetCustomerGroupForEditing with the same constraint, the list
+     * holds the modules authorized on at least one of these shops: the modules added to it are authorized on each of
+     * them, the modules removed from it are removed from each of them, the others stay as they are on each shop.
      *
      * @param int[] $moduleIds
      */
