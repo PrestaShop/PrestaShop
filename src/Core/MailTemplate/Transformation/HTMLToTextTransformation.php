@@ -28,7 +28,7 @@ class HTMLToTextTransformation extends AbstractTransformation
     public function apply($templateContent, array $templateVariables)
     {
         $templateContent = Html2Text::convert($templateContent, ['ignore_errors' => true]);
-        if (PHP_EOL != $templateContent[strlen($templateContent) - 1]) {
+        if ($templateContent === '' || PHP_EOL != $templateContent[strlen($templateContent) - 1]) {
             $templateContent .= PHP_EOL;
         }
 
