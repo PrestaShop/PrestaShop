@@ -57,8 +57,12 @@ export default class CategoryReductionsManager {
       id: 'category-reduction-modal',
       modalTitle: this.container.dataset.modalTitle,
       closable: true,
-      // The modal is removed from the DOM once closed, the picker goes back to the form for the next opening
-      closeCallback: () => this.pickerContainer.appendChild(this.picker),
+      // The modal is removed from the DOM once closed, the picker goes back to the form for the next opening, emptied
+      // since its inputs are submitted with the form
+      closeCallback: () => {
+        this.resetPicker();
+        this.pickerContainer.appendChild(this.picker);
+      },
     });
     this.modal.modal.message.appendChild(this.picker);
     this.modal.show();
@@ -161,7 +165,7 @@ export default class CategoryReductionsManager {
       // eslint-disable-next-line no-param-reassign
       input.checked = false;
     });
-    (<HTMLInputElement>document.querySelector(PickerMap.reductionInput)).value = '';
+    (<HTMLInputElement> this.picker.querySelector(PickerMap.reductionInput)).value = '';
   }
 
   private toggleEmptyState(): void {
