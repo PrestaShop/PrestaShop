@@ -20,8 +20,23 @@ Feature: Count the products of the search index from Back Office (BO)
     Then all searchable products should be indexed in the default shop
     And all searchable products should be indexed in all shops context
 
-  Scenario: Products of other shops are not counted
-    Then no searchable product should be counted for a shop that does not exist
+  Scenario: Indexing one product indexes only this product
+    When I mark all products as not indexed for search
+    And I index the product with id 1
+    Then the product with id 1 should be indexed in the default shop
+    And the product with id 2 should not be indexed in the default shop
+
+  Scenario: Indexing a product that does not exist fails
+    When I index the product with id 99999
+    Then I should get an error that the product to index was not found
+
+  Scenario: Counting the products of a shop that does not exist fails
+    When I count the indexed products of a shop that does not exist
+    Then I should get an error that the shop of the search indexation was not found
+
+  Scenario: Counting the products of a shop group that does not exist fails
+    When I count the indexed products of a shop group that does not exist
+    Then I should get an error that the shop group of the search indexation was not found
 
   Scenario: Inactive products and catalog-only products are not counted
     Then the default shop should have 19 searchable products
