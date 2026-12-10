@@ -13,6 +13,7 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\BulkDeleteCustomerGroupsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\DeleteCustomerGroupCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\CustomerGroupSettings;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\BulkCustomerGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotAddGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroupException;
@@ -317,6 +318,26 @@ class CustomerGroupsController extends PrestaShopAdminController
                 GroupConstraintException::EMPTY_SHOP_LIST => $this->trans(
                     'The %s field is required.',
                     [sprintf('"%s"', $this->trans('Store association', [], 'Admin.Global'))],
+                    'Admin.Notifications.Error'
+                ),
+                GroupConstraintException::EMPTY_NAME => $this->trans(
+                    'The field %field_name% is required at least in your default language.',
+                    ['%field_name%' => $this->trans('Name', [], 'Admin.Global')],
+                    'Admin.Notifications.Error'
+                ),
+                GroupConstraintException::NAME_TOO_LONG => $this->trans(
+                    'The %1$s field is too long (%2$d chars max).',
+                    ['%1$s' => $this->trans('Name', [], 'Admin.Global'), '%2$d' => CustomerGroupSettings::MAX_NAME_LENGTH],
+                    'Admin.Notifications.Error'
+                ),
+                GroupConstraintException::INVALID_NAME => $this->trans(
+                    'The %s field is invalid.',
+                    [sprintf('"%s"', $this->trans('Name', [], 'Admin.Global'))],
+                    'Admin.Notifications.Error'
+                ),
+                GroupConstraintException::INVALID_PRICE_DISPLAY_METHOD => $this->trans(
+                    'The %s field is invalid.',
+                    [sprintf('"%s"', $this->trans('Price display method', [], 'Admin.Shopparameters.Feature'))],
                     'Admin.Notifications.Error'
                 ),
             ],

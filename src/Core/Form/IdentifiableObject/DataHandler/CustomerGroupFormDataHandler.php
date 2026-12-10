@@ -44,7 +44,7 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
 
     public function update($id, array $data): void
     {
-        // Every command is built first, so an invalid value is refused before anything is saved
+        // Every command is built first, so a value its constructor refuses stops the save before any command is dispatched
         $modulesCommand = isset($data['authorized_modules']) ? new SetCustomerGroupAuthorizedModulesCommand(
             (int) $id,
             array_map('intval', $data['authorized_modules']),
