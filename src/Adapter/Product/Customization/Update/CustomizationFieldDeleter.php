@@ -94,10 +94,10 @@ class CustomizationFieldDeleter
     private function performDeletion(CustomizationField $customizationField): void
     {
         $product = $this->getProduct((int) $customizationField->id_product);
-        $usedFieldIds = array_map('intval', $product->getUsedCustomizationFieldsIds());
+        $usedFieldIds = array_map('intval', array_column($product->getUsedCustomizationFieldsIds(), 'index'));
         $fieldId = (int) $customizationField->id;
 
-        if (in_array($fieldId, $usedFieldIds)) {
+        if (in_array($fieldId, $usedFieldIds, true)) {
             $this->customizationFieldRepository->softDelete($customizationField);
         } else {
             $this->customizationFieldRepository->delete($customizationField);
