@@ -30,9 +30,9 @@ final class WeightConfiguration extends AbstractMultistoreConfiguration
     ];
 
     /**
-     * @var array<string, string> Maps configuration field names to their configuration keys
+     * @var array<string, string> Maps the form fields to their configuration keys, shared with the search settings handlers
      */
-    private const FIELD_TO_KEY = [
+    public const FIELD_TO_KEY = [
         'product_name_weight' => 'PS_SEARCH_WEIGHT_PNAME',
         'reference_weight' => 'PS_SEARCH_WEIGHT_REF',
         'short_description_weight' => 'PS_SEARCH_WEIGHT_SHORTDESC',

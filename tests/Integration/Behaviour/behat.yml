@@ -701,6 +701,7 @@ default:
       contexts:
         - Tests\Integration\Behaviour\Features\Context\Domain\AliasFeatureContext
         - Tests\Integration\Behaviour\Features\Context\Domain\SearchConfigurationFeatureContext
+        - Tests\Integration\Behaviour\Features\Context\Domain\SearchSettingsFeatureContext
         - Tests\Integration\Behaviour\Features\Context\Domain\SearchIndexationFeatureContext
         - Tests\Integration\Behaviour\Features\Context\Domain\Product\AddProductFeatureContext
         - Tests\Integration\Behaviour\Features\Context\Domain\Product\UpdateProductFeatureContext

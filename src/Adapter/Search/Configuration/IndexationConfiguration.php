@@ -22,6 +22,13 @@ final class IndexationConfiguration extends AbstractMultistoreConfiguration
     ];
 
     /**
+     * @var array<string, string> Maps the form fields to their configuration keys, shared with the search settings handlers
+     */
+    public const FIELD_TO_KEY = [
+        'indexing' => 'PS_SEARCH_INDEXATION',
+    ];
+
+    /**
      * @return array<string, mixed>
      */
     public function getConfiguration(): array
@@ -29,7 +36,7 @@ final class IndexationConfiguration extends AbstractMultistoreConfiguration
         $shopConstraint = $this->getShopConstraint();
 
         return [
-            'indexing' => (bool) $this->configuration->get('PS_SEARCH_INDEXATION', false, $shopConstraint),
+            'indexing' => (bool) $this->configuration->get(self::FIELD_TO_KEY['indexing'], false, $shopConstraint),
         ];
     }
 
@@ -45,7 +52,7 @@ final class IndexationConfiguration extends AbstractMultistoreConfiguration
         if ($this->validateConfiguration($config)) {
             $shopConstraint = $this->getShopConstraint();
 
-            $this->updateConfigurationValue('PS_SEARCH_INDEXATION', 'indexing', $config, $shopConstraint);
+            $this->updateConfigurationValue(self::FIELD_TO_KEY['indexing'], 'indexing', $config, $shopConstraint);
         }
 
         return [];
