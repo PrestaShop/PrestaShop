@@ -6,6 +6,7 @@
 
 namespace PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataHandler;
 
+use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\AddCatalogPriceRuleCommand;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\EditCatalogPriceRuleCommand;
@@ -67,7 +68,7 @@ final class CatalogPriceRuleFormDataHandler implements FormDataHandlerInterface
             (int) $data['id_group'],
             (int) $data['from_quantity'],
             $data['reduction']['type'],
-            (string) $data['reduction']['value'],
+            new DecimalNumber((string) $data['reduction']['value']),
             (int) $data['id_shop'],
             (bool) $data['reduction']['include_tax'],
             (float) $data['price']
@@ -120,7 +121,7 @@ final class CatalogPriceRuleFormDataHandler implements FormDataHandlerInterface
         $command->setFromQuantity((int) $data['from_quantity']);
         $command->setPrice((float) $data['price']);
         $command->setIncludeTax((bool) $data['reduction']['include_tax']);
-        $command->setReduction($data['reduction']['type'], (string) $data['reduction']['value']);
+        $command->setReduction($data['reduction']['type'], new DecimalNumber((string) $data['reduction']['value']));
 
         if ($data['date_range']['from']) {
             $command->setDateTimeFrom($data['date_range']['from']);

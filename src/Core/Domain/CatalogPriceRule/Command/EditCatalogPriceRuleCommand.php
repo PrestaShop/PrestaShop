@@ -8,6 +8,7 @@ namespace PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command;
 
 use DateTime;
 use Exception;
+use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CatalogPriceRuleConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\ValueObject\CatalogPriceRuleId;
 use PrestaShop\PrestaShop\Core\Domain\ValueObject\Reduction;
@@ -269,11 +270,11 @@ class EditCatalogPriceRuleCommand
 
     /**
      * @param string $type
-     * @param string $value
+     * @param DecimalNumber $value
      */
-    public function setReduction(string $type, string $value)
+    public function setReduction(string $type, DecimalNumber $value)
     {
-        $this->reduction = new Reduction($type, $value);
+        $this->reduction = new Reduction($type, (string) $value);
     }
 
     /**

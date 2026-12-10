@@ -290,7 +290,7 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
             $this->getStoredId($dataRows, 'group'),
             (int) $dataRows['from quantity'],
             $dataRows['reduction type'],
-            $dataRows['reduction value'],
+            new DecimalNumber($dataRows['reduction value']),
             $this->getStoredId($dataRows, 'shop'),
             PrimitiveUtils::castStringBooleanIntoBoolean($dataRows['includes tax']),
             (float) $dataRows['price']
