@@ -18,17 +18,12 @@ use Symfony\Component\Form\FormInterface;
 
 /**
  * Removes the array filter values that the matching field of the grid filter form cannot hold.
- *
- * Filter values come from the query string or from the filters persisted for the employee, so a crafted URL
- * or a stale persisted filter can send an array where the query builder and the filter form expect a scalar.
- * Only arrays are inspected, and only for filters declared in the form: scalar values and filters unknown
- * to the form are left untouched.
+ * Scalar values and filters unknown to the form are left untouched.
  */
 final class GridFilterValueSanitizer
 {
     /**
-     * Must be called before the search criteria reach the grid data factory and the filter form.
-     * Only Filters can be changed: other search criteria are built by code, not from the request.
+     * Only Filters are changed: other search criteria are built by code, not from the request.
      */
     public function sanitizeSearchCriteria(FormInterface $filterForm, SearchCriteriaInterface $searchCriteria): void
     {
