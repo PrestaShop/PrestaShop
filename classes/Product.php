@@ -7435,7 +7435,7 @@ class ProductCore extends ObjectModel
         $sep = Configuration::get('PS_ATTRIBUTE_ANCHOR_SEPARATOR');
         $replace = $sep === '_' ? '-' : '_';
         foreach ($attributes as &$attr) {
-            $group = str_replace($sep, $replace, Tools::str2url((string) $attr['group']));
+            $group = str_replace($sep, $replace, Tools::str2url((string) $attr['public_group']));
             $name = str_replace($sep, $replace, Tools::str2url((string) $attr['name']));
             $anchor .= '/' . ($with_id && isset($attr['id_attribute']) && $attr['id_attribute'] ? (int) $attr['id_attribute'] . $sep : '') . $group . $sep . $name;
         }
