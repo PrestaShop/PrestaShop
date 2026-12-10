@@ -44,38 +44,42 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
 
     public function update($id, array $data): void
     {
-        // Before the edition: the switches only apply to the shops the form displayed them for, the shops the edition
-        // adds to the group get every installed module
-        if (isset($data['authorized_modules'])) {
-            $this->commandBus->handle(new SetCustomerGroupAuthorizedModulesCommand(
-                (int) $id,
-                array_map('intval', $data['authorized_modules']),
-                $this->shopContext->getShopConstraint()
-            ));
-        }
+        // Every command is built first, so an invalid value is refused before anything is saved
+        $modulesCommand = isset($data['authorized_modules']) ? new SetCustomerGroupAuthorizedModulesCommand(
+            (int) $id,
+            array_map('intval', $data['authorized_modules']),
+            $this->shopContext->getShopConstraint()
+        ) : null;
 
-        $command = (new EditCustomerGroupCommand((int) $id))
+        $editCommand = (new EditCustomerGroupCommand((int) $id))
             ->setLocalizedNames($data['name'])
             ->setReductionPercent(new DecimalNumber((string) $data['reduction']))
             ->setDisplayPriceTaxExcluded(CustomerGroupType::PRICE_DISPLAY_TAX_EXCLUDED === (int) $data['price_display_method'])
             ->setShowPrice((bool) $data['show_prices'])
         ;
         if (isset($data['shop_association'])) {
-            $command->setShopIds(array_map('intval', $data['shop_association']));
+            $editCommand->setShopIds(array_map('intval', $data['shop_association']));
         }
-        $this->commandBus->handle($command);
 
-        if (isset($data['category_reductions'])) {
-            $this->commandBus->handle(new SetCustomerGroupCategoryReductionsCommand(
-                (int) $id,
-                array_map(
-                    static fn (array $categoryReduction): array => [
-                        'category_id' => (int) $categoryReduction['category_id'],
-                        'reduction' => (string) $categoryReduction['reduction'],
-                    ],
-                    array_values($data['category_reductions'])
-                )
-            ));
+        $reductionsCommand = isset($data['category_reductions']) ? new SetCustomerGroupCategoryReductionsCommand(
+            (int) $id,
+            array_map(
+                static fn (array $categoryReduction): array => [
+                    'category_id' => (int) $categoryReduction['category_id'],
+                    'reduction' => (string) $categoryReduction['reduction'],
+                ],
+                array_values($data['category_reductions'])
+            )
+        ) : null;
+
+        // Before the edition: the switches only apply to the shops the form displayed them for, the shops the edition
+        // adds to the group get every installed module
+        if (null !== $modulesCommand) {
+            $this->commandBus->handle($modulesCommand);
+        }
+        $this->commandBus->handle($editCommand);
+        if (null !== $reductionsCommand) {
+            $this->commandBus->handle($reductionsCommand);
         }
     }
 }
