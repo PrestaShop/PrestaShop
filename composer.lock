@@ -6161,16 +6161,16 @@
         },
         {
             "name": "prestashop/ps_emailsubscription",
-            "version": "v3.0.1",
+            "version": "v3.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/ps_emailsubscription.git",
-                "reference": "0dc8168e5c058adb9e16a72f3bbdbb0b2b36145e"
+                "reference": "9cf8f9a4fb68871a17eb4152e28710d6cf8e2b39"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_emailsubscription/zipball/0dc8168e5c058adb9e16a72f3bbdbb0b2b36145e",
-                "reference": "0dc8168e5c058adb9e16a72f3bbdbb0b2b36145e",
+                "url": "https://api.github.com/repos/PrestaShop/ps_emailsubscription/zipball/9cf8f9a4fb68871a17eb4152e28710d6cf8e2b39",
+                "reference": "9cf8f9a4fb68871a17eb4152e28710d6cf8e2b39",
                 "shasum": ""
             },
             "require": {
@@ -6199,9 +6199,10 @@
             "homepage": "https://github.com/PrestaShop/ps_emailsubscription",
             "support": {
                 "issues": "https://github.com/PrestaShop/ps_emailsubscription/issues",
-                "source": "https://github.com/PrestaShop/ps_emailsubscription/tree/v3.0.1"
+                "source": "https://github.com/PrestaShop/ps_emailsubscription/tree/v3.0.2"
             },
-            "time": "2026-10-28T10:26:55+00:00"
+            "time": "2026-12-09T17:21:14+00:00",
+            "published-time": "2026-12-09T17:53:56+00:00"
         },
         {
             "name": "prestashop/ps_facetedsearch",
