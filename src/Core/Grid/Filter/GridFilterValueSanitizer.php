@@ -18,6 +18,7 @@ use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\FormConfigInterface;
 use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Form\Util\FormUtil;
 
 /**
  * Removes the filter values that the matching field of the grid filter form cannot hold.
@@ -156,7 +157,14 @@ final class GridFilterValueSanitizer
             return false;
         }
 
-        // The default data mapper only maps an array, an object or empty data to the children of a compound field
+        // A non-empty view data must be an instance of the data class
+        $dataClass = $config->getDataClass();
+        if (null !== $dataClass && !FormUtil::isEmpty($value) && !$value instanceof $dataClass) {
+            return false;
+        }
+
+        // The default data mapper only maps an array, an object or empty data to the children of a compound field.
+        // Only null and [] count as empty data there, so an empty string is rejected too.
         return !$config->getCompound()
             || 0 === count($field)
             || !$this->usesDefaultDataMapper($config)
