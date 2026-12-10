@@ -1426,6 +1426,26 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @When I resend to order :orderReference the email of its last history entry with the canceled status
+     */
+    public function resendOrderEmailWithAnotherStatus(string $orderReference): void
+    {
+        $orderId = (int) SharedStorage::getStorage()->get($orderReference);
+        /** @var OrderForViewing $orderForViewing */
+        $orderForViewing = $this->getQueryBus()->handle(new GetOrderForViewing($orderId));
+
+        try {
+            $this->getCommandBus()->handle(new ResendOrderEmailCommand(
+                $orderId,
+                (int) Configuration::get('PS_OS_CANCELED'),
+                $orderForViewing->getHistory()->getStatuses()[0]->getOrderHistoryId()
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
      * @When I resend to order :orderReference the email of an order history entry that does not exist
      */
     public function resendOrderEmailOfUnknownHistory(string $orderReference): void

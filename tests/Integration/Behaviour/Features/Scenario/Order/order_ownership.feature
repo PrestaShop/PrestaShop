@@ -55,6 +55,10 @@ Feature: An order command only accepts the objects of its own order
     When I resend to order "bo_order1" the email of the last status of order "bo_order2"
     Then I should get an order error with message "The order history entry does not belong to the order."
 
+  Scenario: Resending the e-mail of a status that is not the one of the history entry is refused
+    When I resend to order "bo_order1" the email of its last history entry with the canceled status
+    Then I should get an order error with message "The order status does not match the order history entry."
+
   Scenario: Resending the e-mail of an order history entry that does not exist is refused
     When I resend to order "bo_order1" the email of an order history entry that does not exist
     Then I should get an order error with message "The order history entry does not belong to the order."

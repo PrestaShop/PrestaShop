@@ -40,6 +40,9 @@ final class ResendOrderEmailHandler extends AbstractOrderCommandHandler implemen
         if (!Validate::isLoadedObject($history) || (int) $history->id_order !== (int) $order->id) {
             throw new OrderException('The order history entry does not belong to the order.');
         }
+        if ((int) $history->id_order_state !== (int) $orderState->id) {
+            throw new OrderException('The order status does not match the order history entry.');
+        }
 
         $carrier = new Carrier($order->id_carrier, (int) $order->getAssociatedLanguage()->getId());
         $templateVars = [];
