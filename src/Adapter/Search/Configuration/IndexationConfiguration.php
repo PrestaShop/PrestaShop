@@ -22,7 +22,7 @@ final class IndexationConfiguration extends AbstractMultistoreConfiguration
     ];
 
     /**
-     * @var array<string, string> Maps the form fields to their configuration keys, shared with the search settings handlers
+     * @var array<string, string> Maps the form fields to their configuration keys
      */
     public const FIELD_TO_KEY = [
         'indexing' => 'PS_SEARCH_INDEXATION',

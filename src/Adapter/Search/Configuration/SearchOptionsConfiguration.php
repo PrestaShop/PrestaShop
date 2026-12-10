@@ -29,7 +29,7 @@ final class SearchOptionsConfiguration extends AbstractMultistoreConfiguration
     ];
 
     /**
-     * @var array<string, string> Maps the form fields to their configuration keys, shared with the search settings handlers
+     * @var array<string, string> Maps the form fields to their configuration keys
      */
     public const FIELD_TO_KEY = [
         'search_within_word' => 'PS_SEARCH_START',
