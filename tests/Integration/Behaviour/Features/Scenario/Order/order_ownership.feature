@@ -1,5 +1,6 @@
 # ./vendor/bin/behat -c tests/Integration/Behaviour/behat.yml -s order --tags order-ownership
 @restore-all-tables-before-feature
+@reset-all-tables-before-scenario
 @clear-cache-before-feature
 @order-ownership
 Feature: An order command only accepts the objects of its own order
