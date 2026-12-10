@@ -488,6 +488,31 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         $this->assertCount(2, $crawler->filter('.js-category-reduction-row'));
     }
 
+    /**
+     * @depends testCreate
+     */
+    public function testInvalidCategoryIdIsRefused(int $groupId): void
+    {
+        $this->client->disableReboot();
+        $editUrl = $this->generateEditUrl(['groupId' => $groupId]);
+
+        // The category id is a hidden field, only a tampered request sends an invalid one
+        $formValues = $this->getFormFromPage($editUrl, self::SAVE_BUTTON)->getPhpValues();
+        $formValues['customer_group']['category_reductions'] = [
+            ['category_id' => '0', 'reduction' => '10'],
+        ];
+        $languageId = array_key_first($formValues['customer_group']['name']);
+        $savedName = $formValues['customer_group']['name'][$languageId];
+        $formValues['customer_group']['name'][$languageId] = 'Renamed with an invalid category';
+        $crawler = $this->client->request('POST', $editUrl, $formValues);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('Wrong category ID.', $crawler->filter('.alert-danger .alert-text')->text());
+        // Nothing is saved
+        $crawler = $this->client->request('GET', $editUrl);
+        $this->assertSame($savedName, $crawler->filter(sprintf('input[name="customer_group[name][%d]"]', $languageId))->attr('value'));
+    }
+
     public function testEditingUnknownGroupRedirectsToTheList(): void
     {
         $this->client->request('GET', $this->generateEditUrl(['groupId' => self::NON_EXISTING_GROUP_ID]));

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace PrestaShopBundle\Controller\Admin\Configure\ShopParameters;
 
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
+use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\BulkDeleteCustomerGroupsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\DeleteCustomerGroupCommand;
@@ -196,7 +197,7 @@ class CustomerGroupsController extends PrestaShopAdminController
 
                 return $this->redirectToRoute('admin_customer_groups_index');
             }
-        } catch (GroupException|CategoryNotFoundException|ModuleNotFoundException $e) {
+        } catch (GroupException|CategoryException|ModuleNotFoundException $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
         }
 
@@ -290,6 +291,7 @@ class CustomerGroupsController extends PrestaShopAdminController
             ],
             CannotAddGroupException::class => $this->trans('An error occurred while creating an object.', [], 'Admin.Notifications.Error'),
             CannotUpdateGroupException::class => $this->trans('An error occurred while updating an object.', [], 'Admin.Notifications.Error'),
+            CategoryException::class => $this->trans('Wrong category ID.', [], 'Admin.Shopparameters.Notification'),
             CategoryNotFoundException::class => $this->trans('Wrong category ID.', [], 'Admin.Shopparameters.Notification'),
             GroupConstraintException::class => [
                 GroupConstraintException::INVALID_ID => $this->trans(
