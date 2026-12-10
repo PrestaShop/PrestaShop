@@ -3,6 +3,9 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
+
+use PrestaShop\PrestaShop\Core\Util\File\ContentDispositionResolver;
+
 class AttachmentControllerCore extends FrontController
 {
     public function postProcess(): void
@@ -27,7 +30,7 @@ class AttachmentControllerCore extends FrontController
         header('Content-Transfer-Encoding: binary');
         header('Content-Type: ' . $attachment->mime);
         header('Content-Length: ' . filesize($filePath));
-        header('Content-Disposition: attachment; filename="' . utf8_decode($attachment->file_name) . '"');
+        header('Content-Disposition: ' . ContentDispositionResolver::resolve((string) $attachment->mime) . '; filename="' . utf8_decode($attachment->file_name) . '"');
         @set_time_limit(0);
         $this->readfileChunked($filePath);
         exit;
