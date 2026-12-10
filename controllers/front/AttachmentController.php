@@ -29,6 +29,7 @@ class AttachmentControllerCore extends FrontController
 
         header('Content-Transfer-Encoding: binary');
         header('Content-Type: ' . $attachment->mime);
+        header('X-Content-Type-Options: nosniff');
         header('Content-Length: ' . filesize($filePath));
         header('Content-Disposition: ' . ContentDispositionResolver::resolve((string) $attachment->mime) . '; filename="' . utf8_decode($attachment->file_name) . '"');
         @set_time_limit(0);
