@@ -23,6 +23,31 @@ class BusinessEntityIdentifierDataTest extends TestCase
     }
 
     /**
+     * @dataProvider getPaddedValues
+     */
+    public function testItTrimsTheValueAndKeepsItsInnerSpaces(string $value, string $expectedValue): void
+    {
+        $this->assertSame($expectedValue, (new BusinessEntityIdentifierData(4, $value))->getValue());
+    }
+
+    /**
+     * @return iterable<array{string, string}>
+     */
+    public static function getPaddedValues(): iterable
+    {
+        yield 'leading space' => [' FR12345678901', 'FR12345678901'];
+        yield 'trailing tab and newline' => ["FR12345678901\t\n", 'FR12345678901'];
+        yield 'inner spaces' => ['  123 456 789  ', '123 456 789'];
+    }
+
+    public function testItMeasuresTheLengthOfTheTrimmedValue(): void
+    {
+        $value = str_repeat('a', BusinessEntityIdentifierData::MAX_VALUE_LENGTH);
+
+        $this->assertSame($value, (new BusinessEntityIdentifierData(4, ' ' . $value . ' '))->getValue());
+    }
+
+    /**
      * @dataProvider getInvalidIdentifierIds
      */
     public function testItRejectsAnIdentifierTypeThatIsNotAPositiveInteger(int $businessIdentifierId): void

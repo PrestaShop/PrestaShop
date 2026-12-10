@@ -23,6 +23,7 @@ final class BusinessEntityIdentifierData
      */
     public function __construct(int $businessIdentifierId, string $value)
     {
+        $value = trim($value);
         $this->assertIdIsGreaterThanZero($businessIdentifierId);
         $this->assertValueIsUsable($value);
 
@@ -58,7 +59,7 @@ final class BusinessEntityIdentifierData
      */
     private function assertValueIsUsable(string $value): void
     {
-        if ('' === trim($value)) {
+        if ('' === $value) {
             throw new BusinessEntityIdentifierConstraintException(
                 'A business identifier value cannot be empty.',
                 BusinessEntityIdentifierConstraintException::EMPTY_VALUE
