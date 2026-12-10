@@ -11,6 +11,9 @@ namespace Tests\Integration\Behaviour\Features\Context\Domain;
 use Db;
 use PHPUnit\Framework\Assert;
 use PrestaShop\PrestaShop\Core\Domain\Search\Command\SearchIndexationCommand;
+use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationProductNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationShopGroupNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationShopNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Search\Query\GetIndexedProductsCount;
 use PrestaShop\PrestaShop\Core\Domain\Search\QueryResult\IndexedProductsCount;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
@@ -19,6 +22,7 @@ use Tests\Resources\DatabaseDump;
 class SearchIndexationFeatureContext extends AbstractDomainFeatureContext
 {
     private const NON_EXISTENT_SHOP_ID = 999;
+    private const NON_EXISTENT_SHOP_GROUP_ID = 999;
 
     /**
      * @BeforeFeature @restore-search-index-before-feature
@@ -89,14 +93,79 @@ class SearchIndexationFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @Then no searchable product should be counted for a shop that does not exist
+     * @When I count the indexed products of a shop that does not exist
      */
-    public function assertNothingCountedForUnknownShop(): void
+    public function countForUnknownShop(): void
     {
-        $count = $this->getIndexedProductsCount(self::NON_EXISTENT_SHOP_ID);
+        try {
+            $this->getIndexedProductsCount(self::NON_EXISTENT_SHOP_ID);
+        } catch (SearchIndexationShopNotFoundException $e) {
+            $this->setLastException($e);
+        }
+    }
 
-        Assert::assertSame(0, $count->getTotal());
-        Assert::assertSame(0, $count->getIndexed());
+    /**
+     * @When I count the indexed products of a shop group that does not exist
+     */
+    public function countForUnknownShopGroup(): void
+    {
+        try {
+            $this->getQueryBus()->handle(new GetIndexedProductsCount(ShopConstraint::shopGroup(self::NON_EXISTENT_SHOP_GROUP_ID)));
+        } catch (SearchIndexationShopGroupNotFoundException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I index the product with id :productId
+     */
+    public function indexProduct(string $productId): void
+    {
+        try {
+            $this->getCommandBus()->handle(new SearchIndexationCommand(false, ShopConstraint::shop($this->getDefaultShopId()), (int) $productId));
+        } catch (SearchIndexationProductNotFoundException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @Then the product with id :productId should be indexed in the default shop
+     */
+    public function assertProductIndexed(string $productId): void
+    {
+        Assert::assertSame(1, $this->getProductIndexedFlag((int) $productId));
+    }
+
+    /**
+     * @Then the product with id :productId should not be indexed in the default shop
+     */
+    public function assertProductNotIndexed(string $productId): void
+    {
+        Assert::assertSame(0, $this->getProductIndexedFlag((int) $productId));
+    }
+
+    /**
+     * @Then I should get an error that the shop of the search indexation was not found
+     */
+    public function assertShopNotFoundError(): void
+    {
+        $this->assertLastErrorIs(SearchIndexationShopNotFoundException::class);
+    }
+
+    /**
+     * @Then I should get an error that the shop group of the search indexation was not found
+     */
+    public function assertShopGroupNotFoundError(): void
+    {
+        $this->assertLastErrorIs(SearchIndexationShopGroupNotFoundException::class);
+    }
+
+    /**
+     * @Then I should get an error that the product to index was not found
+     */
+    public function assertProductNotFoundError(): void
+    {
+        $this->assertLastErrorIs(SearchIndexationProductNotFoundException::class);
     }
 
     /**
@@ -105,6 +174,13 @@ class SearchIndexationFeatureContext extends AbstractDomainFeatureContext
     public function assertSearchableProductsCount(string $count): void
     {
         Assert::assertSame((int) $count, $this->getIndexedProductsCount($this->getDefaultShopId())->getTotal());
+    }
+
+    private function getProductIndexedFlag(int $productId): int
+    {
+        return (int) Db::getInstance()->getValue(
+            'SELECT indexed FROM ' . _DB_PREFIX_ . 'product_shop WHERE id_product = ' . $productId . ' AND id_shop = ' . $this->getDefaultShopId()
+        );
     }
 
     private function getIndexedProductsCount(int $shopId): IndexedProductsCount

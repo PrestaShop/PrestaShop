@@ -10,7 +10,10 @@ namespace PrestaShop\PrestaShop\Adapter\Search\QueryHandler;
 
 use Doctrine\DBAL\Exception as DBALException;
 use PrestaShop\PrestaShop\Adapter\Search\Repository\IndexedProductsRepository;
+use PrestaShop\PrestaShop\Adapter\Search\Validate\SearchIndexationValidator;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsQueryHandler;
+use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationShopGroupNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationShopNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Search\Query\GetIndexedProductsCount;
 use PrestaShop\PrestaShop\Core\Domain\Search\QueryHandler\GetIndexedProductsCountHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Search\QueryResult\IndexedProductsCount;
@@ -20,14 +23,19 @@ final class GetIndexedProductsCountHandler implements GetIndexedProductsCountHan
 {
     public function __construct(
         private readonly IndexedProductsRepository $indexedProductsRepository,
+        private readonly SearchIndexationValidator $searchIndexationValidator,
     ) {
     }
 
     /**
      * @throws DBALException
+     * @throws SearchIndexationShopNotFoundException
+     * @throws SearchIndexationShopGroupNotFoundException
      */
     public function handle(GetIndexedProductsCount $query): IndexedProductsCount
     {
+        $this->searchIndexationValidator->assertShopConstraintExists($query->getShopConstraint());
+
         $counts = $this->indexedProductsRepository->getIndexedProductsCount(
             $query->getShopConstraint()->getShopId()?->getValue()
         );

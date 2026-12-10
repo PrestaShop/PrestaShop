@@ -10,8 +10,7 @@ namespace PrestaShop\PrestaShop\Adapter\Search\CommandHandler;
 
 use Exception;
 use PrestaShop\PrestaShop\Adapter\Product\Repository\ProductRepository;
-use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopGroupRepository;
-use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
+use PrestaShop\PrestaShop\Adapter\Search\Validate\SearchIndexationValidator;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Product\Exception\ProductNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductId;
@@ -19,10 +18,6 @@ use PrestaShop\PrestaShop\Core\Domain\Search\Command\SearchIndexationCommand;
 use PrestaShop\PrestaShop\Core\Domain\Search\CommandHandler\SearchIndexationHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationException;
 use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationProductNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationShopGroupNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationShopNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\ShopGroupNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\ShopNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopGroupId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 use Search;
@@ -36,8 +31,7 @@ final class SearchIndexationHandler implements SearchIndexationHandlerInterface
 {
     public function __construct(
         protected readonly ProductRepository $productRepository,
-        protected readonly ShopRepository $shopRepository,
-        protected readonly ShopGroupRepository $shopGroupRepository,
+        protected readonly SearchIndexationValidator $searchIndexationValidator,
     ) {
     }
 
@@ -48,22 +42,9 @@ final class SearchIndexationHandler implements SearchIndexationHandlerInterface
     {
         $shopConstraint = $command->getShopConstraint();
 
+        $this->searchIndexationValidator->assertShopConstraintExists($shopConstraint);
         $shopId = $shopConstraint->getShopId();
-        if ($shopId instanceof ShopId) {
-            try {
-                $this->shopRepository->assertShopExists($shopId);
-            } catch (ShopNotFoundException) {
-                throw new SearchIndexationShopNotFoundException($shopId);
-            }
-        }
         $shopGroupId = $shopConstraint->getShopGroupId();
-        if ($shopGroupId instanceof ShopGroupId) {
-            try {
-                $this->shopGroupRepository->assertShopGroupExists($shopGroupId);
-            } catch (ShopGroupNotFoundException) {
-                throw new SearchIndexationShopGroupNotFoundException($shopGroupId);
-            }
-        }
 
         $productId = $command->getProductId();
         if ($productId instanceof ProductId) {
