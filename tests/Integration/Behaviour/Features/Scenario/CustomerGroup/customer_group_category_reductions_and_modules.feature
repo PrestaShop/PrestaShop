@@ -136,3 +136,9 @@ Feature: Customer group category reductions and authorized modules
     When I set the authorized modules of customer group "MultiShopGroup" to "bankwire" for shop "shop3"
     Then customer group "MultiShopGroup" should have no authorized modules for shop "shop3"
     And customer group "MultiShopGroup" should have the authorized modules "ps_emailsubscription" for shop "shop2"
+    # A shop added to the group authorizes every installed module, like on creation, the other shops keep theirs
+    When I update customer group "MultiShopGroup" with the following details:
+      | shopIds | shop1,shop2,shop3 |
+    Then customer group "MultiShopGroup" should have all the installed modules authorized for shop "shop3"
+    And customer group "MultiShopGroup" should have the authorized modules "ps_emailsubscription" for shop "shop2"
+    And customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner" for shop "shop1"
