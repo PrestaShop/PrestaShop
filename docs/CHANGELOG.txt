@@ -163,6 +163,7 @@ Changelog for PrestaShop 9
     - #42021: Use CSPRNG for password reset token generation (by @nabhan06)
     - #41964: Allow scalar CQRS command results to be returned by the Admin API (by @PrestaEdit)
   - Bug fix:
+    - Update smarty/smarty to 4.6.1 (by @jolelievre)
     - #43829: Explain how to customize the .env contents (by @Quetzacoalt91)
     - #43765: Keep core pages working when a module hook throws an Error (by @jolelievre)
     - #43738: Keep the only SuperAdmin enabled and SuperAdmin when editing an employee (by @cnavarro-prestashop)
