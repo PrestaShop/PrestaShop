@@ -53,6 +53,8 @@ class MultishopModuleCommandTest extends KernelTestCase
         $newConfigurationId = null;
         $moduleId = null;
         $shopIds = [];
+        $hadRemoteAddress = array_key_exists('REMOTE_ADDR', $_SERVER);
+        $remoteAddress = $_SERVER['REMOTE_ADDR'] ?? null;
 
         // Legacy Db and Doctrine use separate connections, so fixtures must be visible to both.
         try {
@@ -99,6 +101,8 @@ class MultishopModuleCommandTest extends KernelTestCase
             $this->assertTrue(Module::isInstalled(self::MODULE_NAME));
             $this->assertSame([], $this->moduleShopIds($connection, $prefix, $moduleId));
 
+            // PHPUnit isolated processes may lack STDIN while the legacy bootstrap sets REMOTE_ADDR.
+            unset($_SERVER['REMOTE_ADDR']);
             $application = new PrestaShopApplication(self::$kernel);
             $application->setAutoExit(false);
             $output = new BufferedOutput();
@@ -109,6 +113,11 @@ class MultishopModuleCommandTest extends KernelTestCase
             $this->assertSame(Command::SUCCESS, $status, $output->fetch());
             $this->assertSame([$shopIds[1]], $this->moduleShopIds($connection, $prefix, $moduleId));
         } finally {
+            if ($hadRemoteAddress) {
+                $_SERVER['REMOTE_ADDR'] = $remoteAddress;
+            } else {
+                unset($_SERVER['REMOTE_ADDR']);
+            }
             if ($moduleId !== null) {
                 $connection->delete($prefix . 'module_shop', ['id_module' => $moduleId]);
                 $connection->delete($prefix . 'module', ['id_module' => $moduleId]);
