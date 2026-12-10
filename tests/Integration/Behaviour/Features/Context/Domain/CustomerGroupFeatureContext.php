@@ -18,6 +18,8 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCom
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\BulkDeleteCustomerGroupsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\DeleteCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\SetCustomerGroupAuthorizedModulesCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\SetCustomerGroupCategoryReductionsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\BulkCustomerGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintException;
@@ -94,15 +96,40 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
             if (!empty($data['shopIds'])) {
                 $command->setShopIds($this->referencesToIds($data['shopIds']));
             }
-            if (isset($data['categoryReductions'])) {
-                $command->setCategoryReductions($this->parseCategoryReductions($data['categoryReductions']));
-            }
-            if (isset($data['authorizedModules'])) {
-                $command->setAuthorizedModuleIds($this->parseModuleIds($data['authorizedModules']), ShopConstraint::allShops());
-            }
 
             $this->getCommandBus()->handle($command);
-        } catch (GroupException|CategoryNotFoundException|ModuleNotFoundException $e) {
+        } catch (GroupConstraintException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I set the category reductions of customer group :customerGroupReference to :categoryReductions
+     */
+    public function setCategoryReductions(string $customerGroupReference, string $categoryReductions): void
+    {
+        try {
+            $this->getCommandBus()->handle(new SetCustomerGroupCategoryReductionsCommand(
+                $this->referenceToId($customerGroupReference),
+                $this->parseCategoryReductions($categoryReductions)
+            ));
+        } catch (GroupException|CategoryNotFoundException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I set the authorized modules of customer group :customerGroupReference to :moduleReferences
+     */
+    public function setAuthorizedModules(string $customerGroupReference, string $moduleReferences): void
+    {
+        try {
+            $this->getCommandBus()->handle(new SetCustomerGroupAuthorizedModulesCommand(
+                $this->referenceToId($customerGroupReference),
+                $this->parseModuleIds($moduleReferences),
+                ShopConstraint::allShops()
+            ));
+        } catch (GroupException|ModuleNotFoundException $e) {
             $this->setLastException($e);
         }
     }
@@ -112,9 +139,7 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
      */
     public function removeAllCategoryReductions(string $customerGroupReference): void
     {
-        $this->getCommandBus()->handle(
-            (new EditCustomerGroupCommand($this->referenceToId($customerGroupReference)))->setCategoryReductions([])
-        );
+        $this->getCommandBus()->handle(new SetCustomerGroupCategoryReductionsCommand($this->referenceToId($customerGroupReference), []));
     }
 
     /**
@@ -122,9 +147,11 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
      */
     public function removeAllAuthorizedModules(string $customerGroupReference): void
     {
-        $this->getCommandBus()->handle(
-            (new EditCustomerGroupCommand($this->referenceToId($customerGroupReference)))->setAuthorizedModuleIds([], ShopConstraint::allShops())
-        );
+        $this->getCommandBus()->handle(new SetCustomerGroupAuthorizedModulesCommand(
+            $this->referenceToId($customerGroupReference),
+            [],
+            ShopConstraint::allShops()
+        ));
     }
 
     /**
@@ -132,12 +159,11 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
      */
     public function setAuthorizedModulesForShop(string $customerGroupReference, string $moduleReferences, string $shopReference): void
     {
-        $this->getCommandBus()->handle(
-            (new EditCustomerGroupCommand($this->referenceToId($customerGroupReference)))->setAuthorizedModuleIds(
-                $this->parseModuleIds($moduleReferences),
-                ShopConstraint::shop($this->referenceToId($shopReference))
-            )
-        );
+        $this->getCommandBus()->handle(new SetCustomerGroupAuthorizedModulesCommand(
+            $this->referenceToId($customerGroupReference),
+            $this->parseModuleIds($moduleReferences),
+            ShopConstraint::shop($this->referenceToId($shopReference))
+        ));
     }
 
     /**

@@ -36,8 +36,7 @@ Feature: Customer group category reductions and authorized modules
       | displayPriceTaxExcluded | false           |
       | showPrice               | true            |
       | shopIds                 | shop1           |
-    And I update customer group "ReductionGroup" with the following details:
-      | categoryReductions | men:15, accessories:20 |
+    And I set the category reductions of customer group "ReductionGroup" to "men:15, accessories:20"
     Then customer group "ReductionGroup" should have the following category reductions:
       | category    | reduction |
       | men         | 15        |
@@ -46,8 +45,7 @@ Feature: Customer group category reductions and authorized modules
     And customer group "ReductionGroup" should have access to category "accessories"
     And the products of category "men" should have a cached reduction of 15% for customer group "ReductionGroup"
     And the products of category "accessories" should have a cached reduction of 20% for customer group "ReductionGroup"
-    When I update customer group "ReductionGroup" with the following details:
-      | categoryReductions | accessories:5 |
+    When I set the category reductions of customer group "ReductionGroup" to "accessories:5"
     Then customer group "ReductionGroup" should have the following category reductions:
       | category    | reduction |
       | accessories | 5         |
@@ -69,17 +67,13 @@ Feature: Customer group category reductions and authorized modules
       | displayPriceTaxExcluded | false                   |
       | showPrice               | true                    |
       | shopIds                 | shop1                   |
-    And I update customer group "InvalidReductionGroup" with the following details:
-      | categoryReductions | men:101 |
+    And I set the category reductions of customer group "InvalidReductionGroup" to "men:101"
     Then I should get an error that the category reduction is invalid
-    When I update customer group "InvalidReductionGroup" with the following details:
-      | categoryReductions | men:-1 |
+    When I set the category reductions of customer group "InvalidReductionGroup" to "men:-1"
     Then I should get an error that the category reduction is invalid
-    When I update customer group "InvalidReductionGroup" with the following details:
-      | categoryReductions | men:10, men:20 |
+    When I set the category reductions of customer group "InvalidReductionGroup" to "men:10, men:20"
     Then I should get an error that the category already has a reduction
-    When I update customer group "InvalidReductionGroup" with the following details:
-      | categoryReductions | 999999:10 |
+    When I set the category reductions of customer group "InvalidReductionGroup" to "999999:10"
     Then I should get an error that the category was not found
     And customer group "InvalidReductionGroup" should have no category reductions
 
@@ -90,8 +84,7 @@ Feature: Customer group category reductions and authorized modules
       | displayPriceTaxExcluded | false        |
       | showPrice               | true         |
       | shopIds                 | shop1        |
-    And I update customer group "ModuleGroup" with the following details:
-      | authorizedModules | ps_emailsubscription |
+    And I set the authorized modules of customer group "ModuleGroup" to "ps_emailsubscription"
     Then customer group "ModuleGroup" should have the authorized modules "ps_emailsubscription"
     # Updating other fields leaves the authorized modules untouched
     When I update customer group "ModuleGroup" with the following details:
@@ -107,8 +100,7 @@ Feature: Customer group category reductions and authorized modules
       | displayPriceTaxExcluded | false                |
       | showPrice               | true                 |
       | shopIds                 | shop1                |
-    And I update customer group "UnknownModuleGroup" with the following details:
-      | authorizedModules | 999999 |
+    And I set the authorized modules of customer group "UnknownModuleGroup" to "999999"
     Then I should get an error that the module was not found
     And customer group "UnknownModuleGroup" should have all the installed modules authorized
 
@@ -123,8 +115,7 @@ Feature: Customer group category reductions and authorized modules
       | displayPriceTaxExcluded | false              |
       | showPrice               | true               |
       | shopIds                 | shop1,shop2        |
-    And I update customer group "MultiShopGroup" with the following details:
-      | authorizedModules | bankwire,ps_banner |
+    And I set the authorized modules of customer group "MultiShopGroup" to "bankwire,ps_banner"
     Then customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner" for shop "shop1"
     And customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner" for shop "shop2"
     When I set the authorized modules of customer group "MultiShopGroup" to "ps_emailsubscription" for shop "shop2"
@@ -133,17 +124,15 @@ Feature: Customer group category reductions and authorized modules
     # All shops reads the modules authorized in at least one shop of the group
     And customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner,ps_emailsubscription"
     # Saving from all shops only applies the modules switched on or off, the other differences between the shops are kept
-    When I update customer group "MultiShopGroup" with the following details:
-      | name[en-US]       | Renamed multi shop group                |
-      | authorizedModules | bankwire,ps_banner,ps_emailsubscription |
+    When I set the authorized modules of customer group "MultiShopGroup" to "bankwire,ps_banner,ps_emailsubscription"
+    And I update customer group "MultiShopGroup" with the following details:
+      | name[en-US] | Renamed multi shop group |
     Then customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner" for shop "shop1"
     And customer group "MultiShopGroup" should have the authorized modules "ps_emailsubscription" for shop "shop2"
-    When I update customer group "MultiShopGroup" with the following details:
-      | authorizedModules | bankwire,ps_emailsubscription |
+    When I set the authorized modules of customer group "MultiShopGroup" to "bankwire,ps_emailsubscription"
     Then customer group "MultiShopGroup" should have the authorized modules "bankwire" for shop "shop1"
     And customer group "MultiShopGroup" should have the authorized modules "ps_emailsubscription" for shop "shop2"
-    When I update customer group "MultiShopGroup" with the following details:
-      | authorizedModules | bankwire,ps_banner,ps_emailsubscription |
+    When I set the authorized modules of customer group "MultiShopGroup" to "bankwire,ps_banner,ps_emailsubscription"
     Then customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner" for shop "shop1"
     And customer group "MultiShopGroup" should have the authorized modules "ps_banner,ps_emailsubscription" for shop "shop2"
     # A shop the group is not associated to gets no modules

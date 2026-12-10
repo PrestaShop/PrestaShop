@@ -10,14 +10,11 @@ namespace PrestaShop\PrestaShop\Adapter\Customer\Group\CommandHandler;
 
 use Cache;
 use Hook;
-use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\CategoryReductionRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Validate\CustomerGroupValidator;
-use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\CommandHandler\EditCustomerGroupHandlerInterface;
-use PrestaShop\PrestaShop\Core\Domain\Module\ValueObject\ModuleId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 use PrestaShopBundle\Entity\Repository\ModuleRepository;
 
@@ -27,8 +24,6 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
     public function __construct(
         private readonly CustomerGroupValidator $customerGroupValidator,
         private readonly GroupRepository $customerGroupRepository,
-        private readonly CategoryReductionRepository $categoryReductionRepository,
-        private readonly ShopRepository $shopRepository,
         private readonly ModuleRepository $moduleRepository,
     ) {
     }
@@ -67,78 +62,18 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
         }
 
         $this->customerGroupValidator->validate($customerGroup);
-        if (null !== $command->getCategoryReductions()) {
-            $this->customerGroupValidator->validateCategoryReductions($command->getCategoryReductions());
-        }
-        if (null !== $command->getAuthorizedModuleIds()) {
-            $this->customerGroupValidator->validateModules($command->getAuthorizedModuleIds());
-        }
-
         $this->customerGroupRepository->partialUpdate($customerGroup, $propertiesToUpdate);
 
-        if (null !== $command->getCategoryReductions()) {
-            $reductionPercents = [];
-            foreach ($command->getCategoryReductions() as $categoryReduction) {
-                $reductionPercents[$categoryReduction->getCategoryId()->getValue()] = $categoryReduction->getReductionPercent();
-            }
-            $this->categoryReductionRepository->setCategoryReductions($command->getCustomerGroupId()->getValue(), $reductionPercents);
-        }
-        $groupId = $command->getCustomerGroupId()->getValue();
-        $modulesChanged = false;
         // Like on creation, the shops added to the group authorize every installed module
         $addedShopIds = array_values(array_diff(array_map('intval', $customerGroup->id_shop_list), $previousShopIds));
         if (!empty($addedShopIds)) {
-            $this->customerGroupRepository->setAuthorizedModules($groupId, $this->moduleRepository->getInstalledModuleIds(), $addedShopIds);
-            $modulesChanged = true;
-        }
-        if (null !== $command->getAuthorizedModuleIds() && null !== $command->getAuthorizedModulesShopConstraint()) {
-            $modulesChanged = $this->updateAuthorizedModules(
-                $groupId,
-                array_map(static fn (ModuleId $moduleId): int => $moduleId->getValue(), $command->getAuthorizedModuleIds()),
-                $this->shopRepository->getAssociatedShopIds($command->getAuthorizedModulesShopConstraint()),
-                $previousShopIds,
-                array_map('intval', $customerGroup->id_shop_list)
-            ) || $modulesChanged;
-        }
-        if ($modulesChanged) {
+            $this->customerGroupRepository->setAuthorizedModules(
+                $command->getCustomerGroupId()->getValue(),
+                $this->moduleRepository->getInstalledModuleIds(),
+                $addedShopIds
+            );
             // The front office caches the modules executed per hook, filtered on the customer groups
             Cache::clean(Hook::MODULE_LIST_BY_HOOK_KEY . '*');
         }
-    }
-
-    /**
-     * The submitted list is compared with the one the group had on the shops of the constraint (the modules
-     * authorized on at least one of them), and only the modules switched on or off are applied to each shop,
-     * so the differences between the shops are kept.
-     *
-     * @param int[] $moduleIds
-     * @param int[] $constraintShopIds
-     * @param int[] $previousShopIds
-     * @param int[] $groupShopIds
-     *
-     * @return bool whether the authorized modules changed
-     */
-    private function updateAuthorizedModules(int $groupId, array $moduleIds, array $constraintShopIds, array $previousShopIds, array $groupShopIds): bool
-    {
-        $previousModuleIds = $this->customerGroupRepository->getAuthorizedModuleIds(
-            $groupId,
-            array_values(array_intersect($previousShopIds, $constraintShopIds))
-        );
-        $addedModuleIds = array_diff($moduleIds, $previousModuleIds);
-        $removedModuleIds = array_diff($previousModuleIds, $moduleIds);
-        if (empty($addedModuleIds) && empty($removedModuleIds)) {
-            return false;
-        }
-
-        foreach (array_intersect($groupShopIds, $constraintShopIds) as $shopId) {
-            $shopModuleIds = $this->customerGroupRepository->getAuthorizedModuleIds($groupId, [$shopId]);
-            $this->customerGroupRepository->setAuthorizedModules(
-                $groupId,
-                array_values(array_diff(array_unique(array_merge($shopModuleIds, $addedModuleIds)), $removedModuleIds)),
-                [$shopId]
-            );
-        }
-
-        return true;
     }
 }

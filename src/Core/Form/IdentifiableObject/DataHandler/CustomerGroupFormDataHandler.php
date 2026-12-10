@@ -13,6 +13,8 @@ use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\SetCustomerGroupAuthorizedModulesCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\SetCustomerGroupCategoryReductionsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 use PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\CustomerGroupType;
 
@@ -42,29 +44,38 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
 
     public function update($id, array $data): void
     {
+        // Before the edition: the switches only apply to the shops the form displayed them for, the shops the edition
+        // adds to the group get every installed module
+        if (isset($data['authorized_modules'])) {
+            $this->commandBus->handle(new SetCustomerGroupAuthorizedModulesCommand(
+                (int) $id,
+                array_map('intval', $data['authorized_modules']),
+                $this->shopContext->getShopConstraint()
+            ));
+        }
+
         $command = (new EditCustomerGroupCommand((int) $id))
             ->setLocalizedNames($data['name'])
             ->setReductionPercent(new DecimalNumber((string) $data['reduction']))
             ->setDisplayPriceTaxExcluded(CustomerGroupType::PRICE_DISPLAY_TAX_EXCLUDED === (int) $data['price_display_method'])
             ->setShowPrice((bool) $data['show_prices'])
         ;
-
         if (isset($data['shop_association'])) {
             $command->setShopIds(array_map('intval', $data['shop_association']));
         }
+        $this->commandBus->handle($command);
+
         if (isset($data['category_reductions'])) {
-            $command->setCategoryReductions(array_map(
-                static fn (array $categoryReduction): array => [
-                    'category_id' => (int) $categoryReduction['category_id'],
-                    'reduction' => (string) $categoryReduction['reduction'],
-                ],
-                array_values($data['category_reductions'])
+            $this->commandBus->handle(new SetCustomerGroupCategoryReductionsCommand(
+                (int) $id,
+                array_map(
+                    static fn (array $categoryReduction): array => [
+                        'category_id' => (int) $categoryReduction['category_id'],
+                        'reduction' => (string) $categoryReduction['reduction'],
+                    ],
+                    array_values($data['category_reductions'])
+                )
             ));
         }
-        if (isset($data['authorized_modules'])) {
-            $command->setAuthorizedModuleIds(array_map('intval', $data['authorized_modules']), $this->shopContext->getShopConstraint());
-        }
-
-        $this->commandBus->handle($command);
     }
 }
