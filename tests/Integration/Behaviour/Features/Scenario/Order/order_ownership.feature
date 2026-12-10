@@ -55,6 +55,10 @@ Feature: An order command only accepts the objects of its own order
     When I resend to order "bo_order1" the email of the last status of order "bo_order2"
     Then I should get an order error with message "The order history entry does not belong to the order."
 
+  Scenario: Resending the e-mail of an order history entry that does not exist is refused
+    When I resend to order "bo_order1" the email of an order history entry that does not exist
+    Then I should get an order error with message "The order history entry does not belong to the order."
+
   Scenario: Updating the shipping details with the carrier line of another order is refused
     When I update order "bo_order1" shipping details with the order carrier of order "bo_order2"
     Then I should get an order error with message "The order carrier ID is invalid."
@@ -75,4 +79,13 @@ Feature: An order command only accepts the objects of its own order
     When I try to change order "bo_order1" shipping address to "other-customer-address"
     Then I should get an order error with message "New delivery address does not belong to the customer of the order"
     When I try to change order "bo_order1" invoice address to "other-customer-address"
+    Then I should get an order error with message "New invoice address does not belong to the customer of the order"
+
+  Scenario: Using a deleted address of the customer of the order is refused
+    Given I reference order "bo_order1" delivery address as "bo_order1_address"
+    When I delete address "bo_order1_address"
+    Then customer "testCustomer" should have 1 deleted addresses
+    When I try to change order "bo_order1" shipping address to "bo_order1_address"
+    Then I should get an order error with message "New delivery address does not belong to the customer of the order"
+    When I try to change order "bo_order1" invoice address to "bo_order1_address"
     Then I should get an order error with message "New invoice address does not belong to the customer of the order"

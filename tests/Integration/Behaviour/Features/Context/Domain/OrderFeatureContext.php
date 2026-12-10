@@ -1426,6 +1426,26 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @When I resend to order :orderReference the email of an order history entry that does not exist
+     */
+    public function resendOrderEmailOfUnknownHistory(string $orderReference): void
+    {
+        $orderId = (int) SharedStorage::getStorage()->get($orderReference);
+        /** @var OrderForViewing $orderForViewing */
+        $orderForViewing = $this->getQueryBus()->handle(new GetOrderForViewing($orderId));
+
+        try {
+            $this->getCommandBus()->handle(new ResendOrderEmailCommand(
+                $orderId,
+                $orderForViewing->getHistory()->getStatuses()[0]->getOrderStatusId(),
+                self::UNKNOWN_ID
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
      * @When I update order :orderReference shipping details with the order carrier of order :carrierOrderReference
      */
     public function updateShippingDetailsWithAnotherOrderCarrier(string $orderReference, string $carrierOrderReference): void
