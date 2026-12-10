@@ -19,6 +19,7 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCo
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\CommandHandler\EditCustomerGroupHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Module\ValueObject\ModuleId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
+use PrestaShopBundle\Entity\Repository\ModuleRepository;
 
 #[AsCommandHandler]
 class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
@@ -28,6 +29,7 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
         private readonly GroupRepository $customerGroupRepository,
         private readonly CategoryReductionRepository $categoryReductionRepository,
         private readonly ShopRepository $shopRepository,
+        private readonly ModuleRepository $moduleRepository,
     ) {
     }
 
@@ -56,11 +58,12 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
             $propertiesToUpdate[] = 'show_prices';
         }
 
+        $previousShopIds = $this->customerGroupRepository->getAssociatedShopIds((int) $customerGroup->id);
         if (null !== $command->getShopIds()) {
             $customerGroup->id_shop_list = array_map(fn (ShopId $shopId) => $shopId->getValue(), $command->getShopIds());
         } else {
             // We force the id_shop_list with the currently associated values or the associations will be messed with whatever is in the legacy context
-            $customerGroup->id_shop_list = $this->customerGroupRepository->getAssociatedShopIds((int) $customerGroup->id);
+            $customerGroup->id_shop_list = $previousShopIds;
         }
 
         $this->customerGroupValidator->validate($customerGroup);
@@ -80,15 +83,26 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
             }
             $this->categoryReductionRepository->setCategoryReductions($command->getCustomerGroupId()->getValue(), $reductionPercents);
         }
+        $groupId = $command->getCustomerGroupId()->getValue();
+        $modulesChanged = false;
+        // Like on creation, the shops added to the group authorize every installed module
+        $addedShopIds = array_values(array_diff(array_map('intval', $customerGroup->id_shop_list), $previousShopIds));
+        if (!empty($addedShopIds)) {
+            $this->customerGroupRepository->setAuthorizedModules($groupId, $this->moduleRepository->getInstalledModuleIds(), $addedShopIds);
+            $modulesChanged = true;
+        }
         if (null !== $command->getAuthorizedModuleIds() && null !== $command->getAuthorizedModulesShopConstraint()) {
             $this->customerGroupRepository->setAuthorizedModules(
-                $command->getCustomerGroupId()->getValue(),
+                $groupId,
                 array_map(static fn (ModuleId $moduleId): int => $moduleId->getValue(), $command->getAuthorizedModuleIds()),
                 array_values(array_intersect(
                     array_map('intval', $customerGroup->id_shop_list),
                     $this->shopRepository->getAssociatedShopIds($command->getAuthorizedModulesShopConstraint())
                 ))
             );
+            $modulesChanged = true;
+        }
+        if ($modulesChanged) {
             // The front office caches the modules executed per hook, filtered on the customer groups
             Cache::clean(Hook::MODULE_LIST_BY_HOOK_KEY . '*');
         }
