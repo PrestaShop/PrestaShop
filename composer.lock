@@ -5395,12 +5395,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/ps_apiresources.git",
-                "reference": "5ae74aeaf129d9340f5ce16fea9e71d7c403400a"
+                "reference": "90500cac216627ec40d0e96fabcfc4450d7010ab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/5ae74aeaf129d9340f5ce16fea9e71d7c403400a",
-                "reference": "5ae74aeaf129d9340f5ce16fea9e71d7c403400a",
+                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/90500cac216627ec40d0e96fabcfc4450d7010ab",
+                "reference": "90500cac216627ec40d0e96fabcfc4450d7010ab",
                 "shasum": ""
             },
             "require": {
@@ -5487,7 +5487,7 @@
                 "source": "https://github.com/PrestaShop/ps_apiresources/tree/os-187-search-endpoints",
                 "issues": "https://github.com/PrestaShop/ps_apiresources/issues"
             },
-            "time": "2026-12-10T15:37:36+00:00"
+            "time": "2026-12-10T16:22:02+00:00"
         },
         {
             "name": "prestashop/ps_banner",
