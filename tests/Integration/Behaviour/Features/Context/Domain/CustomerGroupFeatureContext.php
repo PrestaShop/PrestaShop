@@ -278,15 +278,35 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
      */
     public function assertAllModulesAuthorized(string $customerGroupReference): void
     {
-        $installedModuleIds = array_map('intval', $this->getConnection()->createQueryBuilder()
+        Assert::assertSame($this->getInstalledModuleIds(), $this->getCustomerGroupForEditing($customerGroupReference)->getAuthorizedModuleIds());
+    }
+
+    /**
+     * @Then customer group :customerGroupReference should have all the installed modules authorized for shop :shopReference
+     */
+    public function assertAllModulesAuthorizedForShop(string $customerGroupReference, string $shopReference): void
+    {
+        /** @var EditableCustomerGroup $customerGroup */
+        $customerGroup = $this->getQueryBus()->handle(new GetCustomerGroupForEditing(
+            $this->referenceToId($customerGroupReference),
+            ShopConstraint::shop($this->referenceToId($shopReference))
+        ));
+
+        Assert::assertSame($this->getInstalledModuleIds(), $customerGroup->getAuthorizedModuleIds());
+    }
+
+    /**
+     * @return int[]
+     */
+    private function getInstalledModuleIds(): array
+    {
+        return array_map('intval', $this->getConnection()->createQueryBuilder()
             ->select('m.id_module')
             ->from(_DB_PREFIX_ . 'module', 'm')
             ->orderBy('m.id_module', 'ASC')
             ->executeQuery()
             ->fetchFirstColumn()
         );
-
-        Assert::assertSame($installedModuleIds, $this->getCustomerGroupForEditing($customerGroupReference)->getAuthorizedModuleIds());
     }
 
     /**
