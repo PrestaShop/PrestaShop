@@ -28,9 +28,13 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\AddCartRuleToOrderCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\AddOrderFromBackOfficeCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\BulkChangeOrderStatusCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\ChangeOrderCurrencyCommand;
+use PrestaShop\PrestaShop\Core\Domain\Order\Command\ChangeOrderDeliveryAddressCommand;
+use PrestaShop\PrestaShop\Core\Domain\Order\Command\ChangeOrderInvoiceAddressCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\DeleteCartRuleFromOrderCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\DuplicateOrderCartCommand;
+use PrestaShop\PrestaShop\Core\Domain\Order\Command\ResendOrderEmailCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\SetInternalOrderNoteCommand;
+use PrestaShop\PrestaShop\Core\Domain\Order\Command\UpdateOrderShippingDetailsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\UpdateOrderStatusCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\CannotFindProductInOrderException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\DuplicateProductInOrderException;
@@ -39,6 +43,7 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Exception\InvalidProductQuantityExce
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Invoice\Command\GenerateInvoiceCommand;
+use PrestaShop\PrestaShop\Core\Domain\Order\Payment\Command\AddPaymentCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Product\Command\AddProductToOrderCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Product\Command\DeleteProductFromOrderCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Product\Command\UpdateProductInOrderCommand;
@@ -79,6 +84,7 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 {
     use ExtendedTestCaseMethodsTrait;
     private const ORDER_CART_RULE_FREE_SHIPPING = 'Free Shipping';
+    private const UNKNOWN_ID = 999999;
 
     /**
      * @var array
@@ -1397,6 +1403,186 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
             $data['value'] ?? null,
             (int) $orderInvoice->id
         ));
+    }
+
+    /**
+     * @When I resend to order :orderReference the email of the last status of order :historyOrderReference
+     */
+    public function resendOrderEmailOfAnotherOrderHistory(string $orderReference, string $historyOrderReference): void
+    {
+        /** @var OrderForViewing $orderForViewing */
+        $orderForViewing = $this->getQueryBus()->handle(new GetOrderForViewing((int) SharedStorage::getStorage()->get($historyOrderReference)));
+        $lastStatus = $orderForViewing->getHistory()->getStatuses()[0];
+
+        try {
+            $this->getCommandBus()->handle(new ResendOrderEmailCommand(
+                (int) SharedStorage::getStorage()->get($orderReference),
+                $lastStatus->getOrderStatusId(),
+                $lastStatus->getOrderHistoryId()
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I resend to order :orderReference the email of its last history entry with the canceled status
+     */
+    public function resendOrderEmailWithAnotherStatus(string $orderReference): void
+    {
+        $orderId = (int) SharedStorage::getStorage()->get($orderReference);
+        /** @var OrderForViewing $orderForViewing */
+        $orderForViewing = $this->getQueryBus()->handle(new GetOrderForViewing($orderId));
+
+        try {
+            $this->getCommandBus()->handle(new ResendOrderEmailCommand(
+                $orderId,
+                (int) Configuration::get('PS_OS_CANCELED'),
+                $orderForViewing->getHistory()->getStatuses()[0]->getOrderHistoryId()
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I resend to order :orderReference the email of an order history entry that does not exist
+     */
+    public function resendOrderEmailOfUnknownHistory(string $orderReference): void
+    {
+        $orderId = (int) SharedStorage::getStorage()->get($orderReference);
+        /** @var OrderForViewing $orderForViewing */
+        $orderForViewing = $this->getQueryBus()->handle(new GetOrderForViewing($orderId));
+
+        try {
+            $this->getCommandBus()->handle(new ResendOrderEmailCommand(
+                $orderId,
+                $orderForViewing->getHistory()->getStatuses()[0]->getOrderStatusId(),
+                self::UNKNOWN_ID
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I update order :orderReference shipping details with the order carrier of order :carrierOrderReference
+     */
+    public function updateShippingDetailsWithAnotherOrderCarrier(string $orderReference, string $carrierOrderReference): void
+    {
+        $order = new Order((int) SharedStorage::getStorage()->get($orderReference));
+        $otherOrder = new Order((int) SharedStorage::getStorage()->get($carrierOrderReference));
+
+        try {
+            $this->getCommandBus()->handle(new UpdateOrderShippingDetailsCommand(
+                (int) $order->id,
+                (int) $otherOrder->getIdOrderCarrier(),
+                (int) $order->id_carrier,
+                'TRACKING-1'
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I update order :orderReference shipping details with a carrier that does not exist
+     */
+    public function updateShippingDetailsWithUnknownCarrier(string $orderReference): void
+    {
+        $order = new Order((int) SharedStorage::getStorage()->get($orderReference));
+
+        try {
+            $this->getCommandBus()->handle(new UpdateOrderShippingDetailsCommand(
+                (int) $order->id,
+                (int) $order->getIdOrderCarrier(),
+                self::UNKNOWN_ID,
+                ''
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I pay order :orderReference on the first invoice of order :invoiceOrderReference
+     */
+    public function payOrderOnAnotherOrderInvoice(string $orderReference, string $invoiceOrderReference): void
+    {
+        $otherOrder = new Order((int) SharedStorage::getStorage()->get($invoiceOrderReference));
+
+        try {
+            $this->getCommandBus()->handle(new AddPaymentCommand(
+                (int) SharedStorage::getStorage()->get($orderReference),
+                '2019-11-26 13:56:23',
+                'Payment by check',
+                '6.00',
+                (int) Context::getContext()->currency->id,
+                (int) Context::getContext()->employee->id,
+                (int) $this->getInvoiceFromOrder($otherOrder, 'first')->id
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I add an amount discount to order :orderReference on the first invoice of order :invoiceOrderReference
+     */
+    public function addDiscountOnAnotherOrderInvoice(string $orderReference, string $invoiceOrderReference): void
+    {
+        $otherOrder = new Order((int) SharedStorage::getStorage()->get($invoiceOrderReference));
+
+        try {
+            $this->getCommandBus()->handle(new AddCartRuleToOrderCommand(
+                (int) SharedStorage::getStorage()->get($orderReference),
+                'Discount on another invoice',
+                'amount',
+                '1.00',
+                (int) $this->getInvoiceFromOrder($otherOrder, 'first')->id
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I try to change order :orderReference shipping address to :addressReference
+     */
+    public function tryToChangeOrderShippingAddress(string $orderReference, string $addressReference): void
+    {
+        try {
+            $this->getCommandBus()->handle(new ChangeOrderDeliveryAddressCommand(
+                (int) SharedStorage::getStorage()->get($orderReference),
+                (int) SharedStorage::getStorage()->get($addressReference)
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I try to change order :orderReference invoice address to :addressReference
+     */
+    public function tryToChangeOrderInvoiceAddress(string $orderReference, string $addressReference): void
+    {
+        try {
+            $this->getCommandBus()->handle(new ChangeOrderInvoiceAddressCommand(
+                (int) SharedStorage::getStorage()->get($orderReference),
+                (int) SharedStorage::getStorage()->get($addressReference)
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @Then I should get an order error with message :message
+     */
+    public function assertLastErrorIsOrderExceptionWithMessage(string $message): void
+    {
+        $exception = $this->assertLastErrorIs(OrderException::class);
+        Assert::assertSame($message, $exception->getMessage());
     }
 
     /**

@@ -62,7 +62,7 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
 
         try {
             $orderCarrier = new OrderCarrier($command->getCurrentOrderCarrierId());
-            if (!Validate::isLoadedObject($orderCarrier)) {
+            if (!Validate::isLoadedObject($orderCarrier) || (int) $orderCarrier->id_order !== (int) $order->id) {
                 throw new OrderException('The order carrier ID is invalid.');
             }
 
@@ -73,6 +73,11 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
             // update carrier - ONLY if changed - then refresh shipping cost
             $oldCarrierId = (int) $orderCarrier->id_carrier;
             if ($oldCarrierId !== $carrierId) {
+                $carrier = new Carrier($carrierId);
+                if (!Validate::isLoadedObject($carrier) || $carrier->deleted) {
+                    throw new OrderException('The carrier is invalid.');
+                }
+
                 $cart = Cart::getCartByOrderId($order->id);
                 $cart->setDeliveryOption(
                     [(int) $cart->id_address_delivery => $this->formatLegacyDeliveryOptionFromCarrierId($carrierId)],
