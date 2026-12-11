@@ -47,6 +47,7 @@ final class GetCategoryForEditingHandler implements GetCategoryForEditingHandler
             throw new CategoryNotFoundException($query->getCategoryId(), sprintf('Category with id "%s" was not found', $query->getCategoryId()->getValue()));
         }
 
+        // The virtual root of the entire catalog (normally ID 1) has no edit form.
         if ($category->isRootCategory()) {
             throw new CannotEditRootCategoryException();
         }

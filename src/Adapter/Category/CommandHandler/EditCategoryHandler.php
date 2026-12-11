@@ -36,6 +36,7 @@ final class EditCategoryHandler extends AbstractEditCategoryHandler implements E
             throw new CategoryNotFoundException($command->getCategoryId(), sprintf('Category with id "%s" cannot be found.', $command->getCategoryId()->getValue()));
         }
 
+        // The virtual root of the entire catalog (normally ID 1) cannot be edited.
         if ($category->isRootCategory()) {
             throw new CannotEditRootCategoryException();
         }
