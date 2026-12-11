@@ -120,6 +120,22 @@ class StoreCore extends ObjectModel
     }
 
     /**
+     * Deletes the store, then its images. While another shop still has the
+     * store, only the shops of id_shop_list let it go and deleteImage() keeps
+     * the files; once no shop has it, nothing would ever read them again.
+     *
+     * @see ObjectModel::delete()
+     */
+    public function delete()
+    {
+        if (!parent::delete()) {
+            return false;
+        }
+
+        return $this->deleteImage();
+    }
+
+    /**
      * Get Stores by language.
      *
      * @param int $idLang
