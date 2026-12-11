@@ -68,7 +68,7 @@ describe('API : Check endpoints', async () => {
     '/attributes/attributes/{attributeId}: PATCH',
     // tests/UI/campaigns/functional/API/02_endpoints/attributes/04_postAttributesAttribute.ts
     '/attributes/attributes: POST',
-    // @todo: add tests
+    // tests/UI/campaigns/functional/API/02_endpoints/attribute/13_getAttributesGroupsWithAttributes.ts
     '/attributes/groups-with-attributes: GET',
     // tests/UI/campaigns/functional/API/02_endpoints/attribute/11_deleteAttributesGroupsBulkDelete.ts
     '/attributes/groups/bulk-delete: DELETE',
