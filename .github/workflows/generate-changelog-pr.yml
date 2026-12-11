@@ -60,7 +60,7 @@ jobs:
 
       - name: Generate changelog
         id: changelog
-        uses: PrestaShop/.github/.github/actions/generate-changelog@master
+        uses: PrestaShop/.github/.github/actions/generate-changelog@d44abaa07d60927acbe6ece78e649f342c5b7169
         with:
           github_token: ${{ github.token }}
           repository: ${{ github.repository }}
