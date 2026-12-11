@@ -1,7 +1,7 @@
 // Import utils
 import testContext from '@utils/testContext';
 
-import {expect} from 'chai';
+import {expect, test} from '@playwright/test';
 import {
   boDashboardPage,
   boLoginPage,
@@ -19,36 +19,38 @@ Scenario:
 - Logout from BO
  */
 
-describe('BO - logout : log out from BO', async () => {
+test.describe('BO - logout : log out from BO', () => {
+  test.describe.configure({mode: 'serial'});
+
   let browserContext: BrowserContext;
   let page: Page;
 
   // before and after functions
-  before(async function () {
-    browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+  test.beforeAll(async ({browser}) => {
+    browserContext = await utilsPlaywright.createBrowserContext(browser);
     page = await utilsPlaywright.newTab(browserContext);
   });
 
-  after(async () => {
+  test.afterAll(async () => {
     await utilsPlaywright.closeBrowserContext(browserContext);
   });
 
-  it('should login in BO', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+  test('should login in BO', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'loginBO', baseContext);
 
     await boLoginPage.goTo(page, global.BO.URL);
     await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
 
     const pageTitle = await boDashboardPage.getPageTitle(page);
-    expect(pageTitle).to.contains(boDashboardPage.pageTitle);
+    expect(pageTitle).toContain(boDashboardPage.pageTitle);
   });
 
-  it('should logout from BO', async function () {
-    await testContext.addContextItem(this, 'testIdentifier', 'logoutFromBOPage', baseContext);
+  test('should logout from BO', async () => {
+    await testContext.addContextItem(test.info(), 'testIdentifier', 'logoutFromBOPage', baseContext);
 
     await boDashboardPage.logoutBO(page);
 
     const pageTitle = await boLoginPage.getPageTitle(page);
-    expect(pageTitle).to.contains(boLoginPage.pageTitle);
+    expect(pageTitle).toContain(boLoginPage.pageTitle);
   });
 });

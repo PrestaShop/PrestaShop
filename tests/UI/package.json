@@ -18,6 +18,8 @@
     "// Linkchecker": "Script to run link checker",
     "check:links": "ts-mocha --import module-alias/register tools/linkchecker.ts",
     "check:links:fast-fail": "ts-mocha --import module-alias/register --bail tools/linkchecker.ts",
+    "// Playwright": "Scripts to run the campaigns migrated to the Playwright Test runner (see playwright.campaigns.json)",
+    "test:playwright": "playwright test",
     "// Specific test": "Script to run a specific test/folder",
     "test:specific": "ts-mocha $EXTRA_TEST_PARAMS --file utils/setup.ts campaigns/$TEST_PATH",
     "test:specific:fast-fail": "ts-mocha $EXTRA_TEST_PARAMS --bail --file utils/setup.ts campaigns/$TEST_PATH",
@@ -33,7 +35,7 @@
     "test:functional:API": "TEST_PATH='functional/API/{**/*,*.ts}' npm run test:specific",
     "// Functional BO": "Scripts to run functional BO tests",
     "test:functional:BO": "TEST_PATH='functional/BO/**/*' npm run test:specific",
-    "test:functional:BO:login": "TEST_PATH='functional/BO/00_login/**/*' npm run test:specific",
+    "test:functional:BO:login": "playwright test campaigns/functional/BO/00_login",
     "test:functional:BO:dashboard": "TEST_PATH='functional/BO/01_dashboard/**/*' npm run test:specific",
     "test:functional:BO:orders": "TEST_PATH='functional/BO/02_orders/**/*' npm run test:specific",
     "test:functional:BO:orders:01": "TEST_PATH='functional/BO/02_orders/01*/**/*' npm run test:specific",
@@ -93,7 +95,9 @@
     "// Audit": "Scripts to run audit tests",
     "test:audit": "TEST_PATH='audit/**/*' npm run test:specific",
     "// All tests": "Scripts to run all campaigns",
-    "test:all": "ts-mocha --file utils/setup.ts campaigns/audit/* campaigns/cldr/* campaigns/functional/* campaigns/modules/* campaigns/regression/* campaigns/sanity/*"
+    "test:all": "npm run test:all:mocha; MOCHA_EXIT=$?; npm run test:all:playwright && exit $MOCHA_EXIT",
+    "test:all:mocha": "ts-mocha --file utils/setup.ts campaigns/audit/* campaigns/cldr/* campaigns/functional/* campaigns/modules/* campaigns/regression/* campaigns/sanity/*",
+    "test:all:playwright": "PW_MOCHAWESOME_FILE=mochawesome-report/playwright.json playwright test"
   },
   "repository": {
     "type": "git",
@@ -112,6 +116,7 @@
   "homepage": "https://github.com/PrestaShop/PrestaShop/tree/develop/tests/UI#readme",
   "dependencies": {
     "@faker-js/faker": "^10.6.0",
+    "@playwright/test": "^1.64.1",
     "@prestashop-core/ui-testing": "github:PrestaShop/ui-testing-library#main",
     "chai": "^6.3.0",
     "chai-string": "^2.0.0",
