@@ -165,7 +165,7 @@ describe('BO - Shop Parameters - Search : Indexing', async () => {
       await testContext.addContextItem(this, 'testIdentifier', 'clickAddMissingProductsIndex', baseContext);
 
       const result = await boSearchPage.clickAddMissingProductsToIndex(page);
-      expect(result).to.contains(boSearchPage.successfulUpdateMessage);
+      expect(result).to.contains(boSearchPage.successfulIndexUpdateMessage);
     });
 
     it('should check Indexed products', async function () {
@@ -253,7 +253,7 @@ describe('BO - Shop Parameters - Search : Indexing', async () => {
       await testContext.addContextItem(this, 'testIdentifier', 'clickRebuildEntireIndex', baseContext);
 
       const result = await boSearchPage.clickRebuildEntireIndex(page);
-      expect(result).to.contains(boSearchPage.successfulUpdateMessage);
+      expect(result).to.contains(boSearchPage.successfulIndexRebuildMessage);
     });
 
     it('should check Indexed products', async function () {
