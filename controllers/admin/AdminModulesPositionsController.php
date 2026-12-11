@@ -3,6 +3,8 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
+use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
+
 class AdminModulesPositionsControllerCore extends AdminController
 {
     protected $display_key = 0;
@@ -295,7 +297,9 @@ class AdminModulesPositionsControllerCore extends AdminController
                 $instances[$tmp_instance->displayName] = $tmp_instance;
             }
         }
-        ksort($instances);
+
+        // Order modules by their displayed names.
+        FormChoiceFormatter::sortChoicesByLabel($instances, $this->context->language->locale);
         $modules = $instances;
 
         $hooks = [];

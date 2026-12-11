@@ -10,6 +10,7 @@ namespace PrestaShop\PrestaShop\Core\Form\ChoiceProvider;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceAttributeProviderInterface;
+use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 use PrestaShopBundle\Entity\Repository\AttributeGroupRepository;
 
@@ -103,7 +104,8 @@ final class AttributeGroupChoiceProvider implements FormChoiceProviderInterface,
                 }
             }
 
-            ksort($this->attributeGroupsChoices);
+            // Order attribute groups by their displayed names.
+            FormChoiceFormatter::sortChoicesByLabel($this->attributeGroupsChoices);
         }
     }
 }
