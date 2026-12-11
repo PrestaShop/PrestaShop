@@ -13,6 +13,7 @@ use PrestaShop\PrestaShop\Core\Form\FormChoiceAttributeProviderInterface;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 use PrestaShop\PrestaShop\Core\Module\ModuleRepositoryInterface;
+use PrestaShopBundle\Entity\Repository\ModuleRepository as InstalledModuleRepository;
 
 /**
  * Installed modules as display name => module ID choices, sorted by name, with their logo as choice attribute.
@@ -31,6 +32,7 @@ final class ModuleByIdChoiceProvider implements FormChoiceProviderInterface, For
 
     public function __construct(
         private readonly ModuleRepositoryInterface $moduleRepository,
+        private readonly InstalledModuleRepository $installedModuleRepository,
     ) {
     }
 
@@ -40,17 +42,25 @@ final class ModuleByIdChoiceProvider implements FormChoiceProviderInterface, For
             return $this->choices;
         }
 
-        $modules = [];
+        $presentModules = [];
         foreach ($this->moduleRepository->getInstalledModules() as $module) {
-            if (!$module instanceof Module) {
-                continue;
+            if ($module instanceof Module) {
+                $presentModules[$module->get('name')] = $module;
             }
-            $moduleId = (int) $module->database->get('id');
+        }
+
+        // Every installed module, like the legacy page: the modules the employee cannot view, or missing from the disk,
+        // would otherwise be removed from the group on save
+        $modules = [];
+        foreach ($this->installedModuleRepository->getInstalledModuleNames() as $moduleId => $technicalName) {
+            $module = $presentModules[$technicalName] ?? null;
             $modules[] = [
                 'id_module' => $moduleId,
-                'name' => $module->get('displayName') ?: $module->get('name'),
+                'name' => $module?->get('displayName') ?: $technicalName,
             ];
-            $this->logos[$moduleId] = (string) $module->get('img');
+            if (null !== $module) {
+                $this->logos[$moduleId] = (string) $module->get('img');
+            }
         }
 
         $this->choices = FormChoiceFormatter::formatFormChoices($modules, 'id_module', 'name', false);

@@ -13,21 +13,12 @@ use PrestaShop\PrestaShop\Adapter\Form\ChoiceProvider\ModuleByIdChoiceProvider;
 use PrestaShop\PrestaShop\Adapter\Module\Module;
 use PrestaShop\PrestaShop\Core\Module\ModuleCollection;
 use PrestaShop\PrestaShop\Core\Module\ModuleRepositoryInterface;
-use Symfony\Component\HttpFoundation\ParameterBag;
+use PrestaShopBundle\Entity\Repository\ModuleRepository as InstalledModuleRepository;
 
 class ModuleByIdChoiceProviderTest extends TestCase
 {
     public function testModulesAreSortedByNameAndDuplicateNamesKeptApart(): void
     {
-        $moduleRepository = $this->createMock(ModuleRepositoryInterface::class);
-        $moduleRepository->method('getInstalledModules')->willReturn(ModuleCollection::createFrom([
-            $this->createModule(3, 'zipcode', 'Zip code'),
-            $this->createModule(7, 'blockwishlist', 'Wishlist'),
-            $this->createModule(12, 'my_wishlist', 'Wishlist'),
-            $this->createModule(5, 'nodisplayname', ''),
-            $this->createModule(9, 'apple', 'apple pay'),
-        ]));
-
         $this->assertSame(
             [
                 'apple pay' => 9,
@@ -36,28 +27,62 @@ class ModuleByIdChoiceProviderTest extends TestCase
                 'Wishlist (12)' => 12,
                 'Zip code' => 3,
             ],
-            (new ModuleByIdChoiceProvider($moduleRepository))->getChoices()
+            $this->buildChoiceProvider(
+                [3 => 'zipcode', 5 => 'nodisplayname', 7 => 'blockwishlist', 9 => 'apple', 12 => 'my_wishlist'],
+                [
+                    $this->createModule('zipcode', 'Zip code'),
+                    $this->createModule('blockwishlist', 'Wishlist'),
+                    $this->createModule('my_wishlist', 'Wishlist'),
+                    $this->createModule('nodisplayname', ''),
+                    $this->createModule('apple', 'apple pay'),
+                ]
+            )->getChoices()
         );
     }
 
     public function testChoicesAttributesHoldTheModuleLogos(): void
     {
-        $moduleRepository = $this->createMock(ModuleRepositoryInterface::class);
-        $moduleRepository->method('getInstalledModules')->willReturn(ModuleCollection::createFrom([
-            $this->createModule(7, 'blockwishlist', 'Wishlist'),
-            $this->createModule(12, 'my_wishlist', 'Wishlist'),
-        ]));
-
         $this->assertSame(
             [
                 'Wishlist (7)' => ['data-logo' => '/modules/blockwishlist/logo.png'],
                 'Wishlist (12)' => ['data-logo' => '/modules/my_wishlist/logo.png'],
             ],
-            (new ModuleByIdChoiceProvider($moduleRepository))->getChoicesAttributes()
+            $this->buildChoiceProvider(
+                [7 => 'blockwishlist', 12 => 'my_wishlist'],
+                [$this->createModule('blockwishlist', 'Wishlist'), $this->createModule('my_wishlist', 'Wishlist')]
+            )->getChoicesAttributes()
         );
     }
 
-    private function createModule(int $id, string $name, string $displayName): Module
+    public function testModulesTheEmployeeCannotViewOrMissingFromTheDiskAreListedByTheirTechnicalName(): void
+    {
+        $choiceProvider = $this->buildChoiceProvider(
+            [7 => 'blockwishlist', 8 => 'hidden_module'],
+            [$this->createModule('blockwishlist', 'Wishlist')]
+        );
+
+        $this->assertSame(['hidden_module' => 8, 'Wishlist' => 7], $choiceProvider->getChoices());
+        $this->assertSame(
+            ['hidden_module' => ['data-logo' => ''], 'Wishlist' => ['data-logo' => '/modules/blockwishlist/logo.png']],
+            $choiceProvider->getChoicesAttributes()
+        );
+    }
+
+    /**
+     * @param array<int, string> $installedModuleNames
+     * @param Module[] $presentModules
+     */
+    private function buildChoiceProvider(array $installedModuleNames, array $presentModules): ModuleByIdChoiceProvider
+    {
+        $moduleRepository = $this->createMock(ModuleRepositoryInterface::class);
+        $moduleRepository->method('getInstalledModules')->willReturn(ModuleCollection::createFrom($presentModules));
+        $installedModuleRepository = $this->createMock(InstalledModuleRepository::class);
+        $installedModuleRepository->method('getInstalledModuleNames')->willReturn($installedModuleNames);
+
+        return new ModuleByIdChoiceProvider($moduleRepository, $installedModuleRepository);
+    }
+
+    private function createModule(string $name, string $displayName): Module
     {
         $module = $this->createMock(Module::class);
         $module->method('get')->willReturnMap([
@@ -65,7 +90,6 @@ class ModuleByIdChoiceProviderTest extends TestCase
             ['displayName', $displayName],
             ['img', '/modules/' . $name . '/logo.png'],
         ]);
-        $module->database = new ParameterBag(['id' => $id]);
 
         return $module;
     }
