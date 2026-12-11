@@ -124,6 +124,14 @@ describe('BO - International - Taxes : CRUD Tax', async () => {
 - **Drag-and-drop (position):** use `page.dragAndDrop()` for position reordering campaigns
 - **Per-tab campaigns:** for multi-tab forms, create a dedicated campaign per tab (`05_tabName.ts`) verifying field-by-field behavior including multilingual fields
 
+## Campaigns in CI
+
+- **A campaign** is a `test:<campaign>` script of `tests/UI/package.json`, run in CI on a shop installed for it
+- **The campaigns of the branch** are the options of the `CAMPAIGN` input of `.github/workflows/ui_tests.yml` ("UI tests campaigns", launched manually on a fork). A script added, split or renamed must be mirrored there: `npm run check:suites` fails when the options do not cover exactly the tests of `test:all`
+- **The nightly** (`cron_nightly_tests_reusable.yml`, run from `develop` on every branch) still has its own list of candidates: add a new campaign there too
+- **`.github/actions/ui-campaign`** runs one campaign on a running shop and holds what a campaign needs on this version (API client and Keycloak for `functional:API`); `setup-env` installs the shop (`INSTALL_AUTO: false` for `sanity`, which tests the installer)
+- **How to launch them:** `tests/UI/README.md` → "How to run the campaigns on GitHub"
+
 ## Canonical examples
 
 - `tests/UI/campaigns/functional/BO/11_international/03_taxes/01_taxes/02_CRUDTaxesInBO.ts` — simple CRUD campaign

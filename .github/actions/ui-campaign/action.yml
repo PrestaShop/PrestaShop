@@ -1,0 +1,102 @@
+name: Run a UI tests campaign
+description: Runs a UI tests campaign on a running shop, with what this campaign needs on this version, and exports screenshots and logs when it fails
+
+inputs:
+  TEST_CAMPAIGN:
+    required: true
+    description: Campaign To Run
+  PS_VERSION:
+    required: true
+    description: Version line under test (develop, 9.2.x), the tests adapt to it
+  DB_SERVER:
+    required: false
+    description: Database Server (mysql/mariadb)
+    default: 'mysql'
+  FAST_FAIL:
+    required: false
+    description: True to stop the campaign on the first failing test
+    default: 'false'
+  TAKE_SCREENSHOT_AFTER_EACH_STEP:
+    required: false
+    description: Take screenshot after each step
+    default: 'false'
+  PRESTASHOP_DIR:
+    required: false
+    description: Prestashop folder
+    default: '.'
+  ARTIFACT_NAME:
+    required: false
+    description: Name of the artifact exported on failure, campaign-<campaign> by default
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Resolve docker prefix and artifact name
+      id: names
+      shell: bash
+      env:
+        TEST_CAMPAIGN: ${{ inputs.TEST_CAMPAIGN }}
+        ARTIFACT_NAME: ${{ inputs.ARTIFACT_NAME }}
+        PRESTASHOP_DIR: ${{ inputs.PRESTASHOP_DIR }}
+      run: |
+        # Docker compose names the containers after the folder of the shop
+        DOCKER_PREFIX=$(basename "$(realpath "$PRESTASHOP_DIR")" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9_-')
+        echo "docker_prefix=$DOCKER_PREFIX" >> "$GITHUB_OUTPUT"
+        # Colons are not allowed in artifact names
+        echo "artifact_name=${ARTIFACT_NAME:-campaign-${TEST_CAMPAIGN//:/-}}" >> "$GITHUB_OUTPUT"
+
+    # The API campaign needs an API client and Keycloak
+    - name: Create API client
+      if: inputs.TEST_CAMPAIGN == 'functional:API'
+      shell: bash
+      env:
+        CLIENT_ID_API: ui-test-client
+        CLIENT_SECRET_API: 18c7b983c2eaa22a111609ce2b1c435e
+      run: |
+        docker exec ${{ steps.names.outputs.docker_prefix }}-prestashop-git-1 php ./bin/console prestashop:api-client create "$CLIENT_ID_API" --all-scopes --name='Test client' --description='Test client with all scopes' --timeout=3600 --secret="$CLIENT_SECRET_API"
+
+    - name: Setup Keycloak
+      if: inputs.TEST_CAMPAIGN == 'functional:API'
+      uses: ./.github/actions/setup-keycloak
+
+    - name: Run campaign
+      uses: ./.github/actions/ui-test
+      with:
+        TEST_CAMPAIGN: ${{ inputs.TEST_CAMPAIGN }}
+        TESTS_DIR: ${{ inputs.PRESTASHOP_DIR }}/tests/UI/
+        DB_SERVER: ${{ inputs.DB_SERVER }}
+        TAKE_SCREENSHOT_AFTER_EACH_STEP: ${{ inputs.TAKE_SCREENSHOT_AFTER_EACH_STEP }}
+      env:
+        EXTRA_TEST_PARAMS: ${{ inputs.FAST_FAIL == 'true' && '--bail' || '' }}
+        CLIENT_ID_API: ui-test-client
+        CLIENT_SECRET_API: 18c7b983c2eaa22a111609ce2b1c435e
+        PS_VERSION: ${{ inputs.PS_VERSION }}
+
+    - name: Export docker logs
+      if: failure()
+      shell: bash
+      env:
+        DOCKER_PREFIX: ${{ steps.names.outputs.docker_prefix }}
+        DB_SERVER: ${{ inputs.DB_SERVER }}
+        TEST_CAMPAIGN: ${{ inputs.TEST_CAMPAIGN }}
+        LOGS_DIR: ${{ inputs.PRESTASHOP_DIR }}/var/docker-logs
+      run: |
+        mkdir -p "$LOGS_DIR"
+        docker logs "$DOCKER_PREFIX-$DB_SERVER-1" > "$LOGS_DIR/$DB_SERVER.log" 2>&1 || true
+        docker logs "$DOCKER_PREFIX-prestashop-git-1" > "$LOGS_DIR/prestashop.log" 2>&1 || true
+        if [ "$TEST_CAMPAIGN" = "functional:API" ]; then
+          docker logs keycloak_connector_demo-keycloak-1 > "$LOGS_DIR/keycloak.log" 2>&1 || true
+        fi
+
+    - name: Upload screenshots and logs
+      if: failure()
+      uses: actions/upload-artifact@v6
+      with:
+        name: ${{ steps.names.outputs.artifact_name }}
+        path: |
+          ${{ inputs.PRESTASHOP_DIR }}/tests/UI/screenshots/
+          ${{ inputs.PRESTASHOP_DIR }}/var/logs
+          ${{ inputs.PRESTASHOP_DIR }}/var/docker-logs
+        # A re-run of the job replaces the artifact of the previous attempt
+        overwrite: true
