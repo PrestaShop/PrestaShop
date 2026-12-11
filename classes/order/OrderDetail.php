@@ -323,6 +323,33 @@ class OrderDetailCore extends ObjectModel
     }
 
     /**
+     * Records one download for an order detail whose file has a download limit, in a single
+     * conditional update, so that simultaneous requests cannot all pass the limit check.
+     *
+     * @param int $id_order_detail
+     * @param int $max_downloads download limit of the file, must be greater than 0
+     *
+     * @return bool true if a download was recorded, false if the limit was already reached
+     *
+     * @throws PrestaShopException if the update could not be executed (the database layer may also throw its own exception)
+     */
+    public static function claimLimitedDownload(int $id_order_detail, int $max_downloads): bool
+    {
+        $db = Db::getInstance();
+        $sql = 'UPDATE `' . _DB_PREFIX_ . 'order_detail`
+            SET `download_nb` = IFNULL(`download_nb`, 0) + 1
+            WHERE `id_order_detail` = ' . $id_order_detail . '
+            AND IFNULL(`download_nb`, 0) < ' . $max_downloads . '
+            LIMIT 1';
+
+        if (!$db->execute($sql)) {
+            throw new PrestaShopException('Could not record the download for order detail ' . $id_order_detail);
+        }
+
+        return 1 === (int) $db->Affected_Rows();
+    }
+
+    /**
      * Returns the tax calculator associated to this order detail.
      *
      * @return TaxCalculator
