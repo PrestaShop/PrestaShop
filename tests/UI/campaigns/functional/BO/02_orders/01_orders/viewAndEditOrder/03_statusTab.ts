@@ -11,8 +11,10 @@ import {
   boDashboardPage,
   boLoginPage,
   boOrdersPage,
+  boOrdersViewBlockProductsPage,
   boOrdersViewBlockTabListPage,
   type BrowserContext,
+  dataCurrencies,
   dataCustomers,
   dataEmployees,
   dataOrderStatuses,
@@ -202,6 +204,30 @@ describe('BO - Orders - View and edit order : Check order status tab', async () 
       await testContext.addContextItem(this, 'testIdentifier', 'checkIfResetPasswordMailIsInMailbox', baseContext);
 
       expect(newMail.subject).to.contains('[PrestaShop] Awaiting bank wire payment');
+    });
+
+    it('should resend the order confirmation to the customer from the Communication menu', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'resendOrderConfirmation', baseContext);
+      this.timeout(30000);
+
+      // Read the expected values from the order and listen for the next email
+      const reference = await boOrdersViewBlockTabListPage.getOrderReference(page);
+      const total = await boOrdersViewBlockProductsPage.getOrderTotalPrice(page);
+      const confirmation = new Promise<MailDevEmail>((resolve) => {
+        mailListener.on('new', resolve);
+      });
+
+      // Send the confirmation and check the result on the order page
+      const message = await boOrdersViewBlockTabListPage.resendOrderConfirmation(page);
+      expect(message).to.contain(boOrdersViewBlockTabListPage.orderConfirmationResentMessage);
+
+      // Check the recipient, subject and purchased items in the delivered message
+      const email = await confirmation;
+      expect(email.to.map((recipient) => recipient.address)).to.deep.equal([customerData.email]);
+      expect(email.subject).to.equal(`[${global.INSTALL.SHOP_NAME}] Order confirmation`);
+      expect(email.text).to.contain(reference).and.to.contain(dataProducts.demo_5.name);
+      const formattedTotal = `${dataCurrencies.euro.symbol}${total.toFixed(dataCurrencies.euro.decimals)}`;
+      expect(email.text.replace(/\s/g, '')).to.contain(formattedTotal);
     });
 
     it('should click on update status and check the error message', async function () {
