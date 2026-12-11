@@ -356,10 +356,12 @@ class ExtraPropertyWriter implements ExtraPropertyWriterInterface
             );
 
             try {
-                $this->connection->executeStatement(
-                    sprintf('DELETE FROM %s WHERE %s = ?', $fullTable, $quotedPk),
-                    [$entityId]
-                );
+                $this->connection->createQueryBuilder()
+                    ->delete($fullTable)
+                    ->where($quotedPk . ' = :entityId')
+                    ->setParameter('entityId', $entityId)
+                    ->executeStatement()
+                ;
             } catch (Throwable) {
                 // Table may not exist if no extra properties have been registered — safe to ignore
             }
@@ -399,11 +401,14 @@ class ExtraPropertyWriter implements ExtraPropertyWriterInterface
             $fullTable = $this->connection->quoteIdentifier($this->prefix . $scoped->first()->getExtraTableName());
 
             try {
-                $this->connection->executeStatement(
-                    sprintf('DELETE FROM %s WHERE %s = ? AND id_shop IN (?)', $fullTable, $quotedPk),
-                    [$entityId, $shopIds],
-                    [1 => ArrayParameterType::INTEGER]
-                );
+                $this->connection->createQueryBuilder()
+                    ->delete($fullTable)
+                    ->where($quotedPk . ' = :entityId')
+                    ->andWhere('id_shop IN (:shopIds)')
+                    ->setParameter('entityId', $entityId)
+                    ->setParameter('shopIds', $shopIds, ArrayParameterType::INTEGER)
+                    ->executeStatement()
+                ;
             } catch (Throwable) {
                 // Table may not exist if no extra properties have been registered — safe to ignore
             }
