@@ -28,6 +28,16 @@ use Tools;
  */
 class CarrierValidator extends AbstractObjectModelValidator
 {
+    /**
+     * @deprecated Since 9.2.2, will be removed in the next major version.
+     */
+    protected const AVAILABLE_IMAGE_MIMETYPE = ['image/jpeg'];
+
+    /**
+     * @deprecated Since 9.2.2, will be removed in the next major version.
+     */
+    protected const MAX_IMAGE_SIZE_IN_BYTES = 8 * 1000000;
+
     public function __construct(
         private readonly GroupRepository $groupRepository,
         private readonly ZoneRepository $zoneRepository,
