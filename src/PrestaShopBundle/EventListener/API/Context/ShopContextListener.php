@@ -9,8 +9,10 @@ declare(strict_types=1);
 namespace PrestaShopBundle\EventListener\API\Context;
 
 use PrestaShop\PrestaShop\Adapter\Feature\MultistoreFeature;
+use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
 use PrestaShop\PrestaShop\Core\Context\ShopContextBuilder;
 use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
+use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\ShopNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Shop\ShopListResolverInterface;
@@ -29,6 +31,7 @@ class ShopContextListener
         private readonly MultistoreFeature $multistoreFeature,
         private readonly ShopConfigurationInterface $configuration,
         private readonly ShopListResolverInterface $shopListResolver,
+        private readonly ShopRepository $shopRepository,
     ) {
     }
 
@@ -53,6 +56,15 @@ class ShopContextListener
                 return;
             }
 
+            // A shop named in the request must exist: the shop context is built lazily by the
+            // next listeners, where an unknown shop would end up as an unmapped exception (500)
+            $unknownShopId = $this->findUnknownShopId($shopConstraint);
+            if (null !== $unknownShopId) {
+                $event->setResponse(new JsonResponse(sprintf('Shop #%d does not exist', $unknownShopId), JsonResponse::HTTP_NOT_FOUND));
+
+                return;
+            }
+
             $this->shopContextBuilder->setShopConstraint($shopConstraint);
             // The context single shop id must belong to the constraint's scope: the default
             // shop is only used when it is part of that scope (a shop group may not contain
@@ -66,6 +78,32 @@ class ShopContextListener
 
         // Set shop constraint easily accessible via request attribute
         $event->getRequest()->attributes->set('shopConstraint', $shopConstraint);
+    }
+
+    /**
+     * Returns the first shop id named by the constraint (single shop or each shop of a
+     * shop list) that does not exist, null when they all exist. Shop group and all shops
+     * constraints name no shop.
+     */
+    private function findUnknownShopId(ShopConstraint $shopConstraint): ?int
+    {
+        if (null !== $shopConstraint->getShopId()) {
+            $shopIds = [$shopConstraint->getShopId()];
+        } elseif ($shopConstraint instanceof ShopCollection && $shopConstraint->hasShopIds()) {
+            $shopIds = $shopConstraint->getShopIds();
+        } else {
+            return null;
+        }
+
+        foreach ($shopIds as $shopId) {
+            try {
+                $this->shopRepository->assertShopExists($shopId);
+            } catch (ShopNotFoundException) {
+                return $shopId->getValue();
+            }
+        }
+
+        return null;
     }
 
     private function getConfiguredDefaultShopId(): int
