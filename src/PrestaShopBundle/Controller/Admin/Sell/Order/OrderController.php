@@ -600,8 +600,6 @@ class OrderController extends PrestaShopAdminController
             return $this->redirectToRoute('admin_orders_index');
         }
 
-        $this->handleOutOfStockProduct($orderForViewing);
-
         $merchandiseReturnEnabled = (bool) $this->getConfiguration()->get('PS_ORDER_RETURN');
 
         $paginationNum = ($this->getConfiguration()->get('PS_ORDER_PRODUCTS_NB_PER_PAGE') ?? self::DEFAULT_PRODUCTS_NUMBER);
@@ -1086,26 +1084,6 @@ class OrderController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_orders_view', [
             'orderId' => $orderId,
         ]);
-    }
-
-    /**
-     * @param OrderForViewing $orderForViewing
-     */
-    private function handleOutOfStockProduct(OrderForViewing $orderForViewing)
-    {
-        $isStockManagementEnabled = (bool) $this->getConfiguration()->get('PS_STOCK_MANAGEMENT');
-        if (!$isStockManagementEnabled || $orderForViewing->isDelivered() || $orderForViewing->isShipped()) {
-            return;
-        }
-
-        foreach ($orderForViewing->getProducts()->getProducts() as $product) {
-            if ($product->getAvailableQuantity() <= 0) {
-                $this->addFlash(
-                    'warning',
-                    $this->trans('This product is out of stock:', [], 'Admin.Orderscustomers.Notification') . ' ' . $product->getName()
-                );
-            }
-        }
     }
 
     /**
