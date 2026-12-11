@@ -72,14 +72,15 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
             )
         ) : null;
 
+        // First, like the legacy page: they do not depend on the shops, and a category deleted meanwhile stops the save
+        if (null !== $reductionsCommand) {
+            $this->commandBus->handle($reductionsCommand);
+        }
         // Before the edition: the switches only apply to the shops the form displayed them for, the shops the edition
         // adds to the group get every installed module
         if (null !== $modulesCommand) {
             $this->commandBus->handle($modulesCommand);
         }
         $this->commandBus->handle($editCommand);
-        if (null !== $reductionsCommand) {
-            $this->commandBus->handle($reductionsCommand);
-        }
     }
 }
