@@ -26,7 +26,7 @@ class EnvLayerTest extends TestCase
         $this->resetEnv();
     }
 
-    public function provideEnabledValues(): Generator
+    public static function provideEnabledValues(): Generator
     {
         yield ['1'];
         yield ['true'];
@@ -35,7 +35,7 @@ class EnvLayerTest extends TestCase
         yield ['yes'];
     }
 
-    public function provideDisabledValues(): Generator
+    public static function provideDisabledValues(): Generator
     {
         yield ['0'];
         yield ['false'];

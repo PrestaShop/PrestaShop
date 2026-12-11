@@ -38,7 +38,7 @@ class AliasIdTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidValues(): Generator
+    public static function getInvalidValues(): Generator
     {
         yield [0];
         yield [-1];

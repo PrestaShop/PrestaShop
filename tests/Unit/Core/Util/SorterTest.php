@@ -38,7 +38,7 @@ class SorterTest extends TestCase
         );
     }
 
-    public function dataProviderNatural(): iterable
+    public static function dataProviderNatural(): iterable
     {
         yield [
             [],

@@ -30,7 +30,7 @@ class LegacyTranslationKeyTest extends TestCase
         $this->assertSame($expectedHash, $parsed->getHash());
     }
 
-    public function provideTestCases()
+    public static function provideTestCases()
     {
         return [
             [

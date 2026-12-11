@@ -73,7 +73,7 @@ class ApiClientContextBuilderTest extends TestCase
         $this->assertNull($apiClientContext->getApiClient());
     }
 
-    public function getExternalIssuers(): iterable
+    public static function getExternalIssuers(): iterable
     {
         yield 'no external issuer' => [
             null,

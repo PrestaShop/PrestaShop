@@ -49,7 +49,7 @@ class StylesheetManagerTest extends TestCase
         }
     }
 
-    public function providerIsAssets(): iterable
+    public static function providerIsAssets(): iterable
     {
         yield ['theme-ok-1', true, 'theme.css'];
         yield ['theme-fail-1', false, false];

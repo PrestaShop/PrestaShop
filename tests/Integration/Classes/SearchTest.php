@@ -24,7 +24,7 @@ class SearchTest extends TestCase
         $this->assertEquals($expected, array_values($result));
     }
 
-    public function providerSearchString(): array
+    public static function providerSearchString(): array
     {
         return [
             'simple' => [
@@ -137,7 +137,7 @@ class SearchTest extends TestCase
         );
     }
 
-    public function providerGetSearchParamFromWord(): iterable
+    public static function providerGetSearchParamFromWord(): iterable
     {
         yield ['dress', 'dress%', false, true];
         yield ['dres', 'dres%', false, true];

@@ -28,7 +28,7 @@ class RedirectionTargetTransformerTest extends TestCase
         $this->assertEquals($expectedResult, $transformed);
     }
 
-    public function getTransformValues(): Generator
+    public static function getTransformValues(): Generator
     {
         yield [
             [
@@ -156,7 +156,7 @@ class RedirectionTargetTransformerTest extends TestCase
         $this->assertEquals($expectedResult, $transformed);
     }
 
-    public function getReverseTransformValues(): Generator
+    public static function getReverseTransformValues(): Generator
     {
         yield [
             [

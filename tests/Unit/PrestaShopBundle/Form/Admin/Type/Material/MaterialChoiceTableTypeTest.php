@@ -57,7 +57,7 @@ class MaterialChoiceTableTypeTest extends TestCase
         );
     }
 
-    public function providerBuildView(): array
+    public static function providerBuildView(): array
     {
         return [
             [

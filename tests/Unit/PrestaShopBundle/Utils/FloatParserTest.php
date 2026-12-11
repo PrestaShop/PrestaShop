@@ -47,7 +47,7 @@ class FloatParserTest extends TestCase
         (new FloatParser(new ArabicToLatinDigitConverter()))->fromString($value);
     }
 
-    public function provideValidStrings()
+    public static function provideValidStrings()
     {
         $expected = 1234567.89;
 
@@ -81,7 +81,7 @@ class FloatParserTest extends TestCase
         ];
     }
 
-    public function provideInvalidValues()
+    public static function provideInvalidValues()
     {
         return [
             ['1,'],

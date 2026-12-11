@@ -41,7 +41,7 @@ class VirtualProductFileValidatorTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidPaths(): Generator
+    public static function getInvalidPaths(): Generator
     {
         yield [__DIR__];
         yield [__DIR__ . '/notexistingfile.csv'];

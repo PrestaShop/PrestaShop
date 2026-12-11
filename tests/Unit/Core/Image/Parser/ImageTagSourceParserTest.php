@@ -31,7 +31,7 @@ class ImageTagSourceParserTest extends TestCase
         $this->assertSame($expectedSource, $parsedSource);
     }
 
-    public function getTestCases()
+    public static function getTestCases()
     {
         return [
             [

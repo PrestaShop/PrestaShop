@@ -96,7 +96,7 @@ class BusinessEntityForViewingTest extends TestCase
         $this->assertSame($expected, $businessEntity->getInitials());
     }
 
-    public function provideNamesAndInitials(): iterable
+    public static function provideNamesAndInitials(): iterable
     {
         yield 'two words' => ['Tan Emporium', 'TE'];
         yield 'single word' => ['Acme', 'A'];

@@ -40,7 +40,7 @@ class ApiClientFormDataProviderTest extends TestCase
         $this->assertEquals($expectedData, $provider->getData(42));
     }
 
-    public function provideApiAccessData(): iterable
+    public static function provideApiAccessData(): iterable
     {
         yield 'simple case with basic fields' => [
             new EditableApiClient(

@@ -32,7 +32,7 @@ class BulkCombinationFormDataFormatterTest extends TestCase
     /**
      * @return iterable
      */
-    public function getDataToFormat(): iterable
+    public static function getDataToFormat(): iterable
     {
         yield 'empty data' => [
             [],

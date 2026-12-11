@@ -113,7 +113,7 @@ class HashMapWhitelistFilterTest extends TestCase
         );
     }
 
-    public function provideTestCases(): array
+    public static function provideTestCases(): array
     {
         $basicArray = [
             'foo' => 'something',

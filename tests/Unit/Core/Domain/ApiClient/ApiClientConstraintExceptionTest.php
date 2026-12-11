@@ -28,7 +28,7 @@ class ApiClientConstraintExceptionTest extends TestCase
         ApiClientConstraintException::buildFromPropertyPath('unknownProperty', 'some message', 'some template');
     }
 
-    public function exceptionParametersProvider(): array
+    public static function exceptionParametersProvider(): array
     {
         return [
             [

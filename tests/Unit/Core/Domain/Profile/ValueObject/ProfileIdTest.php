@@ -22,7 +22,7 @@ class ProfileIdTest extends TestCase
         $this->assertEquals((int) $idValue, $profileId->getValue());
     }
 
-    public function createsProfileWithValidValuesData()
+    public static function createsProfileWithValidValuesData()
     {
         return [
             [1],
@@ -39,7 +39,7 @@ class ProfileIdTest extends TestCase
         new ProfileId($profileId);
     }
 
-    public function exceptionThrownWithInvalidValuesData()
+    public static function exceptionThrownWithInvalidValuesData()
     {
         return [
             [-1],

@@ -37,7 +37,7 @@ class EditContactCommandTest extends TestCase
         $command->setLocalisedTitles($incorrectTitle);
     }
 
-    public function getIncorrectTitles(): array
+    public static function getIncorrectTitles(): array
     {
         return [
             [
@@ -71,7 +71,7 @@ class EditContactCommandTest extends TestCase
         $command->setShopAssociation($incorrectShopAssociation);
     }
 
-    public function getIncorrectShopAssociations(): array
+    public static function getIncorrectShopAssociations(): array
     {
         return [
             [

@@ -289,7 +289,7 @@ class VersionTest extends TestCase
         $this->version->isLessThan($version);
     }
 
-    public function provideVersions(): array
+    public static function provideVersions(): array
     {
         return [
             '1.7.5.0' => [
@@ -505,7 +505,7 @@ class VersionTest extends TestCase
         ];
     }
 
-    public function getCompareGreater()
+    public static function getCompareGreater()
     {
         return [
             ['1.2.3.4', false],
@@ -523,7 +523,7 @@ class VersionTest extends TestCase
         ];
     }
 
-    public function getCompareGreaterEqual()
+    public static function getCompareGreaterEqual()
     {
         return [
             ['1.2.3.4', true],
@@ -541,7 +541,7 @@ class VersionTest extends TestCase
         ];
     }
 
-    public function getCompareLess()
+    public static function getCompareLess()
     {
         return [
             ['1.2.3.4', false],
@@ -559,14 +559,14 @@ class VersionTest extends TestCase
         ];
     }
 
-    public function getAnotherCompareGreater()
+    public static function getAnotherCompareGreater()
     {
         return [
             ['1.2.0', true],
         ];
     }
 
-    public function getCompareLessEqual()
+    public static function getCompareLessEqual()
     {
         return [
             ['1.2.3.4', true],
@@ -584,7 +584,7 @@ class VersionTest extends TestCase
         ];
     }
 
-    public function getCompareEqual()
+    public static function getCompareEqual()
     {
         return [
             ['1.2.3.4', true],
@@ -602,7 +602,7 @@ class VersionTest extends TestCase
         ];
     }
 
-    public function getCompareNotEqual()
+    public static function getCompareNotEqual()
     {
         return [
             ['1.2.3.4', false],
@@ -620,7 +620,7 @@ class VersionTest extends TestCase
         ];
     }
 
-    public function getInvalidVersions()
+    public static function getInvalidVersions()
     {
         return [
             ['1.2.3.1.x'],
@@ -645,7 +645,7 @@ class VersionTest extends TestCase
         return $result ? 'is' : 'is NOT';
     }
 
-    public function getTwoVersionsToCompare(): array
+    public static function getTwoVersionsToCompare(): array
     {
         return [
             // incremental build versions

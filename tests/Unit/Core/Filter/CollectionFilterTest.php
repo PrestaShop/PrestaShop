@@ -32,7 +32,7 @@ class CollectionFilterTest extends \PHPUnit\Framework\TestCase
         $this->assertSame($expectedResult, $result);
     }
 
-    public function provideTestCases(): array
+    public static function provideTestCases(): array
     {
         $subject = [
             [

@@ -23,7 +23,7 @@ class CurrencyNumericIsoCodeTest extends TestCase
         $currencyNumericIsoCode = new NumericIsoCode($incorrectNumericIsoCode);
     }
 
-    public function getIncorrectNumericIsoCodes()
+    public static function getIncorrectNumericIsoCodes()
     {
         return [
             [
@@ -78,7 +78,7 @@ class CurrencyNumericIsoCodeTest extends TestCase
         $this->assertEquals($correctNumericIsoCode, $currencyNumericIsoCode->getValue());
     }
 
-    public function getCorrectNumericIsoCodes()
+    public static function getCorrectNumericIsoCodes()
     {
         return [
             [

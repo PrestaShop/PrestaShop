@@ -38,7 +38,7 @@ class ReferenceTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidValues(): Generator
+    public static function getInvalidValues(): Generator
     {
         yield ['123456789012345678901234567890123456789012345678901234567890---65'];
         yield ['='];

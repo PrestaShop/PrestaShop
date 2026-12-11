@@ -35,7 +35,7 @@ class GenderTest extends TestCase
         $this->assertEquals($genderId->getValue(), $gender);
     }
 
-    public function dataProviderGender(): array
+    public static function dataProviderGender(): array
     {
         return [
             [

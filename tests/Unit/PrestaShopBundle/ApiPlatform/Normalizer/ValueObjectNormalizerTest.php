@@ -82,7 +82,7 @@ class ValueObjectNormalizerTest extends TestCase
         $this->assertEquals($expectedSupport, $normalizer->supportsDenormalization($data, $type));
     }
 
-    public function getSupportsDenormalizationValues(): iterable
+    public static function getSupportsDenormalizationValues(): iterable
     {
         yield 'class with single parameter but not a ValueObject' => [1, EditApiClientCommand::class, false];
 
@@ -122,7 +122,7 @@ class ValueObjectNormalizerTest extends TestCase
         $this->assertEquals($expectedDenormalize, $normalizer->denormalize($data, $type, null, $context));
     }
 
-    public function getSupportsDenormalizeValues(): iterable
+    public static function getSupportsDenormalizeValues(): iterable
     {
         yield 'product ID' => [['productId' => 42], ProductId::class, new ProductId(42)];
         yield 'product ID snake case' => [['product_id' => 42], ProductId::class, new ProductId(42)];

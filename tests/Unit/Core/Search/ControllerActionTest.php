@@ -27,7 +27,7 @@ class ControllerActionTest extends TestCase
     /**
      * @return array the list of controller names and expected results
      */
-    public function getControllers()
+    public static function getControllers()
     {
         return [
             ['MyNamespace\Foo\Bar\BarController::fooAction', ['bar', 'foo']],

@@ -94,7 +94,7 @@ class HtaccessFolderGuardTest extends TestCase
         rmdir($testFolder);
     }
 
-    public function getInvalidFolders()
+    public static function getInvalidFolders()
     {
         return [
             [__DIR__ . '/../../Resources/security/not_found_folder'],

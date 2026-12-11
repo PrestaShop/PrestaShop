@@ -21,7 +21,7 @@ class RequestSqlTest extends TestCase
         $this->assertSame($valid, $requestSql->validateParser($parser, false, $sql));
     }
 
-    public function provider(): iterable
+    public static function provider(): iterable
     {
         yield ['select * from ps_table', true];
         yield ['select * from ps_notexistingtable', false];

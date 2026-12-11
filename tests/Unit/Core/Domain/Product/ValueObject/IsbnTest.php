@@ -40,7 +40,7 @@ class IsbnTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidValues(): Generator
+    public static function getInvalidValues(): Generator
     {
         yield ['123456789123456789123456789-33'];
         yield ['978-3-16-144100-X']; // X is not valid for ISBN 13
