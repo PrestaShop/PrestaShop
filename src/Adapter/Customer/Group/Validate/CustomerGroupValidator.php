@@ -8,12 +8,18 @@ namespace PrestaShop\PrestaShop\Adapter\Customer\Group\Validate;
 
 use Group as CustomerGroup;
 use PrestaShop\PrestaShop\Adapter\AbstractObjectModelValidator;
+use PrestaShop\PrestaShop\Adapter\Category\Repository\CategoryRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
+use PrestaShop\PrestaShop\Adapter\Module\Repository\ModuleRepository;
 use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
+use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\CategoryReduction;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
+use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Module\ValueObject\ModuleId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 
@@ -22,7 +28,33 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
     public function __construct(
         private readonly ShopRepository $shopRepository,
         private readonly GroupRepository $groupRepository,
+        private readonly CategoryRepository $categoryRepository,
+        private readonly ModuleRepository $moduleRepository,
     ) {
+    }
+
+    /**
+     * @param CategoryReduction[] $categoryReductions
+     *
+     * @throws CategoryNotFoundException
+     */
+    public function validateCategoryReductions(array $categoryReductions): void
+    {
+        foreach ($categoryReductions as $categoryReduction) {
+            $this->categoryRepository->assertCategoryExists($categoryReduction->getCategoryId());
+        }
+    }
+
+    /**
+     * @param ModuleId[] $moduleIds
+     *
+     * @throws ModuleNotFoundException
+     */
+    public function validateModules(array $moduleIds): void
+    {
+        foreach ($moduleIds as $moduleId) {
+            $this->moduleRepository->assertModuleExists($moduleId);
+        }
     }
 
     /**
@@ -156,13 +188,13 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
      */
     private function validateGroupName(string $name): void
     {
-        if (strlen($name) > 32) {
+        if (mb_strlen($name) > 32) {
             throw new GroupConstraintException(
                 sprintf('Customer group name cannot be longer than 32 characters. Got "%s"', $name),
                 GroupConstraintException::NAME_TOO_LONG
             );
         }
-        if (false === preg_match('/^[^<>{}]*$/u', $name)) {
+        if (1 !== preg_match('/^[^<>{}]*$/u', $name)) {
             throw new GroupConstraintException(
                 'Customer group name cannot contain these characters: < > = { }',
                 GroupConstraintException::INVALID_NAME

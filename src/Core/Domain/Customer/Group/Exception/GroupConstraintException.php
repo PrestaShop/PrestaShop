@@ -33,4 +33,8 @@ class GroupConstraintException extends GroupException
      * When a default group is not associated to any shop it is set for
      */
     public const GROUP_NOT_ASSOCIATED_TO_SHOP = 80;
+
+    public const INVALID_CATEGORY_REDUCTION = 90;
+
+    public const DUPLICATE_CATEGORY_REDUCTION = 100;
 }

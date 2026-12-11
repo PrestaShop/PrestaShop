@@ -14,6 +14,12 @@ services:
       $dbPrefix: '%database_prefix%'
       $configuration: '@PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface'
 
+  PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\CategoryReductionRepository:
+    public: false
+    arguments:
+      - '@doctrine.dbal.default_connection'
+      - '%database_prefix%'
+
   PrestaShop\PrestaShop\Adapter\Group\GroupDataProvider: ~
 
   prestashop.adapter.group.group_data_provider:
@@ -43,6 +49,16 @@ services:
     autoconfigure: true
 
   PrestaShop\PrestaShop\Adapter\Customer\Group\CommandHandler\DeleteCustomerGroupHandler:
+    public: false
+    autowire: true
+    autoconfigure: true
+
+  PrestaShop\PrestaShop\Adapter\Customer\Group\CommandHandler\SetCustomerGroupAuthorizedModulesHandler:
+    public: false
+    autowire: true
+    autoconfigure: true
+
+  PrestaShop\PrestaShop\Adapter\Customer\Group\CommandHandler\SetCustomerGroupCategoryReductionsHandler:
     public: false
     autowire: true
     autoconfigure: true

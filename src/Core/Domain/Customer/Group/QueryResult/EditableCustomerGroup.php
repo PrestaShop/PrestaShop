@@ -42,12 +42,24 @@ class EditableCustomerGroup
     private $shopIds;
 
     /**
+     * @var EditableCategoryReduction[]
+     */
+    private array $categoryReductions;
+
+    /**
+     * @var int[]
+     */
+    private array $authorizedModuleIds;
+
+    /**
      * @param int $id
      * @param array<int, string> $localizedNames array of names indexed by language id
      * @param DecimalNumber $reduction
      * @param bool $displayPriceTaxExcluded
      * @param bool $showPrice
      * @param array<int> $shopIds
+     * @param EditableCategoryReduction[] $categoryReductions
+     * @param int[] $authorizedModuleIds
      */
     public function __construct(
         int $id,
@@ -55,7 +67,9 @@ class EditableCustomerGroup
         DecimalNumber $reduction,
         bool $displayPriceTaxExcluded,
         bool $showPrice,
-        array $shopIds
+        array $shopIds,
+        array $categoryReductions = [],
+        array $authorizedModuleIds = [],
     ) {
         $this->id = $id;
         $this->localizedNames = $localizedNames;
@@ -63,6 +77,8 @@ class EditableCustomerGroup
         $this->displayPriceTaxExcluded = $displayPriceTaxExcluded;
         $this->showPrice = $showPrice;
         $this->shopIds = $shopIds;
+        $this->categoryReductions = $categoryReductions;
+        $this->authorizedModuleIds = $authorizedModuleIds;
     }
 
     /**
@@ -111,5 +127,21 @@ class EditableCustomerGroup
     public function getShopIds(): array
     {
         return $this->shopIds;
+    }
+
+    /**
+     * @return EditableCategoryReduction[]
+     */
+    public function getCategoryReductions(): array
+    {
+        return $this->categoryReductions;
+    }
+
+    /**
+     * @return int[]
+     */
+    public function getAuthorizedModuleIds(): array
+    {
+        return $this->authorizedModuleIds;
     }
 }

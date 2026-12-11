@@ -1,0 +1,24 @@
+{#
+ # For the full copyright and license information, please view the
+ # docs/licenses/LICENSE.txt file that was distributed with this source code.
+ #}
+
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+
+{% block content %}
+  {% if showDisabledFeatureWarning %}
+    {{ include('@PrestaShop/Admin/Sell/Catalog/Features/Blocks/disabled_feature_warning.html.twig') }}
+  {% else %}
+    {{ include('@PrestaShop/Admin/Configure/ShopParameters/CustomerSettings/Groups/Blocks/form.html.twig', {
+      customerGroupForm: customerGroupForm,
+    }) }}
+  {% endif %}
+{% endblock %}
+
+{% block javascripts %}
+  {{ parent() }}
+
+  {% if not showDisabledFeatureWarning %}
+    <script src="{{ asset('themes/new-theme/public/customer_group_form.bundle.js') }}"></script>
+  {% endif %}
+{% endblock %}

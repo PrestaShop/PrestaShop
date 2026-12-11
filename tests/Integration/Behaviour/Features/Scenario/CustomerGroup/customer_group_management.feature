@@ -38,6 +38,32 @@ Feature: CustomerGroup Management
       | showPrice               | true              |
       | shopIds                 | shop1,shop2,shop4 |
 
+  Scenario: The length of the name is counted in characters, not in bytes
+    When I create a customer group "CyrillicGroup" with the following details:
+      | name[en-US]             | Оптовые покупатели из Варшавы |
+      | reduction               | 0                             |
+      | displayPriceTaxExcluded | false                         |
+      | showPrice               | true                          |
+      | shopIds                 | shop1                         |
+    Then customer group "CyrillicGroup" have the following values:
+      | customer group          | value                         |
+      | reference_id            | CyrillicGroup                 |
+      | name[en-US]             | Оптовые покупатели из Варшавы |
+      | name[fr-FR]             | Оптовые покупатели из Варшавы |
+      | reduction               | 0                             |
+      | displayPriceTaxExcluded | false                         |
+      | showPrice               | true                          |
+      | shopIds                 | shop1                         |
+
+  Scenario: The name cannot contain < > { }
+    When I create a customer group "InvalidNameGroup" with the following details:
+      | name[en-US]             | <b>{wholesale} |
+      | reduction               | 0              |
+      | displayPriceTaxExcluded | false          |
+      | showPrice               | true           |
+      | shopIds                 | shop1          |
+    Then I should get an error that the customer group name is invalid
+
   Scenario: Update the created customer group
     When I update customer group "CustomerGroup1" with the following details:
       | name[en-US]             | New Name EN |

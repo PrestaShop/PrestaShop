@@ -181,6 +181,16 @@ class CategoryRepository extends AbstractObjectModelRepository
      */
     public function getBreadcrumbParts(CategoryId $categoryId, LanguageId $languageId): array
     {
+        return array_values($this->getBreadcrumbNames($categoryId, $languageId));
+    }
+
+    /**
+     * @return array<int, string> names of the category and its parents (root excluded) indexed by category ID, from the top
+     *
+     * @throws CategoryNotFoundException
+     */
+    public function getBreadcrumbNames(CategoryId $categoryId, LanguageId $languageId): array
+    {
         $categoryQb = $this->connection->createQueryBuilder();
         $categoryQb
             ->select('cl.name, c.nleft, c.nright')
@@ -218,13 +228,13 @@ class CategoryRepository extends AbstractObjectModelRepository
 
         $results = $qb->executeQuery()->fetchAllAssociative();
 
-        if ($results) {
-            $parentNames = array_column($results, 'name');
+        $names = [];
+        foreach ($results as $result) {
+            $names[(int) $result['id_category']] = $result['name'];
         }
+        $names[$categoryId->getValue()] = $categoryName;
 
-        $parentNames[] = $categoryName;
-
-        return $parentNames;
+        return $names;
     }
 
     /**
