@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\Order;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Order\OrderReferenceFormat;
 
@@ -55,5 +56,12 @@ class OrderReferenceFormatTest extends TestCase
             'leading random digit' => ['NNNN', '/^[1-9][0-9]{3}$/D'],
             'leading fixed zero' => ['0NNLL', '/^0[0-9]{2}[A-Z]{2}$/D'],
         ];
+    }
+
+    public function testGenerateWithInvalidFormat(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        OrderReferenceFormat::generate('INVALID', new DateTimeImmutable());
     }
 }
