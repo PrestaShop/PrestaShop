@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "15c7e26c9a53e76ea154e2a96973aa7f",
+    "content-hash": "e8a7e33c996350e23a5b1b3bde047be3",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -5391,16 +5391,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "dev-sf-migration-customer-group-index",
+            "version": "dev-os-187-search-endpoints",
             "source": {
                 "type": "git",
-                "url": "https://github.com/pbalcerzak/ps_apiresources.git",
-                "reference": "f7dd0b34648d58b039c8b015a8411d7411d52b91"
+                "url": "https://github.com/PrestaShop/ps_apiresources.git",
+                "reference": "90500cac216627ec40d0e96fabcfc4450d7010ab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pbalcerzak/ps_apiresources/zipball/f7dd0b34648d58b039c8b015a8411d7411d52b91",
-                "reference": "f7dd0b34648d58b039c8b015a8411d7411d52b91",
+                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/90500cac216627ec40d0e96fabcfc4450d7010ab",
+                "reference": "90500cac216627ec40d0e96fabcfc4450d7010ab",
                 "shasum": ""
             },
             "require": {
@@ -5484,9 +5484,10 @@
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
             "support": {
-                "source": "https://github.com/pbalcerzak/ps_apiresources/tree/sf-migration-customer-group-index"
+                "source": "https://github.com/PrestaShop/ps_apiresources/tree/os-187-search-endpoints",
+                "issues": "https://github.com/PrestaShop/ps_apiresources/issues"
             },
-            "time": "2026-12-03T12:10:04+00:00"
+            "time": "2026-12-10T16:22:02+00:00"
         },
         {
             "name": "prestashop/ps_banner",
