@@ -912,7 +912,11 @@ class CartCore extends ObjectModel
                     $product['is_gift'] = false;
                 }
 
-                $props = Product::getProductProperties((int) $this->id_lang, $product);
+                // Present the product in the shop it was added from, as applyProductCalculations() prices it
+                if ($cart_shop_context->shop->id != $product['id_shop']) {
+                    $cart_shop_context->shop = new Shop((int) $product['id_shop']);
+                }
+                $props = Product::getProductProperties((int) $this->id_lang, $product, $cart_shop_context);
                 $product['reduction'] = $props['reduction'];
                 $product['reduction_without_tax'] = $props['reduction_without_tax'];
                 $product['price_without_reduction'] = $props['price_without_reduction'];
