@@ -39,7 +39,7 @@ final class EditCatalogPriceRuleHandler extends AbstractCatalogPriceRuleHandler 
             if (false === $specificPriceRule->update()) {
                 throw new CannotUpdateCatalogPriceRuleException(sprintf('Failed to update specific price rule with id %s', $specificPriceRule->id));
             }
-            $specificPriceRule->deleteConditions();
+            // The command carries no conditions, so the stored ones are kept
             $specificPriceRule->apply();
         } catch (PrestaShopException $e) {
             throw new CatalogPriceRuleException(sprintf('An unexpected error occurred when editing specific price rule with id %s', $command->getCatalogPriceRuleId()->getValue()), 0, $e);
