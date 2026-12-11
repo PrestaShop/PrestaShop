@@ -6,6 +6,7 @@
 
 namespace PrestaShopBundle\Form\Admin\Improve\Shipping\Carrier;
 
+use ImageManager;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\CleanHtml;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\DefaultLanguage;
 use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\GroupByIdChoiceProvider;
@@ -23,11 +24,10 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Range;
 use Symfony\Component\Validator\Constraints\Url;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Tools;
 
 class GeneralSettings extends TranslatorAwareType
 {
-    private const MAX_IMAGE_SIZE_IN_BYTES = 8 * 1000000;
-
     public function __construct(
         TranslatorInterface $translator,
         array $locales,
@@ -38,7 +38,9 @@ class GeneralSettings extends TranslatorAwareType
 
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
-        $maximumFileSize = (int) str_replace('M', '', strval(self::MAX_IMAGE_SIZE_IN_BYTES));
+        // Use the server upload limit and supported image extensions for carrier logos.
+        $maximumFileSize = Tools::getMaxUploadSize();
+        $imageFormatError = $this->trans('Image format not recognized, allowed formats are: %s', 'Admin.Notifications.Error', [implode(', ', ImageManager::EXTENSIONS_SUPPORTED)]);
 
         parent::buildForm($builder, $options);
         $builder
@@ -100,12 +102,11 @@ class GeneralSettings extends TranslatorAwareType
                 'required' => false,
                 'constraints' => [
                     new File([
-                        'maxSize' => $maximumFileSize,
-                        'mimeTypes' => [
-                            'image/jpeg',
-                        ],
-                        'mimeTypesMessage' => $this->trans('Please upload a valid jpeg file', 'Admin.Shipping.Feature'),
-                        'maxSizeMessage' => $this->trans('The file is too large. Allowed maximum size is 8MB.', 'Admin.Shipping.Feature'),
+                        'maxSize' => $maximumFileSize > 0 ? $maximumFileSize : null,
+                        'extensions' => ImageManager::EXTENSIONS_SUPPORTED,
+                        'extensionsMessage' => $imageFormatError,
+                        'mimeTypesMessage' => $imageFormatError,
+                        'maxSizeMessage' => $this->trans('Max file size allowed is "%s" bytes.', 'Admin.Notifications.Error', [$maximumFileSize]),
                     ]),
                 ],
             ])
