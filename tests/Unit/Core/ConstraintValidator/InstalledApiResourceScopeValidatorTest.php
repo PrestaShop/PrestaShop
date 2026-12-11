@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
 class InstalledApiResourceScopeValidatorTest extends ConstraintValidatorTestCase
 {
+    use WrongTypeViolationAssertionTrait;
+
     public function testItDetectsIncorrectConstraintType()
     {
         $this->expectException(UnexpectedTypeException::class);
@@ -27,10 +29,14 @@ class InstalledApiResourceScopeValidatorTest extends ConstraintValidatorTestCase
     /**
      * @dataProvider getIncorrectTypes
      */
-    public function testItDetectsIncorrectValueType($incorrectType)
+    public function testWrongValueTypeIsConvertedToViolation($incorrectType)
     {
-        $this->expectException(UnexpectedTypeException::class);
-        $this->validator->validate($incorrectType, new InstalledApiResourceScope());
+        $this->assertWrongTypeViolation(
+            $incorrectType,
+            new InstalledApiResourceScope(),
+            $this->createValidator(),
+            'string[]'
+        );
     }
 
     public function getIncorrectTypes(): iterable

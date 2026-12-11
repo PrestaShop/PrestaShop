@@ -12,6 +12,18 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
 class NoTagsValidatorTest extends ConstraintValidatorTestCase
 {
+    use WrongTypeViolationAssertionTrait;
+
+    public function testWrongValueTypeIsConvertedToViolation(): void
+    {
+        $this->assertWrongTypeViolation(
+            ['invalid'],
+            new NoTags(),
+            $this->createValidator(),
+            'string'
+        );
+    }
+
     public function testItFailsWhenScriptTagsAreGiven()
     {
         $scriptTag = '<script></script>';
