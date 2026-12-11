@@ -18,14 +18,19 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\AddBusinessEntityCo
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\BulkDeleteBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\DeleteBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityCommand;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\SetBusinessEntityIdentifiersCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BulkDeleteBusinessEntityException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIdentifierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessIdentifierNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetBusinessEntityForEditing;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetBusinessEntityForViewing;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetDuplicateBusinessIdentifiers;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetPendingBusinessEntitiesCount;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\AddressForViewing;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\BusinessEntityForViewing;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\DuplicateBusinessIdentifier;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\EditableBusinessEntity;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityId;
@@ -35,6 +40,7 @@ use PrestaShopBundle\Entity\B2B\B2bRole;
 use PrestaShopBundle\Entity\B2B\BusinessEntity;
 use PrestaShopBundle\Entity\B2B\BusinessEntityAddress;
 use PrestaShopBundle\Entity\B2B\BusinessEntityCustomerB2b;
+use PrestaShopBundle\Entity\B2B\BusinessIdentifier;
 use PrestaShopBundle\Entity\B2B\CustomerB2b;
 use PrestaShopBundle\Entity\Enum\AddressTypeEnum;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
@@ -48,6 +54,8 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
     private const DEFAULT_SHOP_ID = 1;
     private const DEFAULT_CUSTOMER_GROUP_ID = 3;
     private const DEFAULT_COUNTRY_ID = 8;
+    private const DEFAULT_BUSINESS_IDENTIFIER_LABEL = 'VAT number';
+    private const DEFAULT_BUSINESS_IDENTIFIER_VALUE = 'FR00000000000';
 
     /**
      * Offset kept above the fixture customers so each linked CustomerB2b gets a distinct
@@ -58,6 +66,7 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
     private array $businessEntityDetails = [];
     private array $billingAddresses = [];
     private array $shippingAddresses = [];
+    private ?array $identifiers = null;
     private ?BusinessEntityId $lastBusinessEntityId;
     private int $linkedCustomerSequence = 0;
 
@@ -78,6 +87,9 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
     public function thereIsABusinessEntityWithFollowingDetails(TableNode $table): void
     {
         $this->businessEntityDetails = $table->getRowsHash();
+        $this->billingAddresses = [];
+        $this->shippingAddresses = [];
+        $this->identifiers = null;
     }
 
     /**
@@ -127,20 +139,23 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
      */
     public function iAddTheBusinessEntity(): void
     {
-        $command = new AddBusinessEntityCommand(
-            $this->businessEntityDetails['name'],
-            $this->businessEntityDetails['legal_name'],
-            $this->businessEntityDetails['external_ref'] ?? null,
-            (bool) ($this->businessEntityDetails['delivery_authorized'] ?? true),
-            BusinessEntityStatus::from($this->businessEntityDetails['status']),
-            (int) ($this->businessEntityDetails['shop_id'] ?? self::DEFAULT_SHOP_ID),
-            (int) ($this->businessEntityDetails['customer_group_id'] ?? self::DEFAULT_CUSTOMER_GROUP_ID),
-            (bool) ($this->businessEntityDetails['billing_as_shipping'] ?? false),
-            $this->billingAddresses,
-            $this->shippingAddresses
-        );
-
         try {
+            $command = new AddBusinessEntityCommand(
+                $this->businessEntityDetails['name'],
+                $this->businessEntityDetails['legal_name'],
+                $this->businessEntityDetails['external_ref'] ?? null,
+                (bool) ($this->businessEntityDetails['delivery_authorized'] ?? true),
+                BusinessEntityStatus::from($this->businessEntityDetails['status']),
+                isset($this->businessEntityDetails['shop'])
+                    ? (int) $this->getSharedStorage()->get($this->businessEntityDetails['shop'])
+                    : (int) ($this->businessEntityDetails['shop_id'] ?? self::DEFAULT_SHOP_ID),
+                (int) ($this->businessEntityDetails['customer_group_id'] ?? self::DEFAULT_CUSTOMER_GROUP_ID),
+                (bool) ($this->businessEntityDetails['billing_as_shipping'] ?? false),
+                $this->billingAddresses,
+                $this->shippingAddresses,
+                $this->identifiers ?? [$this->buildIdentifier(self::DEFAULT_BUSINESS_IDENTIFIER_LABEL, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
+            );
+
             $this->lastBusinessEntityId = $this->getCommandBus()->handle($command);
         } catch (BusinessEntityException $e) {
             $this->setLastException($e);
@@ -173,6 +188,19 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
         if (isset($this->businessEntityDetails['legal_name'])) {
             Assert::assertEquals($this->businessEntityDetails['legal_name'], $businessEntity->getLegalName());
         }
+    }
+
+    /**
+     * @Then the business entity :name should not exist in the database
+     */
+    public function businessEntityShouldNotExistInDatabase(string $name): void
+    {
+        $businessEntity = $this->getContainer()
+            ->get('doctrine.orm.entity_manager')
+            ->getRepository(BusinessEntity::class)
+            ->findOneBy(['name' => $name]);
+
+        Assert::assertNull($businessEntity, sprintf('Business entity with name "%s" should not have been created', $name));
     }
 
     /**
@@ -404,7 +432,8 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
             self::DEFAULT_CUSTOMER_GROUP_ID,
             true,
             [new BusinessEntityBillingAddress('Billing', '1 Main St', null, 'Paris', '75001', self::DEFAULT_COUNTRY_ID, true, null)],
-            []
+            [],
+            [$this->buildIdentifier(self::DEFAULT_BUSINESS_IDENTIFIER_LABEL, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
         );
 
         $this->getCommandBus()->handle($command);
@@ -459,6 +488,225 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
         $businessEntityId = $this->getBusinessEntityByName($name)->getId();
 
         return $this->getQueryBus()->handle(new GetBusinessEntityForViewing($businessEntityId));
+    }
+
+    /**
+     * @Given the business entity has the following business identifiers:
+     */
+    public function theBusinessEntityHasTheFollowingBusinessIdentifiers(TableNode $table): void
+    {
+        $this->identifiers = $this->buildIdentifiers($table);
+    }
+
+    /**
+     * @Given the business entity has no business identifier
+     */
+    public function theBusinessEntityHasNoBusinessIdentifier(): void
+    {
+        $this->identifiers = [];
+    }
+
+    /**
+     * @When I edit the business identifiers of the business entity :name with:
+     */
+    public function iEditTheBusinessIdentifiers(string $name, TableNode $table): void
+    {
+        $businessEntity = $this->getBusinessEntityByName($name);
+
+        try {
+            $this->getCommandBus()->handle(new SetBusinessEntityIdentifiersCommand(
+                $businessEntity->getId(),
+                $this->buildIdentifiers($table),
+                ShopConstraint::shop(self::DEFAULT_SHOP_ID)
+            ));
+        } catch (BusinessEntityException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @Then the business entity :name should carry the following business identifiers:
+     */
+    public function businessEntityShouldCarryTheFollowingBusinessIdentifiers(string $name, TableNode $table): void
+    {
+        $this->getContainer()->get('doctrine.orm.entity_manager')->clear();
+
+        $expected = [];
+        foreach ($table->getColumnsHash() as $row) {
+            $expected[$row['label']] = $row['value'];
+        }
+
+        $actual = [];
+        foreach ($this->getBusinessEntityByName($name)->getBusinessEntityIdentifiers() as $businessEntityIdentifier) {
+            $actual[$businessEntityIdentifier->getBusinessIdentifier()->getLabel()] = $businessEntityIdentifier->getValue();
+        }
+
+        ksort($expected);
+        ksort($actual);
+
+        Assert::assertSame($expected, $actual);
+    }
+
+    /**
+     * @Then I should get an error that a business identifier is missing
+     */
+    public function assertLastErrorIsMissingBusinessIdentifier(): void
+    {
+        $this->assertLastErrorIs(
+            BusinessEntityIdentifierConstraintException::class,
+            BusinessEntityIdentifierConstraintException::MISSING_IDENTIFIER
+        );
+    }
+
+    /**
+     * @Then I should get an error that the same business identifier was added twice
+     */
+    public function assertLastErrorIsDuplicateBusinessIdentifier(): void
+    {
+        $this->assertLastErrorIs(
+            BusinessEntityIdentifierConstraintException::class,
+            BusinessEntityIdentifierConstraintException::DUPLICATE_IDENTIFIER_TYPE
+        );
+    }
+
+    /**
+     * @Then I should get an error that the business identifier type was not found
+     */
+    public function assertLastErrorIsBusinessIdentifierNotFound(): void
+    {
+        $this->assertLastErrorIs(BusinessIdentifierNotFoundException::class);
+    }
+
+    /**
+     * @Given the business identifier type :label is soft deleted
+     */
+    public function theBusinessIdentifierTypeIsSoftDeleted(string $label): void
+    {
+        $entityManager = $this->getContainer()->get('doctrine.orm.entity_manager');
+        $businessIdentifier = $entityManager->getRepository(BusinessIdentifier::class)->findOneBy(['label' => $label]);
+
+        Assert::assertNotNull($businessIdentifier, sprintf('Business identifier "%s" was not found.', $label));
+
+        $businessIdentifier->setDeleted(true);
+        $entityManager->flush();
+    }
+
+    /**
+     * @Then the business identifier type :label should not be offered
+     */
+    public function theBusinessIdentifierTypeShouldNotBeOffered(string $label): void
+    {
+        $offeredLabels = array_map(
+            static fn (BusinessIdentifier $businessIdentifier): string => $businessIdentifier->getLabel(),
+            $this->getContainer()
+                ->get('doctrine.orm.entity_manager')
+                ->getRepository(BusinessIdentifier::class)
+                ->findAllNotDeleted()
+        );
+
+        Assert::assertContains(self::DEFAULT_BUSINESS_IDENTIFIER_LABEL, $offeredLabels);
+        Assert::assertNotContains($label, $offeredLabels);
+    }
+
+    /**
+     * @Then the following business identifiers should already be used in country :countryId by the business entity :holder:
+     */
+    public function theBusinessIdentifiersShouldAlreadyBeUsedInCountry(int $countryId, string $holder, TableNode $table): void
+    {
+        $this->assertDuplicateHolders([$holder], $table, $countryId);
+    }
+
+    /**
+     * @Then the following business identifiers should not be used in country :countryId by any other business entity:
+     */
+    public function theBusinessIdentifiersShouldNotBeUsedInCountry(int $countryId, TableNode $table): void
+    {
+        $this->assertDuplicateHolders([], $table, $countryId);
+    }
+
+    /**
+     * @Then the following business identifiers of :name should already be used in country :countryId by the business entity :holder:
+     */
+    public function theBusinessIdentifiersOfShouldAlreadyBeUsedInCountry(string $name, int $countryId, string $holder, TableNode $table): void
+    {
+        $this->assertDuplicateHolders([$holder], $table, $countryId, $name);
+    }
+
+    /**
+     * @Then the following business identifiers of :name should not be used in country :countryId by any other business entity:
+     */
+    public function theBusinessIdentifiersOfShouldNotBeUsedInCountry(string $name, int $countryId, TableNode $table): void
+    {
+        $this->assertDuplicateHolders([], $table, $countryId, $name);
+    }
+
+    /**
+     * @Then the following business identifiers of :name should already be used without country by the business entity :holder:
+     */
+    public function theBusinessIdentifiersOfShouldAlreadyBeUsedWithoutCountry(string $name, string $holder, TableNode $table): void
+    {
+        $this->assertDuplicateHolders([$holder], $table, null, $name);
+    }
+
+    /**
+     * @Then the following business identifiers of :name should not be used without country by any other business entity:
+     */
+    public function theBusinessIdentifiersOfShouldNotBeUsedWithoutCountry(string $name, TableNode $table): void
+    {
+        $this->assertDuplicateHolders([], $table, null, $name);
+    }
+
+    /**
+     * @param array<string> $expectedHolders
+     */
+    private function assertDuplicateHolders(array $expectedHolders, TableNode $table, ?int $countryId, ?string $editedName = null): void
+    {
+        /** @var array<DuplicateBusinessIdentifier> $duplicates */
+        $duplicates = $this->getQueryBus()->handle(new GetDuplicateBusinessIdentifiers(
+            $this->buildIdentifiers($table),
+            ShopConstraint::shop(self::DEFAULT_SHOP_ID),
+            $countryId,
+            null === $editedName ? null : $this->getBusinessEntityByName($editedName)->getId()
+        ));
+
+        Assert::assertSame(
+            $expectedHolders,
+            array_map(
+                static fn (DuplicateBusinessIdentifier $duplicate): string => $duplicate->getBusinessEntityName(),
+                $duplicates
+            )
+        );
+    }
+
+    /**
+     * @return array<array{businessIdentifierId: int, value: string}>
+     */
+    private function buildIdentifiers(TableNode $table): array
+    {
+        return array_map(
+            fn (array $row): array => $this->buildIdentifier($row['label'], $row['value']),
+            $table->getColumnsHash()
+        );
+    }
+
+    /**
+     * @return array{businessIdentifierId: int, value: string}
+     */
+    private function buildIdentifier(string $label, string $value): array
+    {
+        return ['businessIdentifierId' => $this->resolveBusinessIdentifierId($label), 'value' => $value];
+    }
+
+    private function resolveBusinessIdentifierId(string $label): int
+    {
+        $businessIdentifier = $this->getContainer()
+            ->get('doctrine.orm.entity_manager')
+            ->getRepository(BusinessIdentifier::class)
+            ->findOneBy(['label' => $label]);
+
+        Assert::assertNotNull($businessIdentifier, sprintf('Business identifier "%s" was not found.', $label));
+
+        return $businessIdentifier->getId();
     }
 
     /**

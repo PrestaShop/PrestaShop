@@ -10,6 +10,7 @@ use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use PrestaShopBundle\Entity\Repository\BusinessIdentifierRepository;
 
 /**
  * BusinessIdentifier.
@@ -23,7 +24,7 @@ use Doctrine\ORM\Mapping as ORM;
  *
  * @ORM\HasLifecycleCallbacks
  *
- * @ORM\Entity()
+ * @ORM\Entity(repositoryClass=BusinessIdentifierRepository::class)
  */
 class BusinessIdentifier
 {
@@ -42,9 +43,9 @@ class BusinessIdentifier
     private bool $unremovable = false;
 
     /**
-     * @ORM\Column(name="id_zone", type="integer", nullable=true, options={"unsigned"=true})
+     * @ORM\Column(name="id_zone", type="integer", nullable=false, options={"unsigned"=true})
      */
-    private ?int $idZone = null;
+    private int $idZone;
 
     /**
      * @ORM\Column(name="deleted", type="boolean", options={"default"=false})
@@ -95,12 +96,12 @@ class BusinessIdentifier
         return $this;
     }
 
-    public function getIdZone(): ?int
+    public function getIdZone(): int
     {
         return $this->idZone;
     }
 
-    public function setIdZone(?int $idZone): self
+    public function setIdZone(int $idZone): self
     {
         $this->idZone = $idZone;
 

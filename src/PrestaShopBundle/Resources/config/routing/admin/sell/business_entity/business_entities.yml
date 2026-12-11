@@ -57,3 +57,9 @@ admin_business_entities_bulk_delete:
   methods: [ POST ]
   defaults:
     _controller: PrestaShopBundle\Controller\Admin\Sell\BusinessEntity\BusinessEntitiesController::bulkDeleteAction
+
+admin_business_entities_check_duplicate_identifiers:
+  path: /check-duplicate-identifiers
+  methods: [ POST ]
+  defaults:
+    _controller: PrestaShopBundle\Controller\Admin\Sell\BusinessEntity\BusinessEntitiesController::checkDuplicateIdentifiersAction

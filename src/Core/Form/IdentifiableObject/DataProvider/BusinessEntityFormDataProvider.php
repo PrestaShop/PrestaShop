@@ -16,6 +16,7 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\EditableBusines
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityAddressType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityGeneralInformationType;
+use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityIdentifierType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityType;
 
 final class BusinessEntityFormDataProvider implements FormDataProviderInterface
@@ -57,6 +58,14 @@ final class BusinessEntityFormDataProvider implements FormDataProviderInterface
                 BusinessEntityGeneralInformationType::FIELD_DELIVERY_AUTHORIZED => $editableBusinessEntity->isDeliveryAuthorized(),
                 BusinessEntityGeneralInformationType::FIELD_STATUS => $editableBusinessEntity->getStatus(),
                 BusinessEntityGeneralInformationType::FIELD_CUSTOMER_GROUP_ID => $editableBusinessEntity->getCustomerGroupId(),
+                BusinessEntityGeneralInformationType::FIELD_IDENTIFIERS => array_map(
+                    static fn (int $businessIdentifierId, string $value): array => [
+                        BusinessEntityIdentifierType::FIELD_BUSINESS_IDENTIFIER_ID => $businessIdentifierId,
+                        BusinessEntityIdentifierType::FIELD_VALUE => $value,
+                    ],
+                    array_keys($editableBusinessEntity->getIdentifierValues()),
+                    $editableBusinessEntity->getIdentifierValues()
+                ),
             ],
             BusinessEntityType::BILLING_ADDRESS_TYPE => [],
             BusinessEntityType::SHIPPING_ADDRESS_TYPE => [],
@@ -80,6 +89,7 @@ final class BusinessEntityFormDataProvider implements FormDataProviderInterface
                 BusinessEntityGeneralInformationType::FIELD_DELIVERY_AUTHORIZED => false,
                 BusinessEntityGeneralInformationType::FIELD_STATUS => BusinessEntityStatus::PENDING,
                 BusinessEntityGeneralInformationType::FIELD_CUSTOMER_GROUP_ID => self::DEFAULT_CUSTOMER_GROUP_ID,
+                BusinessEntityGeneralInformationType::FIELD_IDENTIFIERS => [],
             ],
             BusinessEntityType::BILLING_ADDRESS_TYPE => [
                 self::DEFAULT_BILLING_ADDRESS_INDEX => [

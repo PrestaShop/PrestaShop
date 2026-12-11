@@ -564,6 +564,12 @@ class XmlLoader
         $this->createEntity('attribute', $identifier, 'ProductAttribute', $data, $data_lang);
     }
 
+    public function createEntityBusinessIdentifier(string $identifier, array $data, array $data_lang = []): void
+    {
+        $data['created_at'] = $data['updated_at'] = date('Y-m-d H:i:s');
+        $this->createEntity('business_identifier', $identifier, '', $data, $data_lang);
+    }
+
     public function createEntityConfiguration($identifier, array $data, array $data_lang)
     {
         if (Db::getInstance()->getValue('SELECT id_configuration FROM ' . _DB_PREFIX_ . 'configuration WHERE name = \'' . pSQL($data['name']) . '\'')) {

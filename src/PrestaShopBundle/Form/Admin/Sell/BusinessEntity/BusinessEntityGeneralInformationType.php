@@ -12,11 +12,12 @@ use PrestaShopBundle\Form\Admin\Type\TranslatorAwareType;
 use Symfony\Component\Form\FormBuilderInterface;
 
 /**
- * The two sections below carry inherit_data, so the data handled here stays a flat array keyed by
+ * The sections below carry inherit_data, so the data handled here stays a flat array keyed by
  * the FIELD_* constants; the nesting exists only to let each section be rendered on its own row.
  */
 class BusinessEntityGeneralInformationType extends TranslatorAwareType
 {
+    public const SECTION_IDENTIFIERS = 'identifiers_section';
     public const SECTION_IDENTITY = 'identity';
     public const SECTION_SETTINGS = 'settings';
 
@@ -26,6 +27,9 @@ class BusinessEntityGeneralInformationType extends TranslatorAwareType
     public const FIELD_DELIVERY_AUTHORIZED = 'delivery_authorized';
     public const FIELD_STATUS = 'status';
     public const FIELD_CUSTOMER_GROUP_ID = 'customer_group_id';
+    public const FIELD_ADD_IDENTIFIER = 'add_business_identifier';
+    public const FIELD_IDENTIFIER_SELECTOR = 'business_identifier_selector';
+    public const FIELD_IDENTIFIERS = 'identifiers';
 
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
@@ -33,6 +37,7 @@ class BusinessEntityGeneralInformationType extends TranslatorAwareType
             ->add(self::SECTION_IDENTITY, BusinessEntityIdentityType::class, [
                 'columns_number' => 2,
             ])
+            ->add(self::SECTION_IDENTIFIERS, BusinessEntityIdentifiersType::class)
             ->add(self::SECTION_SETTINGS, BusinessEntitySettingsType::class, [
                 'columns_number' => 2,
             ]);
