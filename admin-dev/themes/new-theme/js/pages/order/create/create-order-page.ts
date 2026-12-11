@@ -5,7 +5,7 @@
 
 import Router from '@components/router';
 import {EventEmitter} from '@components/event-emitter';
-import _ from 'lodash';
+import debounce from 'lodash/debounce';
 import createOrderMap from './create-order-map';
 import CustomerManager from './customer-manager';
 import ShippingRenderer from './shipping-renderer';
@@ -336,7 +336,7 @@ export default class CreateOrderPage {
     this.$container.on(
       'change',
       createOrderMap.listedProductQtyInput,
-      _.debounce((e: JQueryEventObject) => {
+      debounce((e: JQueryEventObject) => {
         const inputsQty = document.querySelectorAll(
           createOrderMap.listedProductQtyInput,
         );
