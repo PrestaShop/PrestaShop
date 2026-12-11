@@ -26,6 +26,10 @@ final class OrderReferenceFormat
     /** Generates one candidate reference for the given shop date. */
     public static function generate(string $format, DateTimeInterface $date): string
     {
+        if (!self::isValid($format)) {
+            throw new InvalidArgumentException('Invalid order reference format.');
+        }
+
         // Read the longest date tokens first so a four-digit year is expanded once.
         preg_match_all('/YYYY|YY|MM|DD|[0-9NL]/', $format, $tokens);
         $reference = '';
