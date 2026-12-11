@@ -16,14 +16,22 @@ trait AssetUrlGeneratorTrait
     protected $fqdn;
 
     /**
+     * Keep in sync with Media::replaceRootDirByBaseUri().
+     *
      * @param string $fullPath
      *
      * @return string
      */
     protected function getUriFromPath($fullPath)
     {
-        $rootDir = rtrim((string) $this->configuration->get('_PS_ROOT_DIR_'), '/\\');
-        $baseUri = rtrim((string) $this->configuration->get('__PS_BASE_URI__'), '/');
+        $rootDir = rtrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, (string) $this->configuration->get('_PS_ROOT_DIR_')), '/\\');
+        $baseUri = rtrim((string) $this->configuration->get('__PS_BASE_URI__'), '/') . '/';
+
+        if ($rootDir === '') {
+            // The root directory is the filesystem root: every absolute path is inside it,
+            // so a path already starting with the base URI is considered as a URI
+            return strpos($fullPath, $baseUri) === 0 ? $fullPath : $baseUri . ltrim($fullPath, '/\\');
+        }
 
         // Only strip the root directory when it prefixes the path on a directory boundary:
         // with a short root such as /app, a str_replace would also alter /app/modules/foo/views/js/app.js
@@ -31,7 +39,7 @@ trait AssetUrlGeneratorTrait
             return $fullPath;
         }
 
-        return $baseUri . substr($fullPath, strlen($rootDir));
+        return $baseUri . ltrim(substr($fullPath, strlen($rootDir)), '/\\');
     }
 
     /**

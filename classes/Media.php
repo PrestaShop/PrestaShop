@@ -153,22 +153,21 @@ class MediaCore
     /**
      * Replaces the root directory by the base URI, only when the root directory prefixes the path.
      * A path that is not inside the root directory (e.g. a URI) is returned unchanged.
-     *
-     * @param string $path
-     * @param string $rootDir
-     * @param string $baseUri
-     *
-     * @return string
+     * Keep in sync with AssetUrlGeneratorTrait::getUriFromPath().
      */
     protected static function replaceRootDirByBaseUri(string $path, string $rootDir, string $baseUri): string
     {
         $rootDir = rtrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $rootDir), '/\\');
+        $baseUri = rtrim($baseUri, '/') . '/';
+
+        if ($rootDir === '') {
+            // The root directory is the filesystem root: every absolute path is inside it,
+            // so a path already starting with the base URI is considered as a URI
+            return strpos($path, $baseUri) === 0 ? $path : $baseUri . ltrim($path, '/\\');
+        }
 
         // A str_replace would also alter the rest of the path when the root is short, e.g. /app with /app/modules/foo/views/js/app.js
-        if ($rootDir === ''
-            || strpos($path, $rootDir) !== 0
-            || !in_array(substr($path, strlen($rootDir), 1), ['/', '\\'], true)
-        ) {
+        if (strpos($path, $rootDir) !== 0 || !in_array(substr($path, strlen($rootDir), 1), ['/', '\\'], true)) {
             return $path;
         }
 
