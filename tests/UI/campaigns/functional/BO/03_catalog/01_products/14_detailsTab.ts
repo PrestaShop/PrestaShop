@@ -301,6 +301,74 @@ describe('BO - Catalog - Products : Details tab', async () => {
       expect(pageTitle).to.contains(boProductsCreatePage.pageTitle);
     });
 
+    it('should replace a predefined feature value by another one', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'replacePredefinedFeatureValue', baseContext);
+
+      await boProductsCreatePage.goToTab(page, 'details');
+      await boProductsCreateTabDetailsPage.editFeatureValue(page, 3, 'Long sleeves');
+
+      const featureValueName = await boProductsCreateTabDetailsPage.getFeatureValueName(page, 3);
+      expect(featureValueName).to.eq('Long sleeves');
+    });
+
+    it('should turn a predefined feature value into a custom value', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'turnFeatureValueIntoCustomValue', baseContext);
+
+      await boProductsCreateTabDetailsPage.editFeatureValue(page, 1, 'Add a customized value');
+
+      // Prefilled in the employee and default language (English) only
+      const customValueEn = await boProductsCreateTabDetailsPage.getFeatureCustomValue(page, 1, 1);
+      expect(customValueEn).to.eq('Polyester');
+
+      const customValueFr = await boProductsCreateTabDetailsPage.getFeatureCustomValue(page, 1, 2);
+      expect(customValueFr).to.eq('');
+
+      await boProductsCreateTabDetailsPage.setFeatureCustomValue(page, 1, 1, 'Polyester 80%');
+
+      editProductData.features[1] = {
+        featureName: 'Composition',
+        customizedValueEn: 'Polyester 80%',
+      };
+      editProductData.features[2] = {
+        featureName: 'Property',
+        preDefinedValue: 'Long sleeves',
+      };
+
+      const message = await boProductsCreatePage.saveProduct(page);
+      expect(message).to.eq(boProductsCreatePage.successfulUpdateMessage);
+    });
+
+    it('should preview the product with the edited features', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'previewEditedFeatures', baseContext);
+
+      page = await boProductsCreatePage.previewProduct(page);
+
+      await foHummingbirdProductPage.changeLanguage(page, 'en');
+
+      const pageTitle = await foHummingbirdProductPage.getPageTitle(page);
+      expect(pageTitle).to.contains(newProductData.name);
+    });
+
+    it('should check the edited product features list', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'getEditedProductFeaturesList', baseContext);
+
+      const productFeatures = await foHummingbirdProductPage.getProductFeaturesList(page);
+      expect(productFeatures).to.eq(
+        `${editProductData.features[0].featureName} ${editProductData.features[0].customizedValueEn}`
+        + ` ${editProductData.features[1].customizedValueEn}`
+        + ` ${editProductData.features[2].featureName}`
+        + ` ${editProductData.features[2].preDefinedValue}`);
+    });
+
+    it('should go back to BO', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'goBackToBOAfterEdit', baseContext);
+
+      page = await foHummingbirdProductPage.closePage(browserContext, page, 0);
+
+      const pageTitle = await boProductsCreatePage.getPageTitle(page);
+      expect(pageTitle).to.contains(boProductsCreatePage.pageTitle);
+    });
+
     it('should check the Features link', async function () {
       await testContext.addContextItem(this, 'testIdentifier', 'checkFeatureLink', baseContext);
 
