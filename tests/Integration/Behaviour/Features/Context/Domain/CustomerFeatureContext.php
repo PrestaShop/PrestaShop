@@ -18,6 +18,7 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Command\EditCustomerCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Command\SendCustomerWelcomeEmailCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Command\SetPrivateNoteAboutCustomerCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Command\SetRequiredFieldsForCustomerCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Command\TransformGuestToCustomerCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerWelcomeEmailConstraintException;
@@ -29,6 +30,7 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId;
 use PrestaShop\PrestaShop\Core\Group\Provider\DefaultGroupsProviderInterface;
 use PrestaShop\PrestaShop\Core\Security\OpenSsl\OpenSSL;
 use PrestaShop\PrestaShop\Core\Security\PasswordGenerator;
+use PrestaShop\PrestaShop\Core\Security\ResetPasswordTokenManager;
 use RuntimeException;
 use Tests\Integration\Behaviour\Features\Context\CommonFeatureContext;
 use Tests\Integration\Behaviour\Features\Context\SharedStorage;
@@ -228,12 +230,22 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @When I transform guest :customerReference into a customer
+     */
+    public function transformGuestIntoCustomer(string $customerReference): void
+    {
+        $this->getMailDevClient()->deleteAllEmails();
+
+        $this->getCommandBus()->handle(new TransformGuestToCustomerCommand($this->referenceToId($customerReference)));
+    }
+
+    /**
      * @Given customer :customerReference has the valid reset password token :token
      */
     public function setResetPasswordToken(string $customerReference, string $token): void
     {
         $customer = new Customer($this->referenceToId($customerReference));
-        $customer->reset_password_token = $token;
+        $customer->reset_password_token = (new ResetPasswordTokenManager())->hash($token);
         $customer->reset_password_validity = date('Y-m-d H:i:s', strtotime('+1 hour'));
 
         Assert::assertTrue($customer->update());
@@ -256,17 +268,18 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
     {
         $customer = new Customer($this->referenceToId($customerReference));
 
-        Assert::assertMatchesRegularExpression('/^[0-9a-f]{40}$/', (string) $customer->getValidResetPasswordToken());
+        Assert::assertTrue($customer->hasRecentResetPasswordToken());
+        Assert::assertMatchesRegularExpression('/^[0-9a-f]{64}$/', (string) $customer->reset_password_token);
     }
 
     /**
-     * @Then customer :customerReference should have the valid reset password token :token
+     * @Then the reset password token :token of customer :customerReference should be :validity
      */
-    public function assertCustomerResetPasswordToken(string $customerReference, string $token): void
+    public function assertResetPasswordTokenValidity(string $token, string $customerReference, string $validity): void
     {
         $customer = new Customer($this->referenceToId($customerReference));
 
-        Assert::assertSame($token, $customer->getValidResetPasswordToken());
+        Assert::assertSame('valid' === $validity, $customer->isValidResetPasswordToken($token));
     }
 
     /**
@@ -274,12 +287,25 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
      */
     public function assertPasswordSetupEmailReceived(string $customerReference): void
     {
+        $this->assertEmailWithResetPasswordLinkReceived($customerReference, 'Set up your password');
+    }
+
+    /**
+     * @Then customer :customerReference should receive the guest conversion email with their reset password token
+     */
+    public function assertGuestConversionEmailReceived(string $customerReference): void
+    {
+        $this->assertEmailWithResetPasswordLinkReceived($customerReference, 'Your guest account has been transformed into a customer account');
+    }
+
+    private function assertEmailWithResetPasswordLinkReceived(string $customerReference, string $subject): void
+    {
         $customer = new Customer($this->referenceToId($customerReference));
 
         $emails = $this->getMailDevClient()->waitForEmails(1);
         Assert::assertCount(1, $emails);
         $email = $emails[0];
-        Assert::assertStringContainsString('Set up your password', $email['subject']);
+        Assert::assertStringContainsString($subject, $email['subject']);
         Assert::assertSame($customer->email, $email['to'][0]['address']);
 
         if (!preg_match('#https?://\S+reset_token=\S+#', $email['text'], $matches)) {
@@ -291,7 +317,7 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
         parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
         Assert::assertSame($customer->secure_key, $query['token'] ?? null);
         Assert::assertSame((string) $customer->id, $query['id_customer'] ?? null);
-        Assert::assertSame($customer->getValidResetPasswordToken(), $query['reset_token'] ?? null);
+        Assert::assertTrue($customer->isValidResetPasswordToken($query['reset_token'] ?? ''));
     }
 
     /**

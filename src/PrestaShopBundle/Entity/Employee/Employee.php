@@ -88,7 +88,7 @@ class Employee implements UserInterface, PasswordAuthenticatedUserInterface, Equ
     private DateTime $passwordLastGeneration;
 
     /**
-     * @ORM\Column(name="reset_password_token", type="string", length=40, nullable=true)
+     * @ORM\Column(name="reset_password_token", type="string", length=64, nullable=true)
      */
     private ?string $resetPasswordToken;
 

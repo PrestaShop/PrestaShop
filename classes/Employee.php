@@ -7,6 +7,7 @@ use PrestaShop\PrestaShop\Adapter\CoreException;
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
 use PrestaShop\PrestaShop\Adapter\SymfonyContainer;
 use PrestaShop\PrestaShop\Core\Crypto\Hashing;
+use PrestaShop\PrestaShop\Core\Security\ResetPasswordTokenManager;
 
 /**
  * Class EmployeeCore.
@@ -114,7 +115,7 @@ class EmployeeCore extends ObjectModel
             'id_last_order' => ['type' => self::TYPE_INT, 'validate' => 'isUnsignedInt'],
             'id_last_customer_message' => ['type' => self::TYPE_INT, 'validate' => 'isUnsignedInt'],
             'id_last_customer' => ['type' => self::TYPE_INT, 'validate' => 'isUnsignedInt'],
-            'reset_password_token' => ['type' => self::TYPE_STRING, 'validate' => 'isSha1', 'size' => 40, 'copy_post' => false],
+            'reset_password_token' => ['type' => self::TYPE_STRING, 'validate' => 'isResetPasswordTokenHash', 'size' => 64, 'copy_post' => false],
             'reset_password_validity' => ['type' => self::TYPE_DATE, 'validate' => 'isDateOrNull', 'copy_post' => false],
             'has_enabled_gravatar' => ['type' => self::TYPE_BOOL, 'validate' => 'isBool'],
         ],
@@ -130,6 +131,7 @@ class EmployeeCore extends ObjectModel
             'stats_compare_to' => ['setter' => false],
             'passwd' => ['setter' => 'setWsPasswd'],
         ],
+        'hidden_fields' => ['reset_password_token', 'reset_password_validity'],
     ];
 
     protected $associated_shops = [];
@@ -641,13 +643,29 @@ class EmployeeCore extends ObjectModel
     }
 
     /**
-     * Fill Reset password unique token with random sha1 and its validity date. For forgot password feature.
+     * Generates a reset password token with its validity date. For forgot password feature.
+     * Only its hash is kept in reset_password_token: the returned token is the one to send, it cannot be read back.
+     *
+     * @return string
      */
     public function stampResetPasswordToken()
     {
-        $this->reset_password_token = bin2hex(random_bytes(20));
+        $tokenManager = new ResetPasswordTokenManager();
+        $token = $tokenManager->generateToken();
+        $this->reset_password_token = $tokenManager->hash($token);
         $validity = (int) Configuration::get('PS_PASSWD_RESET_VALIDITY') ?: 1440;
         $this->reset_password_validity = date('Y-m-d H:i:s', strtotime('+' . $validity . ' minutes'));
+
+        return $token;
+    }
+
+    /**
+     * Checks a token received from a reset link against the stored hash and its validity date.
+     */
+    public function isValidResetPasswordToken(string $token): bool
+    {
+        return $this->hasRecentResetPasswordToken()
+            && (new ResetPasswordTokenManager())->matches($token, $this->reset_password_token);
     }
 
     /**
@@ -668,10 +686,17 @@ class EmployeeCore extends ObjectModel
     }
 
     /**
-     * Returns the valid reset password token if it validity date is > now().
+     * Returns the hash of the reset password token if its validity date is > now().
+     *
+     * @deprecated since 9.3.0, the stored value is a hash and cannot be used in a reset link: use isValidResetPasswordToken()
      */
     public function getValidResetPasswordToken()
     {
+        @trigger_error(
+            sprintf('%s is deprecated since 9.3.0, use isValidResetPasswordToken() instead.', __METHOD__),
+            E_USER_DEPRECATED
+        );
+
         if (!$this->reset_password_token) {
             return false;
         }

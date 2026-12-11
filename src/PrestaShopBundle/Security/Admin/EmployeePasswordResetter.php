@@ -14,6 +14,7 @@ use Mail;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Crypto\Hashing;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeNotFoundException;
+use PrestaShop\PrestaShop\Core\Security\ResetPasswordTokenManager;
 use PrestaShopBundle\Entity\Employee\Employee;
 use PrestaShopBundle\Entity\Repository\EmployeeRepository;
 use PrestaShopBundle\Routing\AdminUrlGenerator;
@@ -31,6 +32,7 @@ class EmployeePasswordResetter
         private readonly AdminUrlGenerator $adminUrlGenerator,
         private readonly Hashing $hashing,
         private readonly string $cookieKey,
+        private readonly ResetPasswordTokenManager $resetPasswordTokenManager,
     ) {
     }
 
@@ -53,23 +55,23 @@ class EmployeePasswordResetter
         }
 
         $this->checkLastPasswordGeneration($employee);
-        $this->updateEmployeeResetData($employee);
-
-        $this->doSendResetEmail($employee);
+        $this->doSendResetEmail($employee, $this->updateEmployeeResetData($employee));
     }
 
     public function getEmployeeByValidResetPasswordToken(string $resetPasswordToken): ?Employee
     {
         try {
             /** @var Employee|null $employee */
-            $employee = $this->employeeRepository->findOneBy(['resetPasswordToken' => $resetPasswordToken]);
+            $employee = $this->employeeRepository->findOneBy([
+                'resetPasswordToken' => $this->resetPasswordTokenManager->hash($resetPasswordToken),
+            ]);
         } catch (UnexpectedResultException) {
             return null;
         }
 
         if (!empty($employee)
             && $employee->hasValidResetPasswordToken()
-            && hash_equals((string) $employee->getResetPasswordToken(), (string) $resetPasswordToken)) {
+            && $this->resetPasswordTokenManager->matches($resetPasswordToken, $employee->getResetPasswordToken())) {
             return $employee;
         }
 
@@ -115,9 +117,9 @@ class EmployeePasswordResetter
         }
     }
 
-    private function doSendResetEmail(Employee $employee): void
+    private function doSendResetEmail(Employee $employee, string $resetPasswordToken): void
     {
-        $resetUrl = $this->adminUrlGenerator->generateAdminUrl('/reset-password/' . $employee->getResetPasswordToken());
+        $resetUrl = $this->adminUrlGenerator->generateAdminUrl('/reset-password/' . $resetPasswordToken);
 
         $params = [
             '{email}' => $employee->getEmail(),
@@ -144,13 +146,19 @@ class EmployeePasswordResetter
         }
     }
 
-    private function updateEmployeeResetData(Employee $employee): void
+    /**
+     * @return string the token to send: only its hash is stored
+     */
+    private function updateEmployeeResetData(Employee $employee): string
     {
+        $resetPasswordToken = $this->resetPasswordTokenManager->generateToken();
         $validityDuration = (int) ($this->configuration->get('PS_PASSWD_RESET_VALIDITY') ?: 1440);
         $employee
-            ->setResetPasswordToken(bin2hex(random_bytes(20)))
+            ->setResetPasswordToken($this->resetPasswordTokenManager->hash($resetPasswordToken))
             ->setResetPasswordValidity((new DateTime())->add(DateInterval::createFromDateString($validityDuration . 'min')))
         ;
         $this->entityManager->flush();
+
+        return $resetPasswordToken;
     }
 }

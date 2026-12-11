@@ -217,6 +217,28 @@ class ValidateCoreTest extends TestCase
         ];
     }
 
+    /**
+     * @dataProvider isResetPasswordTokenHashDataProvider
+     */
+    public function testIsResetPasswordTokenHash(bool $expected, mixed $input): void
+    {
+        $this->assertSame($expected, Validate::isResetPasswordTokenHash($input));
+    }
+
+    public function isResetPasswordTokenHashDataProvider(): array
+    {
+        return [
+            'sha256 hash' => [true, hash('sha256', 'SomeRandomString')],
+            'token stored before hashing' => [true, sha1('SomeRandomString')],
+            'empty' => [false, ''],
+            'md5' => [false, md5('SomeRandomString')],
+            'too short' => [false, substr(hash('sha256', 'SomeRandomString'), 0, 63)],
+            'too long' => [false, hash('sha256', 'SomeRandomString') . 'a'],
+            'not hexadecimal' => [false, str_repeat('z', 64)],
+            'false' => [false, false],
+        ];
+    }
+
     public function isNameDataProvider()
     {
         return [
