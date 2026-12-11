@@ -14,7 +14,7 @@ class OrderCore extends ObjectModel
     public const ROUND_LINE = 2;
     public const ROUND_TOTAL = 3;
 
-    private const MAX_ORDER_REFERENCE_ATTEMPTS = 100;
+    private const MAX_ORDER_REFERENCE_ATTEMPTS = 10000;
 
     /** @var int Delivery address id */
     public $id_address_delivery;
