@@ -76,7 +76,7 @@ class CategoryCore extends ObjectModel
     /** @var string Object last modification date */
     public $date_upd;
 
-    /** @var bool is Category Root */
+    /** @var bool Whether this category is a shop root (normally ID 2 for the default shop's Home category) */
     public $is_root_category;
 
     /** @var int */
@@ -2446,8 +2446,8 @@ class CategoryCore extends ObjectModel
     }
 
     /**
-     * Indicates whether a category is ROOT for the shop.
-     * The root category is the one with no parent. It's a virtual category.
+     * Indicates whether this category is the virtual root of the entire category tree.
+     * It has id_parent = 0 and usually has ID 1. It cannot be edited or deleted in the back office.
      *
      * @return bool
      */

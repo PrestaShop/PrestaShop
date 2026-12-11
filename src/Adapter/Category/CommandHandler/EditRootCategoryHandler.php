@@ -41,6 +41,7 @@ final class EditRootCategoryHandler extends AbstractEditCategoryHandler implemen
             throw new CategoryNotFoundException($command->getCategoryId(), sprintf('Category with id "%s" cannot be found.', $command->getCategoryId()->getValue()));
         }
 
+        // This command edits a shop's Home category. The virtual root above all shops (normally ID 1) cannot be edited.
         if ($category->isRootCategory()) {
             throw new CannotEditRootCategoryException();
         }

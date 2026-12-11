@@ -77,9 +77,9 @@ class CategoryControllerCore extends ProductListingFrontController
          */
         parent::init();
 
-        // Otherwise immediately show 404
+        // Show a 404 for a missing category or the virtual root of the entire catalog (normally ID 1).
         // Watch out - the controller goes on, always validate $this->category.
-        if (!Validate::isLoadedObject($this->category)) {
+        if (!Validate::isLoadedObject($this->category) || $this->category->isRootCategory()) {
             Hook::exec('actionNotFound');
             header('HTTP/1.1 404 Not Found');
             header('Status: 404 Not Found');
@@ -301,7 +301,10 @@ class CategoryControllerCore extends ProductListingFrontController
 
         foreach ($this->category->getAllParents() as $category) {
             /** @var Category $category */
-            if ($category->id_parent != 0 && !$category->is_root_category && $category->active) {
+            // Watch out: despite their similar names, these checks exclude two different categories from the breadcrumb.
+            // isRootCategory() checks for the virtual root of the entire catalog (id_parent = 0, usually ID 1).
+            // The is_root_category flag marks a shop's Home category (usually ID 2 for the default shop).
+            if (!$category->isRootCategory() && !$category->is_root_category && $category->active) {
                 $breadcrumb['links'][] = [
                     'title' => $category->name,
                     'url' => $this->context->link->getCategoryLink($category),
@@ -309,7 +312,9 @@ class CategoryControllerCore extends ProductListingFrontController
             }
         }
 
-        if ($this->category->id_parent != 0 && !$this->category->is_root_category && $this->category->active) {
+        // Both root checks also apply to the current category: isRootCategory() excludes the virtual catalog root,
+        // and is_root_category excludes a shop's Home category. Only active categories appear in the breadcrumb.
+        if (!$this->category->isRootCategory() && !$this->category->is_root_category && $this->category->active) {
             $breadcrumb['links'][] = [
                 'title' => $this->category->name,
                 'url' => $this->context->link->getCategoryLink($this->category),
