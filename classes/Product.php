@@ -5491,7 +5491,7 @@ class ProductCore extends ObjectModel
         // Tax
         $usetax = Configuration::get('PS_TAX');
 
-        $cache_key = $row['id_product'] . '-' . $id_product_attribute . '-' . $id_lang . '-' . (int) $usetax;
+        $cache_key = $row['id_product'] . '-' . $id_product_attribute . '-' . $id_lang . '-' . (int) $usetax . '-' . (int) $context->shop->id;
         if (isset($row['id_product_pack'])) {
             $cache_key .= '-pack' . $row['id_product_pack'];
         }
@@ -5539,6 +5539,8 @@ class ProductCore extends ObjectModel
             $priceTaxExcluded = $finalPriceFloat;
             $priceTaxIncluded = $finalPriceFloat;
         } else {
+            // Prices are computed in the given context's shop, e.g. a cart product's own shop
+            $specificPriceOutput = null;
             // We save value in $priceTaxExcluded and $priceTaxIncluded before they may be rounded
             $row['price_tax_exc'] = $priceTaxExcluded = Product::getPriceStatic(
                 (int) $row['id_product'],
@@ -5548,7 +5550,15 @@ class ProductCore extends ObjectModel
                 null,
                 false,
                 true,
-                $quantityToUseForPriceCalculations
+                $quantityToUseForPriceCalculations,
+                false,
+                null,
+                null,
+                null,
+                $specificPriceOutput,
+                true,
+                true,
+                $context
             );
 
             if (self::$_taxCalculationMethod == PS_TAX_EXC) {
@@ -5561,7 +5571,15 @@ class ProductCore extends ObjectModel
                     null,
                     false,
                     true,
-                    $quantityToUseForPriceCalculations
+                    $quantityToUseForPriceCalculations,
+                    false,
+                    null,
+                    null,
+                    null,
+                    $specificPriceOutput,
+                    true,
+                    true,
+                    $context
                 );
                 $row['price_without_reduction'] = $row['price_without_reduction_without_tax'] = Product::getPriceStatic(
                     (int) $row['id_product'],
@@ -5571,7 +5589,15 @@ class ProductCore extends ObjectModel
                     null,
                     false,
                     false,
-                    $quantityToUseForPriceCalculations
+                    $quantityToUseForPriceCalculations,
+                    false,
+                    null,
+                    null,
+                    null,
+                    $specificPriceOutput,
+                    true,
+                    true,
+                    $context
                 );
             } else {
                 $priceTaxIncluded = Product::getPriceStatic(
@@ -5582,7 +5608,15 @@ class ProductCore extends ObjectModel
                     null,
                     false,
                     true,
-                    $quantityToUseForPriceCalculations
+                    $quantityToUseForPriceCalculations,
+                    false,
+                    null,
+                    null,
+                    null,
+                    $specificPriceOutput,
+                    true,
+                    true,
+                    $context
                 );
                 $row['price'] = Tools::ps_round($priceTaxIncluded, Context::getContext()->getComputingPrecision());
                 $row['price_without_reduction'] = Product::getPriceStatic(
@@ -5593,7 +5627,15 @@ class ProductCore extends ObjectModel
                     null,
                     false,
                     false,
-                    $quantityToUseForPriceCalculations
+                    $quantityToUseForPriceCalculations,
+                    false,
+                    null,
+                    null,
+                    null,
+                    $specificPriceOutput,
+                    true,
+                    true,
+                    $context
                 );
                 $row['price_without_reduction_without_tax'] = Product::getPriceStatic(
                     (int) $row['id_product'],
@@ -5603,7 +5645,15 @@ class ProductCore extends ObjectModel
                     null,
                     false,
                     false,
-                    $quantityToUseForPriceCalculations
+                    $quantityToUseForPriceCalculations,
+                    false,
+                    null,
+                    null,
+                    null,
+                    $specificPriceOutput,
+                    true,
+                    true,
+                    $context
                 );
             }
 
@@ -5620,7 +5670,10 @@ class ProductCore extends ObjectModel
                 null,
                 null,
                 null,
-                $specific_prices
+                $specific_prices,
+                true,
+                true,
+                $context
             );
 
             $row['reduction_without_tax'] = Product::getPriceStatic(
@@ -5636,7 +5689,10 @@ class ProductCore extends ObjectModel
                 null,
                 null,
                 null,
-                $specific_prices
+                $specific_prices,
+                true,
+                true,
+                $context
             );
 
             $row['specific_prices'] = $specific_prices;
