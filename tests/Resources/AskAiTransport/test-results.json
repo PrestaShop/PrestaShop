@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-06",
+  "harness_sha256": "88f43e86834e70ca20502549c9e3f3e9c0c608a580e0f2d496697f4f60a3264e",
+  "live_network_requests": 0,
+  "production_access": false,
+  "results": [
+    {
+      "success": true,
+      "php": "8.2.30",
+      "assertions": 77,
+      "live_network_requests": 0,
+      "shop_bootstrap": false,
+      "business_tool_calls": 0,
+      "official_source_verified": true,
+      "all_other_methods_unchanged": true,
+      "real_bundled_transport_and_mcp_client": true
+    },
+    {
+      "success": true,
+      "php": "8.3.30",
+      "assertions": 77,
+      "live_network_requests": 0,
+      "shop_bootstrap": false,
+      "business_tool_calls": 0,
+      "official_source_verified": true,
+      "all_other_methods_unchanged": true,
+      "real_bundled_transport_and_mcp_client": true
+    },
+    {
+      "success": true,
+      "php": "8.4.24",
+      "assertions": 77,
+      "live_network_requests": 0,
+      "shop_bootstrap": false,
+      "business_tool_calls": 0,
+      "official_source_verified": true,
+      "all_other_methods_unchanged": true,
+      "real_bundled_transport_and_mcp_client": true
+    },
+    {
+      "success": true,
+      "php": "8.5.7",
+      "assertions": 77,
+      "live_network_requests": 0,
+      "shop_bootstrap": false,
+      "business_tool_calls": 0,
+      "official_source_verified": true,
+      "all_other_methods_unchanged": true,
+      "real_bundled_transport_and_mcp_client": true
+    }
+  ]
+}
