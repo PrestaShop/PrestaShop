@@ -10,7 +10,9 @@ namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Configure\ShopPara
 
 use Configuration;
 use Db;
+use Module;
 use PrestaShop\Decimal\DecimalNumber;
+use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
@@ -40,6 +42,7 @@ class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
     private const SAVE_BUTTON = 'form-default-groups-options-save-button';
 
     private static int $firstShopOnlyGroupId;
+    private static int $moduleGroupId;
     private static int $secondShopId;
     private static int $wholesaleGroupId;
 
@@ -61,6 +64,7 @@ class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
         $commandBus = self::bootKernel()->getContainer()->get('prestashop.core.command_bus');
         self::$wholesaleGroupId = self::addGroup($commandBus, 'Wholesale', [self::DEFAULT_SHOP_ID, self::$secondShopId]);
         self::$firstShopOnlyGroupId = self::addGroup($commandBus, 'First shop only', [self::DEFAULT_SHOP_ID]);
+        self::$moduleGroupId = self::addGroup($commandBus, 'Module group', [self::DEFAULT_SHOP_ID]);
         self::ensureKernelShutdown();
     }
 
@@ -124,6 +128,31 @@ class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
         } finally {
             Db::getInstance()->delete('configuration', sprintf('name = "PS_CUSTOMER_GROUP" AND id_shop = %d', self::$secondShopId));
             Configuration::resetStaticCache();
+        }
+    }
+
+    public function testModuleSwitchedOffAlsoAppliesToTheShopAddedFromAllShops(): void
+    {
+        $this->client->disableReboot();
+        $this->loginUser($this->client, ShopConstraint::allShops());
+        $editUrl = $this->client->getContainer()->get('router')->generate('admin_customer_groups_edit', ['groupId' => self::$moduleGroupId]);
+        $crawler = $this->client->request('GET', $editUrl);
+        $this->assertResponseIsSuccessful();
+        $bankwireId = (int) Module::getModuleIdByName('bankwire');
+
+        $data = $crawler->selectButton('save-button')->form()->getPhpValues();
+        $this->assertContains((string) $bankwireId, $data['customer_group']['authorized_modules']);
+        $data['customer_group']['authorized_modules'] = array_values(array_diff($data['customer_group']['authorized_modules'], [(string) $bankwireId]));
+        $data['customer_group']['shop_association'] = [(string) self::DEFAULT_SHOP_ID, (string) self::$secondShopId];
+        $this->client->request('POST', $editUrl, $data);
+        $this->assertResponseRedirects();
+
+        /** @var GroupRepository $groupRepository */
+        $groupRepository = $this->client->getContainer()->get(GroupRepository::class);
+        foreach ([self::DEFAULT_SHOP_ID, self::$secondShopId] as $shopId) {
+            $moduleIds = $groupRepository->getAuthorizedModuleIds(self::$moduleGroupId, [$shopId]);
+            $this->assertNotEmpty($moduleIds);
+            $this->assertNotContains($bankwireId, $moduleIds, sprintf('bankwire is still authorized on shop %d', $shopId));
         }
     }
 

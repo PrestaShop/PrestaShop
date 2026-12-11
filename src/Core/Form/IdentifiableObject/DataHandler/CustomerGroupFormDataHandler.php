@@ -15,13 +15,17 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCom
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\SetCustomerGroupAuthorizedModulesCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\SetCustomerGroupCategoryReductionsCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetCustomerGroupForEditing;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\CustomerGroupType;
 
 final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
 {
     public function __construct(
         private readonly CommandBusInterface $commandBus,
+        private readonly CommandBusInterface $queryBus,
         private readonly ShopContext $shopContext,
     ) {
     }
@@ -45,11 +49,20 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
     public function update($id, array $data): void
     {
         // Every command is built first, so a value its constructor refuses stops the save before any command is dispatched
-        $modulesCommand = isset($data['authorized_modules']) ? new SetCustomerGroupAuthorizedModulesCommand(
+        $moduleIds = isset($data['authorized_modules']) ? array_map('intval', $data['authorized_modules']) : null;
+        $modulesCommand = null !== $moduleIds ? new SetCustomerGroupAuthorizedModulesCommand(
             (int) $id,
-            array_map('intval', $data['authorized_modules']),
+            $moduleIds,
             $this->shopContext->getShopConstraint()
         ) : null;
+        $newShopIds = isset($data['shop_association']) ? array_map('intval', $data['shop_association']) : null;
+        // The switches also apply to the shops added within the context, which have every installed module once edited
+        $addedShopModulesCommands = [];
+        if (null !== $moduleIds && null !== $newShopIds) {
+            foreach ($this->getAddedContextShopIds($this->getShopIds((int) $id), $newShopIds) as $shopId) {
+                $addedShopModulesCommands[] = new SetCustomerGroupAuthorizedModulesCommand((int) $id, $moduleIds, ShopConstraint::shop($shopId));
+            }
+        }
 
         $editCommand = (new EditCustomerGroupCommand((int) $id))
             ->setLocalizedNames($data['name'])
@@ -57,8 +70,8 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
             ->setDisplayPriceTaxExcluded(CustomerGroupType::PRICE_DISPLAY_TAX_EXCLUDED === (int) $data['price_display_method'])
             ->setShowPrice((bool) $data['show_prices'])
         ;
-        if (isset($data['shop_association'])) {
-            $editCommand->setShopIds(array_map('intval', $data['shop_association']));
+        if (null !== $newShopIds) {
+            $editCommand->setShopIds($newShopIds);
         }
 
         $reductionsCommand = isset($data['category_reductions']) ? new SetCustomerGroupCategoryReductionsCommand(
@@ -82,5 +95,36 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
             $this->commandBus->handle($modulesCommand);
         }
         $this->commandBus->handle($editCommand);
+        foreach ($addedShopModulesCommands as $addedShopModulesCommand) {
+            $this->commandBus->handle($addedShopModulesCommand);
+        }
+    }
+
+    /**
+     * @return int[]
+     */
+    private function getShopIds(int $customerGroupId): array
+    {
+        /** @var EditableCustomerGroup $customerGroup */
+        $customerGroup = $this->queryBus->handle(new GetCustomerGroupForEditing($customerGroupId));
+
+        return array_map('intval', $customerGroup->getShopIds());
+    }
+
+    /**
+     * @param int[] $previousShopIds
+     * @param int[] $newShopIds
+     *
+     * @return int[]
+     */
+    private function getAddedContextShopIds(array $previousShopIds, array $newShopIds): array
+    {
+        $contextShopIds = $this->shopContext->getAssociatedShopIds();
+        // The form computes the switches from the shops of the context the group had, without any they mean nothing
+        if (empty(array_intersect($previousShopIds, $contextShopIds))) {
+            return [];
+        }
+
+        return array_values(array_intersect(array_diff($newShopIds, $previousShopIds), $contextShopIds));
     }
 }
