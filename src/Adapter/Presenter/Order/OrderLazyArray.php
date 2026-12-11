@@ -10,7 +10,6 @@ namespace PrestaShop\PrestaShop\Adapter\Presenter\Order;
 use Address;
 use AddressFormat;
 use Carrier;
-use Cart;
 use Configuration;
 use Context;
 use Currency;
@@ -21,6 +20,7 @@ use OrderDetail;
 use OrderReturn;
 use PrestaShop\PrestaShop\Adapter\Carrier\TrackingUrlFormatter;
 use PrestaShop\PrestaShop\Adapter\ContainerFinder;
+use PrestaShop\PrestaShop\Adapter\Image\ImageRetriever;
 use PrestaShop\PrestaShop\Adapter\Presenter\AbstractLazyArray;
 use PrestaShop\PrestaShop\Adapter\Presenter\Cart\CartPresenter;
 use PrestaShop\PrestaShop\Adapter\Presenter\LazyArrayAttribute;
@@ -32,10 +32,12 @@ use PrestaShopBundle\Entity\Repository\ShipmentRepository;
 use PrestaShopBundle\Entity\ShipmentProduct;
 use PrestaShopBundle\Translation\TranslatorComponent;
 use PrestaShopException;
+use Product;
 use ProductDownload;
 use ReflectionException;
 use TaxConfiguration;
 use Tools;
+use Validate;
 
 class OrderLazyArray extends AbstractLazyArray
 {
@@ -169,12 +171,12 @@ class OrderLazyArray extends AbstractLazyArray
     public function getProducts()
     {
         $order = $this->order;
-        $cart = new Cart($order->id_cart);
 
         $orderProducts = $order->getProducts();
-        $cartProducts = $this->cartPresenter->present($cart);
         $orderPaid = $order->getCurrentOrderState() && $order->getCurrentOrderState()->paid;
 
+        $context = Context::getContext();
+        $imageRetriever = new ImageRetriever($context->link);
         $includeTaxes = $this->includeTaxes();
         foreach ($orderProducts as &$orderProduct) {
             // Use data from OrderDetail in case that the Product has been deleted
@@ -182,6 +184,39 @@ class OrderLazyArray extends AbstractLazyArray
             $orderProduct['quantity'] = $orderProduct['product_quantity'];
             $orderProduct['id_product'] = $orderProduct['product_id'];
             $orderProduct['id_product_attribute'] = $orderProduct['product_attribute_id'];
+
+            // The order detail keeps the purchased product ID even after the product is deleted.
+            $orderProduct['attributes'] = [];
+            $orderProduct['default_image'] = false;
+            $orderProduct['cover'] = false;
+            $orderProduct['unit_price_full'] = '';
+            $product = new Product((int) $orderProduct['product_id'], false, (int) $order->id_lang, (int) $order->id_shop);
+            if (Validate::isLoadedObject($product) && $product->isAssociatedToShop((int) $order->id_shop)) {
+                // Load the attributes and price impacts of the purchased combination.
+                $attributes = [];
+                if ($orderProduct['product_attribute_id']) {
+                    $attributes = $product->getAttributesGroups((int) $order->id_lang, (int) $orderProduct['product_attribute_id']);
+                }
+                $orderProduct['attributes'] = array_column($attributes, 'attribute_name', 'public_group_name');
+
+                // Use the product cover and the first image assigned to the purchased combination.
+                $images = $imageRetriever->getAllProductImages($orderProduct, $context->language);
+                foreach ($images as $image) {
+                    if ($image['cover']) {
+                        $orderProduct['cover'] = $image;
+                    }
+                    if (!$orderProduct['default_image'] && in_array($orderProduct['product_attribute_id'], $image['associatedVariants'])) {
+                        $orderProduct['default_image'] = $image;
+                    }
+                }
+
+                // Fall back to the first product image when the combination has no image of its own.
+                $orderProduct['default_image'] = $orderProduct['default_image'] ?: reset($images);
+                $orderProduct['cover'] = $orderProduct['cover'] ?: $orderProduct['default_image'];
+
+                // Format the price paid per measurement unit using the available catalog ratio.
+                $orderProduct['unit_price_full'] = $this->getFormattedUnitPrice($orderProduct, $attributes[0] ?? null, $includeTaxes, Currency::getCurrencyInstance((int) $order->id_currency));
+            }
 
             $productPrice = $includeTaxes ? 'product_price_wt' : 'product_price';
             $totalPrice = $includeTaxes ? 'total_wt' : 'total_price';
@@ -205,28 +240,36 @@ class OrderLazyArray extends AbstractLazyArray
                         . '&secure_key=' . $order->secure_key;
                 }
             }
-
-            foreach ($cartProducts['products'] as $cartProduct) {
-                if (($cartProduct['id_product'] === $orderProduct['id_product'])
-                    && ($cartProduct['id_product_attribute'] === $orderProduct['id_product_attribute'])
-                ) {
-                    if (isset($cartProduct['attributes'])) {
-                        $orderProduct['attributes'] = $cartProduct['attributes'];
-                    } else {
-                        $orderProduct['attributes'] = [];
-                    }
-                    $orderProduct['cover'] = $cartProduct['cover'];
-                    $orderProduct['default_image'] = $cartProduct['default_image'];
-                    $orderProduct['unit_price_full'] = $cartProduct['unit_price_full'];
-                    break;
-                }
-            }
         }
 
+        // Add returned quantities and the customization fields saved at checkout.
         OrderReturn::addReturnedQuantity($orderProducts, $order->id);
-        $orderProducts = $this->cartPresenter->addCustomizedData($orderProducts, $cart);
+        $orderProducts = $this->cartPresenter->addCustomizedDataByCartId($orderProducts, (int) $order->id_cart);
 
         return $this->addOrderOwnershipProofToCustomizationFileUrls($orderProducts);
+    }
+
+    /**
+     * Format the price paid per measurement unit using the product and combination's catalog ratio.
+     */
+    private function getFormattedUnitPrice(array $product, ?array $combination, bool $includeTaxes, Currency $currency): string
+    {
+        // The unit and the combination's price impacts are catalog data.
+        if (empty($product['unity']) || ($product['product_attribute_id'] && $combination === null)) {
+            return '';
+        }
+
+        // Calculate how many measurement units correspond to one purchased item.
+        $catalogPrice = (float) $product['price'] + (float) ($combination['price'] ?? 0);
+        $catalogUnitPrice = (float) $product['unit_price'] + (float) ($combination['unit_price_impact'] ?? 0);
+        if ($catalogPrice <= 0 || $catalogUnitPrice <= 0) {
+            return '';
+        }
+
+        // Apply the ratio to the tax-inclusive or tax-exclusive purchase price.
+        $paidPrice = $product[$includeTaxes ? 'unit_price_tax_incl' : 'unit_price_tax_excl'];
+
+        return $this->priceFormatter->format($paidPrice * $catalogUnitPrice / $catalogPrice, $currency) . ' ' . $product['unity'];
     }
 
     /**
