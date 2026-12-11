@@ -303,6 +303,7 @@ export default class FeatureValuesManager {
             const $featureRow = $(this.map.featureRowByFeatureId(featureId), this.$collectionRowsContainer);
             $featureRow.remove();
           }
+          this.syncFeatureValueChoices(Number(featureId));
           this.eventEmitter.emit(ProductEventMap.updateSubmitButtonState);
           this.$collectionContainer.toggleClass('d-none', this.$collectionRowsContainer.children().length === 0);
           this.notifyChange();
@@ -318,10 +319,17 @@ export default class FeatureValuesManager {
       const $featureValueRow = $editButton.closest(this.map.featureValueRow);
       const featureId = Number($featureValueRow.attr('feature-id'));
 
-      // Disabled while the row is being edited, so the selector is only built once
+      // Disabled while the row is being edited, so the selector is only built once; a disabled
+      // button gets no mouseleave, so its tooltip would stay over the selector
+      $editButton.pstooltip('hide');
       $editButton.prop('disabled', true);
       this.getFeatureValues(featureId).then(
-        (featureValuesData: FeatureValue[]) => this.renderFeatureValueEditor($featureValueRow, featureValuesData),
+        (featureValuesData: FeatureValue[]) => {
+          // The row may have been deleted while its values were loading
+          if ($.contains(document.documentElement, $featureValueRow[0])) {
+            this.renderFeatureValueEditor($featureValueRow, featureValuesData);
+          }
+        },
         () => $editButton.prop('disabled', false),
       );
     });
@@ -415,10 +423,10 @@ export default class FeatureValuesManager {
 
   /**
    * Turn the row into a custom one. A row that was custom before gets its value back; a predefined
-   * one is prefilled with the current value text in every language (only the displayed one is
-   * known here, and the default language is required) and its id is cleared, so that saving
-   * creates a new custom value instead of rewriting the shared predefined one, which other products
-   * use.
+   * one is prefilled with the current value text in the employee language, the one that text is in,
+   * and in the shop default language, which is required; the other languages are left empty rather
+   * than saved with a foreign text. Its id is cleared, so that saving creates a new custom value
+   * instead of rewriting the shared predefined one, which other products use.
    */
   private setCustomValue($featureValueRow: JQuery): void {
     if (this.isCustomRow($featureValueRow)) {
@@ -440,7 +448,9 @@ export default class FeatureValuesManager {
       $(this.map.featureValueIdInput, $featureValueRow).val('');
       $(this.map.featureValueNameInput, $featureValueRow).val('');
       $(this.map.featureValueNamePreview, $featureValueRow).text('');
-      $customValueInputs.val(predefinedValueName);
+      $customValueInputs.val('');
+      $customValuesContainer.find(`.js-locale-input.js-locale-${window.iso_user} input`).val(predefinedValueName);
+      $customValueInputs.filter(`[name$="[${window.default_language}]"]`).val(predefinedValueName);
     }
     $(this.map.isCustomInput, $featureValueRow).val(1);
     $customValuesContainer.removeClass('d-none').show();
