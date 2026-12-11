@@ -4,6 +4,7 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Core\Domain\Order\OrderReferenceFormat;
 use PrestaShopBundle\Entity\MutatorType;
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
@@ -12,6 +13,8 @@ class OrderCore extends ObjectModel
     public const ROUND_ITEM = 1;
     public const ROUND_LINE = 2;
     public const ROUND_TOTAL = 3;
+
+    private const MAX_ORDER_REFERENCE_ATTEMPTS = 100;
 
     /** @var int Delivery address id */
     public $id_address_delivery;
@@ -1768,20 +1771,37 @@ class OrderCore extends ObjectModel
     }
 
     /**
-     * Generate a unique reference for orders generated with the same cart id
+     * Generates a unique reference for an order. Asks modules first, then uses the built in generator.
      * This reference is the primary order identifier for public use.
      *
-     * Modules can return their own reference.
-     *
      * @return string
+     *
+     * @throws PrestaShopException when every generated reference is already in use
      */
     public static function generateReference()
     {
-        $reference = Hook::exec('actionGenerateDocumentReference', [
-            'type' => 'order',
-        ]);
+        $context = Context::getContext();
 
-        return !empty($reference) ? $reference : strtoupper(Tools::passwdGen(9, 'NO_NUMERIC'));
+        // Ask modules for a reference on each attempt so they can supply a new candidate after a collision.
+        for ($attempt = 0; $attempt < self::MAX_ORDER_REFERENCE_ATTEMPTS; ++$attempt) {
+            $reference = Hook::exec('actionGenerateDocumentReference', ['type' => 'order']);
+
+            // Generate a reference using the format and local date of the shop placing the order.
+            if (empty($reference)) {
+                $shop = $context->shop;
+                $format = Configuration::get('PS_ORDER_REFERENCE_FORMAT', null, $shop?->id_shop_group, $shop?->id, OrderReferenceFormat::DEFAULT_FORMAT);
+                $reference = OrderReferenceFormat::generate($format, new DateTimeImmutable());
+            }
+
+            // Accept the candidate if no existing order uses it.
+            if (!static::getByReference($reference)->count()) {
+                return $reference;
+            }
+        }
+
+        // Log the failed reference generation before stopping checkout.
+        PrestaShopLogger::addLog(sprintf('Unable to generate an unused order reference after %d attempts. Check the order reference format and any module providing references.', self::MAX_ORDER_REFERENCE_ATTEMPTS), 3);
+        throw new PrestaShopException($context->getTranslator()->trans('Unable to generate an order reference.', [], 'Shop.Notifications.Error'));
     }
 
     public function orderContainProduct($id_product)

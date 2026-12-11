@@ -27,6 +27,7 @@ class GeneralConfigurationTest extends AbstractConfigurationTestCase
         'allow_delayed_shipping' => true,
         'enable_tos' => true,
         'tos_cms_id' => 3,
+        'order_reference_format' => '1YYNNNNN',
         'enable_backorder_status' => true,
     ];
 
@@ -59,6 +60,7 @@ class GeneralConfigurationTest extends AbstractConfigurationTestCase
                     ['PS_SHIP_WHEN_AVAILABLE', false, $shopConstraint, true],
                     ['PS_CONDITIONS', false, $shopConstraint, true],
                     ['PS_CONDITIONS_CMS_ID', 0, $shopConstraint, 3],
+                    ['PS_ORDER_REFERENCE_FORMAT', 'LLLLLLLLL', $shopConstraint, '1YYNNNNN'],
                     ['PS_ENABLE_BACKORDER_STATUS', false, $shopConstraint, true],
                 ]
             );

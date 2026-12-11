@@ -362,13 +362,8 @@ abstract class PaymentModuleCore extends Module
         $order_list = [];
         $order_detail_list = [];
 
-        if ($order_reference === null) {
-            do {
-                $reference = Order::generateReference();
-            } while (Order::getByReference($reference)->count());
-        } else {
-            $reference = $order_reference;
-        }
+        // All orders created from this cart share one reference.
+        $reference = $order_reference ?? Order::generateReference();
 
         $this->currentOrderReference = $reference;
 
