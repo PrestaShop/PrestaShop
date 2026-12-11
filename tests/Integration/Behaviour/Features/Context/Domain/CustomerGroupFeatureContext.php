@@ -384,6 +384,14 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @Then I should get an error that the customer group name is invalid
+     */
+    public function assertLastErrorIsInvalidName(): void
+    {
+        $this->assertLastErrorIs(GroupConstraintException::class, GroupConstraintException::INVALID_NAME);
+    }
+
+    /**
      * @When I delete customer group :customerGroupReference
      *
      * @param string $customerGroupReference
