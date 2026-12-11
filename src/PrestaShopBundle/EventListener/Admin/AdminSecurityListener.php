@@ -10,6 +10,7 @@ use Doctrine\Common\Annotations\Reader;
 use PrestaShopBundle\Security\Annotation\AdminSecurity as AdminSecurityAnnotation;
 use PrestaShopBundle\Security\Attribute\AdminSecurity as AdminSecurityAttribute;
 use ReflectionException;
+use ReflectionMethod;
 use ReflectionObject;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\HttpFoundation\Request;
@@ -62,13 +63,27 @@ class AdminSecurityListener
         }
 
         // annotation management
-        $annotation = $this->annotationReader->getMethodAnnotation($reflectionMethod, AdminSecurityAnnotation::class);
+        $annotation = $this->getDeprecatedAnnotation($reflectionMethod);
 
         if ($annotation != null) {
             trigger_deprecation('prestashop/prestashop', '9.0', 'AdminSecurity annotation is deprecated, use attribute instead.');
 
             $this->isGranted($annotation, $event->getRequest());
         }
+    }
+
+    /**
+     * The annotation is deprecated: only call the reader when the docblock can hold one
+     * (an AdminSecurity annotation always comes with arguments).
+     */
+    private function getDeprecatedAnnotation(ReflectionMethod $reflectionMethod): ?AdminSecurityAnnotation
+    {
+        $docComment = $reflectionMethod->getDocComment();
+        if (false === $docComment || !preg_match('/@[\\\\\w]+\s*\(/', $docComment)) {
+            return null;
+        }
+
+        return $this->annotationReader->getMethodAnnotation($reflectionMethod, AdminSecurityAnnotation::class);
     }
 
     private function isGranted(AdminSecurityAttribute $adminSecurity, Request $request): void

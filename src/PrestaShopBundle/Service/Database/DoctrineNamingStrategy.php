@@ -24,7 +24,7 @@ class DoctrineNamingStrategy extends UnderscoreNamingStrategy
      * @param string $prefix
      */
     public function __construct(
-        private Reader $reader,
+        private ?Reader $reader,
         private string $prefix,
     ) {
         parent::__construct(CASE_LOWER, true);
@@ -59,7 +59,7 @@ class DoctrineNamingStrategy extends UnderscoreNamingStrategy
 
     /**
      * In case the join table doesn't match the default value (owner_ownee) we need to define a custom table
-     * but we still need to prepend the prefix so we rely on a custom options ps_table on the JoinTable annotation
+     * but we still need to prepend the prefix so we rely on a custom options ps_table on the JoinTable mapping
      * and we correctly prepend the prestashop prefix.
      *
      * @param string $sourceEntity
@@ -74,8 +74,20 @@ class DoctrineNamingStrategy extends UnderscoreNamingStrategy
             return null;
         }
 
-        $propertyAnnotations = $this->reader->getPropertyAnnotations($reflectionClass->getProperty($propertyName));
-        foreach ($propertyAnnotations as $propertyAnnotation) {
+        $property = $reflectionClass->getProperty($propertyName);
+        foreach ($property->getAttributes(JoinTable::class) as $attribute) {
+            $psTable = $attribute->newInstance()->options['ps_table'] ?? null;
+            if (!empty($psTable)) {
+                return $this->prefix . $psTable;
+            }
+        }
+
+        // Module entities can still be mapped with annotations
+        if (null === $this->reader) {
+            return null;
+        }
+
+        foreach ($this->reader->getPropertyAnnotations($property) as $propertyAnnotation) {
             if ($propertyAnnotation instanceof JoinTable && !empty($propertyAnnotation->options['ps_table'])) {
                 return $this->prefix . $propertyAnnotation->options['ps_table'];
             }

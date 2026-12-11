@@ -14,48 +14,36 @@ use PrestaShopBundle\Entity\Repository\B2bRoleRepository;
 
 /**
  * B2bRole.
- *
- * @ORM\Table(
- *     indexes={@ORM\Index(name="uniq_b2b_role", columns={"role"})}
- * )
- *
- * @ORM\Entity(repositoryClass=B2bRoleRepository::class)
  */
+#[ORM\Table]
+#[ORM\Index(name: 'uniq_b2b_role', columns: ['role'])]
+#[ORM\Entity(repositoryClass: B2bRoleRepository::class)]
 class B2bRole
 {
-    /**
-     * @ORM\Id
-     *
-     * @ORM\Column(name="id_role", type="integer", options={"unsigned"=true})
-     *
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Id]
+    #[ORM\Column(name: 'id_role', type: 'integer', options: ['unsigned' => true])]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private int $id;
 
-    /**
-     * @ORM\Column(name="role", type="string", length=64)
-     */
+    #[ORM\Column(name: 'role', type: 'string', length: 64)]
     private string $role;
 
     /**
-     * @ORM\OneToMany(targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntityCustomerB2b", mappedBy="b2bRole")
-     *
      * @var Collection<BusinessEntityCustomerB2b>
      */
+    #[ORM\OneToMany(targetEntity: BusinessEntityCustomerB2b::class, mappedBy: 'b2bRole')]
     private Collection $businessEntityCustomerB2bs;
 
     /**
-     * @ORM\OneToMany(targetEntity="PrestaShopBundle\Entity\B2B\B2bRoleAuthorizationRole", mappedBy="role")
-     *
      * @var Collection<B2bRoleAuthorizationRole>
      */
+    #[ORM\OneToMany(targetEntity: B2bRoleAuthorizationRole::class, mappedBy: 'role')]
     private Collection $b2bRoleAuthorizationRoles;
 
     /**
      * @var Collection<int, B2bRoleLang>
-     *
-     * @ORM\OneToMany(targetEntity=B2bRoleLang::class, mappedBy="role", cascade={"persist", "remove"}, orphanRemoval=true, indexBy="id_lang")
      */
+    #[ORM\OneToMany(targetEntity: B2bRoleLang::class, mappedBy: 'role', cascade: ['persist', 'remove'], orphanRemoval: true, indexBy: 'id_lang')]
     private Collection $translations;
 
     public function __construct()

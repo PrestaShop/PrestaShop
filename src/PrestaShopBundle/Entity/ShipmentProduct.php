@@ -8,37 +8,23 @@ namespace PrestaShopBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * @ORM\Table()
- *
- * @ORM\Entity()
- */
+#[ORM\Table]
+#[ORM\Entity]
 class ShipmentProduct
 {
-    /**
-     * @ORM\Id
-     *
-     * @ORM\Column(name="id_shipment_product", type="integer")
-     *
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Id]
+    #[ORM\Column(name: 'id_shipment_product', type: 'integer')]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private int $id;
 
-    /**
-     * @ORM\ManyToOne(targetEntity="PrestaShopBundle\Entity\Shipment", inversedBy="products")
-     *
-     * @ORM\JoinColumn(name="id_shipment", referencedColumnName="id_shipment", nullable=false, onDelete="CASCADE")
-     */
+    #[ORM\JoinColumn(name: 'id_shipment', referencedColumnName: 'id_shipment', nullable: false, onDelete: 'CASCADE')]
+    #[ORM\ManyToOne(targetEntity: Shipment::class, inversedBy: 'products')]
     private Shipment $shipment;
 
-    /**
-     * @ORM\Column(name="id_order_detail", type="integer")
-     */
+    #[ORM\Column(name: 'id_order_detail', type: 'integer')]
     private int $orderDetailId;
 
-    /**
-     * @ORM\Column(name="quantity", type="integer")
-     */
+    #[ORM\Column(name: 'quantity', type: 'integer')]
     private int $quantity;
 
     public function getId(): int
