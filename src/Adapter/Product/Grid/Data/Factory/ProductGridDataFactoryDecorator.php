@@ -22,6 +22,7 @@ use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductType;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 use PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\ValueObject\TaxRulesGroupId;
 use PrestaShop\PrestaShop\Core\Exception\InvalidArgumentException;
+use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\ProductGridTypeChoiceProvider;
 use PrestaShop\PrestaShop\Core\Grid\Data\Factory\GridDataFactoryInterface;
 use PrestaShop\PrestaShop\Core\Grid\Data\GridData;
 use PrestaShop\PrestaShop\Core\Grid\Record\RecordCollection;
@@ -119,6 +120,7 @@ class ProductGridDataFactoryDecorator implements GridDataFactoryInterface
         ShopRepository $shopRepository,
         ProductRepository $productRepository,
         private ProductPackRepository $productPackRepository,
+        private ProductGridTypeChoiceProvider $productTypeChoiceProvider,
     ) {
         $this->productGridDataFactory = $productGridDataFactory;
 
@@ -168,6 +170,7 @@ class ProductGridDataFactoryDecorator implements GridDataFactoryInterface
     private function applyModification(array $products, ShopSearchCriteriaInterface $searchCriteria): array
     {
         $currency = new Currency($this->defaultCurrencyId);
+        $productTypeLabels = array_flip($this->productTypeChoiceProvider->getChoices());
         foreach ($products as $i => $product) {
             if (empty($product['name'])) {
                 $products[$i]['name'] = $this->translator->trans('N/A', [], 'Admin.Global');
@@ -224,6 +227,8 @@ class ProductGridDataFactoryDecorator implements GridDataFactoryInterface
             );
 
             $productType = $products[$i]['product_type'] ?? null;
+            $products[$i]['product_type_label'] = $productTypeLabels[(string) $productType] ?? '';
+
             // For pack products we dynamically update the quantity in the column so that it reflects its quantity based on
             // its configuration and the quantity of its products. Since it's done in the decorator the dynamic quantity is not
             // consistent with sorting and filtering Including this complexity in the query builder would cost too much in performance

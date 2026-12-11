@@ -234,6 +234,10 @@ class ProductControllerTest extends FormGridControllerTestCase
                 'product[final_price_tax_excluded][min_field]' => self::TEST_RETAIL_PRICE_TAX_EXCLUDED,
                 'product[final_price_tax_excluded][max_field]' => self::TEST_RETAIL_PRICE_TAX_EXCLUDED,
             ],
+            [
+                'product[name]' => self::TEST_NAME,
+                'product[product_type]' => ProductType::TYPE_STANDARD,
+            ],
         ];
 
         foreach ($gridFilters as $testFilter) {
@@ -244,6 +248,18 @@ class ProductControllerTest extends FormGridControllerTestCase
             ));
             $this->assertCollectionContainsEntity($products, $productId);
         }
+
+        // The created product is a standard one, filtering on another type must exclude it
+        $this->resetGridFilters();
+        $products = $this->getFilteredEntitiesFromGrid([
+            'product[name]' => self::TEST_NAME,
+            'product[product_type]' => ProductType::TYPE_PACK,
+        ]);
+        $this->assertNotContains($productId, array_map(
+            static fn (TestEntityDTO $product): ?int => $product->getId(),
+            iterator_to_array($products)
+        ));
+        $this->resetGridFilters();
 
         return $productId;
     }
