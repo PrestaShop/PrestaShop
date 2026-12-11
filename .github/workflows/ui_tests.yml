@@ -1,0 +1,391 @@
+# Runs the UI tests campaigns on a branch or on a pull request, the shop is installed again for each campaign.
+# It is launched manually, from a fork most of the time: see tests/UI/README.md
+#
+# To test a change of this file, launch the workflow from a branch that holds the change: GitHub runs the file of
+# the selected branch, and the run stops when it is not the one of the tested code.
+name: UI tests campaigns
+run-name: "UI tests campaigns - ${{ inputs.PR_NUMBER && format('PR #{0}', inputs.PR_NUMBER) || github.ref_name }} (${{ inputs.DB_SERVER }})"
+
+on:
+  workflow_dispatch:
+    inputs:
+      PR_NUMBER:
+        description: Pull request to test, leave empty to test the selected branch (merged into the target of its pull request, if it has one)
+        required: false
+      # The options are the campaigns of this branch: `All` runs them all, and `npm run check:suites` checks that they cover all the tests
+      CAMPAIGN:
+        type: choice
+        description: Campaign to run
+        required: true
+        options:
+          - 'All'
+          - 'audit'
+          - 'cldr'
+          - 'functional:API'
+          - 'functional:BO:login'
+          - 'functional:BO:dashboard'
+          - 'functional:BO:orders:01:0-1'
+          - 'functional:BO:orders:01-create-orders'
+          - 'functional:BO:orders:01-view-and-edit-order'
+          - 'functional:BO:orders:02'
+          - 'functional:BO:orders:03-05'
+          - 'functional:BO:catalog:01-02'
+          - 'functional:BO:catalog:03-04'
+          - 'functional:BO:catalog:05-06'
+          - 'functional:BO:catalog:07-08'
+          - 'functional:BO:customer:01'
+          - 'functional:BO:customer:02-03'
+          - 'functional:BO:customer-service'
+          - 'functional:BO:modules'
+          - 'functional:BO:design'
+          - 'functional:BO:shipping'
+          - 'functional:BO:payment'
+          - 'functional:BO:international:01'
+          - 'functional:BO:international:02'
+          - 'functional:BO:international:03-04'
+          - 'functional:BO:shop-parameters:01-02'
+          - 'functional:BO:shop-parameters:03-04'
+          - 'functional:BO:shop-parameters:05-07'
+          - 'functional:BO:advanced-parameters:01-06'
+          - 'functional:BO:advanced-parameters:07-10'
+          - 'functional:BO:advanced-parameters:11-12'
+          - 'functional:BO:header'
+          - 'functional:BO:community'
+          - 'functional:FO:classic:01-03'
+          - 'functional:FO:classic:04-07'
+          - 'functional:FO:classic:08-12'
+          - 'functional:FO:hummingbird:01-03'
+          - 'functional:FO:hummingbird:04-07'
+          - 'functional:FO:hummingbird:08-12'
+          - 'functional:WS'
+          - 'modules:01-09'
+          - 'modules:10-19'
+          - 'modules:20-29'
+          - 'modules:30-39'
+          - 'regression'
+          - 'sanity'
+        default: 'All'
+      DB_SERVER:
+        type: choice
+        description: Database
+        required: true
+        options:
+          - 'mysql'
+          - 'mariadb'
+        default: 'mysql'
+      PHP_VERSION:
+        type: choice
+        description: PHP version
+        required: true
+        options:
+          - '8.1'
+          - '8.2'
+          - '8.3'
+          - '8.4'
+          - '8.5'
+        default: '8.5'
+      DEV_MODE:
+        type: boolean
+        description: Enable the developer mode
+        required: true
+        default: false
+      FAST_FAIL:
+        type: boolean
+        description: Fast fail on first error
+        required: true
+        default: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  prep:
+    name: Resolve what to test
+    runs-on: ubuntu-latest
+    outputs:
+      upstream: ${{ steps.target.outputs.upstream }}
+      repository: ${{ steps.target.outputs.repository }}
+      ref: ${{ steps.target.outputs.ref }}
+      pr_number: ${{ steps.target.outputs.pr_number }}
+      base_branch: ${{ steps.target.outputs.base_branch }}
+      workflow_path: ${{ steps.workflow.outputs.path }}
+      branch_key: ${{ steps.context.outputs.branch_key }}
+      ps_version: ${{ steps.context.outputs.ps_version }}
+      campaigns: ${{ steps.context.outputs.campaigns }}
+    steps:
+      - name: Resolve the pull request and the code to test
+        id: target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.PR_NUMBER }}
+        run: |
+          # Pull requests are opened on the root of the fork network, the repository itself when it is not a fork
+          UPSTREAM=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.source.full_name // .full_name')
+
+          if [ -n "$PR_NUMBER" ]; then
+            if ! [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+              echo "::error::PR_NUMBER must be the number of a pull request of $UPSTREAM, got '$PR_NUMBER'"
+              exit 1
+            fi
+            PR_JSON=$(gh api "repos/$UPSTREAM/pulls/$PR_NUMBER")
+            REPOSITORY=$UPSTREAM
+            REF=refs/pull/$PR_NUMBER/head
+          else
+            # The branch is checked out by its name, so the re-run of a failed job tests its latest commit
+            REPOSITORY=$GITHUB_REPOSITORY
+            REF=$GITHUB_REF
+            PR_JSON=
+            if [ "$GITHUB_REF_TYPE" = "branch" ]; then
+              PR_JSON=$(gh api --method GET "repos/$UPSTREAM/pulls" -f state=open -f head="$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" --jq '.[0] // empty')
+            fi
+          fi
+
+          BASE_BRANCH=
+          if [ -n "$PR_JSON" ]; then
+            PR_NUMBER=$(jq -r '.number' <<< "$PR_JSON")
+            BASE_BRANCH=$(jq -r '.base.ref' <<< "$PR_JSON")
+            echo "Testing the pull request $UPSTREAM#$PR_NUMBER, merged into $BASE_BRANCH"
+          else
+            echo "No pull request is opened from $GITHUB_REF_NAME on $UPSTREAM: the branch is tested as it is"
+          fi
+
+          {
+            echo "upstream=$UPSTREAM"
+            echo "repository=$REPOSITORY"
+            echo "ref=$REF"
+            echo "pr_number=$PR_NUMBER"
+            echo "base_branch=$BASE_BRANCH"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the code to test
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          repository: ${{ steps.target.outputs.repository }}
+          ref: ${{ steps.target.outputs.ref }}
+
+      # The tests must run on what the pull request gives once merged, a conflict is reported here once
+      # instead of in each campaign
+      - name: Merge the target branch
+        id: merge
+        env:
+          UPSTREAM: ${{ steps.target.outputs.upstream }}
+          BASE_BRANCH: ${{ steps.target.outputs.base_branch }}
+        run: |
+          echo "head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if [ -z "$BASE_BRANCH" ]; then
+            exit 0
+          fi
+          git config --local user.name 'github-actions[bot]'
+          git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # From upstream: the copy of the target branch on a fork may be outdated
+          git fetch "$GITHUB_SERVER_URL/$UPSTREAM.git" "refs/heads/$BASE_BRANCH"
+          echo "target_sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+          if ! git merge --no-edit FETCH_HEAD; then
+            echo "::error::The pull request conflicts with $BASE_BRANCH: rebase it, then launch the UI tests again."
+            exit 1
+          fi
+
+      # An outdated branch or fork would run an outdated list of campaigns on the merged code
+      - name: Check that the launched workflow is the one of the tested code
+        id: workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_REF: ${{ github.workflow_ref }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          INPUT_PR_NUMBER: ${{ inputs.PR_NUMBER }}
+          UPSTREAM: ${{ steps.target.outputs.upstream }}
+          BASE_BRANCH: ${{ steps.target.outputs.base_branch }}
+          HEAD_SHA: ${{ steps.merge.outputs.head_sha }}
+        run: |
+          WORKFLOW_PATH=${WORKFLOW_REF#"$GITHUB_REPOSITORY/"}
+          WORKFLOW_PATH=${WORKFLOW_PATH%%@*}
+          echo "path=$WORKFLOW_PATH" >> "$GITHUB_OUTPUT"
+
+          gh api "repos/$GITHUB_REPOSITORY/contents/$WORKFLOW_PATH?ref=$WORKFLOW_SHA" -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/launched-workflow.yml"
+          if cmp -s "$RUNNER_TEMP/launched-workflow.yml" "$WORKFLOW_PATH"; then
+            exit 0
+          fi
+
+          if [ -z "$INPUT_PR_NUMBER" ] && ! git show "$HEAD_SHA:$WORKFLOW_PATH" 2> /dev/null | cmp -s - "$RUNNER_TEMP/launched-workflow.yml"; then
+            echo "::error::$WORKFLOW_PATH of $GITHUB_REF_NAME changed since the UI tests were launched: launch them again."
+          elif [ -z "$INPUT_PR_NUMBER" ]; then
+            echo "::error::$WORKFLOW_PATH of $GITHUB_REF_NAME is not the one of the code under test, once merged into $BASE_BRANCH: rebase your branch on the $BASE_BRANCH branch of $UPSTREAM, then launch the UI tests again."
+          else
+            if [ "$GITHUB_REF_NAME" != "$BASE_BRANCH" ]; then
+              HINT="This pull request targets $BASE_BRANCH: launch the UI tests from the $BASE_BRANCH branch of your repository instead of $GITHUB_REF_NAME."
+            else
+              HINT="The $BASE_BRANCH branch of your repository is outdated: update it (gh repo sync $GITHUB_REPOSITORY --branch $BASE_BRANCH, or its Sync fork button), then launch the UI tests again."
+            fi
+            echo "::error::$WORKFLOW_PATH of $GITHUB_REF_NAME is not the one of the code under test. $HINT When the pull request changes this workflow, launch them from a copy of its branch on your repository instead, with the same PR_NUMBER."
+          fi
+          exit 1
+
+      - name: Resolve the version line and the campaigns
+        id: context
+        env:
+          BASE_BRANCH: ${{ steps.target.outputs.base_branch }}
+          CAMPAIGN: ${{ inputs.CAMPAIGN }}
+          WORKFLOW_PATH: ${{ steps.workflow.outputs.path }}
+        run: |
+          PS_VERSION=$(grep -E "public const VERSION = '" src/Core/Version.php | head -n1 | sed -E "s/.*'([^']+)'.*/\1/")
+          echo "ps_version=$PS_VERSION" >> "$GITHUB_OUTPUT"
+
+          # Version line the tests adapt to: the target branch, else the tested branch, else the version of the code
+          BRANCH_KEY=${BASE_BRANCH:-$GITHUB_REF_NAME}
+          case "$BRANCH_KEY" in
+            develop | [0-9]*.[0-9]*.x) ;;
+            *) BRANCH_KEY="$(echo "$PS_VERSION" | cut -d. -f1-2).x" ;;
+          esac
+          echo "branch_key=$BRANCH_KEY" >> "$GITHUB_OUTPUT"
+
+          if [ "$CAMPAIGN" = "All" ]; then
+            CAMPAIGNS=$(yq -o=json -I=0 '.on.workflow_dispatch.inputs.CAMPAIGN.options | map(select(. != "All"))' "$WORKFLOW_PATH")
+          else
+            CAMPAIGNS=$(jq -cn --arg campaign "$CAMPAIGN" '[$campaign]')
+          fi
+          if [ "$(jq 'length' <<< "$CAMPAIGNS")" -eq 0 ]; then
+            echo "::error::No campaign found in the options of the CAMPAIGN input of $WORKFLOW_PATH"
+            exit 1
+          fi
+          echo "campaigns=$CAMPAIGNS" >> "$GITHUB_OUTPUT"
+
+          echo "Version line: $BRANCH_KEY (PrestaShop $PS_VERSION)"
+          echo "Campaigns to run ($(jq 'length' <<< "$CAMPAIGNS")):"
+          jq -r '.[] | "  " + .' <<< "$CAMPAIGNS"
+
+      - name: Summary
+        env:
+          UPSTREAM: ${{ steps.target.outputs.upstream }}
+          REPOSITORY: ${{ steps.target.outputs.repository }}
+          REF: ${{ steps.target.outputs.ref }}
+          PR_NUMBER: ${{ steps.target.outputs.pr_number }}
+          BASE_BRANCH: ${{ steps.target.outputs.base_branch }}
+          HEAD_SHA: ${{ steps.merge.outputs.head_sha }}
+          TARGET_SHA: ${{ steps.merge.outputs.target_sha }}
+          BRANCH_KEY: ${{ steps.context.outputs.branch_key }}
+          CAMPAIGNS: ${{ steps.context.outputs.campaigns }}
+          DB_SERVER: ${{ inputs.DB_SERVER }}
+          PHP_VERSION: ${{ inputs.PHP_VERSION }}
+        run: |
+          {
+            echo "### UI tests campaigns"
+            echo ""
+            if [ -n "$PR_NUMBER" ]; then
+              echo "- Pull request: $GITHUB_SERVER_URL/$UPSTREAM/pull/$PR_NUMBER"
+              echo "- Tested code: \`$REPOSITORY\` \`$REF\` at \`$HEAD_SHA\`, merged into \`$BASE_BRANCH\` at \`$TARGET_SHA\`"
+            else
+              echo "- Tested code: \`$REPOSITORY\` \`$REF\` at \`$HEAD_SHA\`, as it is (no pull request is opened from this branch)"
+            fi
+            echo "- Version line: \`$BRANCH_KEY\`, PHP $PHP_VERSION, $DB_SERVER"
+            echo "- Campaigns: $(jq 'length' <<< "$CAMPAIGNS")"
+            echo ""
+            echo "The re-run of a failed campaign tests the latest commits of the branch and of its target, the commits each campaign ran on are listed below."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  test:
+    needs: prep
+    runs-on: ubuntu-latest
+    name: test
+    strategy:
+      fail-fast: false
+      matrix:
+        TEST_CAMPAIGN: ${{ fromJSON(needs.prep.outputs.campaigns) }}
+
+    steps:
+      - name: Print inputs and resolved values
+        env:
+          INPUTS: ${{ toJSON(github.event.inputs) }}
+          PR_NUMBER: ${{ needs.prep.outputs.pr_number }}
+          BASE_BRANCH: ${{ needs.prep.outputs.base_branch }}
+          BRANCH_KEY: ${{ needs.prep.outputs.branch_key }}
+          PS_VERSION: ${{ needs.prep.outputs.ps_version }}
+          REPOSITORY: ${{ needs.prep.outputs.repository }}
+          REF: ${{ needs.prep.outputs.ref }}
+          CAMPAIGNS: ${{ join(fromJSON(needs.prep.outputs.campaigns), ', ') }}
+        run: |
+          echo "Inputs:"
+          echo "$INPUTS"
+          echo ""
+          echo "Resolved from the pull request / the tested code:"
+          echo "  pr_number:               $PR_NUMBER"
+          echo "  base_branch (PR target): $BASE_BRANCH"
+          echo "  branch_key (version):    $BRANCH_KEY"
+          echo "  ps_version:              $PS_VERSION"
+          echo "  repository:              $REPOSITORY"
+          echo "  ref:                     $REF"
+          echo "  campaigns:               $CAMPAIGNS"
+
+      - name: Prepare docker prefix with repository name lower cased
+        run: |
+          REPOSITORY_NAME=${{ github.event.repository.name }}
+          # Lower case
+          DOCKER_PREFIX=${REPOSITORY_NAME,,}
+          # Remove dots
+          DOCKER_PREFIX=${DOCKER_PREFIX//.}
+          echo "DOCKER_PREFIX=${DOCKER_PREFIX}" >> $GITHUB_ENV
+
+      - name: Checkout the code to test
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          repository: ${{ needs.prep.outputs.repository }}
+          ref: ${{ needs.prep.outputs.ref }}
+
+      - name: Merge the target branch
+        env:
+          UPSTREAM: ${{ needs.prep.outputs.upstream }}
+          BASE_BRANCH: ${{ needs.prep.outputs.base_branch }}
+          TEST_CAMPAIGN: ${{ matrix.TEST_CAMPAIGN }}
+        run: |
+          HEAD_SHA=$(git rev-parse HEAD)
+          if [ -z "$BASE_BRANCH" ]; then
+            echo "- \`$TEST_CAMPAIGN\`: \`$HEAD_SHA\`" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config --local user.name 'github-actions[bot]'
+          git config --local user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch "$GITHUB_SERVER_URL/$UPSTREAM.git" "refs/heads/$BASE_BRANCH"
+          echo "- \`$TEST_CAMPAIGN\`: \`$HEAD_SHA\` merged into \`$BASE_BRANCH\` at \`$(git rev-parse FETCH_HEAD)\`" >> "$GITHUB_STEP_SUMMARY"
+          git merge --no-edit FETCH_HEAD
+
+      # A campaign tests the latest commits, which may have changed the workflow since the first job checked it
+      - name: Check that the launched workflow is still the one of the tested code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_SHA: ${{ github.workflow_sha }}
+          WORKFLOW_PATH: ${{ needs.prep.outputs.workflow_path }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/contents/$WORKFLOW_PATH?ref=$WORKFLOW_SHA" -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/launched-workflow.yml"
+          if ! cmp -s "$RUNNER_TEMP/launched-workflow.yml" "$WORKFLOW_PATH"; then
+            echo "::error::$WORKFLOW_PATH changed since the UI tests were launched, on the tested branch or on its target branch: launch them again."
+            exit 1
+          fi
+
+      - name: Setup Environment
+        id: setup
+        timeout-minutes: 15
+        uses: ./.github/actions/setup-env
+        with:
+          PHP_VERSION: ${{ inputs.PHP_VERSION }}
+          # The sanity campaign installs the shop itself, it is what it tests
+          INSTALL_AUTO: ${{ (matrix.TEST_CAMPAIGN == 'sanity') && 'false' || 'true' }}
+          DEV_MODE: ${{ inputs.DEV_MODE }}
+          DB_SERVER: ${{ inputs.DB_SERVER }}
+      - name: Setup Environment failure
+        uses: ./.github/actions/setup-env-export-logs
+        with:
+          DOCKER_PREFIX: ${{ env.DOCKER_PREFIX }}
+          ARTIFACT_NAME: setup-env-${{ needs.prep.outputs.branch_key }}-${{ matrix.TEST_CAMPAIGN }}-${{ inputs.DB_SERVER }}
+          DB_SERVER: ${{ inputs.DB_SERVER }}
+          INSTALL_AUTO: ${{ (matrix.TEST_CAMPAIGN == 'sanity') && 'false' || 'true' }}
+        if: failure() && steps.setup.outcome == 'failure'
+
+      - name: Run Tests
+        uses: ./.github/actions/ui-campaign
+        with:
+          TEST_CAMPAIGN: ${{ matrix.TEST_CAMPAIGN }}
+          PS_VERSION: ${{ needs.prep.outputs.branch_key }}
+          DB_SERVER: ${{ inputs.DB_SERVER }}
+          FAST_FAIL: ${{ inputs.FAST_FAIL }}

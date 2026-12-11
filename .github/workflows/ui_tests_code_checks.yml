@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - 'tests/UI/**'
+      - '.github/workflows/ui_tests.yml'
       - '.github/workflows/ui_tests_code_checks.yml'
   pull_request:
     paths:
       - 'tests/UI/**'
+      - '.github/workflows/ui_tests.yml'
       - '.github/workflows/ui_tests_code_checks.yml'
 
 defaults:

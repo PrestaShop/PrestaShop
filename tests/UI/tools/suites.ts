@@ -7,53 +7,39 @@ const commandTest: (command: string, output: string) => string = (
 ) => `HEADLESS=true GENERATE_FAILED_STEPS=true npm run test:${command} >> ${output}`;
 const allLog: string = 'all.log';
 const campaignLog: string = 'campaign.log';
-const campaignsNightly: string[] = [
-  'cldr',
-  'sanity',
-  'functional:BO:login',
-  'functional:BO:dashboard',
-  'functional:BO:orders:01:0-1',
-  'functional:BO:orders:01-create-orders',
-  'functional:BO:orders:01-view-and-edit-order',
-  'functional:BO:orders:02',
-  'functional:BO:orders:03-05',
-  'functional:BO:catalog:01-02',
-  'functional:BO:catalog:03-04',
-  'functional:BO:catalog:05-06',
-  'functional:BO:catalog:07-08',
-  'functional:BO:customer:01',
-  'functional:BO:customer:02-03',
-  'functional:BO:customer-service',
-  'functional:BO:modules',
-  'functional:BO:design',
-  'functional:BO:shipping',
-  'functional:BO:payment',
-  'functional:BO:international:01',
-  'functional:BO:international:02',
-  'functional:BO:international:03-04',
-  'functional:BO:shop-parameters:01-02',
-  'functional:BO:shop-parameters:03-04',
-  'functional:BO:shop-parameters:05-07',
-  'functional:BO:advanced-parameters:01-06',
-  'functional:BO:advanced-parameters:07-10',
-  'functional:BO:advanced-parameters:11-12',
-  'functional:BO:header',
-  'functional:BO:community',
-  'functional:FO:classic:01-03',
-  'functional:FO:classic:04-07',
-  'functional:FO:classic:08-12',
-  'functional:FO:hummingbird:01-03',
-  'functional:FO:hummingbird:04-07',
-  'functional:FO:hummingbird:08-12',
-  'functional:API',
-  'functional:WS',
-  'modules:01-09',
-  'modules:10-19',
-  'modules:20-29',
-  'modules:30-39',
-  'regression',
-  'audit',
-];
+const workflowPath: string = '../../.github/workflows/ui_tests.yml';
+
+/**
+ * The campaigns run in CI are the options of the CAMPAIGN input of the UI tests workflow
+ */
+function getWorkflowCampaigns(): string[] {
+  const lines: string[] = readFileSync(workflowPath).toString().split('\n');
+  const inputLine: number = lines.findIndex((line: string) => /^\s+CAMPAIGN:\s*$/.test(line));
+  const optionsLine: number = lines.findIndex(
+    (line: string, index: number) => inputLine !== -1 && index > inputLine && /^\s+options:\s*$/.test(line),
+  );
+  const options: string[] = [];
+
+  for (let i = optionsLine + 1; optionsLine !== -1 && i < lines.length; i++) {
+    const option: RegExpMatchArray | null = lines[i].match(/^\s+-\s+'([^']+)'\s*$/);
+
+    if (!option) {
+      break;
+    }
+    options.push(option[1]);
+  }
+
+  // `All` is not a campaign, it runs all the others
+  const workflowCampaigns: string[] = options.filter((option: string) => option !== 'All');
+
+  if (workflowCampaigns.length === 0) {
+    throw new Error(`No campaign found in the options of the CAMPAIGN input of ${workflowPath}`);
+  }
+
+  return workflowCampaigns;
+}
+
+const campaigns: string[] = getWorkflowCampaigns();
 
 let countTestsAll: number = 0;
 let countTestsCampaigns: number = 0;
@@ -83,8 +69,8 @@ if (existsSync(campaignLog)) {
 // Execute the `test:all` campaign
 exec('all', 'all.log');
 
-// Execute all campaigns of the nightly
-campaignsNightly.forEach((campaign: string) => {
+// Execute all campaigns of the workflow
+campaigns.forEach((campaign: string) => {
   exec(campaign, 'campaign.log');
 });
 
@@ -107,7 +93,7 @@ for (let key = 0; key < campaignResults.length; key++) {
 
   countTestsCampaigns += countTests;
 
-  console.log(`>> ${campaignsNightly[key]}: ${countTests}`);
+  console.log(`>> ${campaigns[key]}: ${countTests}`);
 }
 
 // Conclusion
