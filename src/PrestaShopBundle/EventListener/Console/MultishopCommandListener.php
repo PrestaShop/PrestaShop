@@ -6,15 +6,16 @@
 
 namespace PrestaShopBundle\EventListener\Console;
 
+use Closure;
+use Doctrine\DBAL\Exception as DoctrineException;
 use PrestaShop\PrestaShop\Adapter\Shop\Context;
+use PrestaShop\PrestaShop\Core\Multistore\MultistoreConfig;
 use Symfony\Component\Console\Event\ConsoleCommandEvent;
 use Symfony\Component\Console\Exception\LogicException;
 use Symfony\Component\Console\Input\InputOption;
 
 /**
- * Adds to optional input options to all the console commands:
- *  - id_shop to specify a shop context
- *  - id_shop_group to specify a shop group context
+ * Registers multishop options and sets the shop context.
  */
 class MultishopCommandListener
 {
@@ -27,20 +28,31 @@ class MultishopCommandListener
      */
     public $rootDir;
 
-    public function __construct(Context $context, $rootDir)
-    {
+    /**
+     * @param Closure(): \Doctrine\DBAL\Connection $connectionFactory
+     */
+    public function __construct(
+        Context $context,
+        $rootDir,
+        private readonly Closure $connectionFactory,
+        private readonly string $databasePrefix
+    ) {
         $this->context = $context;
         $this->rootDir = $rootDir;
     }
 
     public function onConsoleCommand(ConsoleCommandEvent $event)
     {
-        $definition = $event->getCommand()->getDefinition();
-        $input = $event->getInput();
+        if (!$this->isMultistoreUsed()) {
+            return;
+        }
 
-        $definition->addOption(new InputOption('id_shop', null, InputOption::VALUE_OPTIONAL, 'Specify shop context.'));
-        $definition->addOption(new InputOption('id_shop_group', null, InputOption::VALUE_OPTIONAL, 'Specify shop group context.'));
-        $input->bind($definition);
+        $command = $event->getCommand();
+        $command->addOption('id_shop', null, InputOption::VALUE_OPTIONAL, 'Specify shop context.');
+        $command->addOption('id_shop_group', null, InputOption::VALUE_OPTIONAL, 'Specify shop group context.');
+
+        $input = $event->getInput();
+        $input->bind($command->getDefinition());
 
         $id_shop = $input->getOption('id_shop');
         $id_shop_group = $input->getOption('id_shop_group');
@@ -57,6 +69,42 @@ class MultishopCommandListener
         if ($id_shop_group) {
             $this->context->setShopGroupContext($id_shop_group);
         }
+    }
+
+    /**
+     * Replicates the behavior of Shop::isFeatureActive() using Doctrine
+     * to avoid direct dependencies on legacy classes.
+     *
+     * Returns false when the database is unavailable to allow commands
+     * that do not require a database connection to run.
+     */
+    private function isMultistoreUsed(): bool
+    {
+        try {
+            $connection = ($this->connectionFactory)();
+            $enabled = $connection->createQueryBuilder()
+                ->select('value')
+                ->from($this->databasePrefix . 'configuration')
+                ->where('name = :name')
+                ->setParameter('name', MultistoreConfig::FEATURE_STATUS)
+                ->setMaxResults(1)
+                ->executeQuery()
+                ->fetchOne();
+
+            if (!$enabled) {
+                return false;
+            }
+
+            $shopCount = $connection->createQueryBuilder()
+                ->select('COUNT(*)')
+                ->from($this->databasePrefix . 'shop')
+                ->executeQuery()
+                ->fetchOne();
+        } catch (DoctrineException $e) {
+            return false;
+        }
+
+        return (int) $shopCount > 1;
     }
 
     /**

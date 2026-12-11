@@ -4,38 +4,75 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace Tests\Integration\PrestaShopBundle\EventListener;
 
-use LogicException;
+use Doctrine\DBAL\Connection;
 use PrestaShop\PrestaShop\Adapter\Shop\Context;
-use PrestaShopBundle\EventListener\Console\MultishopCommandListener;
+use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
+use PrestaShopBundle\Console\PrestaShopApplication;
+use PrestaShopBundle\Entity\Shop as ShopEntity;
+use PrestaShopBundle\Entity\ShopGroup;
 use Shop;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Event\ConsoleCommandEvent;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Input\StringInput;
-use Symfony\Component\Console\Output\NullOutput;
+use Symfony\Component\Console\Output\BufferedOutput;
 
 class MultishopCommandListenerTest extends KernelTestCase
 {
     /**
-     * @var MultishopCommandListener
-     */
-    public $commandListener;
-
-    /**
      * @var Context
      */
     public $multishopContext;
+
+    private Connection $connection;
 
     protected function setUp(): void
     {
         parent::setUp();
 
         self::bootKernel();
+        $this->connection = self::$kernel->getContainer()->get('doctrine.dbal.default_connection');
+        $this->connection->beginTransaction();
+
+        $entityManager = self::$kernel->getContainer()->get('doctrine.orm.entity_manager');
+        $shopGroup = $entityManager->find(ShopGroup::class, 1);
+        $shop = new ShopEntity();
+        $shop->setActive(true);
+        $shop->setIdCategory(2);
+        $shop->setName('test_shop_multishop_command_listener');
+        $shop->setShopGroup($shopGroup);
+        $shop->setColor('red');
+        $shop->setThemeName(Theme::getDefaultTheme());
+        $shop->setDeleted(false);
+        $entityManager->persist($shop);
+        $entityManager->flush();
+
+        $configurationTable = self::$kernel->getContainer()->getParameter('database_prefix') . 'configuration';
+        $this->connection->delete($configurationTable, ['name' => 'PS_MULTISHOP_FEATURE_ACTIVE']);
+        $this->connection->insert($configurationTable, [
+            'name' => 'PS_MULTISHOP_FEATURE_ACTIVE',
+            'value' => '1',
+            'date_add' => '2020-01-01 00:00:00',
+            'date_upd' => '2020-01-01 00:00:00',
+        ]);
+
+        $this->setMultishopFeatureActive(true);
+        Shop::resetContext();
 
         $this->multishopContext = self::$kernel->getContainer()->get('prestashop.adapter.shop.context');
-        $this->commandListener = new MultishopCommandListener($this->multishopContext, self::$kernel->getProjectDir());
+    }
+
+    protected function tearDown(): void
+    {
+        $this->connection->rollBack();
+        Shop::resetContext();
+        Shop::resetStaticCache();
+
+        parent::tearDown();
     }
 
     public function testDefaultMultishopContext(): void
@@ -48,47 +85,167 @@ class MultishopCommandListenerTest extends KernelTestCase
 
     public function testSetShopID(): void
     {
-        // Prepare ...
-        $command = new Command('Fake');
-        $input = new StringInput('--id_shop=1');
-        $output = new NullOutput();
-        $event = new ConsoleCommandEvent($command, $input, $output);
+        [$status] = $this->runApplication('multishop:probe --id_shop=1');
 
-        // Call ...
-        $this->commandListener->onConsoleCommand($event);
-
-        // Check!
+        $this->assertSame(Command::SUCCESS, $status);
         $this->assertTrue($this->multishopContext->isShopContext(), 'isShopContext');
+        $this->assertSame(1, Shop::getContextShopID());
     }
 
     public function testSetShopGroupID(): void
     {
-        // Prepare ...
-        $command = new Command('Fake');
-        $input = new StringInput('--id_shop_group=1');
-        $output = new NullOutput();
-        $event = new ConsoleCommandEvent($command, $input, $output);
+        [$status] = $this->runApplication('multishop:probe --id_shop_group=1');
 
-        // Call ...
-        $this->commandListener->onConsoleCommand($event);
-
-        // Check!
+        $this->assertSame(Command::SUCCESS, $status);
         $this->assertTrue($this->multishopContext->isGroupShopContext());
+        $this->assertSame(1, Shop::getContextShopGroupID());
+    }
+
+    public function testShopOptionBeforeCommandName(): void
+    {
+        [$status] = $this->runApplication('--id_shop=1 multishop:probe');
+
+        $this->assertSame(Command::SUCCESS, $status);
+        $this->assertTrue($this->multishopContext->isShopContext());
+    }
+
+    public function testDefaultContextIsNotChanged(): void
+    {
+        Shop::setContext(Shop::CONTEXT_ALL);
+
+        [$status] = $this->runApplication('multishop:probe');
+
+        $this->assertSame(Command::SUCCESS, $status);
+        $this->assertTrue($this->multishopContext->isAllShopContext());
+    }
+
+    public function testOptionsAreNotGlobalInCommandAndListHelp(): void
+    {
+        [$commandStatus, $commandOutput] = $this->runApplication('multishop:probe --help');
+        [$listStatus, $listOutput] = $this->runApplication('list --help');
+
+        $this->assertSame(Command::SUCCESS, $commandStatus);
+        $this->assertSame(Command::SUCCESS, $listStatus);
+        $this->assertStringNotContainsString('--id_shop', $commandOutput);
+        $this->assertStringNotContainsString('--id_shop_group', $commandOutput);
+        $this->assertStringNotContainsString('--id_shop', $listOutput);
+        $this->assertStringNotContainsString('--id_shop_group', $listOutput);
+    }
+
+    public function testOptionsAreNotShownWhenMultishopIsDisabled(): void
+    {
+        $this->setMultishopFeatureActive(false);
+
+        [$commandStatus, $commandOutput] = $this->runApplication('multishop:probe --help');
+        [$listStatus, $listOutput] = $this->runApplication('list --help');
+
+        $this->assertSame(Command::SUCCESS, $commandStatus);
+        $this->assertSame(Command::SUCCESS, $listStatus);
+        $this->assertStringNotContainsString('--id_shop', $commandOutput);
+        $this->assertStringNotContainsString('--id_shop_group', $commandOutput);
+        $this->assertStringNotContainsString('--id_shop', $listOutput);
+        $this->assertStringNotContainsString('--id_shop_group', $listOutput);
+    }
+
+    public function testCommandRunsWithoutMultishopOptionsWhenDisabled(): void
+    {
+        $this->setMultishopFeatureActive(false);
+        Shop::setContext(Shop::CONTEXT_ALL);
+
+        [$status] = $this->runApplication('multishop:probe');
+
+        $this->assertSame(Command::SUCCESS, $status);
+        $this->assertTrue($this->multishopContext->isAllShopContext());
+    }
+
+    public function testMultishopOptionsAreRejectedWhenDisabled(): void
+    {
+        $this->setMultishopFeatureActive(false);
+
+        foreach (['id_shop', 'id_shop_group'] as $option) {
+            [$status, $output] = $this->runApplication(sprintf('multishop:probe --%s=1', $option));
+
+            $this->assertSame(Command::FAILURE, $status);
+            $this->assertStringContainsString('--' . $option, $output);
+        }
+    }
+
+    public function testShopContextWorksWithOtherGlobalOptions(): void
+    {
+        [$status] = $this->runApplication('--app-id=admin --no-interaction --id_shop=1 multishop:probe');
+
+        $this->assertSame(Command::SUCCESS, $status);
+        $this->assertTrue($this->multishopContext->isShopContext());
+    }
+
+    public function testListCommandAcceptsShopOption(): void
+    {
+        [$status] = $this->runApplication('list --id_shop=1');
+
+        $this->assertSame(Command::SUCCESS, $status);
+        $this->assertTrue($this->multishopContext->isShopContext());
+    }
+
+    public function testConflictingCommandOptionFails(): void
+    {
+        $command = new Command('multishop:conflicting-probe');
+        $command->addOption('id_shop', null, InputOption::VALUE_REQUIRED);
+        $command->setCode(static function (): int {
+            return Command::SUCCESS;
+        });
+
+        [$status, $output] = $this->runApplication('multishop:conflicting-probe --id_shop=1', $command);
+
+        $this->assertSame(Command::FAILURE, $status);
+        $this->assertStringContainsString('An option named "id_shop" already exists.', $output);
     }
 
     public function testExceptionWhenIdShopAndIdShopGroupSet(): void
     {
-        // Prepare ...
-        $command = new Command('Fake');
-        $input = new StringInput('--id_shop=2 --id_shop_group=1');
-        $output = new NullOutput();
-        $event = new ConsoleCommandEvent($command, $input, $output);
+        [$status, $output] = $this->runApplication('multishop:probe --id_shop=1 --id_shop_group=1');
 
-        // Call ...
-        $this->expectException(LogicException::class);
-        $this->expectExceptionMessage(
-            'Do not specify an ID shop and an ID group shop at the same time.'
+        $this->assertSame(Command::FAILURE, $status);
+        $this->assertStringContainsString('Do not specify an ID shop and an ID group shop at the same time.', $output);
+    }
+
+    /**
+     * @return array{int, string}
+     */
+    private function runApplication(string $input, ?Command $command = null): array
+    {
+        $application = $this->createApplication();
+
+        if ($command !== null) {
+            $application->add($command);
+        } else {
+            $command = new Command('multishop:probe');
+            $command->setCode(static function (): int {
+                return Command::SUCCESS;
+            });
+            $application->add($command);
+        }
+
+        $output = new BufferedOutput();
+        $status = $application->run(new StringInput($input), $output);
+
+        return [$status, $output->fetch()];
+    }
+
+    private function setMultishopFeatureActive(bool $active): void
+    {
+        $this->connection->update(
+            self::$kernel->getContainer()->getParameter('database_prefix') . 'configuration',
+            ['value' => (int) $active],
+            ['name' => 'PS_MULTISHOP_FEATURE_ACTIVE']
         );
-        $this->commandListener->onConsoleCommand($event);
+        Shop::resetStaticCache();
+    }
+
+    private function createApplication(): PrestaShopApplication
+    {
+        $application = new PrestaShopApplication(self::$kernel);
+        $application->setAutoExit(false);
+
+        return $application;
     }
 }
