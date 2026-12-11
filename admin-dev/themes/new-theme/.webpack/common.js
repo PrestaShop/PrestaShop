@@ -221,6 +221,21 @@ module.exports = {
     sourceMapFilename: '[name].[hash:8].map',
     chunkFilename: '[id].[hash:8].js',
   },
+  optimization: {
+    splitChunks: {
+      cacheGroups: {
+        // Libraries embedded both in main.bundle.js and in page bundles: they are downloaded and parsed once.
+        // Every page loading main.bundle.js loads shared_vendors.bundle.js first (see core_javascript.html.twig).
+        // Each bundle keeps its own runtime, so each one still gets its own instance of these modules.
+        sharedVendors: {
+          name: 'shared_vendors',
+          test: /[\\/]node_modules[\\/](typeahead\.js|bootstrap-colorpicker)[\\/].*\.js$/,
+          chunks: 'initial',
+          enforce: true,
+        },
+      },
+    },
+  },
   resolve: {
     extensions: ['.ts', '.js', '.vue', '.json'],
     alias: {
