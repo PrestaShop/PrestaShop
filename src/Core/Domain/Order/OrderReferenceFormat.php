@@ -9,8 +9,9 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Core\Domain\Order;
 
 use DateTimeInterface;
+use InvalidArgumentException;
 
-final class OrderReferenceFormat
+class OrderReferenceFormat
 {
     public const DEFAULT_FORMAT = 'LLLLLLLLL';
     public const MAX_LENGTH = 255;
