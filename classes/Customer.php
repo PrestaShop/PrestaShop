@@ -1362,6 +1362,23 @@ class CustomerCore extends ObjectModel
     {
         /** @var PrestaShop\PrestaShop\Core\Crypto\Hashing $crypto */
         $crypto = ServiceLocator::get('\\PrestaShop\\PrestaShop\\Core\\Crypto\\Hashing');
+        if ($crypto->isPasswordTooLong($passwd)) {
+            // getInstance() only works while a webservice request is being processed, any other caller just gets false
+            if (!empty(WebserviceRequest::$ws_current_classname)) {
+                WebserviceRequest::getInstance()->setError(
+                    400,
+                    $this->trans(
+                        '%1$s is too long. Maximum length: %2$d',
+                        ['passwd', PrestaShop\PrestaShop\Core\Crypto\Hashing::MAX_PASSWORD_LENGTH_IN_BYTES],
+                        'Admin.Notifications.Error'
+                    ),
+                    142
+                );
+            }
+
+            return false;
+        }
+
         if ($this->id == 0 || $this->passwd != $passwd) {
             $this->passwd = $crypto->hash($passwd);
         }

@@ -420,6 +420,23 @@ class EmployeeCore extends ObjectModel
             return false;
         }
 
+        if ($crypto->isPasswordTooLong($passwd)) {
+            // getInstance() only works while a webservice request is being processed, any other caller just gets false
+            if (!empty(WebserviceRequest::$ws_current_classname)) {
+                WebserviceRequest::getInstance()->setError(
+                    400,
+                    $this->trans(
+                        '%1$s is too long. Maximum length: %2$d',
+                        ['passwd', Hashing::MAX_PASSWORD_LENGTH_IN_BYTES],
+                        'Admin.Notifications.Error'
+                    ),
+                    143
+                );
+            }
+
+            return false;
+        }
+
         if ($this->id != 0) {
             if ($this->passwd != $passwd) {
                 $this->passwd = $crypto->hash($passwd);
