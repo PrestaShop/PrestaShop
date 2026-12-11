@@ -85,9 +85,9 @@ class CustomerGroupFormDataHandlerTest extends TestCase
             'authorized_modules' => ['12', '7'],
         ]);
 
-        // The modules come first: the shops the edition adds to the group get every installed module
+        // The reductions first, then the modules before the edition: the shops it adds to the group get every installed module
         $this->assertCount(3, $this->dispatchedCommands);
-        [$modulesCommand, $command, $reductionsCommand] = $this->dispatchedCommands;
+        [$reductionsCommand, $modulesCommand, $command] = $this->dispatchedCommands;
 
         $this->assertInstanceOf(SetCustomerGroupAuthorizedModulesCommand::class, $modulesCommand);
         $this->assertSame(7, $modulesCommand->getCustomerGroupId()->getValue());
@@ -147,7 +147,7 @@ class CustomerGroupFormDataHandlerTest extends TestCase
         ]);
 
         $this->assertCount(3, $this->dispatchedCommands);
-        [$modulesCommand, , $reductionsCommand] = $this->dispatchedCommands;
+        [$reductionsCommand, $modulesCommand] = $this->dispatchedCommands;
         $this->assertInstanceOf(SetCustomerGroupAuthorizedModulesCommand::class, $modulesCommand);
         $this->assertSame([], $modulesCommand->getModuleIds());
         $this->assertInstanceOf(SetCustomerGroupCategoryReductionsCommand::class, $reductionsCommand);
