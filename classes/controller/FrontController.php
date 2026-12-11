@@ -5,6 +5,7 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+use PrestaShop\PrestaShop\Adapter\Address\AddressExtraPropertiesCopier;
 use PrestaShop\PrestaShop\Adapter\Configuration as ConfigurationAdapter;
 use PrestaShop\PrestaShop\Adapter\ContainerBuilder;
 use PrestaShop\PrestaShop\Adapter\Image\ImageRetriever;
@@ -2284,7 +2285,8 @@ class FrontControllerCore extends Controller
         return new CustomerAddressPersister(
             $this->context->customer,
             $this->context->cart,
-            Tools::getToken(true, $this->context)
+            Tools::getToken(true, $this->context),
+            $this->getContainer()->get(AddressExtraPropertiesCopier::class)
         );
     }
 

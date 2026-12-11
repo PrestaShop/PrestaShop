@@ -32,14 +32,78 @@ use PrestaShop\PrestaShop\Core\Domain\Address\QueryResult\EditableManufacturerAd
 use PrestaShop\PrestaShop\Core\Domain\Address\ValueObject\AddressId;
 use PrestaShop\PrestaShop\Core\Domain\Cart\CartAddressType;
 use PrestaShop\PrestaShop\Core\Domain\Order\OrderAddressType;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinition;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyRegistryInterface;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyType;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Value\ExtraPropertyWriterInterface;
 use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\CountryByIdChoiceProvider;
 use RuntimeException;
+use Tests\Integration\Behaviour\Features\Context\CommonFeatureContext;
 use Tests\Integration\Behaviour\Features\Context\SharedStorage;
 
 class AddressFeatureContext extends AbstractDomainFeatureContext
 {
     private const DEFAULT_ADDRESS_ID = 1;
     private const DEFAULT_COUNTRY_STATE_ID = 0;
+
+    /**
+     * @Given address :addressReference has extra properties to preserve during duplication
+     */
+    public function setExtraPropertiesForDuplication(string $addressReference): void
+    {
+        $registry = $this->getContainer()->get(ExtraPropertyRegistryInterface::class);
+        foreach (self::getAddressCopyDefinitions() as $definition) {
+            $registry->register($definition);
+        }
+        $this->getContainer()->get(ExtraPropertyWriterInterface::class)->writeAll(
+            'address',
+            'id_address',
+            (int) SharedStorage::getStorage()->get($addressReference),
+            ['_core' => ['address_copy_flag' => false], 'addresscopytest' => ['hidden' => 'preserved value']],
+            ShopConstraint::allShops()
+        );
+    }
+
+    /**
+     * @Then address :addressReference should retain its stored extra properties
+     */
+    public function assertExtraPropertiesWerePreserved(string $addressReference): void
+    {
+        // Read actual rows so defaults cannot hide a missing copy.
+        $row = $this->getContainer()->get('doctrine.dbal.default_connection')->fetchAssociative(
+            'SELECT address_copy_flag, addresscopytest_hidden FROM ' . _DB_PREFIX_ . 'address_extra WHERE id_address = :id',
+            ['id' => (int) SharedStorage::getStorage()->get($addressReference)]
+        );
+        Assert::assertNotFalse($row);
+        Assert::assertNotNull($row['address_copy_flag']);
+        Assert::assertSame(0, (int) $row['address_copy_flag']);
+        Assert::assertSame('preserved value', $row['addresscopytest_hidden']);
+    }
+
+    /**
+     * @AfterFeature @customer-address
+     */
+    public static function removeAddressCopyDefinitions(): void
+    {
+        $registry = CommonFeatureContext::getContainer()->get(ExtraPropertyRegistryInterface::class);
+        foreach (self::getAddressCopyDefinitions() as $definition) {
+            $registry->unregister($definition, true);
+        }
+    }
+
+    /**
+     * Neither property is associated with a form; the module property is also hidden in FO.
+     *
+     * @return list<ExtraPropertyDefinition>
+     */
+    private static function getAddressCopyDefinitions(): array
+    {
+        return [
+            new ExtraPropertyDefinition('address', 'address_copy_flag', type: ExtraPropertyType::BOOL),
+            new ExtraPropertyDefinition('address', 'hidden', moduleName: 'addresscopytest'),
+        ];
+    }
 
     /**
      * @When I add new brand address :manufacturerAddressReference with following details:
