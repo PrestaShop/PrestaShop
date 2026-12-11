@@ -224,9 +224,7 @@ export default class OrderProductRenderer {
   }
 
   paginateUpdateControls(numPage: number): void {
-    // Why 3 ? Next & Prev & Template
-    const totalPage = $(OrderViewPageMap.productsTablePagination).find('li.page-item').length
-      - 3;
+    const totalPage = $(OrderViewPageMap.productsTablePaginationPageItems).length;
     $(OrderViewPageMap.productsTablePagination)
       .find('.active')
       .removeClass('active');
@@ -241,7 +239,38 @@ export default class OrderProductRenderer {
     if (numPage === totalPage) {
       $(OrderViewPageMap.productsTablePaginationNext).addClass('disabled');
     }
+    $(OrderViewPageMap.productsTablePaginationJumpPage)
+      .attr('max', totalPage)
+      .val(numPage);
+    this.updateVisiblePageLinks(numPage, totalPage);
     this.togglePaginationControls();
+  }
+
+  updateVisiblePageLinks(numPage: number, totalPage: number): void {
+    const visiblePagesRange = 1;
+    const isPageInRange = (page: number): boolean => page === 1
+      || page === totalPage
+      || Math.abs(page - numPage) <= visiblePagesRange;
+    const isPageVisible = (page: number): boolean => isPageInRange(page)
+      || (page > 1 && page < totalPage && isPageInRange(page - 1) && isPageInRange(page + 1));
+
+    $(OrderViewPageMap.productsTablePaginationEllipsis).remove();
+
+    let previousVisiblePage = 0;
+    $(OrderViewPageMap.productsTablePaginationPageItems).each((index, pageItem) => {
+      const page = index + 1;
+      const isVisible = isPageVisible(page);
+      $(pageItem).toggleClass('d-none', !isVisible);
+
+      if (isVisible) {
+        if (page - previousVisiblePage > 1) {
+          $(pageItem).before(
+            '<li class="page-item disabled js-order-products-pagination-ellipsis"><span class="page-link">&hellip;</span></li>',
+          );
+        }
+        previousVisiblePage = page;
+      }
+    });
   }
 
   updateNumPerPage(numPerPage: number): void {
@@ -250,9 +279,7 @@ export default class OrderProductRenderer {
   }
 
   togglePaginationControls(): void {
-    // Why 3 ? Next & Prev & Template
-    const totalPage = $(OrderViewPageMap.productsTablePagination).find('li.page-item').length
-      - 3;
+    const totalPage = $(OrderViewPageMap.productsTablePaginationPageItems).length;
     $(OrderViewPageMap.productsNavPagination).toggleClass(
       'd-none',
       totalPage <= 1,
@@ -315,7 +342,7 @@ export default class OrderProductRenderer {
       const $linkPagination = $linkPaginationTemplate.clone();
       $linkPagination.find('span').attr('data-page', i);
       $linkPagination.find('span').html(<string>(<unknown>i));
-      $linkPaginationTemplate.before($linkPagination.removeClass('d-none'));
+      $linkPaginationTemplate.before($linkPagination.removeClass('d-none js-order-products-pagination-template'));
     }
 
     this.togglePaginationControls();
