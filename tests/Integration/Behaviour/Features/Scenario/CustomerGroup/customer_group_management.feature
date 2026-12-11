@@ -55,6 +55,15 @@ Feature: CustomerGroup Management
       | showPrice               | true                          |
       | shopIds                 | shop1                         |
 
+  Scenario: The name cannot contain < > { }
+    When I create a customer group "InvalidNameGroup" with the following details:
+      | name[en-US]             | <b>{wholesale} |
+      | reduction               | 0              |
+      | displayPriceTaxExcluded | false          |
+      | showPrice               | true           |
+      | shopIds                 | shop1          |
+    Then I should get an error that the customer group name is invalid
+
   Scenario: Update the created customer group
     When I update customer group "CustomerGroup1" with the following details:
       | name[en-US]             | New Name EN |
