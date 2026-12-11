@@ -150,6 +150,9 @@ final class AddressFormDataHandler implements FormDataHandlerInterface
             $editAddressCommand->setOther($data['other']);
         }
 
-        $this->commandBus->handle($editAddressCommand);
+        /** @var AddressId $updatedAddressId */
+        $updatedAddressId = $this->commandBus->handle($editAddressCommand);
+
+        return $updatedAddressId->getValue();
     }
 }
