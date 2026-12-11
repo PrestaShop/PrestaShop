@@ -87,6 +87,56 @@ Feature: Update product combination feature values from Back Office (BO)
       | emotion | anger         |                            |
       | element | darkness      | en-US:Shadows;fr-FR:Ombres |
 
+  Scenario: I can replace a predefined feature value of a combination by a custom value without changing the predefined one
+    Given I add product "lampBook" with following information:
+      | name[en-US] | Lamp book    |
+      | type        | combinations |
+    And I generate combinations for product lampBook using following attributes:
+      | Color | [Blue] |
+    And product "lampBook" should have following combinations:
+      | id reference | combination name | reference | attributes   | impact on price | quantity | is default |
+      | lampBookBlue | Color - Blue     |           | [Color:Blue] | 0               | 0        | true       |
+    When I set to combination "lampBookBlue" the following feature values:
+      | feature | feature_value |
+      | emotion | joy           |
+      | element | fire          |
+    And I set to combination "lampBookBlue" the following feature values:
+      | feature | feature_value | custom_values            | custom_reference |
+      | emotion | joy           |                          |                  |
+      | element |               | en-US:Flame;fr-FR:Flamme | flame            |
+    Then combination "lampBookBlue" should have following feature values:
+      | feature | feature_value | custom_values            |
+      | emotion | joy           |                          |
+      | element | flame         | en-US:Flame;fr-FR:Flamme |
+    And feature value "fire" should exist
+    And feature value "fire" localized value should be:
+      | locale | value |
+      | en-US  | Fire  |
+      | fr-FR  | Feu   |
+
+  Scenario: I can replace a custom feature value of a combination by a predefined value and the custom one is cleaned in the DB
+    Given I add product "rainBook" with following information:
+      | name[en-US] | Rain book    |
+      | type        | combinations |
+    And I generate combinations for product rainBook using following attributes:
+      | Color | [Blue] |
+    And product "rainBook" should have following combinations:
+      | id reference | combination name | reference | attributes   | impact on price | quantity | is default |
+      | rainBookBlue | Color - Blue     |           | [Color:Blue] | 0               | 0        | true       |
+    When I set to combination "rainBookBlue" the following feature values:
+      | feature | feature_value | custom_values          | custom_reference |
+      | emotion | anger         |                        |                  |
+      | element |               | en-US:Rain;fr-FR:Pluie | rain             |
+    And I set to combination "rainBookBlue" the following feature values:
+      | feature | feature_value |
+      | emotion | anger         |
+      | element | water         |
+    Then combination "rainBookBlue" should have following feature values:
+      | feature | feature_value |
+      | emotion | anger         |
+      | element | water         |
+    And feature value "rain" should not exist
+
   Scenario: I remove a custom feature value from a combination it is cleaned in the DB
     Given I add product "candyBook" with following information:
       | name[en-US] | Candy book   |
