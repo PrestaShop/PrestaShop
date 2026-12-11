@@ -1652,7 +1652,7 @@ class CartCore extends ObjectModel
      * @param bool $auto_add_cart_rule
      * @param bool $skipAvailabilityCheckOutOfStock
      * @param bool $preserveGiftRemoval
-     * @param bool $useOrderPrices
+     * @param bool $useOrderPrices True when the cart backs an order being edited
      *
      * @return bool|int Whether the quantity has been successfully updated
      */
@@ -1730,11 +1730,13 @@ class CartCore extends ObjectModel
             return $this->deleteProduct($id_product, $id_product_attribute, (int) $id_customization, 0, $preserveGiftRemoval, $useOrderPrices);
         }
 
-        // A product that became unavailable for order can still be removed, e.g. the gift of a removed cart rule
+        // A product that became unavailable for order can still be removed, e.g. the gift of a removed cart rule.
+        // The catalog mode stops customers from shopping, not the edition of an order ($useOrderPrices).
         if ((!$product->available_for_order && $operator !== 'down')
             || (
                 Configuration::isCatalogMode()
                 && !defined('_PS_ADMIN_DIR_')
+                && !$useOrderPrices
             )
         ) {
             return false;
