@@ -1781,26 +1781,39 @@ class OrderCore extends ObjectModel
     public static function generateReference()
     {
         $context = Context::getContext();
+        $format = null;
+        $date = new DateTimeImmutable();
 
-        // Ask modules for a reference on each attempt so they can supply a new candidate after a collision.
+        // Ask modules for a reference on each attempt so they can supply a new candidate after a collision
         for ($attempt = 0; $attempt < self::MAX_ORDER_REFERENCE_ATTEMPTS; ++$attempt) {
             $reference = Hook::exec('actionGenerateDocumentReference', ['type' => 'order']);
 
-            // Generate a reference using the format and local date of the shop placing the order.
+            // Generate a reference using the format and local date of the shop placing the order
             if (empty($reference)) {
-                $shop = $context->shop;
-                $format = Configuration::get('PS_ORDER_REFERENCE_FORMAT', null, $shop?->id_shop_group, $shop?->id, OrderReferenceFormat::DEFAULT_FORMAT);
-                $reference = OrderReferenceFormat::generate($format, new DateTimeImmutable());
+                $format ??= Configuration::get('PS_ORDER_REFERENCE_FORMAT', null, $context->shop?->id_shop_group, $context->shop?->id, OrderReferenceFormat::DEFAULT_FORMAT);
+                try {
+                    $reference = OrderReferenceFormat::generate($format, $date);
+                } catch (InvalidArgumentException $e) {
+                    // Throw an exception in debug mode, otherwise log the issue and fall back to the default format
+                    if (_PS_MODE_DEV_) {
+                        throw $e;
+                    }
+                    PrestaShopLogger::addLog($e->getMessage(), 3);
+
+                    $format = OrderReferenceFormat::DEFAULT_FORMAT;
+                    $reference = OrderReferenceFormat::generate($format, $date);
+                }
             }
 
-            // Accept the candidate if no existing order uses it.
+            // Accept the candidate if no existing order uses it
             if (!static::getByReference($reference)->count()) {
                 return $reference;
             }
         }
 
-        // Log the failed reference generation before stopping checkout.
+        // Log the failed reference generation before stopping checkout
         PrestaShopLogger::addLog(sprintf('Unable to generate an unused order reference after %d attempts. Check the order reference format and any module providing references.', self::MAX_ORDER_REFERENCE_ATTEMPTS), 3);
+
         throw new PrestaShopException($context->getTranslator()->trans('Unable to generate an order reference.', [], 'Shop.Notifications.Error'));
     }
 
