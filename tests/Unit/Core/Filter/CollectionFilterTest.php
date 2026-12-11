@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Filter;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Filter\CollectionFilter;
 use PrestaShop\PrestaShop\Core\Filter\HashMapWhitelistFilter;
 
@@ -18,10 +19,9 @@ class CollectionFilterTest extends \PHPUnit\Framework\TestCase
      * @param array $queue
      * @param array $expectedResult
      *
-     * @dataProvider provideTestCases
-     *
      * @throws \PrestaShop\PrestaShop\Core\Filter\FilterException
      */
+    #[DataProvider('provideTestCases')]
     public function testItProcessesAllItems(array $subject, array $queue, array $expectedResult): void
     {
         $filter = new CollectionFilter();

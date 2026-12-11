@@ -7,6 +7,7 @@
 namespace Tests\Unit\Core\Domain\Customer\ValueObject;
 
 use DateTime;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\Birthday;
@@ -21,9 +22,7 @@ class BirthdayTest extends TestCase
         $this->assertEquals('2008-07-31', $birthday->getValue());
     }
 
-    /**
-     * @dataProvider getInvalidBirthdays
-     */
+    #[DataProvider('getInvalidBirthdays')]
     public function testItThrowsExceptionWhenCreatingBirthdayWithInvalidData($invalidBirthday)
     {
         $this->expectException(CustomerConstraintException::class);

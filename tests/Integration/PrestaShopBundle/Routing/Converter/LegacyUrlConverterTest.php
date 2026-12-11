@@ -11,6 +11,7 @@ namespace Tests\Integration\PrestaShopBundle\Routing\Converter;
 use Dispatcher;
 use Exception;
 use Link;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface;
 use PrestaShopBundle\Routing\Converter\Exception\AlreadyConvertedException;
 use PrestaShopBundle\Routing\Converter\LegacyRouteFactory;
@@ -256,8 +257,6 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
     }
 
     /**
-     * @dataProvider getMigratedControllers
-     *
      * @param string $expectedUrl
      * @param string $controller
      * @param string|null $action
@@ -265,6 +264,7 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
      *
      * @return void
      */
+    #[DataProvider('getMigratedControllers')]
     public function testConverterByParameters(
         string $expectedUrl,
         string $controller,
@@ -374,8 +374,6 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
     }
 
     /**
-     * @dataProvider getMigratedControllers
-     *
      * @param string $expectedUrl
      * @param string $controller
      * @param string|null $action
@@ -383,6 +381,7 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
      *
      * @return void
      */
+    #[DataProvider('getMigratedControllers')]
     public function testLegacyLinkClass(
         string $expectedUrl,
         string $controller,
@@ -399,9 +398,7 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
         $this->assertSameUrl($expectedUrl, $linkUrl);
     }
 
-    /**
-     * @dataProvider getMigratedControllers
-     */
+    #[DataProvider('getMigratedControllers')]
     public function testLegacyClassParameterAction(
         string $expectedUrl,
         string $controller,
@@ -419,8 +416,6 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
     /**
      * Mainly used to ensure the legacy links are not broken.
      *
-     * @dataProvider getLegacyControllers
-     *
      * @param string $expectedUrl
      * @param string $controller
      * @param array|null $parameters
@@ -430,6 +425,7 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
      * @throws PrestaShopException
      * @throws ReflectionException
      */
+    #[DataProvider('getLegacyControllers')]
     public function testLegacyControllers(string $expectedUrl, string $controller, ?array $parameters = null)
     {
         $parameters = null === $parameters ? [] : $parameters;

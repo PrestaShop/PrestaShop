@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Domain\Profile\Command;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Command\AddProfileCommand;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileConstraintException;
@@ -14,9 +15,7 @@ use Profile;
 
 class AddProfileCommandTest extends TestCase
 {
-    /**
-     * @dataProvider getValidNames
-     */
+    #[DataProvider('getValidNames')]
     public function testItAcceptsNamesWithinTheMaximumLength(string $name): void
     {
         $command = new AddProfileCommand([1 => $name]);
@@ -31,9 +30,7 @@ class AddProfileCommandTest extends TestCase
         yield '32 characters with accents' => ['Équipe du développement logiciel'];
     }
 
-    /**
-     * @dataProvider getTooLongNames
-     */
+    #[DataProvider('getTooLongNames')]
     public function testItRejectsNamesAboveTheMaximumLength(string $name): void
     {
         $this->expectException(ProfileConstraintException::class);

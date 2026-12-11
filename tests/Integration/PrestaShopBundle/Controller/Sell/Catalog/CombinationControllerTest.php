@@ -10,6 +10,7 @@ namespace Tests\Integration\PrestaShopBundle\Controller\Sell\Catalog;
 
 use Cache;
 use DOMElement;
+use PHPUnit\Framework\Attributes\Depends;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductType;
 use RuntimeException;
 use Symfony\Component\DomCrawler\Crawler;
@@ -58,12 +59,11 @@ class CombinationControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testCreate
-     *
      * @param int $productId
      *
      * @return int[]
      */
+    #[Depends('testCreate')]
     public function testGenerateCombinations(int $productId): array
     {
         $this->client->disableReboot();
@@ -97,12 +97,11 @@ class CombinationControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testGenerateCombinations
-     *
      * @param array $generatedCombinations
      *
      * @return array
      */
+    #[Depends('testGenerateCombinations')]
     public function testEditDefaultCombination(array $generatedCombinations): array
     {
         $this->client->disableReboot();
@@ -161,12 +160,11 @@ class CombinationControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testEditDefaultCombination
-     *
      * @param array $generatedCombinations
      *
      * @return array
      */
+    #[Depends('testEditDefaultCombination')]
     public function testEditNotDefaultCombination(array $generatedCombinations): array
     {
         $this->client->disableReboot();
@@ -186,12 +184,11 @@ class CombinationControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testEditNotDefaultCombination
-     *
      * @param array $generatedCombinations
      *
      * @return array
      */
+    #[Depends('testEditNotDefaultCombination')]
     public function testEditFromList(array $generatedCombinations): array
     {
         $this->client->disableReboot();
@@ -234,12 +231,11 @@ class CombinationControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testEditFromList
-     *
      * @param array $generatedCombinations
      *
      * @return array
      */
+    #[Depends('testEditFromList')]
     public function testDefaultFromList(array $generatedCombinations): array
     {
         $this->client->disableReboot();

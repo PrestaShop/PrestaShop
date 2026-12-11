@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Form\Admin\Sell\Product\EventListener;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\TypedRegex;
 use PrestaShopBundle\Form\Admin\Sell\Product\EventListener\VirtualProductFileListener;
 use PrestaShopBundle\Form\Admin\Sell\Product\Stock\VirtualProductFileType;
@@ -49,11 +50,10 @@ class VirtualProductFileListenerTest extends FormListenerTestCase
     }
 
     /**
-     * @dataProvider getTestData
-     *
      * @param array<string, mixed> $formData
      * @param array<string, Constraint[]> $expectedFieldConstraints
      */
+    #[DataProvider('getTestData')]
     public function testUpdateFormConstraints(array $formData, array $expectedFieldConstraints): void
     {
         $form = $this->createForm(SimpleVirtualProductFileFormTest::class);

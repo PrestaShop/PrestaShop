@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Product\Update\Filler;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Category\Repository\CategoryRepository;
 use PrestaShop\PrestaShop\Adapter\Product\Repository\ProductRepository;
 use PrestaShop\PrestaShop\Adapter\Product\Update\Filler\SeoFiller;
@@ -21,13 +22,12 @@ use Product;
 class SeoFillerTest extends ProductFillerTestCase
 {
     /**
-     * @dataProvider getDataToTestUpdatablePropertiesFilling
-     *
      * @param Product $product
      * @param UpdateProductCommand $command
      * @param array $expectedUpdatableProperties
      * @param Product $expectedProduct
      */
+    #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     public function testFillsUpdatableProperties(
         Product $product,
         UpdateProductCommand $command,

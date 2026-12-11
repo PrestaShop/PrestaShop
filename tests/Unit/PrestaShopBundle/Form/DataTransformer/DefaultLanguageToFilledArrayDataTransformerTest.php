@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\PrestaShopBundle\Form\DataTransformer;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Form\DataTransformer\DefaultLanguageToFilledArrayDataTransformer;
 
@@ -26,9 +27,7 @@ class DefaultLanguageToFilledArrayDataTransformerTest extends TestCase
         $this->defaultLanguageId = 1;
     }
 
-    /**
-     * @dataProvider getInvalidValuesForModification
-     */
+    #[DataProvider('getInvalidValuesForModification')]
     public function testReverseTransformationItReturnsSameValueAsPassed($item)
     {
         $dataTransformer = new DefaultLanguageToFilledArrayDataTransformer($this->defaultLanguageId);

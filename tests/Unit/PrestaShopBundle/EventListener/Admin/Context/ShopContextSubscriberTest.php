@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\EventListener\Admin\Context;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PrestaShop\PrestaShop\Adapter\Feature\MultistoreFeature;
 use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
@@ -66,13 +67,12 @@ class ShopContextSubscriberTest extends ContextEventListenerTestCase
     }
 
     /**
-     * @dataProvider getMultiShopValues
-     *
      * @param ?ShopConstraint $tokenShopConstraint
      * @param ?array $employeeData
      * @param ShopConstraint $expectedShopConstraint
      * @param int $expectedShopId
      */
+    #[DataProvider('getMultiShopValues')]
     public function testMultiShop(?ShopConstraint $tokenShopConstraint, ?array $employeeData, ShopConstraint $expectedShopConstraint, int $expectedShopId): void
     {
         $event = $this->createRequestEvent(new Request());
@@ -227,8 +227,6 @@ class ShopContextSubscriberTest extends ContextEventListenerTestCase
     }
 
     /**
-     * @dataProvider getRedirectionValues
-     *
      * @param string|null $switchParameterValue
      * @param ShopConstraint|null $originalTokenShopConstraint
      * @param bool $redirectionExpected
@@ -236,6 +234,7 @@ class ShopContextSubscriberTest extends ContextEventListenerTestCase
      * @param ShopConstraint $expectedTokenShopConstraint
      * @param array $employeeData
      */
+    #[DataProvider('getRedirectionValues')]
     public function testMultiShopRedirection(?string $switchParameterValue, ?ShopConstraint $originalTokenShopConstraint, bool $redirectionExpected, string $expectedCookieValue, ShopConstraint $expectedTokenShopConstraint, array $employeeData = []): void
     {
         $requestParameters = null !== $switchParameterValue ? ['setShopContext' => $switchParameterValue] : [];
@@ -516,9 +515,7 @@ class ShopContextSubscriberTest extends ContextEventListenerTestCase
         ];
     }
 
-    /**
-     * @dataProvider provideLoginShopContext
-     */
+    #[DataProvider('provideLoginShopContext')]
     public function testInitShopContextOnLogin(array $employeeData, ?ShopConstraint $expectedShopConstraint): void
     {
         $token = $this->createMock(TokenInterface::class);

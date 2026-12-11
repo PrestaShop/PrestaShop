@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Routes;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Routes\RouteValidator;
 
@@ -33,9 +34,7 @@ class RouteValidatorTest extends TestCase
         $this->assertFalse((bool) $validator->doesRouteContainsRequiredKeywords('category_rule', 'category/{id}'));
     }
 
-    /**
-     * @dataProvider routeValidationProvider
-     */
+    #[DataProvider('routeValidationProvider')]
     public function testIsRouteValid($routeId, $rule, $expected)
     {
         $validator = new RouteValidator();

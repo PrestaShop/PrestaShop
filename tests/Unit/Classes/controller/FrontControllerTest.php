@@ -11,6 +11,7 @@ namespace Tests\Unit\Classes\Controller;
 use Context;
 use FrontControllerCore;
 use Link;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tools;
 
@@ -34,9 +35,7 @@ class FrontControllerTest extends TestCase
         Tools::setFallbackParameters([]);
     }
 
-    /**
-     * @dataProvider backAwarePageProvider
-     */
+    #[DataProvider('backAwarePageProvider')]
     public function testItAddsBackParameterToBackAwarePageLink(string $pageName): void
     {
         $_GET['back'] = 'https://shop.example.test/order';
@@ -48,9 +47,7 @@ class FrontControllerTest extends TestCase
         $this->assertSame($pageName . '?back=https://shop.example.test/order', $pageLink);
     }
 
-    /**
-     * @dataProvider invalidBackProvider
-     */
+    #[DataProvider('invalidBackProvider')]
     public function testItDoesNotAddBackParameterWhenBackIsNotValid(?string $back): void
     {
         if ($back !== null) {
@@ -82,9 +79,7 @@ class FrontControllerTest extends TestCase
         yield ['password'];
     }
 
-    /**
-     * @dataProvider logoutReferrerProvider
-     */
+    #[DataProvider('logoutReferrerProvider')]
     public function testLogoutRedirectUsesOnlyAnAllowedReferrerPath(
         mixed $referrer,
         ?string $expectedPath,

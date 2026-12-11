@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Context;
 
 use Currency;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Adapter\ContextStateManager;
@@ -25,13 +26,12 @@ class CurrencyContextBuilderTest extends ContextBuilderTestCase
     private const NON_EXISTENT_LANGUAGE_ID = 42;
 
     /**
-     * @dataProvider getCurrencyValues
-     *
      * @param int $languageId
      * @param string $expectedName
      * @param string $expectedSymbol
      * @param string $expectedPattern
      */
+    #[DataProvider('getCurrencyValues')]
     public function testBuild(int $languageId, string $expectedName, string $expectedSymbol, string $expectedPattern): void
     {
         $currency = $this->mockCurrency();

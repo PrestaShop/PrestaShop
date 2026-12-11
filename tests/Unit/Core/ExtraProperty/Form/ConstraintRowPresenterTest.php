@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Form;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Constraint\ExtraPropertyConstraintGrammar;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Constraint\ExtraPropertyConstraintParser;
@@ -30,10 +31,9 @@ class ConstraintRowPresenterTest extends TestCase
     }
 
     /**
-     * @dataProvider rowsProvider
-     *
      * @param list<array{name: string, options: string, composite_options: string, per_language: string}> $expected
      */
+    #[DataProvider('rowsProvider')]
     public function testRows(string $raw, array $expected): void
     {
         $this->assertSame($expected, ConstraintRowPresenter::rows($raw));

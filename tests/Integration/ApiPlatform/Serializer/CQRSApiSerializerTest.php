@@ -11,6 +11,7 @@ namespace Tests\Integration\ApiPlatform\Serializer;
 use ApiPlatform\Metadata\HttpOperation;
 use ApiPlatform\Validator\Exception\ValidationException;
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\Module\APIResources\ApiPlatform\Resources\ApiClient\ApiClientList;
 use PrestaShop\Module\APIResources\ApiPlatform\Resources\Hook;
@@ -591,9 +592,8 @@ class CQRSApiSerializerTest extends KernelTestCase
      * A union of scalars and DecimalNumber keeps the JSON type of a scalar value: PHP reflects the
      * class member first, but the CQRS normalizer tries the scalar members first (see
      * ScalarFirstUnionTypeExtractor), so DecimalNumber only catches what no scalar accepts.
-     *
-     * @dataProvider getScalarUnionValues
      */
+    #[DataProvider('getScalarUnionValues')]
     public function testDenormalizeUnionWithDecimalNumberKeepsScalarTypes(mixed $jsonValue, mixed $expected): void
     {
         $serializer = self::getContainer()->get(CQRSApiSerializer::class);

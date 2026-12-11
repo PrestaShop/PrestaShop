@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Adapter\Store\Validate;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Adapter\Store\Validate\StoreValidator;
@@ -16,9 +17,7 @@ use PrestaShop\PrestaShop\Core\Domain\Store\Exception\StoreConstraintException;
 
 class StoreValidatorTest extends TestCase
 {
-    /**
-     * @dataProvider getValidCoordinates
-     */
+    #[DataProvider('getValidCoordinates')]
     public function testValidCoordinatesAreAccepted(?string $latitude, ?string $longitude): void
     {
         $this->expectNotToPerformAssertions();
@@ -39,9 +38,7 @@ class StoreValidatorTest extends TestCase
         yield 'upper bounds' => ['90', '180'];
     }
 
-    /**
-     * @dataProvider getInvalidCoordinates
-     */
+    #[DataProvider('getInvalidCoordinates')]
     public function testInvalidCoordinatesAreRefused(?string $latitude, ?string $longitude, int $expectedCode): void
     {
         $this->expectException(StoreConstraintException::class);

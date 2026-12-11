@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Form\IdentifiableObject\DataFormatter;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataFormatter\CombinationListFormDataFormatter;
 
@@ -16,11 +17,10 @@ class CombinationListFormDataFormatterTest extends TestCase
     private const MODIFY_ALL_SHOPS_PREFIX = 'modify_all_shops_';
 
     /**
-     * @dataProvider getDataToFormat
-     *
      * @param array $bulkFormData
      * @param array $expectedFormattedData
      */
+    #[DataProvider('getDataToFormat')]
     public function testFormat(array $bulkFormData, array $expectedFormattedData): void
     {
         $formatter = new CombinationListFormDataFormatter(self::MODIFY_ALL_SHOPS_PREFIX);

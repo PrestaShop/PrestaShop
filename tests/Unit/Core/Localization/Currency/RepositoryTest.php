@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Localization\Currency;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Localization\Currency\CurrencyData;
 use PrestaShop\PrestaShop\Core\Localization\Currency\DataSourceInterface as CurrencyDataSourceInterface;
@@ -78,9 +79,8 @@ class RepositoryTest extends TestCase
      *                               Expected currency symbols, indexed by locale code
      *
      * @throws LocalizationException
-     *
-     * @dataProvider provideValidCurrencyCodes
      */
+    #[DataProvider('provideValidCurrencyCodes')]
     public function testGetCurrency($currencyCode, $expectedNames, $expectedSymbols)
     {
         $currency = $this->currencyRepository->getCurrency($currencyCode, 'fr-FR');

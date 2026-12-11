@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\PrestaShopBundle\Translation\Loader;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Translation\Loader\LegacyTranslationKey;
 
@@ -17,9 +18,8 @@ class LegacyTranslationKeyTest extends TestCase
      * @param string $expectedTheme
      * @param string $expectedSource
      * @param string $expectedHash
-     *
-     * @dataProvider provideTestCases
      */
+    #[DataProvider('provideTestCases')]
     public function testItParsesKeys($key, $expectedModule, $expectedTheme, $expectedSource, $expectedHash)
     {
         $parsed = LegacyTranslationKey::buildFromString($key);

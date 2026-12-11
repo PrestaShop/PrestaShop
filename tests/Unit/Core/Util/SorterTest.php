@@ -8,14 +8,13 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Util;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Util\Sorter;
 
 class SorterTest extends TestCase
 {
     /**
-     * @dataProvider dataProviderNatural
-     *
      * @param array $expected
      * @param array $array
      * @param string $order
@@ -24,6 +23,7 @@ class SorterTest extends TestCase
      *
      * @return void
      */
+    #[DataProvider('dataProviderNatural')]
     public function testNatural(
         array $expected,
         array $array,

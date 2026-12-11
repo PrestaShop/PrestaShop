@@ -12,6 +12,7 @@ use Cookie;
 use Employee;
 use Language;
 use Link;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\EntityMapper;
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
@@ -76,12 +77,11 @@ class AdminControllerTest extends TestCase
     /**
      * Check if html in trans is not escaped by trans method but escaped with htmlspecialchars on parameters
      *
-     * @dataProvider getControllersClasses
-     *
      * @param string $controllerClass
      *
      * @return void
      */
+    #[DataProvider('getControllersClasses')]
     public function testTrans(string $controllerClass): void
     {
         $testedController = new $controllerClass();
@@ -94,12 +94,11 @@ class AdminControllerTest extends TestCase
     }
 
     /**
-     * @dataProvider getControllersClasses
-     *
      * @param string $controllerClass
      *
      * @return void
      */
+    #[DataProvider('getControllersClasses')]
     public function testItShouldRunTheTestedController(string $controllerClass): void
     {
         /**

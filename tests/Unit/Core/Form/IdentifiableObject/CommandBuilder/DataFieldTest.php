@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\IdentifiableObject\CommandBuilder;
 
 use DateTime;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\DataField;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\DataFieldException;
@@ -16,9 +17,7 @@ use Symfony\Component\PropertyAccess\Exception\InvalidPropertyPathException;
 
 class DataFieldTest extends TestCase
 {
-    /**
-     * @dataProvider getValidParametersWithoutDefaultValue
-     */
+    #[DataProvider('getValidParametersWithoutDefaultValue')]
     public function testValidConstructorsWithoutDefaultValue(string $path, string $type): void
     {
         $dataField = new DataField($path, $type);
@@ -61,9 +60,7 @@ class DataFieldTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider getValidParametersWithDefaultValue
-     */
+    #[DataProvider('getValidParametersWithDefaultValue')]
     public function testValidConstructorsWithDefaultValue(string $path, string $type, $defaultValue): void
     {
         $dataField = new DataField($path, $type, $defaultValue);
@@ -98,9 +95,7 @@ class DataFieldTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider getInvalidParameters
-     */
+    #[DataProvider('getInvalidParameters')]
     public function testInvalidConstructors(string $path, string $type, string $expectedException): void
     {
         $this->expectException($expectedException);

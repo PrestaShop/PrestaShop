@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Grid;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
@@ -38,10 +39,9 @@ class ExtraPropertiesGridDefinitionModifierTest extends TestCase
     private const GRID_ID = 'product';
 
     /**
-     * @dataProvider provideColumnClassPerType
-     *
      * @param class-string<ColumnInterface> $expectedColumnClass
      */
+    #[DataProvider('provideColumnClassPerType')]
     public function testColumnClassAndFilterTypeDependOnLogicalType(
         ExtraPropertyType $type,
         string $expectedColumnClass,
@@ -133,10 +133,9 @@ class ExtraPropertiesGridDefinitionModifierTest extends TestCase
     }
 
     /**
-     * @dataProvider providePlacement
-     *
      * @param list<string> $expectedIds
      */
+    #[DataProvider('providePlacement')]
     public function testExplicitPlacement(string $gridEntry, bool $withActions, array $expectedIds): void
     {
         $grid = $this->buildGrid($withActions);

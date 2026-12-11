@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\EventListener\Admin\Context;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
 use PrestaShop\PrestaShop\Core\Context\LegacyControllerContextBuilder;
@@ -23,11 +24,10 @@ use Twig\Environment;
 class LegacyControllerContextSubscriberTest extends ContextEventListenerTestCase
 {
     /**
-     * @dataProvider getControllerNameValues
-     *
      * @param Request $request
      * @param string $expectedControllerName
      */
+    #[DataProvider('getControllerNameValues')]
     public function testControllerName(Request $request, string $expectedControllerName): void
     {
         $builder = $this->getBuilder();

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Search;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Search\Filters;
 use Tests\Resources\SampleFilters;
@@ -34,9 +35,7 @@ class FiltersTest extends TestCase
         $this->assertEquals([], $filters->getFilters());
     }
 
-    /**
-     * @dataProvider getValidOrderBy
-     */
+    #[DataProvider('getValidOrderBy')]
     public function testValidOrderBy(string $validOrderBy): void
     {
         $filters = new SampleFilters(['orderBy' => $validOrderBy]);
@@ -59,9 +58,7 @@ class FiltersTest extends TestCase
         yield ['`ca`.`test`'];
     }
 
-    /**
-     * @dataProvider getInvalidOrderBy
-     */
+    #[DataProvider('getInvalidOrderBy')]
     public function testInvalidOrderByd(string $invalidOrderBy): void
     {
         $filters = new Filters(['orderBy' => $invalidOrderBy]);
@@ -101,9 +98,7 @@ class FiltersTest extends TestCase
         yield ['ca.test`test`.'];
     }
 
-    /**
-     * @dataProvider getValidOrderWay
-     */
+    #[DataProvider('getValidOrderWay')]
     public function testSampleFiltersWithValidOrderWay(string $orderWay): void
     {
         $filters = new SampleFilters(['sortOrder' => $orderWay]);
@@ -123,9 +118,7 @@ class FiltersTest extends TestCase
         yield ['AsC'];
     }
 
-    /**
-     * @dataProvider getInvalidOrderWay
-     */
+    #[DataProvider('getInvalidOrderWay')]
     public function testSampleFiltersWithInvalidOrderWay(string $orderWay): void
     {
         $filters = new Filters(['sortOrder' => $orderWay]);
