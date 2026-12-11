@@ -188,7 +188,7 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
      */
     private function validateGroupName(string $name): void
     {
-        if (strlen($name) > 32) {
+        if (mb_strlen($name) > 32) {
             throw new GroupConstraintException(
                 sprintf('Customer group name cannot be longer than 32 characters. Got "%s"', $name),
                 GroupConstraintException::NAME_TOO_LONG

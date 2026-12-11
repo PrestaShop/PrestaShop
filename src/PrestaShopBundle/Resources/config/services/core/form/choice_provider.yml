@@ -19,6 +19,7 @@ services:
   PrestaShop\PrestaShop\Adapter\Form\ChoiceProvider\ModuleByIdChoiceProvider:
     arguments:
       $moduleRepository: '@PrestaShop\PrestaShop\Core\Module\ModuleRepository'
+      $installedModuleRepository: '@PrestaShopBundle\Entity\Repository\ModuleRepository'
 
   # Todo: migrate controllers to use DI and make this private.
   PrestaShop\PrestaShop\Core\Form\ChoiceProvider\CurrencyByIdChoiceProvider:

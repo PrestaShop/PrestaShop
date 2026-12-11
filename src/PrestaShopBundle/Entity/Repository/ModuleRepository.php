@@ -54,6 +54,25 @@ class ModuleRepository
     }
 
     /**
+     * @return array<int, string> technical names indexed by module id
+     */
+    public function getInstalledModuleNames(): array
+    {
+        $names = [];
+        $rows = $this->connection->createQueryBuilder()
+            ->select('m.id_module, m.name')
+            ->from($this->table, 'm')
+            ->orderBy('m.id_module', 'ASC')
+            ->executeQuery()
+            ->fetchAllAssociative();
+        foreach ($rows as $row) {
+            $names[(int) $row['id_module']] = (string) $row['name'];
+        }
+
+        return $names;
+    }
+
+    /**
      * Find enabled countries for module in shop.
      *
      * @param int $moduleId
