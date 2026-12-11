@@ -328,3 +328,5 @@ services:
   PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataHandler\CustomerGroupFormDataHandler:
     autowire: true
     public: false
+    arguments:
+      $queryBus: '@prestashop.core.query_bus'

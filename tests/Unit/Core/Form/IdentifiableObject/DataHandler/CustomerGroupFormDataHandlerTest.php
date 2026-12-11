@@ -9,12 +9,14 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\IdentifiableObject\DataHandler;
 
 use PHPUnit\Framework\TestCase;
+use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\SetCustomerGroupAuthorizedModulesCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\SetCustomerGroupCategoryReductionsCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\CategoryReduction;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 use PrestaShop\PrestaShop\Core\Domain\Module\ValueObject\ModuleId;
@@ -154,7 +156,49 @@ class CustomerGroupFormDataHandlerTest extends TestCase
         $this->assertSame([], $reductionsCommand->getCategoryReductions());
     }
 
-    private function buildDataHandler(?GroupId $createdGroupId = null): CustomerGroupFormDataHandler
+    public function testUpdateAppliesTheModulesToTheShopsAddedWithinTheContext(): void
+    {
+        // The group was on shop 1, shops 2 and 3 are added, only shop 2 is in the context
+        $this->buildDataHandler(null, [1])->update(7, [
+            'name' => [1 => 'Wholesale'],
+            'reduction' => '5',
+            'price_display_method' => (string) CustomerGroupType::PRICE_DISPLAY_TAX_INCLUDED,
+            'show_prices' => true,
+            'shop_association' => ['1', '2', '3'],
+            'authorized_modules' => ['12'],
+        ]);
+
+        $this->assertCount(3, $this->dispatchedCommands);
+        [, $editCommand, $addedShopModulesCommand] = $this->dispatchedCommands;
+        $this->assertInstanceOf(EditCustomerGroupCommand::class, $editCommand);
+        $this->assertInstanceOf(SetCustomerGroupAuthorizedModulesCommand::class, $addedShopModulesCommand);
+        $this->assertSame(
+            [12],
+            array_map(static fn (ModuleId $moduleId): int => $moduleId->getValue(), $addedShopModulesCommand->getModuleIds())
+        );
+        $this->assertEquals(ShopConstraint::shop(2), $addedShopModulesCommand->getShopConstraint());
+    }
+
+    public function testUpdateKeepsEveryModuleOnTheShopsAddedFromAContextTheGroupWasNotOn(): void
+    {
+        // The group was on shop 3 only, so the form showed no module for the shops of the context
+        $this->buildDataHandler(null, [3])->update(7, [
+            'name' => [1 => 'Wholesale'],
+            'reduction' => '5',
+            'price_display_method' => (string) CustomerGroupType::PRICE_DISPLAY_TAX_INCLUDED,
+            'show_prices' => true,
+            'shop_association' => ['1', '3'],
+            'authorized_modules' => [],
+        ]);
+
+        $this->assertCount(2, $this->dispatchedCommands);
+        $this->assertInstanceOf(EditCustomerGroupCommand::class, $this->dispatchedCommands[1]);
+    }
+
+    /**
+     * @param int[] $previousShopIds
+     */
+    private function buildDataHandler(?GroupId $createdGroupId = null, array $previousShopIds = self::CONTEXT_SHOP_IDS): CustomerGroupFormDataHandler
     {
         $commandBus = $this->createMock(CommandBusInterface::class);
         $commandBus
@@ -170,7 +214,12 @@ class CustomerGroupFormDataHandlerTest extends TestCase
         $shopContext->method('getAssociatedShopIds')->willReturn(self::CONTEXT_SHOP_IDS);
         $shopContext->method('getShopConstraint')->willReturn(ShopConstraint::shop(2));
 
-        return new CustomerGroupFormDataHandler($commandBus, $shopContext);
+        $queryBus = $this->createMock(CommandBusInterface::class);
+        $queryBus->method('handle')->willReturn(
+            new EditableCustomerGroup(7, [1 => 'Wholesale'], new DecimalNumber('5'), false, true, $previousShopIds)
+        );
+
+        return new CustomerGroupFormDataHandler($commandBus, $queryBus, $shopContext);
     }
 
     /**
