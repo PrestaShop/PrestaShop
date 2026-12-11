@@ -10,7 +10,9 @@ namespace Tests\Unit\PrestaShopBundle\EventListener\API\Context;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PrestaShop\PrestaShop\Adapter\Feature\MultistoreFeature;
+use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
 use PrestaShop\PrestaShop\Core\Context\ShopContextBuilder;
+use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\ShopNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
@@ -28,6 +30,8 @@ class ShopContextListenerTest extends ContextEventListenerTestCase
     private const QUERY_SECOND_SHOP_ID = 99;
     private const QUERY_SHOP_GROUP_ID = 69;
     private const OTHER_SHOP_GROUP_ID = 70;
+    private const UNKNOWN_SHOP_ID = 999;
+    private const UNKNOWN_SHOP_GROUP_ID = 998;
 
     /**
      * Stubbed installation for the representative-shop rule: the default shop (42) and
@@ -52,7 +56,8 @@ class ShopContextListenerTest extends ContextEventListenerTestCase
             $shopContextBuilder,
             $this->mockMultistoreFeature(false),
             $this->mockConfiguration(['PS_SHOP_DEFAULT' => self::DEFAULT_SHOP_ID]),
-            $this->mockShopListResolver()
+            $this->mockShopListResolver(),
+            $this->mockExistingShops()
         );
         $listener->onKernelRequest($event);
         $expectedShopConstraint = ShopConstraint::shop(self::DEFAULT_SHOP_ID);
@@ -82,7 +87,8 @@ class ShopContextListenerTest extends ContextEventListenerTestCase
             $shopContextBuilder,
             $this->mockMultistoreFeature(true),
             $this->mockConfiguration(['PS_SHOP_DEFAULT' => self::DEFAULT_SHOP_ID]),
-            $this->mockShopListResolver()
+            $this->mockShopListResolver(),
+            $this->mockExistingShops()
         );
         $listener->onKernelRequest($event);
 
@@ -222,7 +228,8 @@ class ShopContextListenerTest extends ContextEventListenerTestCase
             $shopContextBuilder,
             $this->mockMultistoreFeature(true),
             $this->mockConfiguration(['PS_SHOP_DEFAULT' => self::DEFAULT_SHOP_ID]),
-            $this->mockShopListResolver()
+            $this->mockShopListResolver(),
+            $this->mockExistingShops()
         );
         $listener->onKernelRequest($event);
 
@@ -236,6 +243,104 @@ class ShopContextListenerTest extends ContextEventListenerTestCase
         $this->assertInstanceOf(JsonResponse::class, $response);
         $this->assertEquals(JsonResponse::HTTP_BAD_REQUEST, $response->getStatusCode());
         $this->assertStringContainsString('Multi shop is enabled, you must specify a shop context', $response->getContent());
+    }
+
+    /**
+     * @dataProvider getRequestsWithUnknownShop
+     */
+    public function testUnknownShopAnswersNotFoundWhenMultishopIsEnabled(Request $request): void
+    {
+        $event = $this->createRequestEvent($request);
+
+        $shopContextBuilder = new ShopContextBuilder(
+            $this->mockShopRepository(self::DEFAULT_SHOP_ID),
+            $this->mockContextStateManager(),
+            $this->mockMultistoreFeature(true)
+        );
+        $listener = new ShopContextListener(
+            $shopContextBuilder,
+            $this->mockMultistoreFeature(true),
+            $this->mockConfiguration(['PS_SHOP_DEFAULT' => self::DEFAULT_SHOP_ID]),
+            $this->mockShopListResolver(),
+            $this->mockExistingShops()
+        );
+        $listener->onKernelRequest($event);
+
+        // The shop context is not set up, so no later listener builds it with the unknown shop
+        $this->assertNull($this->getPrivateField($shopContextBuilder, 'shopId'));
+        $this->assertNull($this->getPrivateField($shopContextBuilder, 'shopConstraint'));
+        $this->assertFalse($event->getRequest()->attributes->has('shopConstraint'));
+
+        $response = $event->getResponse();
+        $this->assertInstanceOf(JsonResponse::class, $response);
+        $this->assertEquals(JsonResponse::HTTP_NOT_FOUND, $response->getStatusCode());
+        $this->assertStringContainsString(sprintf('Shop #%d does not exist', self::UNKNOWN_SHOP_ID), $response->getContent());
+    }
+
+    public static function getRequestsWithUnknownShop(): iterable
+    {
+        yield 'unknown single shop query parameter' => [
+            new Request(['shopId' => self::UNKNOWN_SHOP_ID]),
+        ];
+
+        yield 'unknown single shop request parameter' => [
+            new Request([], ['shopId' => self::UNKNOWN_SHOP_ID]),
+        ];
+
+        yield 'shop collection with only an unknown shop' => [
+            new Request(['shopIds' => (string) self::UNKNOWN_SHOP_ID]),
+        ];
+
+        yield 'shop collection whose representative shop exists but another shop does not' => [
+            new Request(['shopIds' => self::QUERY_SHOP_ID . ',' . self::UNKNOWN_SHOP_ID]),
+        ];
+
+        yield 'shop collection array with an unknown shop' => [
+            new Request(['shopIds' => [self::UNKNOWN_SHOP_ID, self::QUERY_SHOP_ID]]),
+        ];
+    }
+
+    public function testUnknownShopGroupIsLeftToTheEndpoint(): void
+    {
+        // A shop group names no shop: an unknown group keeps reaching the endpoint, which maps its own error
+        $event = $this->createRequestEvent(new Request(['shopGroupId' => self::UNKNOWN_SHOP_GROUP_ID]));
+
+        $shopContextBuilder = new ShopContextBuilder(
+            $this->mockShopRepository(self::DEFAULT_SHOP_ID),
+            $this->mockContextStateManager(),
+            $this->mockMultistoreFeature(true)
+        );
+        $listener = new ShopContextListener(
+            $shopContextBuilder,
+            $this->mockMultistoreFeature(true),
+            $this->mockConfiguration(['PS_SHOP_DEFAULT' => self::DEFAULT_SHOP_ID]),
+            $this->mockShopListResolver(),
+            $this->mockExistingShops()
+        );
+        $listener->onKernelRequest($event);
+
+        $this->assertNull($event->getResponse());
+        $this->assertEquals(ShopConstraint::shopGroup(self::UNKNOWN_SHOP_GROUP_ID), $this->getPrivateField($shopContextBuilder, 'shopConstraint'));
+        $this->assertEquals(self::DEFAULT_SHOP_ID, $this->getPrivateField($shopContextBuilder, 'shopId'));
+    }
+
+    /**
+     * Shop repository of the stubbed SHOPS_BY_GROUP installation: assertShopExists() throws
+     * for any shop that is not part of it.
+     */
+    private function mockExistingShops(): ShopRepository|MockObject
+    {
+        $existingShopIds = array_merge(...array_values(self::SHOPS_BY_GROUP));
+        $shopRepository = $this->createMock(ShopRepository::class);
+        $shopRepository->method('assertShopExists')->willReturnCallback(
+            static function (ShopId $shopId) use ($existingShopIds): void {
+                if (!in_array($shopId->getValue(), $existingShopIds, true)) {
+                    throw new ShopNotFoundException(sprintf('shop #%d does not exist', $shopId->getValue()));
+                }
+            }
+        );
+
+        return $shopRepository;
     }
 
     /**
