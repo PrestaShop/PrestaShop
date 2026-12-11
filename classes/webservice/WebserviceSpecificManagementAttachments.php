@@ -287,6 +287,14 @@ class WebserviceSpecificManagementAttachmentsCore implements WebserviceSpecificM
      */
     public function executeFileAddAndEdit(): void
     {
+        // Reject malformed metadata before uploading a file or removing the old one.
+        if (isset($_POST['name']) && !is_string($_POST['name'])) {
+            throw new WebserviceException(
+                'The attachment name must be a string. Use the attachment resource to update translated names.',
+                [2, Response::HTTP_BAD_REQUEST]
+            );
+        }
+
         // Load attachment without checking the method, because of
         // PUT which is cleared the $_FILES var in multipart/form context
         $attachmentId = null;
