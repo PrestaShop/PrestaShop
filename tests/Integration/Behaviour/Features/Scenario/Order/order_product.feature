@@ -53,6 +53,9 @@ Feature: Order from Back Office (BO)
     ## Remove product
     When I delete product product12345
     Then product product12345 should not exist anymore
+    And the order line with reference "product12345" in order "bo_order1" should have the following catalog status:
+      | product_exists_in_catalog     | 0 |
+      | combination_exists_in_catalog | 0 |
     ## Check customization
     Then the order "bo_order1" should have following customizations:
       | productReference | type | name       | value |

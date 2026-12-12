@@ -246,7 +246,9 @@ final class GetOrderProductsForViewingHandler extends AbstractOrderHandler imple
                 $packItems,
                 $product['customizations'],
                 $product['product_mpn'],
-                $shipmentIds
+                $shipmentIds,
+                (bool) $product['product_exists_in_catalog'],
+                (bool) $product['combination_exists_in_catalog']
             );
         }
 
