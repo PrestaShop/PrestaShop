@@ -62,6 +62,7 @@ services:
       - '%modules_dir%'
       - "%translations_dir%"
       - '@prestashop.translation.extractor.extra_property'
+      - '@prestashop.translation.extractor.mail_theme'
 
   prestashop.translation.backoffice_provider:
     class: PrestaShopBundle\Translation\Provider\BackOfficeProvider
@@ -234,6 +235,46 @@ services:
     lazy: true
     arguments:
       - '@PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionRepositoryInterface'
+
+  # Each extractor owns its lexer and visitors; missing callables use the renderer's definitions.
+  prestashop.translation.extractor.mail_theme.twig:
+    class: Twig\Environment
+    shared: false
+    arguments:
+      - '@twig.loader'
+      - charset: '%kernel.charset%'
+        cache: false
+        autoescape: name
+    calls:
+      - [ addExtension, [ '@prestashop.translation.extractor.mail_theme.translation_extension' ] ]
+      - [ addExtension, [ '@PrestaShopBundle\Twig\RawPurifiedExtension' ] ]
+      - [ registerUndefinedFunctionCallback, [ [ '@twig', 'getFunction' ] ] ]
+      - [ registerUndefinedFilterCallback, [ [ '@twig', 'getFilter' ] ] ]
+      - [ registerUndefinedTestCallback, [ [ '@twig', 'getTest' ] ] ]
+
+  prestashop.translation.extractor.mail_theme.translation_extension:
+    class: PrestaShop\TranslationToolsBundle\Twig\Extension\TranslationExtension
+    shared: false
+
+  prestashop.translation.extractor.mail_theme.twig_extractor:
+    class: PrestaShop\TranslationToolsBundle\Translation\Extractor\TwigExtractor
+    shared: false
+    arguments:
+      - '@prestashop.translation.extractor.mail_theme.twig'
+
+  prestashop.translation.extractor.twig_template_resources_resolver:
+    class: PrestaShop\PrestaShop\Core\Translation\Storage\Extractor\TwigTemplateResourcesResolver
+    arguments:
+      - '@prestashop.translation.extractor.mail_theme.twig'
+      - '@logger'
+
+  prestashop.translation.extractor.mail_theme:
+    class: PrestaShop\PrestaShop\Core\Translation\Storage\Extractor\MailThemeExtractor
+    arguments:
+      - '@prestashop.core.mail_template.theme_catalog'
+      - '@prestashop.translation.extractor.twig_template_resources_resolver'
+      - !service_closure '@prestashop.translation.extractor.mail_theme.twig_extractor'
+      - '@logger'
 
   prestashop.translation.legacy_module.extractor:
     class: PrestaShopBundle\Translation\Extractor\LegacyModuleExtractor
