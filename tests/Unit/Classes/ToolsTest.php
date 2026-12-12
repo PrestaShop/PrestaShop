@@ -401,6 +401,42 @@ class ToolsTest extends TestCase
         $this->assertSame($expectedDomain, Tools::extractHost($url));
     }
 
+    public function providerUrlBelongsToShop(): iterable
+    {
+        yield 'empty' => ['', true];
+        yield 'relative path' => ['/my-account', true];
+        yield 'relative page' => ['index.php?controller=order&step=1', true];
+        yield 'page name' => ['my-account', true];
+        yield 'absolute URL on the shop' => ['https://shop.example/my-account', true];
+        yield 'absolute URL on the shop with a port' => ['http://shop.example:8080/my-account', true];
+        yield 'absolute URL on another host' => ['https://other.example/my-account', false];
+        yield 'shop host used as a subdomain' => ['https://shop.example.other.example/', false];
+        yield 'shop host in the user info' => ['https://shop.example@other.example/', false];
+        yield 'protocol-relative URL on the shop' => ['//shop.example/my-account', true];
+        yield 'protocol-relative URL on another host' => ['//other.example/my-account', false];
+        yield 'protocol-relative URL written with backslashes' => ['\\\\other.example/my-account', false];
+        yield 'protocol-relative URL written with a slash and a backslash' => ['/\\other.example/my-account', false];
+        yield 'scheme without a host' => ['javascript:alert(1)', false];
+        yield 'data URL' => ['data:text/html,hello', false];
+        yield 'unparsable URL' => ['http:///my-account', false];
+    }
+
+    /**
+     * @dataProvider providerUrlBelongsToShop
+     */
+    public function testUrlBelongsToShop(string $url, bool $expected): void
+    {
+        $server = $_SERVER;
+        unset($_SERVER['HTTP_X_FORWARDED_SERVER']);
+        $_SERVER['SERVER_NAME'] = 'shop.example';
+
+        try {
+            $this->assertSame($expected, Tools::urlBelongsToShop($url));
+        } finally {
+            $_SERVER = $server;
+        }
+    }
+
     public function providerRoundHelper(): array
     {
         return [
