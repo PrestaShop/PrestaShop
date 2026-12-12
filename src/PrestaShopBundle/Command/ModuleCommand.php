@@ -4,8 +4,6 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
-declare(strict_types=1);
-
 namespace PrestaShopBundle\Command;
 
 use Employee;
