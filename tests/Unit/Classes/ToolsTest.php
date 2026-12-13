@@ -419,12 +419,16 @@ class ToolsTest extends TestCase
         yield 'scheme without a host' => ['javascript:alert(1)', false];
         yield 'data URL' => ['data:text/html,hello', false];
         yield 'unparsable URL' => ['http:///my-account', false];
+        yield 'null input' => [null, false];
+        yield 'integer input' => [42, false];
+        yield 'boolean input' => [true, false];
+        yield 'array input' => [['https://evil.example'], false];
     }
 
     /**
      * @dataProvider providerUrlBelongsToShop
      */
-    public function testUrlBelongsToShop(string $url, bool $expected): void
+    public function testUrlBelongsToShop(mixed $url, bool $expected): void
     {
         $server = $_SERVER;
         unset($_SERVER['HTTP_X_FORWARDED_SERVER']);

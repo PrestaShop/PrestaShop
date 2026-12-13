@@ -511,8 +511,12 @@ class ToolsCore
      */
     public static function urlBelongsToShop($url)
     {
+        if (!is_string($url)) {
+            return false;
+        }
+
         // Browsers read a backslash as a slash, so "/\host" is as protocol-relative as "//host"
-        $parsed = parse_url(str_replace('\\', '/', (string) $url));
+        $parsed = parse_url(str_replace('\\', '/', $url));
         if (!is_array($parsed)) {
             return false;
         }
