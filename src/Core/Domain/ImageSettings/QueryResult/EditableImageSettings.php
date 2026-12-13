@@ -7,6 +7,8 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Domain\ImageSettings\QueryResult;
 
+use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ValueObject\ProductImageFormatExclusions;
+
 /**
  * Transfers image settings data for editing
  */
@@ -22,8 +24,14 @@ class EditableImageSettings
         private readonly int $generationMethod,
         private readonly int $pictureMaxSize,
         private readonly int $pictureMaxWidth,
-        private readonly int $pictureMaxHeight
+        private readonly int $pictureMaxHeight,
+        private readonly ProductImageFormatExclusions $productExclusions = new ProductImageFormatExclusions(),
     ) {
+    }
+
+    public function getProductExclusions(): ProductImageFormatExclusions
+    {
+        return $this->productExclusions;
     }
 
     public function getFormats(): array

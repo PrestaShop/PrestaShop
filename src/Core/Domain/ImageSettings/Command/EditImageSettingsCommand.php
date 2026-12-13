@@ -8,12 +8,15 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Domain\ImageSettings\Command;
 
+use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ValueObject\ProductImageFormatExclusions;
+
 /**
  * Command that edits image settings
  */
 class EditImageSettingsCommand
 {
     private array $formats;
+    private ?ProductImageFormatExclusions $productExclusions = null;
     private string $baseFormat;
     private int $avifQuality;
     private int $jpegQuality;
@@ -23,6 +26,16 @@ class EditImageSettingsCommand
     private int $pictureMaxSize;
     private int $pictureMaxWidth;
     private int $pictureMaxHeight;
+
+    public function setProductExclusions(ProductImageFormatExclusions $productExclusions): void
+    {
+        $this->productExclusions = $productExclusions;
+    }
+
+    public function getProductExclusions(): ?ProductImageFormatExclusions
+    {
+        return $this->productExclusions;
+    }
 
     public function setFormats(array $formats): void
     {

@@ -122,9 +122,8 @@ class ImageThumbnailsRegenerator
          *
          * In case of .jpg images, the actual format inside is decided by ImageManager.
          */
-        $configuredImageFormats = $this->imageFormatConfiguration->getGenerationFormats();
-
         if (!$productsImages) {
+            $configuredImageFormats = $this->imageFormatConfiguration->getGenerationFormats();
             foreach (scandir($dir, SCANDIR_SORT_NONE) as $originalImageName) {
                 /*
                  * Let's find all original image files in this folder.
@@ -181,13 +180,18 @@ class ImageThumbnailsRegenerator
                 }
             }
         } else {
+            $formatsByType = [];
+            foreach ($type as $imageType) {
+                $formatsByType[$imageType->getId()] = $this->imageFormatConfiguration->getProductGenerationFormats($imageType->getId());
+            }
+
             foreach ($this->productImageRepository->iterateImagesForThumbnailGeneration() as $imageForThumbnailGeneration) {
                 $originalImagePath = $this->productImagePathFactory->getPath(
                     $imageForThumbnailGeneration->getImageId()
                 );
                 if (file_exists($originalImagePath) && filesize($originalImagePath)) {
                     foreach ($type as $imageType) {
-                        foreach ($configuredImageFormats as $imageFormat) {
+                        foreach ($formatsByType[$imageType->getId()] as $imageFormat) {
                             $thumbnailPath = $this->productImagePathFactory->getPathByType(
                                 $imageForThumbnailGeneration->getImageId(),
                                 $imageType->getName(),

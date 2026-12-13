@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Form\Admin\Improve\Design\ImageSettings;
 
+use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\ImageTypeChoiceProvider;
 use PrestaShop\PrestaShop\Core\Image\AvifExtensionChecker;
 use PrestaShopBundle\Form\Admin\Type\TranslatorAwareType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -23,6 +24,7 @@ class ImageSettingsType extends TranslatorAwareType
         TranslatorInterface $translator,
         array $locales,
         private readonly AvifExtensionChecker $avifExtensionChecker,
+        private readonly ?ImageTypeChoiceProvider $imageTypeChoiceProvider = null,
     ) {
         parent::__construct($translator, $locales);
     }
@@ -53,6 +55,30 @@ class ImageSettingsType extends TranslatorAwareType
                     return ['disabled' => $choice === 'jpg' || $choice === 'avif' && !$avifEnabled];
                 },
             ])
+        ;
+
+        if (null !== $this->imageTypeChoiceProvider) {
+            $productTypes = [
+                'choices' => $this->imageTypeChoiceProvider->getProductChoices(),
+                'choice_translation_domain' => false,
+                'multiple' => true,
+                'expanded' => true,
+                'required' => false,
+            ];
+
+            $builder
+                ->add('exclude-webp', ChoiceType::class, [
+                    'label' => $this->trans('Skip WebP for these product image types', 'Admin.Design.Feature'),
+                    'help' => $this->trans('Leave all boxes unchecked to use the formats selected above. Existing files are kept.', 'Admin.Design.Help'),
+                ] + $productTypes)
+                ->add('exclude-avif', ChoiceType::class, [
+                    'label' => $this->trans('Skip AVIF for these product image types', 'Admin.Design.Feature'),
+                    'help' => $this->trans('The base image is always generated, even if you skip both WebP and AVIF.', 'Admin.Design.Help'),
+                ] + $productTypes)
+            ;
+        }
+
+        $builder
             ->add('base-format', ChoiceType::class, [
                 'label' => $this->trans('Base format', 'Admin.Design.Feature'),
                 'help' => $this->trans('JPEG images have a small file size and standard quality. PNG images have a larger file size, a higher quality and support transparency. Note that in all cases, these thumbnails will have .jpg extension.', 'Admin.Design.Feature'),

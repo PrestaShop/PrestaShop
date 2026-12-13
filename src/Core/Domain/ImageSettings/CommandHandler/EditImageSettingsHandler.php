@@ -31,6 +31,7 @@ final class EditImageSettingsHandler extends AbstractObjectModelHandler implemen
     {
         $this->imageConfiguration->updateConfiguration([
             'formats' => $command->getFormats(),
+            'product-exclusions' => $command->getProductExclusions(),
             'base-format' => $command->getBaseFormat(),
             'avif-quality' => $command->getAvifQuality(),
             'jpeg-quality' => $command->getJpegQuality(),
