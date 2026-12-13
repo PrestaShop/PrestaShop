@@ -173,6 +173,24 @@ class RegenerateThumbnailsCommandTest extends TestCase
     }
 
     /**
+     * @dataProvider invalidWorkersProvider
+     */
+    public function testInvalidWorkers(string $workers): void
+    {
+        $this->commandBus->expects($this->never())->method('handle');
+
+        $this->assertSame(Command::FAILURE, $this->tester->execute(['image' => 'products', '--workers' => $workers]));
+    }
+
+    public static function invalidWorkersProvider(): iterable
+    {
+        yield 'not a number' => ['abc'];
+        yield 'zero' => ['0'];
+        yield 'negative' => ['-2'];
+        yield 'decimal' => ['1.5'];
+    }
+
+    /**
      * @dataProvider invalidWorkerProvider
      */
     public function testInvalidWorker(string $worker): void

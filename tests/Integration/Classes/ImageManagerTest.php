@@ -19,6 +19,7 @@ use Symfony\Component\Filesystem\Filesystem;
 class ImageManagerTest extends TestCase
 {
     private const MEGABYTE = 1048576;
+    private const IMPORTED_CATEGORY_ID = 999999;
 
     private string $dir;
 
@@ -60,13 +61,25 @@ class ImageManagerTest extends TestCase
 
     public function testUndecodableSourceIsNotKept(): void
     {
-        $corrupted = $this->createSource(400, 300, 'png');
-        $content = file_get_contents($corrupted);
-        // Keep the PNG header readable but break the compressed pixel data
-        file_put_contents($corrupted, substr($content, 0, 45) . str_repeat("\xFF", 64) . substr($content, 109));
-
-        $this->assertFalse(@ImageManager::resize($corrupted, $this->dir . 'corrupted.jpg', 100, 100));
+        $this->assertFalse(@ImageManager::resize($this->createCorruptedSource(), $this->dir . 'corrupted.jpg', 100, 100));
         $this->assertTrue(ImageManager::resize($this->createSource(400, 300), $this->dir . 'valid.jpg', 100, 100));
+    }
+
+    public function testImportOfAnUndecodableSourceFails(): void
+    {
+        if (DIRECTORY_SEPARATOR === '\\') {
+            $this->markTestSkipped('The import reads a drive letter as a URL scheme, a local source cannot be used on Windows.');
+        }
+        $imported = _PS_CAT_IMG_DIR_ . self::IMPORTED_CATEGORY_ID . '.jpg';
+
+        try {
+            $this->assertTrue(ImageManager::copyImg(self::IMPORTED_CATEGORY_ID, null, $this->createSource(400, 300, 'png'), 'categories', false));
+            unlink($imported);
+            $this->assertFalse(@ImageManager::copyImg(self::IMPORTED_CATEGORY_ID, null, $this->createCorruptedSource(), 'categories', false));
+            $this->assertFileDoesNotExist($imported);
+        } finally {
+            @unlink($imported);
+        }
     }
 
     public function testKeptSourceIsGivenUpWhenTheNextThumbnailDoesNotFitInMemory(): void
@@ -320,6 +333,16 @@ class ImageManagerTest extends TestCase
         ini_set('memory_limit', (string) $limit);
 
         return $limit - self::MEGABYTE - 65536 - memory_get_usage();
+    }
+
+    private function createCorruptedSource(): string
+    {
+        $corrupted = $this->createSource(400, 300, 'png');
+        $content = file_get_contents($corrupted);
+        // Keep the PNG header readable but break the compressed pixel data
+        file_put_contents($corrupted, substr($content, 0, 45) . str_repeat("\xFF", 64) . substr($content, 109));
+
+        return $corrupted;
     }
 
     private function createSource(int $width, int $height, string $format = 'jpg'): string

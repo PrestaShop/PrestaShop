@@ -60,7 +60,7 @@ class RegenerateThumbnailsCommand extends Command
         $image = $input->getArgument('image');
         $imageTypeId = $input->getArgument('image-type');
         $erase = (bool) $input->getOption('delete');
-        $workers = (int) $input->getOption('workers');
+        $workers = $input->getOption('workers');
         $worker = $input->getOption('worker');
 
         try {
@@ -101,6 +101,13 @@ class RegenerateThumbnailsCommand extends Command
                 }
             }
         }
+
+        if (!ctype_digit((string) $workers) || (int) $workers < 1) {
+            $io->error(sprintf('Workers "%s" is invalid. It must be a positive integer.', $workers));
+
+            return self::FAILURE;
+        }
+        $workers = (int) $workers;
 
         $workerCount = 1;
         $workerIndex = null;

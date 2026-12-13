@@ -926,7 +926,12 @@ class ImageManagerCore
             $tgt_width = $tgt_height = 0;
             $src_width = $src_height = 0;
             $error = 0;
-            ImageManager::resize($tmpfile, $path . '.jpg', null, null, 'jpg', false, $error, $tgt_width, $tgt_height, 5, $src_width, $src_height);
+            if (!ImageManager::resize($tmpfile, $path . '.jpg', null, null, 'jpg', false, $error, $tgt_width, $tgt_height, 5, $src_width, $src_height)) {
+                @unlink($orig_tmpfile);
+                ImageManager::clearDecodedSource();
+
+                return false;
+            }
             $images_types = ImageType::getImagesTypes($entity, true);
 
             if ($regenerate) {

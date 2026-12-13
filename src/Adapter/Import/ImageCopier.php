@@ -136,7 +136,7 @@ final class ImageCopier
             $targetWidth = $targetHeight = 0;
             $sourceWidth = $sourceHeight = 0;
             $error = 0;
-            ImageManager::resize(
+            if (!ImageManager::resize(
                 $tmpFile,
                 $path . '.jpg',
                 null,
@@ -149,7 +149,12 @@ final class ImageCopier
                 5,
                 $sourceWidth,
                 $sourceHeight
-            );
+            )) {
+                @unlink($origTmpfile);
+                ImageManager::clearDecodedSource();
+
+                return false;
+            }
             $imagesTypes = ImageType::getImagesTypes($entity, true);
 
             if ($regenerate) {
