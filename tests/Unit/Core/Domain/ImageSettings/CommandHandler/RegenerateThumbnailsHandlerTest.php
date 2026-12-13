@@ -6,6 +6,7 @@
 
 namespace Tests\Core\Domain\ImageSettings\CommandHandler;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Image\ThumbnailRegenerationStorage;
@@ -118,18 +119,42 @@ class RegenerateThumbnailsHandlerTest extends TestCase
         $this->addToAssertionCount(1); // Assert no exceptions were thrown
     }
 
-    public function testFailedDeletionStopsBeforeGeneration(): void
+    #[DataProvider('provideDeletionFailures')]
+    public function testFailedDeletionStopsBeforeGeneration(?ImageNotDeletedException $deletionException): void
     {
         $this->languageRepository->method('findAll')->willReturn([]);
         $this->imageTypeRepository->method('findBy')->willReturn([]);
-        $this->imageThumbnailsRegenerator->expects($this->once())
-            ->method('deletePreviousImages')
-            ->willReturn(false);
+        $deletion = $this->imageThumbnailsRegenerator->expects($this->once())
+            ->method('deletePreviousImages');
+
+        if ($deletionException === null) {
+            $deletion->willReturn(false);
+        } else {
+            $deletion->willThrowException($deletionException);
+        }
+
         $this->imageThumbnailsRegenerator->expects($this->never())->method('regenerateNewImages');
+        $this->translator->expects($this->once())->method('trans')
+            ->with(
+                'Cannot write images for this type: %1$s. Please check the %2$s folder\'s writing permissions.',
+                [ImageDomain::CATEGORIES->value, _PS_CAT_IMG_DIR_],
+                'Admin.Design.Notification'
+            )
+            ->willReturn('Translated write error');
 
-        $this->expectException(ImageNotDeletedException::class);
+        try {
+            $this->handler->handle(new RegenerateThumbnailsCommand(ImageDomain::CATEGORIES->value, 0, true));
+            self::fail('A failed deletion must stop regeneration.');
+        } catch (RegenerateThumbnailsWriteException $e) {
+            self::assertSame('Translated write error', $e->getMessage());
+            self::assertSame($deletionException, $e->getPrevious());
+        }
+    }
 
-        $this->handler->handle(new RegenerateThumbnailsCommand(ImageDomain::CATEGORIES->value, 0, true));
+    public static function provideDeletionFailures(): iterable
+    {
+        yield 'false result' => [null];
+        yield 'deletion exception' => [new ImageNotDeletedException('Unable to delete thumbnail')];
     }
 
     public function testReservedBatchRunPreventsSynchronousRegeneration(): void

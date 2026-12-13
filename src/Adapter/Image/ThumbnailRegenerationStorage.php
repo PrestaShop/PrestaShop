@@ -242,8 +242,8 @@ final class ThumbnailRegenerationStorage
         $state['result'] = ['status' => 'cancelled', 'errorCode' => 0, 'errors' => []];
         $state['lastActivity'] = time();
 
-        $this->clearLists();
         $this->write(self::STATE_KEY, $state);
+        $this->clearLists();
 
         return $state;
     }

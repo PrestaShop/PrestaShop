@@ -90,12 +90,29 @@ final class RegenerateThumbnailsHandler extends AbstractObjectModelHandler imple
 
             // If user asked to erase images, let's do it first
             if ($command->erasePreviousImages()) {
-                if (!$this->imageThumbnailsRegenerator->deletePreviousImages(
-                    $imageDomain->getDirectory(),
-                    $imageTypes,
-                    $imageDomain->isProduct()
-                )) {
-                    throw new ImageNotDeletedException(sprintf('Unable to delete images in "%s"', $imageDomain->getDirectory()));
+                $imagesDeleted = false;
+                $deletionException = null;
+
+                try {
+                    $imagesDeleted = $this->imageThumbnailsRegenerator->deletePreviousImages(
+                        $imageDomain->getDirectory(),
+                        $imageTypes,
+                        $imageDomain->isProduct()
+                    );
+                } catch (ImageNotDeletedException $e) {
+                    $deletionException = $e;
+                }
+
+                if (!$imagesDeleted) {
+                    throw new RegenerateThumbnailsWriteException(
+                        $this->translator->trans(
+                            'Cannot write images for this type: %1$s. Please check the %2$s folder\'s writing permissions.',
+                            [$imageDomain->value, $imageDomain->getDirectory()],
+                            'Admin.Design.Notification'
+                        ),
+                        0,
+                        $deletionException
+                    );
                 }
             }
 

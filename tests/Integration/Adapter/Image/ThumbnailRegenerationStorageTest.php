@@ -123,6 +123,95 @@ class ThumbnailRegenerationStorageTest extends TestCase
         }
     }
 
+    public function testFailedCancellationSavePreservesCheckpointAndLists(): void
+    {
+        $storage = new ThumbnailRegenerationStorage($this->cache, $this->lockFactory);
+        $lock = $storage->acquire();
+        try {
+            $state = $storage->start('first', 1, [], []);
+            $storage->storeLists(['1.jpg'], ['1-home_default.jpg']);
+            $storage->beginBatch($state['runId'], 1, [], 1);
+            $checkpoint = $storage->completeBatch($state['runId'], 1, 1, ['offset' => 1], ['doneCount' => 1]);
+        } finally {
+            $lock->release();
+        }
+
+        $failingCache = $this->createMock(CacheItemPoolInterface::class);
+        $failingCache->method('getItem')->willReturnCallback(fn (string $key): CacheItemInterface => $this->cache->getItem($key));
+        $failingCache->expects(self::once())->method('save')->willReturn(false);
+        $failingCache->expects(self::never())->method('deleteItems');
+        $storage = new ThumbnailRegenerationStorage($failingCache, $this->lockFactory);
+        $lock = $storage->acquire();
+        try {
+            try {
+                $storage->cancel($state['runId'], 1);
+                self::fail('A failed state save must not report successful cancellation.');
+            } catch (RegenerateThumbnailsException $e) {
+                self::assertSame(RegenerateThumbnailsException::STATE_STORAGE_ERROR, $e->getCode());
+            }
+
+            self::assertSame($checkpoint, $this->cache->getItem('state')->get());
+            self::assertSame([
+                'originals' => ['1.jpg'],
+                'thumbnails' => ['1-home_default.jpg'],
+            ], $storage->loadLists());
+        } finally {
+            $lock->release();
+        }
+    }
+
+    public function testFailedCancellationCleanupKeepsTerminalStateUntilNextStart(): void
+    {
+        $storage = new ThumbnailRegenerationStorage($this->cache, $this->lockFactory);
+        $lock = $storage->acquire();
+        try {
+            $state = $storage->start('first', 1, [], []);
+            $storage->storeLists(['1.jpg'], ['1-home_default.jpg']);
+        } finally {
+            $lock->release();
+        }
+
+        $failingCache = $this->createMock(CacheItemPoolInterface::class);
+        $failingCache->method('getItem')->willReturnCallback(fn (string $key): CacheItemInterface => $this->cache->getItem($key));
+        $failingCache->method('save')->willReturnCallback(fn (CacheItemInterface $item): bool => $this->cache->save($item));
+        $failingCache->expects(self::once())->method('deleteItems')->willReturnCallback(function (array $keys): bool {
+            $this->cache->deleteItem($keys[0]);
+
+            return false;
+        });
+        $storage = new ThumbnailRegenerationStorage($failingCache, $this->lockFactory);
+        $lock = $storage->acquire();
+        try {
+            try {
+                $storage->cancel($state['runId'], 1);
+                self::fail('A failed cleanup must report a storage error.');
+            } catch (RegenerateThumbnailsException $e) {
+                self::assertSame(RegenerateThumbnailsException::STATE_STORAGE_ERROR, $e->getCode());
+            }
+
+            $cancelled = $this->cache->getItem('state')->get();
+            self::assertSame('cancelled', $cancelled['status']);
+            self::assertFalse($cancelled['inProgress']);
+            self::assertSame($cancelled, $storage->beginBatch($state['runId'], 1, [], 1));
+            self::assertSame($cancelled, $storage->cancel($state['runId'], 1));
+            self::assertTrue($this->cache->hasItem('thumbnails'));
+        } finally {
+            $lock->release();
+        }
+
+        $storage = new ThumbnailRegenerationStorage($this->cache, $this->lockFactory);
+        $lock = $storage->acquire();
+        try {
+            $replacement = $storage->start('second', 1, [], []);
+            self::assertSame('running', $replacement['status']);
+            self::assertNotSame($state['runId'], $replacement['runId']);
+            self::assertFalse($this->cache->hasItem('originals'));
+            self::assertFalse($this->cache->hasItem('thumbnails'));
+        } finally {
+            $lock->release();
+        }
+    }
+
     public function testCompletedBatchIsReplayedAndRunRemainsReservedBetweenRequests(): void
     {
         $first = new ThumbnailRegenerationStorage($this->cache, $this->lockFactory);

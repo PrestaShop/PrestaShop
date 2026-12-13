@@ -115,14 +115,14 @@ class ImageThumbnailsRegenerator
      */
     public function deleteThumbnail(string $path): void
     {
-        if (!file_exists($path)) {
+        if (!file_exists($path) && !is_link($path)) {
             return;
         }
 
         if (!@unlink($path)) {
             clearstatcache(true, $path);
 
-            if (file_exists($path)) {
+            if (file_exists($path) || is_link($path)) {
                 throw new ImageNotDeletedException(sprintf('Unable to delete image "%s"', $path));
             }
         }

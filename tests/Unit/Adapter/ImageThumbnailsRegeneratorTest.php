@@ -84,6 +84,22 @@ class ImageThumbnailsRegeneratorTest extends TestCase
         self::assertFileExists($this->directory . '1-home_default.jpg');
     }
 
+    public function testDanglingThumbnailSymlinkIsDeleted(): void
+    {
+        $path = $this->directory . '1-home_default.jpg';
+        if (!function_exists('symlink') || !@symlink($this->directory . 'missing.jpg', $path)) {
+            self::markTestSkipped('Creating symbolic links is not supported or permitted.');
+        }
+
+        self::assertTrue(is_link($path));
+        self::assertFalse(file_exists($path));
+
+        $this->regenerator->deleteThumbnail($path);
+
+        self::assertFalse(is_link($path));
+        self::assertFileDoesNotExist($path);
+    }
+
     public function testFailedUnlinkIsReported(): void
     {
         $path = $this->directory . '1-home_default.jpg';
