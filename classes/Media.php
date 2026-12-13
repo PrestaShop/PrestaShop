@@ -99,7 +99,8 @@ class MediaCore
     {
         // RTL Ready: search and load rtl css file if it's not originally rtl
         if ($needRtl && Context::getContext()->language->is_rtl) {
-            $cssUriRtl = preg_replace('/(^[^.].*)(\.css)$/', '$1_rtl.css', $cssUri);
+            // Keep a query string or fragment, such as the ?v= version the back office adds to its theme stylesheets
+            $cssUriRtl = preg_replace('/^([^.][^?#]*)\.css([?#].*)?$/', '$1_rtl.css$2', $cssUri);
             $rtlMedia = Media::getMediaPath($cssUriRtl, $cssMediaType);
             if ($rtlMedia != false) {
                 return $rtlMedia;
