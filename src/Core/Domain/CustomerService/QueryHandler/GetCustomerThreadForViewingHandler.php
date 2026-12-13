@@ -178,7 +178,7 @@ class GetCustomerThreadForViewingHandler implements GetCustomerThreadForViewingH
                 $content .= sprintf(
                     '%s <span class="badge badge-primary rounded">%s</span><br/>',
                     $this->translator->trans('Message to:', [], 'Admin.Catalog.Feature'),
-                    !$message['id_employee'] ? Tools::safeOutput($message['subject']) : Tools::safeOutput($message['customer_name'])
+                    !$message['id_employee'] ? Tools::safeOutput((string) $message['subject']) : Tools::safeOutput((string) $message['customer_name'])
                 );
             }
 
