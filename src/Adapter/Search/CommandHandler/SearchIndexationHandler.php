@@ -42,7 +42,7 @@ final class SearchIndexationHandler implements SearchIndexationHandlerInterface
     {
         $shopConstraint = $command->getShopConstraint();
 
-        $this->searchIndexationValidator->assertShopConstraintExists($shopConstraint);
+        $this->searchIndexationValidator->assertShopConstraintIsValid($shopConstraint);
         $shopId = $shopConstraint->getShopId();
         $shopGroupId = $shopConstraint->getShopGroupId();
 

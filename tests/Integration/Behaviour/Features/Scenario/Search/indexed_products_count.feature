@@ -38,6 +38,14 @@ Feature: Count the products of the search index from Back Office (BO)
     When I count the indexed products of a shop group that does not exist
     Then I should get an error that the shop group of the search indexation was not found
 
+  Scenario: Counting the products of a list of shops fails
+    When I count the indexed products of a list of shops
+    Then I should get an error that the shop context of the search indexation is not supported
+
+  Scenario: Indexing a list of shops fails
+    When I rebuild the search index of a list of shops
+    Then I should get an error that the shop context of the search indexation is not supported
+
   Scenario: Inactive products and catalog-only products are not counted
     Then the default shop should have 19 searchable products
     When I add product "disabledProduct" with following information:

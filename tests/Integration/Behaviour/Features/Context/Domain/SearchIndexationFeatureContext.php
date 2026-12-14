@@ -11,11 +11,13 @@ namespace Tests\Integration\Behaviour\Features\Context\Domain;
 use Db;
 use PHPUnit\Framework\Assert;
 use PrestaShop\PrestaShop\Core\Domain\Search\Command\SearchIndexationCommand;
+use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationInvalidContextException;
 use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationProductNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationShopGroupNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Search\Exception\SearchIndexationShopNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Search\Query\GetIndexedProductsCount;
 use PrestaShop\PrestaShop\Core\Domain\Search\QueryResult\IndexedProductsCount;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use Tests\Resources\DatabaseDump;
 
@@ -117,6 +119,30 @@ class SearchIndexationFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @When I count the indexed products of a list of shops
+     */
+    public function countForShopList(): void
+    {
+        try {
+            $this->getQueryBus()->handle(new GetIndexedProductsCount(ShopCollection::shops([$this->getDefaultShopId()])));
+        } catch (SearchIndexationInvalidContextException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When I rebuild the search index of a list of shops
+     */
+    public function rebuildIndexForShopList(): void
+    {
+        try {
+            $this->getCommandBus()->handle(new SearchIndexationCommand(true, ShopCollection::shops([$this->getDefaultShopId()])));
+        } catch (SearchIndexationInvalidContextException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
      * @When I index the product with id :productId
      */
     public function indexProduct(string $productId): void
@@ -158,6 +184,14 @@ class SearchIndexationFeatureContext extends AbstractDomainFeatureContext
     public function assertShopGroupNotFoundError(): void
     {
         $this->assertLastErrorIs(SearchIndexationShopGroupNotFoundException::class);
+    }
+
+    /**
+     * @Then I should get an error that the shop context of the search indexation is not supported
+     */
+    public function assertInvalidContextError(): void
+    {
+        $this->assertLastErrorIs(SearchIndexationInvalidContextException::class);
     }
 
     /**
