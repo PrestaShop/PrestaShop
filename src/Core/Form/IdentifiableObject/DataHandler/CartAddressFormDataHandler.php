@@ -9,6 +9,7 @@ namespace PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataHandler;
 
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Address\Command\EditCartAddressCommand;
+use PrestaShop\PrestaShop\Core\Domain\Address\ValueObject\AddressId;
 use PrestaShop\PrestaShop\Core\Domain\Cart\Exception\CartConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CountryConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\InvalidAddressTypeException;
@@ -109,6 +110,9 @@ class CartAddressFormDataHandler implements FormDataHandlerInterface
             $editAddressCommand->setOther($data['other']);
         }
 
-        $this->commandBus->handle($editAddressCommand);
+        /** @var AddressId $updatedAddressId */
+        $updatedAddressId = $this->commandBus->handle($editAddressCommand);
+
+        return $updatedAddressId->getValue();
     }
 }

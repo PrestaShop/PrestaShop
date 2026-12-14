@@ -232,6 +232,57 @@ class FormHandlerTest extends TestCase
         $this->assertSame($createdApiClientLike, $result->getIdentifiableObjectId());
     }
 
+    /**
+     * @dataProvider getUpdateIds
+     */
+    public function testUpdatePersistsExtraPropertiesForTheResolvedId(?int $updatedId, int $expectedId): void
+    {
+        $form = $this->createValidForm();
+        $dataHandler = $this->createMock(FormDataHandlerInterface::class);
+        $dataHandler->expects($this->once())
+            ->method('update')
+            ->with(12, [])
+            ->willReturn($updatedId);
+
+        $persister = $this->createMock(ExtraPropertiesFormDataPersister::class);
+        $persister->expects($this->once())
+            ->method('persist')
+            ->with($form, 'test_entity', $expectedId);
+
+        $hookDispatcher = $this->createMock(HookDispatcherInterface::class);
+        $invocations = $this->exactly(2);
+        $hookDispatcher->expects($invocations)
+            ->method('dispatchWithParameters')
+            ->willReturnCallback(function (string $hookName, array $parameters) use ($invocations): void {
+                $this->assertSame(
+                    $invocations->numberOfInvocations() === 1
+                        ? 'actionBeforeUpdateTestEntityFormHandler'
+                        : 'actionAfterUpdateTestEntityFormHandler',
+                    $hookName
+                );
+                $this->assertSame(12, $parameters['id']);
+                $this->assertSame([], $parameters['form_data']);
+            });
+
+        $handler = new IdentifiableObjectFormHandler(
+            $dataHandler,
+            $hookDispatcher,
+            $this->createMock(TranslatorInterface::class),
+            false,
+            $persister
+        );
+
+        $result = $handler->handleFor(12, $form);
+
+        $this->assertSame($expectedId, $result->getIdentifiableObjectId());
+    }
+
+    public static function getUpdateIds(): iterable
+    {
+        yield 'new id returned by the data handler' => [42, 42];
+        yield 'fallback to the original id' => [null, 12];
+    }
+
     private function createIdentifiableObjectHandler(
         FormDataHandlerInterface $dataHandler,
         ExtraPropertiesFormDataPersister $persister
