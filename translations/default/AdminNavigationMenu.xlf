@@ -349,7 +349,7 @@
       <trans-unit id="f6bfa27c865a06ef9b0d9bb5a5724be6">
         <source>Editing category %name%</source>
         <target>Editing category %name%</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/Design/CmsPageController.php [Line: 406]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/Design/CmsPageController.php [Line: 413]</note>
       </trans-unit>
       <trans-unit id="c8528d6f224ea21d864430edc7bfe183">
         <source>Editing configuration for %name%</source>
@@ -374,7 +374,7 @@
       <trans-unit id="ce153042d579430501074bdc85f19971">
         <source>Editing file %value%</source>
         <target>Editing file %value%</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 162]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 163]</note>
       </trans-unit>
       <trans-unit id="7c4fd5a20a5217b37cfafb01753f5757">
         <source>Editing language %name%</source>
@@ -394,12 +394,12 @@
       <trans-unit id="dfaea404fe47ee02854c74dfbe5d53a8">
         <source>Editing page %name%</source>
         <target>Editing page %name%</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/Design/CmsPageController.php [Line: 288]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/Design/CmsPageController.php [Line: 295]</note>
       </trans-unit>
       <trans-unit id="bce0caa8158ef644db741e1c7a97d061">
         <source>Editing price rule %name%</source>
         <target>Editing price rule %name%</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/CatalogPriceRuleController.php [Line: 250]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/CatalogPriceRuleController.php [Line: 251]</note>
       </trans-unit>
       <trans-unit id="7ee11cd92ee2bcb39f7ad9d8d5a81e99">
         <source>Editing quick access</source>
@@ -419,7 +419,7 @@
       <trans-unit id="f997e0cedf6946f95298ba0830f8d837">
         <source>Editing state %value%</source>
         <target>Editing state %value%</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/StateController.php [Line: 219]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/StateController.php [Line: 220]</note>
       </trans-unit>
       <trans-unit id="72cba91b377120d11a1c99f0780452c4">
         <source>Editing supplier %name%</source>
@@ -746,7 +746,7 @@
       <trans-unit id="e1d1aa629a69a879c0d85629c5171562">
         <source>New catalog rule</source>
         <target>New catalog rule</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/CatalogPriceRuleController.php [Line: 201]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/CatalogPriceRuleController.php [Line: 202]</note>
       </trans-unit>
       <trans-unit id="52015afb6ec8b940ef903ff73f4c4058">
         <source>New category</source>
@@ -761,7 +761,7 @@
       <trans-unit id="acd0b5d0d73b60e08ab45d501566bb6a">
         <source>New country</source>
         <target>New country</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 141]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/CountryController.php [Line: 143]</note>
       </trans-unit>
       <trans-unit id="7f8d9c5bc150e79b1f1bf05050858992">
         <source>New currency</source>
@@ -786,7 +786,7 @@
       <trans-unit id="681e10aecbafd7dd385fa51798ca0fd6">
         <source>New file</source>
         <target>New file</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 105]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 106]</note>
       </trans-unit>
       <trans-unit id="26dd759b2303669caeb03d2c48da7387">
         <source>New language</source>
@@ -811,7 +811,7 @@
       <trans-unit id="6687c514a391d33e016729463d90eb29">
         <source>New page</source>
         <target>New page</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/Design/CmsPageController.php [Line: 208]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/Design/CmsPageController.php [Line: 215]</note>
       </trans-unit>
       <trans-unit id="351088d5d5a9d30dca12de29bc809ef0">
         <source>New page configuration</source>
@@ -836,7 +836,7 @@
       <trans-unit id="2ad00a107b7c5572feb9d89a90a21a67">
         <source>New state</source>
         <target>New state</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/StateController.php [Line: 264]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Improve/International/StateController.php [Line: 265]</note>
       </trans-unit>
       <trans-unit id="993efb6924edde322dfef8ff31340eef">
         <source>New supplier</source>

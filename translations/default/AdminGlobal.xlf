@@ -70,12 +70,12 @@
       <trans-unit id="9c680defe5574c8355ed9be5a3fede04">
         <source>30 Days</source>
         <target>30 Days</target>
-        <note>File: src/Adapter/Kpi/MainCountryKpi.php [Line: 62]</note>
+        <note>File: src/Adapter/Kpi/MainCountryKpi.php [Line: 69]</note>
       </trans-unit>
       <trans-unit id="003bf65ada43328a6164e2c681516a0e">
         <source>30 day</source>
         <target>30 day</target>
-        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 594]</note>
+        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 598]</note>
       </trans-unit>
       <trans-unit id="947d8520f04473da621f2718138f3bc6">
         <source>30 days</source>
@@ -724,7 +724,7 @@
       <trans-unit id="9f6dd9da2c428bf8c07a3f0974d2f89e">
         <source>Extra fields</source>
         <target>Extra fields</target>
-        <note>File: src/Core/ExtraProperty/Form/ExtraPropertiesFormBuilderModifier.php [Line: 341]</note>
+        <note>File: src/Core/ExtraProperty/Form/ExtraPropertiesFormBuilderModifier.php [Line: 347]</note>
       </trans-unit>
       <trans-unit id="9810aa2b9f44401be4bf73188ef2b67d">
         <source>Fax</source>
@@ -1009,7 +1009,7 @@
       <trans-unit id="8524de963f07201e5c086830d370797f">
         <source>Loading...</source>
         <target>Loading...</target>
-        <note>File: src/PrestaShopBundle/Resources/views/Admin/layout.html.twig [Line: 77]</note>
+        <note>File: src/PrestaShopBundle/Resources/views/Admin/layout.html.twig [Line: 78]</note>
       </trans-unit>
       <trans-unit id="8c2857a9ad1d8f31659e35e904e20fa6">
         <source>Logo</source>
@@ -1144,7 +1144,7 @@
       <trans-unit id="6e7b34fa59e1bd229b207892956dc41c">
         <source>Never</source>
         <target>Never</target>
-        <note>File: src/Adapter/Customer/QueryHandler/GetCustomerForViewingHandler.php [Line: 148]</note>
+        <note>File: src/Adapter/Customer/QueryHandler/GetCustomerForViewingHandler.php [Line: 142]</note>
       </trans-unit>
       <trans-unit id="03c2e7e41ffc181a4e84080b4710e81e">
         <source>New</source>

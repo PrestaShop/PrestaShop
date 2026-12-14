@@ -39,7 +39,9 @@ admin_search_alias_create:
   methods: [ GET, POST ]
   defaults:
     _controller: PrestaShopBundle\Controller\Admin\Configure\ShopParameters\SearchAliasController::createAction
-    _legacy_link: AdminAliases:addalias
+    _legacy_link:
+      - AdminAliases:addalias
+      - AdminSearchConf:addalias
     _legacy_controller: AdminAliases
 
 admin_search_alias_edit:

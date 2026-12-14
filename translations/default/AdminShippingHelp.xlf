@@ -55,7 +55,7 @@
       <trans-unit id="c7d2c17ab5d3a8c4cc23b32760f3b0d5">
         <source>Does the carrier have additional fees</source>
         <target>Does the carrier have additional fees</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 88]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/ShippingLocationsAndCostsType.php [Line: 89]</note>
       </trans-unit>
       <trans-unit id="1c6c9d089ce4b751673e3dd09e97b935">
         <source>Enable the carrier in the front office.</source>

@@ -122,6 +122,9 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
             'admin_preferences' => ['/configure/shop/preferences/preferences', 'AdminPreferences'],
             'admin_preferences_save' => ['/configure/shop/preferences/preferences', 'AdminPreferences', 'update'],
 
+            'admin_search_alias_create' => ['/configure/shop/search/new', 'AdminAliases', 'addalias'],
+            'admin_search_alias_create_from_settings' => ['/configure/shop/search/new', 'AdminSearchConf', 'addalias'],
+
             'admin_shipping_preferences' => ['/improve/shipping/preferences/', 'AdminShipping'],
             'admin_shipping_preferences_handling_save' => ['/improve/shipping/preferences/handling', 'AdminShipping', 'update'],
 
@@ -246,6 +249,7 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
         return [
             ['/admin-dev/index.php?controller=AdminDashboard', 'AdminDashboard'],
             ['/admin-dev/index.php?controller=AdminModules', 'AdminModules'],
+            ['/admin-dev/index.php?controller=AdminSearchConf', 'AdminSearchConf'],
         ];
     }
 

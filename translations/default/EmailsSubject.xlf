@@ -5,7 +5,7 @@
       <trans-unit id="26fabd8660373b86b9288dd72fd40e13">
         <source>An answer to your message is available #ct%thread_id% #tc%thread_token%</source>
         <target>An answer to your message is available #ct%thread_id% #tc%thread_token%</target>
-        <note>File: src/Core/Domain/CustomerService/CommandHandler/ReplyToCustomerThreadHandler.php [Line: 135]</note>
+        <note>File: src/Core/Domain/CustomerService/CommandHandler/ReplyToCustomerThreadHandler.php [Line: 174]</note>
       </trans-unit>
       <trans-unit id="732f1aa49f17856ff55a5aa0a88374d9">
         <source>Email verification</source>
@@ -20,7 +20,7 @@
       <trans-unit id="a218495ad30949e8ea1f64a261e37463">
         <source>Import complete</source>
         <target>Import complete</target>
-        <note>File: controllers/admin/AdminImportController.php [Line: 4179]</note>
+        <note>File: controllers/admin/AdminImportController.php [Line: 4188]</note>
       </trans-unit>
       <trans-unit id="caedcb9e2005bf6e522cf4536a1885bd">
         <source>Log: You have a new alert from your shop</source>
@@ -65,7 +65,7 @@
       <trans-unit id="fca7e8d1c86db11246e429e40aa10c81">
         <source>New voucher for your order %s</source>
         <target>New voucher for your order %s</target>
-        <note>File: classes/PaymentModule.php [Line: 1337]</note>
+        <note>File: classes/PaymentModule.php [Line: 1450]</note>
       </trans-unit>
       <trans-unit id="efabbb0eb84d3c8e487a72e879953673">
         <source>Newsletter confirmation</source>
@@ -80,12 +80,12 @@
       <trans-unit id="fb077ecba55e5552916bde26d8b9e794">
         <source>Order confirmation</source>
         <target>Order confirmation</target>
-        <note>File: classes/PaymentModule.php [Line: 771]</note>
+        <note>File: classes/PaymentModule.php [Line: 873]</note>
       </trans-unit>
       <trans-unit id="87405e011a2c4166bb685336827fbe81">
         <source>Package in transit</source>
         <target>Package in transit</target>
-        <note>File: classes/order/OrderCarrier.php [Line: 135]</note>
+        <note>File: classes/order/OrderCarrier.php [Line: 140]</note>
       </trans-unit>
       <trans-unit id="61afad00abe3639b3ead655a1e8696d9">
         <source>Password query confirmation</source>
@@ -105,7 +105,7 @@
       <trans-unit id="644f9c907ef5a8315916bd1e2f61f783">
         <source>Product out of stock</source>
         <target>Product out of stock</target>
-        <note>File: modules/ps_emailalerts/ps_emailalerts.php [Line: 696]</note>
+        <note>File: src/Core/Stock/StockManager.php [Line: 319]</note>
       </trans-unit>
       <trans-unit id="2eed868f1c9e7e2cd302334fd7885e35">
         <source>Stock coverage</source>
@@ -120,12 +120,12 @@
       <trans-unit id="9a843f20677a52ca79af903123147af0">
         <source>Welcome!</source>
         <target>Welcome!</target>
-        <note>File: classes/Customer.php [Line: 1297]</note>
+        <note>File: classes/Customer.php [Line: 1302]</note>
       </trans-unit>
       <trans-unit id="32e8a8d9ed872f16d6dae0dc5fd4bb71">
         <source>Your guest account has been transformed into a customer account</source>
         <target>Your guest account has been transformed into a customer account</target>
-        <note>File: classes/Customer.php [Line: 1313]</note>
+        <note>File: classes/Customer.php [Line: 1318]</note>
       </trans-unit>
       <trans-unit id="d40cb87db94e750405e7b20a8a043d81">
         <source>Your message has been correctly sent</source>

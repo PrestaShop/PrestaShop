@@ -18,6 +18,7 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\Command\EditEmployeeCommand;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Command\ResetEmployeePasswordCommand;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Command\SendEmployeePasswordResetEmailCommand;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Command\ToggleEmployeeStatusCommand;
+use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\AdminEmployeeException;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeException;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeNotFoundException;
@@ -240,6 +241,24 @@ class EmployeeFeatureContext extends AbstractDomainFeatureContext
     public function assertLastErrorIsEmployeeNotFound(): void
     {
         $this->assertLastErrorIs(EmployeeNotFoundException::class);
+    }
+
+    /**
+     * @Given the employee with email :employeeEmail is referenced as :employeeReference
+     */
+    public function referenceEmployeeByEmail(string $employeeEmail, string $employeeReference): void
+    {
+        $employee = (new Employee())->getByEmail($employeeEmail);
+        Assert::assertNotFalse($employee, sprintf('No employee with email "%s".', $employeeEmail));
+        $this->getSharedStorage()->set($employeeReference, (int) $employee->id);
+    }
+
+    /**
+     * @Then I should get an error that the only SuperAdmin of the shop cannot be changed
+     */
+    public function assertLastErrorIsOnlySuperAdmin(): void
+    {
+        $this->assertLastErrorIs(AdminEmployeeException::class, AdminEmployeeException::CANNOT_CHANGE_LAST_ADMIN);
     }
 
     /**

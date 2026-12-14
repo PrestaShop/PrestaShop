@@ -52,7 +52,7 @@ describe('API : Check endpoints', async () => {
     '/api-clients: GET',
     // tests/UI/campaigns/functional/API/02_endpoints/apiClient/05_postApiClient.ts
     '/api-clients: POST',
-    // @todo: add tests
+    // tests/UI/campaigns/functional/API/02_endpoints/attachment/01_getAttachmentsSearch.ts
     '/attachments/search: GET',
     // @todo: add tests
     '/attachments/{attachmentId}/files: GET',
@@ -64,11 +64,11 @@ describe('API : Check endpoints', async () => {
     '/attributes/attributes/{attributeId}: DELETE',
     // tests/UI/campaigns/functional/API/02_endpoints/attribute/02_getAttributesAttributeId.ts
     '/attributes/attributes/{attributeId}: GET',
-    // @todo: add tests
+    // tests/UI/campaigns/functional/API/02_endpoints/attribute/03_patchAttributesAttributeId.ts
     '/attributes/attributes/{attributeId}: PATCH',
     // tests/UI/campaigns/functional/API/02_endpoints/attributes/04_postAttributesAttribute.ts
     '/attributes/attributes: POST',
-    // @todo: add tests
+    // tests/UI/campaigns/functional/API/02_endpoints/attribute/13_getAttributesGroupsWithAttributes.ts
     '/attributes/groups-with-attributes: GET',
     // tests/UI/campaigns/functional/API/02_endpoints/attribute/11_deleteAttributesGroupsBulkDelete.ts
     '/attributes/groups/bulk-delete: DELETE',
@@ -155,6 +155,14 @@ describe('API : Check endpoints', async () => {
     // @todo: add tests
     '/countries: POST',
     // @todo: add tests
+    '/customer-sessions/bulk-clear-outdated: DELETE',
+    // @todo: add tests
+    '/customer-sessions/bulk-delete: DELETE',
+    // @todo: add tests
+    '/customer-sessions/{sessionId}: DELETE',
+    // @todo: add tests
+    '/customer-sessions: GET',
+    // @todo: add tests
     '/customers/bulk-delete: DELETE',
     // @todo: add tests
     '/customers/bulk-disable: PUT',
@@ -217,6 +225,14 @@ describe('API : Check endpoints', async () => {
     // tests/UI/campaigns/functional/API/02_endpoints/discount/03_postDiscounts.ts
     '/discounts: POST',
     // @todo: add tests
+    '/employee-sessions/bulk-clear-outdated: DELETE',
+    // @todo: add tests
+    '/employee-sessions/bulk-delete: DELETE',
+    // @todo: add tests
+    '/employee-sessions/{sessionId}: DELETE',
+    // @todo: add tests
+    '/employee-sessions: GET',
+    // @todo: add tests
     '/employees/send-password-reset-email: POST',
     // @todo: add tests
     '/extra-property-definitions/bulk-delete: DELETE',
@@ -262,6 +278,10 @@ describe('API : Check endpoints', async () => {
     '/hooks/{hookId}: GET',
     // tests/UI/campaigns/functional/API/02_endpoints/hook/03_getHooks.ts
     '/hooks: GET',
+    // @todo: add tests
+    '/image-settings: GET',
+    // @todo: add tests
+    '/image-settings: PUT',
     // @todo: add tests
     '/image-types/bulk-delete: DELETE',
     // @todo: add tests
@@ -340,6 +360,16 @@ describe('API : Check endpoints', async () => {
     '/order-returns/{orderReturnId}: GET',
     // @todo: add tests
     '/order-returns/{orderReturnId}: PATCH',
+    // @todo: add tests
+    '/order-states/{orderStateId}: DELETE',
+    // @todo: add tests
+    '/order-states/{orderStateId}: GET',
+    // @todo: add tests
+    '/order-states/{orderStateId}: PATCH',
+    // @todo: add tests
+    '/order-states: GET',
+    // @todo: add tests
+    '/order-states: POST',
     // @todo: add tests
     '/products/combinations/{combinationId}/stock: PATCH',
     // @todo: add tests
@@ -455,6 +485,10 @@ describe('API : Check endpoints', async () => {
     // @todo: add tests
     '/showcase-cards/{showcaseCardName}/{employeeId}: GET',
     // @todo: add tests
+    '/sql-request-settings: GET',
+    // @todo: add tests
+    '/sql-request-settings: PUT',
+    // @todo: add tests
     '/stores/bulk-delete: DELETE',
     // @todo: add tests
     '/stores/bulk-update-status: PUT',
@@ -540,14 +574,6 @@ describe('API : Check endpoints', async () => {
     '/titles: GET',
     // @todo: add tests
     '/titles: POST',
-    // @todo: add tests
-    '/webservice-keys/{webserviceKeyId}: GET',
-    // @todo: add tests
-    '/webservice-keys/{webserviceKeyId}: PATCH',
-    // @todo: add tests
-    '/webservice-keys: GET',
-    // @todo: add tests
-    '/webservice-keys: POST',
     // @todo: add tests
     '/zones/bulk-delete: DELETE',
     // @todo: add tests

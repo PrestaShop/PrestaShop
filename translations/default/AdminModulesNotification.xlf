@@ -5,17 +5,17 @@
       <trans-unit id="8014d5d92e09a563588869c623bd0abf">
         <source>%1$s (class missing in %2$s)</source>
         <target>%1$s (class missing in %2$s)</target>
-        <note>File: classes/module/Module.php [Line: 1787]</note>
+        <note>File: classes/module/Module.php [Line: 1788]</note>
       </trans-unit>
       <trans-unit id="f9c47597596f7159815c61957f4f8ec2">
         <source>%1$s (parse error in %2$s)</source>
         <target>%1$s (parse error in %2$s)</target>
-        <note>File: classes/module/Module.php [Line: 1720]</note>
+        <note>File: classes/module/Module.php [Line: 1721]</note>
       </trans-unit>
       <trans-unit id="e8f98f4457c87a8aad1d4d625ad1a9f3">
         <source>%1$s is not a valid module name.</source>
         <target>%1$s is not a valid module name.</target>
-        <note>File: classes/module/Module.php [Line: 1432]</note>
+        <note>File: classes/module/Module.php [Line: 1433]</note>
       </trans-unit>
       <trans-unit id="9dca2e42fe7a0db763b8737e9a8f9133">
         <source>%action% action on module %module% succeeded.</source>
@@ -35,12 +35,12 @@
       <trans-unit id="2cff6a926907204ad5c1916ba96ed815">
         <source>%s could not be loaded.</source>
         <target>%s could not be loaded.</target>
-        <note>File: classes/module/Module.php [Line: 1656]</note>
+        <note>File: classes/module/Module.php [Line: 1657]</note>
       </trans-unit>
       <trans-unit id="8f62a26bf441ad698c2c562ec10448c4">
         <source>All modules cannot be loaded due to memory limit restrictions, please increase your memory_limit value on your server configuration</source>
         <target>All modules cannot be loaded due to memory limit restrictions, please increase your memory_limit value on your server configuration</target>
-        <note>File: classes/module/Module.php [Line: 1631]</note>
+        <note>File: classes/module/Module.php [Line: 1632]</note>
       </trans-unit>
       <trans-unit id="301b8a0baa08b380f6f2af68cfc43573">
         <source>An action is already in progress. Please wait for it to finish.</source>
@@ -80,7 +80,7 @@
       <trans-unit id="188ab6172dc0237a1946cc3a26e6b4d3">
         <source>Cannot extract module in %path%. %error%</source>
         <target>Cannot extract module in %path%. %error%</target>
-        <note>File: src/Core/Module/SourceHandler/ZipSourceHandler.php [Line: 73]</note>
+        <note>File: src/Core/Module/SourceHandler/ZipSourceHandler.php [Line: 98]</note>
       </trans-unit>
       <trans-unit id="87167266fbdef818ec8508ea125915aa">
         <source>Configuration successfully applied.</source>
@@ -100,7 +100,7 @@
       <trans-unit id="db0275528fda19c75f79d296ded0c6e7">
         <source>Error found in config file:</source>
         <target>Error found in config file:</target>
-        <note>File: classes/module/Module.php [Line: 1664]</note>
+        <note>File: classes/module/Module.php [Line: 1665]</note>
       </trans-unit>
       <trans-unit id="e03545a6c414502e72d232b4c30d9fdd">
         <source>Error while loading file of module %module%. %error_message%</source>
@@ -115,17 +115,17 @@
       <trans-unit id="d27626d5c768d3782dcc6343e8a0c0f6">
         <source>Failed to override constant %1$s in class %2$s.</source>
         <target>Failed to override constant %1$s in class %2$s.</target>
-        <note>File: classes/module/Module.php [Line: 3207]</note>
+        <note>File: classes/module/Module.php [Line: 3208]</note>
       </trans-unit>
       <trans-unit id="71bf68c93ca29a72a3a5080a30e20ecc">
         <source>Failed to override method %1$s in class %2$s.</source>
         <target>Failed to override method %1$s in class %2$s.</target>
-        <note>File: classes/module/Module.php [Line: 3191]</note>
+        <note>File: classes/module/Module.php [Line: 3192]</note>
       </trans-unit>
       <trans-unit id="7893f5f2917811b37c628f787c83af8a">
         <source>Failed to override property %1$s in class %2$s.</source>
         <target>Failed to override property %1$s in class %2$s.</target>
-        <note>File: classes/module/Module.php [Line: 3199]</note>
+        <note>File: classes/module/Module.php [Line: 3200]</note>
       </trans-unit>
       <trans-unit id="e85403d2e654955b45105b9929924c89">
         <source>Failed to uninstall admin tab "%name%".</source>
@@ -240,7 +240,7 @@
       <trans-unit id="eddeabd79f8ca673d888fa2ffe9cf69a">
         <source>No template found for module</source>
         <target>No template found for module</target>
-        <note>File: classes/module/Module.php [Line: 2439]</note>
+        <note>File: classes/module/Module.php [Line: 2440]</note>
       </trans-unit>
       <trans-unit id="f1ca8d16777736f2082eddbcb3911fc2">
         <source>No update has been applied</source>
@@ -305,22 +305,22 @@
       <trans-unit id="6f89d5bc3c94e885d4a3716accc12983">
         <source>The constant %1$s in the class %2$s is already defined.</source>
         <target>The constant %1$s in the class %2$s is already defined.</target>
-        <note>File: classes/module/Module.php [Line: 3138]</note>
+        <note>File: classes/module/Module.php [Line: 3139]</note>
       </trans-unit>
       <trans-unit id="a0b8a508d6ca8113e6439f623e7bf7cf">
         <source>The following module(s) could not be loaded</source>
         <target>The following module(s) could not be loaded</target>
-        <note>File: classes/module/Module.php [Line: 1838]</note>
+        <note>File: classes/module/Module.php [Line: 1839]</note>
       </trans-unit>
       <trans-unit id="45e26faecce815f7e1ac16b32ac5278e">
         <source>The method %1$s in the class %2$s is already overridden by the module %3$s version %4$s at %5$s.</source>
         <target>The method %1$s in the class %2$s is already overridden by the module %3$s version %4$s at %5$s.</target>
-        <note>File: classes/module/Module.php [Line: 3111]</note>
+        <note>File: classes/module/Module.php [Line: 3112]</note>
       </trans-unit>
       <trans-unit id="03c32a7a2568d41e186d59293b02f662">
         <source>The method %1$s in the class %2$s is already overridden.</source>
         <target>The method %1$s in the class %2$s is already overridden.</target>
-        <note>File: classes/module/Module.php [Line: 3114]</note>
+        <note>File: classes/module/Module.php [Line: 3115]</note>
       </trans-unit>
       <trans-unit id="1813abdaaf1d6cb0a856a8e41cea2e44">
         <source>The module "%modulename%" cannot be found</source>
@@ -330,12 +330,12 @@
       <trans-unit id="23358893750daf48d62120b4478b06b5">
         <source>The module %module% is invalid and cannot be loaded.</source>
         <target>The module %module% is invalid and cannot be loaded.</target>
-        <note>File: src/Core/Module/ModuleManager.php [Line: 325]</note>
+        <note>File: src/Core/Module/ModuleManager.php [Line: 329]</note>
       </trans-unit>
       <trans-unit id="83a812de8784135990c57d25d0f9b34b">
         <source>The module %module% must be installed first</source>
         <target>The module %module% must be installed first</target>
-        <note>File: src/Core/Module/ModuleManager.php [Line: 423]</note>
+        <note>File: src/Core/Module/ModuleManager.php [Line: 427]</note>
       </trans-unit>
       <trans-unit id="4762b130ddcc0e4d2eacf0c59a8b17a2">
         <source>The module is not installed.</source>
@@ -365,7 +365,7 @@
       <trans-unit id="a08302edbf2d9f7ddd43ae8bd1de5caa">
         <source>The property %1$s in the class %2$s is already defined.</source>
         <target>The property %1$s in the class %2$s is already defined.</target>
-        <note>File: classes/module/Module.php [Line: 3126]</note>
+        <note>File: classes/module/Module.php [Line: 3127]</note>
       </trans-unit>
       <trans-unit id="5a6d75d2128c9e038623b0eecbf70cfb">
         <source>The version of your module is not compliant with your PrestaShop version.</source>
@@ -380,7 +380,7 @@
       <trans-unit id="a85499f3d020141df9b6203b7585a9bf">
         <source>This file does not seem to be a valid module zip</source>
         <target>This file does not seem to be a valid module zip</target>
-        <note>File: src/Core/Module/SourceHandler/ZipSourceHandler.php [Line: 60]</note>
+        <note>File: src/Core/Module/SourceHandler/ZipSourceHandler.php [Line: 87]</note>
       </trans-unit>
       <trans-unit id="1c1824ce21df05df8689641c516c9d75">
         <source>This module cannot be loaded.</source>
@@ -430,7 +430,7 @@
       <trans-unit id="51efcbeb7c19dd51c9fe8ed9c7216285">
         <source>Unfortunately, the module %module% did not return additional details.</source>
         <target>Unfortunately, the module %module% did not return additional details.</target>
-        <note>File: src/Core/Module/ModuleManager.php [Line: 316]</note>
+        <note>File: src/Core/Module/ModuleManager.php [Line: 320]</note>
       </trans-unit>
       <trans-unit id="8095c31813f8e77d292bf6bec964169b">
         <source>Unknown archive type.</source>
@@ -475,17 +475,17 @@
       <trans-unit id="68c020e02cc93287d21c247e5526c526">
         <source>You are not allowed to delete the module %module%.</source>
         <target>You are not allowed to delete the module %module%.</target>
-        <note>File: src/Core/Module/ModuleManager.php [Line: 165]</note>
+        <note>File: src/Core/Module/ModuleManager.php [Line: 169]</note>
       </trans-unit>
       <trans-unit id="87c10be2be869072e9d1e7cbca858445">
         <source>You are not allowed to disable the module %module%.</source>
         <target>You are not allowed to disable the module %module%.</target>
-        <note>File: src/Core/Module/ModuleManager.php [Line: 240]</note>
+        <note>File: src/Core/Module/ModuleManager.php [Line: 244]</note>
       </trans-unit>
       <trans-unit id="42874189778a946c2a51911076474ad4">
         <source>You are not allowed to enable the module %module%.</source>
         <target>You are not allowed to enable the module %module%.</target>
-        <note>File: src/Core/Module/ModuleManager.php [Line: 217]</note>
+        <note>File: src/Core/Module/ModuleManager.php [Line: 221]</note>
       </trans-unit>
       <trans-unit id="f2715f72988009e4f50e94d88b3df89f">
         <source>You are not allowed to install modules.</source>
@@ -495,7 +495,7 @@
       <trans-unit id="e65dccd7380f1af807453a7afdf3f427">
         <source>You are not allowed to reset the module %module%.</source>
         <target>You are not allowed to reset the module %module%.</target>
-        <note>File: src/Core/Module/ModuleManager.php [Line: 266]</note>
+        <note>File: src/Core/Module/ModuleManager.php [Line: 270]</note>
       </trans-unit>
       <trans-unit id="21f1ba3ca9bb026443f8dea1127f2f0b">
         <source>You are not allowed to uninstall the module %module%.</source>
@@ -505,7 +505,7 @@
       <trans-unit id="b09ef7cfc0d14e9cda28259db10e5b67">
         <source>You are not allowed to update the module %module%.</source>
         <target>You are not allowed to update the module %module%.</target>
-        <note>File: src/Core/Module/ModuleManager.php [Line: 186]</note>
+        <note>File: src/Core/Module/ModuleManager.php [Line: 190]</note>
       </trans-unit>
       <trans-unit id="4d373e9888aff2340f84ff4d11256e7b">
         <source>You are not allowed to upload modules.</source>

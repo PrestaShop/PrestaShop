@@ -9,9 +9,9 @@
 language: en-US
 # 250 characters at most (schema); also read by the chat, hence the fixes it writes (suggestion, Fix comments)
 tone_instructions: >-
-  Direct, no praise. One finding per comment, naming the .ai/ rule it breaks, severity and format per
-  .ai/REVIEW.md; skip its "Do not flag" list. A fix follows the .ai/ guidelines of the file, citing the rules
-  used (.ai/STRUCTURE.md for .ai/ files).
+  Direct, no praise. Follow .ai/REVIEW.md: "How to review" steps, then one finding per comment, rated on
+  its Severity table, naming the .ai/ rule broken; skip "Do not flag". A fix follows and cites the file's
+  .ai/ rules (.ai/STRUCTURE.md for .ai/).
 
 reviews:
   profile: chill
