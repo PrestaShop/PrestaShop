@@ -349,14 +349,17 @@ class OrderInvoiceCore extends ObjectModel
         // 	- 'total_amount'
         $breakdown = [];
 
-        $details = $order->getProductTaxesDetails();
+        // getProductTaxesDetails() returns the rows of every invoice of the order
+        $details = array_filter(
+            $order->getProductTaxesDetails(),
+            function (array $row): bool {
+                return $this->id === (int) $row['id_order_invoice'];
+            }
+        );
 
         if ($sum_composite_taxes) {
             $grouped_details = [];
             foreach ($details as $row) {
-                if ($this->id !== (int) $row['id_order_invoice']) {
-                    continue;
-                }
                 if (!isset($grouped_details[$row['id_order_detail']])) {
                     $grouped_details[$row['id_order_detail']] = [
                         'tax_rate' => 0,
