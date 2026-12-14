@@ -36,8 +36,11 @@ class ShipmentSplitter implements ShipmentSplitterInterface
         $newShipment->setOrderId($source->getOrderId());
         $newShipment->setTrackingNumber(null);
         $newShipment->setAddressId($source->getAddressId());
-        $newShipment->setShippingCostTaxExcluded($source->getShippingCostTaxExcluded());
-        $newShipment->setShippingCostTaxIncluded($source->getShippingCostTaxIncluded());
+        // WHY: the new shipment is for another carrier, so the source's cost does not apply to it.
+        // SplitShipmentHandler computes the cost when PS_ORDER_RECALCULATE_SHIPPING is on; otherwise the
+        // merchant fills it in.
+        $newShipment->setShippingCostTaxExcluded(0.0);
+        $newShipment->setShippingCostTaxIncluded(0.0);
 
         foreach ($productsToMove as $productToMove) {
             $orderDetailId = $productToMove->getOrderDetailId();
