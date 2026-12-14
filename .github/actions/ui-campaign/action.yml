@@ -1,0 +1,62 @@
+name: Run a UI tests campaign
+description: Runs a UI tests campaign on a running shop, with what this campaign needs on this version, and exports screenshots and logs when it fails
+
+inputs:
+  TEST_CAMPAIGN:
+    required: true
+    description: Campaign To Run
+  PS_VERSION:
+    required: false
+    description: Version line under test, not used on this version (its tests do not adapt to it)
+    default: ''
+  DB_SERVER:
+    required: false
+    description: Database Server (mysql)
+    default: 'mysql'
+  FAST_FAIL:
+    required: false
+    description: No effect on this version, its campaigns always run until their last test
+    default: 'false'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Resolve docker prefix and artifact name
+      id: names
+      shell: bash
+      env:
+        TEST_CAMPAIGN: ${{ inputs.TEST_CAMPAIGN }}
+      run: |
+        # Docker compose names the containers after the folder of the shop
+        DOCKER_PREFIX=$(basename "$(realpath .)" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9_-')
+        echo "docker_prefix=$DOCKER_PREFIX" >> "$GITHUB_OUTPUT"
+        # Colons are not allowed in artifact names
+        echo "artifact_name=campaign-${TEST_CAMPAIGN//:/-}" >> "$GITHUB_OUTPUT"
+
+    - name: Run campaign
+      uses: ./.github/actions/ui-test
+      with:
+        TEST_CAMPAIGN: ${{ inputs.TEST_CAMPAIGN }}
+
+    - name: Export docker logs
+      if: failure()
+      shell: bash
+      env:
+        DOCKER_PREFIX: ${{ steps.names.outputs.docker_prefix }}
+        DB_SERVER: ${{ inputs.DB_SERVER }}
+      run: |
+        mkdir -p ./var/docker-logs
+        docker logs "$DOCKER_PREFIX-$DB_SERVER-1" > "./var/docker-logs/$DB_SERVER.log" 2>&1 || true
+        docker logs "$DOCKER_PREFIX-prestashop-git-1" > ./var/docker-logs/prestashop.log 2>&1 || true
+
+    - name: Upload screenshots and logs
+      if: failure()
+      uses: actions/upload-artifact@v6
+      with:
+        name: ${{ steps.names.outputs.artifact_name }}
+        path: |
+          ./tests/UI/screenshots/
+          ./var/logs
+          ./var/docker-logs
+        # A re-run of the job replaces the artifact of the previous attempt
+        overwrite: true
