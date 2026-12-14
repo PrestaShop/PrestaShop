@@ -5396,12 +5396,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/ps_apiresources.git",
-                "reference": "90500cac216627ec40d0e96fabcfc4450d7010ab"
+                "reference": "050845c1e9be60420fc1093e48d0c168ee501fa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/90500cac216627ec40d0e96fabcfc4450d7010ab",
-                "reference": "90500cac216627ec40d0e96fabcfc4450d7010ab",
+                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/050845c1e9be60420fc1093e48d0c168ee501fa7",
+                "reference": "050845c1e9be60420fc1093e48d0c168ee501fa7",
                 "shasum": ""
             },
             "require": {
