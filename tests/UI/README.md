@@ -17,6 +17,86 @@ cd tests/UI/
 npm install
 ```
 
+## How to run the campaigns on GitHub
+
+The **UI tests campaigns** workflow (`.github/workflows/ui_tests.yml`) runs the campaigns on your fork of PrestaShop,
+with the GitHub runners of your account. It tests your branch merged into the target branch of its pull request, so
+selecting your branch is enough. Paste the link of the run in your pull request.
+
+Requirements:
+
+* GitHub Actions are enabled on your fork (its **Actions** tab asks for it the first time)
+* the `develop` branch of your fork is up to date, the workflow is not listed otherwise
+* your branch is up to date with its target branch: the run stops when its workflow is not the one of the target branch
+
+A branch of your fork is updated with its **Sync fork** button, or from the command line:
+
+```bash
+gh repo sync <your account>/PrestaShop --branch develop
+```
+
+### Your pull request, from the browser
+
+1. On your fork, open the **Actions** tab and select the **UI tests campaigns** workflow
+2. Click on **Run workflow** and select your branch in **Use workflow from**
+3. Click on **Run workflow**
+
+### Your pull request, from the command line
+
+With the [GitHub CLI](https://cli.github.com/), from the branch of your pull request:
+
+```bash
+gh workflow run ui_tests.yml --repo <your account>/PrestaShop --ref "$(git branch --show-current)"
+# The link of the run
+gh run list --repo <your account>/PrestaShop --workflow ui_tests.yml --limit 1
+```
+
+`--repo` must be your fork, the GitHub CLI may target the PrestaShop repository otherwise.
+
+### The pull request of someone else
+
+The workflow is the same on every version branch: the default branch of your fork tests a pull request whatever its
+target branch, as long as it is up to date (**Sync fork**).
+
+1. On your fork, open the **Actions** tab, select the **UI tests campaigns** workflow and click on **Run workflow**
+2. Fill **Pull request to test** with its number and click on **Run workflow**
+
+From the command line:
+
+```bash
+gh repo sync <your account>/PrestaShop --branch develop
+gh workflow run ui_tests.yml --repo <your account>/PrestaShop --ref develop -f PR_NUMBER=12345
+```
+
+The run stops before any campaign when the selected branch does not have the workflow of the pull request, for example
+while a change of the workflow has not reached every version branch: its error gives the branch to select instead. A
+pull request that changes the workflow itself is launched from a copy of its branch on your fork, still with its number:
+
+```bash
+gh pr checkout 12345
+git push origin HEAD:refs/heads/pr-12345
+gh workflow run ui_tests.yml --repo <your account>/PrestaShop --ref pr-12345 -f PR_NUMBER=12345
+```
+
+### Other use cases
+
+| Use case                        | Browser                                                                | Command line                             |
+|---------------------------------|------------------------------------------------------------------------|------------------------------------------|
+| Some campaigns only             | Fill **Campaigns to run** with their names, separated by commas        | `-f CAMPAIGN=sanity,functional:BO:login` |
+| A branch without a pull request | Select the branch: it is tested as it is on your fork, update it first | `--ref my-branch`                        |
+
+The campaigns of this version are listed in `tests/UI/campaigns.json`, with the runner and the database of its UI tests.
+The PHP version is the highest one the version supports, unless you select another one. The form of the workflow is the
+same for every version, some of its options do not apply to this one: the tests only run on MySQL and with PHP 7.2 to
+8.1 (the run stops before any campaign otherwise), and a campaign always runs until its last test.
+
+Launching the workflow again on the same branch with the same inputs cancels the run still in progress.
+
+The failed campaigns are run again automatically, a few times, because some scenarios are flaky. A re-run tests the
+latest commits of your branch, so you can push a fix and run the failed campaigns again. The last job of the run fails
+when your branch changed since the launch: the campaigns then tested several commits, launch a new run to validate your
+pull request.
+
 ## Available command line parameters
 
 ### PrestaShop parameters
