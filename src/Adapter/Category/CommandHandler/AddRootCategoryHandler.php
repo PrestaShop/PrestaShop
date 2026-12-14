@@ -16,6 +16,7 @@ use PrestaShop\PrestaShop\Core\Domain\Category\CommandHandler\AddRootCategoryHan
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotAddCategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\CategoryId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Class AddRootCategoryHandler.
@@ -90,12 +91,14 @@ final class AddRootCategoryHandler extends AbstractEditCategoryHandler implement
             $category->groupBox = $command->getAssociatedGroupIds();
         }
 
-        if (false === $category->validateFields(false)) {
-            throw new CategoryException('Invalid data for creating root category.');
+        // Validate the category fields and report the first error.
+        if (true !== ($error = $category->validateFields(false, true))) {
+            throw new CategoryException('Invalid data for creating root category.', 0, new TranslatedException((string) $error));
         }
 
-        if (false === $category->validateFieldsLang(false)) {
-            throw new CategoryException('Invalid language data for creating root category.');
+        // Validate the localized category fields.
+        if (true !== ($error = $category->validateFieldsLang(false, true))) {
+            throw new CategoryException('Invalid language data for creating root category.', 0, new TranslatedException((string) $error));
         }
 
         if (null !== $command->getRedirectOption()) {

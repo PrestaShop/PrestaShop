@@ -78,9 +78,8 @@ final class EditAttachmentHandler extends AbstractAttachmentHandler implements E
     private function updateAttachmentFromCommandData(Attachment $attachment, EditAttachmentCommand $command)
     {
         try {
-            if (!$attachment->validateFields(false) && !$attachment->validateFieldsLang(false)) {
-                throw new AttachmentConstraintException('Attachment contains invalid field values', AttachmentConstraintException::INVALID_FIELDS);
-            }
+            // Validate the attachment before applying the submitted changes.
+            $this->assertValidFields($attachment);
 
             $this->assertDescriptionContainsCleanHtml($command->getLocalizedDescriptions());
             $this->assertHasDefaultLanguage($command->getLocalizedNames());

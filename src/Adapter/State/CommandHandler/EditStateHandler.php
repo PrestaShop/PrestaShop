@@ -16,6 +16,7 @@ use PrestaShop\PrestaShop\Core\Domain\State\Exception\StateConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\State\Exception\StateException;
 use PrestaShop\PrestaShop\Core\Domain\State\Exception\StateNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\State\ValueObject\StateId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 use State;
 
@@ -58,9 +59,15 @@ class EditStateHandler implements EditStateHandlerInterface
                 $state->active = $command->getActive();
             }
 
-            $isValid = $state->validateFields(true);
-            if ($isValid !== true) {
-                throw new StateConstraintException('State contains invalid field values: ' . $isValid);
+            // Report the field error separately from failures during the update.
+            $validationResult = $state->validateFields(false, true);
+            if (is_string($validationResult)) {
+                throw new StateException('An unexpected error occurred when updating state', 0, new TranslatedException($validationResult));
+            }
+
+            // A boolean failure carries no field message.
+            if (false === $validationResult) {
+                throw new StateConstraintException('State contains invalid field values');
             }
 
             if (false === $state->update()) {

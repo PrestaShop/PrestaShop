@@ -12,6 +12,7 @@ use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressNotFoundException
 use PrestaShop\PrestaShop\Core\Domain\Supplier\Exception\SupplierException;
 use PrestaShop\PrestaShop\Core\Domain\Supplier\Exception\SupplierNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Supplier\ValueObject\SupplierId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 use Supplier;
 
@@ -89,12 +90,16 @@ abstract class AbstractSupplierHandler extends AbstractObjectModelHandler
      */
     protected function validateFields(Supplier $supplier, Address $address)
     {
-        if (false === $supplier->validateFields(false) || false === $supplier->validateFieldsLang(false)) {
-            throw new SupplierException('Supplier contains invalid field values');
+        // Validate the supplier fields and report the first error.
+        if (true !== ($error = $supplier->validateFields(false, true))
+            || true !== ($error = $supplier->validateFieldsLang(false, true))) {
+            throw new SupplierException('Supplier contains invalid field values', 0, new TranslatedException((string) $error));
         }
 
-        if (false === $address->validateFields(false) || false === $address->validateFieldsLang(false)) {
-            throw new SupplierException('Supplier address contains invalid field values');
+        // Validate the address fields and report the first error.
+        if (true !== ($error = $address->validateFields(false, true))
+            || true !== ($error = $address->validateFieldsLang(false, true))) {
+            throw new SupplierException('Supplier address contains invalid field values', 0, new TranslatedException((string) $error));
         }
     }
 }

@@ -14,6 +14,7 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotEditCategoryExcep
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotEditRootCategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundException;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopDatabaseException;
 use PrestaShopException;
 
@@ -105,12 +106,14 @@ final class EditRootCategoryHandler extends AbstractEditCategoryHandler implemen
             $this->associateWithShops($category, $command->getAssociatedShopIds());
         }
 
-        if (false === $category->validateFields(false)) {
-            throw new CategoryException('Invalid data for updating root category.');
+        // Validate the category fields and report the first error.
+        if (true !== ($error = $category->validateFields(false, true))) {
+            throw new CategoryException('Invalid data for updating root category.', 0, new TranslatedException((string) $error));
         }
 
-        if (false === $category->validateFieldsLang(false)) {
-            throw new CategoryException('Invalid language data for updating root category.');
+        // Validate the localized category fields.
+        if (true !== ($error = $category->validateFieldsLang(false, true))) {
+            throw new CategoryException('Invalid language data for updating root category.', 0, new TranslatedException((string) $error));
         }
 
         if (false === $category->update()) {

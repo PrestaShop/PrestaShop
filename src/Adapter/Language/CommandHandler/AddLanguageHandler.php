@@ -16,6 +16,7 @@ use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageConstraintExcep
 use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageException;
 use PrestaShop\PrestaShop\Core\Domain\Language\ValueObject\IsoCode;
 use PrestaShop\PrestaShop\Core\Domain\Language\ValueObject\LanguageId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Handles command which adds new language using legacy object model
@@ -115,8 +116,9 @@ final class AddLanguageHandler extends AbstractLanguageHandler implements AddLan
         $language->is_rtl = $command->isRtl();
         $language->active = $command->isActive();
 
-        if (false === $language->validateFields(false)) {
-            throw new LanguageException('Cannot add language with invalid data');
+        // Validate the language fields and report the first error.
+        if (true !== ($error = $language->validateFields(false, true))) {
+            throw new LanguageException('Cannot add language with invalid data', 0, new TranslatedException((string) $error));
         }
 
         if (false === $language->add()) {

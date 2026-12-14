@@ -14,6 +14,7 @@ use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Command\AddSearchEngineComman
 use PrestaShop\PrestaShop\Core\Domain\SearchEngine\CommandHandler\AddSearchEngineHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Exception\SearchEngineException;
 use PrestaShop\PrestaShop\Core\Domain\SearchEngine\ValueObject\SearchEngineId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 use SearchEngine;
 
@@ -36,8 +37,9 @@ final class AddSearchEngineHandler extends AbstractSearchEngineHandler implement
         $searchEngine->getvar = $command->getQueryKey();
 
         try {
-            if (false === $searchEngine->validateFields(false)) {
-                throw new SearchEngineException('Search engine contain invalid field values');
+            // Validate the search engine fields and report the first error.
+            if (true !== ($error = $searchEngine->validateFields(false, true))) {
+                throw new SearchEngineException('Search engine contain invalid field values', 0, new TranslatedException((string) $error));
             }
 
             if (false === $searchEngine->add()) {

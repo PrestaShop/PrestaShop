@@ -17,6 +17,7 @@ use PrestaShop\PrestaShop\Core\Domain\Language\Exception\CannotDisableDefaultLan
 use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageException;
 use PrestaShop\PrestaShop\Core\Domain\Language\ValueObject\IsoCode;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Handles command which edits language using legacy object model
@@ -104,8 +105,9 @@ final class EditLanguageHandler extends AbstractLanguageHandler implements EditL
             $language->active = $command->isActive();
         }
 
-        if (false === $language->validateFields(false)) {
-            throw new LanguageException('Cannot add language with invalid data');
+        // Validate the language fields and report the first error.
+        if (true !== ($error = $language->validateFields(false, true))) {
+            throw new LanguageException('Cannot add language with invalid data', 0, new TranslatedException((string) $error));
         }
 
         if (false === $language->update()) {

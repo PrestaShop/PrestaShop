@@ -13,6 +13,7 @@ use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Command\EditOrderMessageComma
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\CommandHandler\EditOrderMessageHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Exception\OrderMessageException;
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Exception\OrderMessageNameAlreadyUsedException;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 
 /**
@@ -45,8 +46,11 @@ final class EditOrderMessageHandler extends AbstractOrderMessageHandler implemen
         }
 
         try {
-            $orderMessage->validateFields();
-            $orderMessage->validateFieldsLang();
+            // Validate the order message fields and report the first error.
+            if (true !== ($error = $orderMessage->validateFields(false, true))
+                || true !== ($error = $orderMessage->validateFieldsLang(false, true))) {
+                throw new OrderMessageException('Order message contains invalid fields', 0, new TranslatedException((string) $error));
+            }
         } catch (PrestaShopException $e) {
             throw new OrderMessageException('Order message contains invalid fields', 0, $e);
         }

@@ -13,6 +13,7 @@ use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Command\AddManufacturerComman
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\CommandHandler\AddManufacturerHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Exception\ManufacturerException;
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\ValueObject\ManufacturerId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopDatabaseException;
 use PrestaShopException;
 
@@ -31,8 +32,9 @@ final class AddManufacturerHandler extends AbstractManufacturerHandler implement
         $this->fillLegacyManufacturerWithData($manufacturer, $command);
 
         try {
-            if (false === $manufacturer->validateFields(false)) {
-                throw new ManufacturerException('Manufacturer contains invalid field values');
+            // Validate the manufacturer fields and report the first error.
+            if (true !== ($error = $manufacturer->validateFields(false, true))) {
+                throw new ManufacturerException('Manufacturer contains invalid field values', 0, new TranslatedException((string) $error));
             }
 
             if (!$manufacturer->add()) {

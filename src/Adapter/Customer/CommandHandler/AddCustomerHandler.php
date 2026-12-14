@@ -17,6 +17,7 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\DuplicateCustomerEmailE
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\RequiredField;
 use PrestaShop\PrestaShop\Core\Domain\ValueObject\Email;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Handles command that adds new customer
@@ -63,8 +64,9 @@ final class AddCustomerHandler extends AbstractCustomerHandler implements AddCus
 
         $this->assertRequiredFieldsAreNotMissing($customer);
 
-        if (false === $customer->validateFields(false)) {
-            throw new CustomerException('Customer contains invalid field values');
+        // Validate the customer fields and report the first error.
+        if (true !== ($error = $customer->validateFields(false, true))) {
+            throw new CustomerException('Customer contains invalid field values', 0, new TranslatedException((string) $error));
         }
 
         // If dealing with a registered customer, we need to check if the email does not exist.

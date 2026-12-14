@@ -11,6 +11,7 @@ use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Tax\Command\EditTaxCommand;
 use PrestaShop\PrestaShop\Core\Domain\Tax\CommandHandler\EditTaxHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Tax\Exception\TaxException;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 use Tax;
 
@@ -40,8 +41,10 @@ final class EditTaxHandler extends AbstractTaxHandler implements EditTaxHandlerI
         }
 
         try {
-            if (false === $tax->validateFields(false) || false === $tax->validateFieldsLang(false)) {
-                throw new TaxException('Tax contains invalid field values');
+            // Validate the tax fields and report the first error.
+            if (true !== ($error = $tax->validateFields(false, true))
+                || true !== ($error = $tax->validateFieldsLang(false, true))) {
+                throw new TaxException('Tax contains invalid field values', 0, new TranslatedException((string) $error));
             }
 
             if (!$tax->update()) {

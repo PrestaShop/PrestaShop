@@ -16,6 +16,7 @@ use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\CannotUpdateTagException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\ValueObject\TagId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use Tag;
 
 #[AsCommandHandler]
@@ -59,8 +60,9 @@ class EditTagHandler implements EditTagCommandHandlerInterface
             $tag->id_lang = $command->getLanguageId();
         }
 
-        if (false === $tag->validateFields(false)) {
-            throw new TagConstraintException('One or more fields are invalid in Tag');
+        // Validate the tag fields and report the first error.
+        if (true !== ($error = $tag->validateFields(false, true))) {
+            throw new TagConstraintException('One or more fields are invalid in Tag', 0, new TranslatedException((string) $error));
         }
 
         if (false === $tag->update()) {

@@ -13,6 +13,7 @@ use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Command\AddOrderReturnSta
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\CommandHandler\AddOrderReturnStateHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Exception\OrderReturnStateException;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\ValueObject\OrderReturnStateId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Handles command that adds new order return state
@@ -32,8 +33,9 @@ final class AddOrderReturnStateHandler extends AbstractOrderReturnStateHandler i
         $this->fillOrderReturnStateWithCommandData($orderReturnState, $command);
         $this->assertRequiredFieldsAreNotMissing($orderReturnState);
 
-        if (false === $orderReturnState->validateFields(false)) {
-            throw new OrderReturnStateException('Order status contains invalid field values');
+        // Validate the order return status fields and report the first error.
+        if (true !== ($error = $orderReturnState->validateFields(false, true))) {
+            throw new OrderReturnStateException('Order status contains invalid field values', 0, new TranslatedException((string) $error));
         }
 
         $orderReturnState->add();
