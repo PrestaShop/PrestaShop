@@ -88,26 +88,22 @@ gh run list --repo <your account>/PrestaShop --workflow ui_tests.yml --limit 2
 
 ### The pull request of someone else
 
-GitHub runs the workflow of the branch you select, and each version has its own: select the target branch of the pull
-request, the default branch only fits a pull request on `develop`.
+The workflow is the same on every version branch: the default branch of your fork tests a pull request whatever its
+target branch, as long as it is up to date (**Sync fork**).
 
-1. Update the target branch of the pull request on your fork (**Sync fork**)
-2. On your fork, open the **Actions** tab, select the **UI tests campaigns** workflow and click on **Run workflow**
-3. In **Use workflow from**, select the target branch of the pull request (`9.2.x`, `develop`...)
-4. Fill **Pull request to test** with its number, select the database and click on **Run workflow**
+1. On your fork, open the **Actions** tab, select the **UI tests campaigns** workflow and click on **Run workflow**
+2. Fill **Pull request to test** with its number, select the database and click on **Run workflow**
 
-From the command line, the target branch is read from the pull request:
+From the command line:
 
 ```bash
-PR=12345
-BRANCH=$(gh pr view $PR --repo PrestaShop/PrestaShop --json baseRefName --jq .baseRefName)
-gh repo sync <your account>/PrestaShop --branch "$BRANCH"
-gh workflow run ui_tests.yml --repo <your account>/PrestaShop --ref "$BRANCH" -f PR_NUMBER=$PR -f DB_SERVER=mysql
+gh repo sync <your account>/PrestaShop --branch develop
+gh workflow run ui_tests.yml --repo <your account>/PrestaShop --ref develop -f PR_NUMBER=12345 -f DB_SERVER=mysql
 ```
 
-When the selected branch does not have the same workflow, the run stops before any campaign and its error gives the
-branch to select. A pull request that changes the workflow itself is launched from a copy of its branch on your fork,
-still with its number:
+The run stops before any campaign when the selected branch does not have the workflow of the pull request, for example
+while a change of the workflow has not reached every version branch: its error gives the branch to select instead. A
+pull request that changes the workflow itself is launched from a copy of its branch on your fork, still with its number:
 
 ```bash
 gh pr checkout 12345
@@ -117,10 +113,15 @@ gh workflow run ui_tests.yml --repo <your account>/PrestaShop --ref pr-12345 -f 
 
 ### Other use cases
 
-| Use case                        | Browser                                                                | Command line                      |
-|---------------------------------|------------------------------------------------------------------------|-----------------------------------|
-| A single campaign               | Select it in **Campaign to run**                                       | `-f CAMPAIGN=functional:BO:login` |
-| A branch without a pull request | Select the branch: it is tested as it is on your fork, update it first | `--ref my-branch`                 |
+| Use case                        | Browser                                                                | Command line                             |
+|---------------------------------|------------------------------------------------------------------------|------------------------------------------|
+| Some campaigns only             | Fill **Campaigns to run** with their names, separated by commas        | `-f CAMPAIGN=sanity,functional:BO:login` |
+| A branch without a pull request | Select the branch: it is tested as it is on your fork, update it first | `--ref my-branch`                        |
+
+The campaigns of a version are listed in `tests/UI/campaigns.json`, with the runner and the databases of its UI tests.
+The PHP version is the highest one the version supports, unless you select another one.
+
+Launching the workflow again on the same branch with the same inputs cancels the run still in progress.
 
 The failed campaigns are run again automatically, a few times, because some scenarios are flaky. A re-run tests the
 latest commits of your branch, so you can push a fix and run the failed campaigns again. The last job of the run fails

@@ -1,8 +1,17 @@
 # Runs the UI tests campaigns on a branch or on a pull request, the shop is installed again for each campaign.
 # It is launched manually, from a fork most of the time: see tests/UI/README.md
 #
-# To test a change of this file, launch the workflow from a branch that holds the change: GitHub runs the file of
-# the selected branch, and the run stops when it is not the one of the tested code.
+# KEEP THIS FILE IDENTICAL ON EVERY VERSION BRANCH (develop, 9.2.x, 8.2.x...)
+#
+# GitHub runs the file of the branch the workflow is launched from, and the run stops when that file is not the one
+# of the tested code. As long as the file is the same everywhere, a pull request can be tested from any branch, the
+# default one included, whatever its target branch.
+# - Nothing that depends on the PrestaShop version belongs here: no list of campaigns, no supported PHP versions, no
+#   runner, no condition on a branch or on a version. They come from the tested code: tests/UI/campaigns.json
+#   (campaigns, runner, databases), workflow-matrix/complete-php-versions.json, and the setup-env and ui-campaign
+#   actions of the branch.
+# - A change of this file is ported to every version branch.
+# - To test such a change, launch the workflow from a branch that holds it.
 name: UI tests campaigns
 run-name: "UI tests campaigns - ${{ inputs.PR_NUMBER && format('PR #{0}', inputs.PR_NUMBER) || github.ref_name }} (${{ inputs.DB_SERVER }})"
 
@@ -12,58 +21,10 @@ on:
       PR_NUMBER:
         description: Pull request to test, leave empty to test the selected branch (merged into the target of its pull request, if it has one)
         required: false
-      # The options are the campaigns of this branch: `All` runs them all, and `npm run check:suites` checks that they cover all the tests
+      # Not a list of options: the campaigns depend on the version
       CAMPAIGN:
-        type: choice
-        description: Campaign to run
+        description: Campaigns to run, separated by commas, among the ones of tests/UI/campaigns.json (All runs them all)
         required: true
-        options:
-          - 'All'
-          - 'audit'
-          - 'cldr'
-          - 'functional:API'
-          - 'functional:BO:login'
-          - 'functional:BO:dashboard'
-          - 'functional:BO:orders:01:0-1'
-          - 'functional:BO:orders:01-create-orders'
-          - 'functional:BO:orders:01-view-and-edit-order'
-          - 'functional:BO:orders:02'
-          - 'functional:BO:orders:03-05'
-          - 'functional:BO:catalog:01-02'
-          - 'functional:BO:catalog:03-04'
-          - 'functional:BO:catalog:05-06'
-          - 'functional:BO:catalog:07-08'
-          - 'functional:BO:customer:01'
-          - 'functional:BO:customer:02-03'
-          - 'functional:BO:customer-service'
-          - 'functional:BO:modules'
-          - 'functional:BO:design'
-          - 'functional:BO:shipping'
-          - 'functional:BO:payment'
-          - 'functional:BO:international:01'
-          - 'functional:BO:international:02'
-          - 'functional:BO:international:03-04'
-          - 'functional:BO:shop-parameters:01-02'
-          - 'functional:BO:shop-parameters:03-04'
-          - 'functional:BO:shop-parameters:05-07'
-          - 'functional:BO:advanced-parameters:01-06'
-          - 'functional:BO:advanced-parameters:07-10'
-          - 'functional:BO:advanced-parameters:11-12'
-          - 'functional:BO:header'
-          - 'functional:BO:community'
-          - 'functional:FO:classic:01-03'
-          - 'functional:FO:classic:04-07'
-          - 'functional:FO:classic:08-12'
-          - 'functional:FO:hummingbird:01-03'
-          - 'functional:FO:hummingbird:04-07'
-          - 'functional:FO:hummingbird:08-12'
-          - 'functional:WS'
-          - 'modules:01-09'
-          - 'modules:10-19'
-          - 'modules:20-29'
-          - 'modules:30-39'
-          - 'regression'
-          - 'sanity'
         default: 'All'
       DB_SERVER:
         type: choice
@@ -73,17 +34,24 @@ on:
           - 'mysql'
           - 'mariadb'
         default: 'mysql'
+      # Every version of every branch: the tested code tells which ones it supports
       PHP_VERSION:
         type: choice
-        description: PHP version
+        description: PHP version (Default is the highest one the tested version supports)
         required: true
         options:
+          - 'Default'
+          - '7.2'
+          - '7.3'
+          - '7.4'
+          - '8.0'
           - '8.1'
           - '8.2'
           - '8.3'
           - '8.4'
           - '8.5'
-        default: '8.5'
+          - '8.6'
+        default: 'Default'
       DEV_MODE:
         type: boolean
         description: Enable the developer mode
@@ -94,6 +62,12 @@ on:
         description: Fast fail on first error
         required: true
         default: true
+
+# The same launch done again replaces the run still in progress, a launch that differs by any input runs beside it.
+# A re-run cancels nothing: the auto-retry of an older run would otherwise stop a newer one.
+concurrency:
+  group: ${{ github.event_name }}-${{ github.workflow }}-${{ github.ref }}-${{ inputs.PR_NUMBER }}-${{ inputs.CAMPAIGN }}-${{ inputs.DB_SERVER }}-${{ inputs.PHP_VERSION }}-${{ inputs.DEV_MODE }}-${{ inputs.FAST_FAIL }}
+  cancel-in-progress: ${{ github.run_attempt == 1 }}
 
 permissions:
   contents: read
@@ -114,6 +88,8 @@ jobs:
       workflow_path: ${{ steps.workflow.outputs.path }}
       branch_key: ${{ steps.context.outputs.branch_key }}
       ps_version: ${{ steps.context.outputs.ps_version }}
+      runner: ${{ steps.context.outputs.runner }}
+      php_version: ${{ steps.context.outputs.php_version }}
       campaigns: ${{ steps.context.outputs.campaigns }}
     steps:
       - name: Resolve the pull request and the code to test
@@ -217,7 +193,7 @@ jobs:
             echo "::error::$WORKFLOW_PATH of $GITHUB_REF_NAME is not the one of the code under test, once merged into $BASE_BRANCH: rebase your branch on the $BASE_BRANCH branch of $UPSTREAM, then launch the UI tests again. Without a rebase, launch them from the $BASE_BRANCH branch of your repository, up to date, with PR_NUMBER=$FOUND_PR_NUMBER."
           else
             if [ "$GITHUB_REF_NAME" != "$BASE_BRANCH" ]; then
-              HINT="This pull request targets $BASE_BRANCH: launch the UI tests from the $BASE_BRANCH branch of your repository instead of $GITHUB_REF_NAME."
+              HINT="This pull request targets $BASE_BRANCH, and the workflow of $GITHUB_REF_NAME is not the same or is outdated on your repository: launch the UI tests from its $BASE_BRANCH branch, up to date (gh repo sync $GITHUB_REPOSITORY --branch $BASE_BRANCH, or its Sync fork button)."
             else
               HINT="The $BASE_BRANCH branch of your repository is outdated: update it (gh repo sync $GITHUB_REPOSITORY --branch $BASE_BRANCH, or its Sync fork button), then launch the UI tests again."
             fi
@@ -225,12 +201,16 @@ jobs:
           fi
           exit 1
 
-      - name: Resolve the version line and the campaigns
+      # What depends on the version is read from the tested code, never from this file
+      - name: Resolve the version line, the environment and the campaigns
         id: context
         env:
           BASE_BRANCH: ${{ steps.target.outputs.base_branch }}
           CAMPAIGN: ${{ inputs.CAMPAIGN }}
-          WORKFLOW_PATH: ${{ steps.workflow.outputs.path }}
+          DB_SERVER: ${{ inputs.DB_SERVER }}
+          PHP_VERSION: ${{ inputs.PHP_VERSION }}
+          CAMPAIGNS_FILE: tests/UI/campaigns.json
+          PHP_VERSIONS_FILE: .github/workflows/workflow-matrix/complete-php-versions.json
         run: |
           PS_VERSION=$(grep -E "public const VERSION = '" src/Core/Version.php | head -n1 | sed -E "s/.*'([^']+)'.*/\1/")
           echo "ps_version=$PS_VERSION" >> "$GITHUB_OUTPUT"
@@ -243,18 +223,45 @@ jobs:
           esac
           echo "branch_key=$BRANCH_KEY" >> "$GITHUB_OUTPUT"
 
-          if [ "$CAMPAIGN" = "All" ]; then
-            CAMPAIGNS=$(yq -o=json -I=0 '.on.workflow_dispatch.inputs.CAMPAIGN.options | map(select(. != "All"))' "$WORKFLOW_PATH")
-          else
-            CAMPAIGNS=$(jq -cn --arg campaign "$CAMPAIGN" '[$campaign]')
-          fi
-          if [ "$(jq 'length' <<< "$CAMPAIGNS")" -eq 0 ]; then
-            echo "::error::No campaign found in the options of the CAMPAIGN input of $WORKFLOW_PATH"
+          for FILE in "$CAMPAIGNS_FILE" "$PHP_VERSIONS_FILE"; do
+            if [ ! -f "$FILE" ]; then
+              echo "::error::$FILE is not in the tested code: this workflow cannot test it (PrestaShop $PS_VERSION)."
+              exit 1
+            fi
+          done
+          if ! jq -e '(.runner | type == "string") and ([.databases, .campaigns] | all(type == "array" and length > 0 and all(type == "string")))' "$CAMPAIGNS_FILE" > /dev/null; then
+            echo "::error::$CAMPAIGNS_FILE must hold a runner, a list of databases and a list of campaigns."
             exit 1
+          fi
+
+          echo "runner=$(jq -r '.runner' "$CAMPAIGNS_FILE")" >> "$GITHUB_OUTPUT"
+
+          if ! jq -e --arg db "$DB_SERVER" '.databases | index($db)' "$CAMPAIGNS_FILE" > /dev/null; then
+            echo "::error::The UI tests of PrestaShop $PS_VERSION do not run on $DB_SERVER, select one of: $(jq -r '.databases | join(", ")' "$CAMPAIGNS_FILE")"
+            exit 1
+          fi
+
+          if [ "$PHP_VERSION" = "Default" ]; then
+            PHP_VERSION=$(jq -r 'max_by(split(".") | map(tonumber))' "$PHP_VERSIONS_FILE")
+          elif ! jq -e --arg php "$PHP_VERSION" 'index($php)' "$PHP_VERSIONS_FILE" > /dev/null; then
+            echo "::error::PrestaShop $PS_VERSION does not support PHP $PHP_VERSION, select one of: $(jq -r 'join(", ")' "$PHP_VERSIONS_FILE")"
+            exit 1
+          fi
+          echo "php_version=$PHP_VERSION" >> "$GITHUB_OUTPUT"
+
+          if [ "$(tr -d '[:space:]' <<< "$CAMPAIGN" | tr '[:upper:]' '[:lower:]')" = "all" ]; then
+            CAMPAIGNS=$(jq -c '.campaigns' "$CAMPAIGNS_FILE")
+          else
+            CAMPAIGNS=$(jq -cn --arg list "$CAMPAIGN" '$list | split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(. != "")) | reduce .[] as $campaign ([]; if index($campaign) == null then . + [$campaign] else . end)')
+            UNKNOWN=$(jq -r --argjson asked "$CAMPAIGNS" '$asked - .campaigns | join(", ")' "$CAMPAIGNS_FILE")
+            if [ -n "$UNKNOWN" ] || [ "$CAMPAIGNS" = "[]" ]; then
+              echo "::error::Unknown campaign: ${UNKNOWN:-none given}. The campaigns of PrestaShop $PS_VERSION are: $(jq -r '.campaigns | join(", ")' "$CAMPAIGNS_FILE")"
+              exit 1
+            fi
           fi
           echo "campaigns=$CAMPAIGNS" >> "$GITHUB_OUTPUT"
 
-          echo "Version line: $BRANCH_KEY (PrestaShop $PS_VERSION)"
+          echo "Version line: $BRANCH_KEY (PrestaShop $PS_VERSION), PHP $PHP_VERSION, $DB_SERVER"
           echo "Campaigns to run ($(jq 'length' <<< "$CAMPAIGNS")):"
           jq -r '.[] | "  " + .' <<< "$CAMPAIGNS"
 
@@ -270,7 +277,7 @@ jobs:
           BRANCH_KEY: ${{ steps.context.outputs.branch_key }}
           CAMPAIGNS: ${{ steps.context.outputs.campaigns }}
           DB_SERVER: ${{ inputs.DB_SERVER }}
-          PHP_VERSION: ${{ inputs.PHP_VERSION }}
+          PHP_VERSION: ${{ steps.context.outputs.php_version }}
         run: |
           {
             echo "### UI tests campaigns"
@@ -289,7 +296,7 @@ jobs:
 
   test:
     needs: prep
-    runs-on: ubuntu-latest
+    runs-on: ${{ needs.prep.outputs.runner }}
     name: test
     strategy:
       fail-fast: false
@@ -304,6 +311,8 @@ jobs:
           BASE_BRANCH: ${{ needs.prep.outputs.base_branch }}
           BRANCH_KEY: ${{ needs.prep.outputs.branch_key }}
           PS_VERSION: ${{ needs.prep.outputs.ps_version }}
+          PHP_VERSION: ${{ needs.prep.outputs.php_version }}
+          RUNNER: ${{ needs.prep.outputs.runner }}
           REPOSITORY: ${{ needs.prep.outputs.repository }}
           REF: ${{ needs.prep.outputs.ref }}
           CAMPAIGNS: ${{ join(fromJSON(needs.prep.outputs.campaigns), ', ') }}
@@ -316,6 +325,8 @@ jobs:
           echo "  base_branch (PR target): $BASE_BRANCH"
           echo "  branch_key (version):    $BRANCH_KEY"
           echo "  ps_version:              $PS_VERSION"
+          echo "  php_version:             $PHP_VERSION"
+          echo "  runner:                  $RUNNER"
           echo "  repository:              $REPOSITORY"
           echo "  ref:                     $REF"
           echo "  campaigns:               $CAMPAIGNS"
@@ -371,7 +382,7 @@ jobs:
         timeout-minutes: 15
         uses: ./.github/actions/setup-env
         with:
-          PHP_VERSION: ${{ inputs.PHP_VERSION }}
+          PHP_VERSION: ${{ needs.prep.outputs.php_version }}
           # The sanity campaign installs the shop itself, it is what it tests
           INSTALL_AUTO: ${{ (matrix.TEST_CAMPAIGN == 'sanity') && 'false' || 'true' }}
           DEV_MODE: ${{ inputs.DEV_MODE }}

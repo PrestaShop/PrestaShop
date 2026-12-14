@@ -128,7 +128,8 @@ describe('BO - International - Taxes : CRUD Tax', async () => {
 ## Campaigns in CI
 
 - **A campaign** is a `test:<campaign>` script of `tests/UI/package.json`, run in CI on a shop installed for it
-- **The campaigns of the branch** are the options of the `CAMPAIGN` input of `.github/workflows/ui_tests.yml` ("UI tests campaigns", launched manually on a fork). A script added, split or renamed must be mirrored there: `npm run check:suites` fails when the options do not cover exactly the tests of `test:all`
+- **The campaigns of the branch** are listed in `tests/UI/campaigns.json`, with the runner and the databases of its UI tests. A script added, split or renamed must be mirrored there: `npm run check:suites` fails when the list does not cover exactly the tests of `test:all`
+- **`.github/workflows/ui_tests.yml`** ("UI tests campaigns", launched manually on a fork) is the same file on every version branch, so a pull request can be tested from any of them. It holds nothing that depends on the version: it reads `tests/UI/campaigns.json` and `.github/workflows/workflow-matrix/complete-php-versions.json` from the tested code, and a change of the file is ported to every version branch
 - **The nightly** (`cron_nightly_tests_reusable.yml`, run from `develop` on every branch) still has its own list of candidates: add a new campaign there too
 - **`.github/actions/ui-campaign`** runs one campaign on a running shop and holds what a campaign needs on this version (API client and Keycloak for `functional:API`); `setup-env` installs the shop (`INSTALL_AUTO: false` for `sanity`, which tests the installer)
 - **How to launch them:** `tests/UI/README.md` → "How to run the campaigns on GitHub"

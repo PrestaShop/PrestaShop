@@ -7,39 +7,13 @@ const commandTest: (command: string, output: string) => string = (
 ) => `HEADLESS=true GENERATE_FAILED_STEPS=true npm run test:${command} >> ${output}`;
 const allLog: string = 'all.log';
 const campaignLog: string = 'campaign.log';
-const workflowPath: string = '../../.github/workflows/ui_tests.yml';
+const campaignsPath: string = 'campaigns.json';
+// The campaigns run in CI, read by the UI tests workflow too
+const {campaigns}: {campaigns: string[]} = JSON.parse(readFileSync(campaignsPath).toString());
 
-/**
- * The campaigns run in CI are the options of the CAMPAIGN input of the UI tests workflow
- */
-function getWorkflowCampaigns(): string[] {
-  const lines: string[] = readFileSync(workflowPath).toString().split('\n');
-  const inputLine: number = lines.findIndex((line: string) => /^\s+CAMPAIGN:\s*$/.test(line));
-  const optionsLine: number = lines.findIndex(
-    (line: string, index: number) => inputLine !== -1 && index > inputLine && /^\s+options:\s*$/.test(line),
-  );
-  const options: string[] = [];
-
-  for (let i = optionsLine + 1; optionsLine !== -1 && i < lines.length; i++) {
-    const option: RegExpMatchArray | null = lines[i].match(/^\s+-\s+'([^']+)'\s*$/);
-
-    if (!option) {
-      break;
-    }
-    options.push(option[1]);
-  }
-
-  // `All` is not a campaign, it runs all the others
-  const workflowCampaigns: string[] = options.filter((option: string) => option !== 'All');
-
-  if (workflowCampaigns.length === 0) {
-    throw new Error(`No campaign found in the options of the CAMPAIGN input of ${workflowPath}`);
-  }
-
-  return workflowCampaigns;
+if (!Array.isArray(campaigns) || campaigns.length === 0) {
+  throw new Error(`No campaign found in ${campaignsPath}`);
 }
-
-const campaigns: string[] = getWorkflowCampaigns();
 
 let countTestsAll: number = 0;
 let countTestsCampaigns: number = 0;
