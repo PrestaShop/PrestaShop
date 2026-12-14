@@ -223,6 +223,7 @@ class CustomerType extends TranslatorAwareType
                         ),
                     ]),
                     new Email([
+                        'mode' => Email::VALIDATION_MODE_STRICT,
                         'message' => $this->trans('This field is invalid.', 'Admin.Notifications.Error'),
                     ]),
                 ],
