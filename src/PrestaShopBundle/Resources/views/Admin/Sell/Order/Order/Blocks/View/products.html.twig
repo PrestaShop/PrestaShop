@@ -115,12 +115,19 @@
                 <span class="sr-only">Previous</span>
               </a>
             </li>
+            {% set visiblePagesRange = 1 %}
             {% for numPage in 1..numPages %}
-              <li class="page-item{% if numPage == 1 %} active{% endif %}">
+              {% set isPageVisible = numPage <= visiblePagesRange + 1 or numPage == numPages or (numPage == visiblePagesRange + 2 and numPage + 1 == numPages) %}
+              {% if numPage == numPages and numPages > visiblePagesRange + 3 %}
+                <li class="page-item disabled js-order-products-pagination-ellipsis">
+                  <span class="page-link">&hellip;</span>
+                </li>
+              {% endif %}
+              <li class="page-item{% if numPage == 1 %} active{% endif %}{% if not isPageVisible %} d-none{% endif %}">
                 <span class="page-link" data-order-id="{{ orderForViewing.id }}" data-page="{{ numPage }}">{{ numPage }}</span>
               </li>
             {% endfor %}
-            <li class="page-item d-none">
+            <li class="page-item d-none js-order-products-pagination-template">
               <span class="page-link" data-order-id="{{ orderForViewing.id }}" data-page=""></span>
             </li>
             <li class="page-item" id="orderProductsTablePaginationNext">
@@ -128,6 +135,18 @@
                 <span aria-hidden="true">&raquo;</span>
                 <span class="sr-only">Next</span>
               </a>
+            </li>
+            <li class="page-item order-products-pagination-jump">
+              <input
+                type="number"
+                min="1"
+                max="{{ numPages }}"
+                value="1"
+                class="form-control"
+                id="orderProductsTablePaginationJumpPage"
+                aria-label="{{ 'Enter page number and press enter'|trans({}, 'Admin.Catalog.Feature') }}"
+                title="{{ 'Enter page number and press enter'|trans({}, 'Admin.Catalog.Feature') }}"
+              >
             </li>
           </ul>
         </nav>

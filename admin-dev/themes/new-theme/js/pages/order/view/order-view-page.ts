@@ -257,6 +257,24 @@ export default class OrderViewPage {
         numPage: parseInt($(activePage).html(), 10) - 1,
       });
     });
+    $(OrderViewPageMap.productsTablePaginationJumpPage).on('keydown', (event) => {
+      if (event.key !== 'Enter') {
+        return;
+      }
+      event.preventDefault();
+      const numPage = parseInt(<string>$(event.currentTarget).val(), 10);
+
+      if (Number.isNaN(numPage)) {
+        return;
+      }
+      EventEmitter.emit(OrderViewEventMap.productListPaginated, {
+        numPage,
+      });
+      (<HTMLInputElement>event.currentTarget).select();
+    });
+    $(OrderViewPageMap.productsTablePaginationJumpPage).on('focus click', (event) => {
+      (<HTMLInputElement>event.currentTarget).select();
+    });
     $(OrderViewPageMap.productsTablePaginationNumberSelector).on('change', (event) => {
       event.preventDefault();
       const $select = $(event.currentTarget);
