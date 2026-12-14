@@ -558,8 +558,16 @@ class CartLazyArray extends AbstractLazyArray
             }
         }
 
-        $rawProduct['price'] = Tools::ps_round($rawProduct['price'], Context::getContext()->getComputingPrecision());
-        $rawProduct['price_wt'] = Tools::ps_round($rawProduct['price_wt'], Context::getContext()->getComputingPrecision());
+        $computingPrecision = Context::getContext()->getComputingPrecision();
+        $rawProduct['price'] = Tools::ps_round($rawProduct['price'], $computingPrecision);
+        $rawProduct['price_wt'] = Tools::ps_round($rawProduct['price_wt'], $computingPrecision);
+
+        // PriceFormatter does not apply the shop rounding mode, so both displayed prices are rounded here.
+        foreach (['price_without_reduction', 'price_without_reduction_without_tax'] as $priceBeforeReduction) {
+            if (isset($rawProduct[$priceBeforeReduction])) {
+                $rawProduct[$priceBeforeReduction] = Tools::ps_round($rawProduct[$priceBeforeReduction], $computingPrecision);
+            }
+        }
 
         if ($this->cartPresenter->includeTaxes()) {
             $rawProduct['price_amount'] = $rawProduct['price'] = $rawProduct['price_wt'];
