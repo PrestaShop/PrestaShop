@@ -341,7 +341,7 @@
       <trans-unit id="fb077ecba55e5552916bde26d8b9e794">
         <source>Order confirmation</source>
         <target>Order confirmation</target>
-        <note>File: controllers/front/OrderConfirmationController.php [Line: 318]</note>
+        <note>File: controllers/front/OrderConfirmationController.php [Line: 327]</note>
       </trans-unit>
       <trans-unit id="f5d74ea75357b5e139854c14f8e24fe3">
         <source>Order details</source>

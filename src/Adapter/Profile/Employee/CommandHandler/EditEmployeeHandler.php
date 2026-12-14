@@ -9,6 +9,7 @@ namespace PrestaShop\PrestaShop\Adapter\Profile\Employee\CommandHandler;
 use Employee;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
+use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
 use PrestaShop\PrestaShop\Core\Crypto\Hashing;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Command\EditEmployeeCommand;
 use PrestaShop\PrestaShop\Core\Domain\Employee\CommandHandler\EditEmployeeHandlerInterface;
@@ -132,6 +133,12 @@ final class EditEmployeeHandler extends AbstractEmployeeHandler implements EditE
 
         // Allow changing profile and active status only when editing not own account.
         if ((int) $employee->id !== $this->contextEmployeeProvider->getId()) {
+            // Like the status toggle and the deletion: the only SuperAdmin of the shop stays an enabled SuperAdmin
+            if (false === $command->isActive()
+                || (null !== $command->getProfileId() && EmployeeContext::SUPER_ADMIN_PROFILE_ID !== (int) $command->getProfileId())
+            ) {
+                $this->assertEmployeeIsNotTheOnlyAdminInShop($employee);
+            }
             if (null !== $command->getProfileId()) {
                 $employee->id_profile = $command->getProfileId();
             }

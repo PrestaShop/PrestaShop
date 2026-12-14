@@ -105,3 +105,23 @@ Feature: Update product customization fields in Back Office (BO)
     Then product "product1" should not be customizable
     Then product product1 should have 0 customizable text fields
     And product product1 should have 0 customizable file fields
+
+  Scenario: Customization fields used in a cart are soft deleted, unused ones are deleted
+    Given I add product "product2" with following information:
+      | name[en-US] | customizable mug |
+      | type        | standard         |
+    And I update product product2 with following customization fields:
+      | reference    | type | name[en-US] | is required |
+      | usedField    | text | front-text  | false       |
+      | unusedField  | text | back-text   | false       |
+      | keptField    | text | side-text   | false       |
+    And customization field usedField of product product2 is used in a cart
+    When I update product product2 with following customization fields:
+      | reference | type | name[en-US] | is required |
+      | keptField | text | side-text   | false       |
+    Then product product2 should have 1 customizable text field
+    And customization field usedField should be soft deleted
+    And customization field unusedField should not exist
+    When I remove all customization fields from product product2
+    Then product "product2" should not be customizable
+    And customization field keptField should not exist

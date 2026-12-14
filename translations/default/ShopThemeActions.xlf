@@ -273,7 +273,7 @@
       <trans-unit id="3f5b7abc4738f2132264c2510f9dc39f">
         <source>Hide password</source>
         <target>Hide password</target>
-        <note>File: themes/hummingbird/templates/_partials/form-fields.tpl [Line: 175]</note>
+        <note>File: themes/hummingbird/templates/_partials/form-fields.tpl [Line: 176]</note>
       </trans-unit>
       <trans-unit id="22ed8430f63617cd786209dc98df780a">
         <source>Increase quantity of %product_name%</source>
@@ -362,12 +362,12 @@
       <trans-unit id="8e46f6ecf73c49b1c8962c6dcaa98835">
         <source>See details</source>
         <target>See details</target>
-        <note>File: themes/hummingbird/templates/catalog/_partials/miniatures/product.tpl [Line: 110]</note>
+        <note>File: themes/hummingbird/templates/catalog/_partials/miniatures/product.tpl [Line: 108]</note>
       </trans-unit>
       <trans-unit id="3c61075dba8be5ab209866f7c267b1e5">
         <source>See details for %product_name%</source>
         <target>See details for %product_name%</target>
-        <note>File: themes/hummingbird/templates/catalog/_partials/miniatures/product.tpl [Line: 109]</note>
+        <note>File: themes/hummingbird/templates/catalog/_partials/miniatures/product.tpl [Line: 107]</note>
       </trans-unit>
       <trans-unit id="a5e6d898ad3fae1dba64143c1848ba54">
         <source>Select address: %addressAlias%</source>
@@ -422,7 +422,7 @@
       <trans-unit id="a1cc7ba89ca3016cf59d7c31506a9681">
         <source>Show password</source>
         <target>Show password</target>
-        <note>File: themes/hummingbird/templates/_partials/form-fields.tpl [Line: 176]</note>
+        <note>File: themes/hummingbird/templates/_partials/form-fields.tpl [Line: 177]</note>
       </trans-unit>
       <trans-unit id="b6d4223e60986fa4c9af77ee5f7149c5">
         <source>Sign in</source>

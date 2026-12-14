@@ -372,12 +372,16 @@ class CartControllerCore extends FrontController
                 [],
                 'Shop.Notifications.Error'
             );
+
+            return;
         } elseif (!$this->id_product) {
             $this->{$ErrorKey}[] = $this->trans(
                 'Product not found',
                 [],
                 'Shop.Notifications.Error'
             );
+
+            return;
         }
 
         $product = new Product($this->id_product, true, $this->context->language->id);
@@ -492,6 +496,8 @@ class CartControllerCore extends FrontController
                     [],
                     'Shop.Notifications.Error'
                 );
+
+                return;
             }
 
             $update_quantity = $this->context->cart->updateQty(

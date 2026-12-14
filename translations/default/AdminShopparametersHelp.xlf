@@ -572,6 +572,11 @@
         <target>Shop registration information (e.g. SIRET or RCS).</target>
         <note>File: controllers/admin/AdminStoresController.php [Line: 469]</note>
       </trans-unit>
+      <trans-unit id="08486bc225d98f16ad0b3a1babfeea5f">
+        <source>Show key performance indicators at the top of selected Back Office pages.</source>
+        <target>Show key performance indicators at the top of selected Back Office pages.</target>
+        <note>File: src/PrestaShopBundle/Form/Admin/Configure/ShopParameters/General/PreferencesType.php [Line: 213]</note>
+      </trans-unit>
       <trans-unit id="9e9ad9fb2adc8da0aaec808b3d4e73e4">
         <source>Some of PrestaShop's features might not work correctly with a specific configuration of Apache's mod_security module. We recommend to turn it off.</source>
         <target>Some of PrestaShop's features might not work correctly with a specific configuration of Apache's mod_security module. We recommend to turn it off.</target>
@@ -620,7 +625,7 @@
       <trans-unit id="3d1ffb24b2e1b1381ca7da9a9b5dd97a">
         <source>The multistore feature allows you to manage several front offices from a single back office. If this feature is enabled, a Multistore page is available in the Advanced Parameters menu.</source>
         <target>The multistore feature allows you to manage several front offices from a single back office. If this feature is enabled, a Multistore page is available in the Advanced Parameters menu.</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Configure/ShopParameters/General/PreferencesType.php [Line: 215]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Configure/ShopParameters/General/PreferencesType.php [Line: 222]</note>
       </trans-unit>
       <trans-unit id="c18179baaeadd4a2fc27fafd3d6f40b1">
         <source>The order in which products are displayed in the product list.</source>

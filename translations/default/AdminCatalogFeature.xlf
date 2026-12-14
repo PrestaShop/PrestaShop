@@ -35,12 +35,12 @@
       <trans-unit id="21ab51e78cd88a6c7702f5a780de63c5">
         <source>%price% (tax excl.)</source>
         <target>%price% (tax excl.)</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/CatalogPriceRuleController.php [Line: 366]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/CatalogPriceRuleController.php [Line: 374]</note>
       </trans-unit>
       <trans-unit id="7adc46ed1d0f7889dcc09845a720ac73">
         <source>%price% (tax incl.)</source>
         <target>%price% (tax incl.)</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/CatalogPriceRuleController.php [Line: 363]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/CatalogPriceRuleController.php [Line: 371]</note>
       </trans-unit>
       <trans-unit id="85e44d4212e0a3bd7afed29ca9d655c5">
         <source>%price% cost price</source>
@@ -386,7 +386,7 @@
       <trans-unit id="c61b4a4520f875b20f7ff3e6ff502ebe">
         <source>Average Response Time</source>
         <target>Average Response Time</target>
-        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 580]</note>
+        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 584]</note>
       </trans-unit>
       <trans-unit id="a6398f9bbc9739ed67ca273b82da0a55">
         <source>Average number of products per category</source>
@@ -695,7 +695,7 @@
       <trans-unit id="6acec4d2dbecc08e23550eb5db40d016">
         <source>Custom value</source>
         <target>Custom value</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/Details/FeatureValueType.php [Line: 67]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/Details/FeatureValueType.php [Line: 69]</note>
       </trans-unit>
       <trans-unit id="c9ef04d431a0f72fec2712c575fcaf15">
         <source>Customer Order</source>
@@ -1276,7 +1276,7 @@
       <trans-unit id="d2adcceab126e15a1f46f5ed9980453e">
         <source>Go to catalog</source>
         <target>Go to catalog</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 108]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 109]</note>
       </trans-unit>
       <trans-unit id="f0d770125ad832142c2215d033525e78">
         <source>Go to the import system</source>
@@ -1470,7 +1470,7 @@
       <trans-unit id="8766423201bb422154bcad9d1d590207">
         <source>Leave initial price</source>
         <target>Leave initial price</target>
-        <note>File: controllers/admin/AdminSpecificPriceRuleController.php [Line: 249]</note>
+        <note>File: controllers/admin/AdminSpecificPriceRuleController.php [Line: 251]</note>
       </trans-unit>
       <trans-unit id="2b9fd8d7c40948fdfbc27fc95aa7d4b1">
         <source>Limit the discount's availability based on the customer's country or chosen delivery method.</source>
@@ -1654,7 +1654,7 @@
       <trans-unit id="6092e157634b78d790fc607b587d1274">
         <source>Messages per Thread</source>
         <target>Messages per Thread</target>
-        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 593]</note>
+        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 597]</note>
       </trans-unit>
       <trans-unit id="3f64b2beede1082fd32ddb0bf11a641f">
         <source>Meta description</source>
@@ -1724,7 +1724,7 @@
       <trans-unit id="656c3be690ee43df4b845bd2a2ebe587">
         <source>New product</source>
         <target>New product</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 120]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 121]</note>
       </trans-unit>
       <trans-unit id="81983ba194858a26c153d76ea2a4251b">
         <source>New, minor defects</source>
@@ -1954,7 +1954,7 @@
       <trans-unit id="0134539df13231b95613415c0a75af42">
         <source>Pending Discussion Threads</source>
         <target>Pending Discussion Threads</target>
-        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 568]</note>
+        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 572]</note>
       </trans-unit>
       <trans-unit id="da73ea07f51049046d527dabd85170e1">
         <source>Percent (%)</source>
@@ -2144,7 +2144,7 @@
       <trans-unit id="5e3c40bfa4026ab071712bf230b8f52f">
         <source>Reduction with or without taxes</source>
         <target>Reduction with or without taxes</target>
-        <note>File: controllers/admin/AdminSpecificPriceRuleController.php [Line: 280]</note>
+        <note>File: controllers/admin/AdminSpecificPriceRuleController.php [Line: 282]</note>
       </trans-unit>
       <trans-unit id="e78b6f4eb3be046f4d25c07ce54954d4">
         <source>Ref:</source>
@@ -2184,7 +2184,7 @@
       <trans-unit id="dab57a3f740e26922519aebc7e3d602a">
         <source>Reply to the next unanswered message in this thread</source>
         <target>Reply to the next unanswered message in this thread</target>
-        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 669]</note>
+        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 673]</note>
       </trans-unit>
       <trans-unit id="c87cd889656b58b0a0b873088c2a2fb1">
         <source>Require a single product or product segment in the cart for the discount to become active.</source>

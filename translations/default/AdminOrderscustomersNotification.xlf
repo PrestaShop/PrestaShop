@@ -110,7 +110,7 @@
       <trans-unit id="d9c93c77e4f2eb90e8457f586e0c5cb3">
         <source>Cannot create message in a new thread.</source>
         <target>Cannot create message in a new thread.</target>
-        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 1094]</note>
+        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 1098]</note>
       </trans-unit>
       <trans-unit id="9c118b2bea17d0237608a634507f9caf">
         <source>Choose the products you wish to combine into another shipment. These products will be moved from their current shipment to the selected destination shipment.</source>
@@ -125,7 +125,7 @@
       <trans-unit id="14542f5997c4a02d4276da364657f501">
         <source>Direct link</source>
         <target>Direct link</target>
-        <note>File: src/Adapter/Customer/QueryHandler/GetCustomerForViewingHandler.php [Line: 317]</note>
+        <note>File: src/Adapter/Customer/QueryHandler/GetCustomerForViewingHandler.php [Line: 314]</note>
       </trans-unit>
       <trans-unit id="bd69d7116253ba1407fa8f2611ea6866">
         <source>Discount value cannot exceed the total price of this order.</source>
@@ -185,7 +185,7 @@
       <trans-unit id="5d1cbbd2b78574a8cfac676d8bdb9ea4">
         <source>Invalid message content for subject: %s</source>
         <target>Invalid message content for subject: %s</target>
-        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 1169]</note>
+        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 1173]</note>
       </trans-unit>
       <trans-unit id="e1e95b3cea70730a922b35808ca3dce3">
         <source>Invalid new order status</source>
@@ -400,12 +400,12 @@
       <trans-unit id="142c7111dc9e81f5cf273851ccce9fcc">
         <source>The message body is empty, cannot import it.</source>
         <target>The message body is empty, cannot import it.</target>
-        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 1162]</note>
+        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 1166]</note>
       </trans-unit>
       <trans-unit id="f70f856f6d471d374aaf5080afeb1e53">
         <source>The message content is not valid, cannot import it.</source>
         <target>The message content is not valid, cannot import it.</target>
-        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 1175]</note>
+        <note>File: controllers/admin/AdminCustomerThreadsController.php [Line: 1179]</note>
       </trans-unit>
       <trans-unit id="9cdca3c7972c48111e79648c942ac672">
         <source>The message was successfully sent to the customer.</source>
@@ -585,7 +585,7 @@
       <trans-unit id="df46bf546fc69b1cda65afe1001b73fc">
         <source>You have to select a shop if you want to create a customer.</source>
         <target>You have to select a shop if you want to create a customer.</target>
-        <note>File: src/PrestaShopBundle/Resources/views/Admin/Sell/Customer/index.html.twig [Line: 23]</note>
+        <note>File: src/PrestaShopBundle/Resources/views/Admin/Sell/Customer/index.html.twig [Line: 25]</note>
       </trans-unit>
       <trans-unit id="53a60d3bbec32a4bf2777704834dc35e">
         <source>You must add a minimum quantity of %d</source>
@@ -625,12 +625,12 @@
       <trans-unit id="0db24e725e6876d0fc7467554e8b6c03">
         <source>downloadable %d time(s)</source>
         <target>downloadable %d time(s)</target>
-        <note>File: src/Adapter/MailTemplate/MailPreviewVariablesBuilder.php [Line: 442]</note>
+        <note>File: src/Adapter/MailTemplate/MailPreviewVariablesBuilder.php [Line: 443]</note>
       </trans-unit>
       <trans-unit id="f22b1baf8dcfb014646921be9841cb41">
         <source>expires on %s.</source>
         <target>expires on %s.</target>
-        <note>File: src/Adapter/MailTemplate/MailPreviewVariablesBuilder.php [Line: 441]</note>
+        <note>File: src/Adapter/MailTemplate/MailPreviewVariablesBuilder.php [Line: 442]</note>
       </trans-unit>
       <trans-unit id="153c7809e6b00b6cbfa01b8aa9db43e3">
         <source>paid instead of</source>

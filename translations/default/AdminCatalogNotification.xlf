@@ -25,7 +25,7 @@
       <trans-unit id="f19434225ce7712f091bcfc109413732">
         <source>An attachment name is required.</source>
         <target>An attachment name is required.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 315]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 326]</note>
       </trans-unit>
       <trans-unit id="6d5d591e1fb4538c4d64e05b8a58942e">
         <source>An error occurred while creating the attribute.</source>
@@ -97,6 +97,11 @@
         <target>Could not delete #%i</target>
         <note>File: modules/ps_linklist/src/Controller/Admin/Improve/Design/LinkBlockController.php [Line: 136]</note>
       </trans-unit>
+      <trans-unit id="e964dc2ee6d77bb15c56b5dc94500e58">
+        <source>Delete this product from the current shop?</source>
+        <target>Delete this product from the current shop?</target>
+        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 138]</note>
+      </trans-unit>
       <trans-unit id="d077aab0da809b9037b3e3974da6bad3">
         <source>Discard changes?</source>
         <target>Discard changes?</target>
@@ -105,7 +110,7 @@
       <trans-unit id="99d897ff771961295cfaaccb411f00a6">
         <source>Duplicate product?</source>
         <target>Duplicate product?</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 151]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 154]</note>
       </trans-unit>
       <trans-unit id="9edb260e4183e5f1fa35c1702f0cffa1">
         <source>Error for combination %combination_id%: %error_message%</source>
@@ -120,7 +125,7 @@
       <trans-unit id="8a23b9ee3a4502a0de3fc32c5ba7aa65">
         <source>Failed to copy the file.</source>
         <target>Failed to copy the file.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 343]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 354]</note>
       </trans-unit>
       <trans-unit id="c292d80ff15bf0d38f63af320f9f7839">
         <source>Friendly URLs are currently disabled.</source>
@@ -165,7 +170,7 @@
       <trans-unit id="da792c9eb1652c5939671ae14592b264">
         <source>Invalid description for %s language.</source>
         <target>Invalid description for %s language.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 330]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 341]</note>
       </trans-unit>
       <trans-unit id="925c714b657d85c49a9718ef792fcb95">
         <source>It is not possible to delete a supplier if there are pending supplier orders.</source>
@@ -220,7 +225,7 @@
       <trans-unit id="82e2cb8b020d1a97624214f6b5135ee1">
         <source>Permanently delete this product?</source>
         <target>Permanently delete this product?</target>
-        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 136]</note>
+        <note>File: src/PrestaShopBundle/Form/Admin/Sell/Product/FooterType.php [Line: 139]</note>
       </trans-unit>
       <trans-unit id="b572a87c59a75e0cf343a12e4efeab5a">
         <source>Please select at least one group.</source>
@@ -590,7 +595,7 @@
       <trans-unit id="34a22d134d958abd17afd6e6cd8b79e2">
         <source>This attachment was unable to be loaded into the database.</source>
         <target>This attachment was unable to be loaded into the database.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 353]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 364]</note>
       </trans-unit>
       <trans-unit id="7f5ef3543345170784cc954cffa697d6">
         <source>This cart rule code is already used (conflict with cart rule %rulename%)</source>
@@ -694,7 +699,7 @@
       <trans-unit id="d647666a6c4cef994b4fa1a540ba4481">
         <source>Upload error. Please check your server configurations for the maximum upload size allowed.</source>
         <target>Upload error. Please check your server configurations for the maximum upload size allowed.</target>
-        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 310]</note>
+        <note>File: src/PrestaShopBundle/Controller/Admin/Sell/Catalog/AttachmentController.php [Line: 321]</note>
       </trans-unit>
       <trans-unit id="4f11b2e8a220dab912231e74a3dfea5d">
         <source>What do you want to do with the products associated with this category?</source>
@@ -713,12 +718,12 @@
       <trans-unit id="30a367ba686890c829937e768d588b8f">
         <source>You cannot set 0 or a negative position, the minimum is 1.</source>
         <target>You cannot set 0 or a negative position, the minimum is 1.</target>
-        <note>File: classes/Product.php [Line: 6987]</note>
+        <note>File: classes/Product.php [Line: 6999]</note>
       </trans-unit>
       <trans-unit id="cf99dad7d7306d9ac01ba5a2e2d2c715">
         <source>You cannot set a position greater than the total number of products in the category, starting at 1.</source>
         <target>You cannot set a position greater than the total number of products in the category, starting at 1.</target>
-        <note>File: classes/Product.php [Line: 7010]</note>
+        <note>File: classes/Product.php [Line: 7022]</note>
       </trans-unit>
       <trans-unit id="c66dabfc7eef924ee6319911a0f3e3a3">
         <source>You must select a customer when using the "Single customer" option.</source>

@@ -2,6 +2,11 @@
 <xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
   <file original="Modules.Contactform.Shop.xlf" source-language="en-US" target-language="en" datatype="plaintext">
     <body>
+      <trans-unit id="0698b75b5926045f5c6e3c076b09101e">
+        <source>Allowed formats: %formats%</source>
+        <target>Allowed formats: %formats%</target>
+        <note>File: themes/hummingbird/modules/contactform/views/templates/widget/contactform.tpl [Line: 86]</note>
+      </trans-unit>
       <trans-unit id="ee9f24e2aebc1da18ffd88823144437b">
         <source>An error occurred during the file-upload process.</source>
         <target>An error occurred during the file-upload process.</target>
