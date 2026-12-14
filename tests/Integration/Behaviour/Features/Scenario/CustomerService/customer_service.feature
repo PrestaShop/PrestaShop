@@ -41,6 +41,13 @@ Feature: Customer service
       | reply_message    | lost reply |
     Then I should get an error that the customer thread was not found
 
+  Scenario: Response to thread with a file sends the file with the email
+    Given email sending is enabled
+    When I respond to customer thread "thread1" with the file "test_text_file.txt" and following properties:
+      | reply_message    | reply with a file |
+    Then customer thread "thread1" should have the latest message "reply with a file"
+    And the reply "reply with a file" to customer thread "thread1" should be emailed with the file "test_text_file.txt"
+
   Scenario: Update thread status to open
     When I update thread "thread1" status to open
     Then customer thread "thread1" should be open

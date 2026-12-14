@@ -23,6 +23,11 @@
         <img src="{{ employeeAvatarUrl }}" class="mr-3 rounded-circle thread-message-employee-image">
         <div class="media-body">
           {{ form_widget(replyToCustomerThreadForm.reply_message, {attr: {rows: 5}}) }}
+          <div class="form-group mt-3">
+            {{ form_label(replyToCustomerThreadForm.reply_attachment) }}
+            {{ form_widget(replyToCustomerThreadForm.reply_attachment) }}
+            {{ form_errors(replyToCustomerThreadForm.reply_attachment) }}
+          </div>
         </div>
       </div>
 
