@@ -10,6 +10,7 @@
 #   runner, no condition on a branch or on a version. They come from the tested code: tests/UI/campaigns.json
 #   (campaigns, runner, databases), workflow-matrix/complete-php-versions.json, and the setup-env and ui-campaign
 #   actions of the branch.
+# - What this file lists covers every branch: the PHP versions of the form, the runners a branch may ask for.
 # - A change of this file is ported to every version branch.
 # - To test such a change, launch the workflow from a branch that holds it.
 name: UI tests campaigns
@@ -229,18 +230,31 @@ jobs:
               exit 1
             fi
           done
-          if ! jq -e '(.runner | type == "string") and ([.databases, .campaigns] | all(type == "array" and length > 0 and all(type == "string")))' "$CAMPAIGNS_FILE" > /dev/null; then
-            echo "::error::$CAMPAIGNS_FILE must hold a runner, a list of databases and a list of campaigns."
+          if ! jq -e '(.runner | type == "string") and ([.databases, .campaigns] | all(type == "array" and length > 0 and all(type == "string" and length > 0 and (test("[^A-Za-z0-9:_.-]") | not))))' "$CAMPAIGNS_FILE" > /dev/null; then
+            echo "::error::$CAMPAIGNS_FILE must hold a runner, a list of databases and a list of campaigns, named with letters, digits and : _ . - only."
             exit 1
           fi
 
-          echo "runner=$(jq -r '.runner' "$CAMPAIGNS_FILE")" >> "$GITHUB_OUTPUT"
+          # The campaigns run on GitHub-hosted runners only, whatever the tested code asks for
+          RUNNER=$(jq -r '.runner' "$CAMPAIGNS_FILE")
+          case "$RUNNER" in
+            ubuntu-latest | ubuntu-24.04 | ubuntu-22.04) ;;
+            *)
+              echo "::error::The runner of $CAMPAIGNS_FILE must be one of: ubuntu-latest, ubuntu-24.04, ubuntu-22.04"
+              exit 1
+              ;;
+          esac
+          echo "runner=$RUNNER" >> "$GITHUB_OUTPUT"
 
           if ! jq -e --arg db "$DB_SERVER" '.databases | index($db)' "$CAMPAIGNS_FILE" > /dev/null; then
             echo "::error::The UI tests of PrestaShop $PS_VERSION do not run on $DB_SERVER, select one of: $(jq -r '.databases | join(", ")' "$CAMPAIGNS_FILE")"
             exit 1
           fi
 
+          if ! jq -e 'type == "array" and length > 0 and all(type == "string" and (test("[^0-9.]") | not) and (split(".") | length == 2 and all(length > 0)))' "$PHP_VERSIONS_FILE" > /dev/null; then
+            echo "::error::$PHP_VERSIONS_FILE must hold a list of PHP versions such as 8.5"
+            exit 1
+          fi
           if [ "$PHP_VERSION" = "Default" ]; then
             PHP_VERSION=$(jq -r 'max_by(split(".") | map(tonumber))' "$PHP_VERSIONS_FILE")
           elif ! jq -e --arg php "$PHP_VERSION" 'index($php)' "$PHP_VERSIONS_FILE" > /dev/null; then
