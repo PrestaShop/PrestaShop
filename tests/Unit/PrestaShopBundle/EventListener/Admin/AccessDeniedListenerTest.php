@@ -10,6 +10,7 @@ namespace Tests\Unit\PrestaShopBundle\EventListener\Admin;
 
 use Doctrine\Common\Annotations\AnnotationReader;
 use Doctrine\Common\Annotations\Reader;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\EventListener\Admin\AccessDeniedListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -44,15 +45,31 @@ class AccessDeniedListenerTest extends TestCase
         $this->assertSame('/admin_annotation_redirect', $event->getResponse()->getTargetUrl());
     }
 
-    public function testReaderIsNotCalledWhenTheDocblockHasNoAnnotation(): void
+    public function testMultilineAnnotationStillRedirects(): void
+    {
+        $event = $this->createEvent('multilineAnnotationAction');
+        $this->createListener(new AnnotationReader())->onKernelException($event);
+
+        $this->assertInstanceOf(RedirectResponse::class, $event->getResponse());
+        $this->assertSame('/admin_multiline_redirect', $event->getResponse()->getTargetUrl());
+    }
+
+    #[DataProvider('provideMethodsWithoutAnnotation')]
+    public function testReaderIsNotCalledWhenTheDocblockHasNoAnnotation(string $method): void
     {
         $reader = $this->createMock(Reader::class);
         $reader->expects($this->never())->method('getMethodAnnotation');
 
-        $event = $this->createEvent('unprotectedAction');
+        $event = $this->createEvent($method);
         $this->createListener($reader)->onKernelException($event);
 
         $this->assertNull($event->getResponse());
+    }
+
+    public static function provideMethodsWithoutAnnotation(): iterable
+    {
+        yield 'tags only' => ['unprotectedAction'];
+        yield 'no docblock' => ['undocumentedAction'];
     }
 
     private function createListener(Reader $reader): AccessDeniedListener
