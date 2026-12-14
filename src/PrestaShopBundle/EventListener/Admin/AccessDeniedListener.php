@@ -7,7 +7,6 @@
 namespace PrestaShopBundle\EventListener\Admin;
 
 use Doctrine\Common\Annotations\Reader;
-use PrestaShopBundle\Security\Annotation\AdminSecurity as AdminSecurityAnnotation;
 use PrestaShopBundle\Security\Attribute\AdminSecurity as AdminSecurityAttribute;
 use ReflectionClass;
 use ReflectionMethod;
@@ -73,7 +72,7 @@ class AccessDeniedListener
         }
 
         // annotation management
-        $annotation = $this->getDeprecatedAnnotation($reflectionMethod);
+        $annotation = DeprecatedAdminSecurityAnnotationReader::read($this->annotationReader, $reflectionMethod);
 
         if ($annotation != null) {
             $event->allowCustomResponseCode();
@@ -82,20 +81,6 @@ class AccessDeniedListener
                 $this->getAccessDeniedResponse($event->getRequest(), $annotation)
             );
         }
-    }
-
-    /**
-     * The annotation is deprecated: only call the reader when the docblock can hold one
-     * (an AdminSecurity annotation always comes with arguments).
-     */
-    private function getDeprecatedAnnotation(ReflectionMethod $reflectionMethod): ?AdminSecurityAnnotation
-    {
-        $docComment = $reflectionMethod->getDocComment();
-        if (false === $docComment || !preg_match('/@[\\\\\w]+\s*\(/', $docComment)) {
-            return null;
-        }
-
-        return $this->annotationReader->getMethodAnnotation($reflectionMethod, AdminSecurityAnnotation::class);
     }
 
     /**

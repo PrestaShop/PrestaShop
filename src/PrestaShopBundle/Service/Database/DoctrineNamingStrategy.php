@@ -24,7 +24,7 @@ class DoctrineNamingStrategy extends UnderscoreNamingStrategy
      * @param string $prefix
      */
     public function __construct(
-        private ?Reader $reader,
+        private Reader $reader,
         private string $prefix,
     ) {
         parent::__construct(CASE_LOWER, true);
@@ -83,10 +83,6 @@ class DoctrineNamingStrategy extends UnderscoreNamingStrategy
         }
 
         // Module entities can still be mapped with annotations
-        if (null === $this->reader) {
-            return null;
-        }
-
         foreach ($this->reader->getPropertyAnnotations($property) as $propertyAnnotation) {
             if ($propertyAnnotation instanceof JoinTable && !empty($propertyAnnotation->options['ps_table'])) {
                 return $this->prefix . $propertyAnnotation->options['ps_table'];

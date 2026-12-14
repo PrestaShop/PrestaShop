@@ -10,6 +10,7 @@ namespace Tests\Unit\PrestaShopBundle\EventListener\Admin;
 
 use Doctrine\Common\Annotations\AnnotationReader;
 use Doctrine\Common\Annotations\Reader;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\EventListener\Admin\AdminSecurityListener;
 use Symfony\Component\ExpressionLanguage\Expression;
@@ -46,6 +47,28 @@ class AdminSecurityListenerTest extends TestCase
         $this->assertStringContainsString('AdminSecurity annotation is deprecated', implode("\n", $deprecations));
     }
 
+    #[DataProvider('provideAnnotationSpellings')]
+    public function testEverySpellingOfTheAnnotationDeniesAccess(string $method, string $expectedAttribute): void
+    {
+        $listener = new AdminSecurityListener($this->createAuthChecker(false), new AnnotationReader());
+
+        $this->collectDeprecations(function () use ($listener, $method, $expectedAttribute): void {
+            try {
+                $listener->onKernelController($this->createEvent($method));
+                $this->fail(sprintf('The AdminSecurity annotation of %s must be enforced', $method));
+            } catch (AccessDeniedException $e) {
+                $this->assertStringContainsString($expectedAttribute, (string) $e->getAttributes()[0]);
+            }
+        });
+    }
+
+    public static function provideAnnotationSpellings(): iterable
+    {
+        yield 'arguments on the next line' => ['multilineAnnotationAction', 'AdminMultiline'];
+        yield 'fully qualified class name' => ['fqcnAnnotationAction', 'AdminFqcn'];
+        yield 'aliased import' => ['aliasedAnnotationAction', 'AdminAliased'];
+    }
+
     public function testGrantedAccessThroughAttributeAndAnnotation(): void
     {
         $listener = new AdminSecurityListener($this->createAuthChecker(true), new AnnotationReader());
@@ -65,6 +88,7 @@ class AdminSecurityListenerTest extends TestCase
         $listener = new AdminSecurityListener($this->createAuthChecker(true), $reader);
 
         $listener->onKernelController($this->createEvent('unprotectedAction'));
+        $listener->onKernelController($this->createEvent('undocumentedAction'));
         $listener->onKernelController($this->createEvent('attributeAction'));
     }
 

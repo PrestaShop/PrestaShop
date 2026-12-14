@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\PrestaShopBundle\Service\Database;
 
 use Doctrine\Common\Annotations\AnnotationReader;
+use Doctrine\Common\Annotations\Reader;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Service\Database\DoctrineNamingStrategy;
 use Tests\Unit\PrestaShopBundle\Service\Database\Fixtures\JoinTableEntities;
@@ -18,7 +19,9 @@ class DoctrineNamingStrategyTest extends TestCase
 {
     public function testJoinTableNameFromAttribute(): void
     {
-        $namingStrategy = new DoctrineNamingStrategy(null, 'ps_');
+        $reader = $this->createMock(Reader::class);
+        $reader->expects($this->never())->method('getPropertyAnnotations');
+        $namingStrategy = new DoctrineNamingStrategy($reader, 'ps_');
 
         $this->assertSame(
             'ps_attribute_table',
@@ -43,10 +46,6 @@ class DoctrineNamingStrategyTest extends TestCase
         $this->assertSame(
             'ps_join_table_entities_target',
             $namingStrategy->joinTableName(JoinTableEntities::class, Target::class, 'withoutPsTable')
-        );
-        $this->assertSame(
-            'ps_join_table_entities_target',
-            (new DoctrineNamingStrategy(null, 'ps_'))->joinTableName(JoinTableEntities::class, Target::class, 'mappedWithAnnotation')
         );
     }
 }

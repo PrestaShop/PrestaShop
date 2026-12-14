@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\PrestaShopBundle\EventListener\Admin\Fixtures;
 
 use PrestaShopBundle\Security\Annotation\AdminSecurity;
+use PrestaShopBundle\Security\Annotation\AdminSecurity as SecuredBy;
 use PrestaShopBundle\Security\Attribute\AdminSecurity as AdminSecurityAttribute;
 
 class AdminSecurityController
@@ -28,11 +29,37 @@ class AdminSecurityController
     }
 
     /**
+     * @AdminSecurity
+     *   ("is_granted('read', 'AdminMultiline')", redirectRoute="admin_multiline_redirect")
+     */
+    public function multilineAnnotationAction(): void
+    {
+    }
+
+    /**
+     * @\PrestaShopBundle\Security\Annotation\AdminSecurity("is_granted('read', 'AdminFqcn')")
+     */
+    public function fqcnAnnotationAction(): void
+    {
+    }
+
+    /**
+     * @SecuredBy("is_granted('read', 'AdminAliased')")
+     */
+    public function aliasedAnnotationAction(): void
+    {
+    }
+
+    /**
      * @param int $id
      *
      * @return void
      */
     public function unprotectedAction(int $id): void
+    {
+    }
+
+    public function undocumentedAction(): void
     {
     }
 }
