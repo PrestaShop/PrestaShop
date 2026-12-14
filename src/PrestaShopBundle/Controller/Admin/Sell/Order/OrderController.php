@@ -46,6 +46,7 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Exception\NegativePaymentAmountExcep
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderEmailSendException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderException;
+use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderNoteValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\TransistEmailSendingException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Invoice\Command\GenerateInvoiceCommand;
@@ -2289,6 +2290,7 @@ class OrderController extends PrestaShopAdminController
         }
 
         return [
+            OrderNoteValidationException::class => $this->trans('An error occurred while saving the internal order note.', [], 'Admin.Orderscustomers.Notification') . ' ' . $e->getMessage(),
             ProductSearchEmptyPhraseException::class => $this->trans(
                 'Product search phrase must not be an empty string.',
                 [],

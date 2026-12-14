@@ -13,7 +13,7 @@ use PrestaShop\PrestaShop\Core\Domain\Category\CommandHandler\EditCategoryHandle
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotEditCategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotEditRootCategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundException;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
+use PrestaShop\PrestaShop\Core\Domain\Category\Exception\EditCategoryValidationException;
 
 /**
  * Class EditCategoryHandler.
@@ -98,12 +98,12 @@ final class EditCategoryHandler extends AbstractEditCategoryHandler implements E
 
         // Validate the category fields and report the first error.
         if (true !== ($error = $category->validateFields(false, true))) {
-            throw new CannotEditCategoryException('Invalid data for updating category.', 0, new TranslatedException((string) $error));
+            throw new EditCategoryValidationException((string) $error);
         }
 
         // Validate the localized category fields.
         if (true !== ($error = $category->validateFieldsLang(false, true))) {
-            throw new CannotEditCategoryException('Invalid language data for updating category.', 0, new TranslatedException((string) $error));
+            throw new EditCategoryValidationException((string) $error);
         }
 
         if (null !== $command->getRedirectOption()) {

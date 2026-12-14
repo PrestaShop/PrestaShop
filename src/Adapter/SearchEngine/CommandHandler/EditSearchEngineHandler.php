@@ -13,7 +13,7 @@ use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Command\EditSearchEngineCommand;
 use PrestaShop\PrestaShop\Core\Domain\SearchEngine\CommandHandler\EditSearchEngineHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Exception\SearchEngineException;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
+use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Exception\SearchEngineValidationException;
 use PrestaShopException;
 
 /**
@@ -42,7 +42,7 @@ final class EditSearchEngineHandler extends AbstractSearchEngineHandler implemen
         try {
             // Validate the search engine fields and report the first error.
             if (true !== ($error = $searchEngine->validateFields(false, true))) {
-                throw new SearchEngineException('Search engine contain invalid field values.', 0, new TranslatedException((string) $error));
+                throw new SearchEngineValidationException((string) $error);
             }
 
             if (!$searchEngine->update()) {

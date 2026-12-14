@@ -19,6 +19,7 @@ use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageConstraintExcep
 use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageException;
 use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageImageUploadingException;
 use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Language\Query\GetLanguageForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Language\QueryResult\EditableLanguage;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
@@ -101,7 +102,7 @@ class LanguageController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_languages_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         return $this->render('@PrestaShop/Admin/Improve/International/Language/create.html.twig', [
@@ -155,7 +156,7 @@ class LanguageController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_languages_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
 
             if ($e instanceof LanguageNotFoundException) {
                 return $this->redirectToRoute('admin_languages_index');
@@ -291,11 +292,12 @@ class LanguageController extends PrestaShopAdminController
     /**
      * @return array
      */
-    private function getErrorMessages()
+    private function getErrorMessages(?Exception $e = null)
     {
         $iniConfig = $this->container->get(IniConfiguration::class);
 
         return [
+            LanguageValidationException::class => $this->trans('An error occurred while saving the language.', [], 'Admin.International.Notification') . ' ' . $e?->getMessage(),
             LanguageNotFoundException::class => $this->trans(
                 'The object cannot be loaded (or found).',
                 [],

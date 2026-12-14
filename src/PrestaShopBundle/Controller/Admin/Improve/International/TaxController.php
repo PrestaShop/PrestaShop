@@ -14,6 +14,7 @@ use PrestaShop\PrestaShop\Core\Domain\Tax\Command\ToggleTaxStatusCommand;
 use PrestaShop\PrestaShop\Core\Domain\Tax\Exception\DeleteTaxException;
 use PrestaShop\PrestaShop\Core\Domain\Tax\Exception\TaxException;
 use PrestaShop\PrestaShop\Core\Domain\Tax\Exception\TaxNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Tax\Exception\TaxValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Tax\Exception\UpdateTaxException;
 use PrestaShop\PrestaShop\Core\Domain\Tax\Query\GetTaxForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Tax\QueryResult\EditableTax;
@@ -133,7 +134,7 @@ class TaxController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_taxes_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         return $this->render('@PrestaShop/Admin/Improve/International/Tax/create.html.twig', [
@@ -188,7 +189,7 @@ class TaxController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_taxes_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
 
             if ($e instanceof TaxNotFoundException) {
                 return $this->redirectToRoute('admin_taxes_index');
@@ -342,9 +343,10 @@ class TaxController extends PrestaShopAdminController
      *
      * @return array
      */
-    private function getErrorMessages()
+    private function getErrorMessages(?Exception $e = null)
     {
         return [
+            TaxValidationException::class => $this->trans('An error occurred while saving the tax.', [], 'Admin.International.Notification') . ' ' . $e?->getMessage(),
             TaxNotFoundException::class => $this->trans(
                 'The object cannot be loaded (or found).',
                 [],

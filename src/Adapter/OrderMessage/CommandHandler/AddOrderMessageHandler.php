@@ -12,8 +12,8 @@ use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Command\AddOrderMessageComman
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\CommandHandler\AddOrderMessageHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Exception\OrderMessageException;
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Exception\OrderMessageNameAlreadyUsedException;
+use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Exception\OrderMessageValidationException;
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\ValueObject\OrderMessageId;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 
 /**
@@ -42,7 +42,7 @@ final class AddOrderMessageHandler implements AddOrderMessageHandlerInterface
             // Validate the order message fields and report the first error.
             if (true !== ($error = $orderMessage->validateFields(false, true))
                 || true !== ($error = $orderMessage->validateFieldsLang(false, true))) {
-                throw new OrderMessageException('Order message contains invalid fields', 0, new TranslatedException((string) $error));
+                throw new OrderMessageValidationException((string) $error);
             }
         } catch (PrestaShopException $e) {
             throw new OrderMessageException('Order message contains invalid fields', 0, $e);

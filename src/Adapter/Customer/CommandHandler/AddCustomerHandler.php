@@ -12,12 +12,11 @@ use PrestaShop\PrestaShop\Core\Crypto\Hashing;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Command\AddCustomerCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\CommandHandler\AddCustomerHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerDefaultGroupAccessException;
-use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerException;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\DuplicateCustomerEmailException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\RequiredField;
 use PrestaShop\PrestaShop\Core\Domain\ValueObject\Email;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Handles command that adds new customer
@@ -66,7 +65,7 @@ final class AddCustomerHandler extends AbstractCustomerHandler implements AddCus
 
         // Validate the customer fields and report the first error.
         if (true !== ($error = $customer->validateFields(false, true))) {
-            throw new CustomerException('Customer contains invalid field values', 0, new TranslatedException((string) $error));
+            throw new CustomerValidationException((string) $error);
         }
 
         // If dealing with a registered customer, we need to check if the email does not exist.

@@ -21,6 +21,7 @@ use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CannotToggleCountryStatu
 use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CountryConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CountryException;
 use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CountryNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CountryValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Country\Exception\DeleteCountryException;
 use PrestaShop\PrestaShop\Core\Domain\Country\Exception\DuplicateCountryIsoCodeException;
 use PrestaShop\PrestaShop\Core\Domain\Country\Query\GetCountryForEditing;
@@ -345,6 +346,7 @@ class CountryController extends PrestaShopAdminController
     protected function getErrorMessages(Exception $e): array
     {
         return [
+            CountryValidationException::class => $this->trans('An error occurred while saving the country.', [], 'Admin.International.Notification') . ' ' . $e->getMessage(),
             BulkCountryException::class => [
                 BulkCountryException::FAILED_BULK_UPDATE_STATUS => $this->trans(
                     'An error occurred when updating the status for one or several countries.',

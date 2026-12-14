@@ -15,6 +15,7 @@ use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Command\DeleteOrderMessageCom
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Exception\OrderMessageException;
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Exception\OrderMessageNameAlreadyUsedException;
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Exception\OrderMessageNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Exception\OrderMessageValidationException;
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\Query\GetOrderMessageForEditing;
 use PrestaShop\PrestaShop\Core\Domain\OrderMessage\QueryResult\EditableOrderMessage;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
@@ -219,6 +220,7 @@ class OrderMessageController extends PrestaShopAdminController
         $language = $e instanceof OrderMessageNameAlreadyUsedException ? (new Language($e->getLangId()))->name : '';
 
         return [
+            OrderMessageValidationException::class => $this->trans('An error occurred while saving the order message.', [], 'Admin.Orderscustomers.Notification') . ' ' . $e?->getMessage(),
             OrderMessageException::class => [
                 OrderMessageException::FAILED_DELETE => $this->trans(
                     'An error occurred while deleting the object.',

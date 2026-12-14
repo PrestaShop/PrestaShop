@@ -12,8 +12,8 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\AddCmsPageCommand;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\CommandHandler\AddCmsPageHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CannotAddCmsPageException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CmsPageException;
+use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CmsPageValidationException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\ValueObject\CmsPageId;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 
 /**
@@ -33,7 +33,7 @@ final class AddCmsPageHandler extends AbstractCmsPageHandler implements AddCmsPa
             // Validate the CMS page fields and report the first error.
             if (true !== ($error = $cms->validateFields(false, true))
                 || true !== ($error = $cms->validateFieldsLang(false, true))) {
-                throw new CmsPageException('Cms page contains invalid field values', 0, new TranslatedException((string) $error));
+                throw new CmsPageValidationException((string) $error);
             }
 
             if (false === $cms->add()) {

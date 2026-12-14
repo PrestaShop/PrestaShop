@@ -12,6 +12,7 @@ use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Command\BulkDeleteOrderReturnStateCommand;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Command\DeleteOrderReturnStateCommand;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Exception\OrderReturnStateException;
+use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Exception\OrderReturnStateValidationException;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Query\GetOrderReturnStateForEditing;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Command\BulkDeleteOrderStateCommand;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Command\DeleteOrderStateCommand;
@@ -21,6 +22,7 @@ use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\MissingOrderStateRequ
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\OrderStateConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\OrderStateException;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\OrderStateNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\OrderStateValidationException;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Query\GetOrderStateForEditing;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\QueryResult\EditableOrderState;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
@@ -452,6 +454,8 @@ class OrderStateController extends PrestaShopAdminController
     private function getErrorMessages(Exception $e)
     {
         return [
+            OrderStateValidationException::class => $this->trans('An error occurred while saving the order status.', [], 'Admin.Shopparameters.Notification') . ' ' . $e->getMessage(),
+            OrderReturnStateValidationException::class => $this->trans('An error occurred while saving the return status.', [], 'Admin.Shopparameters.Notification') . ' ' . $e->getMessage(),
             OrderStateNotFoundException::class => $this->trans(
                 'This order status does not exist.',
                 [],

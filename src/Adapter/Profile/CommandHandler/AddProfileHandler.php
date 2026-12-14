@@ -10,8 +10,8 @@ use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Command\AddProfileCommand;
 use PrestaShop\PrestaShop\Core\Domain\Profile\CommandHandler\AddProfileHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\ValueObject\ProfileId;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use Profile;
 
 /**
@@ -30,7 +30,7 @@ final class AddProfileHandler implements AddProfileHandlerInterface
 
         // Validate the localized profile names.
         if (true !== ($error = $profile->validateFieldsLang(false, true))) {
-            throw new ProfileException('Cannot create Profile because it contains invalid data', 0, new TranslatedException((string) $error));
+            throw new ProfileValidationException((string) $error);
         }
 
         if (false === $profile->add()) {

@@ -20,6 +20,7 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CannotEnableCmsPageExcep
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CannotToggleCmsPageException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CmsPageException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CmsPageNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CmsPageValidationException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Query\GetCmsCategoryIdForRedirection;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Query\GetCmsPageForEditing;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\QueryResult\EditableCmsPage;
@@ -201,7 +202,7 @@ class CmsPageController extends PrestaShopAdminController
         } catch (Exception $e) {
             $this->addFlash(
                 'error',
-                $this->getErrorMessageForException($e, $this->getErrorMessages())
+                $this->getErrorMessageForException($e, $this->getErrorMessages($e))
             );
         }
 
@@ -278,7 +279,7 @@ class CmsPageController extends PrestaShopAdminController
         } catch (Exception $e) {
             $this->addFlash(
                 'error',
-                $this->getErrorMessageForException($e, $this->getErrorMessages())
+                $this->getErrorMessageForException($e, $this->getErrorMessages($e))
             );
         }
 
@@ -961,9 +962,10 @@ class CmsPageController extends PrestaShopAdminController
      *
      * @return array
      */
-    private function getErrorMessages()
+    private function getErrorMessages(?Exception $e = null)
     {
         return [
+            CmsPageValidationException::class => $this->trans('An error occurred while saving the page.', [], 'Admin.Design.Notification') . ' ' . $e?->getMessage(),
             CmsPageNotFoundException::class => $this->trans(
                 'The object cannot be loaded (or found).',
                 [],

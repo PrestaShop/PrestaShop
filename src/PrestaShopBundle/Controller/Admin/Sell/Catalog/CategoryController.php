@@ -19,6 +19,7 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Command\DeleteCategoryCoverImageC
 use PrestaShop\PrestaShop\Core\Domain\Category\Command\DeleteCategoryThumbnailImageCommand;
 use PrestaShop\PrestaShop\Core\Domain\Category\Command\SetCategoryIsEnabledCommand;
 use PrestaShop\PrestaShop\Core\Domain\Category\Command\UpdateCategoryPositionCommand;
+use PrestaShop\PrestaShop\Core\Domain\Category\Exception\AddCategoryValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotAddCategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotDeleteImageException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotDeleteRootCategoryForShopException;
@@ -28,6 +29,8 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotUpdateCategorySta
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Category\Exception\EditCategoryValidationException;
+use PrestaShop\PrestaShop\Core\Domain\Category\Exception\RootCategoryValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Query\GetCategoriesTree;
 use PrestaShop\PrestaShop\Core\Domain\Category\Query\GetCategoryForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Category\Query\GetCategoryIsEnabled;
@@ -158,7 +161,7 @@ class CategoryController extends PrestaShopAdminController
                 ]);
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         $defaultGroups = $defaultGroupsProvider->getGroups();
@@ -207,7 +210,7 @@ class CategoryController extends PrestaShopAdminController
                 ]);
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         $defaultGroups = $defaultGroupsProvider->getGroups();
@@ -281,7 +284,7 @@ class CategoryController extends PrestaShopAdminController
                 ]);
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         $defaultGroups = $defaultGroupsProvider->getGroups();
@@ -359,7 +362,7 @@ class CategoryController extends PrestaShopAdminController
                 ]);
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         $defaultGroups = $defaultGroupsProvider->getGroups();
@@ -803,9 +806,12 @@ class CategoryController extends PrestaShopAdminController
      *
      * @return array
      */
-    private function getErrorMessages()
+    private function getErrorMessages(?Exception $e = null)
     {
         return [
+            AddCategoryValidationException::class => $this->trans('An error occurred while creating the category.', [], 'Admin.Catalog.Notification') . ' ' . $e?->getMessage(),
+            EditCategoryValidationException::class => $this->trans('An error occurred while editing the category.', [], 'Admin.Catalog.Notification') . ' ' . $e?->getMessage(),
+            RootCategoryValidationException::class => $this->trans('An error occurred while saving the root category.', [], 'Admin.Catalog.Notification') . ' ' . $e?->getMessage(),
             CannotDeleteImageException::class => $this->trans('Unable to delete associated images.', [], 'Admin.Notifications.Error'),
             CategoryNotFoundException::class => $this->trans('The object cannot be loaded (or found).', [], 'Admin.Notifications.Error'),
             CategoryConstraintException::class => [

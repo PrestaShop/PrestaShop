@@ -14,6 +14,7 @@ use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Command\DeleteSearchEngineCom
 use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Exception\DeleteSearchEngineException;
 use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Exception\SearchEngineException;
 use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Exception\SearchEngineNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Exception\SearchEngineValidationException;
 use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Query\GetSearchEngineForEditing;
 use PrestaShop\PrestaShop\Core\Domain\SearchEngine\QueryResult\SearchEngineForEditing;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
@@ -68,7 +69,7 @@ class SearchEnginesController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_search_engines_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         return $this->render('@PrestaShop/Admin/Configure/ShopParameters/TrafficSeo/SearchEngines/create.html.twig', [
@@ -111,7 +112,7 @@ class SearchEnginesController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_search_engines_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
 
             if ($e instanceof SearchEngineNotFoundException) {
                 return $this->redirectToRoute('admin_search_engines_index');
@@ -174,9 +175,10 @@ class SearchEnginesController extends PrestaShopAdminController
      *
      * @return array
      */
-    private function getErrorMessages(): array
+    private function getErrorMessages(?Exception $e = null): array
     {
         return [
+            SearchEngineValidationException::class => $this->trans('An error occurred while saving the search engine.', [], 'Admin.Shopparameters.Notification') . ' ' . $e?->getMessage(),
             SearchEngineNotFoundException::class => $this->trans(
                 'The object cannot be loaded (or found).',
                 [],

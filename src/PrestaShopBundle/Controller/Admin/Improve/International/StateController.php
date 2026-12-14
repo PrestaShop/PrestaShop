@@ -20,6 +20,7 @@ use PrestaShop\PrestaShop\Core\Domain\State\Exception\CannotUpdateStateException
 use PrestaShop\PrestaShop\Core\Domain\State\Exception\StateConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\State\Exception\StateException;
 use PrestaShop\PrestaShop\Core\Domain\State\Exception\StateNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\State\Exception\StateValidationException;
 use PrestaShop\PrestaShop\Core\Domain\State\Query\GetStateForEditing;
 use PrestaShop\PrestaShop\Core\Domain\State\QueryResult\EditableState;
 use PrestaShop\PrestaShop\Core\Domain\Zone\Exception\ZoneException;
@@ -212,7 +213,7 @@ class StateController extends PrestaShopAdminController
 
             return $this->redirectToRoute('admin_states_index');
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         return $this->render('@PrestaShop/Admin/Improve/International/Locations/State/edit.html.twig', [
@@ -249,7 +250,7 @@ class StateController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_states_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         return $this->render('@PrestaShop/Admin/Improve/International/Locations/State/add.html.twig', [
@@ -437,9 +438,10 @@ class StateController extends PrestaShopAdminController
     /**
      * @return array
      */
-    private function getErrorMessages(): array
+    private function getErrorMessages(?Exception $e = null): array
     {
         return [
+            StateValidationException::class => $this->trans('An error occurred while saving the state.', [], 'Admin.International.Notification') . ' ' . $e?->getMessage(),
             StateException::class => $this->trans(
                 'An unexpected error occurred.',
                 [],

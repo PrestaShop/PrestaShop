@@ -14,6 +14,7 @@ use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CannotDeleteCat
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CannotUpdateCatalogPriceRuleException;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CatalogPriceRuleConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CatalogPriceRuleNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CatalogPriceRuleValidationException;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Query\GetCatalogPriceRuleForEditing;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Query\GetCatalogPriceRuleListForProduct;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\QueryResult\CatalogPriceRuleList;
@@ -192,7 +193,7 @@ class CatalogPriceRuleController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_catalog_price_rules_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         return $this->render('@PrestaShop/Admin/Sell/Catalog/CatalogPriceRule/create.html.twig', [
@@ -231,7 +232,7 @@ class CatalogPriceRuleController extends PrestaShopAdminController
 
             $result = $catalogPriceRuleHandler->handleFor($catalogPriceRuleId, $catalogPriceRuleForm);
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
 
             return $this->redirectToRoute('admin_catalog_price_rules_index');
         }
@@ -262,9 +263,10 @@ class CatalogPriceRuleController extends PrestaShopAdminController
      *
      * @return array
      */
-    private function getErrorMessages(): array
+    private function getErrorMessages(?Exception $e = null): array
     {
         return [
+            CatalogPriceRuleValidationException::class => $this->trans('An error occurred while saving the catalog price rule.', [], 'Admin.Catalog.Notification') . ' ' . $e?->getMessage(),
             CannotDeleteCatalogPriceRuleException::class => [
                 CannotDeleteCatalogPriceRuleException::FAILED_DELETE => $this->trans(
                     'An error occurred while deleting the object.',

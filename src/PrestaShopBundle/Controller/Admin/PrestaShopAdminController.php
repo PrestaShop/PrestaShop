@@ -21,7 +21,6 @@ use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\EnvironmentInterface;
 use PrestaShop\PrestaShop\Core\Exception\MultiShopAccessDeniedException;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface;
 use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\GridDefinitionFactoryInterface;
 use PrestaShop\PrestaShop\Core\Grid\GridInterface;
@@ -190,23 +189,19 @@ class PrestaShopAdminController extends AbstractController
             return $e->getMessage();
         }
 
-        // Resolve the message for the domain exception and its error code.
         $exceptionType = $e::class;
         $exceptionCode = $e->getCode();
-        $message = $messages[$exceptionType] ?? null;
-        if (is_array($message)) {
-            $message = $message[$exceptionCode] ?? null;
-        }
 
-        // Append translated details to the operation message or display them on their own.
-        $previous = $e->getPrevious();
-        if ($previous instanceof TranslatedException && '' !== $previous->getMessage()) {
-            return null === $message ? $previous->getMessage() : $message . ' ' . $previous->getMessage();
-        }
+        if (isset($messages[$exceptionType])) {
+            $message = $messages[$exceptionType];
 
-        // Use the mapped message for exceptions without translated details.
-        if (is_string($message)) {
-            return $message;
+            if (is_string($message)) {
+                return $message;
+            }
+
+            if (is_array($message) && isset($message[$exceptionCode])) {
+                return $message[$exceptionCode];
+            }
         }
 
         if ($e instanceof MultiShopAccessDeniedException && $e->getShopConstraint()) {

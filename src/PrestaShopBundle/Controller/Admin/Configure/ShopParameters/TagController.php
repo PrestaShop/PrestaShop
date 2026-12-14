@@ -15,6 +15,7 @@ use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\CannotAddTagException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\CannotUpdateTagException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagValidationException;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Handler\FormHandlerInterface;
 use PrestaShop\PrestaShop\Core\Grid\GridFactoryInterface;
@@ -69,7 +70,7 @@ class TagController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_tags_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         return $this->render(
@@ -108,7 +109,7 @@ class TagController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_tags_edit', ['tagId' => $tagId]);
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         $formData = $tagForm->getData();
@@ -194,9 +195,10 @@ class TagController extends PrestaShopAdminController
      *
      * @return array
      */
-    private function getErrorMessages()
+    private function getErrorMessages(?Exception $e = null)
     {
         return [
+            TagValidationException::class => $this->trans('An error occurred while saving the tag.', [], 'Admin.Advparameters.Notification') . ' ' . $e?->getMessage(),
             TagNotFoundException::class => $this->trans(
                 'The object cannot be loaded (or found).',
                 [],

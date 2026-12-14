@@ -20,6 +20,7 @@ use PrestaShop\PrestaShop\Core\Domain\Supplier\Exception\CannotUpdateSupplierSta
 use PrestaShop\PrestaShop\Core\Domain\Supplier\Exception\SupplierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Supplier\Exception\SupplierException;
 use PrestaShop\PrestaShop\Core\Domain\Supplier\Exception\SupplierNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Supplier\Exception\SupplierValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Supplier\Query\GetSupplierForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Supplier\Query\GetSupplierForViewing;
 use PrestaShop\PrestaShop\Core\Domain\Supplier\QueryResult\EditableSupplier;
@@ -108,7 +109,7 @@ class SupplierController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_suppliers_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         return $this->render('@PrestaShop/Admin/Sell/Catalog/Suppliers/add.html.twig', [
@@ -278,7 +279,7 @@ class SupplierController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_suppliers_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
         }
 
         if (!isset($supplierForm) || !isset($editableSupplier)) {
@@ -440,9 +441,10 @@ class SupplierController extends PrestaShopAdminController
      *
      * @return array
      */
-    private function getErrorMessages(): array
+    private function getErrorMessages(?Exception $e = null): array
     {
         return [
+            SupplierValidationException::class => $this->trans('An error occurred while saving the supplier.', [], 'Admin.Catalog.Notification') . ' ' . $e?->getMessage(),
             SupplierNotFoundException::class => $this->trans(
                 'The object cannot be loaded (or found).',
                 [],

@@ -14,8 +14,8 @@ use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Command\EditOrderStateCommand;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\CommandHandler\EditOrderStateHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\OrderStateException;
+use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\OrderStateValidationException;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\OrderStateFileUploaderInterface;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Handles commands which edits given order state with provided data.
@@ -64,7 +64,7 @@ final class EditOrderStateHandler extends AbstractOrderStateHandler implements E
 
         // Validate the order status fields and report the first error.
         if (true !== ($error = $orderState->validateFields(false, true))) {
-            throw new OrderStateException('OrderState contains invalid field values', 0, new TranslatedException((string) $error));
+            throw new OrderStateValidationException((string) $error);
         }
 
         if (false === $orderState->update()) {

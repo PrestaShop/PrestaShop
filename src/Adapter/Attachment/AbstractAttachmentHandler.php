@@ -11,9 +11,9 @@ use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\CleanHtml;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\DefaultLanguage;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\AttachmentConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\AttachmentNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\AttachmentValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\DeleteAttachmentException;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\ValueObject\AttachmentId;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -86,11 +86,7 @@ abstract class AbstractAttachmentHandler
         // Report both field errors when the attachment and its translations are invalid.
         if (true !== ($error = $attachment->validateFields(false, true))
             && true !== ($languageError = $attachment->validateFieldsLang(false, true))) {
-            throw new AttachmentConstraintException(
-                'Attachment contains invalid field values',
-                AttachmentConstraintException::INVALID_FIELDS,
-                new TranslatedException(trim($error . ' ' . $languageError))
-            );
+            throw new AttachmentValidationException(trim($error . ' ' . $languageError), AttachmentConstraintException::INVALID_FIELDS);
         }
     }
 

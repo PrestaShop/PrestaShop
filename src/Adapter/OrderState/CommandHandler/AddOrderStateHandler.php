@@ -12,10 +12,9 @@ use PrestaShop\PrestaShop\Adapter\OrderState\Validate\OrderStateValidator;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\Command\AddOrderStateCommand;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\CommandHandler\AddOrderStateHandlerInterface;
-use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\OrderStateException;
+use PrestaShop\PrestaShop\Core\Domain\OrderState\Exception\OrderStateValidationException;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\OrderStateFileUploaderInterface;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\ValueObject\OrderStateId;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Handles command that adds new order state
@@ -54,7 +53,7 @@ final class AddOrderStateHandler extends AbstractOrderStateHandler implements Ad
 
         // Validate the order status fields and report the first error.
         if (true !== ($error = $orderState->validateFields(false, true))) {
-            throw new OrderStateException('Order status contains invalid field values', 0, new TranslatedException((string) $error));
+            throw new OrderStateValidationException((string) $error);
         }
 
         $orderState->add();
