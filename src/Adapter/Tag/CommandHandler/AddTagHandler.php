@@ -14,8 +14,9 @@ use PrestaShop\PrestaShop\Core\Domain\Tag\Command\AddTagCommand;
 use PrestaShop\PrestaShop\Core\Domain\Tag\CommandHandler\AddTagCommandHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\CannotAddTagException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\DuplicateTagException;
-use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagValidationException;
+use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\ValueObject\TagId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use Tag;
 use Validate;
 
@@ -55,7 +56,7 @@ class AddTagHandler implements AddTagCommandHandlerInterface
 
         // Validate the tag fields and report the first error.
         if (true !== ($error = $tag->validateFields(false, true))) {
-            throw new TagValidationException((string) $error);
+            throw new TagConstraintException('One or more fields are invalid in Tag', 0, new TranslatedException((string) $error));
         }
 
         if (false === $tag->add()) {

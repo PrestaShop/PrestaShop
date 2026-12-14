@@ -12,7 +12,6 @@ use PrestaShop\PrestaShop\Core\Domain\Address\Command\DeleteAddressCommand;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\DeleteAddressException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\InvalidAddressFieldException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Query\GetManufacturerAddressForEditing;
@@ -27,7 +26,6 @@ use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Exception\DeleteManufacturerE
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Exception\ManufacturerConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Exception\ManufacturerException;
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Exception\ManufacturerNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Exception\ManufacturerValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Exception\UpdateManufacturerException;
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Query\GetManufacturerForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Query\GetManufacturerForViewing;
@@ -142,7 +140,7 @@ class ManufacturerController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_manufacturers_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
         }
 
         return $this->render('@PrestaShop/Admin/Sell/Catalog/Manufacturer/add.html.twig', [
@@ -225,7 +223,7 @@ class ManufacturerController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_manufacturers_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
 
             if ($e instanceof ManufacturerNotFoundException) {
                 return $this->redirectToRoute('admin_manufacturers_index');
@@ -572,7 +570,7 @@ class ManufacturerController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_manufacturers_index');
             }
         } catch (DomainException $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
 
             if ($e instanceof ManufacturerConstraintException) {
                 return $this->redirectToRoute('admin_manufacturers_index');
@@ -622,7 +620,7 @@ class ManufacturerController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_manufacturers_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
 
             if ($e instanceof AddressNotFoundException || $e instanceof AddressConstraintException) {
                 return $this->redirectToRoute('admin_manufacturers_index');
@@ -646,11 +644,9 @@ class ManufacturerController extends PrestaShopAdminController
      *
      * @return array
      */
-    private function getErrorMessages(?Exception $e = null): array
+    private function getErrorMessages(): array
     {
         return [
-            ManufacturerValidationException::class => $this->trans('An error occurred while saving the brand.', [], 'Admin.Catalog.Notification') . ' ' . $e?->getMessage(),
-            AddressValidationException::class => $this->trans('An error occurred while saving the address.', [], 'Admin.Orderscustomers.Notification') . ' ' . $e?->getMessage(),
             DeleteManufacturerException::class => [
                 DeleteManufacturerException::FAILED_DELETE => $this->trans(
                     'An error occurred while deleting the object.',

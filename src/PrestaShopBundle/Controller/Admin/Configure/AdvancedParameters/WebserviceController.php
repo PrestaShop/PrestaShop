@@ -14,7 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\Webservice\Command\DeleteWebserviceKeyComm
 use PrestaShop\PrestaShop\Core\Domain\Webservice\Exception\CannotDeleteWebserviceException;
 use PrestaShop\PrestaShop\Core\Domain\Webservice\Exception\DuplicateWebserviceKeyException;
 use PrestaShop\PrestaShop\Core\Domain\Webservice\Exception\WebserviceConstraintException;
-use PrestaShop\PrestaShop\Core\Domain\Webservice\Exception\WebserviceKeyValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Webservice\ValueObject\Key;
 use PrestaShop\PrestaShop\Core\Form\FormHandlerInterface as ConfigurationFormHandlerInterface;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
@@ -91,7 +90,7 @@ class WebserviceController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_webservice_keys_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
         }
 
         return $this->render(
@@ -134,7 +133,7 @@ class WebserviceController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_webservice_keys_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
         }
 
         return $this->render(
@@ -351,10 +350,9 @@ class WebserviceController extends PrestaShopAdminController
     /**
      * @return array
      */
-    private function getErrorMessages(?Exception $e = null): array
+    private function getErrorMessages(): array
     {
         return [
-            WebserviceKeyValidationException::class => $this->trans('An error occurred while saving the webservice key.', [], 'Admin.Advparameters.Notification') . ' ' . $e?->getMessage(),
             WebserviceConstraintException::class => [
                 WebserviceConstraintException::INVALID_KEY => $this->trans(
                     'Key length must be %length% characters long.',

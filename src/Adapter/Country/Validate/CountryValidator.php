@@ -13,10 +13,11 @@ use PrestaShop\PrestaShop\Adapter\AbstractObjectModelValidator;
 use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
 use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CannotDeleteCountryException;
-use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CountryValidationException;
+use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CountryConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Country\Exception\DuplicateCountryIsoCodeException;
 use PrestaShop\PrestaShop\Core\Domain\Country\ValueObject\CountryId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Validates Country properties using legacy object model
@@ -34,7 +35,7 @@ class CountryValidator extends AbstractObjectModelValidator
         // Validate the country fields and report the first error.
         if (true !== ($error = $country->validateFields(false, true))
             || true !== ($error = $country->validateFieldsLang(false, true))) {
-            throw new CountryValidationException((string) $error);
+            throw new CountryConstraintException('Country contains invalid field values', 0, new TranslatedException((string) $error));
         }
 
         $this->assertIsoCodeIsUnique($country);

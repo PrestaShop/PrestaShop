@@ -12,7 +12,7 @@ use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Command\EditOrderReturnStateCommand;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\CommandHandler\EditOrderReturnStateHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Exception\OrderReturnStateException;
-use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Exception\OrderReturnStateValidationException;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Handles commands which edits given order return state with provided data.
@@ -38,7 +38,7 @@ final class EditOrderReturnStateHandler extends AbstractOrderReturnStateHandler 
 
         // Validate the order return status fields and report the first error.
         if (true !== ($error = $orderReturnState->validateFields(false, true))) {
-            throw new OrderReturnStateValidationException((string) $error);
+            throw new OrderReturnStateException('OrderReturnState contains invalid field values', 0, new TranslatedException((string) $error));
         }
 
         if (false === $orderReturnState->update()) {

@@ -16,7 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Address\Command\SetRequiredFieldsForAddres
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\BulkDeleteAddressException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\CannotAddAddressException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\CannotSetRequiredFieldsForAddressException;
@@ -555,7 +554,6 @@ class AddressController extends PrestaShopAdminController
     private function getErrorMessages(Exception $e): array
     {
         return [
-            AddressValidationException::class => $this->trans('An error occurred while saving the address.', [], 'Admin.Orderscustomers.Notification') . ' ' . $e->getMessage(),
             DeleteAddressException::class => [
                 DeleteAddressException::FAILED_DELETE => $this->trans(
                     'An error occurred while deleting the object.',

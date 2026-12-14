@@ -10,9 +10,9 @@ use Category;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Category\Command\AddCategoryCommand;
 use PrestaShop\PrestaShop\Core\Domain\Category\CommandHandler\AddCategoryHandlerInterface;
-use PrestaShop\PrestaShop\Core\Domain\Category\Exception\AddCategoryValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotAddCategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\CategoryId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopDatabaseException;
 use PrestaShopException;
 
@@ -91,12 +91,12 @@ final class AddCategoryHandler extends AbstractEditCategoryHandler implements Ad
 
         // Validate the category fields and report the first error.
         if (true !== ($error = $category->validateFields(false, true))) {
-            throw new AddCategoryValidationException((string) $error);
+            throw new CannotAddCategoryException('Invalid data for creating category.', 0, new TranslatedException((string) $error));
         }
 
         // Validate the localized category fields.
         if (true !== ($error = $category->validateFieldsLang(false, true))) {
-            throw new AddCategoryValidationException((string) $error);
+            throw new CannotAddCategoryException('Invalid language data for creating category.', 0, new TranslatedException((string) $error));
         }
 
         if (null !== $command->getRedirectOption()) {

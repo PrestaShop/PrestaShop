@@ -15,7 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\FailedToDeleteProfileExc
 use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\ProfileSettings;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Query\GetProfileForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Profile\QueryResult\EditableProfile;
@@ -127,7 +126,7 @@ class ProfileController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_profiles_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getProfileFormErrorMessages($e)));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
         }
 
         return $this->render('@PrestaShop/Admin/Configure/AdvancedParameters/Profiles/create.html.twig', [
@@ -183,7 +182,7 @@ class ProfileController extends PrestaShopAdminController
                 return $this->redirectToRoute('admin_profiles_index');
             }
         } catch (Exception $e) {
-            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getProfileFormErrorMessages($e)));
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
 
             if ($e instanceof ProfileNotFoundException) {
                 return $this->redirectToRoute('admin_profiles_index');
@@ -253,16 +252,6 @@ class ProfileController extends PrestaShopAdminController
         }
 
         return $this->redirectToRoute('admin_profiles_index');
-    }
-
-    /**
-     * Map validation errors for profile creation and editing.
-     */
-    private function getProfileFormErrorMessages(Exception $e): array
-    {
-        return [
-            ProfileValidationException::class => $this->trans('An error occurred while saving the profile.', [], 'Admin.Advparameters.Notification') . ' ' . $e->getMessage(),
-        ] + $this->getErrorMessages();
     }
 
     /**

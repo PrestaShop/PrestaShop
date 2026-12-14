@@ -10,10 +10,11 @@ use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Webservice\Command\AddWebserviceKeyCommand;
 use PrestaShop\PrestaShop\Core\Domain\Webservice\CommandHandler\AddWebserviceKeyHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Webservice\Exception\DuplicateWebserviceKeyException;
+use PrestaShop\PrestaShop\Core\Domain\Webservice\Exception\WebserviceConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Webservice\Exception\WebserviceException;
-use PrestaShop\PrestaShop\Core\Domain\Webservice\Exception\WebserviceKeyValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Webservice\ValueObject\Key;
 use PrestaShop\PrestaShop\Core\Domain\Webservice\ValueObject\WebserviceKeyId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use WebserviceKey;
 
 /**
@@ -65,7 +66,7 @@ final class AddWebserviceKeyHandler extends AbstractWebserviceKeyHandler impleme
 
         // Validate the webservice key fields and report the first error.
         if (true !== ($error = $webserviceKey->validateFields(false, true))) {
-            throw new WebserviceKeyValidationException((string) $error);
+            throw new WebserviceConstraintException('One or more fields are invalid in WebserviceKey', 0, new TranslatedException((string) $error));
         }
 
         if (false === $webserviceKey->add()) {

@@ -13,10 +13,10 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Command\EditCustomerCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\CommandHandler\EditCustomerHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerDefaultGroupAccessException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerException;
-use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\DuplicateCustomerEmailException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\RequiredField;
 use PrestaShop\PrestaShop\Core\Domain\ValueObject\Email;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Handles commands which edits given customer with provided data.
@@ -89,7 +89,7 @@ final class EditCustomerHandler extends AbstractCustomerHandler implements EditC
 
         // Validate the customer fields and report the first error.
         if (true !== ($error = $customer->validateFields(false, true))) {
-            throw new CustomerValidationException((string) $error);
+            throw new CustomerException('Customer contains invalid field values', 0, new TranslatedException((string) $error));
         }
 
         if (false === $customer->update()) {

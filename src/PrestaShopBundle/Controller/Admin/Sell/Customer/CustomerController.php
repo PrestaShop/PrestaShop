@@ -23,7 +23,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerDefaultGroupAcc
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerTransformationException;
-use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\DuplicateCustomerEmailException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\MissingCustomerRequiredFieldsException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Query\GetCustomerCarts;
@@ -924,7 +923,6 @@ class CustomerController extends PrestaShopAdminController
     private function getErrorMessages(Exception $e): array
     {
         return [
-            CustomerValidationException::class => $this->trans('An error occurred while saving the customer.', [], 'Admin.Orderscustomers.Notification') . ' ' . $e->getMessage(),
             CustomerNotFoundException::class => $this->trans(
                 'This customer does not exist.',
                 [],

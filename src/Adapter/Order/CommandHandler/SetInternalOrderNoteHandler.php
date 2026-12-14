@@ -15,8 +15,8 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\SetInternalOrderNoteCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\CommandHandler\SetInternalOrderNoteHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderException;
-use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderNoteValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderNotFoundException;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 
 /**
  * Handles command that saves internal order note.
@@ -39,7 +39,11 @@ final class SetInternalOrderNoteHandler extends AbstractOrderHandler implements 
 
         // Validate the order before saving the internal note.
         if (true !== ($error = $order->validateFields(false, true))) {
-            throw new OrderNoteValidationException((string) $error, OrderConstraintException::INVALID_INTERNAL_NOTE);
+            throw new OrderConstraintException(
+                sprintf('Invalid note "%s" provided for order with id "%d".', $command->getInternalNote(), $command->getOrderId()->getValue()),
+                OrderConstraintException::INVALID_INTERNAL_NOTE,
+                new TranslatedException((string) $error)
+            );
         }
 
         if (false === $order->update()) {

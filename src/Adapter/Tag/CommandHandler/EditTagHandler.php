@@ -13,9 +13,10 @@ use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Tag\Command\EditTagCommand;
 use PrestaShop\PrestaShop\Core\Domain\Tag\CommandHandler\EditTagCommandHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\CannotUpdateTagException;
+use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Tag\Exception\TagValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Tag\ValueObject\TagId;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use Tag;
 
 #[AsCommandHandler]
@@ -61,7 +62,7 @@ class EditTagHandler implements EditTagCommandHandlerInterface
 
         // Validate the tag fields and report the first error.
         if (true !== ($error = $tag->validateFields(false, true))) {
-            throw new TagValidationException((string) $error);
+            throw new TagConstraintException('One or more fields are invalid in Tag', 0, new TranslatedException((string) $error));
         }
 
         if (false === $tag->update()) {

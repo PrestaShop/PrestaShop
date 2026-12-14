@@ -12,7 +12,6 @@ use PrestaShop\PrestaShop\Core\Domain\Attachment\Command\DeleteAttachmentCommand
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\AttachmentConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\AttachmentNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\AttachmentUploadFailedException;
-use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\AttachmentValidationException;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\BulkDeleteAttachmentsException;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\CannotAddAttachmentException;
 use PrestaShop\PrestaShop\Core\Domain\Attachment\Exception\CannotUnlinkAttachmentException;
@@ -302,7 +301,6 @@ class AttachmentController extends PrestaShopAdminController
     private function getErrorMessages(?Exception $e = null): array
     {
         return [
-            AttachmentValidationException::class => $this->trans('An error occurred while saving the attachment.', [], 'Admin.Catalog.Notification') . ' ' . $e?->getMessage(),
             DeleteAttachmentException::class => $this->trans(
                 'An error occurred while deleting the object.',
                 [],
