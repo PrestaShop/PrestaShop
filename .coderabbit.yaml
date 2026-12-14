@@ -158,7 +158,7 @@ knowledge_base:
       - files: ".ai/Component/Migration/CONTEXT.md"
         applyTo: "controllers/admin/**, install-dev/data/xml/feature_flag.xml"
       - files: ".ai/Component/Playwright/CONTEXT.md"
-        applyTo: "tests/UI/**"
+        applyTo: ".github/actions/ui-campaign/**, .github/workflows/ui_tests.yml, .github/workflows/ui_tests_auto_retry.yml, tests/UI/**"
       - files: ".ai/Component/PositionUpdater/CONTEXT.md"
         applyTo: "src/Core/Grid/Position/**, tests/Integration/Core/Grid/Position/**, tests/Unit/Core/Grid/Position/**"
       - files: ".ai/Component/Router/CONTEXT.md"

@@ -21,6 +21,7 @@ Browser-based UI acceptance tests for the back-office and front-office. Tests si
 | Test data | `tests/UI/data/` | XML fixtures + local data files |
 | Utils | `tests/UI/utils/` | testContext, setup, browser helpers |
 | Configuration | `tests/UI/.mocharc.json`, `tsconfig.json`, `.env*` | Test runner and environment config |
+| CI workflows | `.github/workflows/ui_tests.yml`, `.github/workflows/ui_tests_auto_retry.yml`, `.github/actions/ui-campaign/` | Campaigns launched on GitHub (see "Campaigns in CI") |
 
 ## External library: `@prestashop-core/ui-testing`
 
@@ -123,6 +124,15 @@ describe('BO - International - Taxes : CRUD Tax', async () => {
 - **Toggle switches (quick-edit):** toggle status changes happen via AJAX without page reload — assert the new status directly on the grid row
 - **Drag-and-drop (position):** use `page.dragAndDrop()` for position reordering campaigns
 - **Per-tab campaigns:** for multi-tab forms, create a dedicated campaign per tab (`05_tabName.ts`) verifying field-by-field behavior including multilingual fields
+
+## Campaigns in CI
+
+- **A campaign** is a `test:<campaign>` script of `tests/UI/package.json`, run in CI on a shop installed for it
+- **The campaigns of the branch** are listed in `tests/UI/campaigns.json`, with the runner and the databases of its UI tests (the runner is one of the GitHub-hosted ones `ui_tests.yml` accepts). A script added, split or renamed must be mirrored there: `npm run check:suites` fails when the list does not cover exactly the tests of `test:all`
+- **`.github/workflows/ui_tests.yml`** ("UI tests campaigns", launched manually on a fork) is the same file on every version branch, so a pull request can be tested from any of them. It holds nothing that depends on the version: it reads `tests/UI/campaigns.json` and `.github/workflows/workflow-matrix/complete-php-versions.json` from the tested code, and a change of the file is ported to every version branch
+- **The nightly** (`cron_nightly_tests_reusable.yml`, run from `develop` on every branch) still has its own list of candidates: add a new campaign there too
+- **`.github/actions/ui-campaign`** runs one campaign on a running shop and holds what a campaign needs on this version (API client and Keycloak for `functional:API`); `setup-env` installs the shop (`INSTALL_AUTO: false` for `sanity`, which tests the installer)
+- **How to launch them:** `tests/UI/README.md` → "How to run the campaigns on GitHub"
 
 ## Canonical examples
 

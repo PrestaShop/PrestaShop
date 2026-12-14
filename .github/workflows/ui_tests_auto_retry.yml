@@ -1,0 +1,39 @@
+# UI tests have flaky scenarios: the failed campaigns of a run are launched again, a few times
+name: UI tests campaigns auto-retry
+
+on:
+  workflow_run:
+    workflows:
+      - 'UI tests campaigns'
+    types:
+      - completed
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  retry:
+    name: Re-run failed campaigns (attempt ${{ github.event.workflow_run.run_attempt }})
+    if: >
+      github.event.workflow_run.conclusion == 'failure' &&
+      github.event.workflow_run.run_attempt < 6
+    runs-on: ubuntu-latest
+    steps:
+      - name: Re-run failed campaigns
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          echo "Run: $RUN_URL (attempt $RUN_ATTEMPT)"
+          # A failure of the job resolving what to test (conflict, outdated workflow) fails again the same way
+          FAILED_JOBS=$(gh api --paginate "repos/$GH_REPO/actions/runs/$RUN_ID/attempts/$RUN_ATTEMPT/jobs" --jq '.jobs[] | select(.conclusion == "failure") | .name')
+          if ! grep -q '^test (' <<< "$FAILED_JOBS"; then
+            echo "No campaign failed, nothing to re-run:"
+            echo "$FAILED_JOBS"
+            exit 0
+          fi
+          gh run rerun "$RUN_ID" --failed
