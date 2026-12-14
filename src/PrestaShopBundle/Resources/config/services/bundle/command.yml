@@ -55,6 +55,13 @@ services:
     tags:
       - 'console.command'
 
+  PrestaShopBundle\Command\ModuleStatusCommand:
+    autowire: true
+    arguments:
+      $queryBus: '@prestashop.core.query_bus'
+    tags:
+      - 'console.command'
+
   PrestaShopBundle\Command\DebugCommand:
     arguments:
       - '@prestashop.core.command_bus'
