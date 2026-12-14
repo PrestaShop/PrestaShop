@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Integration\PrestaShopBundle\Translation\Extractor;
+namespace Tests\Integration\Core\Translation\Storage\Extractor;
 
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Extractor\TwigTemplateResourcesResolver;
@@ -23,7 +23,7 @@ final class TwigTemplateResourcesResolverTest extends TestCase
      */
     public function testResolvesStaticDependenciesOnce(): void
     {
-        $directory = dirname(__DIR__, 4) . '/Resources/mail_themes/translation_extraction/graph';
+        $directory = dirname(__DIR__, 5) . '/Resources/mail_themes/translation_extraction/graph';
         $loader = new FilesystemLoader($directory);
         $loader->addPath($directory, 'Alias');
         $logger = $this->createMock(LoggerInterface::class);

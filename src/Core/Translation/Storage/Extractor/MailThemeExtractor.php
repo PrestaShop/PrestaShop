@@ -15,6 +15,7 @@ use PrestaShop\TranslationToolsBundle\Translation\Extractor\TwigExtractor;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Translation\Exception\InvalidArgumentException;
 use Symfony\Component\Translation\MessageCatalogue;
+use Throwable;
 use Twig\Error\Error;
 
 /**
@@ -23,7 +24,7 @@ use Twig\Error\Error;
 final class MailThemeExtractor
 {
     /**
-     * Source wordings are independent of the requested locale and are extracted only once.
+     * Successfully discovered source wordings are independent of the requested locale.
      */
     private ?MessageCatalogue $catalogue = null;
 
@@ -48,6 +49,9 @@ final class MailThemeExtractor
     {
         if (null === $this->catalogue) {
             $this->catalogue = $this->buildCatalogue();
+            if (null === $this->catalogue) {
+                return new MessageCatalogue($locale);
+            }
         }
 
         $catalogue = new MessageCatalogue($locale, $this->catalogue->all());
@@ -61,19 +65,27 @@ final class MailThemeExtractor
     }
 
     /**
-     * Resolves the catalogue after module hooks have contributed their themes and layouts.
+     * Returns null on discovery failure so a later call can retry.
      */
-    private function buildCatalogue(): MessageCatalogue
+    private function buildCatalogue(): ?MessageCatalogue
     {
         $templates = [];
-        foreach ($this->themeCatalog->listThemes() as $theme) {
-            foreach ($theme->getLayouts() as $layout) {
-                foreach ([$layout->getHtmlPath(), $layout->getTxtPath()] as $template) {
-                    if (null !== $template && '' !== $template) {
-                        $templates[$template] = $template;
+        try {
+            foreach ($this->themeCatalog->listThemes() as $theme) {
+                foreach ($theme->getLayouts() as $layout) {
+                    foreach ([$layout->getHtmlPath(), $layout->getTxtPath()] as $template) {
+                        if (null !== $template && '' !== $template) {
+                            $templates[$template] = $template;
+                        }
                     }
                 }
             }
+        } catch (Throwable $exception) {
+            $this->logger->warning('Cannot discover mail themes and layouts for translation extraction.', [
+                'exception' => $exception,
+            ]);
+
+            return null;
         }
 
         $catalogue = new MessageCatalogue(CatalogueLayersProviderInterface::DEFAULT_LOCALE);

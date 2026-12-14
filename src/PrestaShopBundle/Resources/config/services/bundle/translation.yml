@@ -248,6 +248,9 @@ services:
     calls:
       - [ addExtension, [ '@prestashop.translation.extractor.mail_theme.translation_extension' ] ]
       - [ addExtension, [ '@PrestaShopBundle\Twig\RawPurifiedExtension' ] ]
+      # Twig's @internal lookups preserve direct registrations, wildcards and undefined callbacks;
+      # public extension lists cannot provide equivalent coverage. Register these before
+      # TranslationToolsBundle's no-op callbacks, whose null return stops resolution.
       - [ registerUndefinedFunctionCallback, [ [ '@twig', 'getFunction' ] ] ]
       - [ registerUndefinedFilterCallback, [ [ '@twig', 'getFilter' ] ] ]
       - [ registerUndefinedTestCallback, [ [ '@twig', 'getTest' ] ] ]

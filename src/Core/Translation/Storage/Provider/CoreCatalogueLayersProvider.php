@@ -11,7 +11,6 @@ use PrestaShop\PrestaShop\Core\Translation\Exception\TranslationFilesNotFoundExc
 use PrestaShop\PrestaShop\Core\Translation\Storage\Extractor\ExtraPropertyTranslationExtractor;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Extractor\MailThemeExtractor;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Loader\DatabaseTranslationLoader;
-use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition\CoreDomainProviderDefinition;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Finder\DefaultCatalogueFinder;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Finder\FileTranslatedCatalogueFinder;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Finder\UserTranslatedCatalogueFinder;
@@ -28,6 +27,8 @@ use Symfony\Component\Translation\MessageCatalogue;
  */
 class CoreCatalogueLayersProvider implements CatalogueLayersProviderInterface
 {
+    private const MAIL_BODY_DOMAIN = 'EmailsBody';
+
     /**
      * We need a connection to DB to load user translated catalogue.
      *
@@ -160,17 +161,12 @@ class CoreCatalogueLayersProvider implements CatalogueLayersProviderInterface
      */
     private function supportsMailBodyTranslations(): bool
     {
-        if (null !== $this->domainName) {
-            $mailBodyDefinition = new CoreDomainProviderDefinition('EmailsBody');
-            foreach ($mailBodyDefinition->getFilenameFilters() as $filter) {
-                if (preg_match($filter, $this->domainName)) {
-                    return true;
-                }
-            }
+        if (null !== $this->domainName && preg_match('#^' . self::MAIL_BODY_DOMAIN . '([A-Za-z]|\.|$)#', $this->domainName)) {
+            return true;
         }
 
         foreach ($this->filenameFilters as $filter) {
-            if (preg_match($filter, 'EmailsBody')) {
+            if (preg_match($filter, self::MAIL_BODY_DOMAIN)) {
                 return true;
             }
         }
