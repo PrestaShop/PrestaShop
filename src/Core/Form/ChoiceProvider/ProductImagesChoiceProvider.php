@@ -53,13 +53,15 @@ final class ProductImagesChoiceProvider implements ConfigurableFormChoiceProvide
             return [];
         }
 
-        $shopConstraint = null !== $this->contextShopId ? ShopConstraint::shop($this->contextShopId) : ShopConstraint::shop($this->defaultShopId);
+        $shopId = $this->contextShopId ?? $this->defaultShopId;
         /** @var ProductImage[] $productImages */
-        $productImages = $this->queryBus->handle(new GetProductImages((int) $options['product_id'], $shopConstraint));
+        $productImages = $this->queryBus->handle(new GetProductImages((int) $options['product_id'], ShopConstraint::shop($shopId)));
 
         $choices = [];
         foreach ($productImages as $productImage) {
-            $choices[$productImage->getThumbnailUrl()] = $productImage->getImageId();
+            if (in_array($shopId, $productImage->getShopIds(), true)) {
+                $choices[$productImage->getThumbnailUrl()] = $productImage->getImageId();
+            }
         }
 
         return $choices;
