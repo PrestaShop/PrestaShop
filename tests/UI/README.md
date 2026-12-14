@@ -49,6 +49,25 @@ We can launch a particular scenario, for this we can see the list in the script 
 npm run test:functional:BO:orders
 ```
 
+### Playwright Test runner
+
+The campaigns are being migrated from Mocha to the Playwright Test runner
+([#43747](https://github.com/PrestaShop/PrestaShop/issues/43747)).
+The migrated ones are listed in `playwright.campaigns.json`: their `test:*` scripts run Playwright,
+and `test:all` runs both runners.
+
+```bash
+# All the migrated campaigns
+npm run test:playwright
+# One file, with the Playwright UI or step by step
+npx playwright test campaigns/functional/BO/00_login/02_login.ts --ui
+npx playwright test campaigns/functional/BO/00_login/02_login.ts --debug
+# Trace of a failed test
+npx playwright show-trace screenshots/playwright/<test folder>/trace.zip
+```
+
+Playwright also writes `mochawesome-report/mochawesome.json`, in the format expected by the nightly board.
+
 ## Available command line parameters
 
 ### PrestaShop parameters

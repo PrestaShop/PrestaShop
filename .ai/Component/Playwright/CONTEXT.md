@@ -7,8 +7,7 @@ Browser-based UI acceptance tests for the back-office and front-office. Tests si
 ## Stack
 
 - **Playwright** — browser automation
-- **Mocha** — test framework (describe/it blocks, before/after hooks)
-- **Chai** — assertion library (`expect`)
+- **Test runner: migration in progress** from Mocha (`describe`/`it`, Chai `expect`, mochawesome) to the **Playwright Test runner** (`test`, Playwright `expect`), tracked in [#43747](https://github.com/PrestaShop/PrestaShop/issues/43747). Campaigns listed in `tests/UI/playwright.campaigns.json` run on Playwright (Mocha ignores them via `.mocharc.js`), the others still run on Mocha. A campaign is written for the runner of its folder.
 - **Faker** — test data generation (via `@prestashop-core/ui-testing`)
 - **TypeScript** — all test files are `.ts`
 
@@ -20,7 +19,8 @@ Browser-based UI acceptance tests for the back-office and front-office. Tests si
 | Common tests | `tests/UI/commonTests/` | Reusable describe blocks (shared setup/teardown) |
 | Test data | `tests/UI/data/` | XML fixtures + local data files |
 | Utils | `tests/UI/utils/` | testContext, setup, browser helpers |
-| Configuration | `tests/UI/.mocharc.json`, `tsconfig.json`, `.env*` | Test runner and environment config |
+| Configuration | `tests/UI/playwright.config.ts`, `playwright.campaigns.json`, `.mocharc.js`, `tsconfig.json`, `.env*` | Test runners and environment config |
+| Runner bridge | `tests/UI/utils/runner.ts`, `tests/UI/tools/reporters/mochawesome.ts` | Temporary: common tests usable by both runners, Playwright report in the mochawesome format read by the nightly board |
 
 ## External library: `@prestashop-core/ui-testing`
 
@@ -74,7 +74,19 @@ Page objects encapsulate page interactions. They:
 - **Extend the appropriate BO base page** — check existing page objects for the exact inheritance pattern
 - **Live in the ui-testing-library**, not in the core repo
 
-## Test file structure
+## Test file structure (Playwright Test runner)
+
+See `tests/UI/campaigns/functional/BO/00_login/` for the canonical examples:
+
+- `test.describe` per campaign; the steps sharing one page run in **serial mode** (`test.describe.configure({mode: 'serial'})`): a failed step skips the next ones of its group.
+- Pre/post-conditions from `commonTests` stay **outside** the serial group (they declare their own serial `describe`), and the scenario goes in an anonymous `test.describe(() => {...})`: a post-condition still runs (in a new worker) after a scenario failure. A campaign without common tests is a single serial `describe`.
+- `seedFaker(baseContext)` (`@utils/faker`) right after `baseContext` when the campaign uses Faker data: the worker restarted after a failure reloads the file, the seed keeps the same data so that the post-conditions clean up what the scenario created.
+- `test.beforeAll(async ({browser}) => ...)` + `utilsPlaywright.createBrowserContext(browser)`, `test.afterAll` to close it.
+- Steps: `test('...', async () => {...})` with `testContext.addContextItem(test.info(), 'testIdentifier', '...', baseContext)` first.
+- Assertions: `expect` from `@playwright/test` (`toContain`, `toBe`, `toBeGreaterThan`...), never Chai.
+- Common tests are written with `describe`/`it`/`before`/`after` from `@utils/runner` (step callback receives the step context, hooks receive `{browser}`), so that both runners can use them.
+
+## Test file structure (Mocha, campaigns not migrated yet)
 
 ```typescript
 import testContext from '@utils/testContext';
@@ -112,7 +124,7 @@ describe('BO - International - Taxes : CRUD Tax', async () => {
 
 - **testIdentifier:** every `it()` step must call `testContext.addContextItem(this, 'testIdentifier', 'uniqueId', baseContext)` — enables test result tracking. Must be globally unique across all campaigns
 - **baseContext:** string combining campaign path segments, e.g. `'functional_BO_international_taxes_taxes_CRUDTaxesInBO'`
-- **Use `function()` not arrow functions** in `describe()` blocks — Mocha needs `this` context
+- **Mocha only: use `function()` not arrow functions** in `it()`/hooks — Mocha needs `this` context. Playwright campaigns use arrow functions
 - **Clean up after tests:** `afterAll` must leave the system in its pre-test state. Delete created entities, revert settings
 - **Feature flag:** for pages still in beta, enable the flag in `before()` and it will be removed at GA
 - **No E2E behind a disabled feature flag** — hard rule. Don't add campaigns for a page only reachable with a not-yet-GA flag; the test ships in the GA PR that promotes the flag (see [`promote-feature-flag-to-stable`](../Migration/skills/promote-feature-flag-to-stable/SKILL.md))
