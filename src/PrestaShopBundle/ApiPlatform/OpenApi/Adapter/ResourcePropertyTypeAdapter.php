@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\ApiPlatform\OpenApi\Adapter;
 
+use ApiPlatform\JsonSchema\Schema;
 use ApiPlatform\Metadata\Operation;
 use ArrayObject;
 use DateTimeInterface;
@@ -22,6 +23,9 @@ use Symfony\Component\PropertyInfo\Type;
  * declaration, like AddCustomerCommand::$firstName), using the native type of the matching API resource property,
  * and types the items of a scalar list from the resource docblock (`@var int[]`): the command declares a plain
  * array or a list of value objects, which the generator documents as strings.
+ *
+ * A composition member the generator cannot type (the value object member of a union like int|ProductId|null,
+ * documented as unknown_type) is dropped first, so only the scalar members the API accepts are documented.
  */
 class ResourcePropertyTypeAdapter implements OpenApiSchemaAdapterInterface
 {
@@ -57,31 +61,71 @@ class ResourcePropertyTypeAdapter implements OpenApiSchemaAdapterInterface
                 continue;
             }
 
-            if (!$this->isTyped($propertySchema)) {
+            $adaptedSchema = $this->removeUnknownTypes($propertySchema);
+            if (!$this->isTyped($adaptedSchema)) {
                 $type = (new ReflectionProperty($resourceClass, $propertyName))->getType();
                 if (!$type instanceof ReflectionNamedType || null === ($openApiType = $this->getOpenApiType($type->getName()))) {
                     continue;
                 }
 
-                $propertySchema['type'] = $type->allowsNull() ? [$openApiType, 'null'] : $openApiType;
+                $adaptedSchema['type'] = $type->allowsNull() ? [$openApiType, 'null'] : $openApiType;
                 if (is_subclass_of($type->getName(), DateTimeInterface::class) || DateTimeInterface::class === $type->getName()) {
-                    $propertySchema['format'] = 'date-time';
+                    $adaptedSchema['format'] = 'date-time';
                 }
-            } elseif ($this->isArray($propertySchema) && empty($propertySchema['items']['$ref'])) {
+            } elseif ($this->isArray($adaptedSchema) && empty($adaptedSchema['items']['$ref'])) {
                 $itemType = $this->getScalarItemType($resourceClass, $propertyName);
-                if (null === $itemType) {
-                    continue;
+                if (null !== $itemType) {
+                    $items = $adaptedSchema['items'] ?? [];
+                    $items['type'] = $itemType;
+                    $adaptedSchema['items'] = $items;
                 }
-
-                $items = $propertySchema['items'] ?? [];
-                $items['type'] = $itemType;
-                $propertySchema['items'] = $items;
-            } else {
-                continue;
             }
-            $properties[$propertyName] = $propertySchema;
+
+            if ($adaptedSchema !== $propertySchema) {
+                $properties[$propertyName] = $adaptedSchema;
+            }
         }
         $definition['properties'] = $properties;
+    }
+
+    /**
+     * Drops the composition members typed unknown_type: a single member left replaces the composition, none leaves
+     * the property untyped (it is then typed from the resource).
+     */
+    protected function removeUnknownTypes(mixed $propertySchema): mixed
+    {
+        foreach (['allOf', 'anyOf', 'oneOf'] as $compositionKey) {
+            if (!isset($propertySchema[$compositionKey]) || !is_array($propertySchema[$compositionKey])) {
+                continue;
+            }
+
+            $members = array_filter(
+                $propertySchema[$compositionKey],
+                fn (mixed $member): bool => !is_array($member) || !$this->isUnknownType($member)
+            );
+            if (count($members) === count($propertySchema[$compositionKey])) {
+                continue;
+            }
+
+            unset($propertySchema[$compositionKey]);
+            $remainingMember = reset($members);
+            if (1 === count($members) && is_array($remainingMember)) {
+                foreach ($remainingMember as $key => $value) {
+                    $propertySchema[$key] = $value;
+                }
+            } elseif (!empty($members)) {
+                $propertySchema[$compositionKey] = $members;
+            }
+        }
+
+        return $propertySchema;
+    }
+
+    protected function isUnknownType(array $schema): bool
+    {
+        $type = $schema['type'] ?? null;
+
+        return Schema::UNKNOWN_TYPE === $type || (is_array($type) && in_array(Schema::UNKNOWN_TYPE, $type, true));
     }
 
     protected function isTyped(mixed $propertySchema): bool
