@@ -109,6 +109,8 @@ jobs:
       ref: ${{ steps.target.outputs.ref }}
       pr_number: ${{ steps.target.outputs.pr_number }}
       base_branch: ${{ steps.target.outputs.base_branch }}
+      head_sha: ${{ steps.merge.outputs.head_sha }}
+      target_sha: ${{ steps.merge.outputs.target_sha }}
       workflow_path: ${{ steps.workflow.outputs.path }}
       branch_key: ${{ steps.context.outputs.branch_key }}
       ps_version: ${{ steps.context.outputs.ps_version }}
@@ -195,6 +197,7 @@ jobs:
           WORKFLOW_REF: ${{ github.workflow_ref }}
           WORKFLOW_SHA: ${{ github.workflow_sha }}
           INPUT_PR_NUMBER: ${{ inputs.PR_NUMBER }}
+          FOUND_PR_NUMBER: ${{ steps.target.outputs.pr_number }}
           UPSTREAM: ${{ steps.target.outputs.upstream }}
           BASE_BRANCH: ${{ steps.target.outputs.base_branch }}
           HEAD_SHA: ${{ steps.merge.outputs.head_sha }}
@@ -211,7 +214,7 @@ jobs:
           if [ -z "$INPUT_PR_NUMBER" ] && ! git show "$HEAD_SHA:$WORKFLOW_PATH" 2> /dev/null | cmp -s - "$RUNNER_TEMP/launched-workflow.yml"; then
             echo "::error::$WORKFLOW_PATH of $GITHUB_REF_NAME changed since the UI tests were launched: launch them again."
           elif [ -z "$INPUT_PR_NUMBER" ]; then
-            echo "::error::$WORKFLOW_PATH of $GITHUB_REF_NAME is not the one of the code under test, once merged into $BASE_BRANCH: rebase your branch on the $BASE_BRANCH branch of $UPSTREAM, then launch the UI tests again."
+            echo "::error::$WORKFLOW_PATH of $GITHUB_REF_NAME is not the one of the code under test, once merged into $BASE_BRANCH: rebase your branch on the $BASE_BRANCH branch of $UPSTREAM, then launch the UI tests again. Without a rebase, launch them from the $BASE_BRANCH branch of your repository, up to date, with PR_NUMBER=$FOUND_PR_NUMBER."
           else
             if [ "$GITHUB_REF_NAME" != "$BASE_BRANCH" ]; then
               HINT="This pull request targets $BASE_BRANCH: launch the UI tests from the $BASE_BRANCH branch of your repository instead of $GITHUB_REF_NAME."
@@ -281,7 +284,7 @@ jobs:
             echo "- Version line: \`$BRANCH_KEY\`, PHP $PHP_VERSION, $DB_SERVER"
             echo "- Campaigns: $(jq 'length' <<< "$CAMPAIGNS")"
             echo ""
-            echo "The re-run of a failed campaign tests the latest commits of the branch and of its target, the commits each campaign ran on are listed below."
+            echo "The re-run of a failed campaign tests the latest commits of the branch and of its target: the commits each campaign ran on are listed below, and the last job fails when the tested code changed during the run."
           } >> "$GITHUB_STEP_SUMMARY"
 
   test:
@@ -389,3 +392,43 @@ jobs:
           PS_VERSION: ${{ needs.prep.outputs.branch_key }}
           DB_SERVER: ${{ inputs.DB_SERVER }}
           FAST_FAIL: ${{ inputs.FAST_FAIL }}
+
+  # The campaigns check out the latest commits, so that a fix can be pushed and the failed ones run again:
+  # this job tells whether the run as a whole validates one commit
+  commits:
+    name: Check the tested commit
+    needs: [ prep, test ]
+    if: ${{ !cancelled() && needs.prep.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the tested code did not change during the run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPSTREAM: ${{ needs.prep.outputs.upstream }}
+          REPOSITORY: ${{ needs.prep.outputs.repository }}
+          REF: ${{ needs.prep.outputs.ref }}
+          BASE_BRANCH: ${{ needs.prep.outputs.base_branch }}
+          HEAD_SHA: ${{ needs.prep.outputs.head_sha }}
+          TARGET_SHA: ${{ needs.prep.outputs.target_sha }}
+        run: |
+          case "$REF" in
+            refs/heads/* | refs/pull/*) ;;
+            *)
+              echo "$REF is not a branch, it does not change."
+              exit 0
+              ;;
+          esac
+
+          if [ -n "$BASE_BRANCH" ]; then
+            CURRENT_TARGET=$(gh api "repos/$UPSTREAM/git/ref/heads/$BASE_BRANCH" --jq '.object.sha')
+            if [ "$CURRENT_TARGET" != "$TARGET_SHA" ]; then
+              echo "::warning::$BASE_BRANCH changed during the run ($TARGET_SHA when it was launched, $CURRENT_TARGET now): the campaigns may not all have merged the same commit of it."
+            fi
+          fi
+
+          CURRENT_HEAD=$(gh api "repos/$REPOSITORY/git/ref/${REF#refs/}" --jq '.object.sha')
+          if [ "$CURRENT_HEAD" != "$HEAD_SHA" ]; then
+            echo "::error::The tested code changed during the run ($HEAD_SHA when it was launched, $CURRENT_HEAD now): the campaigns started or run again since then tested other commits, so this run does not validate the latest one. Launch the UI tests again once the code is stable."
+            exit 1
+          fi
+          echo "All the campaigns tested \`$HEAD_SHA\`${BASE_BRANCH:+, merged into \`$BASE_BRANCH\`}." >> "$GITHUB_STEP_SUMMARY"

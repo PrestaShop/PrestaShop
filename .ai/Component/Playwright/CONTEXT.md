@@ -21,6 +21,7 @@ Browser-based UI acceptance tests for the back-office and front-office. Tests si
 | Test data | `tests/UI/data/` | XML fixtures + local data files |
 | Utils | `tests/UI/utils/` | testContext, setup, browser helpers |
 | Configuration | `tests/UI/.mocharc.json`, `tsconfig.json`, `.env*` | Test runner and environment config |
+| CI workflows | `.github/workflows/ui_tests.yml`, `.github/workflows/ui_tests_auto_retry.yml`, `.github/actions/ui-campaign/` | Campaigns launched on GitHub (see "Campaigns in CI") |
 
 ## External library: `@prestashop-core/ui-testing`
 

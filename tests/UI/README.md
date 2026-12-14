@@ -123,7 +123,9 @@ gh workflow run ui_tests.yml --repo <your account>/PrestaShop --ref pr-12345 -f 
 | A branch without a pull request | Select the branch: it is tested as it is on your fork, update it first | `--ref my-branch`                 |
 
 The failed campaigns are run again automatically, a few times, because some scenarios are flaky. A re-run tests the
-latest commits of your branch: the summary of the run lists the commits each campaign ran on.
+latest commits of your branch, so you can push a fix and run the failed campaigns again. The last job of the run fails
+when your branch changed since the launch: the campaigns then tested several commits, launch a new run to validate your
+pull request.
 
 The `8.2.x` branch does not have this workflow yet, its pull requests are still tested with
 [ga.tests.ui.pr](https://github.com/PrestaShop/ga.tests.ui.pr/).
