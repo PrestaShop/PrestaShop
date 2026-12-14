@@ -90,7 +90,8 @@ class CountryQueryBuilder extends AbstractDoctrineQueryBuilder
                 'cl',
                 'cl.id_country = c.id_country AND cl.id_lang = (:contextLangId)'
             )
-            ->innerJoin(
+            // A left join, so countries without a zone (e.g. after their zone was deleted) stay listed and editable
+            ->leftJoin(
                 'c',
                 $this->dbPrefix . 'zone',
                 'z',
