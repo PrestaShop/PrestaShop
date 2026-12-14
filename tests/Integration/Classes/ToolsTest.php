@@ -20,6 +20,14 @@ class ToolsTest extends TestCase
         self::mockContext();
     }
 
+    public function testRobotsContentAllowsAttachments(): void
+    {
+        $robotsContent = Tools::getRobotsContent();
+
+        $this->assertNotContains('controller=attachment', $robotsContent['GB']);
+        $this->assertContains('controller=get-file', $robotsContent['GB']);
+    }
+
     /**
      * @dataProvider getUrlsToSanitize
      *
