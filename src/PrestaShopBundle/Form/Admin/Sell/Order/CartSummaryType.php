@@ -6,7 +6,6 @@
 
 namespace PrestaShopBundle\Form\Admin\Sell\Order;
 
-use PrestaShop\PrestaShop\Core\Form\ConfigurableFormChoiceProviderInterface;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -21,7 +20,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class CartSummaryType extends AbstractType
 {
     /**
-     * @var ConfigurableFormChoiceProviderInterface
+     * @var FormChoiceProviderInterface
      */
     private $orderStatesChoiceProvider;
 
@@ -36,12 +35,12 @@ class CartSummaryType extends AbstractType
     private $translator;
 
     /**
-     * @param ConfigurableFormChoiceProviderInterface $orderStatesChoiceProvider
+     * @param FormChoiceProviderInterface $orderStatesChoiceProvider
      * @param FormChoiceProviderInterface $paymentModulesChoiceProvider
      * @param TranslatorInterface $translator
      */
     public function __construct(
-        ConfigurableFormChoiceProviderInterface $orderStatesChoiceProvider,
+        FormChoiceProviderInterface $orderStatesChoiceProvider,
         FormChoiceProviderInterface $paymentModulesChoiceProvider,
         TranslatorInterface $translator
     ) {
@@ -73,9 +72,7 @@ class CartSummaryType extends AbstractType
                 'autocomplete' => true,
             ])
             ->add('order_state', ChoiceType::class, [
-                'choices' => $this->orderStatesChoiceProvider->getChoices([
-                    'include_deleted' => false,
-                ]),
+                'choices' => $this->orderStatesChoiceProvider->getChoices(),
                 'required' => true,
                 'placeholder' => $this->translator->trans(
                     '-- Choose --',

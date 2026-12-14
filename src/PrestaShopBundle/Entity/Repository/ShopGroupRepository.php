@@ -4,8 +4,6 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
-declare(strict_types=1);
-
 namespace PrestaShopBundle\Entity\Repository;
 
 use PrestaShopBundle\Entity\ShopGroup;
@@ -31,10 +29,8 @@ class ShopGroupRepository extends \Doctrine\ORM\EntityRepository
             ->select('sg')
             ->where('sg.active = true')
             ->andWhere('sg.deleted = false')
-            // Escaped so that % and _ are searched as typed instead of acting as LIKE wildcards, with "!" as escape
-            // character: a backslash would depend on the NO_BACKSLASH_ESCAPES SQL mode of the server
-            ->andWhere("LOWER(sg.name) LIKE :searchTerm ESCAPE '!'")
-            ->setParameter('searchTerm', '%' . strtr(strtolower($searchTerm), ['!' => '!!', '%' => '!%', '_' => '!_']) . '%');
+            ->andWhere('LOWER(sg.name) LIKE :searchTerm')
+            ->setParameter('searchTerm', '%' . strtolower($searchTerm) . '%');
 
         return $qb->getQuery()->getResult();
     }

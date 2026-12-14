@@ -251,8 +251,8 @@ class ExtraPropertyWriter implements ExtraPropertyWriterInterface
             }
         }
 
-        // Read the persisted value when available; otherwise fall back to the
-        // definition default so the toggle always inverts the effective value.
+        // A missing row or a NULL value toggles to enabled, like the previous
+        // "1 - IFNULL(col, 0)" upsert did.
         $keyColumns = [];
         if (null !== $readShopId) {
             $keyColumns['id_shop'] = $readShopId;
@@ -260,16 +260,7 @@ class ExtraPropertyWriter implements ExtraPropertyWriterInterface
         if (ExtraPropertyScope::LANG === $scope) {
             $keyColumns['id_lang'] = $langId;
         }
-        $currentValue = $this->fetchCurrentBoolValue(
-            $fullTableName,
-            $primaryKeyName,
-            $entityId,
-            $keyColumns,
-            $columnName,
-            (bool) ($definition->getDefaultValue() ?? false),
-        );
-
-        $targetValue = $currentValue ? 0 : 1;
+        $targetValue = $this->fetchCurrentBoolValue($fullTableName, $primaryKeyName, $entityId, $keyColumns, $columnName) ? 0 : 1;
 
         $rows = [];
         foreach ($isMultiShop ? $shopIds : [null] as $shopId) {
@@ -290,18 +281,12 @@ class ExtraPropertyWriter implements ExtraPropertyWriterInterface
 
     /**
      * Reads the current boolean value of one storage row. A missing row or a NULL value
-     * falls back to the provided default value.
+     * reads as false (the toggle target is then "enabled").
      *
      * @param array<string, int> $keyColumns Additional key columns pinning the row (id_shop / id_lang)
      */
-    protected function fetchCurrentBoolValue(
-        string $fullTableName,
-        string $primaryKeyName,
-        int $entityId,
-        array $keyColumns,
-        string $columnName,
-        bool $defaultValue = false,
-    ): bool {
+    protected function fetchCurrentBoolValue(string $fullTableName, string $primaryKeyName, int $entityId, array $keyColumns, string $columnName): bool
+    {
         $qb = $this->connection->createQueryBuilder()
             ->select($this->connection->quoteIdentifier($columnName))
             ->from($this->connection->quoteIdentifier($fullTableName))
@@ -312,12 +297,7 @@ class ExtraPropertyWriter implements ExtraPropertyWriterInterface
                 ->setParameter($keyColumn, $keyValue);
         }
 
-        $currentValue = $this->connection->fetchOne($qb->getSQL(), $qb->getParameters());
-        if (false === $currentValue || null === $currentValue) {
-            return $defaultValue;
-        }
-
-        return (bool) $currentValue;
+        return (bool) $this->connection->fetchOne($qb->getSQL(), $qb->getParameters());
     }
 
     /**

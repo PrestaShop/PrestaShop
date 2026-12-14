@@ -70,8 +70,7 @@ class AdminShopControllerCore extends AdminController
 
     public function viewAccess($disable = false)
     {
-        // The multistore feature being enabled does not replace the permission of the employee on the tab
-        return Configuration::get('PS_MULTISHOP_FEATURE_ACTIVE') && parent::viewAccess($disable);
+        return Configuration::get('PS_MULTISHOP_FEATURE_ACTIVE');
     }
 
     public function initPageHeaderToolbar()

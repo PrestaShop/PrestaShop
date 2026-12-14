@@ -503,10 +503,8 @@ $(() => {
     unmatch() {},
   });
 
-  // Initialize Bootstrap dropdowns; js/admin/notifications.js handles the notifications dropdown.
-  $('.dropdown-toggle').not('.notification').dropdown();
-
-  // Initialize Bootstrap tooltips and the error modal.
+  // bootstrap components init
+  $('.dropdown-toggle').dropdown();
   $('.label-tooltip, .help-tooltip').tooltip();
   $('#error-modal').modal('show');
 

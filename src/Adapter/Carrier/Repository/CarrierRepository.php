@@ -169,7 +169,8 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
         $carrier = $this->get($carrierId);
         /** @var Carrier $newCarrier */
         $newCarrier = $carrier->duplicateObject();
-        $this->softDeleteObjectModel($carrier, CannotUpdateCarrierException::class);
+        $carrier->deleted = true;
+        $this->partiallyUpdateObjectModel($carrier, ['deleted'], CannotUpdateCarrierException::class);
 
         // Copy all others information like ranges, shops associated, ...
         $newCarrier->copyCarrierData($carrierId->getValue());

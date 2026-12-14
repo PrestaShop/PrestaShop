@@ -1,9 +1,5 @@
 var version="9.3.3";
 var active_contextmenu=true;
-
-// Use touch controls for swipe gestures and help visibility when no input device supports hover.
-var supportsTouch = ('ontouchstart' in window || navigator.maxTouchPoints > 0) && !window.matchMedia('(any-hover: hover)').matches;
-
 if(loading_bar){   
 if(!(/MSIE (\d+\.\d+);/.test(navigator.userAgent))){ 
     window.addEventListener('DOMContentLoaded', function() {
@@ -364,8 +360,7 @@ $(document).ready(function(){
 	    }
 	});
 	
-	// Enable tooltips for mouse input and swipe gestures for touch input.
-	if (!supportsTouch) {
+	if (!Modernizr.touch) {
 	    $('.tip').tooltip({placement: "bottom"});
 	    $('.tip-left').tooltip({placement: "left"});
 	    $('.tip-right').tooltip({placement: "right"});
@@ -384,8 +379,7 @@ $(document).ready(function(){
 	    });
 	}
 	
-	// Animate thumbnails with jQuery when CSS transforms are not supported.
-	if (!('transform' in document.documentElement.style)) {
+	if(!Modernizr.csstransforms) { // Test if CSS transform are supported
             
 		$('figure').bind('mouseover',function(){
 			if ($('#view').val()==0) {
@@ -430,7 +424,7 @@ function fix_colums(adding) {
 	    $('ul.grid li, ul.grid figure').css( "width", width);
 	}
 	$('#help').hide();
-    }else{if(supportsTouch) {
+    }else{if(Modernizr.touch) {
 	    $('#help').show();
     }}
 }

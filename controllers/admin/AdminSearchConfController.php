@@ -331,13 +331,9 @@ class AdminSearchConfControllerCore extends AdminController
 
     public function initPageHeaderToolbar()
     {
-        // Show the shortcut to employees who can view and create aliases.
-        if ((empty($this->display) || $this->display == 'list')
-            && $this->context->employee->can('view', 'AdminAliases')
-            && $this->context->employee->can('add', 'AdminAliases')
-        ) {
+        if (empty($this->display) || $this->display == 'list') {
             $this->page_header_toolbar_btn['new_alias'] = [
-                'href' => $this->context->link->getAdminLink('AdminAliases', true, ['route' => 'admin_search_alias_create']),
+                'href' => self::$currentIndex . '&addalias&token=' . $this->token,
                 'desc' => $this->trans('Add new alias', [], 'Admin.Shopparameters.Feature'),
                 'icon' => 'process-icon-new',
             ];

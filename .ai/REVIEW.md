@@ -15,15 +15,8 @@ rate and write a finding, and how to keep the automated review right.
 - **Scope**: the files the PR changes. Other files are read only to verify a finding (the classes a changed
   line calls, the sibling classes of the domain). A defect in a line the PR does not touch is a follow-up,
   reported once, never a finding.
-- **The description and the threads first**: the base branch, the BC breaks, the deviations it explains,
-  the "How to test", then the review comments. A point the description or a maintainer in a thread already
-  settled is judged on that answer, never asked again.
-- **The PR as a whole before its lines**: the target branch against the type of the change (a bug fix on
-  `develop` with no reason in the description is a wrong target branch), the test, the backward
-  compatibility. These rows of the Checks table are not visible on any single line of the diff.
-- **The sibling path before a behaviour finding**: compare with the existing code doing the same job (the
-  back-office handler for an Admin API endpoint, the legacy controller for a migrated page, the other
-  branch of the same method). A behaviour the PR keeps identical to it is a follow-up, not a finding.
+- **The description first**: the base branch, the BC breaks, the deviations it explains, the "How to test".
+  A finding the description already answers is judged on that answer.
 
 ## Checks
 
@@ -32,7 +25,7 @@ below and the section disagree, the section wins and this file is fixed.
 
 | Area | Rule | Evidence |
 |------|------|----------|
-| Backward compatibility | [`CONTEXT.md`](CONTEXT.md) → "Branching & Versioning", ADR 0017 | public signatures, service ids, hook names and parameters, template variables, `final` added to a class a released version ships non-final; the constructor of a class the Symfony container builds is not part of it (ADR 0017 → "Symfony service constructors") |
+| Backward compatibility | [`CONTEXT.md`](CONTEXT.md) → "Branching & Versioning", ADR 0017 | public signatures, service ids, hook names and parameters, template variables, constructors of the classes that are not `final` |
 | Target branch | [`CONTEXT.md`](CONTEXT.md) → "Branching & Versioning" | the base branch against the type of the change: a bug fix on `9.2.x`, a feature on `develop` |
 | Tests | [`CONTEXT.md`](CONTEXT.md) → "Testing" | a test on the class the PR changes, failing without the change; production code changed only so a test reaches it |
 | Coding standards, CQRS | [`CONTEXT.md`](CONTEXT.md) → "Coding standards", "CQRS pattern" | new code: `final`, typed, no ObjectModel nor `Db::getInstance()`, no logic in a controller, handlers that never call handlers |
@@ -48,11 +41,8 @@ below and the section disagree, the section wins and this file is fixed.
   job on the base branch, never restated as a finding.
 - What the bots check: the table of the PR description, the title and the milestone (the PR metadata
   workflow), the labels (kanbanbot).
-- The `CHECK` lines of `php .ai/bin/check-conventions.php`: worth a look, not defects. Its `FAIL` lines are
-  findings (Severity table); the CI does not run the script, so an automated reviewer finds the same
-  defects on the diff.
-- A changed constructor of a class the Symfony container builds (handler, repository, grid or form service),
-  `final` or not: ADR 0017 → "Symfony service constructors" allows it outside a major version.
+- The `FAIL` and `CHECK` lines of `php .ai/bin/check-conventions.php`: the reviewer who runs the script
+  reports its `FAIL` lines (Severity table); an automated reviewer leaves them out.
 - A deviation the description explains with a reason that holds: it is no finding.
 - A fix kept in place in a legacy file (`classes/`, `controllers/`) when moving it would change behaviour:
   the "do not add logic" rule is about new logic.
@@ -62,14 +52,11 @@ below and the section disagree, the section wins and this file is fixed.
 
 | Severity | Examples | Review event |
 |----------|----------|--------------|
-| 🔴 Blocker | a backward compatibility break outside a major version ([`CONTEXT.md`](CONTEXT.md) → "Branching & Versioning", ADR 0017), including a signature change on a public or protected method and `final` added to a class a released version ships non-final; a wrong target branch; a new behaviour or a bug fix without a test ([`CONTEXT.md`](CONTEXT.md) → "Testing"); business logic in a controller; a new ObjectModel or `Db::getInstance()` in new code ([`CONTEXT.md`](CONTEXT.md) → "Coding standards"); lock-file changes unrelated to the PR ([`CONTEXT.md`](CONTEXT.md) → "PR hygiene"); a correctness or security defect the PR introduces | Request changes |
+| 🔴 Blocker | a backward compatibility break outside a major version ([`CONTEXT.md`](CONTEXT.md) → "Branching & Versioning", ADR 0017), including a new constructor or signature change on a class that is not `final` and that modules may extend; a wrong target branch; a new behaviour or a bug fix without a test ([`CONTEXT.md`](CONTEXT.md) → "Testing"); business logic in a controller; a new ObjectModel or `Db::getInstance()` in new code ([`CONTEXT.md`](CONTEXT.md) → "Coding standards"); lock-file changes unrelated to the PR ([`CONTEXT.md`](CONTEXT.md) → "PR hygiene"); a correctness or security defect the PR introduces | Request changes |
 | 🟠 Major | a departure from a convention a `.ai/` file states; a missing test case for a path the PR changes; production code shaped for a test; a `FAIL` line of `check-conventions.php`, reported by the reviewer who ran the script | Request changes |
 | 🟡 Minor | naming, wording, taste; optional, and only when few | Approve, with the points listed |
 | 💡 Follow-up | a defect found on the way that the PR did not introduce, an idea out of its scope | none: never blocks |
 
-- The level comes from the table, for a real input: a regression the PR introduces on a path in use is a
-  Blocker however small the diff; a case no caller reaches, or a hardening idea, is a Minor or a follow-up.
-  The proposed fix stays in proportion to the defect.
 - The level says how much the finding matters; it is never raised to match the event. A review asking for
   a Blocker or a Major requests changes; a review left with Minor points only approves, so the author is
   not held up; follow-ups never change the event.

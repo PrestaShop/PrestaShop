@@ -6,7 +6,7 @@
 
 namespace PrestaShopBundle\Form\Admin\Sell\Order;
 
-use PrestaShop\PrestaShop\Core\Form\ConfigurableFormChoiceProviderInterface;
+use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
@@ -17,14 +17,14 @@ use Symfony\Component\Form\FormBuilderInterface;
 class ChangeOrdersStatusType extends AbstractType
 {
     /**
-     * @var ConfigurableFormChoiceProviderInterface
+     * @var FormChoiceProviderInterface
      */
     private $orderStatusChoiceProvider;
 
     /**
-     * @param ConfigurableFormChoiceProviderInterface $orderStatusChoiceProvider
+     * @param FormChoiceProviderInterface $orderStatusChoiceProvider
      */
-    public function __construct(ConfigurableFormChoiceProviderInterface $orderStatusChoiceProvider)
+    public function __construct(FormChoiceProviderInterface $orderStatusChoiceProvider)
     {
         $this->orderStatusChoiceProvider = $orderStatusChoiceProvider;
     }
@@ -36,9 +36,7 @@ class ChangeOrdersStatusType extends AbstractType
     {
         $builder
             ->add('new_order_status_id', ChoiceType::class, [
-                'choices' => $this->orderStatusChoiceProvider->getChoices([
-                    'include_deleted' => false,
-                ]),
+                'choices' => $this->orderStatusChoiceProvider->getChoices(),
                 'translation_domain' => false,
             ])
             ->add('order_ids', CollectionType::class, [
