@@ -60,7 +60,7 @@ runs:
       shell: bash
 
     - name: Save logs in case of error
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       if: always()
       with:
         name: ${{ steps.sanitize-artifact-name.outputs.ARTIFACT_NAME }}
