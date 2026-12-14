@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5c5e96564165a6b8bdf511ae8d92cb8f",
+    "content-hash": "772992b79e55b342eb617f17832a377c",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -5392,16 +5392,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "dev-sf-migration-customer-group-index",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
-                "url": "https://github.com/pbalcerzak/ps_apiresources.git",
-                "reference": "f7dd0b34648d58b039c8b015a8411d7411d52b91"
+                "url": "https://github.com/PrestaShop/ps_apiresources.git",
+                "reference": "d2f4ebdc509088834ef9bd4227862c9ee57e34ae"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pbalcerzak/ps_apiresources/zipball/f7dd0b34648d58b039c8b015a8411d7411d52b91",
-                "reference": "f7dd0b34648d58b039c8b015a8411d7411d52b91",
+                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/d2f4ebdc509088834ef9bd4227862c9ee57e34ae",
+                "reference": "d2f4ebdc509088834ef9bd4227862c9ee57e34ae",
                 "shasum": ""
             },
             "require": {
@@ -5415,6 +5415,7 @@
                 "prestashop/php-dev-tools": "^4.3",
                 "rector/rector": "^2.0"
             },
+            "default-branch": true,
             "type": "prestashop-module",
             "autoload": {
                 "psr-4": {
@@ -5484,10 +5485,7 @@
             ],
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
-            "support": {
-                "source": "https://github.com/pbalcerzak/ps_apiresources/tree/sf-migration-customer-group-index"
-            },
-            "time": "2026-12-03T12:10:04+00:00"
+            "time": "2026-12-11T10:22:38+00:00"
         },
         {
             "name": "prestashop/ps_banner",
