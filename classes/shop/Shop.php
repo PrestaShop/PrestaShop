@@ -1370,13 +1370,6 @@ class ShopCore extends ObjectModel
     }
 
     /**
-     * @param string $host
-     *
-     * @return array
-     *
-     * @throws PrestaShopDatabaseException
-     */
-    /**
      * Builds the URL (without protocol) of the default shop to redirect to when the requested shop is not found or not active.
      *
      * @param string $domain Domain of the default shop
@@ -1418,7 +1411,16 @@ class ShopCore extends ObjectModel
         return $url;
     }
 
-    private static function findShopByHost($host)
+    /**
+     * Returns the active shop URLs served by the given host, longest URI first.
+     *
+     * @param string $host
+     *
+     * @return array
+     *
+     * @throws PrestaShopDatabaseException
+     */
+    public static function findShopByHost($host)
     {
         $sql = 'SELECT s.id_shop, CONCAT(su.physical_uri, su.virtual_uri) AS uri, su.domain, su.main
                     FROM ' . _DB_PREFIX_ . 'shop_url su
