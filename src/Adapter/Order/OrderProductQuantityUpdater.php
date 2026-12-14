@@ -14,7 +14,6 @@ use Currency;
 use Customer;
 use Customization;
 use Db;
-use LogicException;
 use Order;
 use OrderDetail;
 use OrderInvoice;
@@ -30,6 +29,7 @@ use PrestaShopException;
 use Product;
 use Shop;
 use StockAvailable;
+use Validate;
 
 /**
  * Increase or decrease quantity of an order's product.
@@ -140,6 +140,10 @@ class OrderProductQuantityUpdater
             $this->applyOtherProductCreation($order, $cart, $orderInvoice, $cartComparator->getAdditionalProducts());
         } else {
             $this->assertValidProductQuantity($orderDetail, $newQuantity);
+            // The cart refuses the increase once the order detail is saved, check it first to leave the order untouched
+            if ($updateCart && $newQuantity > $oldQuantity) {
+                $this->assertProductIsAvailableForOrder($orderDetail);
+            }
             // It's important to override the invoice, this is what allows to switch an OrderDetail from an invoice to another
             if (null !== $orderInvoice) {
                 $orderDetail->id_order_invoice = $orderInvoice->id;
@@ -304,9 +308,9 @@ class OrderProductQuantityUpdater
         );
 
         if (-1 === $updateQuantityResult) {
-            throw new LogicException('Minimum quantity is not respected');
+            throw new OrderException(sprintf('The minimum quantity of product with id "%d" is not respected.', $orderDetail->product_id));
         } elseif (true !== $updateQuantityResult) {
-            throw new LogicException('Something went wrong');
+            throw new OrderException(sprintf('The quantity of product with id "%d" cannot be updated, it may no longer be available for order.', $orderDetail->product_id));
         }
 
         return $cartComparator;
@@ -432,6 +436,17 @@ class OrderProductQuantityUpdater
             if ($quantityDiff > $availableQuantity) {
                 throw new ProductOutOfStockException('Not enough products in stock');
             }
+        }
+    }
+
+    /**
+     * @throws OrderException
+     */
+    private function assertProductIsAvailableForOrder(OrderDetail $orderDetail): void
+    {
+        $product = new Product((int) $orderDetail->product_id, false, null, (int) $orderDetail->id_shop);
+        if (Validate::isLoadedObject($product) && !$product->available_for_order) {
+            throw new OrderException(sprintf('Product with id "%d" is no longer available for order, its quantity cannot be increased.', $orderDetail->product_id));
         }
     }
 }
