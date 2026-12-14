@@ -27,6 +27,8 @@ const {$} = window;
  * new CountryStateSelectionToggler('#id_country', '#id_state', '.js-state-selection-block');
  */
 export default class CountryStateSelectionToggler {
+  private stateRequestId = 0;
+
   $stateSelectionBlock: JQuery;
 
   $countryStateSelector: JQuery;
@@ -53,7 +55,8 @@ export default class CountryStateSelectionToggler {
    */
   private onChange(): void {
     const countryId = this.$countryInput.val();
-    const selectedStateId = this.$countryStateSelector.val();
+    this.stateRequestId += 1;
+    const requestId = this.stateRequestId;
 
     if (countryId === '') {
       return;
@@ -66,6 +69,11 @@ export default class CountryStateSelectionToggler {
       },
     })
       .then((response) => {
+        if (requestId !== this.stateRequestId) {
+          return;
+        }
+
+        const selectedStateId = this.$countryStateSelector.val();
         this.$countryStateSelector.empty();
 
         Object.keys(response.states).forEach((value) => {
