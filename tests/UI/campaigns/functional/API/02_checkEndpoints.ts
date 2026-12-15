@@ -459,6 +459,8 @@ describe('API : Check endpoints', async () => {
     // @todo: add tests
     '/search-aliases/bulk-delete: DELETE',
     // @todo: add tests
+    '/search-aliases/{searchTerm}: DELETE',
+    // @todo: add tests
     '/search-aliases/{searchTerm}: GET',
     // @todo: add tests
     '/search-aliases/{searchTerm}: PUT',
@@ -480,6 +482,10 @@ describe('API : Check endpoints', async () => {
     '/search-engines: GET',
     // @todo: add tests
     '/search-engines: POST',
+    // @todo: add tests
+    '/search-indexation: GET',
+    // @todo: add tests
+    '/search-indexation: POST',
     // @todo: add tests
     '/showcase-cards/{showcaseCardName}/{employeeId}/close: PUT',
     // @todo: add tests
