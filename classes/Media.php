@@ -167,11 +167,18 @@ class MediaCore
         }
 
         // A str_replace would also alter the rest of the path when the root is short, e.g. /app with /app/modules/foo/views/js/app.js
-        if (strpos($path, $rootDir) !== 0 || !in_array(substr($path, strlen($rootDir), 1), ['/', '\\'], true)) {
+        if (strpos($path, $rootDir) !== 0) {
             return $path;
         }
 
-        return $baseUri . ltrim(substr($path, strlen($rootDir)), '/\\');
+        $relativePath = substr($path, strlen($rootDir));
+        // Some modules build the path without a separator (_PS_ROOT_DIR_ . 'js/foo.js'), it is only
+        // supported when the file exists: with /app as root, /application/foo.js must be left unchanged
+        if (!in_array(substr($relativePath, 0, 1), ['/', '\\'], true) && !is_file($rootDir . DIRECTORY_SEPARATOR . $relativePath)) {
+            return $path;
+        }
+
+        return $baseUri . ltrim($relativePath, '/\\');
     }
 
     /**

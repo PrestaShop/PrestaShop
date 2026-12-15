@@ -35,11 +35,18 @@ trait AssetUrlGeneratorTrait
 
         // Only strip the root directory when it prefixes the path on a directory boundary:
         // with a short root such as /app, a str_replace would also alter /app/modules/foo/views/js/app.js
-        if (strpos($fullPath, $rootDir) !== 0 || !in_array(substr($fullPath, strlen($rootDir), 1), ['/', '\\'], true)) {
+        if (strpos($fullPath, $rootDir) !== 0) {
             return $fullPath;
         }
 
-        return $baseUri . ltrim(substr($fullPath, strlen($rootDir)), '/\\');
+        $relativePath = substr($fullPath, strlen($rootDir));
+        // Some modules build the path without a separator (_PS_ROOT_DIR_ . 'js/foo.js'), it is only
+        // supported when the file exists: with /app as root, /application/foo.js must be left unchanged
+        if (!in_array(substr($relativePath, 0, 1), ['/', '\\'], true) && !is_file($rootDir . DIRECTORY_SEPARATOR . $relativePath)) {
+            return $fullPath;
+        }
+
+        return $baseUri . ltrim($relativePath, '/\\');
     }
 
     /**

@@ -57,6 +57,10 @@ final class AssetUrlGeneratorTraitTest extends TestCase
         yield 'regular root dir' => ['/var/www/html', '/', '/var/www/html/themes/classic/assets/js/theme.js', '/themes/classic/assets/js/theme.js'];
         yield 'root dir with a trailing slash' => ['/app/', '/', '/app/modules/foo/views/js/app.js', '/modules/foo/views/js/app.js'];
         yield 'path outside of the root dir' => ['/app', '/', '/application/modules/foo/views/js/app.js', '/application/modules/foo/views/js/app.js'];
+        // This test file is used as the asset, since the missing separator is only supported for an existing file
+        yield 'missing separator after the root dir' => [dirname(__DIR__), '/', dirname(__DIR__) . 'Assets/' . basename(__FILE__), '/Assets/' . basename(__FILE__)];
+        yield 'missing separator after the root dir with a base uri' => [dirname(__DIR__), '/shop/', dirname(__DIR__) . 'Assets/' . basename(__FILE__), '/shop/Assets/' . basename(__FILE__)];
+        yield 'missing separator after the root dir and missing file' => [dirname(__DIR__), '/', dirname(__DIR__) . 'Assets/missing.js', dirname(__DIR__) . 'Assets/missing.js'];
         yield 'uri is left untouched' => ['/app', '/', '/modules/foo/views/js/app.js', '/modules/foo/views/js/app.js'];
         yield 'uri with a base uri is left untouched' => ['/app', '/shop/', '/shop/modules/foo/views/js/app.js', '/shop/modules/foo/views/js/app.js'];
         yield 'filesystem root as root dir' => ['/', '/', '/themes/classic/assets/css/theme.css', '/themes/classic/assets/css/theme.css'];
