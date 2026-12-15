@@ -33,8 +33,8 @@ EOF
 # 4) Create the per-version nightly caller files from the template.
 #    PHP 8.2 / Node 26 inherited from develop (9.1.x used PHP 8.1).
 #    nightly_tests_follow_up.yml derives <branch>/<db> from these file names.
-#    (cron_nightly_tests_reusable.yml itself needs no change: it resolves the
-#    campaigns from the branch's tests/UI/package.json.)
+#    (cron_nightly_tests_reusable.yml itself needs no change: it reads the
+#    campaigns from the branch's tests/UI/campaigns.json.)
 tmpl="${SCRIPT_DIR}/templates/cron_nightly_tests_DB.yml.tmpl"
 PHP_VERSION="8.2"
 NODE_VERSION="26"
