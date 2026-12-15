@@ -7,7 +7,7 @@
 # Reference: https://docs.coderabbit.ai/reference/configuration
 
 language: en-US
-# 250 characters at most (schema); also read by the chat, hence the fixes it writes (suggestion, Fix comments)
+# 250 characters at most (schema); also read by the chat, hence the fixes it writes (suggestions)
 tone_instructions: >-
   Direct, no praise. Follow .ai/REVIEW.md: "How to review" steps, then one finding per comment, rated on
   its Severity table, naming the .ai/ rule broken; skip "Do not flag". A fix follows and cites the file's
@@ -65,8 +65,9 @@ reviews:
       enabled: false
     unit_tests:
       enabled: false
+    # Fix comments never runs on a pull request from a fork, which almost every pull request here comes from
     autofix:
-      enabled: true
+      enabled: false
     fix_ci:
       enabled: false
     resolve_merge_conflict:
