@@ -162,10 +162,6 @@ jobs:
             base: dev
             transform_id: translationtool
             reviewers: ""
-          - repo: PrestaShop/ga.tests.ui.pr
-            base: main
-            transform_id: ga-tests-ui-pr
-            reviewers: PrestaShop/qa-automation
           - repo: PrestaShop/ps_apiresources
             base: dev
             transform_id: ps-apiresources

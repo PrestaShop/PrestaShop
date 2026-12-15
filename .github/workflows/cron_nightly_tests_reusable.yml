@@ -1,8 +1,9 @@
 # This workflow aim to run all UI tests on active branches
 # and upload the report on Google cloud platform storage.
-# The campaigns to run are resolved from the `test:<campaign>` scripts of the
-# branch's tests/UI/package.json, so there is nothing to maintain here when a
-# version branch appears or when a campaign is added, renamed or split.
+# The campaigns to run are read from the tests/UI/campaigns.json of the branch (the
+# list the "UI tests campaigns" workflow runs on a pull request), and each of them is
+# run by the ui-campaign action of the branch. So there is nothing to maintain here
+# when a version branch appears or when a campaign is added, renamed or split.
 name: Nightly tests (Run & Upload)
 
 on:
@@ -13,10 +14,6 @@ on:
         type: string
       PHP_VERSION:
         description: 'PHP Version'
-        required: true
-        type: string
-      NODE_VERSION:
-        description: 'Node Version'
         required: true
         type: string
       DB_SERVER:
@@ -46,7 +43,7 @@ permissions:
 
 jobs:
 
-  # First job: resolve the campaigns that exist on the tested branch
+  # First job: read the campaigns of the tested branch
   campaigns:
     name: Resolve the test campaigns of ${{ inputs.BRANCH }}
     runs-on: ${{ inputs.UBUNTU_VERSION }}
@@ -57,111 +54,28 @@ jobs:
         with:
           ref: ${{ inputs.BRANCH }}
           fetch-depth: 1
-          sparse-checkout: ${{ inputs.TESTS_DIR }}/package.json
+          sparse-checkout: ${{ inputs.TESTS_DIR }}/campaigns.json
           sparse-checkout-cone-mode: false
 
-      - name: Resolve the test campaigns available on this branch
+      - name: Resolve the test campaigns of this branch
         id: campaigns
         env:
-          BRANCH: ${{ inputs.BRANCH }}
-          PACKAGE_JSON: ${{ inputs.TESTS_DIR }}/package.json
+          CAMPAIGNS_FILE: ${{ inputs.TESTS_DIR }}/campaigns.json
         run: |
-          if [ ! -f "$PACKAGE_JSON" ]; then
-            echo "::error::$PACKAGE_JSON not found, cannot resolve the list of test campaigns"
+          if [ ! -f "$CAMPAIGNS_FILE" ]; then
+            echo "::error::$CAMPAIGNS_FILE not found, cannot resolve the list of test campaigns"
             exit 1
           fi
 
-          # Campaigns we would like to run, whatever the branch. A campaign with no
-          # matching `test:<campaign>` script in the branch's tests/UI/package.json is
-          # dropped: that is how version differences are handled (same mechanism as
-          # ga.tests.ui.pr). Add a campaign here when a new `test:<campaign>` script
-          # is meant to run nightly.
-          CANDIDATES="
-          audit
-          cldr
-          sanity
-          sanity:productV2
-          functional:BO:login
-          functional:BO:dashboard
-          functional:BO:orders:01:0-1
-          functional:BO:orders:01-create-orders
-          functional:BO:orders:01-view-and-edit-order
-          functional:BO:orders:02
-          functional:BO:orders:03-05
-          functional:BO:catalog:01-02
-          functional:BO:catalog:03-04
-          functional:BO:catalog:05-06
-          functional:BO:catalog:07-08
-          functional:BO:customer:01
-          functional:BO:customer:02-03
-          functional:BO:customer-service
-          functional:BO:modules
-          functional:BO:design
-          functional:BO:shipping
-          functional:BO:payment
-          functional:BO:international:01
-          functional:BO:international:02
-          functional:BO:international:03-04
-          functional:BO:shop-parameters:01-02
-          functional:BO:shop-parameters:03-04
-          functional:BO:shop-parameters:05-07
-          functional:BO:advanced-parameters:01-06
-          functional:BO:advanced-parameters:07-10
-          functional:BO:advanced-parameters:11-12
-          functional:BO:header
-          functional:BO:community
-          functional:FO:classic:01-03
-          functional:FO:classic:04-07
-          functional:FO:classic:08-12
-          functional:FO:hummingbird:01-03
-          functional:FO:hummingbird:04-07
-          functional:FO:hummingbird:08-12
-          functional:productV2
-          functional:API
-          functional:WS
-          modules
-          modules:01-09
-          modules:10-19
-          modules:20-29
-          modules:30-39
-          regression
-          "
-
-          # Campaigns that do exist in tests/UI but must not run nightly on a branch
-          # (deliberate exclusion, as opposed to a missing script). None at the moment.
-          case "$BRANCH" in
-            *) KNOWN_BROKEN="" ;;
-          esac
-
-          KEPT=()
-          SKIPPED=()
-          for CAMPAIGN in $CANDIDATES; do
-            case " $KNOWN_BROKEN " in
-              *" $CAMPAIGN "*)
-                SKIPPED+=("$CAMPAIGN (known broken on $BRANCH)")
-                continue
-                ;;
-            esac
-            if jq -e --arg script "test:$CAMPAIGN" '.scripts | has($script)' "$PACKAGE_JSON" > /dev/null; then
-              KEPT+=("$CAMPAIGN")
-            else
-              SKIPPED+=("$CAMPAIGN (no test:$CAMPAIGN script)")
-            fi
-          done
-
-          if [ ${#KEPT[@]} -eq 0 ]; then
-            echo "::error::None of the candidate campaigns exist in $PACKAGE_JSON"
+          # The list the pull requests of the branch are tested with
+          FILTER='.campaigns | select(type == "array" and length > 0 and all(.[]; type == "string" and length > 0 and (test("[^A-Za-z0-9:_.-]") | not)))'
+          if ! CAMPAIGNS=$(jq -ec "$FILTER" "$CAMPAIGNS_FILE"); then
+            echo "::error::$CAMPAIGNS_FILE must hold a list of campaigns, their names made of letters, digits and : _ . -"
             exit 1
           fi
 
-          echo "Campaigns to run (${#KEPT[@]}):"
-          printf '  %s\n' "${KEPT[@]}"
-          if [ ${#SKIPPED[@]} -gt 0 ]; then
-            echo "Campaigns skipped (${#SKIPPED[@]}):"
-            printf '  %s\n' "${SKIPPED[@]}"
-          fi
-
-          CAMPAIGNS=$(printf '%s\n' "${KEPT[@]}" | jq -Rsc 'split("\n") | map(select(length > 0))')
+          echo "Campaigns to run ($(jq 'length' <<< "$CAMPAIGNS")):"
+          jq -r '.[] | "  \(.)"' <<< "$CAMPAIGNS"
           echo "campaigns=$CAMPAIGNS" >> "$GITHUB_OUTPUT"
 
   # Second job: Run tests in parallel
@@ -179,8 +93,6 @@ jobs:
       REPORTS_DIR: 'reports_${{ inputs.BRANCH }}'  # Where to move test's reports
       TEST_CAMPAIGN: ${{ matrix.CAMPAIGN }}  # Command to execute from the matrix
       INSTALL_AUTO: ${{ (matrix.CAMPAIGN == 'sanity') && 'false' || 'true' }}
-      CLIENT_ID_API: ui-test-client
-      CLIENT_SECRET_API: 18c7b983c2eaa22a111609ce2b1c435e
 
     steps:
       - uses: actions/checkout@v5
@@ -194,7 +106,6 @@ jobs:
         with:
           PHP_VERSION: ${{ inputs.PHP_VERSION }}
           INSTALL_AUTO: ${{ env.INSTALL_AUTO }}
-          CP_API_CONFIG: ${{ (env.GH_BRANCH == '8.2.x') && 'true' || 'false' }}
           DB_SERVER: ${{ inputs.DB_SERVER }}
       - name: Setup Environment failure
         uses: ./.github/actions/setup-env-export-logs
@@ -205,33 +116,21 @@ jobs:
           INSTALL_AUTO: ${{ env.INSTALL_AUTO }}
         if: failure()
 
-      # Create API Client for API campaign
-      - name: Create API client
-        if: ${{ (startsWith(env.GH_BRANCH, '9.') || env.GH_BRANCH == 'develop') && env.TEST_CAMPAIGN == 'functional:API' }}
-        run: |
-          docker exec prestashop-prestashop-git-1 php ./bin/console prestashop:api-client create ${{ env.CLIENT_ID_API }} --all-scopes --name='Test client' --description='Test client with all scopes' --timeout=3600 --secret=${{ env.CLIENT_SECRET_API }}
-
-      # Keycloak is only needed for API campaign
-      - name: Setup Keycloak
-        uses: ./.github/actions/setup-keycloak
-        if: ${{ (startsWith(env.GH_BRANCH, '9.') || env.GH_BRANCH == 'develop') && env.TEST_CAMPAIGN == 'functional:API' }}
-
+      # The action of the branch holds what the campaign needs on this version (API client
+      # and Keycloak for functional:API). When the campaign fails it exports the screenshots
+      # and the logs as campaign-<campaign>, a name that must not match reports_<branch>_*,
+      # the pattern downloaded by the merge job.
       - name: Run Tests
         id: run_tests
         # A failing campaign must not stop the job here: its mochawesome report has to be
         # renamed and uploaded (the nightly board displays the failures). The job is failed
         # afterwards, once the report is safe (last step of the job).
         continue-on-error: true
-        uses: ./.github/actions/ui-test
+        uses: ./.github/actions/ui-campaign
         with:
-          NODE_VERSION: ${{ inputs.NODE_VERSION }}
           TEST_CAMPAIGN: ${{ env.TEST_CAMPAIGN }}
-          TESTS_DIR: ${{ inputs.TESTS_DIR }}
-          DB_SERVER: ${{ inputs.DB_SERVER }}
-        env:
-          CLIENT_ID_API: ${{ env.CLIENT_ID_API }}
-          CLIENT_SECRET_API: ${{ env.CLIENT_SECRET_API }}
           PS_VERSION: ${{ env.GH_BRANCH }}
+          DB_SERVER: ${{ inputs.DB_SERVER }}
 
       - name: Clean environment variable
         run: echo "TEST_CAMPAIGN_ARTIFACT=$( echo -e '${{ env.TEST_CAMPAIGN }}' | tr ':' '-' )" >> $GITHUB_ENV
@@ -252,18 +151,6 @@ jobs:
           path: ${{ env.REPORTS_DIR }}
           # A retried job must be able to replace the artifact uploaded by a
           # previous attempt of the same run (nightly_tests_follow_up.yml)
-          overwrite: true
-
-      # Failure screenshots (TAKE_SCREENSHOT_AFTER_FAIL=true in tests/UI/.env.ci) help to tell
-      # a flaky failure from a real one. The name must not match reports_<branch>_*, which is
-      # the pattern downloaded by the merge job.
-      - name: Upload screenshots of failed steps
-        if: steps.run_tests.outcome == 'failure'
-        uses: actions/upload-artifact@v6
-        with:
-          name: screenshots_${{ env.GH_BRANCH }}_${{ env.TEST_CAMPAIGN_ARTIFACT }}
-          path: ${{ inputs.TESTS_DIR }}/screenshots/
-          if-no-files-found: ignore
           overwrite: true
 
       # Only now fail the job: the run turns red, "Re-run failed jobs" becomes available and
@@ -307,10 +194,11 @@ jobs:
           pattern: reports_${{ env.GH_BRANCH }}_*
           merge-multiple: true
 
+      # Only to merge the reports: the tests use the Node version of the ui-test action of the branch
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: ${{ inputs.NODE_VERSION }}
+          node-version: '26'
 
       - name: Install dependencies
         working-directory: ${{ inputs.TESTS_DIR }}

@@ -31,13 +31,12 @@ insert_block_after "${WF}/cron_php_update_modules.yml" "- develop" "- ${NEW}" <<
 EOF
 
 # 4) Create the per-version nightly caller files from the template.
-#    PHP 8.2 / Node 26 inherited from develop (9.1.x used PHP 8.1).
+#    PHP 8.2 inherited from develop (9.1.x used PHP 8.1).
 #    nightly_tests_follow_up.yml derives <branch>/<db> from these file names.
-#    (cron_nightly_tests_reusable.yml itself needs no change: it resolves the
-#    campaigns from the branch's tests/UI/package.json.)
+#    (cron_nightly_tests_reusable.yml itself needs no change: it reads the
+#    campaigns from the branch's tests/UI/campaigns.json.)
 tmpl="${SCRIPT_DIR}/templates/cron_nightly_tests_DB.yml.tmpl"
 PHP_VERSION="8.2"
-NODE_VERSION="26"
 for db in mysql mariadb; do
   out="${WF}/cron_nightly_tests_${NEW}_${db}.yml"
   if [ ! -f "${out}" ]; then
@@ -45,7 +44,6 @@ for db in mysql mariadb; do
         -e "s/@DB@/${db}/g" \
         -e "s/@JOB@/${NEW_JOB}/g" \
         -e "s/@PHP@/${PHP_VERSION}/g" \
-        -e "s/@NODE@/${NODE_VERSION}/g" \
         "${tmpl}" > "${out}"
     log "created ${out}"
   fi
