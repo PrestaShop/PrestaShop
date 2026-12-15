@@ -71,9 +71,14 @@ class CarrierFormDataProvider implements FormDataProviderInterface
     {
         return [
             'general_settings' => [
+                'active' => false,
                 'grade' => 0,
                 'associated_shops' => $this->shopContext->getAssociatedShopIds(),
                 'group_access' => $this->groupDataProvider->getAllGroupIds(),
+            ],
+            'shipping_settings' => [
+                'has_additional_handling_fee' => false,
+                'is_free' => false,
             ],
         ];
     }
