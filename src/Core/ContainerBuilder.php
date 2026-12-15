@@ -6,6 +6,7 @@
 
 namespace PrestaShop\PrestaShop\Core;
 
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Foundation\IoC\Container;
 use PrestaShop\PrestaShop\Core\Stock\StockManager;
 
@@ -27,6 +28,7 @@ class ContainerBuilder
         $container->bind('\\PrestaShop\\PrestaShop\\Core\\Foundation\\Database\\DatabaseInterface', '\\PrestaShop\\PrestaShop\\Adapter\\Database', true);
         $container->bind('PrestaShop\\PrestaShop\\Core\\Foundation\\Database\\DatabaseInterface', '\\PrestaShop\\PrestaShop\\Adapter\\Database', true);
         $container->bind('PrestaShop\\PrestaShop\\Core\\Image\\ImageFormatConfiguration', 'PrestaShop\\PrestaShop\\Core\\Image\\ImageFormatConfiguration', true);
+        $container->bind(TaxationResolver::class, TaxationResolver::class, true);
         // StockManager's optional MutationTracker cannot be built by this container (the
         // reflection-based resolution chokes on its EntityManager dependency), so the
         // instantiation is explicit. The tracker is not needed in the legacy contexts served

@@ -16,6 +16,7 @@ use Mail;
 use Order;
 use OrderDetail;
 use OrderSlip;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\InvalidCancelProductException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderException;
@@ -53,7 +54,8 @@ class OrderSlipCreator
      */
     public function __construct(
         ConfigurationInterface $configuration,
-        TranslatorInterface $translator
+        TranslatorInterface $translator,
+        private readonly TaxationResolver $taxationResolver,
     ) {
         $this->configuration = $configuration;
         $this->translator = $translator;
@@ -188,6 +190,7 @@ class OrderSlipCreator
         int $precision = 6
     ) {
         $currency = new Currency((int) $order->id_currency);
+        $taxAddressId = $this->taxationResolver->getAddressId((int) $order->id_address_delivery, (int) $order->id_address_invoice, (int) $order->id_shop);
         $orderSlip = new OrderSlip();
         $orderSlip->id_customer = (int) $order->id_customer;
         $orderSlip->id_order = (int) $order->id;
@@ -200,8 +203,7 @@ class OrderSlipCreator
         if ($shipping_cost > 0) {
             $orderSlip->shipping_cost = true;
             $carrier = new Carrier((int) $order->id_carrier);
-            // @todo: define if we use invoice or delivery address, or we use configuration PS_TAX_ADDRESS_TYPE
-            $address = Address::initialize($order->id_address_delivery, false);
+            $address = Address::initialize($taxAddressId, false);
             $tax_calculator = $carrier->getTaxCalculator($address);
 
             if ($add_tax) {
@@ -232,9 +234,7 @@ class OrderSlipCreator
             $price = (float) $product['unit_price'];
             $quantity = (int) $product['quantity'];
 
-            // @todo: define if we use invoice or delivery address, or we use configuration PS_TAX_ADDRESS_TYPE
-            $address = Address::initialize($order->id_address_invoice, false);
-            $id_address = (int) $address->id;
+            $id_address = $taxAddressId;
             $id_tax_rules_group = (int) $order_detail->id_tax_rules_group;
             $tax_calculator = $order_detail->getTaxCalculator();
 

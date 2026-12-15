@@ -266,7 +266,7 @@ class OrderSlipCore extends ObjectModel
         if ($shipping_cost !== false) {
             $order_slip->shipping_cost = true;
             $carrier = new Carrier((int) $order->id_carrier);
-            $address = Address::initialize($order->id_address_delivery, false);
+            $address = Address::initialize($order->getTaxAddressId(), false);
             $tax_calculator = $carrier->getTaxCalculator($address);
             $order_slip->{'total_shipping_tax_' . $inc_or_ex_1} = ($shipping_cost === null ? $order->{'total_shipping_tax_' . $inc_or_ex_1} : (float) $shipping_cost);
 
@@ -302,8 +302,7 @@ class OrderSlipCore extends ObjectModel
 
             $order_detail->save();
 
-            $address = Address::initialize($order->id_address_invoice, false);
-            $id_address = (int) $address->id;
+            $id_address = (int) $order->getTaxAddressId();
             $id_tax_rules_group = (int) $order_detail->id_tax_rules_group;
             $tax_calculator = $order_detail->getTaxCalculator();
 

@@ -14,6 +14,7 @@ use Context;
 use Order;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Adapter\Shipment\OrderShipmentService;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Employee\ContextEmployeeProviderInterface;
 use PrestaShop\PrestaShop\Core\Localization\Locale;
@@ -84,7 +85,8 @@ final class MailPreviewVariablesBuilder
         MailPartialTemplateRenderer $mailPartialTemplateRenderer,
         Locale $locale,
         TranslatorInterface $translatorComponent,
-        OrderShipmentService $orderShipmentService
+        OrderShipmentService $orderShipmentService,
+        private readonly TaxationResolver $taxationResolver,
     ) {
         $this->orderShipmentService = $orderShipmentService;
         $this->configuration = $configuration;
@@ -349,11 +351,12 @@ final class MailPreviewVariablesBuilder
         $packageList = $cart->getPackageList();
         $package = current(current($packageList));
         $productList = $package['product_list'];
+        $taxAddressId = $this->taxationResolver->getAddressId((int) $order->id_address_delivery, (int) $order->id_address_invoice);
 
         $productTemplateList = [];
         foreach ($productList as $product) {
-            $price = Product::getPriceStatic((int) $product['id_product'], false, $product['id_product_attribute'] ? (int) $product['id_product_attribute'] : null, 6, null, false, true, $product['cart_quantity'], false, (int) $order->id_customer, (int) $order->id_cart, (int) $order->{$this->configuration->get('PS_TAX_ADDRESS_TYPE')}, $specific_price, true, true, null, true, $product['id_customization']);
-            $priceWithTax = Product::getPriceStatic((int) $product['id_product'], true, $product['id_product_attribute'] ? (int) $product['id_product_attribute'] : null, 2, null, false, true, $product['cart_quantity'], false, (int) $order->id_customer, (int) $order->id_cart, (int) $order->{$this->configuration->get('PS_TAX_ADDRESS_TYPE')}, $specific_price, true, true, null, true, $product['id_customization']);
+            $price = Product::getPriceStatic((int) $product['id_product'], false, $product['id_product_attribute'] ? (int) $product['id_product_attribute'] : null, 6, null, false, true, $product['cart_quantity'], false, (int) $order->id_customer, (int) $order->id_cart, $taxAddressId, $specific_price, true, true, null, true, $product['id_customization']);
+            $priceWithTax = Product::getPriceStatic((int) $product['id_product'], true, $product['id_product_attribute'] ? (int) $product['id_product_attribute'] : null, 2, null, false, true, $product['cart_quantity'], false, (int) $order->id_customer, (int) $order->id_cart, $taxAddressId, $specific_price, true, true, null, true, $product['id_customization']);
 
             $productPrice = Product::getTaxCalculationMethod() == PS_TAX_EXC ? Tools::ps_round($price, 2) : $priceWithTax;
 

@@ -4,6 +4,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Util\Sorter;
 
 class HTMLTemplateOrderSlipCore extends HTMLTemplateInvoice
@@ -37,7 +39,7 @@ class HTMLTemplateOrderSlipCore extends HTMLTemplateInvoice
 
         $this->order->products = OrderSlip::getOrdersSlipProducts($this->order_slip->id, $this->order);
         $this->smarty = $smarty;
-        $this->smarty->assign('isTaxEnabled', (bool) Configuration::get('PS_TAX'));
+        $this->smarty->assign('isTaxEnabled', ServiceLocator::get(TaxationResolver::class)->isTaxEnabled());
 
         // header informations
         $this->date = Tools::displayDate($this->order_slip->date_add);
@@ -193,10 +195,7 @@ class HTMLTemplateOrderSlipCore extends HTMLTemplateInvoice
      */
     public function getTaxTabContent()
     {
-        $address = new Address((int) $this->order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
-        $tax_exempt = Configuration::get('VATNUMBER_MANAGEMENT')
-                            && !empty($address->vat_number)
-                            && $address->id_country != Configuration::get('VATNUMBER_COUNTRY');
+        $tax_exempt = ServiceLocator::get(TaxationResolver::class)->resolveForAddress((int) $this->order->getTaxAddressId())->vatExempt;
 
         $this->smarty->assign([
             'tax_exempt' => $tax_exempt,

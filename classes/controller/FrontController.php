@@ -10,7 +10,9 @@ use PrestaShop\PrestaShop\Adapter\ContainerBuilder;
 use PrestaShop\PrestaShop\Adapter\Image\ImageRetriever;
 use PrestaShop\PrestaShop\Adapter\Presenter\Cart\CartPresenter;
 use PrestaShop\PrestaShop\Adapter\Presenter\Object\ObjectPresenter;
+use PrestaShop\PrestaShop\Adapter\ServiceLocator;
 use PrestaShop\PrestaShop\Adapter\SymfonyContainer;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Security\PasswordPolicyConfiguration;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\Filesystem\Filesystem;
@@ -298,7 +300,7 @@ class FrontControllerCore extends Controller
             if ((int) $this->context->cookie->id_cart) {
                 $cart = new Cart((int) $this->context->cookie->id_cart);
                 if (Validate::isLoadedObject($cart)) {
-                    $has_address_type = isset($cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')}) && $cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')};
+                    $has_address_type = (bool) $cart->getTaxAddressId();
                 }
             }
 
@@ -477,11 +479,10 @@ class FrontControllerCore extends Controller
 
         /*
          * If there is an address assigned to the cart in context, the context->country MUST be set to the country of that address.
-         * We use delivery or invoice address, depending on PS_TAX_ADDRESS_TYPE configuration.
+         * We use delivery or invoice address, depending on the tax options.
          */
-        if (isset($cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')}) && $cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')}) {
-            $infos = Address::getCountryAndState((int) $cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
-            $this->context->country = new Country((int) $infos['id_country']);
+        if ($cart->getTaxAddressId()) {
+            $this->context->country = $cart->getTaxCountry();
         }
 
         /*
@@ -1683,7 +1684,7 @@ class FrontControllerCore extends Controller
         return [
             'display_taxes_label' => $this->getDisplayTaxesLabel(),
             'display_prices_tax_incl' => (bool) (new TaxConfiguration())->includeTaxes(),
-            'taxes_enabled' => (bool) Configuration::get('PS_TAX'),
+            'taxes_enabled' => ServiceLocator::get(TaxationResolver::class)->isTaxEnabled(),
             'low_quantity_threshold' => (int) Configuration::get('PS_LAST_QTIES'),
             'is_b2b' => (bool) Configuration::get('PS_B2B_ENABLE'),
             'is_catalog' => (bool) Configuration::isCatalogMode(),

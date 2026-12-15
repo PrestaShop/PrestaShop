@@ -7,6 +7,8 @@
 
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Adapter\ContainerFinder;
+use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Domain\Product\Pack\ValueObject\PackStockType;
 use PrestaShop\PrestaShop\Core\Domain\Product\ProductSettings;
 use PrestaShop\PrestaShop\Core\Domain\Product\Stock\ValueObject\OutOfStockType;
@@ -708,8 +710,8 @@ class ProductCore extends ObjectModel
             $this->manufacturer_name = Manufacturer::getNameById((int) $this->id_manufacturer);
             $this->supplier_name = Supplier::getNameById((int) $this->id_supplier);
             $address = null;
-            if (is_object($context->cart) && $context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')} != null) {
-                $address = $context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')};
+            if (is_object($context->cart) && $context->cart->getTaxAddressId() != null) {
+                $address = $context->cart->getTaxAddressId();
             }
 
             $this->tax_rate = $this->getTaxesRate(new Address($address));
@@ -885,22 +887,11 @@ class ProductCore extends ObjectModel
             if (!Validate::isLoadedObject($customer)) {
                 throw new PrestaShopException(sprintf('Customer with ID "%s" could not be loaded.', $id_customer));
             }
-            self::$_taxCalculationMethod = Group::getPriceDisplayMethod((int) $customer->id_default_group);
             $cur_cart = Context::getContext()->cart;
-            $id_address = 0;
-            if (Validate::isLoadedObject($cur_cart)) {
-                $id_address = (int) $cur_cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')};
-            }
-            $address_infos = Address::getCountryAndState($id_address);
-
-            if (
-                self::$_taxCalculationMethod != PS_TAX_EXC
-                && !empty($address_infos['vat_number'])
-                && $address_infos['id_country'] != Configuration::get('VATNUMBER_COUNTRY')
-                && Configuration::get('VATNUMBER_MANAGEMENT')
-            ) {
-                self::$_taxCalculationMethod = PS_TAX_EXC;
-            }
+            self::$_taxCalculationMethod = ServiceLocator::get(TaxationResolver::class)->getPriceDisplayMethod(
+                (int) $customer->id_default_group,
+                Validate::isLoadedObject($cur_cart) ? (int) $cur_cart->getTaxAddressId() : 0
+            );
         } else {
             self::$_taxCalculationMethod = Group::getPriceDisplayMethod(Group::getCurrent()->id);
         }
@@ -2904,9 +2895,7 @@ class ProductCore extends ObjectModel
             $context = Context::getContext();
         }
 
-        $id_address = $context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')};
-        $ids = Address::getCountryAndState($id_address);
-        $id_country = isset($ids['id_country']) ? (int) $ids['id_country'] : (int) Configuration::get('PS_COUNTRY_DEFAULT');
+        $id_country = ServiceLocator::get(TaxationResolver::class)->getCountryId((int) $context->cart?->getTaxAddressId());
 
         return SpecificPrice::getProductIdByDate(
             $context->shop->id,
@@ -3473,7 +3462,7 @@ class ProductCore extends ObjectModel
          * First, if no address ID has been provided, we try to get it from the cart in the context.
          */
         if (!$id_address && Validate::isLoadedObject($cur_cart)) {
-            $id_address = $cur_cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')};
+            $id_address = $cur_cart->getTaxAddressId();
         }
 
         /*
@@ -3493,7 +3482,7 @@ class ProductCore extends ObjectModel
         $zipcode = $address->postcode;
 
         // Check if tax has been enabled in configuration, if not, it will be always false
-        if (!Configuration::get('PS_TAX')) {
+        if (!ServiceLocator::get(TaxationResolver::class)->isTaxEnabled()) {
             $usetax = false;
         }
 
@@ -3502,12 +3491,7 @@ class ProductCore extends ObjectModel
          * @TODO - This is historic and should be totally refactored for multiple reasons.
          * No validation, only one address considered, dependence on configuration from legacy module.
          */
-        if (
-            $usetax != false
-            && !empty($address->vat_number)
-            && $address->id_country != Configuration::get('VATNUMBER_COUNTRY')
-            && Configuration::get('VATNUMBER_MANAGEMENT')
-        ) {
+        if ($usetax != false && ServiceLocator::get(TaxationResolver::class)->isVatExempt($id_country, $address->vat_number)) {
             $usetax = false;
         }
 
@@ -3600,8 +3584,8 @@ class ProductCore extends ObjectModel
         }
 
         if ($address === null) {
-            if (is_object($context->cart) && $context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')} != null) {
-                $id_address = $context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')};
+            if (is_object($context->cart) && $context->cart->getTaxAddressId() != null) {
+                $id_address = $context->cart->getTaxAddressId();
                 $address = new Address($id_address);
             } else {
                 $address = new Address();
@@ -3939,8 +3923,7 @@ class ProductCore extends ObjectModel
         $quantity = $cart_quantity ? $cart_quantity : $quantity;
 
         $id_currency = (int) $context->currency->id;
-        $ids = Address::getCountryAndState((int) $context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
-        $id_country = (int) ($ids['id_country'] ?? Configuration::get('PS_COUNTRY_DEFAULT'));
+        $id_country = ServiceLocator::get(TaxationResolver::class)->getCountryId((int) $context->cart?->getTaxAddressId());
 
         return (bool) SpecificPrice::getSpecificPrice((int) $id_product, $context->shop->id, $id_currency, $id_country, $id_group, $quantity, null, 0, 0, $quantity);
     }
@@ -5494,7 +5477,7 @@ class ProductCore extends ObjectModel
         }
 
         // Tax
-        $usetax = Configuration::get('PS_TAX');
+        $usetax = ServiceLocator::get(TaxationResolver::class)->isTaxEnabled();
 
         $cache_key = $row['id_product'] . '-' . $id_product_attribute . '-' . $id_lang . '-' . (int) $usetax;
         if (isset($row['id_product_pack'])) {
@@ -5692,7 +5675,7 @@ class ProductCore extends ObjectModel
 
         $row = Product::getTaxesInformations($row, $context);
 
-        $row['ecotax_rate'] = (float) Tax::getProductEcotaxRate($context->cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
+        $row['ecotax_rate'] = (float) Tax::getProductEcotaxRate($context->cart?->getTaxAddressId());
 
         Hook::exec('actionGetProductPropertiesAfter', [
             'id_lang' => $id_lang,

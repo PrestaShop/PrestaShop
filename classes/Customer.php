@@ -5,6 +5,7 @@
  */
 use PrestaShop\PrestaShop\Adapter\CoreException;
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\InvalidShopConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
@@ -1188,18 +1189,17 @@ class CustomerCore extends ObjectModel
         if (!$cart) {
             $cart = Context::getContext()->cart;
         }
-        if (!$cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')}) {
+        if (!$cart?->getTaxAddressId()) {
             $idAddress = (int) Db::getInstance()->getValue(sprintf(
                 'SELECT `id_address` FROM `%saddress` WHERE `id_customer` = %d AND `deleted` = 0 ORDER BY `id_address`',
                 _DB_PREFIX_,
                 (int) $idCustomer
             ));
         } else {
-            $idAddress = $cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')};
+            $idAddress = $cart->getTaxAddressId();
         }
-        $ids = Address::getCountryAndState($idAddress);
 
-        return (int) ($ids['id_country'] ?? Configuration::get('PS_COUNTRY_DEFAULT'));
+        return ServiceLocator::get(TaxationResolver::class)->getCountryId((int) $idAddress);
     }
 
     /**
