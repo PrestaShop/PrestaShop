@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Domain\Search\Command;
 
+use PrestaShop\PrestaShop\Core\Domain\Product\Exception\ProductConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 
@@ -22,14 +23,26 @@ class SearchIndexationCommand
 
     private ShopConstraint $shopConstraint;
 
+    /**
+     * @param int|ProductId|null $productId the id of the product to index, every product when null; passing a
+     *                                      ProductId is deprecated since 9.3.0, pass its int value instead
+     *
+     * @throws ProductConstraintException when the product id is not positive
+     */
     public function __construct(
         bool $full = false,
         ?ShopConstraint $shopConstraint = null,
-        ?ProductId $productId = null
+        int|ProductId|null $productId = null,
     ) {
         $this->full = $full;
         $this->shopConstraint = $shopConstraint ?? ShopConstraint::allShops();
-        $this->productId = $productId;
+        if ($productId instanceof ProductId) {
+            @trigger_error(
+                sprintf('Passing a %s to %s is deprecated since 9.3.0, pass its int value instead.', ProductId::class, self::class),
+                E_USER_DEPRECATED
+            );
+        }
+        $this->productId = is_int($productId) ? new ProductId($productId) : $productId;
     }
 
     /**

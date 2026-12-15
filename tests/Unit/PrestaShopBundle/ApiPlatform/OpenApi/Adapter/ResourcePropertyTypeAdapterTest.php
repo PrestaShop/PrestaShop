@@ -36,6 +36,10 @@ class ResourcePropertyTypeAdapterTest extends TestCase
             'unknown' => ['type' => 'array', 'items' => ['type' => 'string']],
             // A legacy constructor parameter without type declaration
             'callPrefix' => [],
+            // A union with a value object member (int|ProductId|null), and one with value object members only
+            'productId' => ['allOf' => [['type' => ['unknown_type', 'null']], ['type' => ['integer', 'null']]]],
+            'carrierId' => ['oneOf' => [['type' => 'unknown_type'], ['type' => ['unknown_type', 'null']]]],
+            'reference' => ['anyOf' => [['type' => 'string'], ['type' => 'integer']]],
         ]]);
 
         $adapter->adapt(
@@ -54,6 +58,10 @@ class ResourcePropertyTypeAdapterTest extends TestCase
         $this->assertEquals(['type' => 'array', 'items' => ['type' => 'string']], $properties['untyped']);
         $this->assertEquals(['type' => 'array', 'items' => ['type' => 'string']], $properties['unknown']);
         $this->assertEquals(['type' => ['integer', 'null']], $properties['callPrefix']);
+        // The unknown_type members are dropped, a property left untyped is typed from the resource
+        $this->assertEquals(['type' => ['integer', 'null']], $properties['productId']);
+        $this->assertEquals(['type' => 'integer'], $properties['carrierId']);
+        $this->assertEquals(['anyOf' => [['type' => 'string'], ['type' => 'integer']]], $properties['reference']);
     }
 
     public function testResourceSchemaIsLeftAlone(): void
@@ -103,6 +111,12 @@ class ResourceFixture
     public array $untyped;
 
     public ?int $callPrefix;
+
+    public ?int $productId;
+
+    public int $carrierId;
+
+    public string $reference;
 }
 
 class RangeFixture

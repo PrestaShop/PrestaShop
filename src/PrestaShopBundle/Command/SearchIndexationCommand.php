@@ -75,7 +75,7 @@ class SearchIndexationCommand extends Command
 
         if ($productId !== null) {
             try {
-                $productId = new ProductId((int) $productId);
+                $productId = (new ProductId((int) $productId))->getValue();
             } catch (ProductConstraintException $e) {
                 $io->error(sprintf('Unable to extract product id : %s', $e->getMessage()));
 
