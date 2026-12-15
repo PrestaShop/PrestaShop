@@ -49,7 +49,7 @@ class ImportDataConfigurationController extends PrestaShopAdminController
         ImportFormHandlerInterface $formHandler,
         ImportConfigFactoryInterface $importConfigFactory,
     ): Response|RedirectResponse {
-        $importFile = new SplFileInfo($importDirectory . $request->getSession()->get('csv'));
+        $importFile = new SplFileInfo($importDirectory . basename((string) $request->getSession()->get('csv')));
         $importConfig = $importConfigFactory->buildFromRequest($request);
         $form = $formHandler->getForm($importConfig);
 

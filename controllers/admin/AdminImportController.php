@@ -3750,6 +3750,7 @@ class AdminImportControllerCore extends AdminController
         } else {
             $csv_folder = AdminImportController::getPath();
             $excel_folder = $csv_folder . 'csvfromexcel/';
+            $filename = basename($filename);
             $info = pathinfo($filename);
             $csv_name = basename($filename, '.' . $info['extension']) . '.csv';
             $dest_file = $excel_folder . $csv_name;
