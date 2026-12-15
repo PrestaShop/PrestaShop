@@ -14,7 +14,6 @@ jobs:
     with:
       BRANCH: 8.2.x
       PHP_VERSION: '8.1'
-      NODE_VERSION: '14'
       DB_SERVER: 'mysql'
       UBUNTU_VERSION: 'ubuntu-22.04'
     secrets:

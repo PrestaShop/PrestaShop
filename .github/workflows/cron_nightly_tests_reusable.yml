@@ -16,10 +16,6 @@ on:
         description: 'PHP Version'
         required: true
         type: string
-      NODE_VERSION:
-        description: 'Node version of the job merging the reports (the tests use the one of the ui-test action of the branch)'
-        required: true
-        type: string
       DB_SERVER:
         description: 'Database Server (MySQL `mysql` / MariaDB `mariadb`)'
         required: true
@@ -198,10 +194,11 @@ jobs:
           pattern: reports_${{ env.GH_BRANCH }}_*
           merge-multiple: true
 
+      # Only to merge the reports: the tests use the Node version of the ui-test action of the branch
       - name: Setup Node
         uses: actions/setup-node@v6
         with:
-          node-version: ${{ inputs.NODE_VERSION }}
+          node-version: '26'
 
       - name: Install dependencies
         working-directory: ${{ inputs.TESTS_DIR }}
