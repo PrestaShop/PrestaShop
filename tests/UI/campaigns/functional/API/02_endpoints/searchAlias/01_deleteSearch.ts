@@ -18,7 +18,7 @@ import {expect} from 'chai';
 
 const baseContext: string = 'functional_API_endpoints_searchAlias_deleteSearch';
 
-describe.skip('API : DELETE /admin-api/search-aliases/{search}', async () => {
+describe('API : DELETE /admin-api/search-aliases/{searchTerm}', async () => {
   let apiContext: APIRequestContext;
   let browserContext: BrowserContext;
   let page: Page;
@@ -107,15 +107,12 @@ describe.skip('API : DELETE /admin-api/search-aliases/{search}', async () => {
   });
 
   describe('API : Delete the Search Alias', async () => {
-    it('should request the endpoint /admin-api/search-aliases/{search}', async function () {
+    it('should request the endpoint /admin-api/search-aliases/{searchTerm}', async function () {
       await testContext.addContextItem(this, 'testIdentifier', 'requestEndpoint', baseContext);
 
-      const apiResponse = await apiContext.delete('search-aliases', {
+      const apiResponse = await apiContext.delete(`search-aliases/${encodeURIComponent(createSearchAlias.search)}`, {
         headers: {
           Authorization: `Bearer ${accessToken}`,
-        },
-        data: {
-          searchTerm: createSearchAlias.search,
         },
       });
       expect(apiResponse.status()).to.eq(204);
