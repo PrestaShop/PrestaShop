@@ -39,6 +39,7 @@ use PrestaShop\PrestaShop\Core\Domain\Module\Command\UploadModuleCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\Command\AddProductCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\Command\UpdateProductCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\Query\GetProductForEditing;
+use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\Command\AddSpecificPriceCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductId;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductType;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\RedirectType;
@@ -47,6 +48,7 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Domain\State\ValueObject\NoStateId;
 use PrestaShop\PrestaShop\Core\Domain\State\ValueObject\StateId;
+use PrestaShop\PrestaShop\Core\Domain\ValueObject\Reduction;
 use PrestaShop\PrestaShop\Core\Util\DateTime\DateTime as DateTimeUtil;
 use PrestaShopBundle\ApiPlatform\Metadata\CQRSCreate;
 use PrestaShopBundle\ApiPlatform\Metadata\LocalizedValue;
@@ -585,6 +587,73 @@ class CQRSApiSerializerTest extends KernelTestCase
             ],
             $addDiscountCommand,
         ];
+    }
+
+    /**
+     * A decimal value of an API payload is a JSON number (a DecimalNumber of the API resource is normalized as a
+     * float): a constructor parameter typed string|DecimalNumber accepts it, as well as a numeric string.
+     *
+     * @dataProvider getDecimalConstructorParameters
+     */
+    public function testDenormalizeDecimalConstructorParameters(mixed $reductionValue, mixed $fixedPrice): void
+    {
+        $serializer = self::getContainer()->get(CQRSApiSerializer::class);
+
+        $command = $serializer->denormalize(
+            $this->getAddSpecificPriceData(['reductionValue' => $reductionValue, 'fixedPrice' => $fixedPrice]),
+            AddSpecificPriceCommand::class
+        );
+
+        $this->assertEquals(new AddSpecificPriceCommand(
+            1,
+            Reduction::TYPE_PERCENTAGE,
+            '10.5',
+            true,
+            '-1',
+            2,
+            new DateTimeImmutable('2026-01-01 00:00:00'),
+            new DateTimeImmutable('2026-12-31 23:59:59'),
+        ), $command);
+    }
+
+    public static function getDecimalConstructorParameters(): iterable
+    {
+        yield 'numbers' => [10.5, -1];
+        yield 'numeric strings' => ['10.5', '-1'];
+    }
+
+    /**
+     * The other types are still refused.
+     *
+     * @dataProvider getInvalidConstructorParameters
+     */
+    public function testDenormalizeKeepsTheTypesOfTheConstructorParameters(array $invalidData, string $expectedMessage): void
+    {
+        $serializer = self::getContainer()->get(CQRSApiSerializer::class);
+
+        $this->expectException(NotNormalizableValueException::class);
+        $this->expectExceptionMessage($expectedMessage);
+        $serializer->denormalize($this->getAddSpecificPriceData($invalidData), AddSpecificPriceCommand::class);
+    }
+
+    public static function getInvalidConstructorParameters(): iterable
+    {
+        yield 'float for an int' => [['productId' => 1.9], '"productId" attribute for class "' . AddSpecificPriceCommand::class . '" must be one of "int" ("float" given)'];
+        yield 'bool for a decimal' => [['reductionValue' => true], '"reductionValue" attribute for class "' . AddSpecificPriceCommand::class . '" must be one of "string", "' . DecimalNumber::class . '" ("bool" given)'];
+    }
+
+    private function getAddSpecificPriceData(array $overrides): array
+    {
+        return array_replace([
+            'productId' => 1,
+            'reductionType' => Reduction::TYPE_PERCENTAGE,
+            'reductionValue' => '10.5',
+            'includeTax' => true,
+            'fixedPrice' => '-1',
+            'fromQuantity' => 2,
+            'dateTimeFrom' => '2026-01-01 00:00:00',
+            'dateTimeTo' => '2026-12-31 23:59:59',
+        ], $overrides);
     }
 
     /**
