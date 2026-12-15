@@ -65,7 +65,6 @@ final class SecurityAttributeLinterCommand extends Command
         'admin_module_manage_action',
         'admin_module_manage_action_bulk',
         'admin_module_manage_update_all',
-        'admin_module_notification_count',
         'admin_product_form',
         'admin_product_new',
         'admin_request_password_reset',
