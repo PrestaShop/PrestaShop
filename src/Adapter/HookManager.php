@@ -86,4 +86,14 @@ class HookManager
     {
         Hook::disableHooksForModule($moduleId);
     }
+
+    /**
+     * @return int[]
+     */
+    public function getHookedModuleIds(string $hookName): array
+    {
+        $registrations = Hook::getHookModuleExecList($hookName);
+
+        return $registrations ? array_map('intval', array_column($registrations, 'id_module')) : [];
+    }
 }
