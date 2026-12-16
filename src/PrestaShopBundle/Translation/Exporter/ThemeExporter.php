@@ -163,7 +163,11 @@ class ThemeExporter
             return false;
         }
 
-        $validFileLocation = str_starts_with(realpath($filePath), realpath($this->exportDir));
+        $realFilePath = realpath($filePath);
+        $realExportDir = realpath($this->exportDir);
+        $validFileLocation = $realFilePath !== false
+            && $realExportDir !== false
+            && str_starts_with($realFilePath, rtrim($realExportDir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR);
 
         if (!$validFileLocation) {
             throw new Exception('Invalid file location. This file should belong to the export directory');
