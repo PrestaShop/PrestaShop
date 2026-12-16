@@ -168,6 +168,7 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
      * Every stored value counts, at every level: a shop group value overridden by all its shops is inherited again
      * as soon as one of them drops its override, or by a shop added to the group later.
      * Deleting a shop or a shop group leaves its configuration rows behind, so those are ignored.
+     * Like in the legacy Configuration class, an ID of 0 means the same as NULL.
      *
      * @return int[] the visitors, guests and customers default groups for all shops, every shop group and every shop
      */
@@ -179,8 +180,8 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
             ->leftJoin('c', $this->dbPrefix . 'shop', 's', 's.id_shop = c.id_shop')
             ->leftJoin('c', $this->dbPrefix . 'shop_group', 'sg', 'sg.id_shop_group = c.id_shop_group')
             ->where('c.name IN (:keys)')
-            ->andWhere('c.id_shop IS NULL OR s.id_shop IS NOT NULL')
-            ->andWhere('c.id_shop_group IS NULL OR sg.id_shop_group IS NOT NULL')
+            ->andWhere('c.id_shop IS NULL OR c.id_shop = 0 OR s.id_shop IS NOT NULL')
+            ->andWhere('c.id_shop_group IS NULL OR c.id_shop_group = 0 OR sg.id_shop_group IS NOT NULL')
             ->setParameter('keys', [CustomerGroupSettings::VISITORS_GROUP_KEY, CustomerGroupSettings::GUESTS_GROUP_KEY, CustomerGroupSettings::CUSTOMERS_GROUP_KEY], ArrayParameterType::STRING)
             ->executeQuery()
             ->fetchFirstColumn();

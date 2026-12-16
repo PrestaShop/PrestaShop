@@ -145,3 +145,57 @@ Feature: Customer group category reductions and authorized modules
     Then customer group "MultiShopGroup" should have all the installed modules authorized for shop "shop3"
     And customer group "MultiShopGroup" should have the authorized modules "ps_banner,ps_emailsubscription" for shop "shop2"
     And customer group "MultiShopGroup" should have the authorized modules "bankwire,ps_banner" for shop "shop1"
+    # The switches also apply to a shop added within the constraint, when the group had a shop in it
+    When I create a customer group "AddedShopGroup" with the following details:
+      | name[en-US]             | Added shop group |
+      | reduction               | 0                |
+      | displayPriceTaxExcluded | false            |
+      | showPrice               | true             |
+      | shopIds                 | shop1            |
+    And I set the authorized modules of customer group "AddedShopGroup" to "bankwire,ps_banner"
+    Then customer group "AddedShopGroup" should have the authorized modules "bankwire,ps_banner" for shop "shop1"
+    When I update customer group "AddedShopGroup" with the following details:
+      | shopIds           | shop1,shop2 |
+      | authorizedModules | bankwire    |
+    Then customer group "AddedShopGroup" should have the authorized modules "bankwire" for shop "shop1"
+    And customer group "AddedShopGroup" should have the authorized modules "bankwire" for shop "shop2"
+    # Switched from a shop the group did not have, the modules were read from no shop: the added shop gets every installed module
+    When I update customer group "AddedShopGroup" with the following details:
+      | shopIds                | shop1,shop2,shop3 |
+      | authorizedModules      | ps_banner         |
+      | authorizedModulesShops | shop3             |
+    Then customer group "AddedShopGroup" should have all the installed modules authorized for shop "shop3"
+    And customer group "AddedShopGroup" should have the authorized modules "bankwire" for shop "shop1"
+    And customer group "AddedShopGroup" should have the authorized modules "bankwire" for shop "shop2"
+    # One shop added within the constraint gets the switches, another one added outside of it gets every installed module
+    When I create a customer group "MixedShopGroup" with the following details:
+      | name[en-US]             | Mixed shop group |
+      | reduction               | 0                |
+      | displayPriceTaxExcluded | false            |
+      | showPrice               | true             |
+      | shopIds                 | shop1            |
+    And I set the authorized modules of customer group "MixedShopGroup" to "bankwire,ps_banner"
+    And I update customer group "MixedShopGroup" with the following details:
+      | shopIds                | shop1,shop2,shop3 |
+      | authorizedModules      | bankwire          |
+      | authorizedModulesShops | shop1,shop2       |
+    Then customer group "MixedShopGroup" should have the authorized modules "bankwire" for shop "shop1"
+    And customer group "MixedShopGroup" should have the authorized modules "bankwire" for shop "shop2"
+    And customer group "MixedShopGroup" should have all the installed modules authorized for shop "shop3"
+
+  Scenario: A shop given twice is associated once
+    Given I enable multishop feature
+    And shop group "default_shop_group" with name "Default" exists
+    And I add a shop "shop2" with name "test_shop2" and color "blue" for the group "default_shop_group"
+    When I create a customer group "RepeatedShopGroup" with the following details:
+      | name[en-US]             | Repeated shop group |
+      | reduction               | 0                   |
+      | displayPriceTaxExcluded | false               |
+      | showPrice               | true                |
+      | shopIds                 | shop1,shop1         |
+    Then customer group "RepeatedShopGroup" should have all the installed modules authorized for shop "shop1"
+    When I set the authorized modules of customer group "RepeatedShopGroup" to "bankwire"
+    And I update customer group "RepeatedShopGroup" with the following details:
+      | shopIds | shop1,shop2,shop2 |
+    Then customer group "RepeatedShopGroup" should have the authorized modules "bankwire" for shop "shop1"
+    And customer group "RepeatedShopGroup" should have all the installed modules authorized for shop "shop2"

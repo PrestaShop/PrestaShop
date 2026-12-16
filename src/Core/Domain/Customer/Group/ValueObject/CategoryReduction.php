@@ -32,6 +32,30 @@ final class CategoryReduction
         }
     }
 
+    /**
+     * @param array<int, array{categoryId: int, reduction: string}> $categoryReductions
+     *
+     * @return CategoryReduction[]
+     *
+     * @throws GroupConstraintException
+     */
+    public static function fromList(array $categoryReductions): array
+    {
+        $reductionsByCategoryId = [];
+        foreach ($categoryReductions as $categoryReduction) {
+            $categoryId = $categoryReduction['categoryId'];
+            if (isset($reductionsByCategoryId[$categoryId])) {
+                throw new GroupConstraintException(
+                    sprintf('Category #%d has more than one reduction', $categoryId),
+                    GroupConstraintException::DUPLICATE_CATEGORY_REDUCTION
+                );
+            }
+            $reductionsByCategoryId[$categoryId] = new self($categoryId, new DecimalNumber($categoryReduction['reduction']));
+        }
+
+        return array_values($reductionsByCategoryId);
+    }
+
     public function getCategoryId(): CategoryId
     {
         return $this->categoryId;

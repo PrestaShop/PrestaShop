@@ -13,6 +13,7 @@ use Doctrine\DBAL\Connection;
 use GroupReduction;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotUpdateGroupException;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\CategoryReduction;
 use PrestaShop\PrestaShop\Core\Repository\AbstractObjectModelRepository;
 
 /**
@@ -57,21 +58,24 @@ final class CategoryReductionRepository extends AbstractObjectModelRepository
      * legacy page does. Each reduction is saved through the GroupReduction ObjectModel, which dispatches its
      * actionObject hooks and fills the product reduction cache (highest reduction of the product's categories).
      *
-     * @param array<int, DecimalNumber> $reductionPercents indexed by category ID
+     * @param CategoryReduction[] $categoryReductions
      *
      * @throws CannotUpdateGroupException
      */
-    public function setCategoryReductions(int $groupId, array $reductionPercents): void
+    public function setCategoryReductions(int $groupId, array $categoryReductions): void
     {
         $this->deleteGroupRows('group_reduction', $groupId);
         $this->deleteGroupRows('product_group_reduction_cache', $groupId);
-        $this->addMissingCategoryAccess($groupId, array_keys($reductionPercents));
+        $this->addMissingCategoryAccess($groupId, array_map(
+            static fn (CategoryReduction $categoryReduction): int => $categoryReduction->getCategoryId()->getValue(),
+            $categoryReductions
+        ));
 
-        foreach ($reductionPercents as $categoryId => $reductionPercent) {
+        foreach ($categoryReductions as $categoryReduction) {
             $groupReduction = new GroupReduction();
             $groupReduction->id_group = $groupId;
-            $groupReduction->id_category = $categoryId;
-            $groupReduction->reduction = (float) (string) $reductionPercent->dividedBy(new DecimalNumber(self::PERCENT_RATIO));
+            $groupReduction->id_category = $categoryReduction->getCategoryId()->getValue();
+            $groupReduction->reduction = (float) (string) $categoryReduction->getReductionPercent()->dividedBy(new DecimalNumber(self::PERCENT_RATIO));
 
             $this->addObjectModel($groupReduction, CannotUpdateGroupException::class);
         }
