@@ -68,8 +68,8 @@ class EditableCustomerGroup
         bool $displayPriceTaxExcluded,
         bool $showPrice,
         array $shopIds,
-        array $categoryReductions = [],
-        array $authorizedModuleIds = [],
+        array $categoryReductions,
+        array $authorizedModuleIds,
     ) {
         $this->id = $id;
         $this->localizedNames = $localizedNames;

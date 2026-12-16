@@ -1053,6 +1053,8 @@ class CQRSApiSerializerTest extends KernelTestCase
             [
                 1,
             ],
+            [],
+            [],
         );
         yield 'normalize object with displayPriceTaxExcluded that is a getter not starting by get' => [
             $editableCustomerGroup,
