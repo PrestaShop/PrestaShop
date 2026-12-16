@@ -31,6 +31,17 @@ Feature: Order return Management
     When I change order return "testOrderReturn" state to "orderReturnState2"
     Then "testOrderReturn" has state "orderReturnState2"
 
+  Scenario: A cancelling order return state releases the returned quantities
+    Given I add cancelling order return state "cancellingState"
+    And the returned quantity of product with reference "demo_11" in order "bo_order1" should be 2
+    When I change order return "testOrderReturn" state to "orderReturnState1"
+    Then the returned quantity of product with reference "demo_11" in order "bo_order1" should be 2
+    And the returned quantity of product with reference "demo_12" in order "bo_order1" should be 1
+    When I change order return "testOrderReturn" state to "cancellingState"
+    Then "testOrderReturn" has state "cancellingState"
+    And the returned quantity of product with reference "demo_11" in order "bo_order1" should be 0
+    And the returned quantity of product with reference "demo_12" in order "bo_order1" should be 0
+
   Scenario: List products attached to an order return
     When I query the products of order return "testOrderReturn"
     Then the queried products of order return "testOrderReturn" should contain 2 rows

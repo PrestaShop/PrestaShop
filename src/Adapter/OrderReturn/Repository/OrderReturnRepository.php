@@ -117,6 +117,14 @@ class OrderReturnRepository extends AbstractObjectModelRepository
     }
 
     /**
+     * Flags every product line of a return as cancelled, so its quantities no longer count as returned.
+     */
+    public function cancelProductLines(OrderReturnId $orderReturnId): void
+    {
+        OrderReturn::setCancelledStatus($orderReturnId->getValue(), true);
+    }
+
+    /**
      * Removes a single row from `order_return_detail`.
      *
      * @throws OrderReturnProductNotFoundException when the line is not part of the order return

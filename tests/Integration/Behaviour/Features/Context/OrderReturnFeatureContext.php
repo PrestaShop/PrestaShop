@@ -14,6 +14,7 @@ use OrderReturn;
 use OrderReturnState;
 use PrestaShopDatabaseException;
 use PrestaShopException;
+use RuntimeException;
 
 class OrderReturnFeatureContext extends AbstractPrestaShopFeatureContext
 {
@@ -31,6 +32,46 @@ class OrderReturnFeatureContext extends AbstractPrestaShopFeatureContext
         $orderReturnState->name = 'New order return state';
         $orderReturnState->add();
         SharedStorage::getStorage()->set($orderReturnStateReference, (int) $orderReturnState->id);
+    }
+
+    /**
+     * @When I add cancelling order return state :orderReturnStateReference
+     */
+    public function createCancellingOrderReturnState(string $orderReturnStateReference): void
+    {
+        $orderReturnState = new OrderReturnState(null, (int) Configuration::get('PS_LANG_DEFAULT'));
+        $orderReturnState->name = 'New cancelling order return state';
+        $orderReturnState->is_cancelling_return = true;
+        $orderReturnState->add();
+        SharedStorage::getStorage()->set($orderReturnStateReference, (int) $orderReturnState->id);
+    }
+
+    /**
+     * @Then the returned quantity of product with reference :productReference in order :orderReference should be :expectedQuantity
+     */
+    public function assertReturnedQuantity(string $productReference, string $orderReference, int $expectedQuantity): void
+    {
+        $order = new Order((int) SharedStorage::getStorage()->get($orderReference));
+        $products = $order->getProducts();
+        OrderReturn::addReturnedQuantity($products, (int) $order->id);
+
+        foreach ($products as $product) {
+            if ($product['product_reference'] !== $productReference) {
+                continue;
+            }
+            if ((int) $product['qty_returned'] !== $expectedQuantity) {
+                throw new RuntimeException(sprintf(
+                    'Expected returned quantity %d for product "%s", got %d.',
+                    $expectedQuantity,
+                    $productReference,
+                    (int) $product['qty_returned']
+                ));
+            }
+
+            return;
+        }
+
+        throw new RuntimeException(sprintf('No product with reference "%s" found in order "%s".', $productReference, $orderReference));
     }
 
     /**
