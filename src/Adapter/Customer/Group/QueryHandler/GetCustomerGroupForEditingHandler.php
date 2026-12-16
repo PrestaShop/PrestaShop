@@ -40,13 +40,10 @@ class GetCustomerGroupForEditingHandler implements GetCustomerGroupForEditingHan
         $customerGroupId = $query->getCustomerGroupId();
         $customerGroup = $this->customerGroupRepository->get($customerGroupId);
         $shopIds = $customerGroup->getAssociatedShops();
-        $moduleShopIds = array_map('intval', $shopIds);
-        if (null !== $query->getShopConstraint()) {
-            $moduleShopIds = array_values(array_intersect(
-                $moduleShopIds,
-                $this->shopRepository->getAssociatedShopIds($query->getShopConstraint())
-            ));
-        }
+        $moduleShopIds = array_values(array_intersect(
+            array_map('intval', $shopIds),
+            $this->shopRepository->getAssociatedShopIds($query->getShopConstraint())
+        ));
 
         $categoryReductions = $this->categoryReductionRepository->getCategoryReductions($customerGroupId->getValue());
 

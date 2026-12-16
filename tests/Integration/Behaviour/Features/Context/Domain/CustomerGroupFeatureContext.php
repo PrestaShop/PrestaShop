@@ -610,7 +610,10 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
      */
     private function getCustomerGroupForEditing(string $customerGroupReference): EditableCustomerGroup
     {
-        return $this->getQueryBus()->handle(new GetCustomerGroupForEditing($this->getSharedStorage()->get($customerGroupReference)));
+        return $this->getQueryBus()->handle(new GetCustomerGroupForEditing(
+            $this->getSharedStorage()->get($customerGroupReference),
+            ShopConstraint::allShops()
+        ));
     }
 
     /**

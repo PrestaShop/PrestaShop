@@ -18,11 +18,11 @@ class GetCustomerGroupForEditing
     private $customerGroupId;
 
     /**
-     * @param ShopConstraint|null $shopConstraint scope of the authorized modules, all the shops of the group when null
+     * @param ShopConstraint $shopConstraint scope of the authorized modules
      */
     public function __construct(
         int $customerGroupId,
-        private readonly ?ShopConstraint $shopConstraint = null,
+        private readonly ShopConstraint $shopConstraint,
     ) {
         $this->customerGroupId = new GroupId($customerGroupId);
     }
@@ -35,7 +35,7 @@ class GetCustomerGroupForEditing
         return $this->customerGroupId;
     }
 
-    public function getShopConstraint(): ?ShopConstraint
+    public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;
     }
