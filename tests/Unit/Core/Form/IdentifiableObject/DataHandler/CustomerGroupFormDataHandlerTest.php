@@ -216,7 +216,7 @@ class CustomerGroupFormDataHandlerTest extends TestCase
 
         $queryBus = $this->createMock(CommandBusInterface::class);
         $queryBus->method('handle')->willReturn(
-            new EditableCustomerGroup(7, [1 => 'Wholesale'], new DecimalNumber('5'), false, true, $previousShopIds)
+            new EditableCustomerGroup(7, [1 => 'Wholesale'], new DecimalNumber('5'), false, true, $previousShopIds, [], [])
         );
 
         return new CustomerGroupFormDataHandler($commandBus, $queryBus, $shopContext);

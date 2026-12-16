@@ -65,7 +65,7 @@ class CustomerGroupFormDataProviderTest extends TestCase
     public function testGetDataWithPricesTaxIncluded(): void
     {
         $queryBus = $this->createMock(CommandBusInterface::class);
-        $queryBus->method('handle')->willReturn(new EditableCustomerGroup(7, [1 => 'Wholesale'], new DecimalNumber('0'), false, true, [1]));
+        $queryBus->method('handle')->willReturn(new EditableCustomerGroup(7, [1 => 'Wholesale'], new DecimalNumber('0'), false, true, [1], [], []));
 
         $data = $this->buildDataProvider($queryBus)->getData(7);
 

@@ -587,7 +587,9 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
             new DecimalNumber($data['reduction']),
             PrimitiveUtils::castStringBooleanIntoBoolean($data['displayPriceTaxExcluded']),
             PrimitiveUtils::castStringBooleanIntoBoolean($data['showPrice']),
-            $this->referencesToIds($data['shopIds'])
+            $this->referencesToIds($data['shopIds']),
+            [],
+            []
         );
     }
 
