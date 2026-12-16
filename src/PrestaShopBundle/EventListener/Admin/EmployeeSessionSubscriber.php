@@ -101,7 +101,7 @@ class EmployeeSessionSubscriber implements EventSubscriberInterface
 
         // Create new employee session
         $employeeSession = new EmployeeSession();
-        $employeeSession->setToken(sha1(time() . uniqid()));
+        $employeeSession->setToken(bin2hex(random_bytes(20)));
         $employeeSession->setEmployee($employee);
         // Append the new session without initializing the existing collection.
         $employee->getSessions()->add($employeeSession);
