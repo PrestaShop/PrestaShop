@@ -27,8 +27,7 @@ Pagination next and previous
 Sort features table by ID and Name
 Delete the created value by bulk actions
  */
-describe('BO - Catalog - Catalog > Attributes & Features : Sort, pagination and delete by bulk actions '
-  + 'feature values', async () => {
+describe('BO - Catalog - Attributes & Features : Sort, pagination and bulk delete feature values', async () => {
   let browserContext: BrowserContext;
   let page: Page;
   let numberOfValues: number = 0;
