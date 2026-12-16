@@ -437,6 +437,26 @@ class ValidateCoreTest extends TestCase
         yield 'utf-16 parameter entity' => [false, self::toUtf16('<?xml version="1.0" encoding="UTF-16"?><!DOCTYPE svg [<!ENTITY % d SYSTEM "file:///etc/passwd">%d;]><svg xmlns="http://www.w3.org/2000/svg"/>')];
     }
 
+    /**
+     * @dataProvider isAcceptablePasswordLengthDataProvider
+     */
+    public function testIsAcceptablePasswordLength(bool $expected, string $password): void
+    {
+        $this->assertSame($expected, Validate::isAcceptablePasswordLength($password));
+    }
+
+    public static function isAcceptablePasswordLengthDataProvider(): iterable
+    {
+        yield '8 characters' => [true, 'password'];
+        yield '72 characters in 72 bytes' => [true, str_repeat('a', 72)];
+        yield '36 characters in 72 bytes' => [true, str_repeat('é', 36)];
+
+        yield '7 characters' => [false, 'passwor'];
+        yield '7 characters in 14 bytes' => [false, str_repeat('é', 7)];
+        yield '73 characters' => [false, str_repeat('a', 73)];
+        yield '37 characters in 74 bytes' => [false, str_repeat('é', 37)];
+    }
+
     private static function toUtf16(string $xml): string
     {
         return "\xFF\xFE" . mb_convert_encoding($xml, 'UTF-16LE', 'UTF-8');
