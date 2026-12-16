@@ -461,8 +461,6 @@ describe('API : Check endpoints', async () => {
     // tests/UI/campaigns/functional/API/02_endpoints/searchAlias/01_deleteSearch.ts
     '/search-aliases/{searchTerm}: DELETE',
     // @todo: add tests
-    '/search-aliases/{searchTerm}: DELETE',
-    // @todo: add tests
     '/search-aliases/{searchTerm}: GET',
     // @todo: add tests
     '/search-aliases/{searchTerm}: PUT',
