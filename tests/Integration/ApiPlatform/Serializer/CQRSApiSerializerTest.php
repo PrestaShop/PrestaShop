@@ -355,10 +355,13 @@ class CQRSApiSerializerTest extends KernelTestCase
             ),
         ];
 
-        $customerGroupQuery = new GetCustomerGroupForEditing(51);
+        $customerGroupQuery = new GetCustomerGroupForEditing(51, ShopConstraint::shop(1));
         yield 'value object with wrong parameter name converted via mapping' => [
             [
                 'groupId' => 51,
+                'shopConstraint' => [
+                    'shopId' => 1,
+                ],
             ],
             $customerGroupQuery,
             [
@@ -366,10 +369,13 @@ class CQRSApiSerializerTest extends KernelTestCase
             ],
         ];
 
-        $customerGroupQuery = new GetCustomerGroupForEditing(51);
+        $customerGroupQuery = new GetCustomerGroupForEditing(51, ShopConstraint::shop(1));
         yield 'value object with proper parameter, extra mapping for normalization should ignore absent data and not override it with null' => [
             [
                 'customerGroupId' => 51,
+                'shopConstraint' => [
+                    'shopId' => 1,
+                ],
             ],
             $customerGroupQuery,
             [
@@ -378,10 +384,13 @@ class CQRSApiSerializerTest extends KernelTestCase
             ],
         ];
 
-        $customerGroupQuery = new GetCustomerGroupForEditing(51);
+        $customerGroupQuery = new GetCustomerGroupForEditing(51, ShopConstraint::shop(1));
         yield 'value object with wrong parameter plus extra mapping for normalization' => [
             [
                 'groupId' => 51,
+                'shopConstraint' => [
+                    'shopId' => 1,
+                ],
             ],
             $customerGroupQuery,
             [

@@ -18,6 +18,7 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetCustomerGroupForEd
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\CustomerGroupType;
 
 final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
@@ -88,7 +89,7 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
     private function getUnauthorizedShopIds(int $groupId): array
     {
         /** @var EditableCustomerGroup $customerGroup */
-        $customerGroup = $this->queryBus->handle(new GetCustomerGroupForEditing($groupId));
+        $customerGroup = $this->queryBus->handle(new GetCustomerGroupForEditing($groupId, ShopConstraint::allShops()));
 
         return array_filter(
             array_map('intval', $customerGroup->getShopIds()),
