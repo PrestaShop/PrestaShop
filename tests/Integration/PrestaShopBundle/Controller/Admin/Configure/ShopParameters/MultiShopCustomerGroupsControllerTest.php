@@ -36,6 +36,7 @@ class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
     private const DEFAULT_SHOP_GROUP_ID = 1;
     private const DEFAULT_CATEGORY_ID = 2;
     private const CUSTOMERS_GROUP_ID = 3;
+    private const MISSING_SHOP_ID = 9999;
     private const SECOND_SHOP_NAME = 'Customer groups second shop';
 
     private const FORM_NAME = 'customer-groups-default-groups';
@@ -154,6 +155,76 @@ class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
             $this->assertNotEmpty($moduleIds);
             $this->assertNotContains($bankwireId, $moduleIds, sprintf('bankwire is still authorized on shop %d', $shopId));
         }
+    }
+
+    public function testSavingWithoutAnyShopIsRefused(): void
+    {
+        $editUrl = $this->loginAndGetEditUrl(ShopConstraint::allShops(), self::$firstShopOnlyGroupId);
+        $data = $this->getFormValues($editUrl);
+        unset($data['customer_group']['shop_association']);
+        $crawler = $this->client->request('POST', $editUrl, $data);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('"Store association" field is required', $crawler->filter('form[name="customer_group"]')->text());
+        $this->assertSame([self::DEFAULT_SHOP_ID], $this->getGroupRepository()->getAssociatedShopIds(self::$firstShopOnlyGroupId));
+    }
+
+    public function testSavingWithAMissingShopShowsAnError(): void
+    {
+        $editUrl = $this->loginAndGetEditUrl(ShopConstraint::allShops(), self::$firstShopOnlyGroupId);
+        $createUrl = $this->client->getContainer()->get('router')->generate('admin_customer_groups_create');
+
+        foreach ([$editUrl, $createUrl] as $url) {
+            $data = $this->getFormValues($url);
+            $data['customer_group']['name'][self::DEFAULT_LANGUAGE_ID] = 'Missing shop';
+            $data['customer_group']['shop_association'] = [(string) self::DEFAULT_SHOP_ID, (string) self::MISSING_SHOP_ID];
+            $crawler = $this->client->request('POST', $url, $data);
+
+            $this->assertResponseIsSuccessful();
+            $this->assertStringContainsString('cannot be loaded (or found)', $crawler->filter('.alert-danger')->text());
+            $this->assertSame('Missing shop', $crawler->filter(sprintf('[name="customer_group[name][%d]"]', self::DEFAULT_LANGUAGE_ID))->attr('value'));
+        }
+        $this->assertSame([self::DEFAULT_SHOP_ID], $this->getGroupRepository()->getAssociatedShopIds(self::$firstShopOnlyGroupId));
+    }
+
+    public function testModulesAreDisabledWhenTheGroupHasNoShopInTheContext(): void
+    {
+        $editUrl = $this->loginAndGetEditUrl(ShopConstraint::shop(self::$secondShopId), self::$firstShopOnlyGroupId);
+        $crawler = $this->client->request('GET', $editUrl);
+        $this->assertResponseIsSuccessful();
+        $modules = $crawler->filter('input[name="customer_group[authorized_modules][]"]');
+        $this->assertGreaterThan(0, $modules->count());
+        $this->assertCount($modules->count(), $modules->filter('[disabled]'));
+        $this->assertStringContainsString('not associated with any store of the current context', $crawler->filter('form[name="customer_group"]')->text());
+
+        // Disabled in the page, so a submitted list is ignored
+        $initialModuleIds = $this->getGroupRepository()->getAuthorizedModuleIds(self::$firstShopOnlyGroupId, [self::DEFAULT_SHOP_ID]);
+        $data = $this->getFormValues($editUrl);
+        $data['customer_group']['authorized_modules'] = [(string) Module::getModuleIdByName('bankwire')];
+        $this->client->request('POST', $editUrl, $data);
+        $this->assertResponseRedirects();
+        $this->assertSame($initialModuleIds, $this->getGroupRepository()->getAuthorizedModuleIds(self::$firstShopOnlyGroupId, [self::DEFAULT_SHOP_ID]));
+    }
+
+    private function loginAndGetEditUrl(ShopConstraint $shopConstraint, int $groupId): string
+    {
+        $this->client->disableReboot();
+        $this->loginUser($this->client, $shopConstraint);
+
+        return $this->client->getContainer()->get('router')->generate('admin_customer_groups_edit', ['groupId' => $groupId]);
+    }
+
+    private function getFormValues(string $url): array
+    {
+        $crawler = $this->client->request('GET', $url);
+        $this->assertResponseIsSuccessful();
+
+        return $crawler->selectButton('save-button')->form()->getPhpValues();
+    }
+
+    private function getGroupRepository(): GroupRepository
+    {
+        return $this->client->getContainer()->get(GroupRepository::class);
     }
 
     private static function addGroup(CommandBusInterface $commandBus, string $name, array $shopIds): int

@@ -24,6 +24,8 @@ use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormEvent;
+use Symfony\Component\Form\FormEvents;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
@@ -117,6 +119,8 @@ final class CustomerGroupType extends TranslatorAwareType
         if ($this->multistoreFeature->isUsed()) {
             $builder->add('shop_association', ShopChoiceTreeType::class, [
                 'label' => $this->trans('Store association', 'Admin.Global'),
+                // The default value is the context shops, which would replace an empty selection before it is validated
+                'default_empty_data' => null,
                 'constraints' => [
                     new NotBlank([
                         'message' => $this->trans(
@@ -132,6 +136,17 @@ final class CustomerGroupType extends TranslatorAwareType
 
     private function addEditionFields(FormBuilderInterface $builder): void
     {
+        $authorizedModulesOptions = [
+            'label' => $this->trans('Authorized modules', 'Admin.Shopparameters.Feature'),
+            'label_tag_name' => 'h3',
+            'choices' => $this->moduleByIdChoiceProvider->getChoices(),
+            'choice_attr' => $this->moduleByIdChoiceProvider->getChoicesAttributes(),
+            'expanded' => true,
+            'multiple' => true,
+            'required' => false,
+            'block_prefix' => 'customer_group_authorized_modules',
+        ];
+
         $builder
             ->add('category_reductions', CollectionType::class, [
                 'label' => $this->trans('Category discount', 'Admin.Shopparameters.Feature'),
@@ -147,17 +162,20 @@ final class CustomerGroupType extends TranslatorAwareType
                 'mapped' => false,
                 'required' => false,
             ])
-            ->add('authorized_modules', ChoiceType::class, [
-                'label' => $this->trans('Authorized modules', 'Admin.Shopparameters.Feature'),
-                'label_tag_name' => 'h3',
-                'choices' => $this->moduleByIdChoiceProvider->getChoices(),
-                'choice_attr' => $this->moduleByIdChoiceProvider->getChoicesAttributes(),
-                'expanded' => true,
-                'multiple' => true,
-                'required' => false,
-                'block_prefix' => 'customer_group_authorized_modules',
-            ])
+            ->add('authorized_modules', ChoiceType::class, $authorizedModulesOptions)
         ;
+
+        $builder->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event) use ($authorizedModulesOptions): void {
+            if (isset($event->getData()['authorized_modules'])) {
+                return;
+            }
+
+            $event->getForm()->add('authorized_modules', ChoiceType::class, array_merge($authorizedModulesOptions, [
+                'disabled' => true,
+                'alert_message' => $this->trans('This group is not associated with any store of the current context, so its modules cannot be changed here. Every module is authorized on the stores you add to it.', 'Admin.Shopparameters.Help'),
+                'alert_position' => 'prepend',
+            ]));
+        });
     }
 
     public function configureOptions(OptionsResolver $resolver): void

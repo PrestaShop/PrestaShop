@@ -24,6 +24,8 @@ class GroupRepositoryTest extends KernelTestCase
     private const GROUP_OF_EXISTING_SHOP_GROUP = 902;
     private const GROUP_OF_DELETED_SHOP = 903;
     private const GROUP_OF_DELETED_SHOP_GROUP = 904;
+    private const GROUP_OF_SHOP_GROUP_WITH_ZERO_SHOP = 905;
+    private const GROUP_OF_ALL_SHOPS_WITH_ZEROS = 906;
 
     private GroupRepository $groupRepository;
     private Connection $connection;
@@ -41,6 +43,8 @@ class GroupRepositoryTest extends KernelTestCase
         $this->insertDefaultGroupRow(CustomerGroupSettings::GUESTS_GROUP_KEY, self::GROUP_OF_EXISTING_SHOP_GROUP, self::EXISTING_SHOP_GROUP_ID, null);
         $this->insertDefaultGroupRow(CustomerGroupSettings::CUSTOMERS_GROUP_KEY, self::GROUP_OF_DELETED_SHOP, self::EXISTING_SHOP_GROUP_ID, self::MISSING_ID);
         $this->insertDefaultGroupRow(CustomerGroupSettings::VISITORS_GROUP_KEY, self::GROUP_OF_DELETED_SHOP_GROUP, self::MISSING_ID, null);
+        $this->insertDefaultGroupRow(CustomerGroupSettings::CUSTOMERS_GROUP_KEY, self::GROUP_OF_SHOP_GROUP_WITH_ZERO_SHOP, self::EXISTING_SHOP_GROUP_ID, 0);
+        $this->insertDefaultGroupRow(CustomerGroupSettings::CUSTOMERS_GROUP_KEY, self::GROUP_OF_ALL_SHOPS_WITH_ZEROS, 0, 0);
     }
 
     protected function tearDown(): void
@@ -50,7 +54,7 @@ class GroupRepositoryTest extends KernelTestCase
             ->where('name IN (:keys)')
             ->andWhere('value IN (:values)')
             ->setParameter('keys', [CustomerGroupSettings::VISITORS_GROUP_KEY, CustomerGroupSettings::GUESTS_GROUP_KEY, CustomerGroupSettings::CUSTOMERS_GROUP_KEY], ArrayParameterType::STRING)
-            ->setParameter('values', [self::GROUP_OF_EXISTING_SHOP, self::GROUP_OF_EXISTING_SHOP_GROUP, self::GROUP_OF_DELETED_SHOP, self::GROUP_OF_DELETED_SHOP_GROUP], ArrayParameterType::INTEGER)
+            ->setParameter('values', [self::GROUP_OF_EXISTING_SHOP, self::GROUP_OF_EXISTING_SHOP_GROUP, self::GROUP_OF_DELETED_SHOP, self::GROUP_OF_DELETED_SHOP_GROUP, self::GROUP_OF_SHOP_GROUP_WITH_ZERO_SHOP, self::GROUP_OF_ALL_SHOPS_WITH_ZEROS], ArrayParameterType::INTEGER)
             ->executeStatement();
 
         parent::tearDown();
@@ -65,6 +69,12 @@ class GroupRepositoryTest extends KernelTestCase
         $this->assertNotContains(self::GROUP_OF_DELETED_SHOP, $usedIds);
         $this->assertNotContains(self::GROUP_OF_DELETED_SHOP_GROUP, $usedIds);
         $this->assertFalse($this->groupRepository->isUsedAsDefaultGroup(self::GROUP_OF_DELETED_SHOP));
+    }
+
+    public function testZeroShopAndShopGroupIdsAreReadLikeNull(): void
+    {
+        $this->assertTrue($this->groupRepository->isUsedAsDefaultGroup(self::GROUP_OF_SHOP_GROUP_WITH_ZERO_SHOP));
+        $this->assertTrue($this->groupRepository->isUsedAsDefaultGroup(self::GROUP_OF_ALL_SHOPS_WITH_ZEROS));
     }
 
     private function insertDefaultGroupRow(string $key, int $groupId, ?int $shopGroupId, ?int $shopId): void

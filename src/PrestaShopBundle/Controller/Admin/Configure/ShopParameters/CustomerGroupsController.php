@@ -24,6 +24,8 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundExce
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetDefaultCustomerGroups;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\DefaultCustomerGroups;
 use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\ShopException;
+use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\ShopNotFoundException;
 use PrestaShop\PrestaShop\Core\Feature\FeatureInterface;
 use PrestaShop\PrestaShop\Core\Form\FormHandlerInterface as ConfigurationFormHandlerInterface;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
@@ -143,7 +145,7 @@ class CustomerGroupsController extends PrestaShopAdminController
 
                 return $this->redirectToRoute('admin_customer_groups_index');
             }
-        } catch (GroupException $e) {
+        } catch (GroupException|ShopException $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
         }
 
@@ -198,7 +200,7 @@ class CustomerGroupsController extends PrestaShopAdminController
 
                 return $this->redirectToRoute('admin_customer_groups_index');
             }
-        } catch (GroupException|CategoryException|ModuleNotFoundException $e) {
+        } catch (GroupException|CategoryException|ModuleNotFoundException|ShopException $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
         }
 
@@ -348,6 +350,8 @@ class CustomerGroupsController extends PrestaShopAdminController
                 'Admin.Notifications.Error'
             ),
             ModuleNotFoundException::class => $this->trans('The object cannot be loaded (or found).', [], 'Admin.Notifications.Error'),
+            ShopException::class => $this->trans('An unexpected error occurred.', [], 'Admin.Notifications.Error'),
+            ShopNotFoundException::class => $this->trans('The object cannot be loaded (or found).', [], 'Admin.Notifications.Error'),
         ];
     }
 }
