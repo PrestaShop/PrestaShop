@@ -27,9 +27,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_BODY: ${{ github.event.pull_request.body }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          if [[ $PR_BODY =~ \|?[[:space:]]*Category\?[[:space:]]*\|[[:space:]]*ME[[:space:]]+ ]]; then
+          if [[ $PR_HEAD_REF == merge-* || $PR_BODY =~ \|?[[:space:]]*Category\?[[:space:]]*\|[[:space:]]*ME[[:space:]]+ ]]; then
             echo "Merge PR, skipping"
             exit 0
           fi
