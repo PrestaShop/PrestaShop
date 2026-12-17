@@ -481,6 +481,10 @@ describe('API : Check endpoints', async () => {
     // @todo: add tests
     '/search-engines: POST',
     // @todo: add tests
+    '/search-indexation: GET',
+    // @todo: add tests
+    '/search-indexation: POST',
+    // @todo: add tests
     '/showcase-cards/{showcaseCardName}/{employeeId}/close: PUT',
     // @todo: add tests
     '/showcase-cards/{showcaseCardName}/{employeeId}: GET',
