@@ -32,12 +32,7 @@ Feature: Edit an order whose product was removed from the catalogue
     Given order "bo_order1" should have following details:
       | total_products    | 23.80 |
       | total_products_wt | 25.23 |
-    And I create customer "controlCustomer" with following details:
-      | firstName | testFirstName          |
-      | lastName  | testLastName           |
-      | email     | control@mailexample.eu |
-      | password  | secret                 |
-    And I add new address to customer "controlCustomer" with following details:
+    And I add new address to customer "testCustomer" with following details:
       | Address alias | control-address                          |
       | First name    | testFirstName               |
       | Last name     | testLastName                |
@@ -55,12 +50,7 @@ Feature: Edit an order whose product was removed from the catalogue
     Given order "bo_order1" should have following details:
       | total_products    | 23.80 |
       | total_products_wt | 25.23 |
-    And I create customer "deletedCustomer" with following details:
-      | firstName | testFirstName          |
-      | lastName  | testLastName           |
-      | email     | deleted@mailexample.eu |
-      | password  | secret                 |
-    And I add new address to customer "deletedCustomer" with following details:
+    And I add new address to customer "testCustomer" with following details:
       | Address alias | deleted-address                          |
       | First name    | testFirstName               |
       | Last name     | testLastName                |
