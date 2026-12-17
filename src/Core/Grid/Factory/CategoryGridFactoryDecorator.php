@@ -65,7 +65,7 @@ final class CategoryGridFactoryDecorator implements GridFactoryInterface
         return new Grid(
             $categoryGrid->getDefinition(),
             $categoryGrid->getData(),
-            $searchCriteria,
+            $categoryGrid->getSearchCriteria(),
             $filterForm
         );
     }

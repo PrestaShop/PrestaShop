@@ -74,21 +74,7 @@ class FeatureValueGridFactory extends GridFactory
             'definition' => $definition,
         ]);
 
-        $data = $this->dataFactory->getData($searchCriteria);
-
-        $this->hookDispatcher->dispatchWithParameters('action' . Container::camelize($definition->getId()) . 'GridDataModifier', [
-            'data' => &$data,
-        ]);
-
-        $filterForm = $this->filterFormFactory->create($definition);
-        $filterForm->setData($searchCriteria->getFilters());
-
-        return new Grid(
-            $definition,
-            $data,
-            $searchCriteria,
-            $filterForm
-        );
+        return $this->buildGrid($definition, $searchCriteria);
     }
 
     /**
