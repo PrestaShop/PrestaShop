@@ -60,7 +60,7 @@
         "phpoffice/phpspreadsheet": "^1.19",
         "prestashop/autoload": "^1.0",
         "prestashop/blockreassurance": "^5.1",
-        "prestashop/blockwishlist": "^3.0",
+        "prestashop/blockwishlist": "^4.0.2",
         "prestashop/circuit-breaker": "^4",
         "prestashop/classic": "^2.2",
         "prestashop/contactform": "^4",
