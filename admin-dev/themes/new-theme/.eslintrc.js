@@ -88,6 +88,7 @@ module.exports = {
       parserOptions: {
         parser: '@typescript-eslint/parser',
         project: './tsconfig.json',
+        extraFileExtensions: ['.vue'],
         ecmaFeatures: {
           jsx: false,
         },
@@ -97,12 +98,14 @@ module.exports = {
         indent: 0,
         'vue/no-mutating-props': 0,
         'no-undef': 0,
+        'no-unused-vars': 0,
+        '@typescript-eslint/no-unused-vars': 'warn',
         'vue/no-template-shadow': 0,
         'vue/html-closing-bracket-spacing': 0,
         'vue/no-v-for-template-key': 0,
         'vue/multi-word-component-names': 0,
       },
-      extends: ['plugin:vue/strongly-recommended', '@vue/typescript'],
+      extends: ['plugin:vue/strongly-recommended', 'plugin:@typescript-eslint/eslint-recommended'],
       plugins: ['vue', '@typescript-eslint'],
     },
     {
@@ -138,7 +141,6 @@ module.exports = {
         'import/extensions': ['off', 'never'],
         'no-use-before-define': 0,
         'spaced-comment': 0,
-        '@typescript-eslint/no-extra-semi': 0,
         'max-len': ['error', {ignoreComments: true, code: 130}],
         'class-methods-use-this': 0,
         'no-alert': 0,

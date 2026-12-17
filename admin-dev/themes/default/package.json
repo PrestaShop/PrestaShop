@@ -17,7 +17,6 @@
     "devDependencies": {
         "@babel/core": "^7.25.2",
         "@babel/preset-env": "^7.25.4",
-        "babel-eslint": "^10.1.0",
         "babel-loader": "^9.2.1",
         "css-loader": "^7.1.2",
         "eslint": "^8.57.1",
@@ -28,7 +27,6 @@
         "http-server": "^14.1.1",
         "material-design-icons-iconfont": "^6.7.0",
         "postcss": "^8.4.47",
-        "postcss-cssnext": "^3.1.1",
         "postcss-loader": "^8.1.1",
         "sass-embedded": "^1.79.3",
         "sass-loader": "^16.0.2",
