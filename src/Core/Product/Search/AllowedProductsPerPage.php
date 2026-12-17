@@ -36,6 +36,45 @@ final class AllowedProductsPerPage
         return true;
     }
 
+    public static function listContains(string $list, int $productsPerPage): bool
+    {
+        foreach (self::splitList($list) as $item) {
+            if (ctype_digit($item) && (int) $item === $productsPerPage) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param mixed $requestedCount raw request value, falls back to the default when it is not a positive integer
+     */
+    public static function clampAccordingToLimits(
+        mixed $requestedCount,
+        int $defaultCount,
+        string $allowedList,
+    ): int {
+        $limits = self::fromList($allowedList, $defaultCount);
+        $requestedCount = is_scalar($requestedCount) ? (string) $requestedCount : '';
+
+        if ($limits->isUnlimited() && (string) self::NO_LIMIT === $requestedCount) {
+            return PHP_INT_MAX;
+        }
+
+        $count = (int) $requestedCount;
+        if ($count <= 0) {
+            $count = $defaultCount;
+        }
+
+        return $limits->limit($count);
+    }
+
+    public static function isUnlimitedCount(int $count): bool
+    {
+        return PHP_INT_MAX === $count;
+    }
+
     /**
      * The default number of products per page is always allowed, so both settings cannot contradict each other.
      */

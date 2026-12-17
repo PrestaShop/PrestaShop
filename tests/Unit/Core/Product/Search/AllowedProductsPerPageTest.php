@@ -56,6 +56,50 @@ class AllowedProductsPerPageTest extends TestCase
     }
 
     /**
+     * @dataProvider provideRequestedCounts
+     */
+    public function testClampAccordingToLimits(mixed $requested, string $list, int $expected): void
+    {
+        self::assertSame($expected, AllowedProductsPerPage::clampAccordingToLimits($requested, 12, $list));
+    }
+
+    public static function provideRequestedCounts(): iterable
+    {
+        yield 'allowed value' => ['24', '12,24,48,96', 24];
+        yield 'above the highest value' => ['500', '12,24,48,96', 96];
+        yield 'missing parameter' => [false, '12,24,48,96', 12];
+        yield 'missing parameter when the limit is removed' => [false, '12,24,0', 12];
+        yield 'negative' => ['-5', '12,24,48,96', 12];
+        yield 'text' => ['many', '12,24,48,96', 12];
+        yield 'array' => [['24'], '12,24,48,96', 12];
+        yield '0 when the limit is kept' => ['0', '12,24,48,96', 12];
+        yield '0 when the limit is removed' => ['0', '12,24,0', PHP_INT_MAX];
+        yield 'any value when the limit is removed' => ['500', '12,24,0', 500];
+    }
+
+    public function testIsUnlimitedCount(): void
+    {
+        self::assertTrue(AllowedProductsPerPage::isUnlimitedCount(PHP_INT_MAX));
+        self::assertFalse(AllowedProductsPerPage::isUnlimitedCount(96));
+    }
+
+    /**
+     * @dataProvider provideListContents
+     */
+    public function testListContains(string $list, int $productsPerPage, bool $expected): void
+    {
+        self::assertSame($expected, AllowedProductsPerPage::listContains($list, $productsPerPage));
+    }
+
+    public static function provideListContents(): iterable
+    {
+        yield 'in the list' => ['12,24,48,96', 24, true];
+        yield 'in the list with spaces' => ['12, 24 , 48', 24, true];
+        yield 'not in the list' => ['12,24,48,96', 18, false];
+        yield 'part of another value' => ['120,240', 12, false];
+    }
+
+    /**
      * @dataProvider provideValidity
      */
     public function testIsValidList(string $list, bool $expected): void
