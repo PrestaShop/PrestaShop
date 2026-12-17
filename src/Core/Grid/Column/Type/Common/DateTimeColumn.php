@@ -48,18 +48,22 @@ final class DateTimeColumn extends AbstractColumn
                 'field',
             ])
             ->setDefaults([
-                'format' => self::DEFAULT_FORMAT,
+                // null uses the date format of the employee's language, see date_only
+                'format' => null,
+                // only used when no format is given: true for the date format, false for the date and time one
+                'date_only' => false,
                 'empty_data' => '',
                 'clickable' => false,
             ])
-            ->setAllowedTypes('format', 'string')
+            ->setAllowedTypes('format', ['string', 'null'])
+            ->setAllowedTypes('date_only', 'bool')
             ->setAllowedTypes('field', 'string')
             ->setAllowedTypes('empty_data', 'string')
             ->setAllowedTypes('clickable', 'bool')
             ->setNormalizer(
                 'format',
                 function (Options $options, $value) {
-                    return strtr($value, self::FORMAT_NORMALIZATION_MAP);
+                    return null === $value ? null : strtr($value, self::FORMAT_NORMALIZATION_MAP);
                 }
             );
     }
