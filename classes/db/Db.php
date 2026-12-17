@@ -220,6 +220,10 @@ abstract class DbCore
             }
 
             $class = Db::getClass();
+            // The master connection is shared with Doctrine; slave servers keep a connection of their own
+            if ($id_server === 0 && $class === 'DbPDO') {
+                $class = 'DbDoctrine';
+            }
             self::$instance[$id_server] = new $class(
                 self::$_servers[$id_server]['server'],
                 self::$_servers[$id_server]['user'],
@@ -879,6 +883,21 @@ abstract class DbCore
     public function getLink()
     {
         return $this->link;
+    }
+
+    /**
+     * Aligns the MySQL session sql_mode with _PS_MYSQL_SESSION_SQL_MODE_, the value the Doctrine connection
+     * applies too (see app/config/doctrine.yml).
+     */
+    public function setSqlMode(): void
+    {
+        $sqlMode = defined('_PS_MYSQL_SESSION_SQL_MODE_') ? _PS_MYSQL_SESSION_SQL_MODE_ : '';
+        // Defensive: a sql_mode is a comma-separated list of flags, nothing else.
+        if (!preg_match('/^[A-Za-z_,]*$/', $sqlMode)) {
+            return;
+        }
+
+        $this->_query("SET SESSION sql_mode = '" . $sqlMode . "'");
     }
 
     /**

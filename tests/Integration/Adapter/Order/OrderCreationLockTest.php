@@ -38,7 +38,10 @@ class OrderCreationLockTest extends KernelTestCase
 
         /** @var Connection $firstConnection */
         $firstConnection = self::getContainer()->get('doctrine.dbal.default_connection');
-        $this->secondConnection = DriverManager::getConnection($firstConnection->getParams());
+        // The stock driver: the shop driver would hand the second worker the link of the first one
+        $secondConnectionParams = $firstConnection->getParams();
+        unset($secondConnectionParams['driverClass']);
+        $this->secondConnection = DriverManager::getConnection($secondConnectionParams);
         $dbPrefix = self::getContainer()->getParameter('database_prefix');
 
         $this->firstWorker = new OrderCreationLock($firstConnection, $dbPrefix, 0);
