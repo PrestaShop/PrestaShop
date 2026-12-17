@@ -10,6 +10,8 @@ $(() => {
   customerB2bGrid.addExtension(new window.prestashop.component.GridExtensions.ExportToSqlManagerExtension());
   customerB2bGrid.addExtension(new window.prestashop.component.GridExtensions.FiltersResetExtension());
   customerB2bGrid.addExtension(new window.prestashop.component.GridExtensions.SortingExtension());
+  customerB2bGrid.addExtension(new window.prestashop.component.GridExtensions.BulkActionCheckboxExtension());
+  customerB2bGrid.addExtension(new window.prestashop.component.GridExtensions.SubmitBulkActionExtension());
   customerB2bGrid.addExtension(new window.prestashop.component.GridExtensions.SubmitGridActionExtension());
   customerB2bGrid.addExtension(new window.prestashop.component.GridExtensions.FiltersSubmitButtonEnablerExtension());
   customerB2bGrid.addExtension(new window.prestashop.component.GridExtensions.AsyncToggleColumnExtension());

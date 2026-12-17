@@ -16,3 +16,15 @@ admin_customer_b2b_search:
   methods: [ POST ]
   defaults:
     _controller: PrestaShopBundle\Controller\Admin\Sell\CustomerB2b\CustomerB2bController::searchAction
+
+admin_customer_b2b_bulk_enable:
+  path: /bulk-enable
+  methods: [ POST ]
+  defaults:
+    _controller: PrestaShopBundle\Controller\Admin\Sell\CustomerB2b\CustomerB2bController::bulkEnableAction
+
+admin_customer_b2b_bulk_disable:
+  path: /bulk-disable
+  methods: [ POST ]
+  defaults:
+    _controller: PrestaShopBundle\Controller\Admin\Sell\CustomerB2b\CustomerB2bController::bulkDisableAction
