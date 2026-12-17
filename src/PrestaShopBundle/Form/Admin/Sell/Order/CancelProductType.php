@@ -14,7 +14,6 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 
 class CancelProductType extends TranslatorAwareType
@@ -46,7 +45,9 @@ class CancelProductType extends TranslatorAwareType
                     'scale' => 0,
                     'unit' => '/ ' . $product->getQuantityRefundable(),
                 ])
-                ->add('amount_' . $product->getOrderDetailId(), TextType::class, [
+                // A NumberType, so an invalid amount is reported on the field and the comma and the dot are both
+                // accepted as decimal separator (the order page writes the amounts it computes with a dot)
+                ->add('amount_' . $product->getOrderDetailId(), NumberType::class, [
                     'attr' => ['max' => $product->getTotalPrice(), 'class' => 'refund-amount'],
                     'label' => sprintf(
                         '%s (%s)',
@@ -55,15 +56,19 @@ class CancelProductType extends TranslatorAwareType
                     ),
                     'invalid_message' => $this->trans('This field is invalid, it must contain numeric values', 'Admin.Notifications.Error', []),
                     'required' => false,
+                    'input' => 'string',
+                    'scale' => $precision,
                     'data' => (new DecimalNumber('0'))->toPrecision($precision),
                 ]);
         }
         $builder
-            ->add('shipping_amount', TextType::class,
+            ->add('shipping_amount', NumberType::class,
                 [
                     'label' => $this->trans('Shipping', 'Admin.Catalog.Feature', []),
                     'invalid_message' => $this->trans('The "shipping" field must be a valid number', 'Admin.Orderscustomers.Feature', []),
                     'required' => false,
+                    'input' => 'string',
+                    'scale' => $precision,
                     'data' => (new DecimalNumber('0'))->toPrecision($precision),
                 ]
             )
