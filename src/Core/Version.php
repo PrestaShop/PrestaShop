@@ -12,11 +12,11 @@ namespace PrestaShop\PrestaShop\Core;
  */
 final class Version
 {
-    public const VERSION = '9.2.2';
+    public const VERSION = '9.2.3';
     public const MAJOR_VERSION_STRING = '9';
     public const MAJOR_VERSION = 9;
     public const MINOR_VERSION = 2;
-    public const RELEASE_VERSION = 2;
+    public const RELEASE_VERSION = 3;
 
     // This class should not be instanciated
     private function __construct()
