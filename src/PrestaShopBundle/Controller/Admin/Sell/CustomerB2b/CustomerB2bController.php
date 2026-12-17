@@ -21,11 +21,16 @@ use PrestaShop\PrestaShop\Core\Domain\CustomerB2b\Exception\CustomerB2bConstrain
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataHandler\CustomerB2bFormDataHandler;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Handler\FormHandlerInterface;
+use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\CustomerB2bGridDefinitionFactory;
+use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\GridDefinitionFactoryInterface;
+use PrestaShop\PrestaShop\Core\Grid\GridFactoryInterface;
+use PrestaShop\PrestaShop\Core\Search\Filters\CustomerB2bFilters;
 use PrestaShopBundle\Controller\Admin\PrestaShopAdminController;
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -34,14 +39,18 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class CustomerB2bController extends PrestaShopAdminController
 {
-    /**
-     * Lists the B2B customers. The grid itself lands with the customer/entity link management.
-     */
     #[AdminSecurity("is_granted('read', 'AdminCustomersB2B')")]
-    public function listAction(): Response
-    {
+    public function listAction(
+        CustomerB2bFilters $filters,
+        #[Autowire(service: 'prestashop.core.grid.factory.customer_b2b')]
+        GridFactoryInterface $gridFactory,
+    ): Response {
         return $this->render('@PrestaShop/Admin/Sell/CustomerB2b/list.html.twig', [
+            'grid' => $this->presentGrid($gridFactory->getGrid($filters)),
+            'enableSidebar' => true,
+            'help_link' => $this->generateSidebarLink('AdminCustomersB2B'),
             'layoutHeaderToolbarBtn' => $this->getIndexToolbarButtons(),
+            'layoutTitle' => $this->trans('Customers B2B', [], 'Admin.Navigation.Menu'),
         ]);
     }
 
@@ -89,6 +98,20 @@ class CustomerB2bController extends PrestaShopAdminController
             'help_link' => $this->generateSidebarLink('AdminCustomersB2B'),
             'layoutTitle' => $this->trans('Add new B2B customer', [], 'Admin.Navigation.Menu'),
         ]);
+    }
+
+    #[AdminSecurity("is_granted('read', 'AdminCustomersB2B')")]
+    public function searchAction(
+        Request $request,
+        #[Autowire(service: CustomerB2bGridDefinitionFactory::class)]
+        GridDefinitionFactoryInterface $definitionFactory,
+    ): RedirectResponse {
+        return $this->buildSearchResponse(
+            $definitionFactory,
+            $request,
+            CustomerB2bGridDefinitionFactory::GRID_ID,
+            'admin_customer_b2b_list',
+        );
     }
 
     private function getIndexToolbarButtons(): array
