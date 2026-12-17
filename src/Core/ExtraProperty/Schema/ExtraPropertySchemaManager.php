@@ -338,7 +338,12 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
         }
 
         $className = Inflector::getInflector()->classify($definition->getEntityName());
-        if (!class_exists('ObjectModelCore') || !class_exists($className) || !ObjectModelCore::isClassLangMultishop($className)) {
+        // A built-in PHP class can share the classified name (attribute => Attribute), so it must be an ObjectModel
+        if (!class_exists('ObjectModelCore')
+            || !class_exists($className)
+            || !is_subclass_of($className, ObjectModelCore::class)
+            || !ObjectModelCore::isClassLangMultishop($className)
+        ) {
             return;
         }
 
