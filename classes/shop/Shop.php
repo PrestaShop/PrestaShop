@@ -1361,7 +1361,7 @@ class ShopCore extends ObjectModel
         return Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS(
             'SELECT entity.`id_' . bqSQL($entity) . '`
             FROM `' . _DB_PREFIX_ . bqSQL($entity) . '_shop`es
-            LEFT JOIN ' . _DB_PREFIX_ . bqSQL($entity) . ' entity
+            LEFT JOIN `' . _DB_PREFIX_ . bqSQL($entity) . '` entity
                 ON (entity.`id_' . bqSQL($entity) . '` = es.`id_' . bqSQL($entity) . '`)
             WHERE es.`id_shop` = ' . (int) $id_shop .
             ($active ? ' AND entity.`active` = 1' : '') .

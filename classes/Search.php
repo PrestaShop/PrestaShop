@@ -547,7 +547,7 @@ class SearchCore
 
         if (strpos($order_by, '.') > 0) {
             $order_by = explode('.', $order_by);
-            $order_by = pSQL($order_by[0]) . '.`' . pSQL($order_by[1]) . '`';
+            $order_by = pSQL($order_by[0]) . '.`' . bqSQL($order_by[1]) . '`';
         }
         $alias = '';
         if ($order_by == 'price') {

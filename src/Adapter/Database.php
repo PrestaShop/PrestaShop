@@ -38,7 +38,7 @@ class Database implements \PrestaShop\PrestaShop\Core\Foundation\Database\Databa
      */
     public function escape($unsafeData)
     {
-        return Db::getInstance()->escape($unsafeData, true, true);
+        return Db::getInstance()->escape($unsafeData, true);
     }
 
     /**

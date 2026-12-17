@@ -139,7 +139,7 @@ class FeatureCore extends ObjectModel
                 }
             }
 
-            $sql = 'SELECT `id_lang` FROM `' . pSQL(_DB_PREFIX_ . $this->def['table']) . '_lang`
+            $sql = 'SELECT `id_lang` FROM `' . bqSQL(_DB_PREFIX_ . $this->def['table']) . '_lang`
 					WHERE `' . $this->def['primary'] . '` = ' . (int) $this->id . '
 						AND `id_lang` = ' . (int) $field['id_lang'];
             $mode = Db::getInstance()->getRow($sql);

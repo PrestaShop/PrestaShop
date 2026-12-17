@@ -768,12 +768,19 @@ abstract class DbCore
      *
      * @param string $string SQL data which will be injected into SQL query
      * @param bool $html_ok Does data contain HTML code ? (optional)
-     * @param bool $bq_sql Escape backticks
+     * @param bool $bq_sql Deprecated since 9.3.0: a backslash does not escape a backtick in an identifier, use bqSQL()
      *
      * @return string Sanitized data
      */
     public function escape($string, $html_ok = false, $bq_sql = false)
     {
+        if ($bq_sql === true) {
+            @trigger_error(
+                'The $bq_sql argument of Db::escape() is deprecated since 9.3.0, use bqSQL() to escape an identifier.',
+                E_USER_DEPRECATED
+            );
+        }
+
         if (!is_numeric($string)) {
             $string = $this->_escape($string);
 

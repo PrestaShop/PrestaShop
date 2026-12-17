@@ -1640,7 +1640,7 @@ class ProductCore extends ObjectModel
                     ($id_category ? ' AND c.`id_category` = ' . (int) $id_category : '') .
                     ($front ? ' AND product_shop.`visibility` IN ("both", "catalog")' : '') .
                     ($only_active ? ' AND product_shop.`active` = 1' : '') . '
-                ORDER BY ' . (isset($order_by_prefix) ? pSQL($order_by_prefix) . '.' : '') . '`' . pSQL($order_by) . '` ' . pSQL($order_way) .
+                ORDER BY ' . (isset($order_by_prefix) ? pSQL($order_by_prefix) . '.' : '') . '`' . bqSQL($order_by) . '` ' . pSQL($order_way) .
                 ($limit > 0 ? ' LIMIT ' . (int) $start . ',' . (int) $limit : '');
         $rq = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS($sql);
         if ($order_by == 'price') {
@@ -2862,7 +2862,7 @@ class ProductCore extends ObjectModel
         }
 
         if ($order_by !== 'price') {
-            $sql->orderBy((isset($order_by_prefix) ? pSQL($order_by_prefix) . '.' : '') . '`' . pSQL($order_by) . '` ' . pSQL($order_way));
+            $sql->orderBy((isset($order_by_prefix) ? pSQL($order_by_prefix) . '.' : '') . '`' . bqSQL($order_by) . '` ' . pSQL($order_way));
             $sql->limit($nb_products, (int) (($page_number - 1) * $nb_products));
         }
 
@@ -3108,7 +3108,7 @@ class ProductCore extends ObjectModel
 
         if (strpos($order_by, '.') > 0) {
             $order_by = explode('.', $order_by);
-            $order_by = pSQL($order_by[0]) . '.`' . pSQL($order_by[1]) . '`';
+            $order_by = pSQL($order_by[0]) . '.`' . bqSQL($order_by[1]) . '`';
         }
 
         $sql = '
