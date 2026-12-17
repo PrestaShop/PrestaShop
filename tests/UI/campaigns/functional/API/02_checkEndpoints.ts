@@ -458,6 +458,8 @@ describe('API : Check endpoints', async () => {
     '/profiles: POST',
     // @todo: add tests
     '/search-aliases/bulk-delete: DELETE',
+    // tests/UI/campaigns/functional/API/02_endpoints/searchAlias/01_deleteSearch.ts
+    '/search-aliases/{searchTerm}: DELETE',
     // @todo: add tests
     '/search-aliases/{searchTerm}: GET',
     // @todo: add tests
@@ -466,8 +468,6 @@ describe('API : Check endpoints', async () => {
     '/search-aliases: GET',
     // @todo: add tests
     '/search-aliases: POST',
-    // tests/UI/campaigns/functional/API/02_endpoints/searchAlias/01_deleteSearch.ts
-    // '/search-aliases: DELETE',
     // @todo: add tests
     '/search-engines/bulk-delete: DELETE',
     // @todo: add tests
