@@ -66,6 +66,11 @@
         <target>%s other products in the same category:</target>
         <note>File: themes/classic/modules/ps_categoryproducts/views/templates/hook/ps_categoryproducts.tpl [Line: 30]</note>
       </trans-unit>
+      <trans-unit id="20d757f9d9b58259ebcfc48ca70473c4">
+        <source>(%page%)</source>
+        <target>(%page%)</target>
+        <note>File: classes/Meta.php [Line: 561]</note>
+      </trans-unit>
       <trans-unit id="48fa315ec57b5fea80176d1c5f9f6bbf">
         <source>(%unit_price%)</source>
         <target>(%unit_price%)</target>
