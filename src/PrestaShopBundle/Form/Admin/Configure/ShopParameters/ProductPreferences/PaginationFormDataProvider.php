@@ -9,6 +9,7 @@ namespace PrestaShopBundle\Form\Admin\Configure\ShopParameters\ProductPreference
 
 use PrestaShop\PrestaShop\Adapter\Product\PaginationConfiguration;
 use PrestaShop\PrestaShop\Core\Form\FormDataProviderInterface;
+use PrestaShop\PrestaShop\Core\Product\Search\AllowedProductsPerPage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -73,11 +74,12 @@ class PaginationFormDataProvider implements FormDataProviderInterface
                 'parameters' => [$this->translator->trans('Products per page', [], 'Admin.Shopparameters.Feature')],
             ];
         }
-        if (!is_numeric($data['max_products_per_page'])) {
+        $allowedProductsPerPage = $data['allowed_products_per_page'] ?? null;
+        if (!is_string($allowedProductsPerPage) || !AllowedProductsPerPage::isValidList($allowedProductsPerPage)) {
             $errors[] = [
                 'key' => 'The %s field is invalid.',
                 'domain' => 'Admin.Notifications.Error',
-                'parameters' => [$this->translator->trans('Maximum products per page', [], 'Admin.Shopparameters.Feature')],
+                'parameters' => [$this->translator->trans('Allowed products per page', [], 'Admin.Shopparameters.Feature')],
             ];
         }
 

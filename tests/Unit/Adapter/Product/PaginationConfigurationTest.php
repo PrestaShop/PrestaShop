@@ -34,7 +34,7 @@ class PaginationConfigurationTest extends AbstractConfigurationTestCase
             ->willReturnMap(
                 [
                     ['PS_PRODUCTS_PER_PAGE', 12, $shopConstraint, '24'],
-                    ['PS_PRODUCTS_PER_PAGE_MAX', 96, $shopConstraint, '120'],
+                    ['PS_PRODUCTS_PER_PAGE_ALLOWED', '12,24,48,96', $shopConstraint, '24,48,120'],
                     ['PS_PRODUCTS_ORDER_BY', 0, $shopConstraint, '4'],
                     ['PS_PRODUCTS_ORDER_WAY', 0, $shopConstraint, '1'],
                 ]
@@ -43,7 +43,7 @@ class PaginationConfigurationTest extends AbstractConfigurationTestCase
         $this->assertSame(
             [
                 'products_per_page' => 24,
-                'max_products_per_page' => 120,
+                'allowed_products_per_page' => '24,48,120',
                 'default_order_by' => 4,
                 'default_order_way' => 1,
             ],
@@ -66,29 +66,29 @@ class PaginationConfigurationTest extends AbstractConfigurationTestCase
     {
         return [
             [UndefinedOptionsException::class, ['does_not_exist' => 'does_not_exist']],
-            [InvalidOptionsException::class, ['products_per_page' => 12, 'max_products_per_page' => 'wrong_value', 'default_order_by' => 4, 'default_order_way' => 0]],
+            [InvalidOptionsException::class, ['products_per_page' => 12, 'allowed_products_per_page' => 96, 'default_order_by' => 4, 'default_order_way' => 0]],
         ];
     }
 
     /**
-     * @dataProvider provideMaxProductsPerPage
+     * @dataProvider provideAllowedProductsPerPage
      */
-    public function testSuccessfulUpdate(int $maxProductsPerPage): void
+    public function testSuccessfulUpdate(string $allowedProductsPerPage): void
     {
         $paginationConfiguration = new PaginationConfiguration($this->mockConfiguration, $this->mockShopConfiguration, $this->mockMultistoreFeature);
 
         $this->assertSame([], $paginationConfiguration->updateConfiguration([
             'products_per_page' => 12,
-            'max_products_per_page' => $maxProductsPerPage,
+            'allowed_products_per_page' => $allowedProductsPerPage,
             'default_order_by' => 4,
             'default_order_way' => 0,
         ]));
     }
 
-    public static function provideMaxProductsPerPage(): iterable
+    public static function provideAllowedProductsPerPage(): iterable
     {
-        yield 'limited' => [96];
-        yield 'no limit' => [0];
+        yield 'limited' => ['12,24,48,96'];
+        yield 'no limit' => ['12,24,0'];
     }
 
     public static function provideShopConstraints(): array

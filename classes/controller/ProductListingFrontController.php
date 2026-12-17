@@ -4,6 +4,7 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
+use PrestaShop\PrestaShop\Core\Product\Search\AllowedProductsPerPage;
 use PrestaShop\PrestaShop\Core\Product\Search\Facet;
 use PrestaShop\PrestaShop\Core\Product\Search\FacetsRendererInterface;
 use PrestaShop\PrestaShop\Core\Product\Search\Pagination;
@@ -323,19 +324,24 @@ abstract class ProductListingFrontControllerCore extends ProductPresentingFrontC
             $provider = $this->getDefaultProductSearchProvider();
         }
 
-        $resultsPerPage = (int) Tools::getValue('resultsPerPage');
-        if ($resultsPerPage <= 0) {
+        $allowedProductsPerPage = $this->getAllowedProductsPerPage();
+        $requestedResultsPerPage = Tools::getValue('resultsPerPage');
+        $showAllProducts = $allowedProductsPerPage->isUnlimited()
+            && (string) AllowedProductsPerPage::NO_LIMIT === $requestedResultsPerPage;
+
+        $resultsPerPage = (int) $requestedResultsPerPage;
+        if ($showAllProducts) {
+            $resultsPerPage = PHP_INT_MAX;
+        } elseif ($resultsPerPage <= 0) {
             $resultsPerPage = (int) Configuration::get('PS_PRODUCTS_PER_PAGE');
         }
-        $maxProductsPerPage = $this->getMaxProductsPerPage();
-        if ($maxProductsPerPage > 0) {
-            $resultsPerPage = min($resultsPerPage, $maxProductsPerPage);
-        }
+        $resultsPerPage = $allowedProductsPerPage->limit($resultsPerPage);
 
         // we need to set a few parameters from back-end preferences
         $query
             ->setResultsPerPage($resultsPerPage)
-            ->setPage(max((int) Tools::getValue('page'), 1))
+            // a single page holds everything, and any other page would overflow the offset
+            ->setPage($showAllProducts ? 1 : max((int) Tools::getValue('page'), 1))
         ;
 
         // Set the sort order if provided in the URL and valid.

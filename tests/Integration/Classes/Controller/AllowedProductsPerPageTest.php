@@ -14,9 +14,9 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 use ReflectionMethod;
 
-class MaxProductsPerPageTest extends TestCase
+class AllowedProductsPerPageTest extends TestCase
 {
-    private const CONFIGURATION_KEYS = ['PS_PRODUCTS_PER_PAGE', 'PS_PRODUCTS_PER_PAGE_MAX'];
+    private const CONFIGURATION_KEYS = ['PS_PRODUCTS_PER_PAGE', 'PS_PRODUCTS_PER_PAGE_ALLOWED'];
 
     /** @var array<string, string|false> */
     private array $savedConfiguration = [];
@@ -41,28 +41,31 @@ class MaxProductsPerPageTest extends TestCase
 
     /**
      * @dataProvider provideConfiguration
+     *
+     * @param int[] $expectedValues
      */
-    public function testMaxProductsPerPage(int $productsPerPage, ?int $maxProductsPerPage, int $expectedMax): void
+    public function testAllowedProductsPerPage(int $productsPerPage, ?string $allowedList, array $expectedValues, int $expectedLimitOf500): void
     {
         Configuration::updateValue('PS_PRODUCTS_PER_PAGE', $productsPerPage);
-        if (null === $maxProductsPerPage) {
-            Configuration::deleteByName('PS_PRODUCTS_PER_PAGE_MAX');
+        if (null === $allowedList) {
+            Configuration::deleteByName('PS_PRODUCTS_PER_PAGE_ALLOWED');
         } else {
-            Configuration::updateValue('PS_PRODUCTS_PER_PAGE_MAX', $maxProductsPerPage);
+            Configuration::updateValue('PS_PRODUCTS_PER_PAGE_ALLOWED', $allowedList);
         }
 
         $controller = (new ReflectionClass(CategoryController::class))->newInstanceWithoutConstructor();
-        $method = new ReflectionMethod(CategoryController::class, 'getMaxProductsPerPage');
+        $method = new ReflectionMethod(CategoryController::class, 'getAllowedProductsPerPage');
+        $allowedProductsPerPage = $method->invoke($controller);
 
-        self::assertSame($expectedMax, $method->invoke($controller));
+        self::assertSame($expectedValues, $allowedProductsPerPage->getValues());
+        self::assertSame($expectedLimitOf500, $allowedProductsPerPage->limit(500));
     }
 
     public static function provideConfiguration(): iterable
     {
-        yield 'configured maximum' => [12, 30, 30];
-        yield 'missing configuration falls back to 96' => [12, null, 96];
-        yield 'never below products per page' => [50, 30, 50];
-        yield '0 removes the limit' => [12, 0, 0];
-        yield 'negative removes the limit' => [12, -1, 0];
+        yield 'configured list' => [12, '10,20,30', [10, 12, 20, 30], 30];
+        yield 'missing configuration falls back to the default list' => [12, null, [12, 24, 48, 96], 96];
+        yield 'products per page above the list' => [50, '10,20,30', [10, 20, 30, 50], 50];
+        yield '0 removes the limit' => [12, '12,24,0', [12, 24], 500];
     }
 }
