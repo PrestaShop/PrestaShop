@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "643e830e01578defe738ee880b9b00a9",
+    "content-hash": "406f62f2014d9ec37eb36031a915e247",
     "packages": [
         {
             "name": "api-platform/core",
@@ -5244,16 +5244,16 @@
         },
         {
             "name": "prestashop/blockwishlist",
-            "version": "v3.0.2",
+            "version": "v4.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/blockwishlist.git",
-                "reference": "25fe641134ede5703397ae9a180694db18c8383a"
+                "reference": "0379a1952970a8ddf06b1701984c5e72e4394c73"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/blockwishlist/zipball/25fe641134ede5703397ae9a180694db18c8383a",
-                "reference": "25fe641134ede5703397ae9a180694db18c8383a",
+                "url": "https://api.github.com/repos/PrestaShop/blockwishlist/zipball/0379a1952970a8ddf06b1701984c5e72e4394c73",
+                "reference": "0379a1952970a8ddf06b1701984c5e72e4394c73",
                 "shasum": ""
             },
             "require-dev": {
@@ -5283,9 +5283,10 @@
             "description": "PrestaShop module blockwishlist",
             "homepage": "https://github.com/PrestaShop/blockwishlist",
             "support": {
-                "source": "https://github.com/PrestaShop/blockwishlist/tree/v3.0.2"
+                "issues": "https://github.com/PrestaShop/blockwishlist/issues",
+                "source": "https://github.com/PrestaShop/blockwishlist/tree/v4.0.2"
             },
-            "time": "2024-10-04T14:40:01+00:00"
+            "time": "2026-12-08T12:28:58+00:00"
         },
         {
             "name": "prestashop/circuit-breaker",
