@@ -179,6 +179,29 @@ class FrontControllerTest extends TestCase
         yield 'external back' => ['https://external.example.test/order'];
     }
 
+    public function testSanitizeUrlKeepsAccentedCharactersInTheQuery(): void
+    {
+        $controller = new TestFrontController(new Context());
+
+        $url = $controller->sanitizeUrl('https://shop.example.test/en/search?s=' . rawurlencode('NIÑOS'));
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+        $this->assertSame('NIÑOS', $query['s']);
+
+        // a second pass, as when following the alternate link back, does not change it either
+        $url = $controller->sanitizeUrl($url);
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+        $this->assertSame('NIÑOS', $query['s']);
+    }
+
+    public function testSanitizeUrlStripsTagsFromTheQuery(): void
+    {
+        $controller = new TestFrontController(new Context());
+
+        $url = $controller->sanitizeUrl('https://shop.example.test/en/search?s=' . rawurlencode('<b>shoes</b>'));
+        parse_str((string) parse_url($url, PHP_URL_QUERY), $query);
+        $this->assertSame('shoes', $query['s']);
+    }
+
     private function getController(string $expectedPageName, ?array $expectedRequest, string $expectedPageLink): TestFrontController
     {
         $context = new Context();
@@ -218,5 +241,10 @@ class TestFrontController extends FrontControllerCore
     public function getLogoutRedirectUrl(array $shopDomains): string
     {
         return parent::getLogoutRedirectUrl($shopDomains);
+    }
+
+    public function sanitizeUrl(string $url): string
+    {
+        return parent::sanitizeUrl($url);
     }
 }

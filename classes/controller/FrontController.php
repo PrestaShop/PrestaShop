@@ -2410,7 +2410,7 @@ class FrontControllerCore extends Controller
                 continue;
             }
 
-            $params[Tools::safeOutput($key)] = is_array($value) ? array_walk_recursive($value, 'Tools::safeOutput') : Tools::safeOutput($value);
+            $params[strip_tags((string) $key)] = is_array($value) ? array_walk_recursive($value, 'Tools::safeOutput') : strip_tags($value);
         }
 
         // Build back the query
@@ -2423,6 +2423,10 @@ class FrontControllerCore extends Controller
     /**
      * Recursively sanitize output query
      *
+     * Tags are stripped, but characters are not converted to HTML entities: the query is rebuilt
+     * with http_build_query(), which percent-encodes them, so entities would only change the values
+     * (e.g. a search for "NIÑOS" would become "NI&Ntilde;OS" in the alternate language links).
+     *
      * @param array $query URL query
      *
      * @return array
@@ -2432,9 +2436,9 @@ class FrontControllerCore extends Controller
         $params = [];
         foreach ($query as $key => $value) {
             if (is_array($value)) {
-                $params[Tools::safeOutput($key)] = $this->sanitizeQueryOutput($value);
+                $params[strip_tags((string) $key)] = $this->sanitizeQueryOutput($value);
             } else {
-                $params[Tools::safeOutput($key)] = Tools::safeOutput($value);
+                $params[strip_tags((string) $key)] = strip_tags($value);
             }
         }
 
