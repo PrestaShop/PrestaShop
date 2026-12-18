@@ -782,3 +782,19 @@ services:
     arguments:
       - '@prestashop.core.grid.data.factory.business_entity'
       - '@translator'
+
+  prestashop.core.grid.data.factory.customer_b2b:
+    class: '%prestashop.core.grid.data.factory.doctrine_grid_data_factory%'
+    public: false
+    arguments:
+      - '@PrestaShop\PrestaShop\Core\Grid\Query\CustomerB2bQueryBuilder'
+      - '@prestashop.core.hook.dispatcher'
+      - '@prestashop.core.grid.query.doctrine_query_parser'
+      - 'customer_b2b'
+
+  PrestaShop\PrestaShop\Core\Grid\Data\Factory\CustomerB2bGridDataFactory:
+    decorates: prestashop.core.grid.data.factory.customer_b2b
+    public: false
+    arguments:
+      - '@.inner'
+      - '@translator'
