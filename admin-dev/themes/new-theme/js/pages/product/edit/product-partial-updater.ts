@@ -201,7 +201,6 @@ export default class ProductPartialUpdater {
         ProductMap.productFormSubmitButton,
         ProductMap.footer.cancelButton,
         ProductMap.footer.goToCatalogButton,
-        ProductMap.footer.previewUrlButton,
         ProductMap.footer.duplicateProductButton,
         ProductMap.footer.newProductButton,
         ProductMap.productType.headerPreviewButton,
@@ -216,7 +215,6 @@ export default class ProductPartialUpdater {
       ], false);
       this.toggleButtonsState([
         ProductMap.footer.goToCatalogButton,
-        ProductMap.footer.previewUrlButton,
         ProductMap.footer.duplicateProductButton,
         ProductMap.footer.newProductButton,
         ProductMap.productType.headerPreviewButton,
@@ -228,7 +226,6 @@ export default class ProductPartialUpdater {
       ], true);
       this.toggleButtonsState([
         ProductMap.footer.goToCatalogButton,
-        ProductMap.footer.previewUrlButton,
         ProductMap.footer.duplicateProductButton,
         ProductMap.footer.newProductButton,
         ProductMap.productType.headerPreviewButton,
