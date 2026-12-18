@@ -10,6 +10,10 @@ services:
   prestashop.adapter.legacy.configuration:
     alias: PrestaShop\PrestaShop\Adapter\Configuration
 
+  PrestaShop\PrestaShop\Adapter\OrderReturn\MerchantReturnPolicyDataProvider:
+    arguments:
+      - '@prestashop.adapter.legacy.configuration'
+
   PrestaShop\PrestaShop\Adapter\Tools: ~
 
   prestashop.adapter.tools:

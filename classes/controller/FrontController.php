@@ -1999,6 +1999,14 @@ class FrontControllerCore extends Controller
             ],
         ];
 
+        $returnPolicy = $this->get(PrestaShop\PrestaShop\Adapter\OrderReturn\MerchantReturnPolicyDataProvider::class)->getPolicy(
+            PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint::shop((int) $this->context->shop->id),
+            (int) $this->context->language->id
+        );
+        if ($returnPolicy !== null) {
+            $structuredData['organization']['hasMerchantReturnPolicy'] = $returnPolicy;
+        }
+
         // Add configured contact details to the organization
         $phone = Configuration::get('PS_SHOP_PHONE');
         if (!empty($phone)) {
