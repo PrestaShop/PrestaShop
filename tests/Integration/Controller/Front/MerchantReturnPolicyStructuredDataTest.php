@@ -14,8 +14,8 @@ use Currency;
 use Db;
 use Language;
 use Link;
-use PrestaShop\PrestaShop\Adapter\OrderReturn\MerchantReturnPolicyDataProvider;
 use PrestaShop\PrestaShop\Adapter\Presenter\Product\ProductLazyArray;
+use PrestaShop\PrestaShop\Core\OrderReturn\Configuration\OrderReturnOptionsConfiguration;
 use Product;
 use ProductController;
 use ReflectionProperty;
@@ -46,8 +46,8 @@ final class MerchantReturnPolicyStructuredDataTest extends KernelTestCase
     {
         $languageId = 1;
         if ($french) {
+            // ObjectModel::add() drops the loaded id, so this inserts a copy of language 1
             $language = new Language(1);
-            $language->id = null;
             $language->name = 'French fixture';
             $language->iso_code = 'fr';
             $language->language_code = 'fr';
@@ -59,8 +59,8 @@ final class MerchantReturnPolicyStructuredDataTest extends KernelTestCase
         }
         Configuration::updateValue('PS_ORDER_RETURN', (int) $enabled, false, null, 1);
         Configuration::updateValue('PS_ORDER_RETURN_NB_DAYS', $days, false, null, 1);
-        Configuration::updateValue(MerchantReturnPolicyDataProvider::COUNTRIES, json_encode($countries), false, null, 1);
-        Configuration::updateValue(MerchantReturnPolicyDataProvider::POLICY_URL, $urls, false, null, 1);
+        Configuration::updateValue(OrderReturnOptionsConfiguration::MERCHANT_RETURN_COUNTRIES, json_encode($countries), false, null, 1);
+        Configuration::updateValue(OrderReturnOptionsConfiguration::MERCHANT_RETURN_POLICY_URL, $urls, false, null, 1);
         Configuration::clearConfigurationCacheForTesting();
 
         $controller = $this->getMockBuilder(ProductController::class)

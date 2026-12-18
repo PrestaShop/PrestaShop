@@ -6,7 +6,7 @@
 
 namespace PrestaShopBundle\Form\Admin\Sell\CustomerService\OrderReturn;
 
-use PrestaShop\PrestaShop\Adapter\OrderReturn\MerchantReturnPolicyDataProvider;
+use PrestaShop\PrestaShop\Core\OrderReturn\Configuration\OrderReturnOptionsConfiguration;
 use PrestaShopBundle\Form\Admin\Type\MultistoreConfigurationType;
 use PrestaShopBundle\Form\Admin\Type\SwitchType;
 use PrestaShopBundle\Form\Admin\Type\TranslatableType;
@@ -79,7 +79,7 @@ class OrderReturnOptionsType extends TranslatorAwareType
                 'required' => false,
                 'type' => UrlType::class,
                 'options' => ['constraints' => [new Url(['protocols' => ['http', 'https']]), new Length(['max' => 2048])]],
-                'multistore_configuration_key' => MerchantReturnPolicyDataProvider::POLICY_URL,
+                'multistore_configuration_key' => OrderReturnOptionsConfiguration::MERCHANT_RETURN_POLICY_URL,
             ])
             ->add(self::FIELD_MERCHANT_RETURN_COUNTRIES, CountryType::class, [
                 'label' => $this->trans('Return policy countries', 'Admin.Orderscustomers.Feature'),
@@ -87,7 +87,7 @@ class OrderReturnOptionsType extends TranslatorAwareType
                 'required' => false,
                 'multiple' => true,
                 'constraints' => [new Count(['max' => 50])],
-                'multistore_configuration_key' => MerchantReturnPolicyDataProvider::COUNTRIES,
+                'multistore_configuration_key' => OrderReturnOptionsConfiguration::MERCHANT_RETURN_COUNTRIES,
             ])
         ;
     }

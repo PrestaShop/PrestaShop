@@ -8,9 +8,11 @@
 use PrestaShop\PrestaShop\Adapter\Configuration as ConfigurationAdapter;
 use PrestaShop\PrestaShop\Adapter\ContainerBuilder;
 use PrestaShop\PrestaShop\Adapter\Image\ImageRetriever;
+use PrestaShop\PrestaShop\Adapter\OrderReturn\MerchantReturnPolicyDataProvider;
 use PrestaShop\PrestaShop\Adapter\Presenter\Cart\CartPresenter;
 use PrestaShop\PrestaShop\Adapter\Presenter\Object\ObjectPresenter;
 use PrestaShop\PrestaShop\Adapter\SymfonyContainer;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Security\PasswordPolicyConfiguration;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\Filesystem\Filesystem;
@@ -1999,8 +2001,8 @@ class FrontControllerCore extends Controller
             ],
         ];
 
-        $returnPolicy = $this->get(PrestaShop\PrestaShop\Adapter\OrderReturn\MerchantReturnPolicyDataProvider::class)->getPolicy(
-            PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint::shop((int) $this->context->shop->id),
+        $returnPolicy = $this->get(MerchantReturnPolicyDataProvider::class)->getPolicy(
+            ShopConstraint::shop((int) $this->context->shop->id),
             (int) $this->context->language->id
         );
         if ($returnPolicy !== null) {

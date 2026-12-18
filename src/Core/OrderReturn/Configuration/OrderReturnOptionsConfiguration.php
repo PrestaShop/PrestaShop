@@ -6,7 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\OrderReturn\Configuration;
 
-use PrestaShop\PrestaShop\Adapter\OrderReturn\MerchantReturnPolicyDataProvider;
 use PrestaShop\PrestaShop\Core\Configuration\AbstractMultistoreConfiguration;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -15,6 +14,9 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  */
 class OrderReturnOptionsConfiguration extends AbstractMultistoreConfiguration
 {
+    public const MERCHANT_RETURN_COUNTRIES = 'PS_MERCHANT_RETURN_COUNTRIES';
+    public const MERCHANT_RETURN_POLICY_URL = 'PS_MERCHANT_RETURN_POLICY_URL';
+
     private const CONFIGURATION_FIELDS = [
         'enable_order_return',
         'order_return_period_in_days',
@@ -29,13 +31,13 @@ class OrderReturnOptionsConfiguration extends AbstractMultistoreConfiguration
     public function getConfiguration()
     {
         $shopConstraint = $this->getShopConstraint();
-        $countries = json_decode((string) $this->configuration->get(MerchantReturnPolicyDataProvider::COUNTRIES, '', $shopConstraint), true);
+        $countries = json_decode((string) $this->configuration->get(self::MERCHANT_RETURN_COUNTRIES, '', $shopConstraint), true);
 
         return [
             'enable_order_return' => (bool) $this->configuration->get('PS_ORDER_RETURN', null, $shopConstraint),
             'order_return_period_in_days' => (int) $this->configuration->get('PS_ORDER_RETURN_NB_DAYS', null, $shopConstraint),
             'order_return_prefix' => $this->configuration->get('PS_RETURN_PREFIX', null, $shopConstraint),
-            'merchant_return_policy_url' => (array) $this->configuration->get(MerchantReturnPolicyDataProvider::POLICY_URL, [], $shopConstraint),
+            'merchant_return_policy_url' => (array) $this->configuration->get(self::MERCHANT_RETURN_POLICY_URL, [], $shopConstraint),
             'merchant_return_countries' => is_array($countries) && array_is_list($countries) ? $countries : [],
         ];
     }
@@ -75,7 +77,7 @@ class OrderReturnOptionsConfiguration extends AbstractMultistoreConfiguration
         );
 
         $this->updateConfigurationValue(
-            MerchantReturnPolicyDataProvider::POLICY_URL,
+            self::MERCHANT_RETURN_POLICY_URL,
             'merchant_return_policy_url',
             $configuration,
             $shopConstraint
@@ -85,7 +87,7 @@ class OrderReturnOptionsConfiguration extends AbstractMultistoreConfiguration
             $configuration['merchant_return_countries'] = json_encode($configuration['merchant_return_countries']);
         }
         $this->updateConfigurationValue(
-            MerchantReturnPolicyDataProvider::COUNTRIES,
+            self::MERCHANT_RETURN_COUNTRIES,
             'merchant_return_countries',
             $configuration,
             $shopConstraint

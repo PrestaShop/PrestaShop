@@ -10,20 +10,18 @@ namespace PrestaShop\PrestaShop\Adapter\OrderReturn;
 
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
+use PrestaShop\PrestaShop\Core\OrderReturn\Configuration\OrderReturnOptionsConfiguration;
 use Symfony\Component\Intl\Countries;
 
 final class MerchantReturnPolicyDataProvider
 {
-    public const COUNTRIES = 'PS_MERCHANT_RETURN_COUNTRIES';
-    public const POLICY_URL = 'PS_MERCHANT_RETURN_POLICY_URL';
-
     public function __construct(private readonly Configuration $configuration)
     {
     }
 
     public function getPolicy(ShopConstraint $shopConstraint, int $languageId): ?array
     {
-        $urls = $this->configuration->get(self::POLICY_URL, [], $shopConstraint);
+        $urls = $this->configuration->get(OrderReturnOptionsConfiguration::MERCHANT_RETURN_POLICY_URL, [], $shopConstraint);
         if (!is_array($urls)) {
             return null;
         }
@@ -47,7 +45,7 @@ final class MerchantReturnPolicyDataProvider
         if (!$this->configuration->get('PS_ORDER_RETURN', false, $shopConstraint)) {
             return null;
         }
-        $countries = json_decode((string) $this->configuration->get(self::COUNTRIES, '', $shopConstraint), true);
+        $countries = json_decode((string) $this->configuration->get(OrderReturnOptionsConfiguration::MERCHANT_RETURN_COUNTRIES, '', $shopConstraint), true);
         if (!is_array($countries) || !array_is_list($countries) || !$countries || count($countries) > 50) {
             return null;
         }
