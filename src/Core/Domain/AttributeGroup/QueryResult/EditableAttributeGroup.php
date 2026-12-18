@@ -15,30 +15,23 @@ use PrestaShop\PrestaShop\Core\Domain\AttributeGroup\ValueObject\AttributeGroupI
  */
 class EditableAttributeGroup
 {
-    /**
-     * @var AttributeGroupId
-     */
-    private $attributeGroupId;
+    private AttributeGroupId $attributeGroupId;
 
     /**
      * @var string[]
      */
-    private $name;
+    private array $name;
 
     /**
      * @var int[]
      */
-    private $associatedShopIds;
+    private array $associatedShopIds;
 
-    /**
-     * @var array
-     */
-    private $publicName;
+    private array $publicName;
 
-    /**
-     * @var string
-     */
-    private $type;
+    private string $type;
+
+    private int $position;
 
     /**
      * @param int $attributeGroupId
@@ -46,19 +39,22 @@ class EditableAttributeGroup
      * @param array $publicName
      * @param string $type
      * @param int[] $associatedShopIds
+     * @param int $position
      */
     public function __construct(
         int $attributeGroupId,
         array $name,
         array $publicName,
         string $type,
-        array $associatedShopIds
+        array $associatedShopIds,
+        int $position = 0
     ) {
         $this->attributeGroupId = new AttributeGroupId($attributeGroupId);
         $this->name = $name;
         $this->associatedShopIds = $associatedShopIds;
         $this->publicName = $publicName;
         $this->type = $type;
+        $this->position = $position;
     }
 
     /**
@@ -99,5 +95,10 @@ class EditableAttributeGroup
     public function getType(): string
     {
         return $this->type;
+    }
+
+    public function getPosition(): int
+    {
+        return $this->position;
     }
 }
