@@ -175,6 +175,18 @@ class StockRepository extends StockManagementRepository
      */
     public function getData(QueryParamsCollection $queryParams)
     {
+        // Sorted on the physical quantity, every row is repaired before the query orders on it: repairing only
+        // the page afterwards would let the next page or export chunk be ordered on values this one changed
+        if (str_contains($queryParams->getSqlOrder(), '{physical_quantity}')) {
+            $this->stockManager->updatePhysicalProductQuantity(
+                $this->getContextualShopId(),
+                $this->orderStates['error'],
+                $this->orderStates['cancellation']
+            );
+
+            return parent::getData($queryParams);
+        }
+
         return $this->refreshQuantitiesOfDisplayedProducts(parent::getData($queryParams));
     }
 

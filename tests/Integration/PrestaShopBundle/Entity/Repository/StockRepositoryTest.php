@@ -12,6 +12,7 @@ use Doctrine\DBAL\Connection;
 use PrestaShopBundle\Api\QueryStockParamsCollection;
 use PrestaShopBundle\Entity\Repository\StockRepository;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Tests\Resources\DatabaseDump;
 
 class StockRepositoryTest extends KernelTestCase
 {
@@ -80,9 +81,41 @@ class StockRepositoryTest extends KernelTestCase
         );
     }
 
+    /**
+     * Sorted on the physical quantity, a page must not be ordered on values an earlier page repaired.
+     */
+    public function testPagesSortedOnThePhysicalQuantityDoNotRepeatRows(): void
+    {
+        // Unique real values, stored physical quantities in the reverse order
+        $this->connection->executeStatement(
+            'UPDATE ' . $this->dbPrefix . 'stock_available
+             SET reserved_quantity = 0, quantity = id_stock_available, physical_quantity = 1000000 - id_stock_available'
+        );
+
+        $seen = [];
+        for ($pageIndex = 1; $pageIndex <= 200; ++$pageIndex) {
+            $rows = $this->repository->getData(
+                (new QueryStockParamsCollection())->fromArray([
+                    'page_size' => 5,
+                    'page_index' => $pageIndex,
+                    'order' => 'physical_quantity',
+                ])
+            );
+            foreach ($rows as $row) {
+                $seen[] = $row['product_id'] . '-' . $row['combination_id'];
+            }
+            if (count($rows) < 5) {
+                break;
+            }
+        }
+
+        $this->assertGreaterThan(5, count($seen), 'The fixture needs more than one page.');
+        $this->assertSame(array_unique($seen), $seen);
+    }
+
     protected function tearDown(): void
     {
-        $this->setReservedQuantityEverywhere(0);
+        DatabaseDump::restoreTables(['stock_available']);
         parent::tearDown();
     }
 
