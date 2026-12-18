@@ -16,6 +16,7 @@ use Symfony\Component\Form\Extension\HttpFoundation\HttpFoundationExtension;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Translation\IdentityTranslator;
 use Symfony\Component\Validator\Validation;
 
@@ -39,8 +40,10 @@ final class GeneralSettingsTest extends TypeTestCase
         $settings->buildForm($this->builder, []);
         $logo = $this->builder->get('logo')->getForm();
 
-        // Submit the file through Symfony's upload handler and validator.
-        $logo->submit(new UploadedFile(_PS_ROOT_DIR_ . '/tests/Resources/dummyFile/' . $fixture, $filename, null, $error, true));
+        // Submit the logo as a file in the POST request.
+        $file = new UploadedFile(_PS_ROOT_DIR_ . '/tests/Resources/dummyFile/' . $fixture, $filename, null, $error, true);
+        $logo->handleRequest(Request::create('/', 'POST', files: ['logo' => $file]));
+        self::assertTrue($logo->isSubmitted());
         self::assertSame($valid, $logo->isValid());
     }
 
