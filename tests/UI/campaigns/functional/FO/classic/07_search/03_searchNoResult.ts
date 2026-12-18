@@ -19,7 +19,7 @@ const baseContext: string = 'functional_FO_classic_search_searchNoResult';
   Search a string lower than 3 characters
   Search an empty string
 */
-describe('FO - Search Page : Search product', async () => {
+describe('FO - Search Page : Search no result', async () => {
   let browserContext: BrowserContext;
   let page: Page;
 
