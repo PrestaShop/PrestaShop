@@ -63,6 +63,7 @@ class LegacyLinkLinterCommand extends Command
         'admin_customer_groups_edit',
         'admin_customer_groups_view',
         'admin_customer_threads_filter',
+        'admin_customers_login_as_customer',
         'admin_discounts_reset_grid',
         'admin_discounts_search_gift_products',
         'admin_email_body_translation_index',

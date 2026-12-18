@@ -50,6 +50,15 @@ admin_customers_view:
   options:
     expose: true
 
+admin_customers_login_as_customer:
+  path: /{customerId}/login-as-customer
+  methods: [ GET ]
+  defaults:
+    _controller: PrestaShopBundle\Controller\Admin\Sell\Customer\CustomerController::loginAsCustomerAction
+    _legacy_controller: AdminCustomers
+  requirements:
+    customerId: '[1-9]\d*'
+
 admin_customers_set_private_note:
   path: /{customerId}/set-private-note
   methods: [ POST ]
