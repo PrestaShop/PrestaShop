@@ -4,6 +4,7 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+use PrestaShop\PrestaShop\Adapter\Mail\UnencryptedEsmtpTransport;
 use Symfony\Component\Mailer\Exception\ExceptionInterface;
 use Symfony\Component\Mailer\Mailer;
 use Symfony\Component\Mailer\Transport\SendmailTransport;
@@ -367,11 +368,10 @@ class MailCore extends ObjectModel
                 }
 
                 // Initialize the transport
-                $transport = (new EsmtpTransport(
-                    $configuration['PS_MAIL_SERVER'],
-                    $configuration['PS_MAIL_SMTP_PORT'],
-                    $esmtpTransportParameter
-                ))
+                $transport = ($useImplicitTls
+                    ? new EsmtpTransport($configuration['PS_MAIL_SERVER'], $configuration['PS_MAIL_SMTP_PORT'], $esmtpTransportParameter)
+                    : new UnencryptedEsmtpTransport($configuration['PS_MAIL_SERVER'], $configuration['PS_MAIL_SMTP_PORT'])
+                )
                     ->setUsername($configuration['PS_MAIL_USER'])
                     ->setPassword($configuration['PS_MAIL_PASSWD'])
                 ;
@@ -793,11 +793,10 @@ class MailCore extends ObjectModel
             if ($smtpChecked) {
                 $useImplicitTls = self::useImplicitTls($smtpEncryption);
                 $esmtpTransportParameter = $useImplicitTls ? null : false;
-                $transport = (new EsmtpTransport(
-                    $smtpServer,
-                    $smtpPort,
-                    $esmtpTransportParameter
-                ))
+                $transport = ($useImplicitTls
+                    ? new EsmtpTransport($smtpServer, $smtpPort, $esmtpTransportParameter)
+                    : new UnencryptedEsmtpTransport($smtpServer, $smtpPort)
+                )
                     ->setUsername($smtpLogin)
                     ->setPassword($smtpPassword)
                 ;
