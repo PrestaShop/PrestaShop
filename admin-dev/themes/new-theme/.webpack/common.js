@@ -108,6 +108,7 @@ module.exports = {
     customer_address_form: './js/pages/address/form',
     customer_b2b_form: './js/pages/customer-b2b/form',
     customer_form: './js/pages/customer/form',
+    customer_group_form: './js/pages/customer-groups/form',
     customer_groups: './js/pages/customer-groups',
     customer_outstanding: './js/pages/outstanding',
     customer_preferences: './js/pages/customer-preferences',

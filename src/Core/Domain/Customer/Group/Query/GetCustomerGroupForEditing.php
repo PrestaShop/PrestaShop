@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query;
 
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 
 class GetCustomerGroupForEditing
 {
@@ -16,8 +17,13 @@ class GetCustomerGroupForEditing
      */
     private $customerGroupId;
 
-    public function __construct(int $customerGroupId)
-    {
+    /**
+     * @param ShopConstraint $shopConstraint scope of the authorized modules
+     */
+    public function __construct(
+        int $customerGroupId,
+        private readonly ShopConstraint $shopConstraint,
+    ) {
         $this->customerGroupId = new GroupId($customerGroupId);
     }
 
@@ -27,5 +33,10 @@ class GetCustomerGroupForEditing
     public function getCustomerGroupId(): GroupId
     {
         return $this->customerGroupId;
+    }
+
+    public function getShopConstraint(): ShopConstraint
+    {
+        return $this->shopConstraint;
     }
 }
