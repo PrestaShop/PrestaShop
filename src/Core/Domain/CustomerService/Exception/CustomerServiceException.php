@@ -32,4 +32,9 @@ class CustomerServiceException extends DomainException
      * Code is used when a forward target (employee or email) is missing or ambiguous
      */
     public const INVALID_FORWARD_TARGET = 40;
+
+    /**
+     * Code is used when the file to send with a reply cannot be read
+     */
+    public const INVALID_REPLY_ATTACHMENT = 50;
 }
