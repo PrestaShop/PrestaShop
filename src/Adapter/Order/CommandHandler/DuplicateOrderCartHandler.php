@@ -11,11 +11,11 @@ use Currency;
 use Customer;
 use PrestaShop\PrestaShop\Adapter\ContextStateManager;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
+use PrestaShop\PrestaShop\Core\Domain\Cart\Exception\CartNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Cart\ValueObject\CartId;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\DuplicateOrderCartCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\CommandHandler\DuplicateOrderCartHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\DuplicateOrderCartException;
-use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderNotFoundException;
 use Shop;
 
 /**
@@ -39,13 +39,15 @@ final class DuplicateOrderCartHandler implements DuplicateOrderCartHandlerInterf
 
     /**
      * {@inheritdoc}
+     *
+     * @throws CartNotFoundException when no cart is associated with the order
      */
     public function handle(DuplicateOrderCartCommand $command)
     {
         // IMPORTANT: context customer must be set in order to correctly fill the address
         $cart = Cart::getCartByOrderId($command->getOrderId()->getValue());
         if (!$cart instanceof Cart) {
-            throw new OrderNotFoundException($command->getOrderId(), sprintf('Order "%s" was not found.', $command->getOrderId()->getValue()));
+            throw new CartNotFoundException(sprintf('No cart associated with order "%d" could be found.', $command->getOrderId()->getValue()));
         }
         $this->contextStateManager
             ->setCart($cart)

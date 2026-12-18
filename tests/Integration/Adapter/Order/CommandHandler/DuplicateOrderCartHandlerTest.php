@@ -8,8 +8,8 @@ declare(strict_types=1);
 namespace Tests\Integration\Adapter\Order\CommandHandler;
 
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
+use PrestaShop\PrestaShop\Core\Domain\Cart\Exception\CartNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\DuplicateOrderCartCommand;
-use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderNotFoundException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 class DuplicateOrderCartHandlerTest extends KernelTestCase
@@ -26,15 +26,16 @@ class DuplicateOrderCartHandlerTest extends KernelTestCase
     }
 
     /**
-     * Regression: Cart::getCartByOrderId() returns false for an unknown order id.
-     * The handler must translate that into an OrderNotFoundException instead of
+     * Regression: Cart::getCartByOrderId() returns false when no cart is linked to the order.
+     * The handler must translate that into a CartNotFoundException instead of
      * letting a TypeError bubble up from ContextStateManager::setCart(?Cart).
      */
-    public function testUnknownOrderIdThrowsOrderNotFoundException(): void
+    public function testOrderWithoutCartThrowsCartNotFoundException(): void
     {
         $unknownOrderId = PHP_INT_MAX;
 
-        $this->expectException(OrderNotFoundException::class);
+        $this->expectException(CartNotFoundException::class);
+        $this->expectExceptionMessage(sprintf('No cart associated with order "%d" could be found.', $unknownOrderId));
 
         $this->commandBus->handle(new DuplicateOrderCartCommand($unknownOrderId));
     }
