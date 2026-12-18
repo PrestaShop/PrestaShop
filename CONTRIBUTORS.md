@@ -6,6 +6,7 @@ GitHub contributors:
 - 1RV34
 - 202 ecommerce
 - 23b
+- 30knees
 - Abdelaziz JRIBI
 - Abdullah
 - Abramo Franchetti
@@ -92,6 +93,7 @@ GitHub contributors:
 - Arnaud Schaeffer
 - Arnaud Scoté
 - Arnaud104
+- Arshid
 - Arťom Evsin
 - Ashish Sharawat
 - Ashley Butcher
@@ -119,6 +121,7 @@ GitHub contributors:
 - bellini13
 - Ben Wallis
 - Benjamin
+- Benjamin Bendaoui
 - Benjamin Dussouillez
 - Benjamin PONGY
 - Benoît Gross
@@ -275,6 +278,7 @@ GitHub contributors:
 - Dvir-Julius
 - Dylan Denizon
 - Dylan Paris
+- Dylan Pulver
 - e-gaulue
 - ecommerce-manager
 - edamart
@@ -304,6 +308,7 @@ GitHub contributors:
 - Fabio Chelly
 - Fabio Vannini
 - Fabrice Pantanella
+- Faly Dev
 - Fatima Mazhit
 - fatm
 - Fatma BOUCHEKOI
@@ -516,6 +521,7 @@ GitHub contributors:
 - Kevin Granger
 - KeydownR
 - Khouloud Belguith
+- Khushi
 - Kijam Lopez
 - kiropowered
 - Kjeld Borch Egevang
@@ -554,6 +560,7 @@ GitHub contributors:
 - Lucas Dindault
 - Lucas Rolff
 - LucasC
+- lucasell95
 - Ludovic Cardinale
 - Ludovic CHEVRAUX
 - Luis David de la Fuente
@@ -567,6 +574,7 @@ GitHub contributors:
 - Léo Cunéaz
 - M-Mommsen
 - M03G
+- Maciek
 - MacRoy
 - Madef
 - Madman
@@ -612,6 +620,7 @@ GitHub contributors:
 - Mateus Shirlaw
 - Mateusz Furga
 - Mateusz Gieleciński
+- Mateusz Narowski
 - Mateusz Nastalski
 - Mathias Reker
 - Mathieu Ferment
@@ -637,6 +646,7 @@ GitHub contributors:
 - Maxime - Vaisonet
 - Maxime Aknin
 - Maxime Biloé
+- Maxime Bénard
 - Maxime Flasquin
 - Maxime Morel-Bailly
 - Maxime Poulain
@@ -668,6 +678,7 @@ GitHub contributors:
 - Michell Hoduń
 - Mickael ANDRIEU
 - Mickael Desgranges
+- Mickael Saidi
 - Mickaël Andrieu
 - Mickaël Fernandez
 - Miguel Paolino
@@ -699,6 +710,7 @@ GitHub contributors:
 - neemzy
 - neoteknic
 - Nesrine Abdmouleh
+- Nexory
 - nezenmoins
 - Nicklas Holmen
 - Nicko
@@ -738,6 +750,7 @@ GitHub contributors:
 - panesarsandeep
 - Paolo Cunti @codencode
 - Pascal Cescon
+- Pascal Devif - DP Conseil
 - Patanock
 - Patrick Mettraux
 - Patrick Peters
@@ -768,6 +781,7 @@ GitHub contributors:
 - Pierre Joube
 - Pierre Jouglet
 - Pierre Rambaud
+- pierre-kiwik
 - Pierre-Yves Christmann
 - Pierrick
 - pilothuy
@@ -833,6 +847,7 @@ GitHub contributors:
 - Rhys
 - Ricardo Gonzalez Garza
 - Ricardo Maltez
+- riccardonovelli
 - Richard LT
 - Ricki Hirner
 - Rimas Kudelis
@@ -886,6 +901,7 @@ GitHub contributors:
 - Sas-adilis
 - Sauli Maijala
 - Savio (Doyensec)
+- Sayed Nabhan
 - sbordun
 - Seb
 - Seb33300
