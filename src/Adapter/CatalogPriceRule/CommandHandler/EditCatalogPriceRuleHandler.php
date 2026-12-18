@@ -14,7 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\CommandHandler\EditCatalo
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CannotUpdateCatalogPriceRuleException;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CatalogPriceRuleConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CatalogPriceRuleException;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShop\PrestaShop\Core\Util\DateTime\DateTime as UtilsDateTime;
 use PrestaShopException;
 use SpecificPriceRule;
@@ -35,7 +34,7 @@ final class EditCatalogPriceRuleHandler extends AbstractCatalogPriceRuleHandler 
 
             // Validate the catalog price rule fields and report the first error.
             if (true !== ($error = $specificPriceRule->validateFields(false, true))) {
-                throw new CatalogPriceRuleException('Specific price rule contains invalid field values', 0, new TranslatedException((string) $error));
+                throw (new CatalogPriceRuleException('Specific price rule contains invalid field values'))->setTranslatedError((string) $error);
             }
 
             if (false === $specificPriceRule->update()) {

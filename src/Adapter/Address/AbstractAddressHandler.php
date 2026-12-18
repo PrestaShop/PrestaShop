@@ -11,7 +11,6 @@ use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\InvalidAddressFieldException;
 use PrestaShop\PrestaShop\Core\Domain\Address\ValueObject\AddressId;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 
 /**
@@ -71,7 +70,7 @@ abstract class AbstractAddressHandler
         // Validate the address fields and report the first error.
         if (true !== ($validateResult = $address->validateFields(false, true))
             || true !== ($validateResult = $address->validateFieldsLang(false, true))) {
-            throw new InvalidAddressFieldException(sprintf('Address fields contain invalid values: %s', $validateResult), 0, new TranslatedException((string) $validateResult));
+            throw (new InvalidAddressFieldException(sprintf('Address fields contain invalid values: %s', $validateResult)))->setTranslatedError((string) $validateResult);
         }
     }
 }

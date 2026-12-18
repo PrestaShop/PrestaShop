@@ -15,7 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\State\Exception\CannotAddStateException;
 use PrestaShop\PrestaShop\Core\Domain\State\Exception\StateConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\State\Exception\StateException;
 use PrestaShop\PrestaShop\Core\Domain\State\ValueObject\StateId;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 use State;
 
@@ -45,7 +44,7 @@ class AddStateHandler implements AddStateHandlerInterface
 
             // Validate the state fields and report the first error.
             if (true !== ($error = $state->validateFields(false, true))) {
-                throw new StateException('State contains invalid field values', 0, new TranslatedException((string) $error));
+                throw (new StateException('State contains invalid field values'))->setTranslatedError((string) $error);
             }
 
             if (false === $state->add()) {

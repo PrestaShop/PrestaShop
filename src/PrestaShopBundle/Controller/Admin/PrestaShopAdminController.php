@@ -21,7 +21,7 @@ use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\EnvironmentInterface;
 use PrestaShop\PrestaShop\Core\Exception\MultiShopAccessDeniedException;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
+use PrestaShop\PrestaShop\Core\Exception\TranslatedErrorInterface;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface;
 use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\GridDefinitionFactoryInterface;
 use PrestaShop\PrestaShop\Core\Grid\GridInterface;
@@ -199,9 +199,9 @@ class PrestaShopAdminController extends AbstractController
         }
 
         // Append translated details to the operation message or display them on their own.
-        $previous = $e->getPrevious();
-        if ($previous instanceof TranslatedException && '' !== $previous->getMessage()) {
-            return null === $message ? $previous->getMessage() : $message . ' ' . $previous->getMessage();
+        $translatedError = $e instanceof TranslatedErrorInterface ? $e->getTranslatedError() : null;
+        if (null !== $translatedError && '' !== $translatedError) {
+            return null === $message ? $translatedError : $message . ' ' . $translatedError;
         }
 
         // Use the mapped message for exceptions without translated details.

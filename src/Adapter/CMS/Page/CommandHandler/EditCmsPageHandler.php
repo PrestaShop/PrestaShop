@@ -14,7 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CannotEditCmsPageExcepti
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CmsPageException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CmsPageNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Exception\CmsPageCategoryException;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 
 /**
@@ -37,7 +36,7 @@ final class EditCmsPageHandler extends AbstractCmsPageHandler implements EditCms
             // Validate the CMS page fields and report the first error.
             if (true !== ($error = $cms->validateFields(false, true))
                 || true !== ($error = $cms->validateFieldsLang(false, true))) {
-                throw new CmsPageException('Cms page contains invalid field values', 0, new TranslatedException((string) $error));
+                throw (new CmsPageException('Cms page contains invalid field values'))->setTranslatedError((string) $error);
             }
             if (false === $cms->update()) {
                 throw new CannotEditCmsPageException(sprintf('Failed to update cms page with id %s', $command->getCmsPageId()->getValue()));

@@ -12,7 +12,6 @@ use PrestaShop\PrestaShop\Core\Domain\Profile\CommandHandler\EditProfileHandlerI
 use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\ValueObject\ProfileId;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopDatabaseException;
 use PrestaShopException;
 use Profile;
@@ -33,7 +32,7 @@ final class EditProfileHandler implements EditProfileHandlerInterface
 
         // Validate the localized profile names.
         if (true !== ($error = $profile->validateFieldsLang(false, true))) {
-            throw new ProfileException('Cannot edit Profile because it contains invalid data', 0, new TranslatedException((string) $error));
+            throw (new ProfileException('Cannot edit Profile because it contains invalid data'))->setTranslatedError((string) $error);
         }
 
         if (false === $profile->update()) {

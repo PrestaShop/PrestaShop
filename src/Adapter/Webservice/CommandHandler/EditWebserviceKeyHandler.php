@@ -13,7 +13,6 @@ use PrestaShop\PrestaShop\Core\Domain\Webservice\Exception\WebserviceConstraintE
 use PrestaShop\PrestaShop\Core\Domain\Webservice\Exception\WebserviceException;
 use PrestaShop\PrestaShop\Core\Domain\Webservice\Exception\WebserviceKeyNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Webservice\ValueObject\WebserviceKeyId;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use WebserviceKey;
 
 /**
@@ -72,7 +71,7 @@ final class EditWebserviceKeyHandler extends AbstractWebserviceKeyHandler implem
 
         // Validate the webservice key fields and report the first error.
         if (true !== ($error = $webserviceKey->validateFields(false, true))) {
-            throw new WebserviceConstraintException('One or more fields are invalid in WebserviceKey', 0, new TranslatedException((string) $error));
+            throw (new WebserviceConstraintException('One or more fields are invalid in WebserviceKey'))->setTranslatedError((string) $error);
         }
 
         if (false === $webserviceKey->update()) {

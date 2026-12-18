@@ -12,7 +12,6 @@ use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Command\EditManufacturerCommand;
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\CommandHandler\EditManufacturerHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Exception\ManufacturerException;
-use PrestaShop\PrestaShop\Core\Exception\TranslatedException;
 use PrestaShopException;
 
 /**
@@ -35,7 +34,7 @@ final class EditManufacturerHandler extends AbstractManufacturerHandler implemen
         try {
             // Validate the manufacturer fields and report the first error.
             if (true !== ($error = $manufacturer->validateFields(false, true))) {
-                throw new ManufacturerException('Manufacturer contains invalid field values', 0, new TranslatedException((string) $error));
+                throw (new ManufacturerException('Manufacturer contains invalid field values'))->setTranslatedError((string) $error);
             }
 
             if (!$manufacturer->update()) {
