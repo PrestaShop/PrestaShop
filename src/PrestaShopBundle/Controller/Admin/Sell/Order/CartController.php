@@ -430,7 +430,7 @@ class CartController extends PrestaShopAdminController
         }
     }
 
-    #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
+    #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function updateOrderMessageAction(
         Request $request,
         int $cartId,

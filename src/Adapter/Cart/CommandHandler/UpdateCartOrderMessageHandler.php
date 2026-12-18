@@ -46,8 +46,8 @@ final class UpdateCartOrderMessageHandler extends AbstractCartHandler implements
         $message = $this->findCartMessage($cart);
 
         if ('' === $orderMessage) {
-            if (null !== $message) {
-                $message->delete();
+            if (null !== $message && !$message->delete()) {
+                throw new CartException('Failed to delete the cart order message');
             }
 
             return;
