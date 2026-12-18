@@ -50,6 +50,16 @@ Feature: Order from Back Office (BO)
       | status              | Awaiting bank wire payment  |
     Then order "bo_order2" must have a customer message created by employee "test@prestashop.com"
 
+  # The Admin API builds the command from the request body, without employeeId and orderMessage:
+  # both must fall back to their defaults (no employee, no message).
+  Scenario: An order created without employee and order message uses the default values
+    When I create an empty cart "dummy_cart3" for customer "testCustomer"
+    And I select "US" address as delivery and invoice address for customer "testCustomer" in cart "dummy_cart3"
+    And I add 2 products "Mug The best is yet to come" to the cart "dummy_cart3"
+    And I add order "bo_order3" from cart "dummy_cart3" with "dummy_payment" payment method and "Awaiting bank wire payment" order status without employee and order message
+    Then order "bo_order3" has status "Awaiting bank wire payment"
+    And order "bo_order3" must have no customer message
+
   Scenario: Check customer message is saved when creating an order
     When I create an empty cart "dummy_cart2" for customer "testCustomer"
     And I select "US" address as delivery and invoice address for customer "testCustomer" in cart "dummy_cart2"
