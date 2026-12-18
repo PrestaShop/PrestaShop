@@ -912,7 +912,12 @@ class CartCore extends ObjectModel
                     $product['is_gift'] = false;
                 }
 
-                $props = Product::getProductProperties((int) $this->id_lang, $product);
+                // A shared cart can hold products added in another shop of the group:
+                // describe them in that shop, as applyProductCalculations() prices them.
+                if ($cart_shop_context->shop->id != $product['id_shop']) {
+                    $cart_shop_context->shop = new Shop((int) $product['id_shop']);
+                }
+                $props = Product::getProductProperties((int) $this->id_lang, $product, $cart_shop_context);
                 $product['reduction'] = $props['reduction'];
                 $product['reduction_without_tax'] = $props['reduction_without_tax'];
                 $product['price_without_reduction'] = $props['price_without_reduction'];
