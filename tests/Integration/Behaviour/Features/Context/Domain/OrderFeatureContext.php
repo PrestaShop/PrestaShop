@@ -1242,6 +1242,50 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * Checks the tax amounts stored in order_detail_tax for a product of the order
+     *
+     * @Then product :productName in order :orderReference should have following order detail taxes:
+     *
+     * @param string $productName
+     * @param string $orderReference
+     * @param TableNode $table
+     */
+    public function checkProductOrderDetailTaxes(string $productName, string $orderReference, TableNode $table): void
+    {
+        $productOrderDetail = $this->getOrderDetailFromOrder($productName, $orderReference);
+        $order = new Order(SharedStorage::getStorage()->get($orderReference));
+        $orderDetailTaxes = array_values(array_filter(
+            $order->getOrderDetailTaxes(),
+            static function (array $orderDetailTax) use ($productOrderDetail): bool {
+                return (int) $orderDetailTax['id_order_detail'] === (int) $productOrderDetail['id_order_detail'];
+            }
+        ));
+        $expectedTaxes = $table->getColumnsHash();
+
+        Assert::assertCount(
+            count($expectedTaxes),
+            $orderDetailTaxes,
+            sprintf('Invalid number of order detail taxes for product %s', $productName)
+        );
+
+        foreach ($expectedTaxes as $taxIndex => $expectedTax) {
+            foreach ($expectedTax as $taxField => $expectedValue) {
+                $this->assertEqualsWithEpsilon(
+                    (float) $expectedValue,
+                    (float) $orderDetailTaxes[$taxIndex][$taxField],
+                    sprintf(
+                        'Invalid order detail tax field %s for product %s, expected %s instead of %s',
+                        $taxField,
+                        $productName,
+                        $expectedValue,
+                        $orderDetailTaxes[$taxIndex][$taxField]
+                    )
+                );
+            }
+        }
+    }
+
+    /**
      * @Then the product :productName in the :invoicePosition invoice from the order :orderReference should have the following details:
      *
      * @param string $orderReference
