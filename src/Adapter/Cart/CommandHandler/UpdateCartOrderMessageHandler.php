@@ -11,6 +11,7 @@ namespace PrestaShop\PrestaShop\Adapter\Cart\CommandHandler;
 use Cart;
 use Message;
 use PrestaShop\PrestaShop\Adapter\Cart\AbstractCartHandler;
+use PrestaShop\PrestaShop\Adapter\Order\OrderCreationLock;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Cart\Command\UpdateCartOrderMessageCommand;
 use PrestaShop\PrestaShop\Core\Domain\Cart\CommandHandler\UpdateCartOrderMessageHandlerInterface;
@@ -24,10 +25,31 @@ use Validate;
 #[AsCommandHandler]
 final class UpdateCartOrderMessageHandler extends AbstractCartHandler implements UpdateCartOrderMessageHandlerInterface
 {
+    public function __construct(
+        private readonly OrderCreationLock $orderCreationLock,
+    ) {
+    }
+
     /**
      * {@inheritdoc}
      */
     public function handle(UpdateCartOrderMessageCommand $command): void
+    {
+        $cartId = $command->getCartId()->getValue();
+
+        // validateOrder() attaches this message to the order under the same lock, so an order cannot appear mid-write
+        if (!$this->orderCreationLock->acquire($cartId)) {
+            throw new CartException(sprintf('An order is being created from cart with id "%d".', $cartId));
+        }
+
+        try {
+            $this->storeOrderMessage($command);
+        } finally {
+            $this->orderCreationLock->release($cartId);
+        }
+    }
+
+    private function storeOrderMessage(UpdateCartOrderMessageCommand $command): void
     {
         $cart = $this->getCart($command->getCartId());
 

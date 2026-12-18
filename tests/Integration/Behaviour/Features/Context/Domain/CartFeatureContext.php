@@ -1062,6 +1062,17 @@ class CartFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @Then the order message stored on the cart :cartReference should be :orderMessage
+     */
+    public function assertOrderMessageStoredOnCart(string $cartReference, string $orderMessage): void
+    {
+        Assert::assertSame(
+            $orderMessage,
+            $this->getCartForOrderCreationByReference($cartReference)->getSummary()->getOrderMessage()
+        );
+    }
+
+    /**
      * @Then I should get an error that the cart already has an order
      */
     public function assertLastErrorIsCartAlreadyOrdered(): void
