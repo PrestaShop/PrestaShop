@@ -199,6 +199,10 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
                 $updateModifications
             );
 
+            // The order_detail_tax rows were computed by OrderDetail::createList with the catalog price,
+            // they must be updated with the price that was actually set on the order details
+            $this->orderDetailUpdater->updateOrderDetailTaxTableOnly($order);
+
             if (
                 $this->featureFlagStateCheckerInterface->isEnabled(FeatureFlagSettings::FEATURE_FLAG_IMPROVED_SHIPMENT)
                 && $command->isVirtual() !== null && $command->isVirtual() === false

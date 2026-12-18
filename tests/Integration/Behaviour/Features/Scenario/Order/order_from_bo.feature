@@ -259,6 +259,30 @@ Feature: Order from Back Office (BO)
       | total_shipping_tax_excl  | 7.0   |
       | total_shipping_tax_incl  | 7.42  |
 
+  Scenario: Add product with a custom price to an existing invoice computes the product taxes on that price
+    Given I update order "bo_order1" status to "Payment accepted"
+    And order "bo_order1" should have 1 invoice
+    And order with reference "bo_order1" does not contain product "Mug Today is a good day"
+    When I add products to order "bo_order1" to the last invoice and the following products details:
+      | name          | Mug Today is a good day |
+      | amount        | 2                       |
+      | price         | 16                      |
+    Then product "Mug Today is a good day" in order "bo_order1" has following details:
+      | product_quantity     | 2     |
+      | unit_price_tax_excl  | 16.00 |
+      | unit_price_tax_incl  | 16.96 |
+      | total_price_tax_excl | 32.00 |
+      | total_price_tax_incl | 33.92 |
+    And order "bo_order1" should have following details:
+      | total_products    | 55.80 |
+      | total_products_wt | 59.15 |
+    And product "Mug Today is a good day" in order "bo_order1" should have following order detail taxes:
+      | unit_amount | total_amount |
+      | 0.96        | 1.92         |
+    And the first invoice from order "bo_order1" should have following product tax details:
+      | total_price_tax_excl | rate | total_amount |
+      | 55.80                | 6.00 | 3.35         |
+
   Scenario: Add product with negative quantity is forbidden
     Given order with reference "bo_order1" does not contain product "Mug Today is a good day"
     When I add products to order "bo_order1" with new invoice and the following products details:
