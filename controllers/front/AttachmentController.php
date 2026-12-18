@@ -29,8 +29,14 @@ class AttachmentControllerCore extends FrontController
 
         $disposition = HeaderUtils::makeDisposition(
             HeaderUtils::DISPOSITION_ATTACHMENT,
-            $attachment->file_name,
-            (new UnicodeString($attachment->file_name))->ascii(),
+            // UTF-8 name: path separators aren't allowed
+            str_replace(['/', '\\'], '_', $attachment->file_name),
+            // Fallback ASCII: '%' and path separators aren't allowed
+            str_replace(
+                ['/', '\\', '%'],
+                '_',
+                (new UnicodeString($attachment->file_name))->ascii(),
+            ),
         );
 
         header('Content-Transfer-Encoding: binary');
