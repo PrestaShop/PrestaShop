@@ -55,6 +55,14 @@ final class GetCartTotalForViewingHandler implements GetCartTotalForViewingHandl
 
         $withTax = PS_TAX_EXC != $taxCalculationMethod;
 
+        // The main grid displays products only; do not obtain carrier quotes for it.
+        if ($query->isProductsOnly()) {
+            return new CartTotalForViewing(
+                null,
+                (float) $cart->getOrderTotal($withTax, Cart::ONLY_PRODUCTS)
+            );
+        }
+
         return new CartTotalForViewing(
             (float) $cart->getOrderTotal($withTax),
             (float) $cart->getOrderTotal($withTax, Cart::ONLY_PRODUCTS)
