@@ -223,7 +223,7 @@ class StockRepository extends StockManagementRepository
     }
 
     /**
-     * Copies the two columns the repair pass writes into the rows, which were fetched before it ran.
+     * Reads the quantities back into the rows, which were fetched before the repair pass ran, all from one read.
      *
      * @param array $rows
      * @param int[] $productIds
@@ -240,7 +240,7 @@ class StockRepository extends StockManagementRepository
         $stockGroupId = $shopGroup->share_stock ? (int) $shopGroup->id : 0;
 
         $refreshed = $this->connection->executeQuery(
-            'SELECT id_product, id_product_attribute, physical_quantity, reserved_quantity
+            'SELECT id_product, id_product_attribute, quantity, physical_quantity, reserved_quantity
              FROM ' . $this->tablePrefix . 'stock_available
              WHERE id_shop = :stockShopId AND id_shop_group = :stockGroupId AND id_product IN (:productIds)',
             [
@@ -260,8 +260,13 @@ class StockRepository extends StockManagementRepository
             $quantities = $quantitiesByProduct[(int) $row['product_id']][(int) $row['combination_id']] ?? null;
 
             if (null !== $quantities) {
+                $row['product_available_quantity'] = (int) $quantities['quantity'];
                 $row['product_physical_quantity'] = (int) $quantities['physical_quantity'];
                 $row['product_reserved_quantity'] = (int) $quantities['reserved_quantity'];
+                // Same rule as the query: no alert without a threshold
+                if (is_numeric($row['product_low_stock_threshold'])) {
+                    $row['product_low_stock_alert'] = (int) ($row['product_available_quantity'] <= (int) $row['product_low_stock_threshold']);
+                }
             }
         }
         unset($row);

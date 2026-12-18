@@ -9,8 +9,10 @@ declare(strict_types=1);
 namespace Tests\Integration\PrestaShopBundle\Entity\Repository;
 
 use Doctrine\DBAL\Connection;
+use PrestaShop\PrestaShop\Adapter\StockManager;
 use PrestaShopBundle\Api\QueryStockParamsCollection;
 use PrestaShopBundle\Entity\Repository\StockRepository;
+use ReflectionProperty;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Tests\Resources\DatabaseDump;
 
@@ -111,6 +113,49 @@ class StockRepositoryTest extends KernelTestCase
 
         $this->assertGreaterThan(5, count($seen), 'The fixture needs more than one page.');
         $this->assertSame(array_unique($seen), $seen);
+    }
+
+    /**
+     * A stock edit completing while the page is repaired must not leave the row with quantities of two moments.
+     */
+    public function testTheReturnedRowsCarryTheAvailableQuantityOfTheRepairedStock(): void
+    {
+        $connection = $this->connection;
+        $stockTable = $this->dbPrefix . 'stock_available';
+        // Stands for another request adding 5 units right after the repair pass of the product
+        $stockManager = new class($connection, $stockTable) extends StockManager {
+            public function __construct(private Connection $connection, private string $stockTable)
+            {
+            }
+
+            public function updatePhysicalProductQuantity($shopId, $errorState, $cancellationState, $idProduct = null, $idOrder = null)
+            {
+                $updated = parent::updatePhysicalProductQuantity($shopId, $errorState, $cancellationState, $idProduct, $idOrder);
+                $this->connection->executeStatement(
+                    'UPDATE ' . $this->stockTable . ' SET quantity = quantity + 5, physical_quantity = physical_quantity + 5
+                     WHERE id_product = :productId',
+                    ['productId' => (int) $idProduct]
+                );
+
+                return $updated;
+            }
+        };
+        (new ReflectionProperty(StockRepository::class, 'stockManager'))->setValue($this->repository, $stockManager);
+
+        $rows = $this->repository->getData(
+            (new QueryStockParamsCollection())->fromArray(['page_size' => 1, 'page_index' => 1])
+        );
+
+        $stored = $this->connection->executeQuery(
+            'SELECT quantity, physical_quantity, reserved_quantity FROM ' . $stockTable . '
+             WHERE id_product = :productId AND id_product_attribute = :combinationId',
+            ['productId' => (int) $rows[0]['product_id'], 'combinationId' => (int) $rows[0]['combination_id']]
+        )->fetchAssociative();
+
+        $this->assertSame(
+            [(int) $stored['quantity'], (int) $stored['physical_quantity'], (int) $stored['reserved_quantity']],
+            [(int) $rows[0]['product_available_quantity'], (int) $rows[0]['product_physical_quantity'], (int) $rows[0]['product_reserved_quantity']]
+        );
     }
 
     protected function tearDown(): void
