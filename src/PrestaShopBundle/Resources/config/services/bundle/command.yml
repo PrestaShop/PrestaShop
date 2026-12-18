@@ -55,6 +55,13 @@ services:
     tags:
       - 'console.command'
 
+  PrestaShopBundle\Command\ModuleStatusCommand:
+    autowire: true
+    arguments:
+      $queryBus: '@prestashop.core.query_bus'
+    tags:
+      - 'console.command'
+
   PrestaShopBundle\Command\DebugCommand:
     arguments:
       - '@prestashop.core.command_bus'
@@ -124,6 +131,46 @@ services:
       - 'console.command'
 
   PrestaShopBundle\Command\ImportJobPurgeCommand:
+    autowire: true
+    tags:
+      - 'console.command'
+
+  PrestaShopBundle\Command\InstallModuleCommand:
+    autowire: true
+    tags:
+      - 'console.command'
+
+  PrestaShopBundle\Command\UninstallModuleCommand:
+    autowire: true
+    tags:
+      - 'console.command'
+
+  PrestaShopBundle\Command\EnableModuleCommand:
+    autowire: true
+    tags:
+      - 'console.command'
+
+  PrestaShopBundle\Command\DisableModuleCommand:
+    autowire: true
+    tags:
+      - 'console.command'
+
+  PrestaShopBundle\Command\ResetModuleCommand:
+    autowire: true
+    tags:
+      - 'console.command'
+
+  PrestaShopBundle\Command\UpgradeModuleCommand:
+    autowire: true
+    tags:
+      - 'console.command'
+
+  PrestaShopBundle\Command\DeleteModuleCommand:
+    autowire: true
+    tags:
+      - 'console.command'
+
+  PrestaShopBundle\Command\ConfigureModuleCommand:
     autowire: true
     tags:
       - 'console.command'
