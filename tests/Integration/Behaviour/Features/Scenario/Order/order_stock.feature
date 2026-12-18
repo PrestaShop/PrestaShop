@@ -108,3 +108,27 @@ Feature: Stock management of order from Back Office (BO)
       | product_quantity_reinjected | 0 |
     When I update order "order_refund_no_restock" status to "Canceled"
     Then the available stock for product "product_refund_no_restock" should be 100
+
+  Scenario: Refunding a canceled order does not restock units the cancellation already put back
+    Given there is a product in the catalog named "product_cancel_then_restock" with a price of 17.0 and 100 items in stock
+    When I create an empty cart "cart_cancel_then_restock" for customer "testCustomer"
+    And I select "US" address as delivery and invoice address for customer "testCustomer" in cart "cart_cancel_then_restock"
+    And I add 2 products "product_cancel_then_restock" to the cart "cart_cancel_then_restock"
+    And I add order "order_cancel_then_restock" with the following details:
+      | cart                | cart_cancel_then_restock |
+      | message             | test                     |
+      | payment module name | dummy_payment            |
+      | status              | Payment accepted         |
+    Then the available stock for product "product_cancel_then_restock" should be 98
+    When I update order "order_cancel_then_restock" status to "Canceled"
+    Then the available stock for product "product_cancel_then_restock" should be 100
+    When I issue a partial refund on "order_cancel_then_restock" with restock with credit slip without voucher on following products:
+      | product_name                | quantity | amount |
+      | product_cancel_then_restock | 1        | 17.0   |
+    Then the available stock for product "product_cancel_then_restock" should be 100
+    And product "product_cancel_then_restock" in order "order_cancel_then_restock" has following details:
+      | product_quantity            | 2 |
+      | product_quantity_refunded   | 1 |
+      | product_quantity_reinjected | 1 |
+    When I update order "order_cancel_then_restock" status to "Payment accepted"
+    Then the available stock for product "product_cancel_then_restock" should be 99
