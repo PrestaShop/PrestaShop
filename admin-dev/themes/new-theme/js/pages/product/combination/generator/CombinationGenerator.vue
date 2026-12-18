@@ -58,9 +58,9 @@
         >
           <span v-if="!loading">
             {{
-              $tc('generator.action', generatedCombinationsNb, {
+              $t('generator.action', {
                 'combinationsNb': generatedCombinationsNb,
-              })
+              }, generatedCombinationsNb)
             }}
           </span>
           <span
