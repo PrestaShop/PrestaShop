@@ -25,4 +25,9 @@ class OrderConstraintException extends OrderException
      * Used in add payment from BO when the payment method is invalid.
      */
     public const INVALID_PAYMENT_METHOD = 3;
+
+    /**
+     * Used when adding a product to an order with both an existing invoice and a free shipping flag.
+     */
+    public const INVALID_INVOICE_FOR_FREE_SHIPPING = 4;
 }
