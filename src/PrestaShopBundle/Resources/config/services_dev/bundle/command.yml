@@ -66,7 +66,3 @@ services:
       - '@prestashop.bundle.routing.linter.security_annotation_linter'
     tags:
       - 'console.command'
-
-  PrestaShopBundle\Command\APIClientCommand:
-    autowire: true
-    autoconfigure: true
