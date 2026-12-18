@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Controllers;
 
+use AdminSearchController;
 use AdminSearchControllerCore;
 use Context;
 use Employee;
@@ -15,6 +16,15 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 class AdminSearchControllerCoreTest extends KernelTestCase
 {
+    public function testHeaderSearchUsesItsOwnTabPermission(): void
+    {
+        // Resolve the tab through the controller used by the back office.
+        Context::getContext()->employee = new Employee(1);
+        $controller = new AdminSearchController();
+
+        self::assertSame('ROLE_MOD_TAB_ADMINSEARCH_', $controller->getTabSlug());
+    }
+
     /**
      * @dataProvider dataProviderSearch
      *

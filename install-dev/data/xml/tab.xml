@@ -619,6 +619,12 @@
             <wording_domain>Admin.Navigation.Menu</wording_domain>
         </tab>
 
+        <tab id="Back_Office_Search" id_parent="Advanced_Parameters" active="0" enabled="1">
+            <class_name>AdminSearch</class_name>
+            <wording>Back office search</wording>
+            <wording_domain>Admin.Navigation.Menu</wording_domain>
+        </tab>
+
         <!--DEFAULT-->
         <tab id="DEFAULT" id_parent="" active="1" enabled="1">
             <class_name>DEFAULT</class_name>
