@@ -488,4 +488,8 @@ class ValidateCoreTest extends TestCase
     {
         return "\xFF\xFE" . mb_convert_encoding($xml, 'UTF-16LE', 'UTF-8');
     }
+
+    // Validate::isSearchableName() delegates to Search::extractKeyWords(), which reads the
+    // search blacklist from Configuration and therefore needs a booted shop. Its coverage
+    // lives in tests/Integration/Classes/ValidateSearchableNameTest.
 }
