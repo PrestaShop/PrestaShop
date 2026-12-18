@@ -106,7 +106,11 @@ describe('BO - Catalog - Products : Footer', async () => {
     const productInformation = await foHummingbirdProductPage.getProductInformation(previewPage);
     expect(productInformation.name).to.equal(savedName);
     await previewPage.close();
-    expect(await boProductsCreatePage.getProductName(page, 'en')).to.equal(editedName);
+
+    // Read the live English input value because the HTML value attribute still contains the saved name.
+    const productForm = boProductsCreatePage as typeof boProductsCreatePage & {productNameInput(locale: string): string};
+    const currentName = await productForm.getInputValue(page, productForm.productNameInput('en'));
+    expect(currentName).to.equal(editedName);
     await boProductsCreatePage.setProductName(page, savedName, 'en');
   });
 
