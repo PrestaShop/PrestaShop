@@ -200,4 +200,18 @@ class PassVsprintfContraintTest extends ConstraintValidatorTestCase
             'chained named parameters' => ['%name%%attributes%%carrier%', '%name%%attributes%%carrier%'],
         ];
     }
+
+    /**
+     * A source without named parameters goes through vsprintf(), so "%s%" in its translation is not one.
+     */
+    public function testAdjacentSprintfArgumentsInATranslationAreCounted(): void
+    {
+        $translation = (new Translation())
+            ->setKey('%s %d')
+            ->setTranslation('%s%d');
+
+        $this->validator->validate($translation, new PassVsprintf());
+
+        $this->assertNoViolation();
+    }
 }
