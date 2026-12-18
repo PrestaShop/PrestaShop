@@ -8,7 +8,9 @@
 {% block content %}
   {% block carrier_form_block %}
     {{ form_start(carrierForm) }}
-      {{ form_row(carrierForm) }}
+      {# Show request errors above the carrier tabs. #}
+      {{ form_errors(carrierForm) }}
+      {{ form_widget(carrierForm) }}
     {{ form_end(carrierForm) }}
   {% endblock %}
 {% endblock %}

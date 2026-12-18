@@ -38,10 +38,12 @@ class GeneralSettings extends TranslatorAwareType
 
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
-        // Use the server upload limit and supported image extensions for carrier logos.
+        // Each supported filename extension accepts any supported image MIME type.
         $maximumFileSize = Tools::getMaxUploadSize();
-        $imageFormatError = $this->trans('Image format not recognized, allowed formats are: %s', 'Admin.Notifications.Error', [implode(', ', ImageManager::EXTENSIONS_SUPPORTED)]);
+        $allowedExtensions = ImageManager::EXTENSIONS_SUPPORTED;
+        $imageFormatError = $this->trans('Image format not recognized, allowed formats are: %s', 'Admin.Notifications.Error', [implode(', ', $allowedExtensions)]);
 
+        // Build the general carrier settings with the server upload limit for logos.
         parent::buildForm($builder, $options);
         $builder
             ->add('name', TextType::class, [
@@ -103,7 +105,7 @@ class GeneralSettings extends TranslatorAwareType
                 'constraints' => [
                     new File([
                         'maxSize' => $maximumFileSize > 0 ? $maximumFileSize : null,
-                        'extensions' => ImageManager::EXTENSIONS_SUPPORTED,
+                        'extensions' => array_fill_keys($allowedExtensions, ImageManager::MIME_TYPE_SUPPORTED),
                         'extensionsMessage' => $imageFormatError,
                         'mimeTypesMessage' => $imageFormatError,
                         'maxSizeMessage' => $this->trans('Max file size allowed is "%s" bytes.', 'Admin.Notifications.Error', [$maximumFileSize]),
