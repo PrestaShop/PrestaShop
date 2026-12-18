@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bef41104d39c37972a4662153666b8e4",
+    "content-hash": "14a34dd48397abdefecca150c1f5494e",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -5382,16 +5382,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "v0.10.1",
+            "version": "dev-dev",
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/ps_apiresources.git",
-                "reference": "480839a978238dca70d5c9709ee526d9eaccc027"
+                "reference": "19d5cc044641d2ea9a7fa95156de27b1f4f53cc7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/480839a978238dca70d5c9709ee526d9eaccc027",
-                "reference": "480839a978238dca70d5c9709ee526d9eaccc027",
+                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/19d5cc044641d2ea9a7fa95156de27b1f4f53cc7",
+                "reference": "19d5cc044641d2ea9a7fa95156de27b1f4f53cc7",
                 "shasum": ""
             },
             "require": {
@@ -5405,6 +5405,7 @@
                 "prestashop/php-dev-tools": "^4.3",
                 "rector/rector": "^2.0"
             },
+            "default-branch": true,
             "type": "prestashop-module",
             "autoload": {
                 "psr-4": {
@@ -5475,10 +5476,10 @@
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
             "support": {
-                "source": "https://github.com/PrestaShop/ps_apiresources/tree/v0.10.1",
+                "source": "https://github.com/PrestaShop/ps_apiresources/tree/dev",
                 "issues": "https://github.com/PrestaShop/ps_apiresources/issues"
             },
-            "time": "2026-12-09T19:26:33+00:00"
+            "time": "2026-12-17T17:32:40+00:00"
         },
         {
             "name": "prestashop/ps_banner",
@@ -18753,7 +18754,9 @@
     ],
     "aliases": [],
     "minimum-stability": "dev",
-    "stability-flags": {},
+    "stability-flags": {
+        "prestashop/ps_apiresources": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
