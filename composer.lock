@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9de2d5b88b4202db3f6893482a881946",
+    "content-hash": "d7244959da4c5fe2238ecde8e4b42f79",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -5392,16 +5392,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "dev-os-187-search-endpoints",
+            "version": "dev-fix/attribute-group-position-in-response",
             "source": {
                 "type": "git",
-                "url": "https://github.com/PrestaShop/ps_apiresources.git",
-                "reference": "050845c1e9be60420fc1093e48d0c168ee501fa7"
+                "url": "https://github.com/boo-code/ps_apiresources.git",
+                "reference": "88d9fc73023ee79750914abee22881673ad162b1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/050845c1e9be60420fc1093e48d0c168ee501fa7",
-                "reference": "050845c1e9be60420fc1093e48d0c168ee501fa7",
+                "url": "https://api.github.com/repos/boo-code/ps_apiresources/zipball/88d9fc73023ee79750914abee22881673ad162b1",
+                "reference": "88d9fc73023ee79750914abee22881673ad162b1",
                 "shasum": ""
             },
             "require": {
@@ -5485,10 +5485,9 @@
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
             "support": {
-                "source": "https://github.com/PrestaShop/ps_apiresources/tree/os-187-search-endpoints",
-                "issues": "https://github.com/PrestaShop/ps_apiresources/issues"
+                "source": "https://github.com/boo-code/ps_apiresources/tree/fix/attribute-group-position-in-response"
             },
-            "time": "2026-12-10T16:22:02+00:00"
+            "time": "2026-12-18T14:31:48+00:00"
         },
         {
             "name": "prestashop/ps_banner",
