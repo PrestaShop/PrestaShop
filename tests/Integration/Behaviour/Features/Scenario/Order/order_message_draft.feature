@@ -34,16 +34,15 @@ Feature: Order message written while preparing an order in the back office
   Scenario: Storing a new draft replaces the previous one
     When I store the order message "Leave it at the door" on the cart "dummy_cart"
     And I store the order message "Please gift wrap it" on the cart "dummy_cart"
-    And I add order "bo_order1" from cart "dummy_cart" with "dummy_payment" payment method and "Awaiting bank wire payment" order status
-    Then order "bo_order1" must have customer message with content "Please gift wrap it"
-    And the messages of order "bo_order1" should be, from the most recent:
-      | author   |
-      | employee |
-      | customer |
+    Then the order message stored on the cart "dummy_cart" should be "Please gift wrap it"
 
   Scenario: Clearing the draft removes it from the cart
     When I store the order message "Leave it at the door" on the cart "dummy_cart"
     And I store the order message "" on the cart "dummy_cart"
+    Then the order message stored on the cart "dummy_cart" should be ""
+
+  Scenario: A message emptied in the form is not attached when its clearing has not been stored yet
+    When I store the order message "Leave it at the door" on the cart "dummy_cart"
     And I add order "bo_order1" from cart "dummy_cart" with "dummy_payment" payment method and "Awaiting bank wire payment" order status
     Then the messages of order "bo_order1" should be, from the most recent:
       | author   |

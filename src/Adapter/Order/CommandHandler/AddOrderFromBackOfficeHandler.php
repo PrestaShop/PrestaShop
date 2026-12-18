@@ -76,6 +76,9 @@ final class AddOrderFromBackOfficeHandler extends AbstractOrderCommandHandler im
             $orderMessage = $command->getOrderMessage();
             if (!empty($orderMessage)) {
                 $this->addOrderMessage($cart, $orderMessage);
+            } else {
+                // The form shows the stored draft, so an empty message was cleared even if that save has not landed yet
+                $this->removeOrderMessage($cart);
             }
 
             $paymentModule->validateOrder(
@@ -186,6 +189,14 @@ final class AddOrderFromBackOfficeHandler extends AbstractOrderCommandHandler im
         $message->id_cart = (int) $cart->id;
         $message->id_customer = (int) $cart->id_customer;
         $message->save();
+    }
+
+    private function removeOrderMessage(Cart $cart): void
+    {
+        $oldMessage = Message::getMessageByCartId((int) $cart->id);
+        if ($oldMessage && !(new Message((int) $oldMessage['id_message']))->delete()) {
+            throw new OrderException('Failed to delete the order message of the cart');
+        }
     }
 
     /**
