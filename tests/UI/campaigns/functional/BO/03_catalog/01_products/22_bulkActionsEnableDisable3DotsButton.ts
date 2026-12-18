@@ -288,8 +288,9 @@ describe('BO - Catalog - Products list : Bulk actions, Enable/Disable, 3-dot but
       it('should check that the product is displayed on the front-office', async function () {
         await testContext.addContextItem(this, 'testIdentifier', 'checkProductDuplicatedFrontOffice', baseContext);
 
-        const pageTitle = await foHummingbirdProductPage.getWarningMessage(page);
-        expect(pageTitle).to.equals(foHummingbirdProductPage.messageNotVisibleToCustomers);
+        // Check the full preview warning for the inactive duplicate
+        const warningMessage = await foHummingbirdProductPage.getWarningMessage(page);
+        expect(warningMessage).to.equals(foHummingbirdProductPage.messageInactiveProductPreview);
       });
 
       it('should return on the back office', async function () {
