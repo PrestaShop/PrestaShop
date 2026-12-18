@@ -56,8 +56,9 @@ class TranslatorLanguageLoader
      * @param string $locale Locale code for the language to load
      * @param bool $withDB [default=true] Whether to load translations from the database or not
      * @param Theme|null $theme [default=false] Currently active theme (Front office only)
+     * @param bool $clearCatalogue Whether to rebuild the locale catalogue after registering its resources
      */
-    public function loadLanguage(TranslatorInterface $translator, $locale, $withDB = true, ?Theme $theme = null)
+    public function loadLanguage(TranslatorInterface $translator, $locale, $withDB = true, ?Theme $theme = null, bool $clearCatalogue = false)
     {
         if (!method_exists($translator, 'isLanguageLoaded')) {
             return;
@@ -97,6 +98,10 @@ class TranslatorLanguageLoader
         $activeModulesPaths = $this->moduleRepository->getPresentModulesPaths();
         foreach ($activeModulesPaths as $activeModuleName => $activeModulePath) {
             $this->loadModuleTranslations($translator, $activeModuleName, $activeModulePath, $locale, $withDB);
+        }
+
+        if ($clearCatalogue && method_exists($translator, 'clearLanguage')) {
+            $translator->clearLanguage($locale);
         }
 
         // The label/description wordings declared in the extra property registry (by the core or by
