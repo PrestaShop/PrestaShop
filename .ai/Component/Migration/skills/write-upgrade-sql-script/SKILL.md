@@ -11,7 +11,7 @@ produces: "An idempotent SQL script in the autoupgrade module's upgrade/sql/ dir
 
 ## Heads-up — cross-repo
 
-Since PrestaShop 9.x, upgrade SQL scripts are **not** in the core repository. They live in the `autoupgrade` module: https://github.com/PrestaShop/autoupgrade (see `upgrade/sql/{version}.sql`). This skill describes *what to write*; the file lands in `autoupgrade`. Agents working in core should hand the change off to a maintainer or open the PR against `autoupgrade` directly.
+Since PrestaShop 9.x, upgrade SQL scripts are **not** in the core repository. They live in the `autoupgrade` module: https://github.com/PrestaShop/autoupgrade (see `upgrade/sql/{version}.sql`). This skill describes *what to write*; the file lands in `autoupgrade`. Agents working in core should hand the change off to a maintainer or open the PR against `autoupgrade` directly. The module's conventions for these scripts (target branch, PHP helpers, translated rows) are in its [`.ai/CONTEXT.md`](https://github.com/PrestaShop/autoupgrade/blob/dev/.ai/CONTEXT.md): read it before writing the script.
 
 ## When to use this skill
 
@@ -75,4 +75,4 @@ WHERE NOT EXISTS (SELECT 1 FROM `PREFIX_feature_flag` WHERE `name` = '{domain}')
 - **Use `ENGINE_TYPE`**, not a hardcoded engine — `autoupgrade` substitutes it.
 - **Never `DROP` data without a backup path.** A column rename is two scripts (add new, copy data, drop old in the next minor) — never a single destructive statement at upgrade time.
 - **Match the install fixtures.** If you add a row here, the same row must be in the corresponding install fixture (`feature_flag.xml`, `configuration.xml`, etc.) so new installs get it natively.
-- **No PHP**, no comments embedded in the middle of statements that would confuse the SQL splitter — keep statements clean and terminated by `;`.
+- **No raw PHP**: what SQL cannot do safely (a column or an index added only when missing, a tab, a translated row) goes through a `/* PHP:{function}(...); */;` line calling a helper of the module's `upgrade/php/`. No comments in the middle of a statement, and every statement ends with `;` and a line break, which is where the module splits the file.
