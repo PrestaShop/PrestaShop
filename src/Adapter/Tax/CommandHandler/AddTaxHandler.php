@@ -35,8 +35,10 @@ final class AddTaxHandler extends AbstractTaxHandler implements AddTaxHandlerInt
         $tax->active = $command->isEnabled();
 
         try {
-            if (false === $tax->validateFields(false) || false === $tax->validateFieldsLang(false)) {
-                throw new TaxException('Tax contains invalid field values');
+            // Validate the tax fields and report the first error.
+            if (true !== ($error = $tax->validateFields(false, true))
+                || true !== ($error = $tax->validateFieldsLang(false, true))) {
+                throw (new TaxException('Tax contains invalid field values'))->setTranslatedError((string) $error);
             }
 
             if (!$tax->save()) {

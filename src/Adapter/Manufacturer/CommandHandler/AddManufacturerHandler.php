@@ -31,8 +31,9 @@ final class AddManufacturerHandler extends AbstractManufacturerHandler implement
         $this->fillLegacyManufacturerWithData($manufacturer, $command);
 
         try {
-            if (false === $manufacturer->validateFields(false)) {
-                throw new ManufacturerException('Manufacturer contains invalid field values');
+            // Validate the manufacturer fields and report the first error.
+            if (true !== ($error = $manufacturer->validateFields(false, true))) {
+                throw (new ManufacturerException('Manufacturer contains invalid field values'))->setTranslatedError((string) $error);
             }
 
             if (!$manufacturer->add()) {

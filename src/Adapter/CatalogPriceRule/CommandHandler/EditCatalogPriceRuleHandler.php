@@ -32,8 +32,9 @@ final class EditCatalogPriceRuleHandler extends AbstractCatalogPriceRuleHandler 
         try {
             $specificPriceRule = $this->fetchSpecificPriceRuleFromCommand($command);
 
-            if (false === $specificPriceRule->validateFields(false)) {
-                throw new CatalogPriceRuleException('Specific price rule contains invalid field values');
+            // Validate the catalog price rule fields and report the first error.
+            if (true !== ($error = $specificPriceRule->validateFields(false, true))) {
+                throw (new CatalogPriceRuleException('Specific price rule contains invalid field values'))->setTranslatedError((string) $error);
             }
 
             if (false === $specificPriceRule->update()) {

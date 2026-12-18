@@ -31,8 +31,10 @@ class CountryValidator extends AbstractObjectModelValidator
 
     public function validate(Country $country)
     {
-        if (!$country->validateFields(false) || !$country->validateFieldsLang(false)) {
-            throw new CountryConstraintException('Country contains invalid field values');
+        // Validate the country fields and report the first error.
+        if (true !== ($error = $country->validateFields(false, true))
+            || true !== ($error = $country->validateFieldsLang(false, true))) {
+            throw (new CountryConstraintException('Country contains invalid field values'))->setTranslatedError((string) $error);
         }
 
         $this->assertIsoCodeIsUnique($country);

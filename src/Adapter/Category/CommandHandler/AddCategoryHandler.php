@@ -88,12 +88,14 @@ final class AddCategoryHandler extends AbstractEditCategoryHandler implements Ad
             $category->groupBox = $command->getAssociatedGroupIds();
         }
 
-        if (false === $category->validateFields(false)) {
-            throw new CannotAddCategoryException('Invalid data for creating category.');
+        // Validate the category fields and report the first error.
+        if (true !== ($error = $category->validateFields(false, true))) {
+            throw (new CannotAddCategoryException('Invalid data for creating category.'))->setTranslatedError((string) $error);
         }
 
-        if (false === $category->validateFieldsLang(false)) {
-            throw new CannotAddCategoryException('Invalid language data for creating category.');
+        // Validate the localized category fields.
+        if (true !== ($error = $category->validateFieldsLang(false, true))) {
+            throw (new CannotAddCategoryException('Invalid language data for creating category.'))->setTranslatedError((string) $error);
         }
 
         if (null !== $command->getRedirectOption()) {

@@ -36,8 +36,12 @@ final class SetInternalOrderNoteHandler extends AbstractOrderHandler implements 
 
         $order->note = $command->getInternalNote();
 
-        if (false === $order->validateFields(false)) {
-            throw new OrderConstraintException(sprintf('Invalid note "%s" provided for order with id "%d".', $command->getInternalNote(), $command->getOrderId()->getValue()), OrderConstraintException::INVALID_INTERNAL_NOTE);
+        // Validate the order before saving the internal note.
+        if (true !== ($error = $order->validateFields(false, true))) {
+            throw (new OrderConstraintException(
+                sprintf('Invalid note "%s" provided for order with id "%d".', $command->getInternalNote(), $command->getOrderId()->getValue()),
+                OrderConstraintException::INVALID_INTERNAL_NOTE
+            ))->setTranslatedError((string) $error);
         }
 
         if (false === $order->update()) {

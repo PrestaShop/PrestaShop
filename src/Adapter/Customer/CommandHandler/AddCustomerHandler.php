@@ -63,8 +63,9 @@ final class AddCustomerHandler extends AbstractCustomerHandler implements AddCus
 
         $this->assertRequiredFieldsAreNotMissing($customer);
 
-        if (false === $customer->validateFields(false)) {
-            throw new CustomerException('Customer contains invalid field values');
+        // Validate the customer fields and report the first error.
+        if (true !== ($error = $customer->validateFields(false, true))) {
+            throw (new CustomerException('Customer contains invalid field values'))->setTranslatedError((string) $error);
         }
 
         // If dealing with a registered customer, we need to check if the email does not exist.

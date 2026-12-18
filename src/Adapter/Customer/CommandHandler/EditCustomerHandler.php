@@ -86,8 +86,9 @@ final class EditCustomerHandler extends AbstractCustomerHandler implements EditC
 
         $this->assertRequiredFieldsAreNotMissing($customer);
 
-        if (false === $customer->validateFields(false)) {
-            throw new CustomerException('Customer contains invalid field values');
+        // Validate the customer fields and report the first error.
+        if (true !== ($error = $customer->validateFields(false, true))) {
+            throw (new CustomerException('Customer contains invalid field values'))->setTranslatedError((string) $error);
         }
 
         if (false === $customer->update()) {

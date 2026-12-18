@@ -42,8 +42,9 @@ class AddStateHandler implements AddStateHandlerInterface
             $state->id_zone = $command->getZoneId()->getValue();
             $state->active = $command->isActive();
 
-            if ($state->validateFields(false, true) !== true) {
-                throw new StateException('State contains invalid field values');
+            // Validate the state fields and report the first error.
+            if (true !== ($error = $state->validateFields(false, true))) {
+                throw (new StateException('State contains invalid field values'))->setTranslatedError((string) $error);
             }
 
             if (false === $state->add()) {
