@@ -48,7 +48,7 @@
     "url-polyfill": "^1.1.12",
     "vazirmatn": "33.0.3",
     "vue": "^3.5.9",
-    "vue-i18n": "^10.0.3",
+    "vue-i18n": "^11.5.2",
     "vue-resource": "^1.5.3",
     "vue-router": "^4.4.5",
     "vuex": "^4.1.0",

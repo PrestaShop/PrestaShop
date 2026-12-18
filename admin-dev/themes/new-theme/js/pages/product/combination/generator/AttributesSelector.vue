@@ -59,9 +59,9 @@
                   >
                   <i class="md-checkbox-control" />
                   {{
-                    $tc('generator.select-all', attributeGroup.attributes.length, {
+                    $t('generator.select-all', {
                       'valuesNb': attributeGroup.attributes.length,
-                    })
+                    }, attributeGroup.attributes.length)
                   }}
                 </label>
               </div>

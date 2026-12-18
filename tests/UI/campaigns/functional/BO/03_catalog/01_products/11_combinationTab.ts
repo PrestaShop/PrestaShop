@@ -170,6 +170,17 @@ describe('BO - Catalog - Products : Combination tab', async () => {
       expect(isModalNotVisible).eq(true);
     });
 
+    it('should use the singular button label for one combination', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'checkSingleCombinationLabel', baseContext);
+
+      const label = await boProductsCreateTabCombinationsPage.setProductAttributes(page, [
+        {name: 'size', values: ['S']},
+      ]);
+      expect(label).to.equal('Generate combination');
+
+      await boProductsCreateTabCombinationsPage.clickOnCancelButton(page);
+    });
+
     it('should create combination by checking size and color checkboxes', async function () {
       await testContext.addContextItem(this, 'testIdentifier', 'createCombination', baseContext);
 

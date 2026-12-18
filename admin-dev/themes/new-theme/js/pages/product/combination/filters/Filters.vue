@@ -30,7 +30,7 @@
         @click="clearAll"
       >
         <i class="material-icons">close</i>
-        {{ $tc('filters.clear', selectedFiltersNumber, { 'filtersNb': selectedFiltersNumber }) }}
+        {{ $t('filters.clear', { 'filtersNb': selectedFiltersNumber }, selectedFiltersNumber) }}
       </button>
     </div>
   </div>

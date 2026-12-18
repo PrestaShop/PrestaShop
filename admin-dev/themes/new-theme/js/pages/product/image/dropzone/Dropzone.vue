@@ -68,9 +68,9 @@
       v-if="isModalShown"
       :confirmation="true"
       :modal-title="
-        $tc('modal.title', selectedFiles.length, {
+        $t('modal.title', {
           'filesNb': selectedFiles.length,
-        })
+        }, selectedFiles.length)
       "
       :confirm-label="$t('modal.accept')"
       :cancel-label="$t('modal.close')"
