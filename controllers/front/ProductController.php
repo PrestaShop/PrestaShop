@@ -1565,6 +1565,12 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
             ];
         }
 
+        // Add the shop's return policy, when it publishes one
+        $merchantReturnPolicy = $this->getMerchantReturnPolicyStructuredData();
+        if ($merchantReturnPolicy !== null) {
+            $structuredData['product']['hasMerchantReturnPolicy'] = $merchantReturnPolicy;
+        }
+
         // Add offer data if price is shown
         if ($product['show_price']) {
             $structuredData['product']['offers'] = [
@@ -1631,6 +1637,48 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
                 'value' => $featureValue,
             ];
         }
+    }
+
+    /**
+     * Build the schema.org MerchantReturnPolicy of the current shop from its order return settings.
+     *
+     * PS_ORDER_RETURN only governs the built-in merchandise return feature, so a shop that switches it off
+     * publishes no policy rather than MerchantReturnNotPermitted.
+     *
+     * @return array<string, mixed>|null the policy, or null when the shop publishes none
+     */
+    private function getMerchantReturnPolicyStructuredData(): ?array
+    {
+        $shopId = (int) $this->context->shop->id;
+
+        if (!Configuration::get('PS_ORDER_RETURN', null, null, $shopId)) {
+            return null;
+        }
+
+        // WHY: applicableCountry is the shop's own address country, resolved as Shop::getAddress() does.
+        $countryId = (int) Configuration::get('PS_SHOP_COUNTRY_ID', null, null, $shopId)
+            ?: (int) Configuration::get('PS_COUNTRY_DEFAULT', null, null, $shopId);
+
+        $country = new Country($countryId);
+        if (!Validate::isLoadedObject($country)) {
+            return null;
+        }
+
+        $policy = [
+            '@type' => 'MerchantReturnPolicy',
+            'applicableCountry' => $country->iso_code,
+        ];
+
+        // WHY: Order::getNumberOfDays() accepts any return when PS_ORDER_RETURN_NB_DAYS is 0, so zero means no time limit.
+        $returnWindowInDays = (int) Configuration::get('PS_ORDER_RETURN_NB_DAYS', null, null, $shopId);
+        if ($returnWindowInDays > 0) {
+            $policy['returnPolicyCategory'] = 'https://schema.org/MerchantReturnFiniteReturnWindow';
+            $policy['merchantReturnDays'] = $returnWindowInDays;
+        } else {
+            $policy['returnPolicyCategory'] = 'https://schema.org/MerchantReturnUnlimitedWindow';
+        }
+
+        return $policy;
     }
 
     protected function addProductCustomizationData(array $product_full)
