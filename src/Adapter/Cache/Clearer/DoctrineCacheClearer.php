@@ -6,18 +6,23 @@
 
 namespace PrestaShop\PrestaShop\Adapter\Cache\Clearer;
 
+use Doctrine\Common\Cache\Psr6\CacheAdapter;
 use Doctrine\Common\Cache\Psr6\DoctrineProvider;
 use PrestaShop\PrestaShop\Core\Cache\Clearer\CacheClearerInterface;
+use Psr\Cache\CacheItemPoolInterface;
 
 final class DoctrineCacheClearer implements CacheClearerInterface
 {
-    /** @var DoctrineProvider */
-    private $doctrineProvider;
+    private CacheItemPoolInterface $cache;
 
     public function __construct(
-        DoctrineProvider $doctrineProvider
+        CacheItemPoolInterface|DoctrineProvider $doctrineProvider
     ) {
-        $this->doctrineProvider = $doctrineProvider;
+        if ($doctrineProvider instanceof DoctrineProvider) {
+            trigger_deprecation('prestashop/prestashop', '9.3', 'Passing a "%s" to "%s()" is deprecated, pass a "%s" instead.', DoctrineProvider::class, __METHOD__, CacheItemPoolInterface::class);
+            $doctrineProvider = CacheAdapter::wrap($doctrineProvider);
+        }
+        $this->cache = $doctrineProvider;
     }
 
     /**
@@ -25,6 +30,6 @@ final class DoctrineCacheClearer implements CacheClearerInterface
      */
     public function clear()
     {
-        $this->doctrineProvider->deleteAll();
+        $this->cache->clear();
     }
 }

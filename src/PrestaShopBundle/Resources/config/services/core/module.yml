@@ -16,7 +16,7 @@ services:
     arguments:
       - '@prestashop.adapter.data_provider.module'
       - '@prestashop.adapter.admin.data_provider.module'
-      - '@doctrine.cache.provider'
+      - '@doctrine.cache.adapter'
       - '@PrestaShop\PrestaShop\Adapter\HookManager'
       - "@=service('prestashop.adapter.legacy.configuration').get('_PS_MODULE_DIR_')"
 

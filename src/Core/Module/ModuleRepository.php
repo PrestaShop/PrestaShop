@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Core\Module;
 
 use Doctrine\Common\Cache\CacheProvider;
+use Doctrine\Common\Cache\Psr6\CacheAdapter;
 use Module as ModuleLegacy;
 use PrestaShop\PrestaShop\Adapter\Entity\Shop;
 use PrestaShop\PrestaShop\Adapter\HookManager;
@@ -19,6 +20,7 @@ use PrestaShop\PrestaShop\Core\Context\LanguageContext;
 use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\ValueObject\ModulePermission;
 use PrestaShop\PrestaShop\Core\Util\PHPCli;
+use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Finder\Finder;
 use Throwable;
 
@@ -46,8 +48,7 @@ class ModuleRepository implements ModuleRepositoryInterface
     /** @var HookManager */
     private $hookManager;
 
-    /** @var CacheProvider */
-    private $cacheProvider;
+    private CacheItemPoolInterface $cache;
 
     /** @var string */
     private $modulePath;
@@ -61,14 +62,18 @@ class ModuleRepository implements ModuleRepositoryInterface
     public function __construct(
         ModuleDataProvider $moduleDataProvider,
         AdminModuleDataProvider $adminModuleDataProvider,
-        CacheProvider $cacheProvider,
+        CacheItemPoolInterface|CacheProvider $cacheProvider,
         HookManager $hookManager,
         string $modulePath,
         private LanguageContext $languageContext,
     ) {
         $this->moduleDataProvider = $moduleDataProvider;
         $this->adminModuleDataProvider = $adminModuleDataProvider;
-        $this->cacheProvider = $cacheProvider;
+        if ($cacheProvider instanceof CacheProvider) {
+            trigger_deprecation('prestashop/prestashop', '9.3', 'Passing a "%s" to "%s()" is deprecated, pass a "%s" instead.', CacheProvider::class, __METHOD__, CacheItemPoolInterface::class);
+            $cacheProvider = CacheAdapter::wrap($cacheProvider);
+        }
+        $this->cache = $cacheProvider;
         $this->hookManager = $hookManager;
         $this->modulePath = $modulePath;
     }
@@ -145,9 +150,10 @@ class ModuleRepository implements ModuleRepositoryInterface
 
         $cacheKey = $this->getCacheKey($moduleName);
 
-        if ($this->cacheProvider->contains($cacheKey)) {
+        $cacheItem = $this->cache->getItem($cacheKey);
+        if ($cacheItem->isHit()) {
             /** @var Module $module */
-            $module = $this->cacheProvider->fetch($cacheKey);
+            $module = $cacheItem->get();
             if ($module->getDiskAttributes()->get('filemtime') === $filemtime) {
                 return $this->enrichModuleAttributesFromHook($module);
             }
@@ -163,7 +169,7 @@ class ModuleRepository implements ModuleRepositoryInterface
         $database = $this->getModuleDatabaseAttributes($moduleName);
 
         $coreModule = new Module($attributes, $disk, $database);
-        $this->cacheProvider->save($cacheKey, $coreModule);
+        $this->cache->save($cacheItem->set($coreModule));
 
         return $this->enrichModuleAttributesFromHook($coreModule);
     }
@@ -197,22 +203,19 @@ class ModuleRepository implements ModuleRepositoryInterface
         if ($moduleName !== null) {
             if ($allShops) {
                 foreach (Shop::getShops(true, null, true) as $shopId) {
-                    $cacheKey = $this->getCacheKey($moduleName, $shopId);
-                    if ($this->cacheProvider->contains($cacheKey)) {
-                        if (!$this->cacheProvider->delete($cacheKey)) {
-                            return false;
-                        }
+                    if (!$this->cache->deleteItem($this->getCacheKey($moduleName, $shopId))) {
+                        return false;
                     }
                 }
             }
 
             $cacheKey = $this->getCacheKey($moduleName);
-            if ($this->cacheProvider->contains($cacheKey)) {
-                return $this->cacheProvider->delete($cacheKey);
+            if ($this->cache->hasItem($cacheKey)) {
+                return $this->cache->deleteItem($cacheKey);
             }
         }
 
-        return $this->cacheProvider->deleteAll();
+        return $this->cache->clear();
     }
 
     /**
@@ -225,7 +228,8 @@ class ModuleRepository implements ModuleRepositoryInterface
     {
         $shop = $shopId ? [$shopId] : Shop::getContextListShopID();
 
-        return $moduleName . implode('-', $shop) . $this->languageContext->getId();
+        // PSR-6 rejects some characters that Doctrine's provider used to encode for us
+        return rawurlencode($moduleName . implode('-', $shop) . $this->languageContext->getId());
     }
 
     private function getModuleAttributes(string $moduleName, bool $isValid): array

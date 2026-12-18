@@ -38,4 +38,4 @@ services:
 
   PrestaShop\PrestaShop\Adapter\Cache\Clearer\DoctrineCacheClearer:
     arguments:
-      - '@doctrine.cache.provider'
+      - '@doctrine.cache.adapter'

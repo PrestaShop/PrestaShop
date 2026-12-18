@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Module;
 
-use Doctrine\Common\Cache\CacheProvider;
+use Doctrine\Common\Cache\Psr6\DoctrineProvider;
 use Module as LegacyModule;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\HookManager;
@@ -17,6 +17,7 @@ use PrestaShop\PrestaShop\Adapter\Module\Module;
 use PrestaShop\PrestaShop\Adapter\Module\ModuleDataProvider;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
 use PrestaShop\PrestaShop\Core\Module\ModuleRepository;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
 
 class ModuleRepositoryTest extends TestCase
 {
@@ -58,7 +59,7 @@ class ModuleRepositoryTest extends TestCase
             ->setConstructorArgs([
                 $mockModuleDataProvider,
                 $this->createMock(AdminModuleDataProvider::class),
-                $this->createMock(CacheProvider::class),
+                new ArrayAdapter(),
                 $this->createMock(HookManager::class),
                 dirname(__DIR__, 3) . '/Resources/modules',
                 $this->createMock(LanguageContext::class),
@@ -96,6 +97,35 @@ class ModuleRepositoryTest extends TestCase
             $this->moduleRepository->getModulePath('bankwire')
         );
         $this->assertNull($this->moduleRepository->getModulePath('no-existing-module'));
+    }
+
+    public function testDoctrineCacheProviderIsStillAcceptedWithADeprecation(): void
+    {
+        $doctrineProvider = DoctrineProvider::wrap(new ArrayAdapter());
+        $this->assertInstanceOf(DoctrineProvider::class, $doctrineProvider);
+
+        $deprecations = [];
+        set_error_handler(static function (int $level, string $message) use (&$deprecations): bool {
+            $deprecations[] = $message;
+
+            return true;
+        }, E_USER_DEPRECATED);
+        try {
+            $moduleRepository = new ModuleRepository(
+                $this->createMock(ModuleDataProvider::class),
+                $this->createMock(AdminModuleDataProvider::class),
+                $doctrineProvider,
+                $this->createMock(HookManager::class),
+                dirname(__DIR__, 3) . '/Resources/modules',
+                $this->createMock(LanguageContext::class),
+            );
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertCount(1, $deprecations);
+        $this->assertStringContainsString('is deprecated, pass a "Psr\\Cache\\CacheItemPoolInterface" instead', $deprecations[0]);
+        $this->assertTrue($moduleRepository->clearCache());
     }
 
     public function getModuleMock(string $moduleName): Module

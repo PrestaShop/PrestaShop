@@ -21,5 +21,15 @@ services:
     arguments:
       - "@prestashop.core.circuit_breaker.doctrine_cache"
 
+  prestashop.core.circuit_breaker.simple_cache:
+    class: Symfony\Component\Cache\Psr16Cache
+    arguments:
+      - '@prestashop.core.circuit_breaker.cache'
+
+  prestashop.core.circuit_breaker.symfony_cache_storage:
+    class: PrestaShop\CircuitBreaker\Storage\SymfonyCache
+    arguments:
+      - '@prestashop.core.circuit_breaker.simple_cache'
+
   prestashop.core.circuit_breaker.advanced_factory:
     class: PrestaShop\CircuitBreaker\AdvancedCircuitBreakerFactory

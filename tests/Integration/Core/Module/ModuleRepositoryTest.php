@@ -8,8 +8,6 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Core\Module;
 
-use Doctrine\Common\Cache\CacheProvider;
-use Doctrine\Common\Cache\Psr6\DoctrineProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\HookManager;
 use PrestaShop\PrestaShop\Adapter\Module\AdminModuleDataProvider;
@@ -26,6 +24,8 @@ class ModuleRepositoryTest extends TestCase
      * @var ModuleRepository
      */
     private $moduleRepository;
+
+    private ArrayAdapter $cache;
 
     protected function setUp(): void
     {
@@ -73,13 +73,10 @@ class ModuleRepositoryTest extends TestCase
             $this->returnCallback($hookExecMethodMock)
         );
 
-        /** @var CacheProvider $cacheProvider */
-        $cacheProvider = DoctrineProvider::wrap(new ArrayAdapter());
-
         $this->moduleRepository = new ModuleRepository(
             $mockModuleDataProvider,
             $this->createMock(AdminModuleDataProvider::class),
-            $cacheProvider,
+            $this->cache = new ArrayAdapter(),
             $hookManager,
             dirname(__DIR__, 3) . '/Resources/modules/',
             new LanguageContext(
@@ -116,5 +113,18 @@ class ModuleRepositoryTest extends TestCase
 
         $this->assertEquals('overridden full description', $dummy_module->get('fullDescription'));
         $this->assertEquals('added value', $dummy_module->get('testAttribute'));
+    }
+
+    public function testGetModuleIsCachedUntilTheCacheIsCleared(): void
+    {
+        $this->moduleRepository->getModule('dummy_payment');
+        $this->moduleRepository->getModule('bankwire');
+        $this->assertCount(2, $this->cache->getValues());
+
+        $this->assertTrue($this->moduleRepository->clearCache('dummy_payment'));
+        $this->assertCount(1, $this->cache->getValues());
+
+        $this->assertTrue($this->moduleRepository->clearCache());
+        $this->assertCount(0, $this->cache->getValues());
     }
 }
