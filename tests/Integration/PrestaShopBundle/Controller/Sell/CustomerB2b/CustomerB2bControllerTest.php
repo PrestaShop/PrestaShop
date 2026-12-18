@@ -17,6 +17,7 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityI
 use PrestaShop\PrestaShop\Core\Domain\Customer\Command\AddCustomerCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId;
 use PrestaShop\PrestaShop\Core\Domain\CustomerB2b\Command\AddCustomerB2bCommand;
+use PrestaShopBundle\Entity\B2B\BusinessIdentifier;
 use PrestaShopBundle\Entity\B2B\CustomerB2b;
 use PrestaShopBundle\Entity\Employee\Employee;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
@@ -389,8 +390,19 @@ class CustomerB2bControllerTest extends SymfonyIntegrationTestCase
             self::BUSINESS_ENTITY_GROUP_ID,
             true,
             [new BusinessEntityBillingAddress('Billing', '123 Street', null, 'Paris', '75001', self::COUNTRY_ID, true, null)],
+            [],
+            [['businessIdentifierId' => self::getVatNumberIdentifierId(), 'value' => 'FR12345678901']],
         ));
 
         return $id->getValue();
+    }
+
+    private static function getVatNumberIdentifierId(): int
+    {
+        return self::getContainer()
+            ->get('doctrine.orm.entity_manager')
+            ->getRepository(BusinessIdentifier::class)
+            ->findOneBy(['label' => 'VAT number'])
+            ->getId();
     }
 }

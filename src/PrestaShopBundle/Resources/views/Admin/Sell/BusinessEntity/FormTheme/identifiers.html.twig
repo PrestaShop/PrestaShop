@@ -1,0 +1,30 @@
+{#
+ # For the full copyright and license information, please view the
+ # docs/licenses/LICENSE.txt file that was distributed with this source code.
+ #}
+
+{%- block business_entity_identifier_collection_row -%}
+  {%- set attr = attr|merge({'data-prototype': form_row(prototype), 'data-index': next_index}) -%}
+  {{- form_label(form) -}}
+  {{- form_errors(form) -}}
+  <div {{ block('widget_container_attributes') }}>
+    {{- block('form_rows') -}}
+  </div>
+{%- endblock business_entity_identifier_collection_row -%}
+
+{%- block business_entity_identifier_row -%}
+  <div class="col-md-4 js-business-entity-identifier">
+    <div class="form-group">
+      <label for="{{ form.value.vars.id }}" class="form-control-label js-business-entity-identifier-label">{{ type_label|default('') }}</label>
+      <div class="d-flex align-items-center">
+        {{- form_widget(form.business_identifier_id) -}}
+        <div class="flex-grow-1">
+          {{- form_widget(form.value) -}}
+        </div>
+        {{- form_widget(form.remove) -}}
+      </div>
+      {{- form_errors(form.value) -}}
+      {{- form_errors(form) -}}
+    </div>
+  </div>
+{%- endblock business_entity_identifier_row -%}

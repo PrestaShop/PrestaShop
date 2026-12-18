@@ -188,6 +188,11 @@ services:
     arguments:
       - PrestaShopBundle\Entity\B2B\BusinessEntity
 
+  PrestaShopBundle\Entity\Repository\BusinessIdentifierRepository:
+    factory: [ '@doctrine.orm.default_entity_manager', getRepository ]
+    arguments:
+      - PrestaShopBundle\Entity\B2B\BusinessIdentifier
+
   PrestaShopBundle\Entity\Repository\B2bRoleRepository:
     factory: [ '@doctrine.orm.default_entity_manager', getRepository ]
     arguments:

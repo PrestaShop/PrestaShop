@@ -10,8 +10,10 @@ namespace PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command;
 
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\CommandHandler\AddBusinessEntityHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityBillingAddressConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIdentifierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\AbstractBusinessEntityAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierCollection;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityShippingAddress;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 
@@ -22,11 +24,15 @@ use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
  */
 class AddBusinessEntityCommand
 {
+    private readonly BusinessEntityIdentifierCollection $identifiers;
+
     /**
      * @param array<BusinessEntityBillingAddress> $billingAddresses
      * @param array<BusinessEntityShippingAddress> $shippingAddresses
+     * @param array<array{businessIdentifierId: int, value: string}> $identifiers
      *
      * @throws BusinessEntityBillingAddressConstraintException
+     * @throws BusinessEntityIdentifierConstraintException
      */
     public function __construct(
         private readonly string $name,
@@ -37,10 +43,12 @@ class AddBusinessEntityCommand
         private readonly int $shopId,
         private readonly int $customerGroupId,
         private readonly bool $billingAddressAsShippingAddress,
-        private readonly array $billingAddresses = [],
-        private readonly array $shippingAddresses = [],
+        private readonly array $billingAddresses,
+        private readonly array $shippingAddresses,
+        array $identifiers,
     ) {
         $this->assertBusinessEntityAddressAreConsistent();
+        $this->identifiers = new BusinessEntityIdentifierCollection($identifiers);
     }
 
     public function getName(): string
@@ -92,6 +100,11 @@ class AddBusinessEntityCommand
     public function getShippingAddresses(): array
     {
         return $this->shippingAddresses;
+    }
+
+    public function getIdentifiers(): BusinessEntityIdentifierCollection
+    {
+        return $this->identifiers;
     }
 
     public function isBillingAddressAsShippingAddress(): bool
