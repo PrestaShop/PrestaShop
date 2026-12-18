@@ -176,4 +176,28 @@ class PassVsprintfContraintTest extends ConstraintValidatorTestCase
 
         $this->buildViolation($constraint->message)->assertRaised();
     }
+
+    /**
+     * @dataProvider getPercentSignsAfterANamedParameter
+     */
+    public function testAPercentSignRightAfterANamedParameterIsLiteral(string $key, string $translated): void
+    {
+        $translation = (new Translation())
+            ->setKey($key)
+            ->setTranslation($translated);
+
+        $this->validator->validate($translation, new PassVsprintf());
+
+        $this->assertNoViolation();
+    }
+
+    public function getPercentSignsAfterANamedParameter(): array
+    {
+        return [
+            'followed by a letter that is a conversion' => ['%value%% of your Catalog', '%value%% jusu katalogo'],
+            'followed by a letter that is not one' => ['%value%% of your Catalog', '%value%% de votre catalogue'],
+            'between named parameters' => ['%taxrate%%space%%', '%taxrate%%space%%'],
+            'chained named parameters' => ['%name%%attributes%%carrier%', '%name%%attributes%%carrier%'],
+        ];
+    }
 }
