@@ -13,6 +13,7 @@ use PrestaShop\PrestaShop\Core\ConstraintValidator\DefaultLanguageValidator;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
 use PrestaShop\PrestaShop\Core\Domain\Feature\FeatureValueSettings;
 use PrestaShopBundle\Form\Admin\Sell\Product\Details\FeatureValueType;
+use PrestaShopBundle\Form\Admin\Type\IconButtonType;
 use PrestaShopBundle\Form\Admin\Type\TranslatableType;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
 use Symfony\Component\Form\FormFactoryInterface;
@@ -53,6 +54,25 @@ class FeatureValueTypeTest extends TestCase
         yield 'custom value too long in the default language' => [true, [1 => $tooLong, 2 => 'ok'], false];
         yield 'custom value too long in another language' => [true, [1 => 'ok', 2 => $tooLong], false];
         yield 'too long value ignored when the value is not custom' => [false, [1 => $tooLong, 2 => $tooLong], true];
+    }
+
+    public function testExistingRowsCanBeEditedAndDeleted(): void
+    {
+        $form = $this->buildFormFactory()->create(FeatureValueType::class);
+
+        $this->assertSame(
+            ['feature_value_id', 'feature_value_name', 'is_custom', 'custom_value', 'edit', 'delete'],
+            array_keys($form->all())
+        );
+
+        $editConfig = $form->get('edit')->getConfig();
+        $this->assertInstanceOf(IconButtonType::class, $editConfig->getType()->getInnerType());
+        $this->assertSame('edit', $editConfig->getOption('icon'));
+        $this->assertStringContainsString('edit-feature-value', $editConfig->getOption('attr')['class']);
+
+        $deleteConfig = $form->get('delete')->getConfig();
+        $this->assertInstanceOf(IconButtonType::class, $deleteConfig->getType()->getInnerType());
+        $this->assertStringContainsString('delete-feature-value', $deleteConfig->getOption('attr')['class']);
     }
 
     private function buildFormFactory(): FormFactoryInterface
