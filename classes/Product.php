@@ -6970,7 +6970,14 @@ class ProductCore extends ObjectModel
      */
     public function getWsQuantity()
     {
-        return StockAvailable::getQuantityAvailableByProduct((int) $this->id, 0, Shop::getContextShopID());
+        $idShop = Shop::getContextShopID();
+        // A shop group request (id_shop_group) leaves Context::$shop on the shop of the host, which can be outside the group
+        if (null === $idShop && Shop::getContext() === Shop::CONTEXT_GROUP) {
+            $groupShopIds = array_map('intval', Shop::getShops(true, Shop::getContextShopGroupID(), true));
+            $idShop = in_array((int) $this->id_shop, $groupShopIds, true) ? (int) $this->id_shop : (int) reset($groupShopIds);
+        }
+
+        return StockAvailable::getQuantityAvailableByProduct((int) $this->id, 0, $idShop);
     }
 
     /**

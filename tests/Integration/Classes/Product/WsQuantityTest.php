@@ -9,10 +9,13 @@ declare(strict_types=1);
 namespace Tests\Integration\Classes\Product;
 
 use Cache;
+use Configuration;
+use Context;
 use Db;
 use PHPUnit\Framework\TestCase;
 use Product;
 use Shop;
+use ShopGroup;
 use StockAvailable;
 
 /**
@@ -24,15 +27,45 @@ class WsQuantityTest extends TestCase
 
     private int $previousQuantity = 0;
 
+    private int $previousShopContext = 0;
+
+    private ?int $previousContextShopId = null;
+
+    private ?int $previousContextShopGroupId = null;
+
+    /** @var array<int, array<string, mixed>> */
+    private array $previousMultishopRows = [];
+
     protected function setUp(): void
     {
         parent::setUp();
         $this->previousQuantity = (int) StockAvailable::getQuantityAvailableByProduct(self::PRODUCT_ID, 0);
+        $this->previousShopContext = (int) Shop::getContext();
+        $this->previousContextShopId = Shop::getContextShopID();
+        $this->previousContextShopGroupId = Shop::getContextShopGroupID();
+        $this->previousMultishopRows = Db::getInstance()->executeS(
+            'SELECT * FROM ' . _DB_PREFIX_ . 'configuration WHERE name = "PS_MULTISHOP_FEATURE_ACTIVE"'
+        ) ?: [];
     }
 
     protected function tearDown(): void
     {
         StockAvailable::setQuantity(self::PRODUCT_ID, 0, $this->previousQuantity);
+
+        Db::getInstance()->execute('DELETE FROM ' . _DB_PREFIX_ . 'configuration WHERE name = "PS_MULTISHOP_FEATURE_ACTIVE"');
+        foreach ($this->previousMultishopRows as $row) {
+            Db::getInstance()->insert('configuration', array_map(static fn ($value) => null === $value ? null : pSQL((string) $value), $row), true);
+        }
+        Configuration::resetStaticCache();
+        Shop::resetStaticCache();
+
+        if (Shop::CONTEXT_SHOP === $this->previousShopContext) {
+            Shop::setContext(Shop::CONTEXT_SHOP, $this->previousContextShopId);
+        } elseif (Shop::CONTEXT_GROUP === $this->previousShopContext) {
+            Shop::setContext(Shop::CONTEXT_GROUP, $this->previousContextShopGroupId);
+        } elseif (Shop::CONTEXT_ALL === $this->previousShopContext) {
+            Shop::setContext(Shop::CONTEXT_ALL);
+        }
 
         parent::tearDown();
     }
@@ -95,9 +128,38 @@ class WsQuantityTest extends TestCase
     }
 
     /**
+     * A shop group request leaves Context::$shop on the shop of the host; the figure must come from the group.
+     */
+    public function testItReportsTheQuantityOfTheShopGroupInContext(): void
+    {
+        $group = new ShopGroup();
+        $group->name = 'ws quantity test group';
+        $group->share_stock = false;
+        $group->active = true;
+        $group->add();
+        $second = $this->addShop((int) $group->id);
+
+        try {
+            StockAvailable::setQuantity(self::PRODUCT_ID, 0, 300, 1);
+            StockAvailable::setQuantity(self::PRODUCT_ID, 0, 77, $second);
+
+            Shop::setContext(Shop::CONTEXT_GROUP, (int) $group->id);
+            Product::resetStaticCache();
+            Cache::clean('*');
+
+            $this->assertSame(1, (int) Context::getContext()->shop->id);
+            $this->assertSame(77, (int) (new Product(self::PRODUCT_ID))->getWsQuantity());
+        } finally {
+            $this->removeShop($second);
+            Db::getInstance()->delete('shop_group', 'id_shop_group = ' . (int) $group->id);
+            Shop::resetStaticCache();
+        }
+    }
+
+    /**
      * Turns the installation into a two-shop one for the duration of a single test.
      */
-    private function addShop(): int
+    private function addShop(int $idShopGroup = 1): int
     {
         Db::getInstance()->execute(
             'INSERT INTO ' . _DB_PREFIX_ . 'configuration (name, value, date_add, date_upd)
@@ -108,7 +170,7 @@ class WsQuantityTest extends TestCase
 
         $shop = new Shop();
         $shop->active = true;
-        $shop->id_shop_group = 1;
+        $shop->id_shop_group = $idShopGroup;
         $shop->id_category = 2;
         $shop->theme_name = _THEME_NAME_;
         $shop->name = 'ws quantity test shop';
