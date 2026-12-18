@@ -154,15 +154,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
         string $paymentModuleName,
         string $orderStatus
     ) {
-        $orderStates = OrderState::getOrderStates(Context::getContext()->language->id);
-        $orderStatusId = null;
-
-        foreach ($orderStates as $state) {
-            if ($state['name'] === $orderStatus) {
-                $orderStatusId = (int) $state['id_order_state'];
-            }
-        }
-
         /** @var OrderId $orderId */
         $orderId = $this->getCommandBus()->handle(
             new AddOrderFromBackOfficeCommand(
@@ -170,11 +161,52 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
                 (int) Context::getContext()->employee->id,
                 '',
                 $paymentModuleName,
-                $orderStatusId
+                $this->getOrderStateIdByName($orderStatus)
             )
         );
 
         SharedStorage::getStorage()->set($orderReference, $orderId->getValue());
+    }
+
+    /**
+     * Builds the command with named arguments only, the way the Admin API denormalizer does,
+     * so employeeId and orderMessage fall back to their default values.
+     *
+     * @When I add order :orderReference from cart :cartReference with :paymentModuleName payment method and :orderStatus order status without employee and order message
+     *
+     * @param string $orderReference
+     * @param string $cartReference
+     * @param string $paymentModuleName
+     * @param string $orderStatus
+     */
+    public function placeOrderWithoutEmployeeAndOrderMessage(
+        string $orderReference,
+        string $cartReference,
+        string $paymentModuleName,
+        string $orderStatus
+    ): void {
+        /** @var OrderId $orderId */
+        $orderId = $this->getCommandBus()->handle(
+            new AddOrderFromBackOfficeCommand(
+                cartId: (int) SharedStorage::getStorage()->get($cartReference),
+                paymentModuleName: $paymentModuleName,
+                orderStateId: $this->getOrderStateIdByName($orderStatus)
+            )
+        );
+
+        SharedStorage::getStorage()->set($orderReference, $orderId->getValue());
+    }
+
+    private function getOrderStateIdByName(string $orderStatus): ?int
+    {
+        $orderStatusId = null;
+        foreach (OrderState::getOrderStates(Context::getContext()->language->id) as $state) {
+            if ($state['name'] === $orderStatus) {
+                $orderStatusId = (int) $state['id_order_state'];
+            }
+        }
+
+        return $orderStatusId;
     }
 
     /**
