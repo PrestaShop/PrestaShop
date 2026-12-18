@@ -265,6 +265,53 @@ class ProductControllerTest extends FormGridControllerTestCase
         $this->assertCount($initialEntityCount - 1, $newProducts);
     }
 
+    public function testArrayFilterValuesAreIgnored(): void
+    {
+        $this->client->disableReboot();
+
+        $products = $this->getEntitiesFromGrid([
+            'product' => [
+                'filters' => [
+                    'name' => [self::TEST_NAME],
+                    'reference' => ['demo'],
+                    'category' => ['Home'],
+                    'active' => ['1'],
+                    'id_category' => ['2'],
+                    'position' => ['1'],
+                ],
+            ],
+        ]);
+        $this->assertNotEmpty($products);
+
+        // The filters sent above are persisted for the employee, the grid must still display once they are reloaded
+        $this->assertNotEmpty($this->getEntitiesFromGrid());
+
+        $this->resetGridFilters();
+    }
+
+    public function testInvalidScalarFilterValuesAreIgnored(): void
+    {
+        $this->client->disableReboot();
+
+        $products = $this->getEntitiesFromGrid([
+            'product' => [
+                'filters' => [
+                    'id_product' => '5',
+                    'final_price_tax_excluded' => 'abc',
+                    'quantity' => ['min_field' => 'abc'],
+                    'id_category' => '2',
+                    'position' => '1',
+                ],
+            ],
+        ]);
+        $this->assertNotEmpty($products);
+
+        // The filters sent above are persisted for the employee, the grid must still display once they are reloaded
+        $this->assertNotEmpty($this->getEntitiesFromGrid());
+
+        $this->resetGridFilters();
+    }
+
     /**
      * {@inheritDoc}
      */

@@ -20,6 +20,7 @@ use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\GridDefinitionFactoryInte
 use PrestaShop\PrestaShop\Core\Grid\Definition\GridDefinition;
 use PrestaShop\PrestaShop\Core\Grid\Filter\Filter;
 use PrestaShop\PrestaShop\Core\Grid\Filter\GridFilterFormFactoryInterface;
+use PrestaShop\PrestaShop\Core\Grid\Filter\GridFilterValueSanitizer;
 use PrestaShop\PrestaShop\Core\Grid\Grid;
 use PrestaShop\PrestaShop\Core\Grid\GridFactory;
 use PrestaShop\PrestaShop\Core\Grid\GridInterface;
@@ -74,13 +75,15 @@ class FeatureValueGridFactory extends GridFactory
             'definition' => $definition,
         ]);
 
+        $filterForm = $this->filterFormFactory->create($definition);
+        (new GridFilterValueSanitizer())->sanitizeSearchCriteria($filterForm, $searchCriteria);
+
         $data = $this->dataFactory->getData($searchCriteria);
 
         $this->hookDispatcher->dispatchWithParameters('action' . Container::camelize($definition->getId()) . 'GridDataModifier', [
             'data' => &$data,
         ]);
 
-        $filterForm = $this->filterFormFactory->create($definition);
         $filterForm->setData($searchCriteria->getFilters());
 
         return new Grid(
