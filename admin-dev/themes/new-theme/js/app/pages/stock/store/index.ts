@@ -5,7 +5,7 @@
 /* eslint-disable no-param-reassign */
 
 import {createStore} from 'vuex';
-import _ from 'lodash';
+import values from 'lodash/values';
 import * as actions from './actions';
 import mutations from './mutations';
 
@@ -51,7 +51,7 @@ const getters = {
   categories(rootState: Record<string, any>) {
     function convert(categories: Record<string, any>) {
       categories.forEach((category: Record<string, any>) => {
-        category.children = _.values(category.children);
+        category.children = values(category.children);
         rootState.categoryList.push(category);
         category.id = `${category.id_parent}-${category.id_category}`;
         convert(category.children);

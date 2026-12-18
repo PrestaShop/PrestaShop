@@ -9,7 +9,7 @@ import ConfirmModal from '@components/modal';
 // @ts-ignore-next-line
 import Bloodhound from 'typeahead.js';
 import {isUndefined} from '@components/typeguard';
-import {escape} from 'lodash';
+import escape from 'lodash/escape';
 
 const EntitySearchInputMap = ComponentsMap.entitySearchInput;
 

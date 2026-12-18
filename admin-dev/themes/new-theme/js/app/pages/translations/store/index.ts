@@ -3,7 +3,7 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 import {createStore} from 'vuex';
-import _ from 'lodash';
+import values from 'lodash/values';
 import * as actions from './actions';
 import mutations from './mutations';
 
@@ -55,7 +55,7 @@ const getters = {
     function convert(domains: Array<Record<string, any>>): Array<Record<string, any>> {
       domains.forEach((domain: Record<string, any>) => {
         /* eslint-disable */
-        domain.children = _.values(domain.children);
+        domain.children = values(domain.children);
         domain.extraLabel = domain.total_missing_translations;
         domain.dataValue = domain.domain_catalog_link;
         domain.warning = Boolean(domain.total_missing_translations);

@@ -3,7 +3,7 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
-import _ from 'lodash';
+import isEqual from 'lodash/isEqual';
 import ProductEventMap from '@pages/product/product-event-map';
 import {EventEmitter} from 'events';
 import ProductMap from '@pages/product/product-map';
@@ -267,7 +267,7 @@ export default class ProductPartialUpdater {
       // or it will be ignored)
       if (!Object.prototype.hasOwnProperty.call(currentData, fieldName)) {
         currentData[fieldName] = '';
-      } else if (_.isEqual(currentData[fieldName], fieldValue)) {
+      } else if (isEqual(currentData[fieldName], fieldValue)) {
         delete currentData[fieldName];
       }
     });

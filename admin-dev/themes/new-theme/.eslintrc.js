@@ -1,5 +1,14 @@
 // http://eslint.org/docs/user-guide/configuring
 
+// Restated in the TS override, whose airbnb-base preset would switch it off again.
+const noRestrictedImports = [
+  'error',
+  {
+    name: 'lodash',
+    message: 'Import each function from its own module (lodash/debounce) to keep the library out of the bundles.',
+  },
+];
+
 module.exports = {
   root: true,
   env: {
@@ -69,6 +78,7 @@ module.exports = {
         message: 'Use window variable instead.',
       },
     ],
+    'no-restricted-imports': noRestrictedImports,
     'prefer-destructuring': ['error', {object: true, array: false}],
     'vue/script-indent': [
       'error',
@@ -139,6 +149,7 @@ module.exports = {
         'no-use-before-define': 0,
         'spaced-comment': 0,
         '@typescript-eslint/no-extra-semi': 0,
+        'no-restricted-imports': noRestrictedImports,
         'max-len': ['error', {ignoreComments: true, code: 130}],
         'class-methods-use-this': 0,
         'no-alert': 0,

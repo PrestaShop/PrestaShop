@@ -3,7 +3,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
-import _ from 'lodash';
+import isArray from 'lodash/isArray';
+import toString from 'lodash/toString';
 // @ts-ignore
 import Bloodhound from 'typeahead.js';
 
@@ -15,12 +16,12 @@ import Bloodhound from 'typeahead.js';
  */
 function getObjTokenizer(tokenizer: any) {
   return function setKey(...args: any) {
-    const tokenizerKeys = _.isArray(args[0]) ? args[0] : args;
+    const tokenizerKeys = isArray(args[0]) ? args[0] : args;
 
     return function tokenize(val: Array<string>) {
       let tokens: Array<string> = [];
       tokenizerKeys.forEach((key: number) => {
-        tokens = tokens.concat(tokenizer(_.toString(val[key])));
+        tokens = tokens.concat(tokenizer(toString(val[key])));
       });
 
       return tokens;
