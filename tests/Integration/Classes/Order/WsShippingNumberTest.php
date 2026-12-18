@@ -8,16 +8,20 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Classes\Order;
 
+use Cache;
 use Carrier;
 use Configuration;
 use Context;
 use Country;
 use Currency;
 use Db;
+use Hook;
 use Language;
 use Mail;
+use Module;
 use Order;
 use PHPUnit\Framework\TestCase;
+use Tests\Resources\DatabaseDump;
 
 /**
  * Writing a tracking number through the orders resource behaves as writing it through order_carriers.
@@ -26,6 +30,8 @@ use PHPUnit\Framework\TestCase;
 class WsShippingNumberTest extends TestCase
 {
     private const CARRIER_URL = 'https://tracking.example.test/@';
+
+    private const HOOK_NAME = 'actionAdminOrdersTrackingNumberUpdate';
 
     private int $idOrder = 0;
 
@@ -36,6 +42,8 @@ class WsShippingNumberTest extends TestCase
     private ?Carrier $carrier = null;
 
     private string $carrierUrl = '';
+
+    private bool $hookListened = false;
 
     /** @var array<string, string> */
     private array $configuration = [];
@@ -90,6 +98,12 @@ class WsShippingNumberTest extends TestCase
     {
         unset($_GET['sendemail']);
 
+        if ($this->hookListened) {
+            DatabaseDump::restoreTables(['hook', 'hook_module']);
+            Cache::clean('*');
+            Hook::$executed_hooks = [];
+        }
+
         if ($this->carrier !== null) {
             $this->carrier->url = $this->carrierUrl;
             $this->carrier->update();
@@ -130,6 +144,54 @@ class WsShippingNumberTest extends TestCase
 
         $this->assertTrue($order->setWsShippingNumber('TRACKING-13912-QUIET'));
         $this->assertSame('TRACKING-13912-QUIET', $this->storedTrackingNumber());
+    }
+
+    public function testAFailedMailStillNotifiesModules(): void
+    {
+        $this->listenToTheTrackingHook();
+        $_GET['sendemail'] = 1;
+
+        $this->assertFalse((new Order($this->idOrder))->setWsShippingNumber('TRACKING-13912-HOOK'));
+        $this->assertContains(self::HOOK_NAME, Hook::$executed_hooks);
+    }
+
+    public function testANumberThatOnlyLosesItsLeadingZerosNotifiesModules(): void
+    {
+        $this->storeTrackingNumber('00123');
+        $this->listenToTheTrackingHook();
+
+        $this->assertTrue((new Order($this->idOrder))->setWsShippingNumber('123'));
+        $this->assertContains(self::HOOK_NAME, Hook::$executed_hooks);
+    }
+
+    public function testAnUnchangedNumberDoesNotNotifyModules(): void
+    {
+        $this->storeTrackingNumber('123');
+        $this->listenToTheTrackingHook();
+
+        $this->assertTrue((new Order($this->idOrder))->setWsShippingNumber('123'));
+        $this->assertNotContains(self::HOOK_NAME, Hook::$executed_hooks);
+    }
+
+    /**
+     * Hook::exec() only records a hook that has a module registered on it.
+     */
+    private function listenToTheTrackingHook(): void
+    {
+        DatabaseDump::restoreTables(['hook', 'hook_module']);
+        Module::getInstanceByName('ps_banner')->registerHook(self::HOOK_NAME);
+        Cache::clean('*');
+        $this->hookListened = true;
+        Hook::$executed_hooks = [];
+    }
+
+    private function storeTrackingNumber(string $trackingNumber): void
+    {
+        Db::getInstance()->update(
+            'order_carrier',
+            ['tracking_number' => pSQL($trackingNumber)],
+            'id_order_carrier = ' . $this->idOrderCarrier
+        );
     }
 
     private function storedTrackingNumber(): string

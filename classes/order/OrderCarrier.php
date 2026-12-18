@@ -171,7 +171,8 @@ class OrderCarrierCore extends ObjectModel
             return false;
         }
 
-        $trackingNumberChanged = $this->tracking_number !== '' && $this->tracking_number != $previousTrackingNumber;
+        $trackingNumber = (string) $this->tracking_number;
+        $trackingNumberChanged = '' !== $trackingNumber && $trackingNumber !== $previousTrackingNumber;
         $sendemail = (bool) Tools::getValue('sendemail', false);
         $order = null;
 
@@ -180,10 +181,6 @@ class OrderCarrierCore extends ObjectModel
             if (!Validate::isLoadedObject($order)) {
                 throw new PrestaShopException('Can\'t load Order object');
             }
-        }
-
-        if ($sendemail && !$this->sendInTransitEmail($order)) {
-            return false;
         }
 
         if ($trackingNumberChanged) {
@@ -200,6 +197,11 @@ class OrderCarrierCore extends ObjectModel
                 false,
                 (int) $order->id_shop
             );
+        }
+
+        // The number is already stored: a failed mail must not cost the modules their notification
+        if ($sendemail && !$this->sendInTransitEmail($order)) {
+            return false;
         }
 
         return true;
