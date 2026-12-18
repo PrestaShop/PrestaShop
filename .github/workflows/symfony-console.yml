@@ -98,6 +98,12 @@ jobs:
             exit 1
           fi
 
+      # Force the cache of the container the installer boots (admin kernel, prod environment) before the install, while
+      # the shop has no settings file yet: the install only succeeds if the cache clearing integrated in the install
+      # process works as expected, otherwise the installer boots on this outdated container and fails
+      - name: Force the cache of the admin container before the install
+        run: ./bin/console --env=prod --app-id=admin
+
       # Now install the shop
       - name: Setup Environment
         timeout-minutes: 15
@@ -105,14 +111,16 @@ jobs:
         with:
           PHP_VERSION: 8.1
           ENABLE_SSL: 'true'
-          INSTALL_AUTO: 'false'
+          INSTALL_AUTO: 'true'
+          # The docker switches the debug mode of the shop off, so it is installed and runs in prod
+          DEV_MODE: 'false'
       - name: Setup Environment failure
         uses: ./.github/actions/setup-env-export-logs
         with:
           DOCKER_PREFIX: ${{ env.DOCKER_PREFIX }}
           ARTIFACT_NAME: setup-symfony-console-${{ matrix.app-id }}
           ENABLE_SSL: 'true'
-          INSTALL_AUTO: 'false'
+          INSTALL_AUTO: 'true'
         if: failure()
 
       # Retest the console after shop install
@@ -123,3 +131,9 @@ jobs:
           docker exec ${{ env.DOCKER_PREFIX }}-prestashop-git-1 php -d memory_limit=-1 ./bin/console cache:clear --env=prod --app-id=${{ matrix.app-id }}
           docker exec ${{ env.DOCKER_PREFIX }}-prestashop-git-1 php ./bin/console cache:clear --env=dev --no-warmup --app-id=${{ matrix.app-id }}
           docker exec ${{ env.DOCKER_PREFIX }}-prestashop-git-1 php ./bin/console cache:clear --env=prod --no-warmup --app-id=${{ matrix.app-id }}
+
+      # The debug mode of the shop is off (DEV_MODE above): its environment is prod, the default of the console stays dev
+      - name: Check bin/console only follows the debug mode of the shop with --env=ps_env
+        run: |
+          docker exec ${{ env.DOCKER_PREFIX }}-prestashop-git-1 php ./bin/console --version --no-ansi --app-id=${{ matrix.app-id }} | grep 'env: dev'
+          docker exec ${{ env.DOCKER_PREFIX }}-prestashop-git-1 php ./bin/console --version --no-ansi --env=ps_env --app-id=${{ matrix.app-id }} | grep 'env: prod'

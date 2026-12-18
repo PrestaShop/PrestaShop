@@ -405,6 +405,8 @@ class InstallControllerConsoleProcess extends InstallControllerConsole implement
 
         global $kernel;
         $kernel = new AdminKernel(_PS_ENV_, _PS_MODE_DEV_);
+        // A container cached before the settings file existed (bin/console run on a shop not installed yet) has no database settings
+        (new Filesystem())->remove($kernel->getCacheDir());
         $kernel->boot();
     }
 

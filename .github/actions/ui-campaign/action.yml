@@ -55,7 +55,7 @@ runs:
         CLIENT_SECRET_API: 18c7b983c2eaa22a111609ce2b1c435e
       run: |
         # As the user the shop runs with: root would leave cache files the shop cannot write
-        docker exec -u www-data ${{ steps.names.outputs.docker_prefix }}-prestashop-git-1 php ./bin/console prestashop:api-client create --env=dev "$CLIENT_ID_API" --all-scopes --name='Test client' --description='Test client with all scopes' --timeout=3600 --secret="$CLIENT_SECRET_API"
+        docker exec -u www-data ${{ steps.names.outputs.docker_prefix }}-prestashop-git-1 php ./bin/console prestashop:api-client create "$CLIENT_ID_API" --all-scopes --name='Test client' --description='Test client with all scopes' --timeout=3600 --secret="$CLIENT_SECRET_API"
 
     - name: Setup Keycloak
       if: inputs.TEST_CAMPAIGN == 'functional:API'
