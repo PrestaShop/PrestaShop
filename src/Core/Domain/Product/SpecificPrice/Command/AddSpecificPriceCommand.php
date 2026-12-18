@@ -10,6 +10,7 @@ namespace PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\Command;
 
 use DateTime;
 use DateTimeInterface;
+use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CountryConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Country\ValueObject\CountryId;
 use PrestaShop\PrestaShop\Core\Domain\Country\ValueObject\CountryIdInterface;
@@ -114,9 +115,9 @@ class AddSpecificPriceCommand
     /**
      * @param int $productId
      * @param string $reductionType
-     * @param string $reductionValue
+     * @param string|DecimalNumber $reductionValue
      * @param bool $includeTax
-     * @param string $fixedPrice
+     * @param string|DecimalNumber $fixedPrice
      * @param int $fromQuantity
      * @param DateTimeInterface $dateTimeFrom
      * @param DateTimeInterface $dateTimeTo
@@ -127,16 +128,16 @@ class AddSpecificPriceCommand
     public function __construct(
         int $productId,
         string $reductionType,
-        string $reductionValue,
+        string|DecimalNumber $reductionValue,
         bool $includeTax,
-        string $fixedPrice,
+        string|DecimalNumber $fixedPrice,
         int $fromQuantity,
         DateTimeInterface $dateTimeFrom,
         DateTimeInterface $dateTimeTo
     ) {
         $this->productId = new ProductId($productId);
-        $this->reduction = new Reduction($reductionType, $reductionValue);
-        $this->setFixedPrice($fixedPrice);
+        $this->reduction = new Reduction($reductionType, (string) $reductionValue);
+        $this->setFixedPrice((string) $fixedPrice);
         $this->includesTax = $includeTax;
         $this->fromQuantity = $fromQuantity;
         $this->shopId = new NoShopId();
