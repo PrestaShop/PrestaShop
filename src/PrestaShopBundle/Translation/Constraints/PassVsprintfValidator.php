@@ -27,7 +27,9 @@ class PassVsprintfValidator extends ConstraintValidator
             throw new UnexpectedTypeException($translation, 'PrestaShopBundle\Entity\Translation');
         }
 
-        $sourceArgumentCount = $this->countArgumentsOfTranslation($translation->getKey());
+        // The translator only replaces named %param% placeholders when the source has some, otherwise it uses vsprintf()
+        $hasNamedParameters = 1 === preg_match(Translator::$regexClassicParams, $translation->getKey());
+        $sourceArgumentCount = $this->countArgumentsOfTranslation($translation->getKey(), $hasNamedParameters);
         $translatedString = $translation->getTranslation();
 
         if (0 === $sourceArgumentCount) {
@@ -39,16 +41,24 @@ class PassVsprintfValidator extends ConstraintValidator
             }
         }
 
-        if ($sourceArgumentCount != $this->countArgumentsOfTranslation($translatedString)) {
+        if ($sourceArgumentCount != $this->countArgumentsOfTranslation($translatedString, $hasNamedParameters)) {
             $this->context->buildViolation($constraint->message)
                 ->addViolation();
         }
     }
 
-    private function countArgumentsOfTranslation(string $property): int
+    private function countArgumentsOfTranslation(string $property, bool $hasNamedParameters): int
     {
         if (empty($property)) {
             return 0;
+        }
+        if ($hasNamedParameters) {
+            // Named %param% placeholders are replaced with strtr(), not vsprintf(), so a % right after one
+            // ("%value%% of") stays a literal sign unless it opens the next named placeholder
+            $property = preg_replace('/%\w+%(?:%(?!\w+%))?/', '', $property);
+            if (null === $property) {
+                throw new Exception('Preg_replace failed');
+            }
         }
         $matches = [];
         if (preg_match_all(Translator::$regexSprintfParams, $property, $matches) === false) {
