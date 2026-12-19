@@ -88,7 +88,7 @@ describe('API : Check endpoints', async () => {
     '/attributes/groups: GET',
     // tests/UI/campaigns/functional/API/02_endpoints/attribute/10_postAttributesGroup.ts
     '/attributes/groups: POST',
-    // @todo: add tests
+    // tests/UI/campaigns/functional/API/02_endpoints/carrier/01_getCarriersSearchCompatibleCarriers.ts
     '/carriers/search-compatible-carriers: GET',
     // @todo: add tests
     '/carriers/{carrierId}/ranges: GET',
