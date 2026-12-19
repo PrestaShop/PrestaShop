@@ -11,6 +11,7 @@ use PrestaShop\PrestaShop\Core\Domain\ValueObject\Reduction;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+use Symfony\Component\Validator\Exception\UnexpectedValueException;
 
 /**
  * Validates discount amount with the nested value structure:
@@ -29,7 +30,7 @@ class DiscountAmountValidator extends ConstraintValidator
         }
 
         if (!is_array($value)) {
-            throw new UnexpectedTypeException($value, 'array');
+            throw new UnexpectedValueException($value, 'array');
         }
 
         $type = $value['type'] ?? null;

@@ -19,6 +19,8 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
  */
 class DefaultLanguageValidatorTest extends ConstraintValidatorTestCase
 {
+    use WrongTypeViolationAssertionTrait;
+
     private const DEFAULT_LANG_ID = 1;
     private const DEFAULT_LANG_LOCALE = 'en-US';
 
@@ -49,42 +51,32 @@ class DefaultLanguageValidatorTest extends ConstraintValidatorTestCase
     /**
      * @dataProvider getIncorrectTypes
      */
-    public function testItDetectsIncorrectValueType($incorrectType, bool $expectViolation = false)
+    public function testWrongValueTypeIsConvertedToViolation($incorrectType)
     {
-        $constraint = new DefaultLanguage();
-
-        if ($expectViolation) {
-            // For null values, we expect a violation instead of an exception
-            $this->validator->validate($incorrectType, $constraint);
-            $this->buildViolation($constraint->message)
-                ->setParameter('%field_name%', '')
-                ->assertRaised()
-            ;
-        } else {
-            // For other incorrect types (string, boolean), we expect an exception
-            $this->expectException(UnexpectedTypeException::class);
-            $this->validator->validate($incorrectType, $constraint);
-        }
+        $this->assertWrongTypeViolation(
+            $incorrectType,
+            new DefaultLanguage(),
+            $this->createValidator(),
+            'array'
+        );
     }
 
     public static function getIncorrectTypes(): iterable
     {
-        yield 'string value' => [
-            '',
-            false,
-        ];
+        yield 'string value' => [''];
+        yield 'boolean value' => [false];
+    }
 
-        yield 'boolean value' => [
-            false,
-            false,
-        ];
+    public function testNullValueRaisesViolation(): void
+    {
+        $constraint = new DefaultLanguage();
 
-        // Not allowed unless allowNull is set (see in getValidValues)
-        // Null values now raise a violation instead of throwing an exception
-        yield 'null value' => [
-            null,
-            true,
-        ];
+        $this->validator->validate(null, $constraint);
+
+        $this->buildViolation($constraint->message)
+            ->setParameter('%field_name%', '')
+            ->assertRaised()
+        ;
     }
 
     /**

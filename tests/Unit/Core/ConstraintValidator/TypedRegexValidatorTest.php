@@ -14,6 +14,8 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
 class TypedRegexValidatorTest extends ConstraintValidatorTestCase
 {
+    use WrongTypeViolationAssertionTrait;
+
     protected const ALLOW_ACCENTED_CHARS_CONFIG_NAME = 'PS_ALLOW_ACCENTED_CHARS_URL';
 
     /**
@@ -22,6 +24,16 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     protected $configurationData = [
         self::ALLOW_ACCENTED_CHARS_CONFIG_NAME => '0',
     ];
+
+    public function testWrongValueTypeIsConvertedToViolation(): void
+    {
+        $this->assertWrongTypeViolation(
+            ['invalid'],
+            new TypedRegex(['type' => 'name']),
+            $this->createValidator(),
+            'string'
+        );
+    }
 
     public function testItSucceedsForNameTypeWhenValidCharactersGiven(): void
     {
