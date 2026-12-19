@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Core\Image;
 
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
+use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ValueObject\ProductImageFormatExclusions;
 use PrestaShop\PrestaShop\Core\Image\Exception\ImageFormatConfigurationException;
 
 class ImageFormatConfiguration implements ImageFormatConfigurationInterface
@@ -22,6 +23,7 @@ class ImageFormatConfiguration implements ImageFormatConfigurationInterface
     public const DEFAULT_IMAGE_FORMAT = 'jpg';
 
     private $formatsToGenerate = [];
+    private ?ProductImageFormatExclusions $productExclusions = null;
 
     /**
      * @var ConfigurationInterface
@@ -54,6 +56,15 @@ class ImageFormatConfiguration implements ImageFormatConfigurationInterface
         }
 
         return $this->formatsToGenerate;
+    }
+
+    public function getProductGenerationFormats(int $imageTypeId): array
+    {
+        $this->productExclusions ??= ProductImageFormatExclusions::fromConfiguration(
+            (string) $this->configuration->get(ProductImageFormatExclusions::CONFIGURATION_KEY)
+        );
+
+        return $this->productExclusions->filter($this->getGenerationFormats(), $imageTypeId);
     }
 
     public function addGenerationFormat(string $format): void

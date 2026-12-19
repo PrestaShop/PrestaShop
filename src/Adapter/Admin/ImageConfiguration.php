@@ -8,6 +8,7 @@ namespace PrestaShop\PrestaShop\Adapter\Admin;
 
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Core\Configuration\DataConfigurationInterface;
+use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ValueObject\ProductImageFormatExclusions;
 
 /**
  * Manages the configuration data about image.
@@ -31,6 +32,9 @@ class ImageConfiguration implements DataConfigurationInterface
     {
         return [
             'formats' => $this->configuration->get('PS_IMAGE_FORMAT'),
+            'product-exclusions' => ProductImageFormatExclusions::fromConfiguration(
+                (string) $this->configuration->get(ProductImageFormatExclusions::CONFIGURATION_KEY)
+            ),
             'base-format' => $this->configuration->get('PS_IMAGE_QUALITY'),
             'avif-quality' => (int) $this->configuration->get('PS_AVIF_QUALITY'),
             'jpeg-quality' => (int) $this->configuration->get('PS_JPEG_QUALITY'),
@@ -52,6 +56,9 @@ class ImageConfiguration implements DataConfigurationInterface
 
         if ($this->validateConfiguration($configuration)) {
             $this->configuration->set('PS_IMAGE_FORMAT', $configuration['formats']);
+            if (isset($configuration['product-exclusions'])) {
+                $this->configuration->set(ProductImageFormatExclusions::CONFIGURATION_KEY, $configuration['product-exclusions']->toConfiguration());
+            }
             $this->configuration->set('PS_IMAGE_QUALITY', $configuration['base-format']);
             $this->configuration->set('PS_AVIF_QUALITY', (int) $configuration['avif-quality']);
             $this->configuration->set('PS_JPEG_QUALITY', (int) $configuration['jpeg-quality']);

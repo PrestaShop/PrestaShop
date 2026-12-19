@@ -10,11 +10,37 @@ namespace Tests\Unit\Core\Image;
 
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Configuration;
+use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ValueObject\ProductImageFormatExclusions;
 use PrestaShop\PrestaShop\Core\Image\Exception\ImageFormatConfigurationException;
 use PrestaShop\PrestaShop\Core\Image\ImageFormatConfiguration;
 
 class ImageFormatConfigurationTest extends TestCase
 {
+    public function testProductExclusionsOnlyNarrowTheConfiguredFormats(): void
+    {
+        $configuration = $this->createStub(Configuration::class);
+        $configuration->method('get')->willReturnCallback(static fn (string $key) => match ($key) {
+            ImageFormatConfiguration::IMAGE_FORMAT_CONFIGURATION_KEY => 'webp,avif',
+            ProductImageFormatExclusions::CONFIGURATION_KEY => '{"webp":[1,2],"avif":[2,3]}',
+            default => null,
+        });
+        $formats = new ImageFormatConfiguration($configuration);
+
+        self::assertSame(['jpg', 'avif'], $formats->getProductGenerationFormats(1));
+        self::assertSame(['jpg'], $formats->getProductGenerationFormats(2));
+        self::assertSame(['jpg', 'webp'], $formats->getProductGenerationFormats(3));
+        self::assertSame(['jpg', 'webp', 'avif'], $formats->getProductGenerationFormats(4));
+        self::assertSame(['jpg', 'webp', 'avif'], $formats->getGenerationFormats());
+    }
+
+    public function testMissingExclusionsKeepExistingSettings(): void
+    {
+        $configuration = $this->createStub(Configuration::class);
+        $configuration->method('get')->willReturnCallback(static fn (string $key) => ImageFormatConfiguration::IMAGE_FORMAT_CONFIGURATION_KEY === $key ? 'webp' : null);
+
+        self::assertSame(['jpg', 'webp'], (new ImageFormatConfiguration($configuration))->getProductGenerationFormats(1));
+    }
+
     /**
      * Checks if format list given from configuration will be properly processed
      *
