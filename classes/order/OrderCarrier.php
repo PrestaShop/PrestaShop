@@ -161,21 +161,47 @@ class OrderCarrierCore extends ObjectModel
 
     public function updateWs()
     {
+        $previousTrackingNumber = (string) Db::getInstance()->getValue(
+            'SELECT `tracking_number`
+            FROM `' . _DB_PREFIX_ . 'order_carrier`
+            WHERE `id_order_carrier` = ' . (int) $this->id
+        );
+
         if (!parent::update()) {
             return false;
         }
 
+        $trackingNumber = (string) $this->tracking_number;
+        $trackingNumberChanged = '' !== $trackingNumber && $trackingNumber !== $previousTrackingNumber;
         $sendemail = (bool) Tools::getValue('sendemail', false);
+        $order = null;
 
-        if ($sendemail) {
+        if ($sendemail || $trackingNumberChanged) {
             $order = new Order((int) $this->id_order);
             if (!Validate::isLoadedObject($order)) {
                 throw new PrestaShopException('Can\'t load Order object');
             }
+        }
 
-            if (!$this->sendInTransitEmail($order)) {
-                return false;
-            }
+        if ($trackingNumberChanged) {
+            Hook::exec(
+                'actionAdminOrdersTrackingNumberUpdate',
+                [
+                    'order' => $order,
+                    'customer' => new Customer((int) $order->id_customer),
+                    'carrier' => new Carrier((int) $order->id_carrier, (int) $order->getAssociatedLanguage()->getId()),
+                ],
+                null,
+                false,
+                true,
+                false,
+                (int) $order->id_shop
+            );
+        }
+
+        // The number is already stored: a failed mail must not cost the modules their notification
+        if ($sendemail && !$this->sendInTransitEmail($order)) {
+            return false;
         }
 
         return true;
