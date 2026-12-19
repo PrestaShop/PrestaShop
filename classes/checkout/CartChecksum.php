@@ -30,8 +30,6 @@ class CartChecksumCore implements ChecksumInterface
         $uniq_id .= $this->separator;
         $uniq_id .= $cart->id_currency;
         $uniq_id .= $this->separator;
-        $uniq_id .= $cart->id_lang;
-        $uniq_id .= $this->separator;
 
         $uniq_id .= $this->addressChecksum->generateChecksum(new Address($cart->id_address_delivery));
         $uniq_id .= $this->separator;
