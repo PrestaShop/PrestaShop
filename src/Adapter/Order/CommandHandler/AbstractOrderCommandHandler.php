@@ -6,7 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Adapter\Order\CommandHandler;
 
-use Address;
 use Cart;
 use Configuration;
 use Country;
@@ -95,6 +94,8 @@ abstract class AbstractOrderCommandHandler extends AbstractOrderHandler
     }
 
     /**
+     * @deprecated Since 9.3.0, use Cart::getTaxCountry() instead
+     *
      * @param Cart $cart
      *
      * @return Country
@@ -104,10 +105,6 @@ abstract class AbstractOrderCommandHandler extends AbstractOrderHandler
      */
     protected function getCartTaxCountry(Cart $cart): Country
     {
-        $taxAddressType = Configuration::get('PS_TAX_ADDRESS_TYPE');
-        $taxAddressId = property_exists($cart, $taxAddressType) ? $cart->{$taxAddressType} : $cart->id_address_delivery;
-        $taxAddress = new Address($taxAddressId);
-
-        return new Country($taxAddress->id_country);
+        return $cart->getTaxCountry();
     }
 }

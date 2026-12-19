@@ -4,6 +4,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
 class OrderDetailCore extends ObjectModel
@@ -437,7 +439,7 @@ class OrderDetailCore extends ObjectModel
 
     public function updateTaxAmount($order)
     {
-        $address = new Address((int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
+        $address = new Address((int) $order->getTaxAddressId());
         $this->tax_calculator = $this->getTaxCalculatorByAddress($address);
 
         return $this->saveTaxCalculator($order, true);
@@ -562,7 +564,7 @@ class OrderDetailCore extends ObjectModel
         $this->ecotax = Tools::convertPrice((float) $product['ecotax'], (int) $order->id_currency);
 
         // Include VAT
-        if (Configuration::get('PS_TAX')) {
+        if (ServiceLocator::get(TaxationResolver::class)->isTaxEnabled()) {
             $this->setContext((int) $product['id_shop']);
             $this->id_tax_rules_group = (int) Product::getIdTaxRulesGroupByIdProduct((int) $product['id_product'], $this->context);
 
@@ -574,7 +576,7 @@ class OrderDetailCore extends ObjectModel
 
         $this->ecotax_tax_rate = 0;
         if (!empty($product['ecotax'])) {
-            $this->ecotax_tax_rate = Tax::getProductEcotaxRate($order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
+            $this->ecotax_tax_rate = Tax::getProductEcotaxRate($order->getTaxAddressId());
         }
     }
 
@@ -631,7 +633,7 @@ class OrderDetailCore extends ObjectModel
     protected function setDetailProductPrice(Order $order, Cart $cart, $product)
     {
         $this->setContext((int) $product['id_shop']);
-        Product::getPriceStatic((int) $product['id_product'], true, (int) $product['id_product_attribute'], 6, null, false, true, $product['cart_quantity'], false, (int) $order->id_customer, (int) $order->id_cart, (int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE')}, $specific_price, true, true, $this->context);
+        Product::getPriceStatic((int) $product['id_product'], true, (int) $product['id_product_attribute'], 6, null, false, true, $product['cart_quantity'], false, (int) $order->id_customer, (int) $order->id_cart, (int) $order->getTaxAddressId(), $specific_price, true, true, $this->context);
         $this->specificPrice = $specific_price;
         $this->original_product_price = Product::getPriceStatic($product['id_product'], false, (int) $product['id_product_attribute'], 6, null, false, false, 1, false, null, null, null, $null, true, true, $this->context, true, $product['id_customization']);
         $this->product_price = $this->original_product_price;
@@ -694,7 +696,7 @@ class OrderDetailCore extends ObjectModel
             false,
             (int) $order->id_customer,
             null,
-            (int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE')},
+            (int) $order->getTaxAddressId(),
             $null,
             true,
             true,
@@ -799,7 +801,7 @@ class OrderDetailCore extends ObjectModel
      */
     public function createList(Order $order, Cart $cart, $id_order_state, $product_list, $id_order_invoice = 0, $use_taxes = true, $id_warehouse = 0)
     {
-        $this->vat_address = new Address((int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
+        $this->vat_address = new Address((int) $order->getTaxAddressId());
         $this->customer = new Customer((int) $order->id_customer);
 
         $this->id_order = $order->id;
@@ -841,7 +843,7 @@ class OrderDetailCore extends ObjectModel
 
         $carrier = OrderInvoice::getCarrier((int) $this->id_order_invoice);
         if (isset($carrier) && Validate::isLoadedObject($carrier)) {
-            $tax_rate = $carrier->getTaxesRate(new Address((int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE')}));
+            $tax_rate = $carrier->getTaxesRate(new Address((int) $order->getTaxAddressId()));
         }
 
         $this->total_shipping_price_tax_excl = (float) $product['additional_shipping_cost'];

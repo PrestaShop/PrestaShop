@@ -5,6 +5,8 @@
  */
 
 use PrestaShop\PrestaShop\Adapter\ContainerFinder;
+use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Util\Sorter;
 use PrestaShopBundle\Entity\Repository\ShipmentRepository;
 
@@ -42,7 +44,7 @@ class HTMLTemplateInvoiceCore extends HTMLTemplate
         $this->order_invoice = $order_invoice;
         $this->order = new Order((int) $this->order_invoice->id_order);
         $this->smarty = $smarty;
-        $this->smarty->assign('isTaxEnabled', (bool) Configuration::get('PS_TAX'));
+        $this->smarty->assign('isTaxEnabled', ServiceLocator::get(TaxationResolver::class)->isTaxEnabled());
 
         $containerFinder = new ContainerFinder(Context::getContext());
         $this->shipmentRepository = $containerFinder->getContainer()->get(ShipmentRepository::class);
@@ -382,10 +384,7 @@ class HTMLTemplateInvoiceCore extends HTMLTemplate
      */
     public function getTaxTabContent()
     {
-        $address = new Address((int) $this->order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
-        $tax_exempt = Configuration::get('VATNUMBER_MANAGEMENT')
-            && !empty($address->vat_number)
-            && $address->id_country != Configuration::get('VATNUMBER_COUNTRY');
+        $tax_exempt = ServiceLocator::get(TaxationResolver::class)->resolveForAddress((int) $this->order->getTaxAddressId())->vatExempt;
 
         $data = [
             'tax_exempt' => $tax_exempt,

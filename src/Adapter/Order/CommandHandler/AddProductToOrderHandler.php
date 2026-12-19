@@ -31,6 +31,7 @@ use PrestaShop\PrestaShop\Adapter\Order\OrderDetailUpdater;
 use PrestaShop\PrestaShop\Adapter\Order\OrderProductQuantityUpdater;
 use PrestaShop\PrestaShop\Adapter\Order\Repository\OrderDetailRepository;
 use PrestaShop\PrestaShop\Adapter\Shipment\ShipmentProductAssigner;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\DuplicateProductInOrderException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\DuplicateProductInOrderInvoiceException;
@@ -101,6 +102,7 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
         private OrderDetailRepository $orderDetailRepository,
         private FeatureFlagStateCheckerInterface $featureFlagStateCheckerInterface,
         private ShipmentProductAssigner $shipmentProductAssigner,
+        private readonly TaxationResolver $taxationResolver,
     ) {
         $this->context = Context::getContext();
         $this->translator = $translator;
@@ -474,7 +476,7 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
         }
 
         $invoice_address = new Address(
-            (int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE', null, null, $order->id_shop)}
+            $this->taxationResolver->getAddressId((int) $order->id_address_delivery, (int) $order->id_address_invoice, (int) $order->id_shop)
         );
         $carrier = new Carrier((int) $order->id_carrier);
         $taxCalculator = $carrier->getTaxCalculator($invoice_address);

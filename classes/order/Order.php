@@ -4,6 +4,7 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShopBundle\Entity\MutatorType;
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
@@ -325,6 +326,17 @@ class OrderCore extends ObjectModel
         Cache::clean('Order::getIdByCartId_' . (int) $this->id_cart . '_*');
 
         return parent::delete();
+    }
+
+    /**
+     * @return int
+     */
+    public function getTaxAddressId()
+    {
+        return ServiceLocator::get(TaxationResolver::class)->getAddressId(
+            (int) $this->id_address_delivery,
+            (int) $this->id_address_invoice
+        );
     }
 
     public function getTaxCalculationMethod()
@@ -1431,7 +1443,7 @@ class OrderCore extends ObjectModel
             return;
         }
 
-        $address = new Address((int) $this->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
+        $address = new Address((int) $this->getTaxAddressId());
         $carrier = new Carrier((int) $this->id_carrier);
         $tax_calculator = (Configuration::get('PS_ATCP_SHIPWRAP')) ? ServiceLocator::get('AverageTaxOfProductsTaxCalculator')->setIdOrder($this->id) : $carrier->getTaxCalculator($address);
         $order_invoice->total_discount_tax_excl = $this->total_discounts_tax_excl;
