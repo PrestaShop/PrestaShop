@@ -40,11 +40,18 @@ class MemcacheServerManager
      */
     public function addServer($serverIp, $serverPort, $serverWeight)
     {
-        $this->connection->executeStatement('INSERT INTO ' . $this->tableName . ' (ip, port, weight) VALUES(:serverIp, :serverPort, :serverWeight)', [
-            'serverIp' => $serverIp,
-            'serverPort' => (int) $serverPort,
-            'serverWeight' => (int) $serverWeight,
-        ]);
+        $this->connection->createQueryBuilder()
+            ->insert($this->tableName)
+            ->values([
+                'ip' => ':serverIp',
+                'port' => ':serverPort',
+                'weight' => ':serverWeight',
+            ])
+            ->setParameter('serverIp', $serverIp)
+            ->setParameter('serverPort', (int) $serverPort)
+            ->setParameter('serverWeight', (int) $serverWeight)
+            ->executeStatement()
+        ;
 
         return [
             'id' => $this->connection->lastInsertId(),
@@ -98,6 +105,11 @@ class MemcacheServerManager
      */
     public function getServers()
     {
-        return $this->connection->fetchAllAssociative('SELECT * FROM ' . $this->tableName);
+        return $this->connection->createQueryBuilder()
+            ->select('*')
+            ->from($this->tableName)
+            ->executeQuery()
+            ->fetchAllAssociative()
+        ;
     }
 }
