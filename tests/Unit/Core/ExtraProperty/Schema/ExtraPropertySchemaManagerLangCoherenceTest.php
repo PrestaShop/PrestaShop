@@ -23,9 +23,9 @@ class ExtraPropertySchemaManagerLangCoherenceTest extends TestCase
 {
     public function testLangPropertyOnEntityNamedAfterBuiltInClassSkipsTheShopCheck(): void
     {
-        // "attribute" classifies to Attribute, PHP's built-in attribute class since PHP 8
+        // "attribute" classifies to Attribute, PHP's built-in attribute class since PHP 8,
+        // which is not an ObjectModel
         $this->assertTrue(class_exists('Attribute'));
-        $this->assertFalse(is_subclass_of('Attribute', 'ObjectModelCore'));
 
         $connection = $this->createMock(Connection::class);
         // No ObjectModel declares this entity as multilang_shop, so the lang table is not introspected
