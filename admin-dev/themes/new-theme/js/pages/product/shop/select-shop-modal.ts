@@ -4,6 +4,7 @@
  */
 import {Modal} from '@components/modal';
 import ProductMap from '@pages/product/product-map';
+import getShopEditionUrl from '@pages/product/shop/shop-edition-url';
 import {isUndefined} from '@components/typeguard';
 
 export default function selectShopForEdition(editButton: HTMLElement, shopIds: string[]): void {
@@ -28,7 +29,11 @@ export default function selectShopForEdition(editButton: HTMLElement, shopIds: s
       selector.classList.add('d-none');
     } else {
       selector.addEventListener('click', () => {
-        document.location.href = `${editButton.getAttribute('href')}&setShopContext=s-${selector.dataset.shopId}`;
+        document.location.href = getShopEditionUrl(
+          <string> editButton.getAttribute('href'),
+          <string> selector.dataset.shopId,
+          document.location.href,
+        );
       });
     }
   });
