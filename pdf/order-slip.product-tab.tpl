@@ -68,7 +68,7 @@
 								</td></tr></table>
 							</td>
 
-							<td class="center">({$customization.quantity})</td>
+							<td class="center">({$order_detail.product_quantity})</td>
 							<td class="product"></td>
 							<td class="product"></td>
 						</tr>
