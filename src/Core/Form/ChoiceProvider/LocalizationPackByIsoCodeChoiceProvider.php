@@ -7,6 +7,7 @@
 namespace PrestaShop\PrestaShop\Core\Form\ChoiceProvider;
 
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
+use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 use PrestaShop\PrestaShop\Core\Localization\Pack\Loader\LocalizationPackLoaderInterface;
 use Symfony\Component\Finder\Finder;
@@ -103,7 +104,7 @@ final class LocalizationPackByIsoCodeChoiceProvider implements FormChoiceProvide
         }
 
         // sort choices alphabetically
-        ksort($choices);
+        FormChoiceFormatter::sortChoicesByLabel($choices);
 
         return $choices;
     }
