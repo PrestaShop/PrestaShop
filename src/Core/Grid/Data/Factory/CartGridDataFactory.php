@@ -75,9 +75,10 @@ class CartGridDataFactory implements GridDataFactoryInterface
     private function setRecordData(array $record): array
     {
         $cartForViewing = $this->queryBus->handle(new GetCartForViewing((int) $record['id_cart']));
+        // The cart summary is computed in the cart's own currency, so display it with that currency.
         $record['cart_total'] = $this->locale->formatPrice(
             $cartForViewing->getCartSummary()['total_products'],
-            $this->currencyContext->getIsoCode()
+            !empty($record['currency_iso_code']) ? (string) $record['currency_iso_code'] : $this->currencyContext->getIsoCode()
         );
 
         $record['unremovable'] = $record['status'] === CartStatus::ORDERED;
