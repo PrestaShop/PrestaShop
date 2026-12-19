@@ -18,6 +18,14 @@ class CacheTest extends TestCase
     {
         parent::setUp();
 
+        Cache::setInstanceForTesting($this->createCacheSharingTheArray());
+    }
+
+    /**
+     * Each instance keeps its own copy of the table maps, like a PHP process, while sharing the stored entries.
+     */
+    private function createCacheSharingTheArray(): CacheMemcache
+    {
         $memcachedMock = $this->getMockBuilder(CacheMemcache::class)
             ->onlyMethods(['_set', '_get', '_delete', '_deleteMulti'])
             ->getMock();
@@ -27,7 +35,7 @@ class CacheTest extends TestCase
         $memcachedMock->method('_delete')->willReturnCallback([$this, 'deleteFromArray']);
         $memcachedMock->method('_deleteMulti')->willReturnCallback([$this, 'deleteMultiFromArray']);
 
-        Cache::setInstanceForTesting($memcachedMock);
+        return $memcachedMock;
     }
 
     protected function tearDown(): void
@@ -256,6 +264,60 @@ class CacheTest extends TestCase
     }
 
     // --- providers ---
+
+    public function testWriteInvalidatesAQueryCachedByAnotherRequestAfterTheMapWasLoaded(): void
+    {
+        $requestA = Cache::getInstance();
+        $requestB = $this->createCacheSharingTheArray();
+        $queryA = 'SELECT 1 FROM `' . _DB_PREFIX_ . 'product` WHERE `id_product` = 1';
+        $queryB = 'SELECT 1 FROM `' . _DB_PREFIX_ . 'product` WHERE `id_product` = 2';
+
+        $requestA->setQuery($queryA, ['resultA']);
+        $requestB->setQuery($queryB, ['resultB']);
+        $requestA->deleteQuery('UPDATE `' . _DB_PREFIX_ . 'product` SET `active` = 1 WHERE `id_product` = 2');
+
+        $this->assertArrayNotHasKey($requestA->getQueryHash($queryA), $this->cacheArray);
+        $this->assertArrayNotHasKey($requestA->getQueryHash($queryB), $this->cacheArray);
+    }
+
+    public function testCachingAQueryKeepsTheQueriesAnotherRequestAddedToTheMap(): void
+    {
+        $requestA = Cache::getInstance();
+        $requestB = $this->createCacheSharingTheArray();
+        $table = _DB_PREFIX_ . 'product';
+        $queries = [
+            'SELECT 1 FROM `' . $table . '` WHERE `id_product` = 1',
+            'SELECT 1 FROM `' . $table . '` WHERE `id_product` = 2',
+            'SELECT 1 FROM `' . $table . '` WHERE `id_product` = 3',
+        ];
+
+        $requestA->setQuery($queries[0], ['result']);
+        $requestB->setQuery($queries[1], ['result']);
+        $requestA->setQuery($queries[2], ['result']);
+
+        $tableMap = $this->cacheArray[$requestA->getTableMapCacheKey($table)];
+        foreach ($queries as $query) {
+            $this->assertArrayHasKey($requestA->getQueryHash($query), $tableMap);
+        }
+    }
+
+    public function testQueryStatisticsKeepTheQueriesAnotherRequestAddedToTheMap(): void
+    {
+        $requestA = Cache::getInstance();
+        $requestB = $this->createCacheSharingTheArray();
+        $table = _DB_PREFIX_ . 'product';
+        $queryA = 'SELECT 1 FROM `' . $table . '` WHERE `id_product` = 1';
+        $queryB = 'SELECT 1 FROM `' . $table . '` WHERE `id_product` = 2';
+
+        $requestA->setQuery($queryA, ['result']);
+        $requestB->setQuery($queryB, ['result']);
+        $requestA->incrementQueryCounter($queryA);
+        $requestA->setQuery('SELECT 1 FROM `' . _DB_PREFIX_ . 'category` WHERE `id_category` = 1', ['result']);
+
+        $tableMap = $this->cacheArray[$requestA->getTableMapCacheKey($table)];
+        $this->assertArrayHasKey($requestA->getQueryHash($queryB), $tableMap);
+        $this->assertSame(2, $tableMap[$requestA->getQueryHash($queryA)]['count']);
+    }
 
     public function selectDataProvider(): array
     {
