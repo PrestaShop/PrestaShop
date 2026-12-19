@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="fr-FR" datatype="plaintext" original="mail-theme-test">
+    <body>
+      <trans-unit id="existing"><source>Mail theme existing wording</source><target>Traduction du fichier</target></trans-unit>
+    </body>
+  </file>
+</xliff>
