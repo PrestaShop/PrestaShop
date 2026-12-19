@@ -74,6 +74,12 @@ class AddCarrierHandler implements AddCarrierHandlerInterface
             $this->shopRepository->assertShopExists($shopId);
         }
 
+        // Validate the logo before storing the carrier and its associations.
+        if (null !== $command->getLogoPathName()) {
+            $this->carrierValidator->validateLogoUpload($command->getLogoPathName());
+        }
+
+        // Save the carrier and assign its customer groups.
         $carrierId = $this->carrierRepository->add($carrier, $command->getAssociatedShopIds());
         $carrier->setGroups($command->getAssociatedGroupIds());
 
@@ -81,10 +87,8 @@ class AddCarrierHandler implements AddCarrierHandlerInterface
             $this->carrierPositionUpdater->updatePosition($carrierId, (int) $carrier->position, $command->getPosition());
         }
 
-        if ($command->getLogoPathName() !== null) {
-            $this->carrierValidator->validateLogoUpload(
-                $command->getLogoPathName()
-            );
+        // Store the logo under the new carrier ID.
+        if (null !== $command->getLogoPathName()) {
             $this->carrierLogoFileUploader->upload(
                 $command->getLogoPathName(),
                 $carrierId->getValue()

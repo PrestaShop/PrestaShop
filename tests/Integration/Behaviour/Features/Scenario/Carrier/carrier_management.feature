@@ -687,7 +687,7 @@ Feature: Carrier management
       | shippingHandling | true |
     Then carrier should throw an error with error code "INVALID_HAS_ADDITIONAL_HANDLING_FEE_WITH_FREE_SHIPPING"
 
-  Scenario: Upload logo for carrier
+  Scenario: Upload a PNG logo for a carrier
     When I create carrier "carrier1" with specified properties:
       | name             | Carrier 1                          |
       | grade            | 1                                  |
@@ -705,7 +705,7 @@ Feature: Carrier management
       | isFree           | true                               |
       | shippingMethod   | weight                             |
       | rangeBehavior    | disabled                           |
-      | logoPathName     | logo.jpg                           |
+      | logoPathName     | app_icon.png                       |
     Then carrier "carrier1" should have a logo
 
   Scenario: Upload logo for carrier then edit this carrier to delete logo.
