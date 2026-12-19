@@ -13,6 +13,20 @@ $(function() {
 		is_freeClick($('input[name="is_free"]:checked'));
 	displayRangeType();
 
+	$('#carrier_wizard').on('click', '#reorder_ranges', function(e) {
+		e.preventDefault();
+		checkRangeContinuity(true);
+	});
+
+	$('#carrier_wizard').on('click', '#add_new_range', function(e) {
+		e.preventDefault();
+		add_new_range();
+	});
+
+	$('#carrier_wizard').on('click', '.js-check-all-zones', function() {
+		checkAllZones(this);
+	});
+
 	$('#attachement_fileselectbutton').on('click', function(e) {
 		$('#carrier_logo_input').trigger('click');
 	});
