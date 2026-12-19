@@ -9,6 +9,7 @@ namespace Tests\Unit\Core\Form\IdentifiableObject\CommandBuilder\Product;
 
 use DateTimeImmutable;
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Product\VirtualProductFile\Command\AddVirtualProductFileCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\VirtualProductFile\Command\DeleteVirtualProductFileCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\VirtualProductFile\Command\UpdateVirtualProductFileCommand;
@@ -19,11 +20,10 @@ use Tests\Resources\DummyFileUploader;
 class VirtualProductFileCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
     /**
-     * @dataProvider getExpectedCommands
-     *
      * @param array $formData
      * @param array $expectedCommands
      */
+    #[DataProvider('getExpectedCommands')]
     public function testBuildCommands(array $formData, array $expectedCommands): void
     {
         $builder = new VirtualProductFileCommandsBuilder();

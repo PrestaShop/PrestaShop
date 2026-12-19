@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Util;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Util\File\YamlParser;
 
@@ -37,9 +38,7 @@ class YamlParserTest extends TestCase
         return _PS_ROOT_DIR_ . '/var/cache/test/';
     }
 
-    /**
-     * @dataProvider getYamlFilesProvider
-     */
+    #[DataProvider('getYamlFilesProvider')]
     public function testParserNoCache(string $yamlFiles): void
     {
         $cacheFile = $this->clearCacheFile($yamlFiles);
@@ -51,9 +50,7 @@ class YamlParserTest extends TestCase
         $this->assertFileDoesNotExist($cacheFile);
     }
 
-    /**
-     * @dataProvider getYamlFilesProvider
-     */
+    #[DataProvider('getYamlFilesProvider')]
     public function testParserCache(string $yamlFiles): void
     {
         $cacheFile = $this->clearCacheFile($yamlFiles);
@@ -73,9 +70,7 @@ class YamlParserTest extends TestCase
         $this->assertEquals($cacheTime, filemtime($cacheFile));
     }
 
-    /**
-     * @dataProvider getYamlFilesProvider
-     */
+    #[DataProvider('getYamlFilesProvider')]
     public function testParserCacheRefreshedAfterChangingSourceFile(string $yamlFiles): void
     {
         $cacheFile = $this->clearCacheFile($yamlFiles);
@@ -97,9 +92,7 @@ class YamlParserTest extends TestCase
         $this->assertNotEquals($cacheTime, filemtime($cacheFile));
     }
 
-    /**
-     * @dataProvider getYamlFilesProvider
-     */
+    #[DataProvider('getYamlFilesProvider')]
     public function testParserCacheRefresh(string $yamlFiles): void
     {
         $cacheFile = $this->clearCacheFile($yamlFiles);

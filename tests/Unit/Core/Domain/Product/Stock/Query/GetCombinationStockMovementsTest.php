@@ -9,6 +9,7 @@ namespace Tests\Unit\Core\Domain\Product\Stock\Query;
 
 use Generator;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Exception\CombinationConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\Stock\Query\GetCombinationStockMovements;
@@ -17,9 +18,7 @@ use PrestaShop\PrestaShop\Core\Exception\InvalidArgumentException;
 
 class GetCombinationStockMovementsTest extends TestCase
 {
-    /**
-     * @dataProvider getValidValues
-     */
+    #[DataProvider('getValidValues')]
     public function testItIsSuccessfullyConstructed(
         int $combinationId,
         int $shopId,
@@ -53,9 +52,7 @@ class GetCombinationStockMovementsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider getInvalidValues
-     */
+    #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(
         string $exceptionClass,
         int $combinationId,

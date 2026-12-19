@@ -11,18 +11,18 @@ namespace Tests\Integration\Controllers;
 use AdminSearchControllerCore;
 use Context;
 use Employee;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 class AdminSearchControllerCoreTest extends KernelTestCase
 {
     /**
-     * @dataProvider dataProviderSearch
-     *
      * @param string $query
      * @param array $result
      *
      * @return void
      */
+    #[DataProvider('dataProviderSearch')]
     public function testSearch(string $query, array $result): void
     {
         $_POST['bo_search_type'] = '';

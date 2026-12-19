@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\Position\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Position\Exception\PositionConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Position\ValueObject\RowPosition;
@@ -15,12 +16,11 @@ use PrestaShop\PrestaShop\Core\Domain\Position\ValueObject\RowPosition;
 class RowPositionTest extends TestCase
 {
     /**
-     * @dataProvider getValidValues
-     *
      * @param int $rowId
      * @param int $oldPosition
      * @param int $newPosition
      */
+    #[DataProvider('getValidValues')]
     public function testItIsSuccessfullyConstructed(int $rowId, int $oldPosition, int $newPosition): void
     {
         $rowPosition = new RowPosition($rowId, $oldPosition, $newPosition);
@@ -38,13 +38,12 @@ class RowPositionTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidValues
-     *
      * @param int $rowId
      * @param int $oldPosition
      * @param int $newPosition
      * @param int $expectedErrorCode
      */
+    #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(int $rowId, int $oldPosition, int $newPosition, int $expectedErrorCode): void
     {
         $this->expectException(PositionConstraintException::class);

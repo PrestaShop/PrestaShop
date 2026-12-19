@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Configure\ShopParameters;
 
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\Depends;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Routing\Router;
 use Symfony\Component\DomCrawler\Crawler;
@@ -93,10 +94,9 @@ class StoreControllerTest extends GridControllerTestCase
     }
 
     /**
-     * @depends testIndex
-     *
      * Testing filters by using already existing entities from fixtures
      */
+    #[Depends('testIndex')]
     public function testFilters(): void
     {
         $gridFilters = [
@@ -149,9 +149,7 @@ class StoreControllerTest extends GridControllerTestCase
         $this->resetGridFilters();
     }
 
-    /**
-     * @depends testFilters
-     */
+    #[Depends('testFilters')]
     public function testToggleStatus(): void
     {
         $enabledStores = $this->getFilteredEntitiesFromGrid(['store[active]' => 1]);
@@ -178,9 +176,7 @@ class StoreControllerTest extends GridControllerTestCase
         $this->resetGridFilters();
     }
 
-    /**
-     * @depends testToggleStatus
-     */
+    #[Depends('testToggleStatus')]
     public function testBulkStatusUpdate(): void
     {
         $allStores = $this->getEntitiesFromGrid();
@@ -236,10 +232,9 @@ class StoreControllerTest extends GridControllerTestCase
     }
 
     /**
-     * @depends testToggleStatus
-     *
      * @return int
      */
+    #[Depends('testToggleStatus')]
     public function testDelete(): int
     {
         $this->client->disableReboot();
@@ -253,9 +248,7 @@ class StoreControllerTest extends GridControllerTestCase
         return $entityCount;
     }
 
-    /**
-     * @depends testDelete
-     */
+    #[Depends('testDelete')]
     public function testBulkDelete(): void
     {
         $this->client->disableReboot();

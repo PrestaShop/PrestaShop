@@ -11,6 +11,7 @@ namespace Tests\Integration\Adapter;
 use Configuration as LegacyConfiguration;
 use InvalidArgumentException;
 use Language;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
@@ -58,9 +59,8 @@ class ConfigurationTest extends KernelTestCase
      * @param array $setParams
      * @param array $getParams
      * @param string $expectedResult
-     *
-     * @dataProvider getProvider
      */
+    #[DataProvider('getProvider')]
     public function testGet(array $setParams, array $getParams, string $expectedResult): void
     {
         $this->setAndGetValuesForTesting($setParams, $getParams, $expectedResult);
@@ -70,9 +70,8 @@ class ConfigurationTest extends KernelTestCase
      * @param array $setParams
      * @param array $getParams
      * @param string|null $expectedResult
-     *
-     * @dataProvider getWithStrictParameterProvider
      */
+    #[DataProvider('getWithStrictParameterProvider')]
     public function testGetWithSrictParameter(array $setParams, array $getParams, ?string $expectedResult): void
     {
         $this->setAndGetValuesForTesting($setParams, $getParams, $expectedResult);
@@ -82,9 +81,8 @@ class ConfigurationTest extends KernelTestCase
      * @param array $setParams
      * @param array $getParams
      * @param bool $expectedResult
-     *
-     * @dataProvider hasProvider
      */
+    #[DataProvider('hasProvider')]
     public function testHas(array $setParams, array $getParams, bool $expectedResult): void
     {
         if (!empty($setParams)) {
@@ -95,9 +93,7 @@ class ConfigurationTest extends KernelTestCase
         $this->assertEquals($expectedResult, $result);
     }
 
-    /**
-     * @dataProvider explicitShopConstraintProvider
-     */
+    #[DataProvider('explicitShopConstraintProvider')]
     public function testGetRespectsExplicitShopConstraint(
         string $scope,
         bool $strict,
@@ -163,9 +159,7 @@ class ConfigurationTest extends KernelTestCase
         yield 'scalar strict shop does not inherit global' => ['other_shop', true, false, false, false, null];
     }
 
-    /**
-     * @dataProvider strictLocalizedShopConstraintProvider
-     */
+    #[DataProvider('strictLocalizedShopConstraintProvider')]
     public function testStrictLocalizedReadDoesNotInherit(string $scope, bool $withGroupOverride): void
     {
         $key = 'strict_localized_scope_test';

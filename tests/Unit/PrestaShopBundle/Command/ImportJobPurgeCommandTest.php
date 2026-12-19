@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Command;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Import\Command\PurgeImportJobsCommand;
@@ -52,9 +53,7 @@ class ImportJobPurgeCommandTest extends TestCase
         $this->assertGreaterThan(time() - 31 * 86400, $dispatched->getExpirationDate()->getTimestamp());
     }
 
-    /**
-     * @dataProvider provideInvalidWindows
-     */
+    #[DataProvider('provideInvalidWindows')]
     public function testAnInvalidWindowIsRefusedBeforeAnythingIsDispatched(string $days): void
     {
         $dispatched = false;

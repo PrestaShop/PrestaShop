@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\Currency\ValueObject;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CurrencyConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\CurrencyId;
@@ -15,10 +16,9 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\CurrencyId;
 class CurrencyIdTest extends TestCase
 {
     /**
-     * @dataProvider getValidValues
-     *
      * @param int $value
      */
+    #[DataProvider('getValidValues')]
     public function testCreateWithPositiveValue(int $value): void
     {
         $currencyId = new CurrencyId($value);
@@ -27,10 +27,9 @@ class CurrencyIdTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidValues
-     *
      * @param int $value
      */
+    #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenProvidingInvalidValue(int $value): void
     {
         $this->expectException(CurrencyConstraintException::class);

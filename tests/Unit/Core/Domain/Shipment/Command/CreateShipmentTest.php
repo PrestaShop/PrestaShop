@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\Shipment\Command;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Shipment\Command\CreateShipment;
 
@@ -22,9 +23,7 @@ class CreateShipmentTest extends TestCase
         $this->assertSame(7, $command->getQuantity());
     }
 
-    /**
-     * @dataProvider provideEmptyCombinationIds
-     */
+    #[DataProvider('provideEmptyCombinationIds')]
     public function testNoCombinationIsBuiltWhenNoneIsProvided(?int $combinationId): void
     {
         $command = new CreateShipment(1, 2, 3, 7, $combinationId);

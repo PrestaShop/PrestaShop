@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\FeatureValue\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Feature\Exception\InvalidFeatureValueIdException;
 use PrestaShop\PrestaShop\Core\Domain\Feature\ValueObject\FeatureValueId;
@@ -20,9 +21,7 @@ class FeatureValueIdTest extends TestCase
         $this->assertSame(42, $vo->getValue());
     }
 
-    /**
-     * @dataProvider getInvalidInput
-     */
+    #[DataProvider('getInvalidInput')]
     public function testInvalidInput(int $featureValueId)
     {
         $this->expectException(InvalidFeatureValueIdException::class);

@@ -11,6 +11,7 @@ namespace Tests\Integration\PrestaShopBundle\Command;
 
 use Context;
 use Employee;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -58,9 +59,7 @@ class CommandEmployeeContextTest extends KernelTestCase
         (new Filesystem())->remove(self::getMailTemplatesOutputFolder());
     }
 
-    /**
-     * @dataProvider getCommands
-     */
+    #[DataProvider('getCommands')]
     public function testCommandUsesAnonymousEmployee(string $commandName, array $arguments): void
     {
         $this->assertTrue(Employee::existsInDatabase(self::FORMERLY_USED_EMPLOYEE_ID, 'employee'));

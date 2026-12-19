@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Foundation;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Foundation\Exception\InvalidVersionException;
 use PrestaShop\PrestaShop\Core\Foundation\Version;
@@ -79,11 +80,10 @@ class VersionTest extends TestCase
     }
 
     /**
-     * @dataProvider provideVersions
-     *
      * @param string $string
      * @param array $expected
      */
+    #[DataProvider('provideVersions')]
     public function testBuildFromString(string $string, array $expected): void
     {
         $version = Version::buildFromString($string);
@@ -100,11 +100,10 @@ class VersionTest extends TestCase
     }
 
     /**
-     * @dataProvider getCompareGreater
-     *
      * @param string $version Version
      * @param bool $result Result
      */
+    #[DataProvider('getCompareGreater')]
     public function testCompareGreaterVersion(string $version, bool $result): void
     {
         $this->assertEquals(
@@ -115,11 +114,10 @@ class VersionTest extends TestCase
     }
 
     /**
-     * @dataProvider getCompareGreaterEqual
-     *
      * @param string $version Version
      * @param bool $result Result
      */
+    #[DataProvider('getCompareGreaterEqual')]
     public function testCompareGreaterEqualVersion(string $version, bool $result): void
     {
         $this->assertEquals(
@@ -135,11 +133,10 @@ class VersionTest extends TestCase
     }
 
     /**
-     * @dataProvider getCompareLess
-     *
      * @param string $version Version
      * @param bool $result Result
      */
+    #[DataProvider('getCompareLess')]
     public function testCompareLessVersion(string $version, bool $result): void
     {
         $this->assertEquals(
@@ -155,11 +152,10 @@ class VersionTest extends TestCase
     }
 
     /**
-     * @dataProvider getAnotherCompareGreater
-     *
      * @param string $version Version
      * @param bool $result Result
      */
+    #[DataProvider('getAnotherCompareGreater')]
     public function testCompareGreaterAnotherVersion(string $version, bool $result): void
     {
         $this->assertEquals(
@@ -175,11 +171,10 @@ class VersionTest extends TestCase
     }
 
     /**
-     * @dataProvider getCompareLessEqual
-     *
      * @param string $version Version
      * @param bool $result Result
      */
+    #[DataProvider('getCompareLessEqual')]
     public function testCompareLessEqualVersion(string $version, bool $result): void
     {
         $this->assertEquals(
@@ -195,11 +190,10 @@ class VersionTest extends TestCase
     }
 
     /**
-     * @dataProvider getCompareEqual
-     *
      * @param string $version Version
      * @param bool $result Result
      */
+    #[DataProvider('getCompareEqual')]
     public function testCompareEqualVersion(string $version, bool $result): void
     {
         $this->assertEquals(
@@ -215,11 +209,10 @@ class VersionTest extends TestCase
     }
 
     /**
-     * @dataProvider getCompareNotEqual
-     *
      * @param string $version Version
      * @param bool $result Result
      */
+    #[DataProvider('getCompareNotEqual')]
     public function testCompareNotEqualVersion(string $version, bool $result): void
     {
         $this->assertEquals(
@@ -235,14 +228,13 @@ class VersionTest extends TestCase
     }
 
     /**
-     * @dataProvider getTwoVersionsToCompare
-     *
      * @param string $first Version
      * @param string $second Version
      * @param string $expectedComparison Comparison character
      *
      * @throws InvalidVersionException
      */
+    #[DataProvider('getTwoVersionsToCompare')]
     public function testCompareTwoVersions(string $first, string $second, string $expectedComparison)
     {
         $firstVersion = Version::buildFromString($first);
@@ -279,10 +271,9 @@ class VersionTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidVersions
-     *
      * @param string $version Version
      */
+    #[DataProvider('getInvalidVersions')]
     public function testCheckInvalidVersion($version)
     {
         $this->expectException(InvalidVersionException::class);

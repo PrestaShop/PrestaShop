@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Validate;
 
@@ -25,9 +26,7 @@ class ValidateTest extends TestCase
         $this->validate = new Validate();
     }
 
-    /**
-     * @dataProvider getIsOrderWay
-     */
+    #[DataProvider('getIsOrderWay')]
     public function testIsOrderWay(int $expected, $input): void
     {
         self::assertEquals($expected, $this->validate::isOrderWay($input));
@@ -46,9 +45,7 @@ class ValidateTest extends TestCase
         yield [1, 'RANDOM'];
     }
 
-    /**
-     * @dataProvider isEmailDataProvider
-     */
+    #[DataProvider('isEmailDataProvider')]
     public function testIsEmail(bool $expected, string $email): void
     {
         $this->assertSame($expected, $this->validate->isEmail($email));
@@ -76,9 +73,8 @@ class ValidateTest extends TestCase
     /**
      * @param bool $expected
      * @param mixed $value
-     *
-     * @dataProvider isUnsignedIntProvider
      */
+    #[DataProvider('isUnsignedIntProvider')]
     public function testIsUnsignedInt(bool $expected, $value): void
     {
         self::assertEquals($expected, $this->validate->isUnsignedInt($value));
@@ -105,9 +101,8 @@ class ValidateTest extends TestCase
     /**
      * @param bool $expected
      * @param string $objectClassName
-     *
-     * @dataProvider isValidObjectClassNameDataProvider
      */
+    #[DataProvider('isValidObjectClassNameDataProvider')]
     public function testisValidObjectClassName(bool $expected, string $objectClassName): void
     {
         $this->assertSame($expected, $this->validate->isValidObjectClassName($objectClassName));
@@ -118,10 +113,9 @@ class ValidateTest extends TestCase
      * @param bool $allowFrame
      * @param $expectedResult
      *
-     * @dataProvider isCleanHtmlDataProvider
-     *
      * @return void
      */
+    #[DataProvider('isCleanHtmlDataProvider')]
     public function testIsCleanHtml(string $html, bool $allowFrame, $expectedResult): void
     {
         $this->assertSame($expectedResult, $this->validate->isCleanHtml($html, $allowFrame));

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Form;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Constraint\ExtraPropertyConstraintParser;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Form\ConstraintRowPresenter;
@@ -32,10 +33,9 @@ class ConstraintRowSerializerTest extends TestCase
     }
 
     /**
-     * @dataProvider tokenProvider
-     *
      * @param array{name?: string|null, options?: string|null} $row
      */
+    #[DataProvider('tokenProvider')]
     public function testToken(array $row, string $expected): void
     {
         $this->assertSame($expected, ConstraintRowSerializer::token($row));
@@ -58,10 +58,9 @@ class ConstraintRowSerializerTest extends TestCase
     }
 
     /**
-     * @dataProvider serializeProvider
-     *
      * @param list<array<string, string|null>> $rows
      */
+    #[DataProvider('serializeProvider')]
     public function testSerialize(array $rows, ?string $expected): void
     {
         $this->assertSame($expected, ConstraintRowSerializer::serialize($rows));
@@ -119,9 +118,8 @@ class ConstraintRowSerializerTest extends TestCase
      * Present -> serialize -> parser round trip: the serialized DSL parses into the same
      * constraints as the stored render. Byte equality is not required (the renderer emits
      * composites multi-line, the fold emits one line) — semantic equality through parse() is.
-     *
-     * @dataProvider roundTripProvider
      */
+    #[DataProvider('roundTripProvider')]
     public function testParserRoundTrip(string $stored): void
     {
         $serialized = ConstraintRowSerializer::serialize(ConstraintRowPresenter::rows($stored));

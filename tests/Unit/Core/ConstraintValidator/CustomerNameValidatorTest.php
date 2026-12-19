@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\ConstraintValidator;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\CustomerName;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\CustomerNameValidator;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
@@ -60,10 +61,9 @@ class CustomerNameValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getInvalidCharacters
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getInvalidCharacters')]
     public function testIfFailsWhenBadCharactersAreGiven($invalidChar)
     {
         $input = 'AZE' . $invalidChar . 'RTY';
@@ -75,10 +75,9 @@ class CustomerNameValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getValidCharactersWithSpaces
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getValidCharactersWithSpaces')]
     public function testIfFailsWhenSpacedPointsAreFinal($invalidChar)
     {
         $input = 'AZERTY' . $invalidChar;
@@ -90,10 +89,9 @@ class CustomerNameValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getValidCharacters
-     *
      * @param string $invalidChar
      */
+    #[DataProvider('getValidCharacters')]
     public function testIfFailsWhenDoublePoints($invalidChar)
     {
         $input = 'AZE' . $invalidChar . 'RTY' . $invalidChar;
@@ -113,10 +111,9 @@ class CustomerNameValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getValidCharacters
-     *
      * @param string $validChar
      */
+    #[DataProvider('getValidCharacters')]
     public function testIfSucceedsWhenPointsAreFinal($validChar)
     {
         $input = 'AZERTY' . $validChar;
@@ -126,10 +123,9 @@ class CustomerNameValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @dataProvider getValidCharactersWithSpaces
-     *
      * @param string $validChar
      */
+    #[DataProvider('getValidCharactersWithSpaces')]
     public function testIfSucceedsWhenPointsWithSpacesAreGiven($validChar)
     {
         $input = 'AZE' . $validChar . 'RTY';

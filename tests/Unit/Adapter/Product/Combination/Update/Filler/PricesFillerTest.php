@@ -9,19 +9,19 @@ declare(strict_types=1);
 namespace Tests\Unit\Adapter\Product\Combination\Update\Filler;
 
 use Combination;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Product\Combination\Update\Filler\PricesFiller;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Command\UpdateCombinationCommand;
 
 class PricesFillerTest extends CombinationFillerTestCase
 {
     /**
-     * @dataProvider getDataToTestUpdatablePropertiesFilling
-     *
      * @param Combination $combination
      * @param UpdateCombinationCommand $command
      * @param array $expectedUpdatableProperties
      * @param Combination $expectedProduct
      */
+    #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     public function testFillsUpdatableProperties(
         Combination $combination,
         UpdateCombinationCommand $command,

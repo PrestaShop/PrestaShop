@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\BusinessEntity\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityId;
@@ -20,9 +21,7 @@ class BusinessEntityIdTest extends TestCase
         $this->assertSame(42, $businessEntityId->getValue());
     }
 
-    /**
-     * @dataProvider provideInvalidIds
-     */
+    #[DataProvider('provideInvalidIds')]
     public function testItRejectsIdsLowerThanOrEqualToZero(int $invalidId): void
     {
         $this->expectException(BusinessEntityConstraintException::class);

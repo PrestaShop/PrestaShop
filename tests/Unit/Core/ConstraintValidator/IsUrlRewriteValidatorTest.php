@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\ConstraintValidator;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\IsUrlRewrite;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\IsUrlRewriteValidator;
@@ -53,9 +54,7 @@ class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
         $this->validator->validate('valid-value', new NotBlank());
     }
 
-    /**
-     * @dataProvider getIncorrectTypeRewriteUrls
-     */
+    #[DataProvider('getIncorrectTypeRewriteUrls')]
     public function testItThrowsUnexpectedTypeExceptionOnIncorrectValueTypeProvided($incorrectTypeRewriteUrl)
     {
         $this->expectException(UnexpectedTypeException::class);
@@ -63,9 +62,7 @@ class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
         $this->validator->validate($incorrectTypeRewriteUrl, new IsUrlRewrite());
     }
 
-    /**
-     * @dataProvider getIncorrectRewriteUrls
-     */
+    #[DataProvider('getIncorrectRewriteUrls')]
     public function testItFindsIncorrectUrlRewritePattern($incorrectRewriteUrl)
     {
         $this->validator->validate($incorrectRewriteUrl, new IsUrlRewrite());
@@ -76,9 +73,7 @@ class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
         ;
     }
 
-    /**
-     * @dataProvider getCorrectRewriteUrls
-     */
+    #[DataProvider('getCorrectRewriteUrls')]
     public function testItFindsCorrectUrlRewritePatterns($correctRewriteUrl)
     {
         $this->validator->validate($correctRewriteUrl, new IsUrlRewrite());
@@ -86,9 +81,7 @@ class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
         $this->assertNoViolation();
     }
 
-    /**
-     * @dataProvider getCorrectRewriteUlrUsingAscendingChars
-     */
+    #[DataProvider('getCorrectRewriteUlrUsingAscendingChars')]
     public function testItFindsCorrectUrlRewritePatternUsingAscendedChars($correctRewriteUrl)
     {
         $this->useAscendedChars = true;

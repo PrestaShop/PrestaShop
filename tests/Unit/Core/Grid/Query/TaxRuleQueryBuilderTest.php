@@ -11,6 +11,7 @@ namespace Tests\Unit\Core\Grid\Query;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Query\Expression\CompositeExpression;
 use Doctrine\DBAL\Query\QueryBuilder;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
 use PrestaShop\PrestaShop\Core\Grid\Query\DoctrineSearchCriteriaApplicatorInterface;
@@ -64,8 +65,6 @@ class TaxRuleQueryBuilderTest extends TestCase
     }
 
     /**
-     * @dataProvider dataProviderQueryBuilder
-     *
      * @param Filters $filters
      * @param array $qbQueryParts
      * @param array $qbQueryPartsCount
@@ -73,6 +72,7 @@ class TaxRuleQueryBuilderTest extends TestCase
      *
      * @return void
      */
+    #[DataProvider('dataProviderQueryBuilder')]
     public function testQueryBuild(Filters $filters, array $qbQueryParts, array $qbQueryPartsCount, array $qbParameters): void
     {
         $queryBuilder = new TaxRuleQueryBuilder(
@@ -96,8 +96,6 @@ class TaxRuleQueryBuilderTest extends TestCase
     }
 
     /**
-     * @dataProvider dataProviderQueryBuilder
-     *
      * @param Filters $filters
      * @param array $qbQueryParts
      * @param array $qbQueryPartsCount
@@ -105,6 +103,7 @@ class TaxRuleQueryBuilderTest extends TestCase
      *
      * @return void
      */
+    #[DataProvider('dataProviderQueryBuilder')]
     public function testCountQueryBuild(Filters $filters, array $qbQueryParts, array $qbQueryPartsCount, array $qbParameters): void
     {
         $queryBuilder = new TaxRuleQueryBuilder(

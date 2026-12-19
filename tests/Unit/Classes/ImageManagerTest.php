@@ -9,17 +9,17 @@ declare(strict_types=1);
 namespace Tests\Unit\Classes;
 
 use ImageManager;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ImageManagerTest extends TestCase
 {
     /**
-     * @dataProvider dataProviderIsCorrectImageFileExt
-     *
      * @param string $filename
      * @param array|null $authorizedExtensions
      * @param bool $isCorrectImageFileExt
      */
+    #[DataProvider('dataProviderIsCorrectImageFileExt')]
     public function testIsCorrectImageFileExt(
         string $filename,
         ?array $authorizedExtensions,
@@ -49,11 +49,10 @@ class ImageManagerTest extends TestCase
     }
 
     /**
-     * @dataProvider dataProviderGetMimeTypeByExtension
-     *
      * @param string $filename
      * @param string $getMimeTypeByExtension
      */
+    #[DataProvider('dataProviderGetMimeTypeByExtension')]
     public function testGetMimeTypeByExtension(
         string $filename,
         string $getMimeTypeByExtension

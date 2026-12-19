@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Core\Context;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Context\ApiClientContextBuilder;
@@ -23,9 +24,7 @@ class ApiClientContextBuilderTest extends TestCase
     private const SHOP_ID = 42;
     private const API_CLIENT_ID = 51;
 
-    /**
-     * @dataProvider getExternalIssuers
-     */
+    #[DataProvider('getExternalIssuers')]
     public function testBuild(?string $externalIssuer): void
     {
         $apiClient = $this->getApiClientEntity($externalIssuer);

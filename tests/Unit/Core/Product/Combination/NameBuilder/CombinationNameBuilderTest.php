@@ -9,6 +9,7 @@ namespace Tests\Unit\Core\Product\Combination\NameBuilder;
 
 use Generator;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\CombinationAttributeInformation;
 use PrestaShop\PrestaShop\Core\Product\Combination\NameBuilder\CombinationNameBuilder;
@@ -17,11 +18,10 @@ use Tests\Resources\Translator\DummyTranslator;
 class CombinationNameBuilderTest extends TestCase
 {
     /**
-     * @dataProvider getDataForTestItBuildsCombinationName
-     *
      * @param CombinationAttributeInformation[] $combinationAttributesInfo
      * @param string $expected
      */
+    #[DataProvider('getDataForTestItBuildsCombinationName')]
     public function testItBuildsCombinationName(array $combinationAttributesInfo, string $expected): void
     {
         $nameBuilder = new CombinationNameBuilder(
@@ -36,11 +36,10 @@ class CombinationNameBuilderTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataForTestItBuildsCombinationFullName
-     *
      * @param array $productNameAndCombinationAttributesInfo
      * @param string $expected
      */
+    #[DataProvider('getDataForTestItBuildsCombinationFullName')]
     public function testItBuildsCombinationFullName(array $productNameAndCombinationAttributesInfo, string $expected): void
     {
         $nameBuilder = new CombinationNameBuilder(

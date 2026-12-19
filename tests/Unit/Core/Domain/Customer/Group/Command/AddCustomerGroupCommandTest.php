@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\Customer\Group\Command;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
@@ -16,10 +17,9 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintEx
 class AddCustomerGroupCommandTest extends TestCase
 {
     /**
-     * @dataProvider getValidValues
-     *
      * @param DecimalNumber $reductionPercent
      */
+    #[DataProvider('getValidValues')]
     public function testItWorksWhenProvidingValidReduction(DecimalNumber $reductionPercent): void
     {
         $this->expectNotToPerformAssertions();
@@ -34,10 +34,9 @@ class AddCustomerGroupCommandTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidValues
-     *
      * @param DecimalNumber $reductionPercent
      */
+    #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenProvidingInvalidReduction(DecimalNumber $reductionPercent): void
     {
         $this->expectException(GroupConstraintException::class);
