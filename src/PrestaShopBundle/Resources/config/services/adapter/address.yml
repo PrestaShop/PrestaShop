@@ -43,6 +43,8 @@ services:
   prestashop.adapter.address.command_handler.edit_customer_address_handler:
     class: 'PrestaShop\PrestaShop\Adapter\Address\CommandHandler\EditCustomerAddressHandler'
     autoconfigure: true
+    arguments:
+      - '@PrestaShop\PrestaShop\Adapter\Address\AddressExtraPropertiesCopier'
 
   prestashop.adapter.address.command_handler.edit_order_address_handler:
     class: 'PrestaShop\PrestaShop\Adapter\Address\CommandHandler\EditOrderAddressHandler'

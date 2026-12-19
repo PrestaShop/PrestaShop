@@ -3,17 +3,24 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
+
+use PrestaShop\PrestaShop\Adapter\Address\AddressExtraPropertiesCopier;
+use PrestaShop\PrestaShop\Adapter\ContainerFinder;
+use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressException;
+
 class CustomerAddressPersisterCore
 {
     private $customer;
     private $token;
     private $cart;
+    private ?AddressExtraPropertiesCopier $extraPropertiesCopier;
 
-    public function __construct(Customer $customer, Cart $cart, $token)
+    public function __construct(Customer $customer, Cart $cart, $token, ?AddressExtraPropertiesCopier $extraPropertiesCopier = null)
     {
         $this->customer = $customer;
         $this->cart = $cart;
         $this->token = $token;
+        $this->extraPropertiesCopier = $extraPropertiesCopier;
     }
 
     public function getToken()
@@ -139,11 +146,21 @@ class CustomerAddressPersisterCore
         // We load the current data of this address
         $oldAddress = new Address($address->id);
 
-        // Reset the ID to create a new address
-        $address->id = $address->id_address = null;
+        try {
+            $address->prepareExtraPropertiesForDuplication($this->getExtraPropertiesCopier());
 
-        // Save the new address and delete the old one
-        if ($address->save() && $oldAddress->delete()) {
+            // Reset the ID to create a new address
+            $address->id = $address->id_address = null;
+
+            if (!$address->save()) {
+                return false;
+            }
+        } catch (AddressException) {
+            return false;
+        }
+
+        // Only delete the old address after all its extra properties were preserved.
+        if ($oldAddress->delete()) {
             /*
              * If the address was successfully changed, we need to update the current cart. Old address ID
              * was already unassigned from all non-ordered carts in the database in Address:delete() method,
@@ -162,5 +179,11 @@ class CustomerAddressPersisterCore
         }
 
         return false;
+    }
+
+    private function getExtraPropertiesCopier(): AddressExtraPropertiesCopier
+    {
+        return $this->extraPropertiesCopier ??= (new ContainerFinder(Context::getContext()))
+            ->getContainer()->get(AddressExtraPropertiesCopier::class);
     }
 }
