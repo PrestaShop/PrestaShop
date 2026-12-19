@@ -247,6 +247,7 @@ class CategoryController extends PrestaShopAdminController
             /** @var EditableCategory $editableCategory */
             $editableCategory = $this->dispatchQuery(new GetCategoryForEditing((int) $categoryId));
 
+            // A shop's Home category uses the root category edit form.
             if ($editableCategory->isRootCategory()) {
                 return $this->redirectToRoute('admin_categories_edit_root', ['categoryId' => $categoryId]);
             }
@@ -330,6 +331,7 @@ class CategoryController extends PrestaShopAdminController
             /** @var EditableCategory $editableCategory */
             $editableCategory = $this->dispatchQuery(new GetCategoryForEditing((int) $categoryId));
 
+            // A category without the shop root flag uses the standard category edit form.
             if (!$editableCategory->isRootCategory()) {
                 return $this->redirectToRoute('admin_categories_edit', ['categoryId' => $categoryId]);
             }
@@ -785,7 +787,7 @@ class CategoryController extends PrestaShopAdminController
             $categoryId = (int) $this->getConfiguration()->get('PS_HOME_CATEGORY');
         }
 
-        // Display the button "Add new category" if the current category is not a root category
+        // Display "Add new category" for all categories except the virtual root of the entire catalog (normally ID 1).
         $category = new Category($categoryId);
         if (!$category->isRootCategory()) {
             $toolbarButtons['add'] = [

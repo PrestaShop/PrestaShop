@@ -275,7 +275,7 @@ class EditableCategory
     }
 
     /**
-     * @return bool
+     * @return bool Whether the category is flagged as a shop root (normally ID 2 for the default shop's Home category)
      */
     public function isRootCategory()
     {
