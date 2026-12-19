@@ -591,7 +591,7 @@ class ProductCore extends ObjectModel
                 'setter' => false,
             ],
             'quantity' => [
-                'getter' => false,
+                'getter' => 'getWsQuantity',
                 'setter' => false,
             ],
             'type' => [
@@ -6961,6 +6961,23 @@ class ProductCore extends ObjectModel
         );
 
         return $result;
+    }
+
+    /**
+     * Webservice getter: quantity available for sale. $quantity is only filled on a full product load.
+     *
+     * @return int
+     */
+    public function getWsQuantity()
+    {
+        $idShop = Shop::getContextShopID();
+        // A shop group request (id_shop_group) leaves Context::$shop on the shop of the host, which can be outside the group
+        if (null === $idShop && Shop::getContext() === Shop::CONTEXT_GROUP) {
+            $groupShopIds = array_map('intval', Shop::getShops(true, Shop::getContextShopGroupID(), true));
+            $idShop = in_array((int) $this->id_shop, $groupShopIds, true) ? (int) $this->id_shop : (int) reset($groupShopIds);
+        }
+
+        return StockAvailable::getQuantityAvailableByProduct((int) $this->id, 0, $idShop);
     }
 
     /**
