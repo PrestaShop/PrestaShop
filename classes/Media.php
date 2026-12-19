@@ -130,7 +130,7 @@ class MediaCore
         }
 
         if (!array_key_exists('host', $urlData)) {
-            $mediaUri = '/' . ltrim(str_replace(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, _PS_ROOT_DIR_), __PS_BASE_URI__, $urlData['path']), '/\\');
+            $mediaUri = '/' . ltrim(static::replaceRootDirByBaseUri($urlData['path'], _PS_ROOT_DIR_, __PS_BASE_URI__), '/\\');
             // remove PS_BASE_URI on _PS_ROOT_DIR_ for the following
             $fileUri = _PS_ROOT_DIR_ . Tools::str_replace_once(__PS_BASE_URI__, DIRECTORY_SEPARATOR, $mediaUri);
             if (!file_exists($fileUri) || !@filemtime($fileUri) || @filesize($fileUri) === 0) {
@@ -148,6 +148,37 @@ class MediaCore
         }
 
         return $mediaUri;
+    }
+
+    /**
+     * Replaces the root directory by the base URI, only when the root directory prefixes the path.
+     * A path that is not inside the root directory (e.g. a URI) is returned unchanged.
+     * Keep in sync with AssetUrlGeneratorTrait::getUriFromPath().
+     */
+    protected static function replaceRootDirByBaseUri(string $path, string $rootDir, string $baseUri): string
+    {
+        $rootDir = rtrim(str_replace(['/', '\\'], DIRECTORY_SEPARATOR, $rootDir), '/\\');
+        $baseUri = rtrim($baseUri, '/') . '/';
+
+        if ($rootDir === '') {
+            // The root directory is the filesystem root: every absolute path is inside it,
+            // so a path already starting with the base URI is considered as a URI
+            return strpos($path, $baseUri) === 0 ? $path : $baseUri . ltrim($path, '/\\');
+        }
+
+        // A str_replace would also alter the rest of the path when the root is short, e.g. /app with /app/modules/foo/views/js/app.js
+        if (strpos($path, $rootDir) !== 0) {
+            return $path;
+        }
+
+        $relativePath = substr($path, strlen($rootDir));
+        // Some modules build the path without a separator (_PS_ROOT_DIR_ . 'js/foo.js'), it is only
+        // supported when the file exists: with /app as root, /application/foo.js must be left unchanged
+        if (!in_array(substr($relativePath, 0, 1), ['/', '\\'], true) && !is_file($rootDir . DIRECTORY_SEPARATOR . $relativePath)) {
+            return $path;
+        }
+
+        return $baseUri . ltrim($relativePath, '/\\');
     }
 
     /**
