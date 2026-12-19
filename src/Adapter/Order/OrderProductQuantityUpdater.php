@@ -145,6 +145,16 @@ class OrderProductQuantityUpdater
                 $orderDetail->id_order_invoice = $orderInvoice->id;
             }
 
+            // Count added units against the stock available before the edit, and remove backordered units first on a decrease.
+            if ($newQuantity > $oldQuantity) {
+                $availableQuantity = (int) Product::getQuantity($orderDetail->product_id, $orderDetail->product_attribute_id);
+                $previousQuantityInStock = max(0, min($oldQuantity, (int) $orderDetail->product_quantity_in_stock));
+                $orderDetail->product_quantity_in_stock = $previousQuantityInStock + min($newQuantity - $oldQuantity, max(0, $availableQuantity));
+            } elseif ($newQuantity < $oldQuantity) {
+                $orderDetail->product_quantity_in_stock = max(0, min($newQuantity, (int) $orderDetail->product_quantity_in_stock));
+            }
+
+            // Save the quantities and invoice on the order line.
             $orderDetail->product_quantity = $newQuantity;
             $orderDetail->reduction_percent = 0;
             $orderDetail->update();
