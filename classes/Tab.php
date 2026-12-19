@@ -568,6 +568,14 @@ class TabCore extends ObjectModel
     {
         static $tabAccesses = null;
 
+        if (_PS_DISABLE_BO_DATABASE_TOOLS_ && in_array((int) $idTab, [
+            self::getIdFromClassName('AdminParentRequestSql'),
+            self::getIdFromClassName('AdminRequestSql'),
+            self::getIdFromClassName('AdminBackup'),
+        ], true)) {
+            return false;
+        }
+
         if (Context::getContext()->employee->id_profile == _PS_ADMIN_PROFILE_) {
             return true;
         }
