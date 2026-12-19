@@ -87,7 +87,7 @@ class CatalogueProviderFactoryTest extends TestCase
         $this->assertInstanceOf($providerClass, $provider);
     }
 
-    public function getProviderData(): iterable
+    public static function getProviderData(): iterable
     {
         yield [
             new BackofficeProviderDefinition(),

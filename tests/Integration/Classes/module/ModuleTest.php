@@ -31,7 +31,7 @@ class ModuleTest extends TestCase
     /**
      * @return array a list of modules to control override features
      */
-    public function providerModulesOnDisk(): array
+    public static function providerModulesOnDisk(): array
     {
         return [
             ['bankwire'],

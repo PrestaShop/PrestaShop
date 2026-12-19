@@ -103,7 +103,7 @@ class ClassFiltersBuilderTest extends TestCase
         $this->assertEquals($expectedShopConstraint, $builtFilters->getShopConstraint());
     }
 
-    public function getShopConstraints(): iterable
+    public static function getShopConstraints(): iterable
     {
         $constraint = ShopConstraint::shop(42);
         yield 'single shop constraint' => [$constraint, $constraint];

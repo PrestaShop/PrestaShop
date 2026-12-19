@@ -104,7 +104,7 @@ class ReaderTest extends TestCase
         );
     }
 
-    public function provideLocaleData(): array
+    public static function provideLocaleData(): array
     {
         return [
             'root' => [

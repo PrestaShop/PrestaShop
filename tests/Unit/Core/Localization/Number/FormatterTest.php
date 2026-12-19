@@ -78,7 +78,7 @@ class FormatterTest extends TestCase
         );
     }
 
-    public function provideValidNumberFormatSpecs()
+    public static function provideValidNumberFormatSpecs()
     {
         return [
             'French positive number' => [

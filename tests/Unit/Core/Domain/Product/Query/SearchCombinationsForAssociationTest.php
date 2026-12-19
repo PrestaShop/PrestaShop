@@ -44,7 +44,7 @@ class SearchCombinationsForAssociationTest extends TestCase
         $this->assertEquals($limit, $query->getLimit());
     }
 
-    public function getValidParameters(): iterable
+    public static function getValidParameters(): iterable
     {
         yield 'mug_nofilter_nolimit' => [
             'mug',
@@ -103,7 +103,7 @@ class SearchCombinationsForAssociationTest extends TestCase
         $this->assertEquals($errorCode, $caughtException->getCode());
     }
 
-    public function getInvalidParameters(): iterable
+    public static function getInvalidParameters(): iterable
     {
         yield [
             'mu',

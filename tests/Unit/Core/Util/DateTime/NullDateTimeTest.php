@@ -166,7 +166,7 @@ class NullDateTimeTest extends TestCase
     /**
      * @return iterable
      */
-    public function getValidDataForDateFormatting(): iterable
+    public static function getValidDataForDateFormatting(): iterable
     {
         yield ['Y-m-d', '0000-00-00'];
         yield ['Y-m-d H:i:s', '0000-00-00 00:00:00'];
@@ -175,7 +175,7 @@ class NullDateTimeTest extends TestCase
     /**
      * @return iterable
      */
-    public function getSupportedDateFormats(): iterable
+    public static function getSupportedDateFormats(): iterable
     {
         yield [
             [
@@ -188,7 +188,7 @@ class NullDateTimeTest extends TestCase
     /**
      * @return iterable
      */
-    public function getUnsupportedDateFormats(): iterable
+    public static function getUnsupportedDateFormats(): iterable
     {
         yield ['d-m-Y'];
         yield ['H:i:s'];

@@ -35,14 +35,14 @@ class ProductIdTest extends TestCase
         new ProductId($value);
     }
 
-    public function getValidValues(): iterable
+    public static function getValidValues(): iterable
     {
         yield [1];
         yield [100];
         yield [999991];
     }
 
-    public function getInvalidValues(): iterable
+    public static function getInvalidValues(): iterable
     {
         yield [0];
         yield [-5];

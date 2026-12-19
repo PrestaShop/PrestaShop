@@ -44,21 +44,21 @@ class EmailTest extends TestCase
         $this->assertEquals($expectedCompareResult, (new Email($firstEmail))->isEqualTo(new Email($secondEmail)));
     }
 
-    public function getValidEmailValues()
+    public static function getValidEmailValues()
     {
         yield ['demo.demo@prestashop.com'];
         yield ['12312321@123.com'];
         yield ['abc_123o@a.eu'];
     }
 
-    public function getInvalidEmailValues()
+    public static function getInvalidEmailValues()
     {
         yield [''];
         yield [123];
         yield [sprintf('very_long_email_%s@demo.com', str_repeat('A', 231))];
     }
 
-    public function getEmailCompareValues()
+    public static function getEmailCompareValues()
     {
         yield ['demo@demo.com', 'demo@demo.com', true];
         yield ['demo@demo.com', 'no_the_same@demo.com', false];

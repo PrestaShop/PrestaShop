@@ -32,7 +32,7 @@ class CustomerThreadStatusTest extends TestCase
         new CustomerThreadStatus($invalidCustomerThreadStatus);
     }
 
-    public function getValidCustomerThreadStatuses()
+    public static function getValidCustomerThreadStatuses()
     {
         yield [CustomerThreadStatus::PENDING_1];
         yield [CustomerThreadStatus::PENDING_2];
@@ -40,7 +40,7 @@ class CustomerThreadStatusTest extends TestCase
         yield [CustomerThreadStatus::CLOSED];
     }
 
-    public function getInvalidCustomerThreadStatuses()
+    public static function getInvalidCustomerThreadStatuses()
     {
         yield [1];
         yield ['opened'];

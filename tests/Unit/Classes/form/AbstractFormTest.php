@@ -94,7 +94,7 @@ class AbstractFormTest extends TestCase
     /**
      * @return array[]
      */
-    public function dataProviderValidateMinLength(): array
+    public static function dataProviderValidateMinLength(): array
     {
         return [
             // Required field but empty
