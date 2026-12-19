@@ -20,6 +20,11 @@ class ProductAssemblerCore
     private $searchContext;
 
     /**
+     * @var array<int, Context> Cloned contexts of other shops, by shop ID
+     */
+    private $shopContexts = [];
+
+    /**
      * ProductAssemblerCore constructor.
      *
      * @param Context $context
@@ -194,10 +199,34 @@ class ProductAssemblerCore
             $product = Product::getProductProperties(
                 $this->searchContext->getIdLang(),
                 $product,
-                $this->context
+                $this->getProductShopContext($product)
             );
         }
 
         return $enrichedProducts;
+    }
+
+    /**
+     * A product that belongs to another shop, like a cart product added in another shop of a shared cart,
+     * is priced in a cloned context of its own shop, so the rest of the page keeps the current shop.
+     *
+     * @param array $product
+     *
+     * @return Context
+     */
+    private function getProductShopContext(array $product): Context
+    {
+        if (empty($product['id_shop']) || (int) $product['id_shop'] === (int) $this->context->shop->id) {
+            return $this->context;
+        }
+
+        $shopId = (int) $product['id_shop'];
+        if (!isset($this->shopContexts[$shopId])) {
+            $shopContext = $this->context->cloneContext();
+            $shopContext->shop = new Shop($shopId);
+            $this->shopContexts[$shopId] = $shopContext;
+        }
+
+        return $this->shopContexts[$shopId];
     }
 }
