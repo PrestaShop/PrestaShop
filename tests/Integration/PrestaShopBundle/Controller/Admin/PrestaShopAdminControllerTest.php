@@ -6,6 +6,7 @@
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Admin;
 
+use Configuration;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\Routing\Router;
 use Symfony\Component\Translation\Translator;
@@ -37,6 +38,18 @@ class PrestaShopAdminControllerTest extends SymfonyIntegrationTestCase
         $this->loginUser($this->client);
         $this->router = $this->client->getContainer()->get('router');
         $this->translator = $this->client->getContainer()->get('translator');
+    }
+
+    /**
+     * Check the initial order status on the back-office order creation page.
+     */
+    public function testNewOrderDefaultsToProcessing(): void
+    {
+        // Check the selected option against the configured processing status.
+        $crawler = $this->client->request('GET', $this->router->generate('admin_orders_create'));
+        $selectedStatus = $crawler->filter('#cart_summary_order_state option[selected]');
+
+        self::assertSame((string) Configuration::get('PS_OS_PREPARATION'), $selectedStatus->attr('value'));
     }
 
     /**
