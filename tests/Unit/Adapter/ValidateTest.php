@@ -236,6 +236,41 @@ randomattribute="anything"
                 false,
                 false,
             ],
+            [
+                '<svg><animate onbegin=alert(1) attributeName=x dur=1s></svg>', // unquoted newer event attribute should not pass
+                false,
+                false,
+            ],
+            [
+                '<details open onbeforetoggle=alert(1)>x</details>', // unquoted event attribute should not pass
+                false,
+                false,
+            ],
+            [
+                '<div onanything=alert(1)>x</div>', // unquoted unknown attribute starting with on should not pass
+                false,
+                false,
+            ],
+            [
+                '<a href="java&#115;cript:alert(1)">x</a>', // entity-encoded javascript: scheme should not pass
+                false,
+                false,
+            ],
+            [
+                '<a href="javascript&#58;alert(1)">x</a>', // entity-encoded colon in javascript: scheme should not pass
+                false,
+                false,
+            ],
+            [
+                '<a href="javascript&colon;alert(1)">x</a>', // named entity colon in javascript: scheme should not pass
+                false,
+                false,
+            ],
+            [
+                '<p>Fish &amp; chips, escaped &lt;script&gt; example</p>', // escaped markup and entities in text should pass
+                false,
+                true,
+            ],
         ];
     }
 }
