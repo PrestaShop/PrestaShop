@@ -17,6 +17,7 @@ use PrestaShop\PrestaShop\Core\Security\Hashing;
 use PrestaShop\PrestaShop\Core\Security\OpenSsl\OpenSSL;
 use PrestaShop\PrestaShop\Core\Security\PasswordGenerator;
 use PrestaShop\PrestaShop\Core\Security\SafeZipExtractor;
+use PrestaShop\PrestaShop\Core\Security\SrcsetAttributeDefinition;
 use PrestaShop\PrestaShop\Core\Util\String\StringModifier;
 use PrestaShopBundle\Security\Admin\UserTokenManager;
 use Symfony\Component\Filesystem\Filesystem;
@@ -4199,6 +4200,21 @@ exit;
                         ]
                     );
                     $def->addAttribute('a', 'hreflang', new HTMLPurifier_AttrDef_Lang());
+
+                    // picture and source are declared above, but none of the attributes that make an image
+                    // responsive: without them a save reduces every picture to its fallback img, and every img
+                    // to its src. The URLs of srcset go through the definition of img's src. fetchpriority is
+                    // left out: it lets content compete with the resources the theme itself prioritises.
+                    $srcsetDefinition = new SrcsetAttributeDefinition();
+                    $def->addAttribute('img', 'decoding', new HTMLPurifier_AttrDef_Enum(['async', 'sync', 'auto']));
+                    $def->addAttribute('img', 'loading', new HTMLPurifier_AttrDef_Enum(['lazy', 'eager']));
+                    $def->addAttribute('img', 'sizes', new HTMLPurifier_AttrDef_Text());
+                    $def->addAttribute('img', 'srcset', $srcsetDefinition);
+                    $def->addAttribute('source', 'height', new HTMLPurifier_AttrDef_HTML_Pixels());
+                    $def->addAttribute('source', 'media', new HTMLPurifier_AttrDef_Text());
+                    $def->addAttribute('source', 'sizes', new HTMLPurifier_AttrDef_Text());
+                    $def->addAttribute('source', 'srcset', $srcsetDefinition);
+                    $def->addAttribute('source', 'width', new HTMLPurifier_AttrDef_HTML_Pixels());
 
                     Hook::exec('actionModifyHtmlPurifierConfig', [
                         'config' => &$config,
