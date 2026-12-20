@@ -49,7 +49,16 @@ final class CustomerCartQueryBuilder extends AbstractDoctrineQueryBuilder
                 c.`date_add`'
             )
             ->addSelect('ca.`name` as carrier_name')
+            ->addSelect('cur.`iso_code` AS currency_iso_code')
         ;
+
+        // Each cart total is shown in the cart's own currency
+        $qb->leftJoin(
+            'c',
+            $this->dbPrefix . 'currency',
+            'cur',
+            'c.`id_currency` = cur.`id_currency`'
+        );
 
         $this->searchCriteriaApplicator
             ->applyPagination($searchCriteria, $qb)

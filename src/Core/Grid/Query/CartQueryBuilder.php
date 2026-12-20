@@ -55,10 +55,19 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
             ->addSelect('co.`id_guest` AS customer_online')
             ->addSelect('s.`name` AS shop_name')
             ->addSelect('o.`total_products` AS cart_total')
+            ->addSelect('cur.`iso_code` AS currency_iso_code')
             ->addSelect($this->getCartStatusQuery() . ' AS status')
             ->setParameter('current_date', date('Y-m-d H:i:00', time()))
             ->setParameter('cart_expiration_time', CartStatus::ABANDONED_CART_EXPIRATION_TIME)
         ;
+
+        // Each cart total is shown in the cart's own currency
+        $qb->leftJoin(
+            'c',
+            $this->dbPrefix . 'currency',
+            'cur',
+            'c.`id_currency` = cur.`id_currency`'
+        );
 
         $this->searchCriteriaApplicator
             ->applyPagination($searchCriteria, $qb)
