@@ -31,6 +31,40 @@ class CSSInlineTransformationTest extends TestCase
         $this->assertEquals($transformation, $transformation->setLanguage($languageMock));
     }
 
+    /**
+     * @dataProvider getEmptyContent
+     */
+    public function testApplyWithEmptyContent(string $templateContent): void
+    {
+        $transformation = new CSSInlineTransformation();
+
+        $this->assertSame($templateContent, $transformation->apply($templateContent, []));
+    }
+
+    public static function getEmptyContent(): array
+    {
+        return [
+            'empty string' => [''],
+            'spaces' => ['   '],
+            'tabs' => ["\t\t"],
+            'line feeds' => ["\n\n"],
+            'carriage returns' => ["\r\r"],
+            'CRLF' => ["\r\n"],
+            'mixed whitespace' => [" \t\r\n \n\t "],
+        ];
+    }
+
+    public function testApplyWithZeroContent(): void
+    {
+        $transformation = new CSSInlineTransformation();
+
+        $transformedHtml = $transformation->apply('0', []);
+
+        $this->assertNotSame('0', $transformedHtml);
+        $crawler = new Crawler($transformedHtml);
+        $this->assertSame('0', $crawler->filter('body')->text());
+    }
+
     public function testSimpleCss(): void
     {
         $cssPath = realpath(__DIR__ . '/../../Resources/assets/css/titles.css');
