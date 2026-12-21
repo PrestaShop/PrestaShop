@@ -129,6 +129,42 @@ describe('API : Check endpoints', async () => {
     // @todo: add tests
     '/categories: POST',
     // @todo: add tests
+    '/cms-pages/bulk-delete: DELETE',
+    // @todo: add tests
+    '/cms-pages/bulk-disable: PATCH',
+    // @todo: add tests
+    '/cms-pages/bulk-enable: PATCH',
+    // @todo: add tests
+    '/cms-pages/categories/bulk-delete: DELETE',
+    // @todo: add tests
+    '/cms-pages/categories/bulk-disable: PATCH',
+    // @todo: add tests
+    '/cms-pages/categories/bulk-enable: PATCH',
+    // @todo: add tests
+    '/cms-pages/categories/{cmsPageCategoryId}/toggle-status: PUT',
+    // @todo: add tests
+    '/cms-pages/categories/{cmsPageCategoryId}: DELETE',
+    // @todo: add tests
+    '/cms-pages/categories/{cmsPageCategoryId}: GET',
+    // @todo: add tests
+    '/cms-pages/categories/{cmsPageCategoryId}: PATCH',
+    // @todo: add tests
+    '/cms-pages/categories: GET',
+    // @todo: add tests
+    '/cms-pages/categories: POST',
+    // @todo: add tests
+    '/cms-pages/{cmsPageId}/toggle-status: PUT',
+    // @todo: add tests
+    '/cms-pages/{cmsPageId}: DELETE',
+    // @todo: add tests
+    '/cms-pages/{cmsPageId}: GET',
+    // @todo: add tests
+    '/cms-pages/{cmsPageId}: PATCH',
+    // @todo: add tests
+    '/cms-pages: GET',
+    // @todo: add tests
+    '/cms-pages: POST',
+    // @todo: add tests
     '/contacts/{contactId}: GET',
     // @todo: add tests
     '/contacts/{contactId}: PATCH',
