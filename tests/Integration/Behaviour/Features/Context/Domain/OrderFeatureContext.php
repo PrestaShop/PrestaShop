@@ -19,6 +19,7 @@ use Context;
 use Currency;
 use FrontController;
 use Order;
+use OrderCarrier;
 use OrderInvoice;
 use OrderState;
 use PHPUnit\Framework\Assert;
@@ -1483,6 +1484,59 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
         } catch (OrderException $e) {
             $this->setLastException($e);
         }
+    }
+
+    /**
+     * @Given order :orderReference has a second carrier line
+     */
+    public function addSecondOrderCarrier(string $orderReference): void
+    {
+        $order = new Order((int) SharedStorage::getStorage()->get($orderReference));
+        $secondLine = new OrderCarrier((int) $order->getIdOrderCarrier());
+        $secondLine->id = null;
+        $secondLine->tracking_number = '';
+        $secondLine->add();
+
+        SharedStorage::getStorage()->set($orderReference . '_second_carrier_line', (int) $secondLine->id);
+    }
+
+    /**
+     * @When I update the tracking number of the second carrier line of order :orderReference to :trackingNumber
+     */
+    public function updateSecondOrderCarrierTrackingNumber(string $orderReference, string $trackingNumber): void
+    {
+        $order = new Order((int) SharedStorage::getStorage()->get($orderReference));
+
+        try {
+            $this->getCommandBus()->handle(new UpdateOrderShippingDetailsCommand(
+                (int) $order->id,
+                (int) SharedStorage::getStorage()->get($orderReference . '_second_carrier_line'),
+                (int) $order->id_carrier,
+                $trackingNumber
+            ));
+        } catch (OrderException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @Then the first carrier line of order :orderReference should have tracking number :trackingNumber
+     */
+    public function assertFirstOrderCarrierTrackingNumber(string $orderReference, string $trackingNumber): void
+    {
+        $order = new Order((int) SharedStorage::getStorage()->get($orderReference));
+
+        Assert::assertSame($trackingNumber, (string) (new OrderCarrier((int) $order->getIdOrderCarrier()))->tracking_number);
+    }
+
+    /**
+     * @Then the second carrier line of order :orderReference should have tracking number :trackingNumber
+     */
+    public function assertSecondOrderCarrierTrackingNumber(string $orderReference, string $trackingNumber): void
+    {
+        $orderCarrierId = (int) SharedStorage::getStorage()->get($orderReference . '_second_carrier_line');
+
+        Assert::assertSame($trackingNumber, (string) (new OrderCarrier($orderCarrierId))->tracking_number);
     }
 
     /**

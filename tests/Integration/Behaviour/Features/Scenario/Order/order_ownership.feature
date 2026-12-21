@@ -67,6 +67,13 @@ Feature: An order command only accepts the objects of its own order
     When I update order "bo_order1" shipping details with the order carrier of order "bo_order2"
     Then I should get an order error with message "The order carrier ID is invalid."
 
+  Scenario: Updating the shipping details of a carrier line sets the tracking number on that line
+    Given order "bo_order1" has a second carrier line
+    When I update the tracking number of the second carrier line of order "bo_order1" to "TRACKING-2"
+    Then I should get no order error
+    And the second carrier line of order "bo_order1" should have tracking number "TRACKING-2"
+    And the first carrier line of order "bo_order1" should have tracking number ""
+
   Scenario: Updating the shipping details with a carrier that does not exist is refused
     When I update order "bo_order1" shipping details with a carrier that does not exist
     Then I should get an order error with message "The carrier is invalid."

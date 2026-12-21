@@ -55,7 +55,6 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
 
         $trackingNumber = $command->getShippingTrackingNumber();
         $carrierId = $command->getNewCarrierId();
-        $oldTrackingNumber = $order->getShippingNumber();
 
         $this->contextStateManager
             ->setLanguage(new Language($order->id_lang));
@@ -65,6 +64,7 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
             if (!Validate::isLoadedObject($orderCarrier) || (int) $orderCarrier->id_order !== (int) $order->id) {
                 throw new OrderException('The order carrier ID is invalid.');
             }
+            $oldTrackingNumber = $orderCarrier->tracking_number;
 
             if (!empty($trackingNumber) && !Validate::isTrackingNumber($trackingNumber)) {
                 throw new OrderException('The tracking number is incorrect.');
@@ -93,7 +93,7 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
             }
 
             // load fresh order carrier because updated just before
-            $orderCarrier = new OrderCarrier((int) $order->getIdOrderCarrier());
+            $orderCarrier = new OrderCarrier((int) $orderCarrier->id);
 
             // Update order_carrier
             $orderCarrier->tracking_number = pSQL($trackingNumber);
