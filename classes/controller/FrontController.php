@@ -7,6 +7,7 @@
 
 use PrestaShop\PrestaShop\Adapter\Configuration as ConfigurationAdapter;
 use PrestaShop\PrestaShop\Adapter\ContainerBuilder;
+use PrestaShop\PrestaShop\Adapter\Customer\LoginAsCustomer;
 use PrestaShop\PrestaShop\Adapter\Image\ImageRetriever;
 use PrestaShop\PrestaShop\Adapter\Presenter\Cart\CartPresenter;
 use PrestaShop\PrestaShop\Adapter\Presenter\Object\ObjectPresenter;
@@ -253,6 +254,19 @@ class FrontControllerCore extends Controller
         $protocol_content = ($useSSL) ? 'https://' : 'http://';
         $link = new Link($protocol_link, $protocol_content);
         $this->context->link = $link;
+
+        // Process the customer login link from the back office
+        if (Tools::isSubmit('login_as_customer')) {
+            $this->processLoginAsCustomer();
+
+            /*
+             * Strip the token from the URL for both successful and invalid login attempts.
+             * Cache-Control: no-store prevents HTTP caches from storing the redirect response.
+             * Referrer-Policy: no-referrer prevents "sensitive" information in the source URL from leaking through the Referer header.
+             * The browser omits this header when following the redirect.
+             */
+            Tools::redirect($this->context->link->getPageLink('my-account', true), headers: ['Cache-Control: no-store', 'Referrer-Policy: no-referrer']);
+        }
 
         // Attempt to recover cart, if the user is using recovery link
         // This is used by abandoned cart modules or when sending a prepared order to customer from backoffice
@@ -1376,6 +1390,31 @@ class FrontControllerCore extends Controller
                 );
             }
         }
+    }
+
+    /**
+     * Processes a request from the back office to log in to a customer account using a short-lived link.
+     */
+    private function processLoginAsCustomer(): void
+    {
+        $token = Tools::getValue('login_as_customer');
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET' || !is_string($token)) {
+            return;
+        }
+
+        // Validate the login token for the current shop
+        $login = $this->get(LoginAsCustomer::class)->validateToken($token, (int) $this->context->shop->id);
+        if (!$login) {
+            return;
+        }
+
+        // Start the customer session with no cart. The core then uses the default login and front controller logic to decide which cart to use.
+        $this->context->cookie->mylogout();
+        $this->context->cart = null;
+        $this->context->updateCustomer($login['customer']);
+
+        // Write the login action into PrestaShop logs with the employee ID
+        PrestaShopLogger::addLog('Employee logged in as a customer.', 1, null, 'Customer', (int) $login['customer']->id, true, $login['id_employee']);
     }
 
     /**

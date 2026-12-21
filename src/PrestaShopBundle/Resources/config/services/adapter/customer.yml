@@ -2,6 +2,10 @@ services:
   _defaults:
     public: true
 
+  PrestaShop\PrestaShop\Adapter\Customer\LoginAsCustomerUrlProvider:
+    public: false
+    autowire: true
+
   prestashop.adapter.customer.query_handler.get_customer_for_viewing:
     class: 'PrestaShop\PrestaShop\Adapter\Customer\QueryHandler\GetCustomerForViewingHandler'
     autoconfigure: true

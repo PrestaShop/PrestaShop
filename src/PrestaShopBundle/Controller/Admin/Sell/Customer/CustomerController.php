@@ -7,6 +7,7 @@
 namespace PrestaShopBundle\Controller\Admin\Sell\Customer;
 
 use Exception;
+use PrestaShop\PrestaShop\Adapter\Customer\LoginAsCustomerUrlProvider;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Core\B2b\B2bFeature;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Command\BulkDeleteCustomerCommand;
@@ -65,6 +66,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 /**
  * Class CustomerController manages "Sell > Customers" page.
@@ -290,6 +292,8 @@ class CustomerController extends PrestaShopAdminController
         GridFactoryInterface $customerBoughtProductGridFactory,
         #[Autowire(service: 'prestashop.core.grid.factory.customer.viewed_product')]
         GridFactoryInterface $customerViewedProductGridFactory,
+        LoginAsCustomerUrlProvider $loginUrlProvider,
+        CsrfTokenManagerInterface $csrfTokenManager,
     ): Response {
         try {
             /** @var ViewableCustomer $customerInformation */
@@ -355,7 +359,7 @@ class CustomerController extends PrestaShopAdminController
             'isMultistoreEnabled' => $this->getShopContext()->isMultiShopEnabled(),
             'transferGuestAccountForm' => $transferGuestAccountForm,
             'privateNoteForm' => $privateNoteForm->createView(),
-            'layoutHeaderToolbarBtn' => $this->getCustomerViewToolbarButtons($customerId),
+            'layoutHeaderToolbarBtn' => $this->getCustomerViewToolbarButtons($customerId, $loginUrlProvider, $csrfTokenManager),
             'layoutTitle' => $this->trans(
                 'Customer %name%',
                 [
@@ -364,6 +368,30 @@ class CustomerController extends PrestaShopAdminController
                 'Admin.Navigation.Menu',
             ),
         ]);
+    }
+
+    /**
+     * Opens the customer's account in the frontoffice of their shop.
+     */
+    #[DemoRestricted(redirectRoute: 'admin_customers_index')]
+    #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index')]
+    public function loginAsCustomerAction(int $customerId, Request $request, LoginAsCustomerUrlProvider $loginUrlProvider): RedirectResponse
+    {
+        if (!$this->isCsrfTokenValid('login-as-customer-' . $customerId, $request->query->getString('customer_login_token'))) {
+            throw $this->createAccessDeniedException();
+        }
+
+        $accountUrl = $loginUrlProvider->getUrl($customerId);
+        if (null === $accountUrl) {
+            throw $this->createAccessDeniedException();
+        }
+
+        /*
+         * Cache-Control: no-store prevents HTTP caches from storing the redirect response containing the login token.
+         * Referrer-Policy: no-referrer prevents "sensitive" information in the source URL from leaking through the Referer header.
+         * The browser omits this header when following the redirect.
+         */
+        return new RedirectResponse($accountUrl, Response::HTTP_SEE_OTHER, ['Cache-Control' => 'no-store', 'Referrer-Policy' => 'no-referrer']);
     }
 
     /**
@@ -1058,19 +1086,29 @@ class CustomerController extends PrestaShopAdminController
     }
 
     /**
-     * @param int $customerId
-     *
-     * @return array
+     * Builds the toolbar actions for the selected customer.
      */
-    private function getCustomerViewToolbarButtons(int $customerId): array
+    private function getCustomerViewToolbarButtons(int $customerId, LoginAsCustomerUrlProvider $loginUrlProvider, CsrfTokenManagerInterface $csrfTokenManager): array
     {
-        $toolbarButtons = [];
-
+        // Link to the customer edit form
         $toolbarButtons['edit'] = [
             'href' => $this->generateUrl('admin_customers_edit', ['customerId' => $customerId]),
             'desc' => $this->trans('Edit customer', [], 'Admin.Orderscustomers.Feature'),
             'icon' => 'mode_edit',
         ];
+
+        // Open the frontoffice in a new tab for employees who can edit this customer
+        if ($this->isGranted('update', 'AdminCustomers') && $loginUrlProvider->isBackofficeLoginAvailable($customerId)) {
+            $toolbarButtons['login_as_customer'] = [
+                'href' => $this->generateUrl('admin_customers_login_as_customer', [
+                    'customerId' => $customerId,
+                    'customer_login_token' => $csrfTokenManager->getToken('login-as-customer-' . $customerId)->getValue(),
+                ]),
+                'desc' => $this->trans('Log in as customer', [], 'Admin.Orderscustomers.Feature'),
+                'icon' => 'login',
+                'target' => true,
+            ];
+        }
 
         return $toolbarButtons;
     }
