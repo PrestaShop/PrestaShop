@@ -1,6 +1,7 @@
+import seedFaker from '@utils/faker';
 import testContext from '@utils/testContext';
 import {setupSmtpConfigTest, resetSmtpConfigTest} from '@commonTests/BO/advancedParameters/smtp';
-import {expect} from 'chai';
+import {expect, test} from '@playwright/test';
 
 import {
   boDashboardPage,
@@ -18,6 +19,8 @@ import {
 
 const baseContext: string = 'functional_BO_login_passwordReminder';
 
+seedFaker(baseContext);
+
 /*
 Pre-condition
 - Setup SMTP parameters
@@ -29,7 +32,7 @@ Scenario:
 Post-condition
 - Reset SMTP parameters
  */
-describe('BO - Login : Password reminder', async () => {
+test.describe('BO - Login : Password reminder', () => {
   let browserContext: BrowserContext;
   let page: Page;
   let numberOfEmployees: number = 0;
@@ -46,161 +49,164 @@ describe('BO - Login : Password reminder', async () => {
   // Pre-Condition : Setup config SMTP
   setupSmtpConfigTest(baseContext);
 
-  // before and after functions
-  before(async function () {
-    browserContext = await utilsPlaywright.createBrowserContext(this.browser);
-    page = await utilsPlaywright.newTab(browserContext);
+  test.describe(() => {
+    test.describe.configure({mode: 'serial'});
 
-    // Start listening to maildev server
-    mailListener = utilsMail.createMailListener();
-    utilsMail.startListener(mailListener);
+    test.beforeAll(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
+      page = await utilsPlaywright.newTab(browserContext);
 
-    // Handle every new email
-    mailListener.on('new', (email: MailDevEmail) => {
-      newMail = email;
-    });
-  });
+      // Start listening to maildev server
+      mailListener = utilsMail.createMailListener();
+      utilsMail.startListener(mailListener);
 
-  after(async () => {
-    await utilsPlaywright.closeBrowserContext(browserContext);
-
-    // Stop listening to maildev server
-    utilsMail.stopListener(mailListener);
-  });
-
-  describe('Go to BO and create a new employee', async () => {
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
-
-      await boLoginPage.goTo(page, global.BO.URL);
-      await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
-
-      const pageTitle = await boDashboardPage.getPageTitle(page);
-      expect(pageTitle).to.contains(boDashboardPage.pageTitle);
+      // Handle every new email
+      mailListener.on('new', (email: MailDevEmail) => {
+        newMail = email;
+      });
     });
 
-    it('should go to \'Advanced Parameters > Team\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToTeamPage', baseContext);
+    test.afterAll(async () => {
+      await utilsPlaywright.closeBrowserContext(browserContext);
 
-      await boDashboardPage.goToSubMenu(
-        page,
-        boDashboardPage.advancedParametersLink,
-        boDashboardPage.teamLink,
-      );
-
-      const pageTitle = await boEmployeesPage.getPageTitle(page);
-      expect(pageTitle).to.contains(boEmployeesPage.pageTitle);
+      // Stop listening to maildev server
+      utilsMail.stopListener(mailListener);
     });
 
-    it('should reset all filters and get number of employees', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFilterFirst', baseContext);
+    test.describe('Go to BO and create a new employee', () => {
+      test('should login in BO', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'loginBO', baseContext);
 
-      numberOfEmployees = await boEmployeesPage.resetAndGetNumberOfLines(page);
-      expect(numberOfEmployees).to.be.above(0);
+        await boLoginPage.goTo(page, global.BO.URL);
+        await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
+
+        const pageTitle = await boDashboardPage.getPageTitle(page);
+        expect(pageTitle).toContain(boDashboardPage.pageTitle);
+      });
+
+      test('should go to \'Advanced Parameters > Team\' page', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'goToTeamPage', baseContext);
+
+        await boDashboardPage.goToSubMenu(
+          page,
+          boDashboardPage.advancedParametersLink,
+          boDashboardPage.teamLink,
+        );
+
+        const pageTitle = await boEmployeesPage.getPageTitle(page);
+        expect(pageTitle).toContain(boEmployeesPage.pageTitle);
+      });
+
+      test('should reset all filters and get number of employees', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'resetFilterFirst', baseContext);
+
+        numberOfEmployees = await boEmployeesPage.resetAndGetNumberOfLines(page);
+        expect(numberOfEmployees).toBeGreaterThan(0);
+      });
+
+      test('should go to add new employee page', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'goToNewEmployeePage', baseContext);
+
+        await boEmployeesPage.goToAddNewEmployeePage(page);
+
+        const pageTitle = await boEmployeesCreatePage.getPageTitle(page);
+        expect(pageTitle).toContain(boEmployeesCreatePage.pageTitleCreate);
+      });
+
+      test('should create employee and check result', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'createEmployee', baseContext);
+
+        const textResult = await boEmployeesCreatePage.createEditEmployee(page, createEmployeeData);
+        expect(textResult).toBe(boEmployeesPage.successfulCreationMessage);
+      });
+
+      test('should logout from BO', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'logoutBO', baseContext);
+
+        await boDashboardPage.logoutBO(page);
+
+        const pageTitle = await boLoginPage.getPageTitle(page);
+        expect(pageTitle).toContain(boLoginPage.pageTitle);
+      });
     });
 
-    it('should go to add new employee page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToNewEmployeePage', baseContext);
+    test.describe('Go to BO login page and use password reminder link', () => {
+      test('should go to BO login page', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'goToBOLoginPage', baseContext);
 
-      await boEmployeesPage.goToAddNewEmployeePage(page);
+        await boLoginPage.goTo(page, global.BO.URL);
 
-      const pageTitle = await boEmployeesCreatePage.getPageTitle(page);
-      expect(pageTitle).to.contains(boEmployeesCreatePage.pageTitleCreate);
+        const pageTitle = await boLoginPage.getPageTitle(page);
+        expect(pageTitle).toContain(boLoginPage.pageTitle);
+      });
+
+      test('should send reset password mail', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'sendResetPasswordMailAndCheckSuccess', baseContext);
+
+        await boLoginPage.sendResetPasswordLink(page, createEmployeeData.email);
+
+        const successTextContent = await boLoginPage.getResetPasswordSuccessMessage(page);
+        expect(successTextContent).toContain(boLoginPage.resetPasswordSuccessText);
+      });
+
+      test('should check if reset password mail is in mailbox', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'checkIfResetPasswordMailIsInMailbox', baseContext);
+
+        expect(newMail.subject).toContain(resetPasswordMailSubject);
+      });
     });
 
-    it('should create employee and check result', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'createEmployee', baseContext);
+    test.describe('Go to BO and delete previously created employee', () => {
+      test('should login in BO', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'loginBO', baseContext);
 
-      const textResult = await boEmployeesCreatePage.createEditEmployee(page, createEmployeeData);
-      expect(textResult).to.equal(boEmployeesPage.successfulCreationMessage);
-    });
+        await boLoginPage.goTo(page, global.BO.URL);
+        await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
 
-    it('should logout from BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'logoutBO', baseContext);
+        const pageTitle = await boDashboardPage.getPageTitle(page);
+        expect(pageTitle).toContain(boDashboardPage.pageTitle);
+      });
 
-      await boDashboardPage.logoutBO(page);
+      test('should go to \'Advanced Parameters > Team\' page', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'goToEmployeesPageToDelete', baseContext);
 
-      const pageTitle = await boLoginPage.getPageTitle(page);
-      expect(pageTitle).to.contains(boLoginPage.pageTitle);
-    });
-  });
+        await boDashboardPage.goToSubMenu(
+          page,
+          boDashboardPage.advancedParametersLink,
+          boDashboardPage.teamLink,
+        );
 
-  describe('Go to BO login page and use password reminder link', async () => {
-    it('should go to BO login page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToBOLoginPage', baseContext);
+        const pageTitle = await boEmployeesPage.getPageTitle(page);
+        expect(pageTitle).toContain(boEmployeesPage.pageTitle);
+      });
 
-      await boLoginPage.goTo(page, global.BO.URL);
+      test('should filter list of employees by email', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'filterEmployeesToDelete', baseContext);
 
-      const pageTitle = await boLoginPage.getPageTitle(page);
-      expect(pageTitle).to.contains(boLoginPage.pageTitle);
-    });
+        await boEmployeesPage.filterEmployees(
+          page,
+          'input',
+          'email',
+          createEmployeeData.email,
+        );
 
-    it('should send reset password mail', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'sendResetPasswordMailAndCheckSuccess', baseContext);
+        const textEmail = await boEmployeesPage.getTextColumnFromTable(page, 1, 'email');
+        expect(textEmail).toContain(createEmployeeData.email);
+      });
 
-      await boLoginPage.sendResetPasswordLink(page, createEmployeeData.email);
+      test('should delete employee', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'deleteEmployee', baseContext);
 
-      const successTextContent = await boLoginPage.getResetPasswordSuccessMessage(page);
-      expect(successTextContent).to.contains(boLoginPage.resetPasswordSuccessText);
-    });
+        const textResult = await boEmployeesPage.deleteEmployee(page, 1);
+        expect(textResult).toBe(boEmployeesPage.successfulDeleteMessage);
+      });
 
-    it('should check if reset password mail is in mailbox', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'checkIfResetPasswordMailIsInMailbox', baseContext);
+      test('should reset filter and check the number of employees', async () => {
+        await testContext.addContextItem(test.info(), 'testIdentifier', 'resetAfterDelete', baseContext);
 
-      expect(newMail.subject).to.contains(resetPasswordMailSubject);
-    });
-  });
-
-  describe('Go to BO and delete previously created employee', async () => {
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
-
-      await boLoginPage.goTo(page, global.BO.URL);
-      await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
-
-      const pageTitle = await boDashboardPage.getPageTitle(page);
-      expect(pageTitle).to.contains(boDashboardPage.pageTitle);
-    });
-
-    it('should go to \'Advanced Parameters > Team\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToEmployeesPageToDelete', baseContext);
-
-      await boDashboardPage.goToSubMenu(
-        page,
-        boDashboardPage.advancedParametersLink,
-        boDashboardPage.teamLink,
-      );
-
-      const pageTitle = await boEmployeesPage.getPageTitle(page);
-      expect(pageTitle).to.contains(boEmployeesPage.pageTitle);
-    });
-
-    it('should filter list of employees by email', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'filterEmployeesToDelete', baseContext);
-
-      await boEmployeesPage.filterEmployees(
-        page,
-        'input',
-        'email',
-        createEmployeeData.email,
-      );
-
-      const textEmail = await boEmployeesPage.getTextColumnFromTable(page, 1, 'email');
-      expect(textEmail).to.contains(createEmployeeData.email);
-    });
-
-    it('should delete employee', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'deleteEmployee', baseContext);
-
-      const textResult = await boEmployeesPage.deleteEmployee(page, 1);
-      expect(textResult).to.equal(boEmployeesPage.successfulDeleteMessage);
-    });
-
-    it('should reset filter and check the number of employees', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetAfterDelete', baseContext);
-
-      const numberOfEmployeesAfterDelete = await boEmployeesPage.resetAndGetNumberOfLines(page);
-      expect(numberOfEmployeesAfterDelete).to.be.equal(numberOfEmployees);
+        const numberOfEmployeesAfterDelete = await boEmployeesPage.resetAndGetNumberOfLines(page);
+        expect(numberOfEmployeesAfterDelete).toBe(numberOfEmployees);
+      });
     });
   });
 

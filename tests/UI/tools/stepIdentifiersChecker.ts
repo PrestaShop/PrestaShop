@@ -1,9 +1,11 @@
 import fs from 'fs';
+import path from 'path';
 
 type JsonReportTest = {
   context?: string,
   file: string,
   pending: boolean,
+  skipped?: boolean,
   fullTitle: string,
 }
 type JsonReportSuite = {
@@ -18,27 +20,32 @@ type JsonReport = {
   results: Array<JsonReportResult>,
 }
 
-// Get mochawesome report
-const reportPath: string = process.env.REPORT_PATH || './mochawesome-report/mochawesome.json';
-const jsonFile: string = fs.readFileSync(reportPath).toString();
+// Get mochawesome reports: a file, or a folder with the Mocha and Playwright reports
+const reportPath: string = process.env.REPORT_PATH || './mochawesome-report';
+const reportFiles: string[] = fs.statSync(reportPath).isDirectory()
+  ? fs.readdirSync(reportPath)
+    .filter((file: string) => file.endsWith('.json'))
+    .map((file: string) => path.join(reportPath, file))
+  : [reportPath];
+const jsonFiles: string[] = reportFiles.map((file: string) => fs.readFileSync(file).toString());
 
 /**
- * Get all tests from json file
- * @param jsonFile
+ * Get all tests from json files
+ * @param jsonFiles
  * @returns {[]}
  */
-const getAllTests = (jsonFile: string): JsonReportTest[] => {
-  // Parse json report
-  const jsonReport: JsonReport = JSON.parse(jsonFile);
-  const parentSuites = jsonReport.results[0].suites;
-
+const getAllTests = (jsonFiles: string[]): JsonReportTest[] => {
   let allTests: JsonReportTest[] = [];
 
-  if (parentSuites) {
-    parentSuites.forEach((suite: JsonReportSuite): void => {
-      allTests = allTests.concat(getTestsFromSuite(suite));
+  jsonFiles.forEach((jsonFile: string): void => {
+    const jsonReport: JsonReport = JSON.parse(jsonFile);
+
+    jsonReport.results.forEach((result: JsonReportResult): void => {
+      (result.suites ?? []).forEach((suite: JsonReportSuite): void => {
+        allTests = allTests.concat(getTestsFromSuite(suite));
+      });
     });
-  }
+  });
 
   return allTests;
 };
@@ -70,13 +77,14 @@ const getTestsFromSuite = (suite: JsonReportSuite): JsonReportTest[] => {
 
 /**
  * Check for undefined context
- * @param jsonFile
+ * @param jsonFiles
  */
-const checkUndefined = (jsonFile: string): boolean => {
-  const allTests = getAllTests(jsonFile);
+const checkUndefined = (jsonFiles: string[]): boolean => {
+  const allTests = getAllTests(jsonFiles);
   const undefinedContextsSteps: string[] = [];
   allTests.forEach((value: JsonReportTest): void => {
-    if ((value.context === undefined || !value.context) && !value.pending) {
+    // Skipped: not run because a previous step of its serial group failed (Playwright)
+    if ((value.context === undefined || !value.context) && !value.pending && !value.skipped) {
       undefinedContextsSteps.push(value.fullTitle.trim());
     }
   });
@@ -92,12 +100,12 @@ const checkUndefined = (jsonFile: string): boolean => {
 };
 
 /**
- * Check for doubles in mochawesome report
- * @param {string} jsonFile
+ * Check for doubles in mochawesome reports
+ * @param {string[]} jsonFiles
  * @returns {boolean}
  */
-const checkDoubles = (jsonFile: string): boolean => {
-  const allTests: JsonReportTest[] = getAllTests(jsonFile);
+const checkDoubles = (jsonFiles: string[]): boolean => {
+  const allTests: JsonReportTest[] = getAllTests(jsonFiles);
 
   const reportContexts: string[] = Object.values(allTests)
     .reduce((result: string[], test: JsonReportTest) => {
@@ -131,13 +139,13 @@ const checkDoubles = (jsonFile: string): boolean => {
   return true;
 };
 
-const checkBaseContext = (jsonFile: string): boolean => {
+const checkBaseContext = (jsonFiles: string[]): boolean => {
   type ReportContext = {
     file: string
     baseContext: string
   };
   const reportBaseContext: string[] = [];
-  const reportContexts: ReportContext[] = getAllTests(jsonFile)
+  const reportContexts: ReportContext[] = getAllTests(jsonFiles)
     .reduce((result: ReportContext[], test: JsonReportTest) => {
       if (typeof test.context === 'string') {
         const value: string[] = JSON.parse(test.context).value.split('_');
@@ -182,14 +190,14 @@ const checkBaseContext = (jsonFile: string): boolean => {
 };
 
 // Run file
-if (!checkUndefined(jsonFile)) {
+if (!checkUndefined(jsonFiles)) {
   process.exit(1);
 }
 
-if (!checkDoubles(jsonFile)) {
+if (!checkDoubles(jsonFiles)) {
   process.exit(1);
 }
 
-if (!checkBaseContext(jsonFile)) {
+if (!checkBaseContext(jsonFiles)) {
   process.exit(1);
 }
