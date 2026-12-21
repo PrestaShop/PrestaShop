@@ -15,6 +15,7 @@ CLI infrastructure for PrestaShop: a custom Symfony Application wrapper supporti
 ## Non-obvious patterns
 
 - `PrestaShopApplication` adds `--app-id` to switch between kernels (`admin`, `admin_api`, `front`) at CLI level
+- `bin/console` runs in `dev` unless `--env` or `SYMFONY_ENV` says otherwise, whatever the debug mode of the shop. `--env=ps_env` is the explicit way to follow it (`_PS_ENV_`: `dev` when debug mode is on, `prod` when off)
 - `AbstractCommand` allows running Symfony commands **from PHP code** (not CLI) with buffered output — used by module installers and upgrade scripts
 
 ## Canonical examples
