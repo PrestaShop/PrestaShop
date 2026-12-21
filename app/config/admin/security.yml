@@ -19,9 +19,9 @@ security:
       id: prestashop.security.admin.provider
 
   firewalls:
-    # disables authentication for assets and the profiler, adapt it according to your needs
+    # disables authentication for assets, the profiler stays behind the employee login
     dev:
-      pattern: ^/(_(profiler|wdt)|css|images|js)/
+      pattern: ^/(css|images|js)/
       security: false
 
     main:

@@ -46,6 +46,12 @@ services:
     tags:
       - { name: kernel.event_listener, event: kernel.controller, method: onKernelController }
 
+  PrestaShopBundle\EventListener\Admin\DebugToolbarListener:
+    autowire: true
+    tags:
+      # between the profiler (-100), which sets the debug token, and the toolbar (-128), which needs it
+      - { name: kernel.event_listener, event: kernel.response, method: onKernelResponse, priority: -110 }
+
   PrestaShopBundle\EventListener\Admin\BackUrlRedirectResponseListener:
     arguments:
       - '@PrestaShop\PrestaShop\Core\Util\Url\BackUrlProvider'

@@ -42,8 +42,7 @@ class ProductControllerTest extends FormGridControllerTestCase
     public function testIndex(): int
     {
         $products = $this->getEntitiesFromGrid();
-        // @phpstan-ignore-next-line
-        $this->assertNotEmpty($products);
+        $this->assertGreaterThan(0, $products->count());
 
         return $products->count();
     }
@@ -264,6 +263,53 @@ class ProductControllerTest extends FormGridControllerTestCase
 
         $newProducts = $this->getEntitiesFromGrid();
         $this->assertCount($initialEntityCount - 1, $newProducts);
+    }
+
+    public function testArrayFilterValuesAreIgnored(): void
+    {
+        $this->client->disableReboot();
+
+        $products = $this->getEntitiesFromGrid([
+            'product' => [
+                'filters' => [
+                    'name' => [self::TEST_NAME],
+                    'reference' => ['demo'],
+                    'category' => ['Home'],
+                    'active' => ['1'],
+                    'id_category' => ['2'],
+                    'position' => ['1'],
+                ],
+            ],
+        ]);
+        $this->assertGreaterThan(0, $products->count());
+
+        // The filters sent above are persisted for the employee, the grid must still display once they are reloaded
+        $this->assertGreaterThan(0, $this->getEntitiesFromGrid()->count());
+
+        $this->resetGridFilters();
+    }
+
+    public function testInvalidScalarFilterValuesAreIgnored(): void
+    {
+        $this->client->disableReboot();
+
+        $products = $this->getEntitiesFromGrid([
+            'product' => [
+                'filters' => [
+                    'id_product' => '5',
+                    'final_price_tax_excluded' => 'abc',
+                    'quantity' => ['min_field' => 'abc'],
+                    'id_category' => '2',
+                    'position' => '1',
+                ],
+            ],
+        ]);
+        $this->assertGreaterThan(0, $products->count());
+
+        // The filters sent above are persisted for the employee, the grid must still display once they are reloaded
+        $this->assertGreaterThan(0, $this->getEntitiesFromGrid()->count());
+
+        $this->resetGridFilters();
     }
 
     /**

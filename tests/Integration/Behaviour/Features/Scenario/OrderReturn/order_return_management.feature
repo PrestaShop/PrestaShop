@@ -32,23 +32,46 @@ Feature: Order return Management
     Then "testOrderReturn" has state "orderReturnState2"
 
   Scenario: List products attached to an order return
-    When I query the products of order return "testOrderReturn"
-    Then the queried products of order return "testOrderReturn" should contain 2 rows
-    And the queried products of order return "testOrderReturn" should contain a product with reference "demo_11" and quantity 2
-    And the queried products of order return "testOrderReturn" should contain a product with reference "demo_12" and quantity 1
+    Then order return "testOrderReturn" should contain the following products:
+      | reference | quantity | customized text |
+      | demo_11   | 2        |                 |
+      | demo_12   | 1        |                 |
+
+  Scenario: Each order return of the same order only lists its own lines, customized lines once with their data
+    Given I create an empty cart "dummy_cart2" for customer "testCustomer"
+    And I select "US" address as delivery and invoice address for customer "testCustomer" in cart "dummy_cart2"
+    And I add 2 products "Mug The best is yet to come" to the cart "dummy_cart2"
+    And I add 1 customized products with reference "demo_14" with all its customizations to the cart "dummy_cart2"
+    And I add order "bo_order2" with the following details:
+      | cart                | dummy_cart2                |
+      | message             | test                       |
+      | payment module name | dummy_payment              |
+      | status              | Awaiting bank wire payment |
+    And I add order return "classicReturn" from order "bo_order2" with the following products:
+      | reference | quantity |
+      | demo_11   | 2        |
+    And I add order return "customizedReturn" from order "bo_order2" with the following products:
+      | reference | quantity |
+      | demo_14   | 1        |
+    Then order return "classicReturn" should contain the following products:
+      | reference | quantity | customized text |
+      | demo_11   | 2        |                 |
+    And order return "customizedReturn" should contain the following products:
+      | reference | quantity | customized text |
+      | demo_14   | 1        | Toto            |
 
   Scenario: Delete one product from an order return
     When I delete from order return "testOrderReturn" the product with reference "demo_12"
-    And I query the products of order return "testOrderReturn"
-    Then the queried products of order return "testOrderReturn" should contain 1 row
-    And the queried products of order return "testOrderReturn" should contain a product with reference "demo_11" and quantity 2
+    Then order return "testOrderReturn" should contain the following products:
+      | reference | quantity | customized text |
+      | demo_11   | 2        |                 |
 
   Scenario: Bulk-delete products staged through the form leaves the return intact when at least one product remains
     When I stage for deletion in order return "testOrderReturn" the product with reference "demo_12"
     And I commit staged deletions on order return "testOrderReturn"
-    And I query the products of order return "testOrderReturn"
-    Then the queried products of order return "testOrderReturn" should contain 1 row
-    And the queried products of order return "testOrderReturn" should contain a product with reference "demo_11" and quantity 2
+    Then order return "testOrderReturn" should contain the following products:
+      | reference | quantity | customized text |
+      | demo_11   | 2        |                 |
 
   Scenario: Cannot delete the last product from an order return
     When I delete from order return "testOrderReturn" the product with reference "demo_12"
@@ -64,8 +87,10 @@ Feature: Order return Management
   Scenario: Deleting a line that is not part of the order return is refused
     When I try to delete from order return "testOrderReturn" the unknown order detail 999999
     Then I should get a "OrderReturnProductNotFoundException"
-    When I query the products of order return "testOrderReturn"
-    Then the queried products of order return "testOrderReturn" should contain 2 rows
+    And order return "testOrderReturn" should contain the following products:
+      | reference | quantity | customized text |
+      | demo_11   | 2        |                 |
+      | demo_12   | 1        |                 |
 
   Scenario: An unknown order return does not stop the bulk delete of the others
     When I try to bulk delete the order return "testOrderReturn" and the unknown order return 999999
