@@ -116,7 +116,7 @@ describe('API : POST /products', async () => {
         'priceTaxIncluded',
         'productId',
         'quantity',
-        'redirectType',
+        'redirectOption',
         'reference',
         'shopIds',
         'shortDescriptions',

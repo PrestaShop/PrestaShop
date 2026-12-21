@@ -5393,12 +5393,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/PrestaShop/ps_apiresources.git",
-                "reference": "19d5cc044641d2ea9a7fa95156de27b1f4f53cc7"
+                "reference": "2e94d496bdc6b177e681dfb915b4e101f1e9fc02"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/19d5cc044641d2ea9a7fa95156de27b1f4f53cc7",
-                "reference": "19d5cc044641d2ea9a7fa95156de27b1f4f53cc7",
+                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/2e94d496bdc6b177e681dfb915b4e101f1e9fc02",
+                "reference": "2e94d496bdc6b177e681dfb915b4e101f1e9fc02",
                 "shasum": ""
             },
             "require": {
@@ -5486,7 +5486,7 @@
                 "source": "https://github.com/PrestaShop/ps_apiresources/tree/dev",
                 "issues": "https://github.com/PrestaShop/ps_apiresources/issues"
             },
-            "time": "2026-12-17T17:32:40+00:00"
+            "time": "2026-12-21T16:17:48+00:00"
         },
         {
             "name": "prestashop/ps_banner",
@@ -15034,17 +15034,17 @@
         },
         {
             "name": "twig/twig",
-            "version": "v3.31.1",
+            "version": "v3.32.1",
             "source": {
-                "type": "git",
                 "url": "https://github.com/twigphp/Twig.git",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132"
+                "type": "git",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
             },
             "dist": {
+                "url": "https://api.github.com/repos/twigphp/Twig/zipball/8e37d923b298a6a82023b741ec49db46bf443689",
                 "type": "zip",
-                "url": "https://api.github.com/repos/twigphp/Twig/zipball/6f6ec372231b53d1d564567a78beb8844cafa132",
-                "reference": "6f6ec372231b53d1d564567a78beb8844cafa132",
-                "shasum": ""
+                "shasum": "",
+                "reference": "8e37d923b298a6a82023b741ec49db46bf443689"
             },
             "require": {
                 "php": ">=8.1.0",
@@ -15098,7 +15098,7 @@
             ],
             "support": {
                 "issues": "https://github.com/twigphp/Twig/issues",
-                "source": "https://github.com/twigphp/Twig/tree/v3.31.1"
+                "source": "https://github.com/twigphp/Twig/tree/v3.32.1"
             },
             "funding": [
                 {
@@ -15110,7 +15110,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-24T12:48:40+00:00"
+            "time": "2026-12-21T07:59:46+00:00"
         },
         {
             "name": "wikimedia/cssjanus",
