@@ -171,10 +171,13 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
     {
         $this->client->disableReboot();
 
+        $indexCrawler = $this->client->request('GET', $this->router->generate('admin_customer_groups_index'));
+        $bulkFieldName = rtrim((string) $indexCrawler->filter('#customer_groups_grid_table tbody input[type="checkbox"]')->first()->attr('name'), '[]');
+
         $this->client->request(
             'POST',
             $this->router->generate('admin_customer_groups_bulk_delete'),
-            ['customer_groups_bulk' => [self::$firstBulkGroupId, self::GUESTS_GROUP_ID, self::$secondBulkGroupId]]
+            [$bulkFieldName => [self::$firstBulkGroupId, self::GUESTS_GROUP_ID, self::$secondBulkGroupId]]
         );
         $crawler = $this->client->followRedirect();
         $this->assertStringContainsString('default group', $crawler->filter('.alert-danger .alert-text')->text());

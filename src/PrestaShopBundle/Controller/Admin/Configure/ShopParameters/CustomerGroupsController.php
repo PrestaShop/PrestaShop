@@ -233,7 +233,7 @@ class CustomerGroupsController extends PrestaShopAdminController
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_customer_groups_index', message: 'You need permission to delete this.')]
     public function bulkDeleteAction(Request $request): RedirectResponse
     {
-        $customerGroupIds = $this->getBulkActionIds($request, 'customer_groups_bulk');
+        $customerGroupIds = $this->getBulkActionIds($request, 'customer_groups_title_bulk');
         if (empty($customerGroupIds)) {
             $this->addFlash('info', $this->trans('You must select at least one element to delete.', [], 'Admin.Notifications.Error'));
 
