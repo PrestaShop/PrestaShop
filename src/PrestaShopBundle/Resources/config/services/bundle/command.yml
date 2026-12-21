@@ -111,6 +111,10 @@ services:
     tags:
       - 'console.command'
 
+  PrestaShopBundle\Command\APIClientCommand:
+    autowire: true
+    autoconfigure: true
+
   PrestaShopBundle\Command\EmployeeChangePasswordCommand:
     autowire: true
     tags:
