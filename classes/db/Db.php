@@ -618,9 +618,9 @@ abstract class DbCore
 
     /**
      * Returns an associative array containing the first row of the query
-     * This function automatically adds "LIMIT 1" to the query.
+     * This function automatically adds "LIMIT 1" to the query, unless it already ends with a LIMIT clause.
      *
-     * @param string|DbQuery $sql the select query (without "LIMIT 1")
+     * @param string|DbQuery $sql the select query
      * @param bool $use_cache Find it in cache first
      *
      * @return array|bool|object|null
@@ -631,7 +631,10 @@ abstract class DbCore
             $sql = $sql->build();
         }
 
-        $sql = rtrim($sql, " \t\n\r\0\x0B;") . ' LIMIT 1';
+        $sql = rtrim($sql, " \t\n\r\0\x0B;");
+        if (!preg_match('/\sLIMIT\s+\d+(?:\s*,\s*\d+|\s+OFFSET\s+\d+)?$/i', $sql)) {
+            $sql .= ' LIMIT 1';
+        }
         $this->result = false;
         $this->last_query = $sql;
 
