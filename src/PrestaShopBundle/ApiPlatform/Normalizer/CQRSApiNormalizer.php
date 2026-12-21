@@ -252,7 +252,9 @@ class CQRSApiNormalizer extends ObjectNormalizer
     protected function executeMethodsWithMultipleArguments(array &$data, object $object, array $methodsWithMultipleArguments, array $context, ?string $format = null): void
     {
         foreach ($methodsWithMultipleArguments as $attributeName => $reflectionMethod) {
-            $methodParameters = $data[$attributeName];
+            // Only the parameters of the method are passed, a key the mapping renamed is still in the data (a mapping copies values)
+            $parameterNames = array_map(fn ($parameter) => $parameter->getName(), $reflectionMethod->getParameters());
+            $methodParameters = array_intersect_key($data[$attributeName], array_flip($parameterNames));
             // denormalize parameters
             foreach ($reflectionMethod->getParameters() as $parameter) {
                 $parameterType = $parameter->getType();

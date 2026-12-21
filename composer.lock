@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "14a34dd48397abdefecca150c1f5494e",
+    "content-hash": "36930a977caf0bff651d48709a6c3097",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -5389,16 +5389,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "dev-dev",
+            "version": "dev-redirect-option-direct-mapping",
             "source": {
                 "type": "git",
-                "url": "https://github.com/PrestaShop/ps_apiresources.git",
-                "reference": "2e94d496bdc6b177e681dfb915b4e101f1e9fc02"
+                "url": "https://github.com/jolelievre/ps_apiresources.git",
+                "reference": "933da25c2b261fb2967f5382a8e5bfaf6f1f8297"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/2e94d496bdc6b177e681dfb915b4e101f1e9fc02",
-                "reference": "2e94d496bdc6b177e681dfb915b4e101f1e9fc02",
+                "url": "https://api.github.com/repos/jolelievre/ps_apiresources/zipball/933da25c2b261fb2967f5382a8e5bfaf6f1f8297",
+                "reference": "933da25c2b261fb2967f5382a8e5bfaf6f1f8297",
                 "shasum": ""
             },
             "require": {
@@ -5483,10 +5483,10 @@
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
             "support": {
-                "source": "https://github.com/PrestaShop/ps_apiresources/tree/dev",
-                "issues": "https://github.com/PrestaShop/ps_apiresources/issues"
+                "source": "https://github.com/jolelievre/ps_apiresources/tree/redirect-option-direct-mapping",
+                "issues": "https://github.com/jolelievre/ps_apiresources/issues"
             },
-            "time": "2026-12-21T16:17:48+00:00"
+            "time": "2026-12-21T18:50:08+00:00"
         },
         {
             "name": "prestashop/ps_banner",

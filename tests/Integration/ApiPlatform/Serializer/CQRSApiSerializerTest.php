@@ -269,6 +269,28 @@ class CQRSApiSerializerTest extends KernelTestCase
             ],
         ];
 
+        $updateProductCommand = new UpdateProductCommand(42, ShopConstraint::shop(1));
+        $updateProductCommand->setRedirectOption(
+            RedirectType::TYPE_CATEGORY_PERMANENT,
+            1
+        );
+
+        // The mapping copies redirectTargetId into redirectTarget, the key left in the sub object is not a parameter
+        yield 'denormalize multi param setter with a parameter renamed inside its sub object' => [
+            [
+                'productId' => 42,
+                'redirectOption' => [
+                    'redirectType' => RedirectType::TYPE_CATEGORY_PERMANENT,
+                    'redirectTargetId' => 1,
+                ],
+            ],
+            $updateProductCommand,
+            [
+                '[_context][shopConstraint]' => '[shopConstraint]',
+                '[redirectOption][redirectTargetId]' => '[redirectOption][redirectTarget]',
+            ],
+        ];
+
         $localizedResource = new LocalizedResource([
             'en-US' => 'english link',
             'fr-FR' => 'lien français',
@@ -819,7 +841,6 @@ class CQRSApiSerializerTest extends KernelTestCase
                     'en-US' => 'Product name',
                     'fr-FR' => 'Nom du produit',
                 ],
-                'redirectTarget' => null,
                 'availableDate' => null,
                 'virtualProductFile' => null,
             ],
