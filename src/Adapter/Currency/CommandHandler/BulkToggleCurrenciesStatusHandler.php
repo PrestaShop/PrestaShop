@@ -53,7 +53,7 @@ final class BulkToggleCurrenciesStatusHandler extends AbstractCurrencyHandler im
                 continue;
             }
 
-            if (0 >= $entity->id) {
+            if (0 >= $entity->id || $entity->deleted) {
                 $faileds[] = $currency->getValue();
                 continue;
             }

@@ -426,3 +426,45 @@ Feature: Currency Management
       | shop_association       | shop1          |
       | transformations[en-US] | rightWithSpace |
     Then I should get error that currency name is invalid
+
+  Scenario: A deleted currency is not found anymore
+    When I add new currency "currency20" with following properties:
+      | iso_code         | CHF       |
+      | exchange_rate    | 0.93      |
+      | name             | Franc     |
+      | symbol           | CHF       |
+      | is_enabled       | 1         |
+      | is_unofficial    | 0         |
+      | shop_association | shop1     |
+    And I delete currency "currency20"
+    Then "CHF" currency should be deleted
+    When I request currency "currency20" for editing
+    Then I should get error that currency was not found
+    When I disable currency "currency20"
+    Then I should get error that currency was not found
+    When I edit currency "currency20" with following properties:
+      | name       | Swiss franc |
+      | is_enabled | 1           |
+    Then I should get error that currency was not found
+    When I delete currency "currency20"
+    Then I should get error that currency was not found
+    And currency with "CHF" has been deleted
+
+  Scenario: An official currency cannot be edited as an unofficial one
+    When I add new currency "currency21" with following properties:
+      | iso_code         | CAD       |
+      | exchange_rate    | 1.37      |
+      | name             | Dollar    |
+      | symbol           | $         |
+      | is_enabled       | 1         |
+      | is_unofficial    | 0         |
+      | shop_association | shop1     |
+    And I edit currency "currency21" with following properties:
+      | iso_code      | ZZZ  |
+      | name          | Zeds |
+      | is_enabled    | 1    |
+      | is_unofficial | 1    |
+    Then I should get error that unofficial currency is invalid
+    And currency "currency21" should be "CAD"
+    And currency "currency21" name should be "Dollar"
+    And currency "currency21" should have unofficial false

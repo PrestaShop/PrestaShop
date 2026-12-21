@@ -56,6 +56,20 @@ class CurrencyContextBuilderTest extends ContextBuilderTestCase
         $this->assertEquals($currency->getLocalizedPatterns(), $currencyContext->getLocalizedPatterns());
     }
 
+    public function testBuildUnofficialCurrency(): void
+    {
+        $currency = $this->mockCurrency();
+        $currency->numeric_iso_code = null;
+        $builder = new CurrencyContextBuilder(
+            $this->mockCurrencyRepository($currency),
+            $this->createMock(ContextStateManager::class),
+            $this->mockLanguageContext(self::EN_ID)
+        );
+        $builder->setCurrencyId($currency->id);
+
+        $this->assertSame('', $builder->build()->getNumericIsoCode());
+    }
+
     public function getCurrencyValues(): iterable
     {
         yield 'english values' => [

@@ -113,9 +113,7 @@ final class CurrencyCommandValidator
      */
     public function assertDefaultCurrencyIsNotBeingRemovedOrDisabledFromShop(Currency $currency, EditCurrencyCommand|EditUnofficialCurrencyCommand $command)
     {
-        if (empty($command->getShopIds())) {
-            return;
-        }
+        // Without shop ids the associations are kept, but the status still applies to every shop
         $shopIds = $command->getShopIds();
         $allShopIds = Shop::getShops(false, null, true);
 
@@ -131,7 +129,7 @@ final class CurrencyCommandValidator
                 continue;
             }
 
-            if (!in_array($shopId, $shopIds)) {
+            if (!empty($shopIds) && !in_array($shopId, $shopIds)) {
                 $shop = new Shop($shopId);
                 throw new DefaultCurrencyInMultiShopException($currency->getName(), $shop->name, sprintf('Currency with id %s cannot be unassigned from shop with id %s because its the default currency.', $currency->id, $shopId), DefaultCurrencyInMultiShopException::CANNOT_REMOVE_CURRENCY);
             }

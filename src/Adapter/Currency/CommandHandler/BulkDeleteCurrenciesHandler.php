@@ -49,7 +49,7 @@ final class BulkDeleteCurrenciesHandler extends AbstractCurrencyHandler implemen
         foreach ($command->getCurrencyIds() as $currencyId) {
             $entity = new Currency($currencyId->getValue());
 
-            if (0 >= $entity->id) {
+            if (0 >= $entity->id || $entity->deleted) {
                 $faileds[] = $currencyId->getValue();
                 continue;
             }
