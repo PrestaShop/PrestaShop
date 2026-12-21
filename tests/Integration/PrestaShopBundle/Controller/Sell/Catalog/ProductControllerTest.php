@@ -42,8 +42,7 @@ class ProductControllerTest extends FormGridControllerTestCase
     public function testIndex(): int
     {
         $products = $this->getEntitiesFromGrid();
-        // @phpstan-ignore-next-line
-        $this->assertNotEmpty($products);
+        $this->assertGreaterThan(0, $products->count());
 
         return $products->count();
     }
@@ -282,10 +281,10 @@ class ProductControllerTest extends FormGridControllerTestCase
                 ],
             ],
         ]);
-        $this->assertNotEmpty($products);
+        $this->assertGreaterThan(0, $products->count());
 
         // The filters sent above are persisted for the employee, the grid must still display once they are reloaded
-        $this->assertNotEmpty($this->getEntitiesFromGrid());
+        $this->assertGreaterThan(0, $this->getEntitiesFromGrid()->count());
 
         $this->resetGridFilters();
     }
@@ -305,10 +304,10 @@ class ProductControllerTest extends FormGridControllerTestCase
                 ],
             ],
         ]);
-        $this->assertNotEmpty($products);
+        $this->assertGreaterThan(0, $products->count());
 
         // The filters sent above are persisted for the employee, the grid must still display once they are reloaded
-        $this->assertNotEmpty($this->getEntitiesFromGrid());
+        $this->assertGreaterThan(0, $this->getEntitiesFromGrid()->count());
 
         $this->resetGridFilters();
     }
