@@ -209,10 +209,23 @@ jobs:
         env:
           REPORTS_DIR_PATH: ${{ github.workspace }}/${{ env.REPORTS_DIR }}
           COMBINED_REPORT_DIR_PATH: ${{ github.workspace }}/${{ env.COMBINED_REPORT_DIR }}
+          # Creation of the Nightly Build run that triggered this nightly, the same for every attempt
+          NIGHTLY_BUILD_CREATED_AT: ${{ github.event.workflow_run.created_at }}
         run: |
           mkdir -p ${{ env.COMBINED_REPORT_DIR_PATH }}
           REPORT_NAME="$(date +%Y-%m-%d)-${{ env.GH_BRANCH }}-${{ inputs.DB_SERVER }}"
-          npx mochawesome-merge "${{ env.REPORTS_DIR_PATH }}/*.json" -o "${{ env.COMBINED_REPORT_DIR_PATH }}/${REPORT_NAME}.json"
+          REPORT_FILE="${{ env.COMBINED_REPORT_DIR_PATH }}/${REPORT_NAME}.json"
+          npx mochawesome-merge "${{ env.REPORTS_DIR_PATH }}/*.json" -o "$REPORT_FILE"
+
+          # The nightly board dates a report by its stats.start, which mochawesome-merge sets to the start of the
+          # first campaign: depending on the runner queue, before or after midnight. The day of the build is used
+          # instead, so that each night gives one report per branch and database, dated as the nightly build.
+          if [ -n "$NIGHTLY_BUILD_CREATED_AT" ]; then
+            START=$(date -u -d "$NIGHTLY_BUILD_CREATED_AT" +%Y-%m-%dT%H:%M:%S.000Z)
+            jq --arg start "$START" '.stats.start = $start' "$REPORT_FILE" > "$REPORT_FILE.tmp"
+            mv "$REPORT_FILE.tmp" "$REPORT_FILE"
+            echo "stats.start set to $START (Nightly Build run created at $NIGHTLY_BUILD_CREATED_AT)"
+          fi
 
       - name: Auth Cloud Sdk
         uses: google-github-actions/auth@v1
