@@ -4,6 +4,12 @@ import testContext from '@utils/testContext';
 import {expect} from 'chai';
 import {createConnection} from 'mysql2/promise';
 import type {Connection} from 'mysql2/promise';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let dbConnection: Connection;
 
@@ -14,7 +20,7 @@ let dbConnection: Connection;
 function cleanTableStockMovements(baseContext: string = 'commonTests-cleanTableStockMovements'): void {
   const dbPrefix: string = global.INSTALL.DB_PREFIX;
 
-  describe(`Clean table ${dbPrefix}stock_mvt`, async () => {
+  describe(`Clean table ${dbPrefix}stock_mvt`, () => {
     // before and after functions
     before(async () => {
       if (!global.GENERATE_FAILED_STEPS) {
@@ -36,8 +42,8 @@ function cleanTableStockMovements(baseContext: string = 'commonTests-cleanTableS
       }
     });
 
-    it(`should remove all lines in ${dbPrefix}stock_mvt`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'truncateTable', baseContext);
+    it(`should remove all lines in ${dbPrefix}stock_mvt`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'truncateTable', baseContext);
 
       await dbConnection.execute(`TRUNCATE TABLE ${dbPrefix}stock_mvt`);
 

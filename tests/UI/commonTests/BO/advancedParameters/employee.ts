@@ -11,6 +11,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -22,10 +28,10 @@ let numberOfEmployees: number = 0;
  * @param baseContext {string} String to identify the test
  */
 function createEmployeeTest(employeeData: FakerEmployee, baseContext: string = 'commonTests-createEmployeeTest'): void {
-  describe('PRE-TEST: Create employee', async () => {
+  describe('PRE-TEST: Create employee', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -33,8 +39,8 @@ function createEmployeeTest(employeeData: FakerEmployee, baseContext: string = '
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -43,8 +49,8 @@ function createEmployeeTest(employeeData: FakerEmployee, baseContext: string = '
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > Team\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToTeamPage', baseContext);
+    it('should go to \'Advanced Parameters > Team\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToTeamPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -56,15 +62,15 @@ function createEmployeeTest(employeeData: FakerEmployee, baseContext: string = '
       expect(pageTitle).to.contains(boEmployeesPage.pageTitle);
     });
 
-    it('should reset all filters and get number of employees', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFilterEmployeeTable', baseContext);
+    it('should reset all filters and get number of employees', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFilterEmployeeTable', baseContext);
 
       numberOfEmployees = await boEmployeesPage.resetAndGetNumberOfLines(page);
       expect(numberOfEmployees).to.be.above(0);
     });
 
-    it('should go to add new employee page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToNewEmployeePage', baseContext);
+    it('should go to add new employee page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToNewEmployeePage', baseContext);
 
       await boEmployeesPage.goToAddNewEmployeePage(page);
 
@@ -72,8 +78,8 @@ function createEmployeeTest(employeeData: FakerEmployee, baseContext: string = '
       expect(pageTitle).to.contains(boEmployeesCreatePage.pageTitleCreate);
     });
 
-    it('should create employee and check result', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'createEmployee', baseContext);
+    it('should create employee and check result', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'createEmployee', baseContext);
 
       const textResult = await boEmployeesCreatePage.createEditEmployee(page, employeeData);
       expect(textResult).to.equal(boEmployeesPage.successfulCreationMessage);
@@ -87,10 +93,10 @@ function createEmployeeTest(employeeData: FakerEmployee, baseContext: string = '
  * @param baseContext {string} String to identify the test
  */
 function deleteEmployeeTest(employeeData: FakerEmployee, baseContext: string = 'commonTests-deleteEmployeeTest'): void {
-  describe('POST-TEST: Delete employee', async () => {
+  describe('POST-TEST: Delete employee', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -98,8 +104,8 @@ function deleteEmployeeTest(employeeData: FakerEmployee, baseContext: string = '
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -108,8 +114,8 @@ function deleteEmployeeTest(employeeData: FakerEmployee, baseContext: string = '
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > Team\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToEmployeesPageToDelete', baseContext);
+    it('should go to \'Advanced Parameters > Team\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToEmployeesPageToDelete', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -121,8 +127,8 @@ function deleteEmployeeTest(employeeData: FakerEmployee, baseContext: string = '
       expect(pageTitle).to.contains(boEmployeesPage.pageTitle);
     });
 
-    it('should filter list of employees by email', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'filterEmployeesToDelete', baseContext);
+    it('should filter list of employees by email', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'filterEmployeesToDelete', baseContext);
 
       await boEmployeesPage.filterEmployees(page, 'input', 'email', employeeData.email);
 
@@ -130,15 +136,15 @@ function deleteEmployeeTest(employeeData: FakerEmployee, baseContext: string = '
       expect(textEmail).to.contains(employeeData.email);
     });
 
-    it('should delete employee', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'deleteEmployee', baseContext);
+    it('should delete employee', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'deleteEmployee', baseContext);
 
       const textResult = await boEmployeesPage.deleteEmployee(page, 1);
       expect(textResult).to.equal(boEmployeesPage.successfulDeleteMessage);
     });
 
-    it('should reset filter and check the number of employees', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetAfterDeleteEmployee', baseContext);
+    it('should reset filter and check the number of employees', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetAfterDeleteEmployee', baseContext);
 
       const numberOfEmployeesAfterDelete = await boEmployeesPage.resetAndGetNumberOfLines(page);
       expect(numberOfEmployeesAfterDelete).to.be.equal(numberOfEmployees);

@@ -10,6 +10,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -19,10 +25,10 @@ let page: Page;
  * @param baseContext {string} String to identify the test
  */
 function enableB2BTest(baseContext: string = 'commonTests-enableB2BTest'): void {
-  describe('PRE-TEST: Enable B2B', async () => {
+  describe('PRE-TEST: Enable B2B', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -30,8 +36,8 @@ function enableB2BTest(baseContext: string = 'commonTests-enableB2BTest'): void 
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -40,8 +46,8 @@ function enableB2BTest(baseContext: string = 'commonTests-enableB2BTest'): void 
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Shop parameters > Customer Settings\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToCustomerSettingsPage1', baseContext);
+    it('should go to \'Shop parameters > Customer Settings\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToCustomerSettingsPage1', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -54,8 +60,8 @@ function enableB2BTest(baseContext: string = 'commonTests-enableB2BTest'): void 
       expect(pageTitle).to.contains(boCustomerSettingsPage.pageTitle);
     });
 
-    it('should enable B2B mode', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'enableB2BMode', baseContext);
+    it('should enable B2B mode', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'enableB2BMode', baseContext);
 
       const result = await boCustomerSettingsPage.setOptionStatus(
         page,
@@ -72,10 +78,10 @@ function enableB2BTest(baseContext: string = 'commonTests-enableB2BTest'): void 
  * @param baseContext {string} String to identify the test
  */
 function disableB2BTest(baseContext: string = 'commonTests-disableB2BTest'): void {
-  describe('POST-TEST: Disable B2B', async () => {
+  describe('POST-TEST: Disable B2B', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -83,8 +89,8 @@ function disableB2BTest(baseContext: string = 'commonTests-disableB2BTest'): voi
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -93,8 +99,8 @@ function disableB2BTest(baseContext: string = 'commonTests-disableB2BTest'): voi
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Shop parameters > Customer Settings\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToCustomerSettingsPage2', baseContext);
+    it('should go to \'Shop parameters > Customer Settings\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToCustomerSettingsPage2', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -107,8 +113,8 @@ function disableB2BTest(baseContext: string = 'commonTests-disableB2BTest'): voi
       expect(pageTitle).to.contains(boCustomerSettingsPage.pageTitle);
     });
 
-    it('should disable B2B mode', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'disableB2BMode', baseContext);
+    it('should disable B2B mode', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'disableB2BMode', baseContext);
 
       const result = await boCustomerSettingsPage.setOptionStatus(
         page,

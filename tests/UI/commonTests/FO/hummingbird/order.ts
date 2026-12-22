@@ -15,6 +15,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -25,10 +31,10 @@ let page: Page;
  * @param baseContext {string} String to identify the test
  */
 function createOrderByCustomerTest(orderData: FakerOrder, baseContext: string = 'commonTests-createOrderByCustomerTest'): void {
-  describe('PRE-TEST: Create order by customer on FO', async () => {
+  describe('PRE-TEST: Create order by customer on FO', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -36,8 +42,8 @@ function createOrderByCustomerTest(orderData: FakerOrder, baseContext: string = 
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should open FO page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'openFO', baseContext);
+    it('should open FO page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'openFO', baseContext);
 
       // Go to FO and change language
       await foHummingbirdHomePage.goToFo(page);
@@ -48,8 +54,8 @@ function createOrderByCustomerTest(orderData: FakerOrder, baseContext: string = 
       expect(isHomePage).to.eq(true);
     });
 
-    it('should go to login page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToLoginPageFO', baseContext);
+    it('should go to login page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToLoginPageFO', baseContext);
 
       await foHummingbirdHomePage.goToLoginPage(page);
 
@@ -57,8 +63,8 @@ function createOrderByCustomerTest(orderData: FakerOrder, baseContext: string = 
       expect(pageTitle).to.contains(foHummingbirdLoginPage.pageTitle);
     });
 
-    it('should sign in with customer credentials', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'signInFO', baseContext);
+    it('should sign in with customer credentials', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'signInFO', baseContext);
 
       await foHummingbirdLoginPage.customerLogin(page, orderData.customer);
 
@@ -66,8 +72,8 @@ function createOrderByCustomerTest(orderData: FakerOrder, baseContext: string = 
       expect(isCustomerConnected, 'Customer is not connected').to.eq(true);
     });
 
-    it('should add product to cart', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'addProductToCart', baseContext);
+    it('should add product to cart', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'addProductToCart', baseContext);
 
       // Go to home page
       await foHummingbirdLoginPage.goToHomePage(page);
@@ -80,8 +86,8 @@ function createOrderByCustomerTest(orderData: FakerOrder, baseContext: string = 
       expect(notificationsNumber).to.be.equal(orderData.products[0].quantity);
     });
 
-    it('should go to delivery step', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToDeliveryStep', baseContext);
+    it('should go to delivery step', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToDeliveryStep', baseContext);
 
       // Proceed to checkout the shopping cart
       await foHummingbirdCartPage.clickOnProceedToCheckout(page);
@@ -91,16 +97,16 @@ function createOrderByCustomerTest(orderData: FakerOrder, baseContext: string = 
       expect(isStepAddressComplete, 'Step Address is not complete').to.eq(true);
     });
 
-    it('should go to payment step', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToPaymentStep', baseContext);
+    it('should go to payment step', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToPaymentStep', baseContext);
 
       // Delivery step - Go to payment step
       const isStepDeliveryComplete = await foHummingbirdCheckoutPage.goToPaymentStep(page);
       expect(isStepDeliveryComplete, 'Step Address is not complete').to.eq(true);
     });
 
-    it('should choose payment method and confirm the order', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'confirmOrder', baseContext);
+    it('should choose payment method and confirm the order', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'confirmOrder', baseContext);
 
       // Payment step - Choose payment step
       await foHummingbirdCheckoutPage.choosePaymentAndOrder(page, orderData.paymentMethod.moduleName);
@@ -121,10 +127,10 @@ function createOrderSpecificProductTest(
   orderData: FakerOrder,
   baseContext: string = 'commonTests-createOrderSpecificProductTest',
 ): void {
-  describe(`PRE-TEST: Create order contain '${orderData.products[0].product.name}' by default customer in FO`, async () => {
+  describe(`PRE-TEST: Create order contain '${orderData.products[0].product.name}' by default customer in FO`, () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -132,8 +138,8 @@ function createOrderSpecificProductTest(
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should open FO page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'openFO', baseContext);
+    it('should open FO page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'openFO', baseContext);
 
       // Go to FO and change language
       await foHummingbirdHomePage.goToFo(page);
@@ -143,8 +149,8 @@ function createOrderSpecificProductTest(
       expect(isHomePage).to.eq(true);
     });
 
-    it('should go to login page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToLoginPageFO', baseContext);
+    it('should go to login page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToLoginPageFO', baseContext);
 
       await foHummingbirdHomePage.goToLoginPage(page);
 
@@ -152,8 +158,8 @@ function createOrderSpecificProductTest(
       expect(pageTitle).to.contains(foHummingbirdLoginPage.pageTitle);
     });
 
-    it('should sign in with default customer', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'signInFO', baseContext);
+    it('should sign in with default customer', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'signInFO', baseContext);
 
       await foHummingbirdLoginPage.customerLogin(page, orderData.customer);
 
@@ -161,8 +167,8 @@ function createOrderSpecificProductTest(
       expect(isCustomerConnected, 'Customer is not connected').to.eq(true);
     });
 
-    it(`should search for the product ${orderData.products[0].product.name}`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'searchForProduct', baseContext);
+    it(`should search for the product ${orderData.products[0].product.name}`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'searchForProduct', baseContext);
 
       await foHummingbirdHomePage.searchProduct(page, orderData.products[0].product.name);
 
@@ -170,8 +176,8 @@ function createOrderSpecificProductTest(
       expect(pageTitle).to.equal(foHummingbirdSearchResultsPage.pageTitle);
     });
 
-    it('should add product to cart', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'addProductToCart', baseContext);
+    it('should add product to cart', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'addProductToCart', baseContext);
 
       await foHummingbirdSearchResultsPage.goToProductPage(page, 1);
       // Add the product to the cart
@@ -181,8 +187,8 @@ function createOrderSpecificProductTest(
       expect(notificationsNumber).to.be.equal(orderData.products[0].quantity);
     });
 
-    it('should go to delivery step', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToDeliveryStep', baseContext);
+    it('should go to delivery step', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToDeliveryStep', baseContext);
 
       // Proceed to checkout the shopping cart
       await foHummingbirdCartPage.clickOnProceedToCheckout(page);
@@ -192,16 +198,16 @@ function createOrderSpecificProductTest(
       expect(isStepAddressComplete, 'Step Address is not complete').to.eq(true);
     });
 
-    it('should go to payment step', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToPaymentStep', baseContext);
+    it('should go to payment step', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToPaymentStep', baseContext);
 
       // Delivery step - Go to payment step
       const isStepDeliveryComplete = await foHummingbirdCheckoutPage.goToPaymentStep(page);
       expect(isStepDeliveryComplete, 'Step Address is not complete').to.eq(true);
     });
 
-    it('should choose payment method and confirm the order', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'confirmOrder', baseContext);
+    it('should choose payment method and confirm the order', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'confirmOrder', baseContext);
 
       // Payment step - Choose payment step
       await foHummingbirdCheckoutPage.choosePaymentAndOrder(page, orderData.paymentMethod.moduleName);
@@ -219,10 +225,10 @@ function createOrderSpecificProductTest(
  * @param baseContext {string} String to identify the test
  */
 function createOrderByGuestTest(orderData: FakerOrder, baseContext: string = 'commonTests-createOrderByGuestTest'): void {
-  describe('PRE-TEST: Create order by guest in FO', async () => {
+  describe('PRE-TEST: Create order by guest in FO', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -230,8 +236,8 @@ function createOrderByGuestTest(orderData: FakerOrder, baseContext: string = 'co
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should open FO page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'openFO', baseContext);
+    it('should open FO page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'openFO', baseContext);
 
       // Go to FO and change language
       await foHummingbirdHomePage.goToFo(page);
@@ -241,8 +247,8 @@ function createOrderByGuestTest(orderData: FakerOrder, baseContext: string = 'co
       expect(isHomePage).to.eq(true);
     });
 
-    it('should add product to cart and proceed to checkout', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'addProductToCart', baseContext);
+    it('should add product to cart and proceed to checkout', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'addProductToCart', baseContext);
 
       await foHummingbirdHomePage.goToHomePage(page);
       // Go to the fourth product page
@@ -257,22 +263,22 @@ function createOrderByGuestTest(orderData: FakerOrder, baseContext: string = 'co
       expect(isCheckoutPage).to.eq(true);
     });
 
-    it('should fill guest personal information', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'setPersonalInformation', baseContext);
+    it('should fill guest personal information', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'setPersonalInformation', baseContext);
 
       const isStepPersonalInfoCompleted = await foHummingbirdCheckoutPage.setGuestPersonalInformation(page, orderData.customer);
       expect(isStepPersonalInfoCompleted, 'Step personal information is not completed').to.eq(true);
     });
 
-    it('should fill address form and go to delivery step', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'setAddressStep', baseContext);
+    it('should fill address form and go to delivery step', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'setAddressStep', baseContext);
 
       const isStepAddressComplete = await foHummingbirdCheckoutPage.setAddress(page, orderData.deliveryAddress);
       expect(isStepAddressComplete, 'Step Address is not complete').to.eq(true);
     });
 
-    it('should validate the order', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'validateOrder', baseContext);
+    it('should validate the order', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'validateOrder', baseContext);
 
       // Delivery step - Go to payment step
       const isStepDeliveryComplete = await foHummingbirdCheckoutPage.goToPaymentStep(page);

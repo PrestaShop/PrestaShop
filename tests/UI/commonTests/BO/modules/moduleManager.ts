@@ -12,6 +12,12 @@ import {
 } from '@prestashop-core/ui-testing';
 
 import {expect} from 'chai';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 /**
  *
@@ -28,12 +34,12 @@ function installModule(
   useVersion: boolean|string = true,
   baseContext: string = 'commonTests-installModule',
 ): void {
-  describe(`Install module ${module.name}`, async () => {
+  describe(`Install module ${module.name}`, () => {
     let browserContext: BrowserContext;
     let page: Page;
 
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -42,8 +48,8 @@ function installModule(
       await utilsFile.deleteFile('module.zip');
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -52,8 +58,8 @@ function installModule(
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it(`should download the zip of the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'downloadModule', baseContext);
+    it(`should download the zip of the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'downloadModule', baseContext);
 
       let urlModule: string = '';
 
@@ -69,8 +75,8 @@ function installModule(
       expect(found).to.eq(true);
     });
 
-    it('should go to \'Modules > Module Manager\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToModuleManagerPage', baseContext);
+    it('should go to \'Modules > Module Manager\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToModuleManagerPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -83,22 +89,22 @@ function installModule(
       expect(pageTitle).to.contains(boModuleManagerPage.pageTitle);
     });
 
-    it(`should upload the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'uploadModule', baseContext);
+    it(`should upload the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'uploadModule', baseContext);
 
       const successMessage = await boModuleManagerPage.uploadModule(page, 'module.zip');
       expect(successMessage).to.eq(boModuleManagerPage.uploadModuleSuccessMessage);
     });
 
-    it('should close upload module modal', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'closeModal', baseContext);
+    it('should close upload module modal', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'closeModal', baseContext);
 
       const isModalVisible = await boModuleManagerPage.closeUploadModuleModal(page);
       expect(isModalVisible).to.eq(true);
     });
 
-    it(`should search the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'searchModule', baseContext);
+    it(`should search the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'searchModule', baseContext);
 
       const isModuleVisible = await boModuleManagerPage.searchModule(page, module);
       expect(isModuleVisible).to.eq(true);
@@ -107,13 +113,13 @@ function installModule(
 }
 
 function uninstallModule(module: FakerModule, baseContext: string = 'commonTests-uninstallModule'): void {
-  describe(`Uninstall module ${module.name}`, async () => {
+  describe(`Uninstall module ${module.name}`, () => {
     let browserContext: BrowserContext;
     let page: Page;
 
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -121,8 +127,8 @@ function uninstallModule(module: FakerModule, baseContext: string = 'commonTests
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -131,8 +137,8 @@ function uninstallModule(module: FakerModule, baseContext: string = 'commonTests
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Modules > Module Manager\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToModuleManagerPage', baseContext);
+    it('should go to \'Modules > Module Manager\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToModuleManagerPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -145,15 +151,15 @@ function uninstallModule(module: FakerModule, baseContext: string = 'commonTests
       expect(pageTitle).to.contains(boModuleManagerPage.pageTitle);
     });
 
-    it(`should search the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'searchModule', baseContext);
+    it(`should search the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'searchModule', baseContext);
 
       const isModuleVisible = await boModuleManagerPage.searchModule(page, module);
       expect(isModuleVisible).to.eq(true);
     });
 
-    it(`should uninstall the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'uninstallModule', baseContext);
+    it(`should uninstall the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'uninstallModule', baseContext);
 
       const successMessage = await boModuleManagerPage.setActionInModule(page, module, 'uninstall', false, true);
       expect(successMessage).to.eq(boModuleManagerPage.uninstallModuleSuccessMessage(module.tag));
@@ -162,13 +168,13 @@ function uninstallModule(module: FakerModule, baseContext: string = 'commonTests
 }
 
 function resetModule(module: FakerModule, baseContext: string = 'commonTests-resetModule'): void {
-  describe(`Reset module ${module.name}`, async () => {
+  describe(`Reset module ${module.name}`, () => {
     let browserContext: BrowserContext;
     let page: Page;
 
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -176,8 +182,8 @@ function resetModule(module: FakerModule, baseContext: string = 'commonTests-res
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -186,8 +192,8 @@ function resetModule(module: FakerModule, baseContext: string = 'commonTests-res
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Modules > Module Manager\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToModuleManagerPage', baseContext);
+    it('should go to \'Modules > Module Manager\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToModuleManagerPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -200,15 +206,15 @@ function resetModule(module: FakerModule, baseContext: string = 'commonTests-res
       expect(pageTitle).to.contains(boModuleManagerPage.pageTitle);
     });
 
-    it(`should search the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'searchModule', baseContext);
+    it(`should search the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'searchModule', baseContext);
 
       const isModuleVisible = await boModuleManagerPage.searchModule(page, module);
       expect(isModuleVisible).to.eq(true);
     });
 
-    it(`should reset the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'uninstallModule', baseContext);
+    it(`should reset the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'uninstallModule', baseContext);
 
       const successMessage = await boModuleManagerPage.setActionInModule(page, module, 'reset');
       expect(successMessage).to.eq(boModuleManagerPage.resetModuleSuccessMessage(module.tag));
@@ -217,12 +223,12 @@ function resetModule(module: FakerModule, baseContext: string = 'commonTests-res
 }
 
 function deleteModule(module: FakerModule, baseContext: string = 'commonTests-deleteModule'): void {
-  describe(`Delete module ${module.name}`, async () => {
+  describe(`Delete module ${module.name}`, () => {
     let browserContext: BrowserContext;
     let page: Page;
 
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -230,8 +236,8 @@ function deleteModule(module: FakerModule, baseContext: string = 'commonTests-de
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -240,8 +246,8 @@ function deleteModule(module: FakerModule, baseContext: string = 'commonTests-de
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Modules > Module Manager\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToModuleManagerPage', baseContext);
+    it('should go to \'Modules > Module Manager\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToModuleManagerPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -254,15 +260,15 @@ function deleteModule(module: FakerModule, baseContext: string = 'commonTests-de
       expect(pageTitle).to.contains(boModuleManagerPage.pageTitle);
     });
 
-    it(`should search the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'searchModule', baseContext);
+    it(`should search the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'searchModule', baseContext);
 
       const isModuleVisible = await boModuleManagerPage.searchModule(page, module);
       expect(isModuleVisible).to.eq(true);
     });
 
-    it(`should reset the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'deleteModule', baseContext);
+    it(`should reset the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'deleteModule', baseContext);
 
       const successMessage = await boModuleManagerPage.setActionInModule(page, module, 'delete');
       expect(successMessage).to.eq(boModuleManagerPage.deleteModuleSuccessMessage(module.tag));
@@ -271,12 +277,12 @@ function deleteModule(module: FakerModule, baseContext: string = 'commonTests-de
 }
 
 function enableModule(module: FakerModule, baseContext: string = 'commonTests-enableModule'): void {
-  describe(`Enable module ${module.name}`, async () => {
+  describe(`Enable module ${module.name}`, () => {
     let browserContext: BrowserContext;
     let page: Page;
 
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -284,8 +290,8 @@ function enableModule(module: FakerModule, baseContext: string = 'commonTests-en
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -294,8 +300,8 @@ function enableModule(module: FakerModule, baseContext: string = 'commonTests-en
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Modules > Module Manager\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToModuleManagerPage', baseContext);
+    it('should go to \'Modules > Module Manager\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToModuleManagerPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -308,15 +314,15 @@ function enableModule(module: FakerModule, baseContext: string = 'commonTests-en
       expect(pageTitle).to.contains(boModuleManagerPage.pageTitle);
     });
 
-    it(`should search the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'searchModule', baseContext);
+    it(`should search the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'searchModule', baseContext);
 
       const isModuleVisible = await boModuleManagerPage.searchModule(page, module);
       expect(isModuleVisible).to.eq(true);
     });
 
-    it(`should enable the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'uninstallModule', baseContext);
+    it(`should enable the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'uninstallModule', baseContext);
 
       const successMessage = await boModuleManagerPage.setActionInModule(page, module, 'enable');
       expect(successMessage).to.eq(boModuleManagerPage.enableModuleSuccessMessage(module.tag));
@@ -325,12 +331,12 @@ function enableModule(module: FakerModule, baseContext: string = 'commonTests-en
 }
 
 function disableModule(module: FakerModule, baseContext: string = 'commonTests-disableModule'): void {
-  describe(`Disable module ${module.name}`, async () => {
+  describe(`Disable module ${module.name}`, () => {
     let browserContext: BrowserContext;
     let page: Page;
 
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -338,8 +344,8 @@ function disableModule(module: FakerModule, baseContext: string = 'commonTests-d
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -348,8 +354,8 @@ function disableModule(module: FakerModule, baseContext: string = 'commonTests-d
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Modules > Module Manager\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToModuleManagerPage', baseContext);
+    it('should go to \'Modules > Module Manager\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToModuleManagerPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -362,15 +368,15 @@ function disableModule(module: FakerModule, baseContext: string = 'commonTests-d
       expect(pageTitle).to.contains(boModuleManagerPage.pageTitle);
     });
 
-    it(`should search the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'searchModule', baseContext);
+    it(`should search the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'searchModule', baseContext);
 
       const isModuleVisible = await boModuleManagerPage.searchModule(page, module);
       expect(isModuleVisible).to.eq(true);
     });
 
-    it(`should disable the module '${module.name}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'disableModule', baseContext);
+    it(`should disable the module '${module.name}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'disableModule', baseContext);
 
       const successMessage = await boModuleManagerPage.setActionInModule(page, module, 'disable');
       expect(successMessage).to.eq(boModuleManagerPage.disableModuleSuccessMessage(module.tag));

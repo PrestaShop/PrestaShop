@@ -9,6 +9,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -19,10 +25,10 @@ let page: Page;
  * @param baseContext {string} String to identify the test
  */
 function bulkDeleteProductsTest(tableID: string, baseContext: string = `commonTests-bulkDelete${tableID}Test`): void {
-  describe(`POST-TEST: Bulk delete products from '${tableID}' table`, async () => {
+  describe(`POST-TEST: Bulk delete products from '${tableID}' table`, () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -30,8 +36,8 @@ function bulkDeleteProductsTest(tableID: string, baseContext: string = `commonTe
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -40,8 +46,8 @@ function bulkDeleteProductsTest(tableID: string, baseContext: string = `commonTe
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Catalog > Monitoring\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToMonitoringPage', baseContext);
+    it('should go to \'Catalog > Monitoring\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToMonitoringPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -53,15 +59,15 @@ function bulkDeleteProductsTest(tableID: string, baseContext: string = `commonTe
       expect(pageTitle).to.contains(boMonitoringPage.pageTitle);
     });
 
-    it('should bulk delete elements on table', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'bulkDeleteElements', baseContext);
+    it('should bulk delete elements on table', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'bulkDeleteElements', baseContext);
 
       const textResult = await boMonitoringPage.bulkDeleteElementsInTable(page, tableID);
       expect(textResult).to.equal(boMonitoringPage.successfulDeleteMessage);
     });
 
-    it('should check number of elements on table', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'reset', baseContext);
+    it('should check number of elements on table', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'reset', baseContext);
 
       const numberOfElementsAfterDelete = await boMonitoringPage.resetAndGetNumberOfLines(page, tableID);
       expect(numberOfElementsAfterDelete).to.be.equal(0);

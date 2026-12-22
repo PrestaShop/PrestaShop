@@ -11,19 +11,25 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 function hookModule(
   module: FakerModule,
   hookName: string,
   baseContext: string = 'commonTests-hookModule',
 ): void {
-  describe(`Hook module ${module.name} on hook ${hookName}`, async () => {
+  describe(`Hook module ${module.name} on hook ${hookName}`, () => {
     let browserContext: BrowserContext;
     let page: Page;
 
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -31,8 +37,8 @@ function hookModule(
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -41,8 +47,8 @@ function hookModule(
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Design > Positions\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToDesignPositionsPage', baseContext);
+    it('should go to \'Design > Positions\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToDesignPositionsPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -55,8 +61,8 @@ function hookModule(
       expect(pageTitle).to.contains(boDesignPositionsPage.pageTitle);
     });
 
-    it('should go to "Hook a module" page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'addNewHook', baseContext);
+    it('should go to "Hook a module" page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'addNewHook', baseContext);
 
       await boDesignPositionsPage.clickHeaderHookModule(page);
 
@@ -64,8 +70,8 @@ function hookModule(
       expect(pageTitle).to.be.equal(boDesignPositionsHookModulePage.pageTitle);
     });
 
-    it('should register the hook', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'registerHook', baseContext);
+    it('should register the hook', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'registerHook', baseContext);
 
       await boDesignPositionsHookModulePage.setModule(page, module);
       await boDesignPositionsHookModulePage.setHook(page, hookName);

@@ -9,6 +9,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -18,10 +24,10 @@ let page: Page;
  * @param baseContext {string} String to identify the test
  */
 function enableEcoTaxTest(baseContext: string = 'commonTests-enableEcoTaxTest'): void {
-  describe('PRE-TEST: Enable Ecotax', async () => {
+  describe('PRE-TEST: Enable Ecotax', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -29,8 +35,8 @@ function enableEcoTaxTest(baseContext: string = 'commonTests-enableEcoTaxTest'):
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -39,8 +45,8 @@ function enableEcoTaxTest(baseContext: string = 'commonTests-enableEcoTaxTest'):
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'International > Taxes\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToTaxesPage', baseContext);
+    it('should go to \'International > Taxes\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToTaxesPage', baseContext);
 
       await boDashboardPage.goToSubMenu(page, boDashboardPage.internationalParentLink, boDashboardPage.taxesLink);
       await boTaxesPage.closeSfToolBar(page);
@@ -49,8 +55,8 @@ function enableEcoTaxTest(baseContext: string = 'commonTests-enableEcoTaxTest'):
       expect(pageTitle).to.contains(boTaxesPage.pageTitle);
     });
 
-    it('should enable ecotax', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'enableEcoTax', baseContext);
+    it('should enable ecotax', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'enableEcoTax', baseContext);
 
       const textResult = await boTaxesPage.enableEcoTax(page, true);
       expect(textResult).to.be.equal('Update successful');
@@ -63,10 +69,10 @@ function enableEcoTaxTest(baseContext: string = 'commonTests-enableEcoTaxTest'):
  * @param baseContext {string} String to identify the test
  */
 function disableEcoTaxTest(baseContext: string = 'commonTests-disableEcoTaxTest'): void {
-  describe('POST-TEST: Disable Ecotax', async () => {
+  describe('POST-TEST: Disable Ecotax', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -74,8 +80,8 @@ function disableEcoTaxTest(baseContext: string = 'commonTests-disableEcoTaxTest'
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -84,8 +90,8 @@ function disableEcoTaxTest(baseContext: string = 'commonTests-disableEcoTaxTest'
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'International > Taxes\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToTaxesPage', baseContext);
+    it('should go to \'International > Taxes\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToTaxesPage', baseContext);
 
       await boDashboardPage.goToSubMenu(page, boDashboardPage.internationalParentLink, boDashboardPage.taxesLink);
       await boTaxesPage.closeSfToolBar(page);
@@ -94,8 +100,8 @@ function disableEcoTaxTest(baseContext: string = 'commonTests-disableEcoTaxTest'
       expect(pageTitle).to.contains(boTaxesPage.pageTitle);
     });
 
-    it('should disable Ecotax', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'disableEcoTax', baseContext);
+    it('should disable Ecotax', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'disableEcoTax', baseContext);
 
       const textResult = await boTaxesPage.enableEcoTax(page, false);
       expect(textResult).to.be.equal('Update successful');

@@ -12,6 +12,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -24,10 +30,10 @@ let numberOfFeaturesToDelete: number;
  * @param baseContext {string} String to identify the test
  */
 function createFeatureTest(createFeatureData: FakerFeature, baseContext: string = 'commonTests-createFeatureTest'): void {
-  describe(`PRE-TEST: Create feature '${createFeatureData.name}'`, async () => {
+  describe(`PRE-TEST: Create feature '${createFeatureData.name}'`, () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -35,8 +41,8 @@ function createFeatureTest(createFeatureData: FakerFeature, baseContext: string 
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -45,8 +51,8 @@ function createFeatureTest(createFeatureData: FakerFeature, baseContext: string 
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Catalog > Attributes & Features\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAttributesPage', baseContext);
+    it('should go to \'Catalog > Attributes & Features\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAttributesPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -59,8 +65,8 @@ function createFeatureTest(createFeatureData: FakerFeature, baseContext: string 
       expect(pageTitle).to.contains(boAttributesPage.pageTitle);
     });
 
-    it('should go to Features page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToFeaturesPage', baseContext);
+    it('should go to Features page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToFeaturesPage', baseContext);
 
       await boAttributesPage.goToFeaturesPage(page);
 
@@ -71,8 +77,8 @@ function createFeatureTest(createFeatureData: FakerFeature, baseContext: string 
       expect(numberOfFeatures).to.be.above(0);
     });
 
-    it('should go to add new feature page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAddNewFeaturePage', baseContext);
+    it('should go to add new feature page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAddNewFeaturePage', baseContext);
 
       await boFeaturesPage.goToAddFeaturePage(page);
 
@@ -80,8 +86,8 @@ function createFeatureTest(createFeatureData: FakerFeature, baseContext: string 
       expect(pageTitle).to.contains(boFeaturesCreatePage.createPageTitle);
     });
 
-    it('should create feature', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'createNewFeature', baseContext);
+    it('should create feature', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'createNewFeature', baseContext);
 
       const textResult = await boFeaturesCreatePage.setFeature(page, createFeatureData);
       expect(textResult).to.contains(boFeaturesPage.successfulCreationMessage);
@@ -95,10 +101,10 @@ function createFeatureTest(createFeatureData: FakerFeature, baseContext: string 
  * @param baseContext {string} String to identify the test
  */
 function bulkDeleteFeaturesTest(featureName: string, baseContext: string = 'commonTests-bulkDeleteFeaturesTest'): void {
-  describe('POST-TEST: Bulk delete features', async () => {
+  describe('POST-TEST: Bulk delete features', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -106,8 +112,8 @@ function bulkDeleteFeaturesTest(featureName: string, baseContext: string = 'comm
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -116,8 +122,8 @@ function bulkDeleteFeaturesTest(featureName: string, baseContext: string = 'comm
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Catalog > Attributes & Features\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAttributesPage', baseContext);
+    it('should go to \'Catalog > Attributes & Features\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAttributesPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -130,8 +136,8 @@ function bulkDeleteFeaturesTest(featureName: string, baseContext: string = 'comm
       expect(pageTitle).to.contains(boAttributesPage.pageTitle);
     });
 
-    it('should go to Features page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToFeaturesPage', baseContext);
+    it('should go to Features page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToFeaturesPage', baseContext);
 
       await boAttributesPage.goToFeaturesPage(page);
 
@@ -142,8 +148,8 @@ function bulkDeleteFeaturesTest(featureName: string, baseContext: string = 'comm
       expect(numberOfFeatures).to.be.above(0);
     });
 
-    it(`should filter by feature name '${featureName}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'filterToBulkDelete', baseContext);
+    it(`should filter by feature name '${featureName}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'filterToBulkDelete', baseContext);
 
       await boFeaturesPage.filterTable(page, 'name', featureName);
 
@@ -151,15 +157,15 @@ function bulkDeleteFeaturesTest(featureName: string, baseContext: string = 'comm
       expect(numberOfFeaturesToDelete).to.be.above(0);
     });
 
-    it('should delete features by Bulk Actions and check result', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'bulkDeleteFeatures', baseContext);
+    it('should delete features by Bulk Actions and check result', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'bulkDeleteFeatures', baseContext);
 
       const deleteTextResult = await boFeaturesPage.bulkDeleteFeatures(page);
       expect(deleteTextResult).to.be.contains(boFeaturesPage.successfulMultiDeleteMessage);
     });
 
-    it('should reset all filters', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFilter', baseContext);
+    it('should reset all filters', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFilter', baseContext);
 
       const numberOfFeaturesAfterDelete = await boFeaturesPage.resetAndGetNumberOfLines(page);
       expect(numberOfFeaturesAfterDelete).to.equal(numberOfFeatures - numberOfFeaturesToDelete);

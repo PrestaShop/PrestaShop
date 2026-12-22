@@ -11,6 +11,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -22,10 +28,10 @@ let numberOfAddresses: number = 0;
  * @param baseContext {string} String to identify the test
  */
 function createAddressTest(addressData: FakerAddress, baseContext: string = 'commonTests-createAddressTest'): void {
-  describe('PRE-TEST: Create address', async () => {
+  describe('PRE-TEST: Create address', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -33,8 +39,8 @@ function createAddressTest(addressData: FakerAddress, baseContext: string = 'com
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -43,8 +49,8 @@ function createAddressTest(addressData: FakerAddress, baseContext: string = 'com
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Customers > Addresses\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAddressesPage', baseContext);
+    it('should go to \'Customers > Addresses\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAddressesPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -58,15 +64,15 @@ function createAddressTest(addressData: FakerAddress, baseContext: string = 'com
       expect(pageTitle).to.contains(boAddressesPage.pageTitle);
     });
 
-    it('should reset all filters', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFirst', baseContext);
+    it('should reset all filters', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFirst', baseContext);
 
       numberOfAddresses = await boAddressesPage.resetAndGetNumberOfLines(page);
       expect(numberOfAddresses).to.be.above(0);
     });
 
-    it('should go to add new address page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAddNewAddressPage', baseContext);
+    it('should go to add new address page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAddNewAddressPage', baseContext);
 
       await boAddressesPage.goToAddNewAddressPage(page);
 
@@ -74,8 +80,8 @@ function createAddressTest(addressData: FakerAddress, baseContext: string = 'com
       expect(pageTitle).to.contains(boAddressesCreatePage.pageTitleCreate);
     });
 
-    it('should create address and check result', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'createAddress', baseContext);
+    it('should create address and check result', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'createAddress', baseContext);
 
       const textResult = await boAddressesCreatePage.createEditAddress(page, addressData);
       expect(textResult).to.equal(boAddressesPage.successfulCreationMessage);
@@ -98,9 +104,9 @@ function bulkDeleteAddressesTest(
   value: string,
   baseContext: string = 'commonTests-deleteAddressesByBulkActionsTest',
 ): void {
-  describe('POST-TEST: Delete addresses by bulk actions', async () => {
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+  describe('POST-TEST: Delete addresses by bulk actions', () => {
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -108,8 +114,8 @@ function bulkDeleteAddressesTest(
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -118,8 +124,8 @@ function bulkDeleteAddressesTest(
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Customers > Addresses\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAddressesPage', baseContext);
+    it('should go to \'Customers > Addresses\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAddressesPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -133,15 +139,15 @@ function bulkDeleteAddressesTest(
       expect(pageTitle).to.contains(boAddressesPage.pageTitle);
     });
 
-    it('should reset all filters', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFirst', baseContext);
+    it('should reset all filters', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFirst', baseContext);
 
       numberOfAddresses = await boAddressesPage.resetAndGetNumberOfLines(page);
       expect(numberOfAddresses).to.be.above(0);
     });
 
-    it(`should filter list by '${filterBy}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'filterToBulkEdit', baseContext);
+    it(`should filter list by '${filterBy}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'filterToBulkEdit', baseContext);
 
       await boAddressesPage.filterAddresses(page, filterType, filterBy, value);
 
@@ -153,15 +159,15 @@ function bulkDeleteAddressesTest(
       expect(address).to.contains(value);
     });
 
-    it('should delete addresses with bulk actions and check result', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'bulkDeleteAddresses', baseContext);
+    it('should delete addresses with bulk actions and check result', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'bulkDeleteAddresses', baseContext);
 
       const deleteTextResult = await boAddressesPage.deleteAddressesBulkActions(page);
       expect(deleteTextResult).to.be.equal(boAddressesPage.successfulDeleteMessage);
     });
 
-    it('should reset all filters', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetAfterBulkDelete', baseContext);
+    it('should reset all filters', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetAfterBulkDelete', baseContext);
 
       const numberOfAddressesAfterReset = await boAddressesPage.resetAndGetNumberOfLines(page);
       expect(numberOfAddressesAfterReset).to.be.above(0);
