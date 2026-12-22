@@ -581,3 +581,12 @@ services:
     arguments:
       $searchCriteriaApplicator: '@prestashop.core.query.doctrine_search_criteria_applicator'
       $shopContext: '@PrestaShop\PrestaShop\Core\Context\ShopContext'
+
+  PrestaShop\PrestaShop\Core\Grid\Query\CustomerB2bQueryBuilder:
+    parent: 'prestashop.core.grid.abstract_query_builder'
+    public: false
+    arguments:
+      $searchCriteriaApplicator: '@prestashop.core.query.doctrine_search_criteria_applicator'
+      $filterApplicator: '@PrestaShop\PrestaShop\Core\Grid\Query\Filter\DoctrineFilterApplicatorInterface'
+      $shopContext: '@PrestaShop\PrestaShop\Core\Context\ShopContext'
+      $languageContext: '@PrestaShop\PrestaShop\Core\Context\LanguageContext'

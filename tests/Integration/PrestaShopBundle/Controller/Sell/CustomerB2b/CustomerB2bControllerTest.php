@@ -236,6 +236,42 @@ class CustomerB2bControllerTest extends SymfonyIntegrationTestCase
         $this->assertSame($profileCount, $this->countRows('customer_b2b'));
     }
 
+    public function testBulkEnableActivatesSelectedCustomers(): void
+    {
+        $customerIds = [
+            $this->createB2bCustomer('bulk-enable-first@prestashop.com', false),
+            $this->createB2bCustomer('bulk-enable-second@prestashop.com', false),
+        ];
+
+        $this->client->request('POST', $this->router->generate('admin_customer_b2b_bulk_enable'), [
+            $this->getBulkFieldName($customerIds[0]) => $customerIds,
+        ]);
+
+        $this->assertResponseRedirects($this->router->generate('admin_customer_b2b_list'));
+        $this->assertSame(['Successful update'], $this->getFlashMessages()['success'] ?? []);
+        foreach ($customerIds as $customerId) {
+            $this->assertTrue($this->isCustomerActive($customerId), \sprintf('Customer %d should have been enabled', $customerId));
+        }
+    }
+
+    public function testBulkDisableDeactivatesSelectedCustomers(): void
+    {
+        $customerIds = [
+            $this->createB2bCustomer('bulk-disable-first@prestashop.com', true),
+            $this->createB2bCustomer('bulk-disable-second@prestashop.com', true),
+        ];
+
+        $this->client->request('POST', $this->router->generate('admin_customer_b2b_bulk_disable'), [
+            $this->getBulkFieldName($customerIds[0]) => $customerIds,
+        ]);
+
+        $this->assertResponseRedirects($this->router->generate('admin_customer_b2b_list'));
+        $this->assertSame(['Successful update'], $this->getFlashMessages()['success'] ?? []);
+        foreach ($customerIds as $customerId) {
+            $this->assertFalse($this->isCustomerActive($customerId), \sprintf('Customer %d should have been disabled', $customerId));
+        }
+    }
+
     /**
      * Posts the rendered creation form, with only the fields a browser would send.
      *
@@ -392,5 +428,46 @@ class CustomerB2bControllerTest extends SymfonyIntegrationTestCase
         ));
 
         return $id->getValue();
+    }
+
+    private function createB2bCustomer(string $email, bool $active): int
+    {
+        $customerId = $this->createCustomer($email);
+        $this->getCommandBus()->handle(new AddCustomerB2bCommand($customerId, self::$businessEntityId, self::BUYER_ROLE_ID));
+        $this->connection
+            ->createQueryBuilder()
+            ->update(_DB_PREFIX_ . 'customer')
+            ->set('active', ':active')
+            ->where('id_customer = :customerId')
+            ->setParameter('active', (int) $active)
+            ->setParameter('customerId', $customerId)
+            ->executeStatement();
+
+        return $customerId;
+    }
+
+    private function isCustomerActive(int $customerId): bool
+    {
+        return (bool) $this->connection
+            ->createQueryBuilder()
+            ->select('c.active')
+            ->from(_DB_PREFIX_ . 'customer', 'c')
+            ->where('c.id_customer = :customerId')
+            ->setParameter('customerId', $customerId)
+            ->setMaxResults(1)
+            ->executeQuery()
+            ->fetchOne();
+    }
+
+    /**
+     * Reads the field name from the rendered list, so the test fails when the checkbox and the controller disagree.
+     */
+    private function getBulkFieldName(int $customerId): string
+    {
+        $crawler = $this->client->request('GET', $this->router->generate('admin_customer_b2b_list'));
+        $checkbox = $crawler->filter(\sprintf('input.js-bulk-action-checkbox[value="%d"]', $customerId));
+        $this->assertCount(1, $checkbox, \sprintf('The list shows no bulk checkbox for customer %d', $customerId));
+
+        return substr((string) $checkbox->attr('name'), 0, -\strlen('[]'));
     }
 }
