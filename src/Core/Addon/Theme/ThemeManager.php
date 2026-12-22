@@ -58,6 +58,7 @@ class ThemeManager implements AddonManagerInterface
         private readonly ImageTypeRepository $imageTypeRepository,
         ?LoggerInterface $logger = null,
         ?ApiClientContext $apiClientContext = null,
+        private readonly bool $installMissingModules = true,
     ) {
         $this->translationFinder = new TranslationFinder();
         $this->logger = $logger ?? new NullLogger();
@@ -332,10 +333,13 @@ class ThemeManager implements AddonManagerInterface
                 continue;
             }
 
-            if (!$moduleManager->isInstalled($moduleName)
-                && !$moduleManager->install($moduleName)
-            ) {
-                throw new FailedToEnableThemeModuleException($moduleName, $moduleManager->getError($moduleName));
+            if (!$moduleManager->isInstalled($moduleName)) {
+                if (!$this->installMissingModules) {
+                    continue;
+                }
+                if (!$moduleManager->install($moduleName)) {
+                    throw new FailedToEnableThemeModuleException($moduleName, $moduleManager->getError($moduleName));
+                }
             }
             if (!$moduleManager->isEnabled($moduleName)) {
                 $moduleManager->enable($moduleName);
