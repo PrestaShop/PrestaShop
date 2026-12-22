@@ -79,7 +79,8 @@ class ShopContextBuilder implements LegacyContextBuilderInterface
         } elseif (!empty($this->shopConstraint->getShopGroupId())) {
             $this->contextStateManager->setShopContext(ShopConstraint::SHOP_GROUP, $this->shopConstraint->getShopGroupId()->getValue());
         } else {
-            $this->contextStateManager->setShopContext(ShopConstraint::SHOP, $this->shopConstraint->getShopId()->getValue());
+            // The legacy context cannot target a list of shops (ShopCollection): use the context shop, which is part of the list
+            $this->contextStateManager->setShopContext(ShopConstraint::SHOP, $this->shopConstraint->getShopId()?->getValue() ?? $this->shopId);
         }
     }
 

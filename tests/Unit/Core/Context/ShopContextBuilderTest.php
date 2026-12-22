@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Context;
 
+use Context;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\ContextStateManager;
@@ -15,6 +16,7 @@ use PrestaShop\PrestaShop\Adapter\Feature\MultistoreFeature;
 use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
 use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
 use PrestaShop\PrestaShop\Core\Context\ShopContextBuilder;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Exception\InvalidArgumentException;
 use Shop;
@@ -102,6 +104,35 @@ class ShopContextBuilderTest extends TestCase
         $shopContext = $builder->build();
         $this->assertTrue($shopContext->isMultiShopEnabled());
         $this->assertTrue($shopContext->isMultiShopUsed());
+    }
+
+    /**
+     * @dataProvider getLegacyShopContexts
+     */
+    public function testBuildLegacyContext(ShopConstraint $shopConstraint, array $expectedShopContext): void
+    {
+        $shop = $this->mockShop();
+        $contextStateManager = $this->createMock(ContextStateManager::class);
+        $contextStateManager->method('getContext')->willReturn($this->createMock(Context::class));
+        $contextStateManager->expects($this->once())->method('setShop')->with($shop);
+        $contextStateManager->expects($this->once())->method('setShopContext')->with(...$expectedShopContext);
+
+        $builder = new ShopContextBuilder(
+            $this->mockShopRepository($shop),
+            $contextStateManager,
+            $this->mockMultistoreFeature(true, true)
+        );
+        $builder->setShopId(42);
+        $builder->setShopConstraint($shopConstraint);
+        $builder->buildLegacyContext();
+    }
+
+    public static function getLegacyShopContexts(): iterable
+    {
+        yield 'single shop' => [ShopConstraint::shop(42), [Shop::CONTEXT_SHOP, 42]];
+        yield 'shop group' => [ShopConstraint::shopGroup(51), [Shop::CONTEXT_GROUP, 51]];
+        yield 'all shops' => [ShopConstraint::allShops(), [Shop::CONTEXT_ALL]];
+        yield 'list of shops falls back on the context shop' => [ShopCollection::shops([42, 43]), [Shop::CONTEXT_SHOP, 42]];
     }
 
     private function mockShop(): Shop|MockObject

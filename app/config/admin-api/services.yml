@@ -44,6 +44,7 @@ services:
   PrestaShopBundle\EventListener\API\Context\ApiLegacyContextListener:
     arguments:
       $legacyBuilders:
+        - '@PrestaShop\PrestaShop\Core\Context\ShopContextBuilder'
         - '@PrestaShop\PrestaShop\Core\Context\LanguageContextBuilder'
         - '@PrestaShop\PrestaShop\Core\Context\CurrencyContextBuilder'
     tags:
