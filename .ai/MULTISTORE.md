@@ -49,6 +49,7 @@ See `src/Adapter/Configuration/` for concrete examples.
 
 ## Non-obvious patterns
 
+- An ObjectModel is loaded with the texts of **one** shop, but `update()` writes every field to **all** the shops of the context: without a list of fields, changing one of them for all shops replaces the texts of the other shops (`multilang_shop` models: Carrier, Category, CMS, CMSCategory, Meta, Product...). A handler lists what it changes with `setFieldsToUpdate()`, or through `partiallyUpdateObjectModel()` in a repository, and adds the fields the model computes in its own `update()` (`level_depth`...). See `src/Adapter/Category/CommandHandler/EditCategoryHandler.php`
 - `ShopConstraint::allShops()` write does **not** override existing per-shop values — it only sets the "all shops" default. Per-shop overrides take precedence at read time.
 - Deleting a per-shop override (reverting to the all-shops value) requires calling `configuration->delete($key, $shopConstraint)`, not setting it to null.
 - Grid filters are not multi-store aware by default — scope filtering must be added manually to the Doctrine query builder if needed.

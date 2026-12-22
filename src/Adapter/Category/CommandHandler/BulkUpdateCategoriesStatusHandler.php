@@ -32,6 +32,7 @@ final class BulkUpdateCategoriesStatusHandler implements BulkUpdateCategoriesSta
         foreach ($command->getCategoryIds() as $categoryId) {
             $entity = new Category($categoryId->getValue());
             $entity->active = $command->getNewStatus();
+            $entity->setFieldsToUpdate(['active' => true]);
 
             if (!$entity->id) {
                 throw new CategoryNotFoundException($categoryId, sprintf('Category with id "%s" was not found', $categoryId->getValue()));

@@ -54,6 +54,7 @@ final class BulkDisableCmsPageHandler extends AbstractCmsPageHandler implements 
             $cms = $this->getCmsPageIfExistsById($cmsPage->getValue());
 
             $cms->active = false;
+            $cms->setFieldsToUpdate(['active' => true]);
 
             if (false === $cms->update()) {
                 throw new CannotDisableCmsPageException(sprintf('Failed to disable cms page with id %s', $cmsPage->getValue()));

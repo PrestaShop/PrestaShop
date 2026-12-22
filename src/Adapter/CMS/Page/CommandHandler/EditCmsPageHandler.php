@@ -59,40 +59,46 @@ final class EditCmsPageHandler extends AbstractCmsPageHandler implements EditCms
     private function createCmsFromCommand(EditCmsPageCommand $command)
     {
         $cms = $this->getCmsPageIfExistsById($command->getCmsPageId()->getValue());
+        $fieldsToUpdate = [];
 
         if (null !== $command->getCmsPageCategoryId()) {
             $this->assertCmsCategoryExists($command->getCmsPageCategoryId()->getValue());
 
             $cms->id_cms_category = $command->getCmsPageCategoryId()->getValue();
+            $fieldsToUpdate['id_cms_category'] = true;
         }
 
         if (null !== $command->getLocalizedTitle()) {
-            $cms->meta_title = $command->getLocalizedTitle();
+            $this->fillLocalizedField($cms, 'meta_title', $command->getLocalizedTitle(), $fieldsToUpdate);
         }
 
         if (null !== $command->getLocalizedMetaTitle()) {
-            $cms->head_seo_title = $command->getLocalizedMetaTitle();
+            $this->fillLocalizedField($cms, 'head_seo_title', $command->getLocalizedMetaTitle(), $fieldsToUpdate);
         }
 
         if (null !== $command->getLocalizedMetaDescription()) {
-            $cms->meta_description = $command->getLocalizedMetaDescription();
+            $this->fillLocalizedField($cms, 'meta_description', $command->getLocalizedMetaDescription(), $fieldsToUpdate);
         }
 
         if (null !== $command->getLocalizedFriendlyUrl()) {
-            $cms->link_rewrite = $command->getLocalizedFriendlyUrl();
+            $this->fillLocalizedField($cms, 'link_rewrite', $command->getLocalizedFriendlyUrl(), $fieldsToUpdate);
         }
 
         if (null !== $command->getLocalizedContent()) {
-            $cms->content = $command->getLocalizedContent();
+            $this->fillLocalizedField($cms, 'content', $command->getLocalizedContent(), $fieldsToUpdate);
         }
 
         if (null !== $command->isIndexedForSearch()) {
             $cms->indexation = $command->isIndexedForSearch();
+            $fieldsToUpdate['indexation'] = true;
         }
 
         if (null !== $command->isDisplayed()) {
             $cms->active = $command->isDisplayed();
+            $fieldsToUpdate['active'] = true;
         }
+
+        $cms->setFieldsToUpdate($fieldsToUpdate);
 
         return $cms;
     }
