@@ -49,7 +49,7 @@ class CSSInlineTransformation extends AbstractTransformation
 
         $cssContent = $this->getCssContent($contentWithEscapedVariables);
 
-        $cssToInlineStyles = new class extends CssToInlineStyles {
+        $cssToInlineStyles = new class() extends CssToInlineStyles {
             protected function getHtmlFromDocument(DOMDocument $document): string
             {
                 // The parent serializer expects a root, which comments and doctypes alone lack.
