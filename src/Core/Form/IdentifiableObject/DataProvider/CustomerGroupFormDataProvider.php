@@ -10,12 +10,10 @@ namespace PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider;
 
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
-use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetCustomerGroupForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCategoryReduction;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
-use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
 use PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\CustomerGroupType;
 
 final class CustomerGroupFormDataProvider implements FormDataProviderInterface
@@ -24,15 +22,15 @@ final class CustomerGroupFormDataProvider implements FormDataProviderInterface
         private readonly CommandBusInterface $queryBus,
         private readonly ConfigurationInterface $configuration,
         private readonly ShopContext $shopContext,
-        private readonly EmployeeContext $employeeContext,
     ) {
     }
 
     public function getData($id): array
     {
-        $contextShopIds = $this->getAuthorizedContextShopIds();
+        // The modules are only read, and edited, for a single shop
+        $shopId = $this->shopContext->getShopConstraint()->isSingleShopContext() ? $this->shopContext->getId() : null;
         /** @var EditableCustomerGroup $customerGroup */
-        $customerGroup = $this->queryBus->handle(new GetCustomerGroupForEditing((int) $id, ShopCollection::shops($contextShopIds)));
+        $customerGroup = $this->queryBus->handle(new GetCustomerGroupForEditing((int) $id, $shopId));
 
         return [
             'name' => $customerGroup->getLocalizedNames(),
@@ -47,8 +45,7 @@ final class CustomerGroupFormDataProvider implements FormDataProviderInterface
                 ],
                 $customerGroup->getCategoryReductions()
             ),
-            // Null when the group has no shop in the context: there are no modules to read nor to switch
-            'authorized_modules' => empty(array_intersect($customerGroup->getShopIds(), $contextShopIds)) ? null : $customerGroup->getAuthorizedModuleIds(),
+            'authorized_modules' => $customerGroup->getAuthorizedModuleIds(),
         ];
     }
 
@@ -60,18 +57,5 @@ final class CustomerGroupFormDataProvider implements FormDataProviderInterface
             'show_prices' => true,
             'shop_association' => $this->shopContext->getAssociatedShopIds(),
         ];
-    }
-
-    /**
-     * A shop group context can hold shops the employee has no access to.
-     *
-     * @return int[]
-     */
-    private function getAuthorizedContextShopIds(): array
-    {
-        return array_values(array_filter(
-            $this->shopContext->getAssociatedShopIds(),
-            fn (int $shopId): bool => $this->employeeContext->hasAuthorizationOnShop($shopId)
-        ));
     }
 }

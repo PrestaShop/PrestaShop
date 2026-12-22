@@ -65,7 +65,7 @@ class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
         $commandBus = self::bootKernel()->getContainer()->get('prestashop.core.command_bus');
         self::$wholesaleGroupId = self::addGroup($commandBus, 'Wholesale', [self::DEFAULT_SHOP_ID, self::$secondShopId]);
         self::$firstShopOnlyGroupId = self::addGroup($commandBus, 'First shop only', [self::DEFAULT_SHOP_ID]);
-        self::$moduleGroupId = self::addGroup($commandBus, 'Module group', [self::DEFAULT_SHOP_ID]);
+        self::$moduleGroupId = self::addGroup($commandBus, 'Module group', [self::DEFAULT_SHOP_ID, self::$secondShopId]);
         self::ensureKernelShutdown();
     }
 
@@ -132,29 +132,19 @@ class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
         }
     }
 
-    public function testModuleSwitchedOffAlsoAppliesToTheShopAddedFromAllShops(): void
+    public function testModulesAreSavedForTheShopOfTheContextOnly(): void
     {
-        $this->client->disableReboot();
-        $this->loginUser($this->client, ShopConstraint::allShops());
-        $editUrl = $this->client->getContainer()->get('router')->generate('admin_customer_groups_edit', ['groupId' => self::$moduleGroupId]);
-        $crawler = $this->client->request('GET', $editUrl);
-        $this->assertResponseIsSuccessful();
+        $editUrl = $this->loginAndGetEditUrl(ShopConstraint::shop(self::$secondShopId), self::$moduleGroupId);
         $bankwireId = (int) Module::getModuleIdByName('bankwire');
 
-        $data = $crawler->selectButton('save-button')->form()->getPhpValues();
+        $data = $this->getFormValues($editUrl);
         $this->assertContains((string) $bankwireId, $data['customer_group']['authorized_modules']);
         $data['customer_group']['authorized_modules'] = array_values(array_diff($data['customer_group']['authorized_modules'], [(string) $bankwireId]));
-        $data['customer_group']['shop_association'] = [(string) self::DEFAULT_SHOP_ID, (string) self::$secondShopId];
         $this->client->request('POST', $editUrl, $data);
         $this->assertResponseRedirects();
 
-        /** @var GroupRepository $groupRepository */
-        $groupRepository = $this->client->getContainer()->get(GroupRepository::class);
-        foreach ([self::DEFAULT_SHOP_ID, self::$secondShopId] as $shopId) {
-            $moduleIds = $groupRepository->getAuthorizedModuleIds(self::$moduleGroupId, [$shopId]);
-            $this->assertNotEmpty($moduleIds);
-            $this->assertNotContains($bankwireId, $moduleIds, sprintf('bankwire is still authorized on shop %d', $shopId));
-        }
+        $this->assertNotContains($bankwireId, $this->getGroupRepository()->getAuthorizedModuleIds(self::$moduleGroupId, self::$secondShopId));
+        $this->assertContains($bankwireId, $this->getGroupRepository()->getAuthorizedModuleIds(self::$moduleGroupId, self::DEFAULT_SHOP_ID));
     }
 
     public function testSavingWithoutAnyShopIsRefused(): void
@@ -187,23 +177,32 @@ class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
         $this->assertSame([self::DEFAULT_SHOP_ID], $this->getGroupRepository()->getAssociatedShopIds(self::$firstShopOnlyGroupId));
     }
 
-    public function testModulesAreDisabledWhenTheGroupHasNoShopInTheContext(): void
+    public function testModulesAreHiddenOutsideOfASingleShopContext(): void
     {
-        $editUrl = $this->loginAndGetEditUrl(ShopConstraint::shop(self::$secondShopId), self::$firstShopOnlyGroupId);
+        $this->assertModulesHidden(ShopConstraint::allShops(), self::$moduleGroupId, 'can only be edited in a single store context');
+        $this->assertModulesHidden(ShopConstraint::shopGroup(self::DEFAULT_SHOP_GROUP_ID), self::$moduleGroupId, 'can only be edited in a single store context');
+    }
+
+    public function testModulesAreHiddenWhenTheGroupIsNotAssociatedToTheShopOfTheContext(): void
+    {
+        $this->assertModulesHidden(ShopConstraint::shop(self::$secondShopId), self::$firstShopOnlyGroupId, 'not associated with the current store');
+    }
+
+    private function assertModulesHidden(ShopConstraint $shopConstraint, int $groupId, string $expectedMessage): void
+    {
+        $editUrl = $this->loginAndGetEditUrl($shopConstraint, $groupId);
         $crawler = $this->client->request('GET', $editUrl);
         $this->assertResponseIsSuccessful();
-        $modules = $crawler->filter('input[name="customer_group[authorized_modules][]"]');
-        $this->assertGreaterThan(0, $modules->count());
-        $this->assertCount($modules->count(), $modules->filter('[disabled]'));
-        $this->assertStringContainsString('not associated with any store of the current context', $crawler->filter('form[name="customer_group"]')->text());
+        $this->assertCount(0, $crawler->filter('input[name="customer_group[authorized_modules][]"]'));
+        $this->assertStringContainsString($expectedMessage, $crawler->filter('form[name="customer_group"]')->text());
 
         // Disabled in the page, so a submitted list is ignored
-        $initialModuleIds = $this->getGroupRepository()->getAuthorizedModuleIds(self::$firstShopOnlyGroupId, [self::DEFAULT_SHOP_ID]);
+        $initialModuleIds = $this->getGroupRepository()->getAuthorizedModuleIds($groupId, self::DEFAULT_SHOP_ID);
         $data = $this->getFormValues($editUrl);
         $data['customer_group']['authorized_modules'] = [(string) Module::getModuleIdByName('bankwire')];
         $this->client->request('POST', $editUrl, $data);
         $this->assertResponseRedirects();
-        $this->assertSame($initialModuleIds, $this->getGroupRepository()->getAuthorizedModuleIds(self::$firstShopOnlyGroupId, [self::DEFAULT_SHOP_ID]));
+        $this->assertSame($initialModuleIds, $this->getGroupRepository()->getAuthorizedModuleIds($groupId, self::DEFAULT_SHOP_ID));
     }
 
     private function loginAndGetEditUrl(ShopConstraint $shopConstraint, int $groupId): string

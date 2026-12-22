@@ -10,6 +10,7 @@ namespace PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups;
 
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\DefaultLanguage;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\TypedRegex;
+use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\CustomerGroupSettings;
 use PrestaShop\PrestaShop\Core\Feature\FeatureInterface;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceAttributeProviderInterface;
@@ -47,6 +48,7 @@ final class CustomerGroupType extends TranslatorAwareType
         private readonly FeatureInterface $multistoreFeature,
         private readonly FormChoiceProviderInterface&FormChoiceAttributeProviderInterface $moduleByIdChoiceProvider,
         private readonly DataTransformerInterface $defaultLanguageToFilledArrayDataTransformer,
+        private readonly ShopContext $shopContext,
     ) {
         parent::__construct($translator, $locales);
     }
@@ -170,9 +172,13 @@ final class CustomerGroupType extends TranslatorAwareType
                 return;
             }
 
+            // The modules are only readable for a shop of the group: disabled switches would read as "no module authorized"
             $event->getForm()->add('authorized_modules', ChoiceType::class, array_merge($authorizedModulesOptions, [
+                'choices' => [],
                 'disabled' => true,
-                'alert_message' => $this->trans('This group is not associated with any store of the current context, so its modules cannot be changed here. Every module is authorized on the stores you add to it.', 'Admin.Shopparameters.Help'),
+                'alert_message' => $this->shopContext->getShopConstraint()->isSingleShopContext()
+                    ? $this->trans('This group is not associated with the current store, so its modules cannot be changed here. Every module is authorized on the stores you add to it.', 'Admin.Shopparameters.Help')
+                    : $this->trans('The authorized modules can only be edited in a single store context. Select a store to edit them.', 'Admin.Shopparameters.Help'),
                 'alert_position' => 'prepend',
             ]));
         });

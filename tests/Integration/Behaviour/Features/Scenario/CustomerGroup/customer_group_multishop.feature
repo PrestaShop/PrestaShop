@@ -1,0 +1,139 @@
+# ./vendor/bin/behat -c tests/Integration/Behaviour/behat.yml -s customer_group --tags customer-group-multishop
+@customer-group-multishop
+@restore-all-tables-before-feature
+@restore-shops-after-feature
+@clear-cache-after-feature
+Feature: Customer group in multistore
+  PrestaShop allows BO users to associate a customer group with several shops
+  and to choose, shop by shop, which modules its members can use in the front office
+  As a BO user
+  I must be able to manage the shop association and the authorized modules of a customer group per shop
+
+  Background:
+    Given groups feature is activated
+    And I enable multishop feature
+    And shop "shop1" with name "test_shop" exists
+    And shop group "default_shop_group" with name "Default" exists
+    And I add a shop "shop2" with name "test_shop2" and color "blue" for the group "default_shop_group"
+    And I add a shop group "second_shop_group" with name "Second group" and color "green"
+    And I add a shop "shop3" with name "test_shop3" and color "red" for the group "second_shop_group"
+    And the module with technical name "bankwire" exists
+    And the module with technical name "ps_banner" exists
+    And the module with technical name "ps_emailsubscription" exists
+
+  Scenario: The authorized modules are read and replaced for one shop
+    When I create a customer group "PerShopGroup" with the following details:
+      | name[en-US]             | Per shop group |
+      | reduction               | 0              |
+      | displayPriceTaxExcluded | false          |
+      | showPrice               | true           |
+      | shopIds                 | shop1,shop2    |
+    Then customer group "PerShopGroup" should have the following values:
+      | authorizedModulesShop | shop1                 |
+      | authorizedModules     | all installed modules |
+    And customer group "PerShopGroup" should have the following values:
+      | authorizedModulesShop | shop2                 |
+      | authorizedModules     | all installed modules |
+    When I update customer group "PerShopGroup" with the following details:
+      | authorizedModulesShop | shop2                |
+      | authorizedModules     | ps_emailsubscription |
+    Then customer group "PerShopGroup" should have the following values:
+      | authorizedModulesShop | shop2                |
+      | authorizedModules     | ps_emailsubscription |
+    And customer group "PerShopGroup" should have the following values:
+      | authorizedModulesShop | shop1                 |
+      | authorizedModules     | all installed modules |
+    # The same update gives the same result, whatever the state before it
+    When I update customer group "PerShopGroup" with the following details:
+      | authorizedModulesShop | shop2                |
+      | authorizedModules     | ps_emailsubscription |
+    Then customer group "PerShopGroup" should have the following values:
+      | authorizedModulesShop | shop2                |
+      | authorizedModules     | ps_emailsubscription |
+    # The modules are not read without a shop, nor for a shop the group is not associated to
+    And customer group "PerShopGroup" should have the following values:
+      | authorizedModules | null |
+    And customer group "PerShopGroup" should have the following values:
+      | authorizedModulesShop | shop3 |
+      | authorizedModules     | null  |
+
+  Scenario: The modules cannot be set for a shop the group is not associated to
+    When I create a customer group "NotAssociatedGroup" with the following details:
+      | name[en-US]             | Not associated group |
+      | reduction               | 0                    |
+      | displayPriceTaxExcluded | false                |
+      | showPrice               | true                 |
+      | shopIds                 | shop1                |
+    And I update customer group "NotAssociatedGroup" with the following details:
+      | name[en-US]           | Renamed not associated group |
+      | authorizedModulesShop | shop3                        |
+      | authorizedModules     | bankwire                     |
+    Then I should get an error that the customer group is not associated to the shop of the modules
+    And customer group "NotAssociatedGroup" should have no authorized modules for shop "shop3"
+    And customer group "NotAssociatedGroup" should have the following values:
+      | name[en-US] | Not associated group |
+    # A shop removed in the same update is not associated anymore either
+    When I update customer group "NotAssociatedGroup" with the following details:
+      | shopIds               | shop2    |
+      | authorizedModulesShop | shop1    |
+      | authorizedModules     | bankwire |
+    Then I should get an error that the customer group is not associated to the shop of the modules
+    And customer group "NotAssociatedGroup" should have the following values:
+      | shopIds               | shop1                 |
+      | authorizedModulesShop | shop1                 |
+      | authorizedModules     | all installed modules |
+
+  Scenario: A shop added to the group authorizes every installed module
+    When I create a customer group "AddedShopGroup" with the following details:
+      | name[en-US]             | Added shop group |
+      | reduction               | 0                |
+      | displayPriceTaxExcluded | false            |
+      | showPrice               | true             |
+      | shopIds                 | shop1            |
+    And I update customer group "AddedShopGroup" with the following details:
+      | authorizedModulesShop | shop1    |
+      | authorizedModules     | bankwire |
+    And I update customer group "AddedShopGroup" with the following details:
+      | shopIds | shop1,shop3 |
+    Then customer group "AddedShopGroup" should have the following values:
+      | shopIds               | shop1,shop3           |
+      | authorizedModulesShop | shop3                 |
+      | authorizedModules     | all installed modules |
+    And customer group "AddedShopGroup" should have the following values:
+      | authorizedModulesShop | shop1    |
+      | authorizedModules     | bankwire |
+    # The modules of a shop added in the same update are the ones sent
+    When I update customer group "AddedShopGroup" with the following details:
+      | shopIds               | shop1,shop2,shop3 |
+      | authorizedModulesShop | shop2             |
+      | authorizedModules     | ps_banner         |
+    Then customer group "AddedShopGroup" should have the following values:
+      | authorizedModulesShop | shop2     |
+      | authorizedModules     | ps_banner |
+    And customer group "AddedShopGroup" should have the following values:
+      | authorizedModulesShop | shop1    |
+      | authorizedModules     | bankwire |
+
+  Scenario: A shop given twice is associated once
+    When I create a customer group "RepeatedShopGroup" with the following details:
+      | name[en-US]             | Repeated shop group |
+      | reduction               | 0                   |
+      | displayPriceTaxExcluded | false               |
+      | showPrice               | true                |
+      | shopIds                 | shop1,shop1         |
+    Then customer group "RepeatedShopGroup" should have the following values:
+      | shopIds               | shop1                 |
+      | authorizedModulesShop | shop1                 |
+      | authorizedModules     | all installed modules |
+    When I update customer group "RepeatedShopGroup" with the following details:
+      | authorizedModulesShop | shop1    |
+      | authorizedModules     | bankwire |
+    And I update customer group "RepeatedShopGroup" with the following details:
+      | shopIds | shop1,shop2,shop2 |
+    Then customer group "RepeatedShopGroup" should have the following values:
+      | shopIds               | shop1,shop2 |
+      | authorizedModulesShop | shop1       |
+      | authorizedModules     | bankwire    |
+    And customer group "RepeatedShopGroup" should have the following values:
+      | authorizedModulesShop | shop2                 |
+      | authorizedModules     | all installed modules |

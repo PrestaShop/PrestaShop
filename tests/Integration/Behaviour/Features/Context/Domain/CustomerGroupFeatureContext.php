@@ -26,11 +26,12 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundExce
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetCustomerGroupForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetDefaultCustomerGroups;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\DefaultCustomerGroups;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCategoryReduction;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
+use RuntimeException;
 use Tests\Integration\Behaviour\Features\Context\CommonFeatureContext;
 use Tests\Integration\Behaviour\Features\Context\Util\PrimitiveUtils;
 use Throwable;
@@ -99,98 +100,19 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
                 $command->setCategoryReductions($this->parseCategoryReductions($data['categoryReductions']));
             }
             if (isset($data['authorizedModules'])) {
-                // The modules are switched for all shops unless some are given, like the context of the BO form
+                if (empty($data['authorizedModulesShop'])) {
+                    throw new RuntimeException('The authorized modules are set for one shop, authorizedModulesShop is required');
+                }
                 $command->setAuthorizedModuleIds(
-                    $this->parseModuleIds($data['authorizedModules']),
-                    isset($data['authorizedModulesShops'])
-                        ? ShopCollection::shops($this->referencesToIds($data['authorizedModulesShops']))
-                        : ShopConstraint::allShops()
+                    $this->referenceOrRawId($data['authorizedModulesShop']),
+                    $this->parseModuleIds($data['authorizedModules'])
                 );
             }
 
             $this->getCommandBus()->handle($command);
-        } catch (GroupConstraintException $e) {
+        } catch (GroupException|CategoryNotFoundException|ModuleNotFoundException $e) {
             $this->setLastException($e);
         }
-    }
-
-    /**
-     * @When I set the category reductions of customer group :customerGroupReference to :categoryReductions
-     */
-    public function setCategoryReductions(string $customerGroupReference, string $categoryReductions): void
-    {
-        try {
-            $this->getCommandBus()->handle(
-                (new EditCustomerGroupCommand($this->referenceToId($customerGroupReference)))
-                    ->setCategoryReductions($this->parseCategoryReductions($categoryReductions))
-            );
-        } catch (GroupException|CategoryNotFoundException $e) {
-            $this->setLastException($e);
-        }
-    }
-
-    /**
-     * @When I set the authorized modules of customer group :customerGroupReference to :moduleReferences
-     */
-    public function setAuthorizedModules(string $customerGroupReference, string $moduleReferences): void
-    {
-        try {
-            $this->getCommandBus()->handle(
-                (new EditCustomerGroupCommand($this->referenceToId($customerGroupReference)))
-                    ->setAuthorizedModuleIds($this->parseModuleIds($moduleReferences), ShopConstraint::allShops())
-            );
-        } catch (GroupException|ModuleNotFoundException $e) {
-            $this->setLastException($e);
-        }
-    }
-
-    /**
-     * @When I remove all the category reductions of customer group :customerGroupReference
-     */
-    public function removeAllCategoryReductions(string $customerGroupReference): void
-    {
-        $this->getCommandBus()->handle(
-            (new EditCustomerGroupCommand($this->referenceToId($customerGroupReference)))->setCategoryReductions([])
-        );
-    }
-
-    /**
-     * @When I remove all the authorized modules of customer group :customerGroupReference
-     */
-    public function removeAllAuthorizedModules(string $customerGroupReference): void
-    {
-        $this->getCommandBus()->handle(
-            (new EditCustomerGroupCommand($this->referenceToId($customerGroupReference)))
-                ->setAuthorizedModuleIds([], ShopConstraint::allShops())
-        );
-    }
-
-    /**
-     * @When I set the authorized modules of customer group :customerGroupReference to :moduleReferences for shop :shopReference
-     */
-    public function setAuthorizedModulesForShop(string $customerGroupReference, string $moduleReferences, string $shopReference): void
-    {
-        $this->getCommandBus()->handle(
-            (new EditCustomerGroupCommand($this->referenceToId($customerGroupReference)))
-                ->setAuthorizedModuleIds($this->parseModuleIds($moduleReferences), ShopConstraint::shop($this->referenceToId($shopReference)))
-        );
-    }
-
-    /**
-     * @Then customer group :customerGroupReference should have the authorized modules :moduleReferences for shop :shopReference
-     */
-    public function assertAuthorizedModulesForShop(string $customerGroupReference, string $moduleReferences, string $shopReference): void
-    {
-        $expectedModuleIds = $this->referencesToIds($moduleReferences);
-        sort($expectedModuleIds);
-
-        /** @var EditableCustomerGroup $customerGroup */
-        $customerGroup = $this->getQueryBus()->handle(new GetCustomerGroupForEditing(
-            $this->referenceToId($customerGroupReference),
-            ShopConstraint::shop($this->referenceToId($shopReference))
-        ));
-
-        Assert::assertSame($expectedModuleIds, $customerGroup->getAuthorizedModuleIds());
     }
 
     /**
@@ -211,38 +133,6 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
         ;
 
         Assert::assertSame(0, (int) $authorizedModulesCount);
-    }
-
-    /**
-     * @Then customer group :customerGroupReference should have the following category reductions:
-     */
-    public function assertCategoryReductions(string $customerGroupReference, TableNode $tableNode): void
-    {
-        $expectedReductions = [];
-        foreach ($tableNode->getColumnsHash() as $row) {
-            $expectedReductions[$this->referenceToId($row['category'])] = $row['reduction'];
-        }
-
-        $actualReductions = [];
-        foreach ($this->getCustomerGroupForEditing($customerGroupReference)->getCategoryReductions() as $categoryReduction) {
-            $actualReductions[$categoryReduction->getCategoryId()] = $categoryReduction->getReductionPercent();
-        }
-
-        Assert::assertEquals(array_keys($expectedReductions), array_keys($actualReductions));
-        foreach ($expectedReductions as $categoryId => $expectedReduction) {
-            Assert::assertTrue(
-                (new DecimalNumber($expectedReduction))->equals($actualReductions[$categoryId]),
-                sprintf('Expected reduction %s for category #%d, got %s', $expectedReduction, $categoryId, $actualReductions[$categoryId])
-            );
-        }
-    }
-
-    /**
-     * @Then customer group :customerGroupReference should have no category reductions
-     */
-    public function assertNoCategoryReductions(string $customerGroupReference): void
-    {
-        Assert::assertEmpty($this->getCustomerGroupForEditing($customerGroupReference)->getCategoryReductions());
     }
 
     /**
@@ -299,39 +189,6 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @Then customer group :customerGroupReference should have the authorized modules :moduleReferences
-     */
-    public function assertAuthorizedModules(string $customerGroupReference, string $moduleReferences): void
-    {
-        $expectedModuleIds = $this->referencesToIds($moduleReferences);
-        sort($expectedModuleIds);
-
-        Assert::assertSame($expectedModuleIds, $this->getCustomerGroupForEditing($customerGroupReference)->getAuthorizedModuleIds());
-    }
-
-    /**
-     * @Then customer group :customerGroupReference should have all the installed modules authorized
-     */
-    public function assertAllModulesAuthorized(string $customerGroupReference): void
-    {
-        Assert::assertSame($this->getInstalledModuleIds(), $this->getCustomerGroupForEditing($customerGroupReference)->getAuthorizedModuleIds());
-    }
-
-    /**
-     * @Then customer group :customerGroupReference should have all the installed modules authorized for shop :shopReference
-     */
-    public function assertAllModulesAuthorizedForShop(string $customerGroupReference, string $shopReference): void
-    {
-        /** @var EditableCustomerGroup $customerGroup */
-        $customerGroup = $this->getQueryBus()->handle(new GetCustomerGroupForEditing(
-            $this->referenceToId($customerGroupReference),
-            ShopConstraint::shop($this->referenceToId($shopReference))
-        ));
-
-        Assert::assertSame($this->getInstalledModuleIds(), $customerGroup->getAuthorizedModuleIds());
-    }
-
-    /**
      * @return int[]
      */
     private function getInstalledModuleIds(): array
@@ -346,11 +203,11 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @Then customer group :customerGroupReference should have no authorized modules
+     * @Then I should get an error that the customer group is not associated to the shop of the modules
      */
-    public function assertNoAuthorizedModules(string $customerGroupReference): void
+    public function assertLastErrorIsModulesShopNotAssociated(): void
     {
-        Assert::assertEmpty($this->getCustomerGroupForEditing($customerGroupReference)->getAuthorizedModuleIds());
+        $this->assertLastErrorIs(GroupConstraintException::class, GroupConstraintException::MODULES_SHOP_NOT_ASSOCIATED);
     }
 
     /**
@@ -538,18 +395,44 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @Then customer group :customerGroupReference have the following values:
+     * Only the rows of the table are checked. The modules are read for authorizedModulesShop, without it they are not
+     * read at all (null).
+     *
+     * @Then customer group :customerGroupReference should have the following values:
      */
-    public function assertQueryCustomerGroupProperties($customerGroupReference, EditableCustomerGroup $expectedGroup)
+    public function assertQueryCustomerGroupProperties(string $customerGroupReference, TableNode $tableNode): void
     {
-        $actualGroup = $this->getCustomerGroupForEditing($customerGroupReference);
+        $data = $this->localizeByRows($tableNode);
+        /** @var EditableCustomerGroup $customerGroup */
+        $customerGroup = $this->getQueryBus()->handle(new GetCustomerGroupForEditing(
+            $this->referenceToId($customerGroupReference),
+            empty($data['authorizedModulesShop']) ? null : $this->referenceToId($data['authorizedModulesShop'])
+        ));
 
-        Assert::assertSame($expectedGroup->getId(), $actualGroup->getId());
-        Assert::assertEquals($expectedGroup->getLocalizedNames(), $actualGroup->getLocalizedNames());
-        Assert::assertEquals($expectedGroup->getReduction(), $actualGroup->getReduction());
-        Assert::assertSame($expectedGroup->displayPriceTaxExcluded(), $actualGroup->displayPriceTaxExcluded());
-        Assert::assertSame($expectedGroup->showPrice(), $actualGroup->showPrice());
-        Assert::assertEquals($expectedGroup->getShopIds(), $actualGroup->getShopIds());
+        foreach ($data['name'] ?? [] as $languageId => $name) {
+            Assert::assertSame($name, $customerGroup->getLocalizedNames()[$languageId] ?? null);
+        }
+        if (isset($data['reduction'])) {
+            Assert::assertTrue(
+                (new DecimalNumber($data['reduction']))->equals($customerGroup->getReduction()),
+                sprintf('Expected reduction %s, got %s', $data['reduction'], $customerGroup->getReduction())
+            );
+        }
+        if (isset($data['displayPriceTaxExcluded'])) {
+            Assert::assertSame(PrimitiveUtils::castStringBooleanIntoBoolean($data['displayPriceTaxExcluded']), $customerGroup->displayPriceTaxExcluded());
+        }
+        if (isset($data['showPrice'])) {
+            Assert::assertSame(PrimitiveUtils::castStringBooleanIntoBoolean($data['showPrice']), $customerGroup->showPrice());
+        }
+        if (isset($data['shopIds'])) {
+            Assert::assertEquals($this->referencesToIds($data['shopIds']), $customerGroup->getShopIds());
+        }
+        if (isset($data['categoryReductions'])) {
+            $this->assertCategoryReductions($this->parseCategoryReductions($data['categoryReductions']), $customerGroup->getCategoryReductions());
+        }
+        if (isset($data['authorizedModules'])) {
+            Assert::assertSame($this->parseExpectedModuleIds($data['authorizedModules']), $customerGroup->getAuthorizedModuleIds());
+        }
     }
 
     /**
@@ -581,39 +464,54 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @Transform table:customer group,value
-     *
-     * @param TableNode $tableNode
-     *
-     * @return EditableCustomerGroup
-     */
-    public function transformEditableCustomerGroup(TableNode $tableNode): EditableCustomerGroup
-    {
-        $data = $this->localizeByRows($tableNode);
-
-        return new EditableCustomerGroup(
-            $this->referenceToId($data['reference_id']),
-            $data['name'],
-            new DecimalNumber($data['reduction']),
-            PrimitiveUtils::castStringBooleanIntoBoolean($data['displayPriceTaxExcluded']),
-            PrimitiveUtils::castStringBooleanIntoBoolean($data['showPrice']),
-            $this->referencesToIds($data['shopIds']),
-            [],
-            []
-        );
-    }
-
-    /**
      * @param string $customerGroupReference
      *
      * @return EditableCustomerGroup
      */
     private function getCustomerGroupForEditing(string $customerGroupReference): EditableCustomerGroup
     {
-        return $this->getQueryBus()->handle(new GetCustomerGroupForEditing(
-            $this->getSharedStorage()->get($customerGroupReference),
-            ShopConstraint::allShops()
-        ));
+        return $this->getQueryBus()->handle(new GetCustomerGroupForEditing($this->getSharedStorage()->get($customerGroupReference), null));
+    }
+
+    /**
+     * @param array<int, array{categoryId: int, reduction: string}> $expectedReductions
+     * @param EditableCategoryReduction[] $actualReductions
+     */
+    private function assertCategoryReductions(array $expectedReductions, array $actualReductions): void
+    {
+        $actualReductionsByCategory = [];
+        foreach ($actualReductions as $actualReduction) {
+            $actualReductionsByCategory[$actualReduction->getCategoryId()] = $actualReduction->getReductionPercent();
+        }
+
+        Assert::assertEqualsCanonicalizing(array_column($expectedReductions, 'categoryId'), array_keys($actualReductionsByCategory));
+        foreach ($expectedReductions as $expectedReduction) {
+            $actualReduction = $actualReductionsByCategory[$expectedReduction['categoryId']];
+            Assert::assertTrue(
+                (new DecimalNumber($expectedReduction['reduction']))->equals($actualReduction),
+                sprintf('Expected reduction %s for category #%d, got %s', $expectedReduction['reduction'], $expectedReduction['categoryId'], $actualReduction)
+            );
+        }
+    }
+
+    /**
+     * "null" when the modules are not readable, "all installed modules", or a list of module references.
+     *
+     * @return int[]|null
+     */
+    private function parseExpectedModuleIds(string $moduleReferences): ?array
+    {
+        if ('null' === $moduleReferences) {
+            return null;
+        }
+        if ('all installed modules' === $moduleReferences) {
+            return $this->getInstalledModuleIds();
+        }
+
+        $moduleIds = $this->parseModuleIds($moduleReferences);
+        sort($moduleIds);
+
+        return $moduleIds;
     }
 
     /**

@@ -12,6 +12,7 @@ use PrestaShop\PrestaShop\Adapter\Category\Repository\CategoryRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Adapter\Module\Repository\ModuleRepository;
 use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
+use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintException;
@@ -30,6 +31,7 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
         private readonly GroupRepository $groupRepository,
         private readonly CategoryRepository $categoryRepository,
         private readonly ModuleRepository $moduleRepository,
+        private readonly EmployeeContext $employeeContext,
     ) {
     }
 
@@ -54,6 +56,44 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
     {
         foreach ($moduleIds as $moduleId) {
             $this->moduleRepository->assertModuleExists($moduleId);
+        }
+    }
+
+    /**
+     * @param int[] $groupShopIds
+     *
+     * @throws GroupConstraintException
+     */
+    public function assertModulesShopIsAssociated(ShopId $shopId, array $groupShopIds): void
+    {
+        if (!in_array($shopId->getValue(), array_map('intval', $groupShopIds), true)) {
+            throw new GroupConstraintException(
+                sprintf('The modules cannot be set for shop #%d, the group is not associated to it', $shopId->getValue()),
+                GroupConstraintException::MODULES_SHOP_NOT_ASSOCIATED
+            );
+        }
+    }
+
+    /**
+     * Without an employee (Admin API), the shops are not restricted.
+     *
+     * @param int[] $shopIds
+     *
+     * @throws GroupConstraintException
+     */
+    public function assertEmployeeCanAccessShops(array $shopIds): void
+    {
+        if (null === $this->employeeContext->getEmployee()) {
+            return;
+        }
+
+        foreach ($shopIds as $shopId) {
+            if (!$this->employeeContext->hasAuthorizationOnShop((int) $shopId)) {
+                throw new GroupConstraintException(
+                    sprintf('The employee has no access to shop #%d', $shopId),
+                    GroupConstraintException::UNAUTHORIZED_SHOP
+                );
+            }
         }
     }
 

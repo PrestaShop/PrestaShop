@@ -342,6 +342,12 @@ class CustomerGroupsController extends PrestaShopAdminController
                     [sprintf('"%s"', $this->trans('Price display method', [], 'Admin.Shopparameters.Feature'))],
                     'Admin.Notifications.Error'
                 ),
+                GroupConstraintException::MODULES_SHOP_NOT_ASSOCIATED => $this->trans(
+                    'This group is not associated with the current store, so its modules cannot be changed here. Every module is authorized on the stores you add to it.',
+                    [],
+                    'Admin.Shopparameters.Help'
+                ),
+                GroupConstraintException::UNAUTHORIZED_SHOP => $this->trans('You do not have permission to edit this.', [], 'Admin.Notifications.Error'),
             ],
             GroupException::class => $this->trans('An unexpected error occurred.', [], 'Admin.Notifications.Error'),
             GroupNotFoundException::class => $this->trans(

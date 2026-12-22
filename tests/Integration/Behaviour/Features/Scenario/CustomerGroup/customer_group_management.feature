@@ -27,10 +27,7 @@ Feature: CustomerGroup Management
       | displayPriceTaxExcluded | true              |
       | showPrice               | true              |
       | shopIds                 | shop1,shop2,shop4 |
-    # See CustomerGroupFeatureContext::transformEditableCustomerGroup
-    Then customer group "CustomerGroup1" have the following values:
-      | customer group          | value             |
-      | reference_id            | CustomerGroup1    |
+    Then customer group "CustomerGroup1" should have the following values:
       | name[en-US]             | Name EN           |
       | name[fr-FR]             | Name FR           |
       | reduction               | 1.23              |
@@ -45,9 +42,7 @@ Feature: CustomerGroup Management
       | displayPriceTaxExcluded | false                         |
       | showPrice               | true                          |
       | shopIds                 | shop1                         |
-    Then customer group "CyrillicGroup" have the following values:
-      | customer group          | value                         |
-      | reference_id            | CyrillicGroup                 |
+    Then customer group "CyrillicGroup" should have the following values:
       | name[en-US]             | Оптовые покупатели из Варшавы |
       | name[fr-FR]             | Оптовые покупатели из Варшавы |
       | reduction               | 0                             |
@@ -72,9 +67,7 @@ Feature: CustomerGroup Management
       | displayPriceTaxExcluded | false       |
       | showPrice               | false       |
       | shopIds                 | shop2,shop3 |
-    Then customer group "CustomerGroup1" have the following values:
-      | customer group          | value          |
-      | reference_id            | CustomerGroup1 |
+    Then customer group "CustomerGroup1" should have the following values:
       | name[en-US]             | New Name EN    |
       | name[fr-FR]             | New Name FR    |
       | reduction               | 2.56           |
@@ -85,9 +78,7 @@ Feature: CustomerGroup Management
     When I update customer group "CustomerGroup1" with the following details:
       | displayPriceTaxExcluded | true |
       | showPrice               | true |
-    Then customer group "CustomerGroup1" have the following values:
-      | customer group          | value          |
-      | reference_id            | CustomerGroup1 |
+    Then customer group "CustomerGroup1" should have the following values:
       | name[en-US]             | New Name EN    |
       | name[fr-FR]             | New Name FR    |
       | reduction               | 2.56           |
@@ -97,9 +88,7 @@ Feature: CustomerGroup Management
     # Test partial update
     When I update customer group "CustomerGroup1" with the following details:
       | name[en-US] | Partial New Name EN |
-    Then customer group "CustomerGroup1" have the following values:
-      | customer group          | value               |
-      | reference_id            | CustomerGroup1      |
+    Then customer group "CustomerGroup1" should have the following values:
       | name[en-US]             | Partial New Name EN |
       | name[fr-FR]             | New Name FR         |
       | reduction               | 2.56                |
@@ -139,9 +128,7 @@ Feature: CustomerGroup Management
     Then I should get an error that the customer group reduction is invalid
     When I update customer group "CustomerGroup2" with the following details:
       | reduction | 100 |
-    Then customer group "CustomerGroup2" have the following values:
-      | customer group          | value          |
-      | reference_id            | CustomerGroup2 |
+    Then customer group "CustomerGroup2" should have the following values:
       | name[en-US]             | Name EN        |
       | name[fr-FR]             | Name FR        |
       | reduction               | 100            |

@@ -12,12 +12,11 @@ use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
-use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetCustomerGroupForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCategoryReduction;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
-use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider\CustomerGroupFormDataProvider;
 use PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\CustomerGroupType;
 
@@ -30,9 +29,8 @@ class CustomerGroupFormDataProviderTest extends TestCase
             ->expects($this->once())
             ->method('handle')
             ->with($this->callback(static function (GetCustomerGroupForEditing $query): bool {
-                // The authorized modules are read on the shops of the context the employee has access to
-                return 7 === $query->getCustomerGroupId()->getValue()
-                    && ShopCollection::shops([1, 2]) == $query->getShopConstraint();
+                // The authorized modules are read for the shop of the context
+                return 7 === $query->getCustomerGroupId()->getValue() && 1 === $query->getShopId()?->getValue();
             }))
             ->willReturn(new EditableCustomerGroup(
                 7,
@@ -75,13 +73,17 @@ class CustomerGroupFormDataProviderTest extends TestCase
         $this->assertSame([], $data['authorized_modules']);
     }
 
-    public function testGetDataWithoutAnyGroupShopInTheContextHasNoModuleList(): void
+    public function testGetDataOutsideOfASingleShopContextReadsNoModules(): void
     {
         $queryBus = $this->createMock(CommandBusInterface::class);
-        // Shop 3 is in the context, but the employee has no access to it
-        $queryBus->method('handle')->willReturn(new EditableCustomerGroup(7, [1 => 'Wholesale'], new DecimalNumber('0'), false, true, [3, 4], [], []));
+        $queryBus
+            ->expects($this->once())
+            ->method('handle')
+            ->with($this->callback(static fn (GetCustomerGroupForEditing $query): bool => null === $query->getShopId()))
+            ->willReturn(new EditableCustomerGroup(7, [1 => 'Wholesale'], new DecimalNumber('0'), false, true, [1, 2], [], null))
+        ;
 
-        $this->assertNull($this->buildDataProvider($queryBus)->getData(7)['authorized_modules']);
+        $this->assertNull($this->buildDataProvider($queryBus, ShopConstraint::shopGroup(1))->getData(7)['authorized_modules']);
     }
 
     public function testGetDefaultData(): void
@@ -94,7 +96,7 @@ class CustomerGroupFormDataProviderTest extends TestCase
         ], $this->buildDataProvider($this->createMock(CommandBusInterface::class))->getDefaultData());
     }
 
-    private function buildDataProvider(CommandBusInterface $queryBus): CustomerGroupFormDataProvider
+    private function buildDataProvider(CommandBusInterface $queryBus, ?ShopConstraint $shopConstraint = null): CustomerGroupFormDataProvider
     {
         $configuration = $this->createMock(ConfigurationInterface::class);
         $configuration
@@ -105,10 +107,9 @@ class CustomerGroupFormDataProviderTest extends TestCase
 
         $shopContext = $this->createMock(ShopContext::class);
         $shopContext->method('getAssociatedShopIds')->willReturn([1, 2, 3]);
+        $shopContext->method('getShopConstraint')->willReturn($shopConstraint ?? ShopConstraint::shop(1));
+        $shopContext->method('getId')->willReturn(1);
 
-        $employeeContext = $this->createMock(EmployeeContext::class);
-        $employeeContext->method('hasAuthorizationOnShop')->willReturnCallback(static fn (int $shopId): bool => 3 !== $shopId);
-
-        return new CustomerGroupFormDataProvider($queryBus, $configuration, $shopContext, $employeeContext);
+        return new CustomerGroupFormDataProvider($queryBus, $configuration, $shopContext);
     }
 }

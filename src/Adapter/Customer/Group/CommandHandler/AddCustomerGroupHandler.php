@@ -39,15 +39,15 @@ class AddCustomerGroupHandler implements AddCustomerGroupHandlerInterface
         $customerGroup->id_shop_list = array_values(array_unique(array_map(fn (ShopId $shopId) => $shopId->getValue(), $command->getShopIds())));
 
         $this->customerGroupValidator->validate($customerGroup);
+        $this->customerGroupValidator->assertEmployeeCanAccessShops($customerGroup->id_shop_list);
 
         $groupId = $this->customerGroupRepository->create($customerGroup);
 
         // Like the legacy page, a new group is authorized to use every installed module
-        $this->customerGroupRepository->setAuthorizedModules(
-            $groupId->getValue(),
-            $this->moduleRepository->getInstalledModuleIds(),
-            $customerGroup->id_shop_list
-        );
+        $installedModuleIds = $this->moduleRepository->getInstalledModuleIds();
+        foreach ($customerGroup->id_shop_list as $shopId) {
+            $this->customerGroupRepository->setAuthorizedModules($groupId->getValue(), $shopId, $installedModuleIds);
+        }
         // The front office caches the modules executed per hook, filtered on the customer groups
         Cache::clean(Hook::MODULE_LIST_BY_HOOK_KEY . '*');
 

@@ -47,9 +47,9 @@ class EditableCustomerGroup
     private array $categoryReductions;
 
     /**
-     * @var int[]
+     * @var int[]|null
      */
-    private array $authorizedModuleIds;
+    private ?array $authorizedModuleIds;
 
     /**
      * @param int $id
@@ -59,7 +59,7 @@ class EditableCustomerGroup
      * @param bool $showPrice
      * @param array<int> $shopIds
      * @param EditableCategoryReduction[] $categoryReductions
-     * @param int[] $authorizedModuleIds
+     * @param int[]|null $authorizedModuleIds null when they were not read for a shop of the group
      */
     public function __construct(
         int $id,
@@ -69,7 +69,7 @@ class EditableCustomerGroup
         bool $showPrice,
         array $shopIds,
         array $categoryReductions,
-        array $authorizedModuleIds,
+        ?array $authorizedModuleIds,
     ) {
         $this->id = $id;
         $this->localizedNames = $localizedNames;
@@ -138,9 +138,12 @@ class EditableCustomerGroup
     }
 
     /**
-     * @return int[]
+     * Null means the modules are not readable here: no shop was given, or the group is not associated to it.
+     * An empty array means no module is authorized.
+     *
+     * @return int[]|null
      */
-    public function getAuthorizedModuleIds(): array
+    public function getAuthorizedModuleIds(): ?array
     {
         return $this->authorizedModuleIds;
     }

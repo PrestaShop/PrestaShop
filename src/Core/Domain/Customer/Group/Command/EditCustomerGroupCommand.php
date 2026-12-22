@@ -13,7 +13,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintEx
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\CategoryReduction;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 use PrestaShop\PrestaShop\Core\Domain\Module\ValueObject\ModuleId;
-use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 
 class EditCustomerGroupCommand
@@ -46,7 +45,7 @@ class EditCustomerGroupCommand
      */
     private ?array $authorizedModuleIds = null;
 
-    private ?ShopConstraint $authorizedModulesShopConstraint = null;
+    private ?ShopId $authorizedModulesShopId = null;
 
     public function __construct(int $customerGroupId)
     {
@@ -161,25 +160,23 @@ class EditCustomerGroupCommand
         return $this->authorizedModuleIds;
     }
 
-    public function getAuthorizedModulesShopConstraint(): ?ShopConstraint
+    public function getAuthorizedModulesShopId(): ?ShopId
     {
-        return $this->authorizedModulesShopConstraint;
+        return $this->authorizedModulesShopId;
     }
 
     /**
-     * Like GetCustomerGroupForEditing with the same constraint, the list holds the modules authorized on at least one
-     * shop of the constraint the group is associated to: the modules added to it are authorized on each of these
-     * shops, the modules removed from it are removed from each of them, the others stay as they are on each shop.
+     * Replaces the modules authorized on one shop the group is associated to, the other shops are left as they are.
      *
      * @param int[] $moduleIds
      */
-    public function setAuthorizedModuleIds(array $moduleIds, ShopConstraint $shopConstraint): self
+    public function setAuthorizedModuleIds(int $shopId, array $moduleIds): self
     {
+        $this->authorizedModulesShopId = new ShopId($shopId);
         $this->authorizedModuleIds = array_map(
             static fn (int $moduleId): ModuleId => new ModuleId($moduleId),
             array_values(array_unique($moduleIds))
         );
-        $this->authorizedModulesShopConstraint = $shopConstraint;
 
         return $this;
     }

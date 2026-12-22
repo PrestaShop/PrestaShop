@@ -37,4 +37,14 @@ class GroupConstraintException extends GroupException
     public const INVALID_CATEGORY_REDUCTION = 90;
 
     public const DUPLICATE_CATEGORY_REDUCTION = 100;
+
+    /**
+     * When the modules are set for a shop the group is not associated to
+     */
+    public const MODULES_SHOP_NOT_ASSOCIATED = 110;
+
+    /**
+     * When the employee associates the group to a shop they have no access to
+     */
+    public const UNAUTHORIZED_SHOP = 120;
 }

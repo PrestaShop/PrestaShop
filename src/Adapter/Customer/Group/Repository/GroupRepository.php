@@ -190,23 +190,17 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int[] $shopIds
-     *
-     * @return int[] modules authorized on at least one of the shops
+     * @return int[]
      */
-    public function getAuthorizedModuleIds(int $groupId, array $shopIds): array
+    public function getAuthorizedModuleIds(int $groupId, int $shopId): array
     {
-        if (empty($shopIds)) {
-            return [];
-        }
-
         return array_map('intval', $this->connection->createQueryBuilder()
-            ->select('DISTINCT mg.id_module')
+            ->select('mg.id_module')
             ->from($this->dbPrefix . 'module_group', 'mg')
             ->where('mg.id_group = :groupId')
-            ->andWhere('mg.id_shop IN (:shopIds)')
+            ->andWhere('mg.id_shop = :shopId')
             ->setParameter('groupId', $groupId)
-            ->setParameter('shopIds', $shopIds, ArrayParameterType::INTEGER)
+            ->setParameter('shopId', $shopId)
             ->orderBy('mg.id_module', 'ASC')
             ->executeQuery()
             ->fetchFirstColumn()
@@ -214,42 +208,35 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * Replaces the modules authorized for the group on the given shops.
+     * Replaces the modules authorized for the group on the shop.
      *
      * @param int[] $moduleIds
-     * @param int[] $shopIds
      */
-    public function setAuthorizedModules(int $groupId, array $moduleIds, array $shopIds): void
+    public function setAuthorizedModules(int $groupId, int $shopId, array $moduleIds): void
     {
-        if (empty($shopIds)) {
-            return;
-        }
-
-        $this->connection->transactional(function () use ($groupId, $moduleIds, $shopIds): void {
+        $this->connection->transactional(function () use ($groupId, $shopId, $moduleIds): void {
             $this->connection->createQueryBuilder()
                 ->delete($this->dbPrefix . 'module_group')
                 ->where('id_group = :groupId')
-                ->andWhere('id_shop IN (:shopIds)')
+                ->andWhere('id_shop = :shopId')
                 ->setParameter('groupId', $groupId)
-                ->setParameter('shopIds', $shopIds, ArrayParameterType::INTEGER)
+                ->setParameter('shopId', $shopId)
                 ->executeStatement()
             ;
 
             foreach ($moduleIds as $moduleId) {
-                foreach ($shopIds as $shopId) {
-                    $this->connection->createQueryBuilder()
-                        ->insert($this->dbPrefix . 'module_group')
-                        ->values([
-                            'id_module' => ':moduleId',
-                            'id_shop' => ':shopId',
-                            'id_group' => ':groupId',
-                        ])
-                        ->setParameter('moduleId', $moduleId)
-                        ->setParameter('shopId', $shopId)
-                        ->setParameter('groupId', $groupId)
-                        ->executeStatement()
-                    ;
-                }
+                $this->connection->createQueryBuilder()
+                    ->insert($this->dbPrefix . 'module_group')
+                    ->values([
+                        'id_module' => ':moduleId',
+                        'id_shop' => ':shopId',
+                        'id_group' => ':groupId',
+                    ])
+                    ->setParameter('moduleId', $moduleId)
+                    ->setParameter('shopId', $shopId)
+                    ->setParameter('groupId', $groupId)
+                    ->executeStatement()
+                ;
             }
         });
     }

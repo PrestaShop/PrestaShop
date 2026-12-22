@@ -10,24 +10,17 @@ namespace PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataHandler;
 
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
-use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCommand;
-use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetCustomerGroupForEditing;
-use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
-use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
-use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\CustomerGroupType;
 
 final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
 {
     public function __construct(
         private readonly CommandBusInterface $commandBus,
-        private readonly CommandBusInterface $queryBus,
         private readonly ShopContext $shopContext,
-        private readonly EmployeeContext $employeeContext,
     ) {
     }
 
@@ -56,10 +49,7 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
             ->setShowPrice((bool) $data['show_prices'])
         ;
         if (isset($data['shop_association'])) {
-            $command->setShopIds(array_values(array_unique(array_merge(
-                array_map('intval', $data['shop_association']),
-                $this->getUnauthorizedShopIds((int) $id)
-            ))));
+            $command->setShopIds(array_map('intval', $data['shop_association']));
         }
         if (isset($data['category_reductions'])) {
             $command->setCategoryReductions(array_map(
@@ -70,43 +60,22 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
                 array_values($data['category_reductions'])
             ));
         }
-        if (isset($data['authorized_modules'])) {
-            // The form displays the modules authorized on the shops of the context
-            $command->setAuthorizedModuleIds(
-                array_map('intval', $data['authorized_modules']),
-                ShopCollection::shops($this->getAuthorizedContextShopIds())
-            );
+        if (isset($data['authorized_modules']) && $this->isModulesShopKept($data)) {
+            $command->setAuthorizedModuleIds($this->shopContext->getId(), array_map('intval', $data['authorized_modules']));
         }
 
         $this->commandBus->handle($command);
     }
 
     /**
-     * The form does not display the shops the employee has no access to, so their association must be kept.
-     *
-     * @return int[]
+     * The modules are edited for the shop of the context, which can be removed from the group in the same save.
      */
-    private function getUnauthorizedShopIds(int $groupId): array
+    private function isModulesShopKept(array $data): bool
     {
-        /** @var EditableCustomerGroup $customerGroup */
-        $customerGroup = $this->queryBus->handle(new GetCustomerGroupForEditing($groupId, ShopConstraint::allShops()));
+        if (!$this->shopContext->getShopConstraint()->isSingleShopContext()) {
+            return false;
+        }
 
-        return array_filter(
-            array_map('intval', $customerGroup->getShopIds()),
-            fn (int $shopId): bool => !$this->employeeContext->hasAuthorizationOnShop($shopId)
-        );
-    }
-
-    /**
-     * A shop group context can hold shops the employee has no access to.
-     *
-     * @return int[]
-     */
-    private function getAuthorizedContextShopIds(): array
-    {
-        return array_values(array_filter(
-            $this->shopContext->getAssociatedShopIds(),
-            fn (int $shopId): bool => $this->employeeContext->hasAuthorizationOnShop($shopId)
-        ));
+        return !isset($data['shop_association']) || in_array($this->shopContext->getId(), array_map('intval', $data['shop_association']), true);
     }
 }

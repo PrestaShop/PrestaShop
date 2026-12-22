@@ -10,7 +10,6 @@ namespace PrestaShop\PrestaShop\Adapter\Customer\Group\QueryHandler;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\CategoryReductionRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
-use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsQueryHandler;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetCustomerGroupForEditing;
@@ -24,7 +23,6 @@ class GetCustomerGroupForEditingHandler implements GetCustomerGroupForEditingHan
     public function __construct(
         private readonly GroupRepository $customerGroupRepository,
         private readonly CategoryReductionRepository $categoryReductionRepository,
-        private readonly ShopRepository $shopRepository,
     ) {
     }
 
@@ -40,10 +38,10 @@ class GetCustomerGroupForEditingHandler implements GetCustomerGroupForEditingHan
         $customerGroupId = $query->getCustomerGroupId();
         $customerGroup = $this->customerGroupRepository->get($customerGroupId);
         $shopIds = $customerGroup->getAssociatedShops();
-        $moduleShopIds = array_values(array_intersect(
-            array_map('intval', $shopIds),
-            $this->shopRepository->getAssociatedShopIds($query->getShopConstraint())
-        ));
+        $moduleShopId = $query->getShopId()?->getValue();
+        $authorizedModuleIds = null !== $moduleShopId && in_array($moduleShopId, array_map('intval', $shopIds), true)
+            ? $this->customerGroupRepository->getAuthorizedModuleIds($customerGroupId->getValue(), $moduleShopId)
+            : null;
 
         $categoryReductions = $this->categoryReductionRepository->getCategoryReductions($customerGroupId->getValue());
 
@@ -59,7 +57,7 @@ class GetCustomerGroupForEditingHandler implements GetCustomerGroupForEditingHan
                 array_keys($categoryReductions),
                 $categoryReductions
             ),
-            $this->customerGroupRepository->getAuthorizedModuleIds($customerGroupId->getValue(), $moduleShopIds)
+            $authorizedModuleIds
         );
     }
 }

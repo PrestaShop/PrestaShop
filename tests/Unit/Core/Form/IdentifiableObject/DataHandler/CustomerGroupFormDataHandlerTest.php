@@ -9,17 +9,14 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\IdentifiableObject\DataHandler;
 
 use PHPUnit\Framework\TestCase;
-use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
-use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCommand;
-use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\CategoryReduction;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 use PrestaShop\PrestaShop\Core\Domain\Module\ValueObject\ModuleId;
-use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataHandler\CustomerGroupFormDataHandler;
 use PrestaShopBundle\Form\Admin\Configure\ShopParameters\CustomerGroups\CustomerGroupType;
@@ -105,31 +102,45 @@ class CustomerGroupFormDataHandlerTest extends TestCase
                 $command->getCategoryReductions()
             )
         );
+        // The modules are edited for the shop of the context
+        $this->assertSame(1, $command->getAuthorizedModulesShopId()->getValue());
         $this->assertSame(
             [12, 7],
             array_map(static fn (ModuleId $moduleId): int => $moduleId->getValue(), $command->getAuthorizedModuleIds())
         );
-        // The form displays the modules of the shops of the context
-        $this->assertEquals(ShopCollection::shops(self::CONTEXT_SHOP_IDS), $command->getAuthorizedModulesShopConstraint());
     }
 
-    public function testUpdateLeavesTheShopsTheEmployeeHasNoAccessToUnchanged(): void
+    public function testUpdateOutsideOfASingleShopContextSetsNoModules(): void
     {
-        $this->buildDataHandler(null, [1, 3])->update(7, [
+        $this->buildDataHandler(null, ShopConstraint::allShops())->update(7, [
             'name' => [1 => 'Wholesale'],
             'reduction' => '5',
             'price_display_method' => (string) CustomerGroupType::PRICE_DISPLAY_TAX_INCLUDED,
             'show_prices' => true,
-            // The group has the shops 1, 2 and 3: the form does not display 2, and 3 was unticked
-            'shop_association' => ['1'],
             'authorized_modules' => ['12'],
         ]);
 
-        $this->assertCount(1, $this->dispatchedCommands);
         $command = $this->dispatchedCommands[0];
         $this->assertInstanceOf(EditCustomerGroupCommand::class, $command);
-        $this->assertSame([1, 2], $this->getShopIdValues($command->getShopIds()));
-        $this->assertEquals(ShopCollection::shops([1]), $command->getAuthorizedModulesShopConstraint());
+        $this->assertNull($command->getAuthorizedModulesShopId());
+        $this->assertNull($command->getAuthorizedModuleIds());
+    }
+
+    public function testUpdateSetsNoModulesForTheShopRemovedFromTheGroup(): void
+    {
+        $this->buildDataHandler()->update(7, [
+            'name' => [1 => 'Wholesale'],
+            'reduction' => '5',
+            'price_display_method' => (string) CustomerGroupType::PRICE_DISPLAY_TAX_INCLUDED,
+            'show_prices' => true,
+            'shop_association' => ['2'],
+            'authorized_modules' => ['12'],
+        ]);
+
+        $command = $this->dispatchedCommands[0];
+        $this->assertInstanceOf(EditCustomerGroupCommand::class, $command);
+        $this->assertSame([2], $this->getShopIdValues($command->getShopIds()));
+        $this->assertNull($command->getAuthorizedModuleIds());
     }
 
     public function testUpdateWithoutTheEditionFieldsKeepsThemUnchanged(): void
@@ -167,10 +178,7 @@ class CustomerGroupFormDataHandlerTest extends TestCase
         $this->assertSame([], $command->getAuthorizedModuleIds());
     }
 
-    /**
-     * @param int[] $authorizedShopIds
-     */
-    private function buildDataHandler(?GroupId $createdGroupId = null, array $authorizedShopIds = [1, 2, 3]): CustomerGroupFormDataHandler
+    private function buildDataHandler(?GroupId $createdGroupId = null, ?ShopConstraint $shopConstraint = null): CustomerGroupFormDataHandler
     {
         $commandBus = $this->createMock(CommandBusInterface::class);
         $commandBus
@@ -184,19 +192,10 @@ class CustomerGroupFormDataHandlerTest extends TestCase
 
         $shopContext = $this->createMock(ShopContext::class);
         $shopContext->method('getAssociatedShopIds')->willReturn(self::CONTEXT_SHOP_IDS);
+        $shopContext->method('getShopConstraint')->willReturn($shopConstraint ?? ShopConstraint::shop(1));
+        $shopContext->method('getId')->willReturn(1);
 
-        $queryBus = $this->createMock(CommandBusInterface::class);
-        $queryBus->method('handle')->willReturn(
-            new EditableCustomerGroup(7, [1 => 'Wholesale'], new DecimalNumber('0'), false, true, [1, 2, 3], [], [])
-        );
-
-        $employeeContext = $this->createMock(EmployeeContext::class);
-        $employeeContext
-            ->method('hasAuthorizationOnShop')
-            ->willReturnCallback(static fn (int $shopId): bool => in_array($shopId, $authorizedShopIds, true))
-        ;
-
-        return new CustomerGroupFormDataHandler($commandBus, $queryBus, $shopContext, $employeeContext);
+        return new CustomerGroupFormDataHandler($commandBus, $shopContext);
     }
 
     /**
