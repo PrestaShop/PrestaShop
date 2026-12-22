@@ -7,6 +7,7 @@
 namespace PrestaShop\PrestaShop\Core\MailTemplate\Transformation;
 
 use DOMAttr;
+use DOMDocument;
 use DOMElement;
 use Pelago\Emogrifier;
 use Pelago\Emogrifier\HtmlProcessor\CssToAttributeConverter;
@@ -44,12 +45,27 @@ class CSSInlineTransformation extends AbstractTransformation
          * For unknown reason Emogrifier modifies href attribute with variables written
          * like this {shop_url} so we temporarily change them to @shop_url@
          */
-        $templateContent = preg_replace('/\{(\w+)\}/', '@\1@', $templateContent);
+        $contentWithEscapedVariables = preg_replace('/\{(\w+)\}/', '@\1@', $templateContent);
 
-        $cssContent = $this->getCssContent($templateContent);
+        $cssContent = $this->getCssContent($contentWithEscapedVariables);
 
-        $cssToInlineStyles = new CssToInlineStyles();
-        $templateContent = $cssToInlineStyles->convert($templateContent, $cssContent);
+        $cssToInlineStyles = new class extends CssToInlineStyles {
+            protected function getHtmlFromDocument(DOMDocument $document): string
+            {
+                // The parent serializer expects a root, which comments and doctypes alone lack.
+                if ($document->documentElement === null) {
+                    return '';
+                }
+
+                return parent::getHtmlFromDocument($document);
+            }
+        };
+        $inlinedContent = $cssToInlineStyles->convert($contentWithEscapedVariables, $cssContent);
+        if ($inlinedContent === '') {
+            return $templateContent;
+        }
+
+        $templateContent = $inlinedContent;
 
         $converter = CssToAttributeConverter::fromHtml($templateContent);
         $templateContent = $converter->convertCssToVisualAttributes()->render();
