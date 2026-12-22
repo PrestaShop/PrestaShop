@@ -154,11 +154,12 @@ class QueryListProvider implements ProviderInterface
 
         // These are GET parameters
         $getParameters = $context['filters'] ?? [];
+        $contextParameters = $this->contextParametersProvider->getContextParameters();
         $queryParameters = array_merge(
             $paginationParameters,
             $uriVariables,
             $getParameters,
-            $this->contextParametersProvider->getContextParameters(),
+            $contextParameters,
         );
         $queryParameters = $this->applyDefaultValues($queryParameters, $operation);
         $CQRSQuery = $this->domainSerializer->denormalize($queryParameters, $CQRSQueryClass, null, [NormalizationMapper::NORMALIZATION_MAPPING => $this->getCQRSQueryMapping($operation)]);
@@ -172,10 +173,17 @@ class QueryListProvider implements ProviderInterface
         $queryItems = $normalizedQueryResult[$itemsField];
         $queryCount = $normalizedQueryResult[$countField];
 
+        $resourceParameters = $this->applyDefaultValues(array_merge(
+            $paginationParameters,
+            $uriVariables,
+            $this->removeShopContextParameters($getParameters),
+            $contextParameters,
+        ), $operation);
+
         $denormalizedItems = [];
         foreach ($queryItems as $key => $result) {
             $denormalizedItems[$key] = $this->domainSerializer->denormalize(
-                array_merge($result, $queryParameters),
+                array_merge($result, $resourceParameters),
                 $operation->getClass(),
                 null,
                 [

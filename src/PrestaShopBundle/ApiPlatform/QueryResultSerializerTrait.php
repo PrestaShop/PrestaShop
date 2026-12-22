@@ -62,6 +62,15 @@ trait QueryResultSerializerTrait
     }
 
     /**
+     * The query parameters are merged into the resource, but a shop context parameter must not fill a property with
+     * the same name (shopIds is also the shop association of many resources).
+     */
+    protected function removeShopContextParameters(array $parameters): array
+    {
+        return array_diff_key($parameters, array_flip(ContextParametersProvider::SHOP_CONTEXT_PARAMETERS));
+    }
+
+    /**
      * Query results return booleans as tiny integers when they come from the database, so they are cast.
      */
     protected function getQueryResultDenormalizationContext(Operation $operation): array

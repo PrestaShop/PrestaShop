@@ -51,7 +51,8 @@ class QueryProvider implements ProviderInterface
         }
 
         $filters = $context['filters'] ?? [];
-        $queryParameters = array_merge($uriVariables, $filters, $this->contextParametersProvider->getContextParameters());
+        $contextParameters = $this->contextParametersProvider->getContextParameters();
+        $queryParameters = array_merge($uriVariables, $filters, $contextParameters);
         $queryParameters = $this->applyDefaultValues($queryParameters, $operation);
 
         $CQRSQuery = $this->domainSerializer->denormalize($queryParameters, $CQRSQueryClass, null, [NormalizationMapper::NORMALIZATION_MAPPING => $this->getCQRSQueryMapping($operation)]);
@@ -61,6 +62,8 @@ class QueryProvider implements ProviderInterface
             return new ($operation->getClass())();
         }
 
-        return $this->denormalizeQueryResult($CQRSQueryResult, $operation, $queryParameters);
+        $resourceParameters = array_merge($uriVariables, $this->removeShopContextParameters($filters), $contextParameters);
+
+        return $this->denormalizeQueryResult($CQRSQueryResult, $operation, $this->applyDefaultValues($resourceParameters, $operation));
     }
 }
