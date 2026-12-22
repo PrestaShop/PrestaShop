@@ -10,39 +10,25 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * AttributeGroupLang.
- *
- * @ORM\Table()
- *
- * @ORM\Entity(repositoryClass="PrestaShopBundle\Entity\Repository\AttributeGroupLangRepository")
  */
+#[ORM\Table]
+#[ORM\Entity(repositoryClass: Repository\AttributeGroupLangRepository::class)]
 class AttributeGroupLang
 {
-    /**
-     * @ORM\Id
-     *
-     * @ORM\ManyToOne(targetEntity="PrestaShopBundle\Entity\AttributeGroup", inversedBy="attributeGroupLangs")
-     *
-     * @ORM\JoinColumn(name="id_attribute_group", referencedColumnName="id_attribute_group", nullable=false, onDelete="CASCADE")
-     */
+    #[ORM\JoinColumn(name: 'id_attribute_group', referencedColumnName: 'id_attribute_group', nullable: false, onDelete: 'CASCADE')]
+    #[ORM\Id]
+    #[ORM\ManyToOne(targetEntity: AttributeGroup::class, inversedBy: 'attributeGroupLangs')]
     private AttributeGroup $attributeGroup;
 
-    /**
-     * @ORM\Id
-     *
-     * @ORM\ManyToOne(targetEntity="PrestaShopBundle\Entity\Lang")
-     *
-     * @ORM\JoinColumn(name="id_lang", referencedColumnName="id_lang", nullable=false, onDelete="CASCADE")
-     */
+    #[ORM\JoinColumn(name: 'id_lang', referencedColumnName: 'id_lang', nullable: false, onDelete: 'CASCADE')]
+    #[ORM\Id]
+    #[ORM\ManyToOne(targetEntity: Lang::class)]
     private Lang $lang;
 
-    /**
-     * @ORM\Column(name="name", type="string", length=128)
-     */
+    #[ORM\Column(name: 'name', type: 'string', length: 128)]
     private string $name;
 
-    /**
-     * @ORM\Column(name="public_name", type="string", length=64)
-     */
+    #[ORM\Column(name: 'public_name', type: 'string', length: 64)]
     private string $publicName;
 
     public function setName(string $name): static

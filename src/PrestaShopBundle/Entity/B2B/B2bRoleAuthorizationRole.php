@@ -11,35 +11,21 @@ use PrestaShopBundle\Entity\Employee\AuthorizationRole;
 
 /**
  * B2bRoleAuthorizationRole.
- *
- * @ORM\Table(
- *     indexes={
- *
- *         @ORM\Index(name="b2b_role_authorization_role_role_idx", columns={"id_role"}),
- *         @ORM\Index(name="b2b_role_authorization_role_auth_role_idx", columns={"id_authorization_role"})
- *     }
- *  )
- *
- * @ORM\Entity()
  */
+#[ORM\Table]
+#[ORM\Index(name: 'b2b_role_authorization_role_role_idx', columns: ['id_role'])]
+#[ORM\Index(name: 'b2b_role_authorization_role_auth_role_idx', columns: ['id_authorization_role'])]
+#[ORM\Entity]
 class B2bRoleAuthorizationRole
 {
-    /**
-     * @ORM\Id
-     *
-     * @ORM\ManyToOne(targetEntity="PrestaShopBundle\Entity\B2B\B2bRole", inversedBy="b2bRoleAuthorizationRoles")
-     *
-     * @ORM\JoinColumn(name="id_role", referencedColumnName="id_role", nullable=false)
-     */
+    #[ORM\JoinColumn(name: 'id_role', referencedColumnName: 'id_role', nullable: false)]
+    #[ORM\Id]
+    #[ORM\ManyToOne(targetEntity: B2bRole::class, inversedBy: 'b2bRoleAuthorizationRoles')]
     private B2bRole $role;
 
-    /**
-     * @ORM\Id
-     *
-     * @ORM\ManyToOne(targetEntity="PrestaShopBundle\Entity\Employee\AuthorizationRole")
-     *
-     * @ORM\JoinColumn(name="id_authorization_role", referencedColumnName="id_authorization_role", nullable=false)
-     */
+    #[ORM\JoinColumn(name: 'id_authorization_role', referencedColumnName: 'id_authorization_role', nullable: false)]
+    #[ORM\Id]
+    #[ORM\ManyToOne(targetEntity: AuthorizationRole::class)]
     private AuthorizationRole $authorizationRole;
 
     public function getRole(): B2bRole
