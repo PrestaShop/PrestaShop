@@ -42,4 +42,31 @@ class CurrencyTest extends TestCase
         $this->assertNotEquals(0, $idByIsoCode);
         $this->assertIsInt($idByIsoCode);
     }
+
+    public function testGetIdByIsoCodeIgnoresTheDeletedDuplicateOfACurrencyInUse(): void
+    {
+        $deletedId = $this->createCurrency('HAP', 4, true);
+        $this->assertSame($deletedId, Currency::getIdByIsoCode('HAP', 0, true, true), 'A deleted currency is found when there is no other one');
+        $this->assertSame(0, Currency::getIdByIsoCode('HAP', 0, true));
+
+        $activeId = $this->createCurrency('HAP', 2, false);
+        $this->assertGreaterThan($deletedId, $activeId);
+
+        $this->assertSame($activeId, Currency::getIdByIsoCode('HAP', 0, true, true));
+        $this->assertSame($activeId, Currency::getIdByIsoCode('HAP', 0, true));
+    }
+
+    private function createCurrency(string $isoCode, int $precision, bool $deleted): int
+    {
+        $currency = new Currency();
+        $currency->name = $isoCode;
+        $currency->precision = $precision;
+        $currency->iso_code = $isoCode;
+        $currency->active = true;
+        $currency->deleted = $deleted;
+        $currency->conversion_rate = 1.00;
+        $this->assertTrue($currency->add());
+
+        return (int) $currency->id;
+    }
 }
