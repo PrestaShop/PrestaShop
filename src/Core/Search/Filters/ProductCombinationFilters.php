@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Search\Filters;
 
+use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\InvalidShopConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Exception\InvalidArgumentException;
 use PrestaShop\PrestaShop\Core\Search\ShopFilters;
@@ -39,7 +40,7 @@ class ProductCombinationFilters extends ShopFilters
         $this->productId = (int) $filters['filters']['product_id'];
 
         if (!$shopConstraint->getShopId()) {
-            throw new InvalidArgumentException(sprintf('%s filters supports only single shopConstraint', static::class));
+            throw new InvalidShopConstraintException(sprintf('%s filters supports only single shopConstraint', static::class));
         }
 
         parent::__construct(
