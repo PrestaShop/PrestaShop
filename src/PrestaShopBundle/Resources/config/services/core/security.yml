@@ -7,6 +7,9 @@ services:
     arguments:
       - '%kernel.project_dir%/app/Resources/security/.htaccess.dist'
 
+  PrestaShop\PrestaShop\Core\Security\ResetPasswordTokenManager:
+    public: false
+
   PrestaShop\PrestaShop\Core\Security\SafeZipExtractor:
     public: false
     arguments:

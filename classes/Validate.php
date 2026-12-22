@@ -119,6 +119,19 @@ class ValidateCore
     }
 
     /**
+     * Check for a stored reset password token: a SHA-256 hash, or a 40 character token stored before 9.3.0,
+     * which can no longer be used but must not prevent the object from being saved.
+     *
+     * @param string $hash
+     *
+     * @return bool
+     */
+    public static function isResetPasswordTokenHash($hash)
+    {
+        return (bool) preg_match('/^(?:[a-f0-9]{64}|[a-fA-F0-9]{40})$/', (string) $hash);
+    }
+
+    /**
      * Check for a float number validity.
      *
      * @param float $float Float number to validate

@@ -67,16 +67,15 @@ class PasswordControllerCore extends FrontController
             } elseif ((strtotime($customer->last_passwd_gen . '+' . ($minTime = (int) Configuration::get('PS_PASSWD_TIME_FRONT')) . ' minutes') - time()) > 0) {
                 $this->errors[] = $this->trans('You can regenerate your password only every %d minute(s)', [(int) $minTime], 'Shop.Notifications.Error');
             } else {
-                if (!$customer->hasRecentResetPasswordToken()) {
-                    $customer->stampResetPasswordToken();
-                    $customer->update();
-                }
+                // Only the hash of the token is stored: a pending token cannot be sent again, a new one replaces it
+                $resetToken = $customer->stampResetPasswordToken();
+                $customer->update();
 
                 $mailParams = [
                     '{email}' => $customer->email,
                     '{lastname}' => $customer->lastname,
                     '{firstname}' => $customer->firstname,
-                    '{url}' => $this->context->link->getPageLink('password', null, null, 'token=' . $customer->secure_key . '&id_customer=' . (int) $customer->id . '&reset_token=' . $customer->reset_password_token),
+                    '{url}' => $this->context->link->getPageLink('password', null, null, 'token=' . $customer->secure_key . '&id_customer=' . (int) $customer->id . '&reset_token=' . $resetToken),
                 ];
 
                 if (
@@ -118,7 +117,7 @@ class PasswordControllerCore extends FrontController
                 $this->errors[] = $this->trans('Customer account not found', [], 'Shop.Notifications.Error');
             } elseif (!$customer->active) {
                 $this->errors[] = $this->trans('You cannot regenerate the password for this account.', [], 'Shop.Notifications.Error');
-            } elseif (!($validResetToken = $customer->getValidResetPasswordToken()) || !hash_equals($validResetToken, (string) $reset_token)) {
+            } elseif (!$customer->isValidResetPasswordToken((string) $reset_token)) {
                 $this->errors[] = $this->trans('The password change request expired. You should ask for a new one.', [], 'Shop.Notifications.Error');
             }
 

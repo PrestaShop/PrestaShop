@@ -16,15 +16,17 @@ Feature: Send the welcome email to a customer
     Then customer "customer1" should have a valid reset password token
     And customer "customer1" should receive the password setup email with their reset password token
 
-  Scenario: Send the password setup link again while the reset password token is still valid
+  Scenario: Send the password setup link again replaces a reset password token that is still valid
     When I create customer "customer2" with following details:
       | firstName | second                   |
       | lastName  | customer                 |
       | email     | customer2@prestashop.com |
       | password  | PrestaShopForever1_!     |
     And customer "customer2" has the valid reset password token "0123456789abcdef0123456789abcdef01234567"
+    Then the reset password token "0123456789abcdef0123456789abcdef01234567" of customer "customer2" should be valid
     When I send the password setup link to customer "customer2"
-    Then customer "customer2" should have the valid reset password token "0123456789abcdef0123456789abcdef01234567"
+    Then customer "customer2" should have a valid reset password token
+    And the reset password token "0123456789abcdef0123456789abcdef01234567" of customer "customer2" should be invalid
     And customer "customer2" should receive the password setup email with their reset password token
 
   Scenario: Fail to send the password setup link to a customer that does not exist
@@ -63,3 +65,13 @@ Feature: Send the welcome email to a customer
     When I send the password setup link to customer "inactive"
     Then I should get an error that the password setup link cannot be sent to an inactive customer
     And customer "inactive" should not have a reset password token
+
+  Scenario: Transform a guest into a customer sends a link to set the password
+    Given I create customer "converted" with following details:
+      | firstName | converted                |
+      | lastName  | customer                 |
+      | email     | converted@prestashop.com |
+      | isGuest   | true                     |
+    When I transform guest "converted" into a customer
+    Then customer "converted" should have a valid reset password token
+    And customer "converted" should receive the guest conversion email with their reset password token
