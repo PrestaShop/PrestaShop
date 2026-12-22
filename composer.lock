@@ -5339,12 +5339,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/pbalcerzak/ps_apiresources.git",
-                "reference": "d48abeac97eb95011583777555f59eaeae0aa21d"
+                "reference": "7855962c73bb5b2f6ef90c5341cc33e2b51b749d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pbalcerzak/ps_apiresources/zipball/d48abeac97eb95011583777555f59eaeae0aa21d",
-                "reference": "d48abeac97eb95011583777555f59eaeae0aa21d",
+                "url": "https://api.github.com/repos/pbalcerzak/ps_apiresources/zipball/7855962c73bb5b2f6ef90c5341cc33e2b51b749d",
+                "reference": "7855962c73bb5b2f6ef90c5341cc33e2b51b749d",
                 "shasum": ""
             },
             "require": {
@@ -5430,7 +5430,7 @@
             "support": {
                 "source": "https://github.com/pbalcerzak/ps_apiresources/tree/sf-migration-customer-group-form"
             },
-            "time": "2026-12-21T16:22:24+00:00"
+            "time": "2026-12-23T08:59:41+00:00"
         },
         {
             "name": "prestashop/ps_banner",
