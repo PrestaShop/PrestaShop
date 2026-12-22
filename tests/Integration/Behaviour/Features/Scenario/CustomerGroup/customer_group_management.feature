@@ -127,3 +127,32 @@ Feature: CustomerGroup Management
     Given customer group CustomerGroup1 exists
     When I delete customer group CustomerGroup1
     Then customer group CustomerGroup1 does not exist
+
+  Scenario: The default customer groups cannot be deleted
+    Given the default customer groups for all shops are referenced as "visitors_group", "guests_group" and "customers_group"
+    When I delete customer group "visitors_group"
+    Then I should get an error that a default customer group cannot be deleted
+    And customer group "visitors_group" exists
+    When I delete customer group "guests_group"
+    Then I should get an error that a default customer group cannot be deleted
+    And customer group "guests_group" exists
+    When I delete customer group "customers_group"
+    Then I should get an error that a default customer group cannot be deleted
+    And customer group "customers_group" exists
+
+  Scenario: The default customer group of another shop cannot be deleted
+    Given the default customer groups for all shops are referenced as "visitors_group", "guests_group" and "customers_group"
+    And I create a customer group "shop2_visitors_group" with the following details:
+      | name[en-US]             | Shop2 visitors |
+      | name[fr-FR]             | Shop2 visitors |
+      | reduction               | 0              |
+      | displayPriceTaxExcluded | true           |
+      | showPrice               | true           |
+      | shopIds                 | shop2          |
+    And the default customer groups for shop "shop2" are "shop2_visitors_group", "guests_group" and "customers_group"
+    When I delete customer group "shop2_visitors_group"
+    Then I should get an error that a default customer group cannot be deleted
+    And customer group "shop2_visitors_group" exists
+    When the default customer groups for shop "shop2" are "visitors_group", "guests_group" and "customers_group"
+    And I delete customer group "shop2_visitors_group"
+    Then customer group "shop2_visitors_group" does not exist

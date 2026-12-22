@@ -7,8 +7,11 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\Customer\Group\Repository;
 
+use Doctrine\DBAL\ArrayParameterType;
+use Doctrine\DBAL\Connection;
 use Group as CustomerGroup;
 use PrestaShop\PrestaShop\Adapter\CoreException;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\CustomerGroupSettings;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotAddGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotUpdateGroupException;
@@ -22,6 +25,12 @@ use PrestaShop\PrestaShop\Core\Repository\AbstractMultiShopObjectModelRepository
  */
 class GroupRepository extends AbstractMultiShopObjectModelRepository
 {
+    public function __construct(
+        private readonly Connection $connection,
+        private readonly string $dbPrefix,
+    ) {
+    }
+
     /**
      * @param GroupId $customerGroupId
      *
@@ -82,6 +91,33 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     public function getAssociatedShopIds(int $customerGroupId): array
     {
         return $this->getObjectModelAssociatedShopIds($customerGroupId, CustomerGroup::class);
+    }
+
+    /**
+     * Deleting a group affects every shop, so every stored value is checked, not only the one of the context.
+     */
+    public function isUsedAsDefaultGroup(int $groupId): bool
+    {
+        return in_array($groupId, $this->getIdsUsedAsDefaultGroup(), true);
+    }
+
+    /**
+     * Every stored value counts, at every level: a shop group value overridden by all its shops is inherited again
+     * as soon as one of them drops its override, or by a shop added to the group later.
+     *
+     * @return int[] the visitors, guests and customers default groups for all shops, every shop group and every shop
+     */
+    public function getIdsUsedAsDefaultGroup(): array
+    {
+        $values = $this->connection->createQueryBuilder()
+            ->select('DISTINCT c.value')
+            ->from($this->dbPrefix . 'configuration', 'c')
+            ->where('c.name IN (:keys)')
+            ->setParameter('keys', [CustomerGroupSettings::VISITORS_GROUP_KEY, CustomerGroupSettings::GUESTS_GROUP_KEY, CustomerGroupSettings::CUSTOMERS_GROUP_KEY], ArrayParameterType::STRING)
+            ->executeQuery()
+            ->fetchFirstColumn();
+
+        return array_values(array_unique(array_map('intval', $values)));
     }
 
     /**
