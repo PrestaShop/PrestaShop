@@ -962,6 +962,28 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @Then the products of order :orderReference should be listed in the following order:
+     *
+     * @param string $orderReference
+     * @param TableNode $table
+     */
+    public function assertOrderProductsOrder(string $orderReference, TableNode $table): void
+    {
+        $orderId = SharedStorage::getStorage()->get($orderReference);
+
+        /** @var OrderForViewing $orderForViewing */
+        $orderForViewing = $this->getQueryBus()->handle(new GetOrderForViewing($orderId));
+
+        Assert::assertSame(
+            array_column($table->getColumnsHash(), 'name'),
+            array_map(
+                static fn (OrderProductForViewing $product) => $product->getName(),
+                $orderForViewing->getProducts()->getProducts()
+            )
+        );
+    }
+
+    /**
      * @Then order :reference should have free shipping
      *
      * @param string $reference
