@@ -59,6 +59,10 @@ class CountryType extends AbstractType
      */
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
+        // Without a placeholder the browser would silently preselect the first zone
+        $data = $builder->getData() ?? [];
+        $hasNoZone = array_key_exists('zone', $data) && null === $data['zone'];
+
         $builder
             ->add('name', TranslatableType::class, [
                 'label' => $this->translator->trans('Country', [], 'Admin.Global'),
@@ -111,7 +115,7 @@ class CountryType extends AbstractType
                         'active_first' => false,
                     ]
                 ),
-                'placeholder' => false,
+                'placeholder' => $hasNoZone ? '--' : false,
             ])
             ->add('need_zip_code', SwitchType::class, [
                 'required' => false,

@@ -8,7 +8,10 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Improve\International;
 
+use Cache;
+use Db;
 use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Component\DomCrawler\Field\ChoiceFormField;
 use Tests\Integration\Core\Form\IdentifiableObject\Handler\FormHandlerChecker;
 use Tests\Integration\PrestaShopBundle\Controller\FormGridControllerTestCase;
 use Tests\Integration\PrestaShopBundle\Controller\TestEntityDTO;
@@ -148,6 +151,42 @@ class CountryControllerTest extends FormGridControllerTestCase
      * @depends testFilters
      *
      * @param int $countryId
+     *
+     * @return int
+     */
+    public function testEditCountryWithoutZone(int $countryId): int
+    {
+        $this->client->disableReboot();
+        $this->resetGridFilters();
+        $editUrl = $this->generateEditUrl(['countryId' => $countryId]);
+
+        $zoneField = $this->getFormFromPage($editUrl, $this->getEditSubmitButtonSelector())['country[zone]'];
+        $this->assertInstanceOf(ChoiceFormField::class, $zoneField);
+        $this->assertNotContains('', $zoneField->availableOptionValues());
+
+        // Deleting a zone leaves its countries without any zone
+        Db::getInstance()->update('country', ['id_zone' => 0], 'id_country = ' . $countryId);
+        Cache::clean('objectmodel_Country_' . $countryId . '_*');
+
+        $this->assertCollectionContainsEntity($this->getEntitiesFromGrid(), $countryId);
+
+        $form = $this->getFormFromPage($editUrl, $this->getEditSubmitButtonSelector());
+        $this->assertSame('', $form['country[zone]']->getValue());
+
+        $this->client->submit($form);
+        $this->assertResponseRedirects();
+        $this->assertSame(0, $this->getCountryZone($countryId));
+
+        $this->editEntityFromPage(['countryId' => $countryId], ['country[zone]' => 2]);
+        $this->assertSame(2, $this->getCountryZone($countryId));
+
+        return $countryId;
+    }
+
+    /**
+     * @depends testEditCountryWithoutZone
+     *
+     * @param int $countryId
      */
     public function testDelete(int $countryId): void
     {
@@ -160,6 +199,14 @@ class CountryControllerTest extends FormGridControllerTestCase
 
         $newCountries = $this->getEntitiesFromGrid();
         $this->assertCount($initialEntityCount - 1, $newCountries);
+    }
+
+    private function getCountryZone(int $countryId): int
+    {
+        return (int) Db::getInstance()->getValue(
+            'SELECT id_zone FROM ' . _DB_PREFIX_ . 'country WHERE id_country = ' . $countryId,
+            false
+        );
     }
 
     /**

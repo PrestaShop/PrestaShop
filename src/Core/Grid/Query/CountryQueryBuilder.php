@@ -90,7 +90,7 @@ class CountryQueryBuilder extends AbstractDoctrineQueryBuilder
                 'cl',
                 'cl.id_country = c.id_country AND cl.id_lang = (:contextLangId)'
             )
-            ->innerJoin(
+            ->leftJoin(
                 'c',
                 $this->dbPrefix . 'zone',
                 'z',
