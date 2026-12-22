@@ -1405,6 +1405,18 @@ parameters:
 			path: src/PrestaShopBundle/Controller/Admin/Improve/ModuleController.php
 
 		-
+			message: '#^Class ImageManager is forbidden, No legacy calls inside the prestashop bundle\. Please create an interface and an adapter if you need to\.$#'
+			identifier: disallowed.class
+			count: 1
+			path: src/PrestaShopBundle/Controller/Admin/Improve/Shipping/CarrierController.php
+
+		-
+			message: '#^Namespace ImageManager is forbidden, No legacy calls inside the prestashop bundle\. Please create an interface and an adapter if you need to\.$#'
+			identifier: disallowed.namespace
+			count: 1
+			path: src/PrestaShopBundle/Controller/Admin/Improve/Shipping/CarrierController.php
+
+		-
 			message: '#^Class AdminController is forbidden, No legacy calls inside the prestashop bundle\. Please create an interface and an adapter if you need to\.$#'
 			identifier: disallowed.class
 			count: 5
@@ -1727,6 +1739,18 @@ parameters:
 			identifier: disallowed.namespace
 			count: 1
 			path: src/PrestaShopBundle/Form/Admin/Configure/ShopParameters/TrafficSeo/Meta/UrlSchemaType.php
+
+		-
+			message: '#^Class ImageManager is forbidden, No legacy calls inside the prestashop bundle\. Please create an interface and an adapter if you need to\.$#'
+			identifier: disallowed.class
+			count: 2
+			path: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/GeneralSettings.php
+
+		-
+			message: '#^Namespace ImageManager is forbidden, No legacy calls inside the prestashop bundle\. Please create an interface and an adapter if you need to\.$#'
+			identifier: disallowed.namespace
+			count: 1
+			path: src/PrestaShopBundle/Form/Admin/Improve/Shipping/Carrier/GeneralSettings.php
 
 		-
 			message: '#^Class Validate is forbidden, No legacy calls inside the prestashop bundle\. Please create an interface and an adapter if you need to\.$#'

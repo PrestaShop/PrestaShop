@@ -44,7 +44,15 @@ class CommandMappingAdapter implements OpenApiSchemaAdapterInterface
             return;
         }
 
-        foreach ($operation->getExtraProperties()['CQRSCommandMapping'] as $apiPath => $cqrsPath) {
+        $mapping = $operation->getExtraProperties()['CQRSCommandMapping'];
+        // A key that other mappings write to is a temporary key: the client never sends it
+        $temporaryProperties = array_filter(array_map(fn (string $cqrsPath) => $this->getRootPropertyName($cqrsPath), array_values($mapping)));
+
+        foreach ($mapping as $apiPath => $cqrsPath) {
+            if ($this->isSubPropertyRenaming($apiPath, $cqrsPath)) {
+                $this->renameSubProperty($definition, $apiPath, $cqrsPath);
+            }
+
             $properties = $definition['properties'];
             $cqrsProperty = $this->getRootPropertyName($cqrsPath);
 
@@ -59,7 +67,7 @@ class CommandMappingAdapter implements OpenApiSchemaAdapterInterface
             }
 
             $apiProperty = $this->getRootPropertyName($apiPath);
-            if (null === $apiProperty) {
+            if (null === $apiProperty || ($apiProperty !== $cqrsProperty && in_array($apiProperty, $temporaryProperties, true))) {
                 continue;
             }
 
@@ -71,6 +79,50 @@ class CommandMappingAdapter implements OpenApiSchemaAdapterInterface
             }
 
             $this->makeApiPropertyWritable($definition, $apiProperty);
+        }
+    }
+
+    /**
+     * A mapping between two keys of the same object property, like [redirectOption][redirectTargetId] to
+     * [redirectOption][redirectTarget], renames the key inside the schema of that property.
+     *
+     * Only one level is handled, it matches the multi parameter setters: they are on the root level of the command,
+     * and their parameters are documented inline by MultiParameterSetterAdapter. Deeper paths, list items (@index)
+     * and sub objects documented by a $ref schema (shared by other operations) are left as they are.
+     */
+    protected function isSubPropertyRenaming(string $apiPath, string $cqrsPath): bool
+    {
+        return $apiPath !== $cqrsPath
+            && preg_match('/^\[([^\[\]]+)\]\[[^\[\]@]+\]$/', $apiPath, $apiMatches)
+            && preg_match('/^\[([^\[\]]+)\]\[[^\[\]@]+\]$/', $cqrsPath, $cqrsMatches)
+            && $apiMatches[1] === $cqrsMatches[1]
+        ;
+    }
+
+    protected function renameSubProperty(ArrayObject $definition, string $apiPath, string $cqrsPath): void
+    {
+        preg_match('/^\[([^\[\]]+)\]\[([^\[\]]+)\]$/', $apiPath, $apiMatches);
+        preg_match('/^\[[^\[\]]+\]\[([^\[\]]+)\]$/', $cqrsPath, $cqrsMatches);
+        [, $propertyName, $apiKey] = $apiMatches;
+        $cqrsKey = $cqrsMatches[1];
+
+        $properties = $definition['properties'];
+        $property = $properties[$propertyName] ?? null;
+        if (!($property instanceof ArrayObject) || !isset($property['properties'][$cqrsKey])) {
+            return;
+        }
+
+        $subProperties = [];
+        foreach ($property['properties'] as $key => $schema) {
+            $subProperties[$key === $cqrsKey ? $apiKey : $key] = $schema;
+        }
+        $property['properties'] = $subProperties;
+
+        if (!empty($property['required'])) {
+            $property['required'] = array_map(
+                fn (string $key) => $key === $cqrsKey ? $apiKey : $key,
+                $property['required']
+            );
         }
     }
 

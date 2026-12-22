@@ -36,6 +36,10 @@ class CSSInlineTransformation extends AbstractTransformation
             return $templateContent;
         }
 
+        if (trim($templateContent) === '') {
+            return $templateContent;
+        }
+
         /**
          * For unknown reason Emogrifier modifies href attribute with variables written
          * like this {shop_url} so we temporarily change them to @shop_url@

@@ -407,30 +407,60 @@ class ImageCore extends ObjectModel
     public static function duplicateProductImages($idProductOld, $idProductNew, $combinationImages)
     {
         $imagesTypes = ImageType::getImagesTypes('products');
+        $productNewShops = array_map('intval', array_column(
+            Db::getInstance()->executeS(
+                'SELECT `id_shop`
+                FROM `' . _DB_PREFIX_ . 'product_shop`
+                WHERE `id_product` = ' . (int) $idProductNew
+            ) ?: [],
+            'id_shop'
+        ));
         $result = Db::getInstance()->executeS('
 		SELECT `id_image`
 		FROM `' . _DB_PREFIX_ . 'image`
 		WHERE `id_product` = ' . (int) $idProductOld);
         foreach ($result as $row) {
             $imageOld = new Image($row['id_image']);
+            $oldImageShops = $imageOld->getAssociatedShops();
+            if (!empty($productNewShops) && !empty($oldImageShops)) {
+                $targetShops = array_values(array_intersect($oldImageShops, $productNewShops));
+                if (empty($targetShops)) {
+                    Image::removeAttributeImageAssociationId($combinationImages, (int) $imageOld->id);
+
+                    continue;
+                }
+            } else {
+                $targetShops = $oldImageShops;
+            }
+
             $imageNew = clone $imageOld;
             unset($imageNew->id);
             $imageNew->id_product = (int) $idProductNew;
+            if (!empty($targetShops)) {
+                $imageNew->id_shop_list = $targetShops;
+            }
 
             // A new id is generated for the cloned image when calling add()
             if ($imageNew->add()) {
                 $newPath = $imageNew->getPathForCreation();
+                $watermarkHash = Configuration::get('WATERMARK_HASH');
                 foreach ($imagesTypes as $imageType) {
-                    if (file_exists(_PS_PRODUCT_IMG_DIR_ . $imageOld->getExistingImgPath() . '-' . $imageType['name'] . '.jpg')) {
-                        $imageNew->createImgFolder();
-                        copy(
-                            _PS_PRODUCT_IMG_DIR_ . $imageOld->getExistingImgPath() . '-' . $imageType['name'] . '.jpg',
-                            $newPath . '-' . $imageType['name'] . '.jpg'
-                        );
-                        if (Configuration::get('WATERMARK_HASH')) {
-                            $oldImagePath = _PS_PRODUCT_IMG_DIR_ . $imageOld->getExistingImgPath() . '-' . $imageType['name'] . '-' . Configuration::get('WATERMARK_HASH') . '.jpg';
-                            if (file_exists($oldImagePath)) {
-                                copy($oldImagePath, $newPath . '-' . $imageType['name'] . '-' . Configuration::get('WATERMARK_HASH') . '.jpg');
+                    foreach (ImageFormatConfiguration::SUPPORTED_FORMATS as $format) {
+                        $srcFile = _PS_PRODUCT_IMG_DIR_ . $imageOld->getExistingImgPath() . '-' . $imageType['name'] . '.' . $format;
+                        if (file_exists($srcFile)) {
+                            $imageNew->createImgFolder();
+                            copy(
+                                $srcFile,
+                                $newPath . '-' . $imageType['name'] . '.' . $format
+                            );
+                            if ($watermarkHash) {
+                                $oldWatermarkPath = _PS_PRODUCT_IMG_DIR_ . $imageOld->getExistingImgPath() . '-' . $imageType['name'] . '-' . $watermarkHash . '.' . $format;
+                                if (file_exists($oldWatermarkPath)) {
+                                    copy(
+                                        $oldWatermarkPath,
+                                        $newPath . '-' . $imageType['name'] . '-' . $watermarkHash . '.' . $format
+                                    );
+                                }
                             }
                         }
                     }
@@ -441,15 +471,38 @@ class ImageCore extends ObjectModel
                 }
 
                 Image::replaceAttributeImageAssociationId($combinationImages, (int) $imageOld->id, (int) $imageNew->id);
-
-                // Duplicate shop associations for images
-                $imageNew->duplicateShops($idProductOld);
             } else {
                 return false;
             }
         }
 
         return Image::duplicateAttributeImageAssociations($combinationImages);
+    }
+
+    /**
+     * Remove stale source image IDs when an image is skipped during duplication.
+     *
+     * @param array $combinationImages
+     * @param int $imageIdToRemove
+     */
+    protected static function removeAttributeImageAssociationId(&$combinationImages, $imageIdToRemove)
+    {
+        if (!isset($combinationImages['new']) || !is_array($combinationImages['new'])) {
+            return;
+        }
+        foreach ($combinationImages['new'] as $idProductAttribute => $imageIds) {
+            foreach ($imageIds as $key => $imageId) {
+                if ((int) $imageId === (int) $imageIdToRemove) {
+                    unset($combinationImages['new'][$idProductAttribute][$key]);
+                }
+            }
+            if (empty($combinationImages['new'][$idProductAttribute])) {
+                unset($combinationImages['new'][$idProductAttribute]);
+            }
+        }
+        if (empty($combinationImages['new'])) {
+            unset($combinationImages['new']);
+        }
     }
 
     /**

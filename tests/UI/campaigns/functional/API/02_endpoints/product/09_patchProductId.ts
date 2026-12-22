@@ -263,7 +263,7 @@ describe('API : PATCH /products/{productId}', async () => {
         propertyName: 'redirectOption',
         propertyValue: {
           redirectType: '301-category',
-          redirectTarget: dataCategories.art.id,
+          redirectTargetId: dataCategories.art.id,
         },
       },
       {
@@ -336,15 +336,8 @@ describe('API : PATCH /products/{productId}', async () => {
           expect(utilsAPI.getResponseHeader(apiResponse, 'Content-Type')).to.contains('application/json');
 
           jsonResponse = await apiResponse.json();
-          if (data.propertyName === 'redirectOption') {
-            expect(jsonResponse).to.have.property('redirectTarget');
-            expect(jsonResponse.redirectTarget).to.deep.equal(data.propertyValue.redirectTarget);
-            expect(jsonResponse).to.have.property('redirectType');
-            expect(jsonResponse.redirectType).to.deep.equal(data.propertyValue.redirectType);
-          } else {
-            expect(jsonResponse).to.have.property(data.propertyName);
-            expect(jsonResponse[data.propertyName]).to.deep.equal(data.propertyValue);
-          }
+          expect(jsonResponse).to.have.property(data.propertyName);
+          expect(jsonResponse[data.propertyName]).to.deep.equal(data.propertyValue);
         });
 
         it('should check the JSON Response keys', async function () {
@@ -389,7 +382,7 @@ describe('API : PATCH /products/{productId}', async () => {
             'priceTaxIncluded',
             'productId',
             'quantity',
-            'redirectType',
+            'redirectOption',
             'reference',
             'shopIds',
             'shortDescriptions',
@@ -414,9 +407,6 @@ describe('API : PATCH /products/{productId}', async () => {
           }
           if (hasAvailableDate) {
             jsonResponseKeys.push('availableDate');
-          }
-          if (jsonResponse.redirectType !== 'default') {
-            jsonResponseKeys.push('redirectTarget');
           }
           expect(jsonResponse).to.have.all.keys(jsonResponseKeys);
         });
@@ -666,7 +656,7 @@ describe('API : PATCH /products/{productId}', async () => {
             const valuePropertyTarget = parseInt(await boProductsCreateTabSEOPage.getValue(page, 'id_type_redirected'), 10);
             expect({
               redirectType: valuePropertyType,
-              redirectTarget: valuePropertyTarget,
+              redirectTargetId: valuePropertyTarget,
             }).to.deep.equal(data.propertyValue);
           } else if (data.propertyName === 'reference') {
             await boProductsCreatePage.goToTab(page, 'details');
