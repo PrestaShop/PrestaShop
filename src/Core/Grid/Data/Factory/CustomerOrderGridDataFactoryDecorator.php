@@ -75,9 +75,10 @@ final class CustomerOrderGridDataFactoryDecorator implements GridDataFactoryInte
         $modifiedRecords = [];
         foreach ($records as $r) {
             if (!empty($r['total_paid_tax_incl'])) {
+                // The order total is stored in the order's own currency, so display it with that currency.
                 $r['total_paid_tax_incl'] = $this->locale->formatPrice(
                     $r['total_paid_tax_incl'],
-                    $this->contextCurrencyIsoCode
+                    !empty($r['currency_iso_code']) ? (string) $r['currency_iso_code'] : $this->contextCurrencyIsoCode
                 );
             }
 

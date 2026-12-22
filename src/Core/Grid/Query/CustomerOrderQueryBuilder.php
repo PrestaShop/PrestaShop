@@ -66,7 +66,15 @@ final class CustomerOrderQueryBuilder extends AbstractDoctrineQueryBuilder
                 o.`total_paid_tax_incl`,
                 "TODO" AS products,
                 o.valid AS valid,
-                osl.name AS status'
+                osl.name AS status,
+                cur.`iso_code` AS currency_iso_code'
+        );
+
+        $qb->leftJoin(
+            'o',
+            $this->dbPrefix . 'currency',
+            'cur',
+            'o.`id_currency` = cur.`id_currency`'
         );
 
         $qb->addSelect('
