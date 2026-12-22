@@ -198,7 +198,7 @@ describe('API : GET /products/{productId}', async () => {
         'priceTaxIncluded',
         'productId',
         'quantity',
-        'redirectType',
+        'redirectOption',
         'reference',
         'shopIds',
         'shortDescriptions',

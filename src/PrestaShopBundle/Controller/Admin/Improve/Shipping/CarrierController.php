@@ -8,7 +8,10 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Controller\Admin\Improve\Shipping;
 
+use Exception;
+use ImageManager;
 use PrestaShop\PrestaShop\Adapter\Carrier\CarrierModuleAdviceAlertChecker;
+use PrestaShop\PrestaShop\Core\Configuration\UploadSizeConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Command\BulkDeleteCarrierCommand;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Command\BulkToggleCarrierStatusCommand;
@@ -31,6 +34,8 @@ use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\GridDefinitionFactoryInte
 use PrestaShop\PrestaShop\Core\Grid\GridFactoryInterface;
 use PrestaShop\PrestaShop\Core\Grid\Position\Exception\PositionUpdateException;
 use PrestaShop\PrestaShop\Core\Grid\Position\PositionDefinition;
+use PrestaShop\PrestaShop\Core\Image\Uploader\Exception\MemoryLimitException;
+use PrestaShop\PrestaShop\Core\Image\Uploader\Exception\UploadedImageConstraintException;
 use PrestaShop\PrestaShop\Core\Search\Filters\CarrierFilters;
 use PrestaShopBundle\Controller\Admin\PrestaShopAdminController;
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
@@ -45,6 +50,10 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class CarrierController extends PrestaShopAdminController
 {
+    public function __construct(private readonly UploadSizeConfigurationInterface $uploadSizeConfiguration)
+    {
+    }
+
     /**
      * Show carriers listing page
      *
@@ -121,7 +130,7 @@ class CarrierController extends PrestaShopAdminController
 
                 return $this->redirectToRoute('admin_carriers_edit', ['carrierId' => $result->getIdentifiableObjectId()]);
             }
-        } catch (CarrierException $e) {
+        } catch (Exception $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
         }
 
@@ -151,7 +160,7 @@ class CarrierController extends PrestaShopAdminController
 
                 return $this->redirectToRoute('admin_carriers_edit', ['carrierId' => $result->getIdentifiableObjectId()]);
             }
-        } catch (CarrierException $e) {
+        } catch (Exception $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
         }
 
@@ -381,6 +390,25 @@ class CarrierController extends PrestaShopAdminController
                 CannotDeleteCarrierException::BULK_DELETE => $this->trans(
                     'An error occurred while deleting this selection.',
                     [],
+                    'Admin.Notifications.Error'
+                ),
+            ],
+
+            // Explain why the carrier logo could not be processed.
+            MemoryLimitException::class => $this->trans(
+                'Due to memory limit restrictions, this image cannot be loaded. Please increase your memory_limit value via your server\'s configuration settings.',
+                [],
+                'Admin.Notifications.Error'
+            ),
+            UploadedImageConstraintException::class => [
+                UploadedImageConstraintException::EXCEEDED_SIZE => $this->trans(
+                    'Max file size allowed is "%s" bytes.',
+                    [$this->uploadSizeConfiguration->getMaxUploadSizeInBytes()],
+                    'Admin.Notifications.Error'
+                ),
+                UploadedImageConstraintException::UNRECOGNIZED_FORMAT => $this->trans(
+                    'Image format not recognized, allowed formats are: %s',
+                    [implode(', ', ImageManager::EXTENSIONS_SUPPORTED)],
                     'Admin.Notifications.Error'
                 ),
             ],

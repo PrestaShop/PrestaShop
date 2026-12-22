@@ -570,13 +570,6 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
                         'type' => 'number',
                         'example' => 42.99,
                     ]),
-                    // This field is nullable
-                    'redirectTarget' => new ArrayObject([
-                        'type' => [
-                            'integer',
-                            'null',
-                        ],
-                    ]),
                     // Carrier reference IDs are documented via an ApiProperty attribute
                     'carrierReferenceIds' => new ArrayObject([
                         'type' => 'array',
@@ -621,10 +614,6 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
                             'en-US' => 'value',
                             'fr-FR' => 'valeur',
                         ],
-                    ]),
-                    'redirectType' => new ArrayObject([
-                        'type' => 'string',
-                        'enum' => ['default', '404', '410', '301-category', '302-category', '301-product', '302-product', '200-displayed', '404-displayed', '410-displayed'],
                     ]),
                     'packStockType' => new ArrayObject([
                         'type' => 'integer',
@@ -722,6 +711,11 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
                             'expirationDate' => ['type' => 'string', 'format' => 'date-time', 'nullable' => true],
                             'productId' => ['type' => 'integer'],
                         ],
+                    ]),
+                    // A DTO sub object is referenced, the description of the property is kept next to the reference
+                    'redirectOption' => new ArrayObject([
+                        'description' => 'Redirection when the product is not displayed: redirectType and redirectTargetId are set together, redirectTargetId 0 when there is no target.',
+                        '$ref' => '#/components/schemas/ProductRedirectOption',
                     ]),
                 ],
             ]),
@@ -913,11 +907,13 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
                             'redirectType' => new ArrayObject([
                                 'type' => 'string',
                             ]),
-                            'redirectTarget' => new ArrayObject([
+                            // Renamed by the mapping of the API, the parameter of the command is redirectTarget
+                            'redirectTargetId' => new ArrayObject([
                                 'type' => 'integer',
                             ]),
                         ],
-                        'required' => ['redirectType', 'redirectTarget'],
+                        'required' => ['redirectType', 'redirectTargetId'],
+                        'description' => 'Redirection when the product is not displayed: redirectType and redirectTargetId are set together, redirectTargetId 0 when there is no target.',
                     ]),
                     'packStockType' => new ArrayObject([
                         'type' => 'integer',
@@ -1022,7 +1018,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
                             'type' => 'integer',
                         ],
                     ]),
-                    'zones' => new ArrayObject([
+                    'zoneIds' => new ArrayObject([
                         'type' => 'array',
                         'items' => [
                             'type' => 'integer',
@@ -1052,7 +1048,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
                     'trackingUrl',
                     'enabled',
                     'associatedGroupIds',
-                    'zones',
+                    'zoneIds',
                 ],
             ]),
         ];

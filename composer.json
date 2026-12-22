@@ -255,6 +255,12 @@
             "phpunit/phpunit": true,
             "symfony/phpunit-bridge": true
         },
+        "audit": {
+            "ignore": {
+                "GHSA-g3gx-p6xp-9gxq": "The ECDSA signers are not used, league/oauth2-server signs with RSA. 5.6.2 requires PHP 8.2: update planned for v10.",
+                "GHSA-w76r-cf73-c2vx": "Remote resources passed to TCPDF come from the shop configuration only. 7.x requires PHP 8.2: update planned for v10."
+            }
+        },
         "platform": {
             "php": "8.1.0"
         },

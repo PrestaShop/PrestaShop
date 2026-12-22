@@ -28,8 +28,10 @@ admin_common_pagination:
     total: \d+
     view: full|quicknav
 
+# The documentation URL is passed in the "url" query parameter: in the path, its encoded slashes would fail the route
+# requirements, Symfony checks them as slashes since 6.4.53.
 admin_common_sidebar:
-  path: /sidebar/{url}/{title}/{footer}
+  path: /sidebar/{title}/{footer}
   methods: [ GET ]
   defaults:
     _controller: 'PrestaShopBundle\Controller\Admin\CommonController::renderSidebarAction'
