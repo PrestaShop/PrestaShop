@@ -820,7 +820,12 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
                             if (Db::getInstance()->getValue('SELECT COUNT(*) FROM ' . pSQL(_DB_PREFIX_ . $this->def['table']) . '_lang WHERE ' . $where)) {
                                 $result &= Db::getInstance()->update($this->def['table'] . '_lang', $field, $where);
                             } else {
-                                $result &= Db::getInstance()->insert($this->def['table'] . '_lang', $field);
+                                // The shop has no text yet: all the fields are inserted, not only the ones to update
+                                $update_fields = $this->update_fields;
+                                $this->update_fields = null;
+                                $all_fields = $this->formatFields(self::FORMAT_LANG, (int) $field['id_lang']);
+                                $this->update_fields = $update_fields;
+                                $result &= Db::getInstance()->insert($this->def['table'] . '_lang', $field + $all_fields);
                             }
                         }
                     } else {

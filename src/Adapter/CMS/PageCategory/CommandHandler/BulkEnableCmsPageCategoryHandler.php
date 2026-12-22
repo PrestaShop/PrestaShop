@@ -37,6 +37,7 @@ final class BulkEnableCmsPageCategoryHandler implements BulkEnableCmsPageCategor
                 }
 
                 $entity->active = true;
+                $entity->setFieldsToUpdate(['active' => true]);
 
                 if (false === $entity->update()) {
                     throw new CannotEnableCmsPageCategoryException(sprintf('Unable to enable cms category object with id "%s"', $cmsPageCategoryId->getValue()));

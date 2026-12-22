@@ -64,26 +64,34 @@ final class EditMetaHandler implements EditMetaHandlerInterface
                 throw new MetaNotFoundException(sprintf('Meta with id "%s" was not found for edit', $command->getMetaId()->getValue()));
             }
 
+            // Only the fields of the command are written: the other texts would replace those of each shop of the context
+            $fieldsToUpdate = [];
+
             if (null !== $command->getPageName()) {
                 $this->assertIsValidPageName($entity->page, $command);
                 $entity->page = $command->getPageName()->getValue();
+                $fieldsToUpdate['page'] = true;
             }
 
             if (null !== $command->getLocalisedRewriteUrls()) {
                 $entity->url_rewrite = $command->getLocalisedRewriteUrls();
+                $fieldsToUpdate['url_rewrite'] = array_fill_keys(array_keys($command->getLocalisedRewriteUrls()), true);
             }
 
             if (null !== $command->getLocalisedPageTitles()) {
                 $entity->title = $command->getLocalisedPageTitles();
+                $fieldsToUpdate['title'] = array_fill_keys(array_keys($command->getLocalisedPageTitles()), true);
             }
 
             if (null !== $command->getLocalisedMetaDescriptions()) {
                 $entity->description = $command->getLocalisedMetaDescriptions();
+                $fieldsToUpdate['description'] = array_fill_keys(array_keys($command->getLocalisedMetaDescriptions()), true);
             }
 
             $this->assertUrlRewriteHasDefaultLanguage($entity);
             $this->assertIsUrlRewriteValid($entity);
 
+            $entity->setFieldsToUpdate($fieldsToUpdate);
             if (false === $entity->update()) {
                 throw new CannotEditMetaException(sprintf('Error occurred when updating Meta with id "%s"', $command->getMetaId()->getValue()));
             }

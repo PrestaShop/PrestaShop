@@ -36,15 +36,19 @@ final class EditCmsPageCategoryHandler extends AbstractCmsPageCategoryHandler im
                 throw new CmsPageCategoryNotFoundException(sprintf('Unable to find cms page category with id "%s"', $cmsPageCategory->id));
             }
 
+            // This field is computed by CMSCategory::update()
+            $fieldsToUpdate = ['level_depth' => true];
+
             if (null !== $command->getLocalisedName()) {
                 if (!$this->assertHasDefaultLanguage($command->getLocalisedName())) {
                     throw new CmsPageCategoryConstraintException('Missing name in default language', CmsPageCategoryConstraintException::MISSING_DEFAULT_LANGUAGE_FOR_NAME);
                 }
-                $cmsPageCategory->name = $command->getLocalisedName();
+                $this->fillLocalizedField($cmsPageCategory, 'name', $command->getLocalisedName(), $fieldsToUpdate);
             }
 
             if (null !== $command->isDisplayed()) {
                 $cmsPageCategory->active = $command->isDisplayed();
+                $fieldsToUpdate['active'] = true;
             }
 
             if (null !== $command->getParentId()) {
@@ -54,19 +58,20 @@ final class EditCmsPageCategoryHandler extends AbstractCmsPageCategoryHandler im
                     $command->getParentId()->getValue()
                 );
                 $cmsPageCategory->id_parent = $command->getParentId()->getValue();
+                $fieldsToUpdate['id_parent'] = true;
             }
 
             if (null !== $command->getLocalisedDescription()) {
                 $this->assertDescriptionContainsCleanHtml($command->getLocalisedDescription());
-                $cmsPageCategory->description = $command->getLocalisedDescription();
+                $this->fillLocalizedField($cmsPageCategory, 'description', $command->getLocalisedDescription(), $fieldsToUpdate);
             }
 
             if (null !== $command->getLocalisedMetaTitle()) {
-                $cmsPageCategory->meta_title = $command->getLocalisedMetaTitle();
+                $this->fillLocalizedField($cmsPageCategory, 'meta_title', $command->getLocalisedMetaTitle(), $fieldsToUpdate);
             }
 
             if (null !== $command->getLocalisedMetaDescription()) {
-                $cmsPageCategory->meta_description = $command->getLocalisedMetaDescription();
+                $this->fillLocalizedField($cmsPageCategory, 'meta_description', $command->getLocalisedMetaDescription(), $fieldsToUpdate);
             }
 
             if (null !== $command->getLocalisedFriendlyUrl()) {
@@ -75,9 +80,10 @@ final class EditCmsPageCategoryHandler extends AbstractCmsPageCategoryHandler im
                 }
                 $this->assertIsValidLinkRewrite($command->getLocalisedFriendlyUrl());
 
-                $cmsPageCategory->link_rewrite = $command->getLocalisedFriendlyUrl();
+                $this->fillLocalizedField($cmsPageCategory, 'link_rewrite', $command->getLocalisedFriendlyUrl(), $fieldsToUpdate);
             }
 
+            $cmsPageCategory->setFieldsToUpdate($fieldsToUpdate);
             if (false === $cmsPageCategory->update()) {
                 throw new CannotUpdateCmsPageCategoryException('Failed to update cms page category');
             }
