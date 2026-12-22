@@ -246,7 +246,7 @@ describe('API : PATCH /products/{productId}/shops', async () => {
           'priceTaxIncluded',
           'productId',
           'quantity',
-          'redirectType',
+          'redirectOption',
           'reference',
           'shopIds',
           'shortDescriptions',

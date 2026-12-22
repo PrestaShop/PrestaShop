@@ -313,24 +313,25 @@ class CommonController extends PrestaShopAdminController
     }
 
     /**
-     * Render a right sidebar with content from an URL.
+     * Render a right sidebar with content from an URL, given in the "url" query parameter.
      *
-     * @param string $url
+     * @param Request $request
+     * @param Tools $tools
      * @param string $title
      * @param string $footer
      *
      * @return Response
      */
     public function renderSidebarAction(
+        Request $request,
         Tools $tools,
-        string $url,
         string $title = '',
         string $footer = '',
     ): Response {
         return $this->render('@PrestaShop/Admin/Common/_partials/_sidebar.html.twig', [
             'footer' => $tools->purifyHTML($footer),
             'title' => $title,
-            'url' => urldecode($url),
+            'url' => urldecode($request->query->getString('url')),
         ]);
     }
 
