@@ -44,7 +44,11 @@ class CommandMappingAdapter implements OpenApiSchemaAdapterInterface
             return;
         }
 
-        foreach ($operation->getExtraProperties()['CQRSCommandMapping'] as $apiPath => $cqrsPath) {
+        $mapping = $operation->getExtraProperties()['CQRSCommandMapping'];
+        // A key that other mappings write to is a temporary key: the client never sends it
+        $temporaryProperties = array_filter(array_map(fn (string $cqrsPath) => $this->getRootPropertyName($cqrsPath), array_values($mapping)));
+
+        foreach ($mapping as $apiPath => $cqrsPath) {
             if ($this->isSubPropertyRenaming($apiPath, $cqrsPath)) {
                 $this->renameSubProperty($definition, $apiPath, $cqrsPath);
             }
@@ -63,7 +67,7 @@ class CommandMappingAdapter implements OpenApiSchemaAdapterInterface
             }
 
             $apiProperty = $this->getRootPropertyName($apiPath);
-            if (null === $apiProperty) {
+            if (null === $apiProperty || ($apiProperty !== $cqrsProperty && in_array($apiProperty, $temporaryProperties, true))) {
                 continue;
             }
 

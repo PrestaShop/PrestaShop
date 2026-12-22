@@ -33,6 +33,19 @@ class CommandMappingAdapterTest extends TestCase
         ]), $definition['properties']['redirectOption']);
     }
 
+    public function testTemporaryKeyIsNotDocumented(): void
+    {
+        $definition = $this->adapt([
+            '[redirectOption][redirectTargetId]' => '[redirectOption][redirectTarget]',
+            '[redirectOption][redirectType]' => '[coreRedirectOption][redirectType]',
+            '[redirectOption][redirectTarget]' => '[coreRedirectOption][redirectTarget]',
+            '[coreRedirectOption]' => '[redirectOption]',
+        ]);
+
+        $this->assertSame(['redirectOption', 'localizedNames'], array_keys((array) $definition['properties']));
+        $this->assertSame(['redirectType', 'redirectTargetId'], array_keys($definition['properties']['redirectOption']['properties']));
+    }
+
     public function testRootRenaming(): void
     {
         $definition = $this->adapt([
