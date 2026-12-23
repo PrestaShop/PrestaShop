@@ -383,7 +383,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
             'customer_group[price_display_method]' => '1',
             'customer_group[show_prices]' => '0',
         ]);
-        $this->assertResponseRedirects($this->router->generate('admin_customer_groups_index'));
+        $this->assertResponseRedirects($this->generateEditUrl(['groupId' => $groupId]));
         $this->assertCount(1, $this->client->followRedirect()->filter('.alert-success .alert-text'));
 
         $this->assertFormValuesFromPage(['groupId' => $groupId], [
@@ -443,7 +443,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         ];
         $formValues['customer_group']['authorized_modules'] = [(string) $bankwireId];
         $this->client->request('POST', $editUrl, $formValues);
-        $this->assertResponseRedirects($this->router->generate('admin_customer_groups_index'));
+        $this->assertResponseRedirects($editUrl);
 
         $crawler = $this->client->request('GET', $editUrl);
         $rows = $crawler->filter('.js-category-reduction-row');

@@ -143,7 +143,7 @@ class CustomerGroupsController extends PrestaShopAdminController
             if (null !== $handlerResult->getIdentifiableObjectId()) {
                 $this->addFlash('success', $this->trans('Successful creation', [], 'Admin.Notifications.Success'));
 
-                return $this->redirectToRoute('admin_customer_groups_index');
+                return $this->redirectToRoute('admin_customer_groups_edit', ['groupId' => $handlerResult->getIdentifiableObjectId()]);
             }
         } catch (GroupException|ShopException $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
@@ -198,7 +198,7 @@ class CustomerGroupsController extends PrestaShopAdminController
             if ($handlerResult->isSubmitted() && $handlerResult->isValid()) {
                 $this->addFlash('success', $this->trans('Successful update', [], 'Admin.Notifications.Success'));
 
-                return $this->redirectToRoute('admin_customer_groups_index');
+                return $this->redirectToRoute('admin_customer_groups_edit', ['groupId' => $groupId]);
             }
         } catch (GroupException|CategoryException|ModuleNotFoundException|ShopException $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
