@@ -394,6 +394,18 @@ class CQRSApiSerializerTest extends KernelTestCase
             ],
         ];
 
+        $customerGroupQuery = new GetCustomerGroupForEditing(51, null);
+        yield 'nullable parameter without default value given as null' => [
+            [
+                'groupId' => 51,
+                'shopId' => null,
+            ],
+            $customerGroupQuery,
+            [
+                '[groupId]' => '[customerGroupId]',
+            ],
+        ];
+
         yield 'single shop constraint' => [
             [
                 'shopId' => 42,

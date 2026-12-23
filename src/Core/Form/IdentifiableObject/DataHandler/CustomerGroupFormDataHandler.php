@@ -60,7 +60,7 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
                 array_values($data['category_reductions'])
             ));
         }
-        if (isset($data['authorized_modules']) && $this->isModulesShopKept($data)) {
+        if (isset($data['authorized_modules']) && $this->isShopFromContextStillAssociated($data)) {
             $command->setAuthorizedModuleIds($this->shopContext->getId(), array_map('intval', $data['authorized_modules']));
         }
 
@@ -70,7 +70,7 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
     /**
      * The modules are edited for the shop of the context, which can be removed from the group in the same save.
      */
-    private function isModulesShopKept(array $data): bool
+    private function isShopFromContextStillAssociated(array $data): bool
     {
         if (!$this->shopContext->getShopConstraint()->isSingleShopContext()) {
             return false;
