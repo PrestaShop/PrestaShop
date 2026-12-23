@@ -185,7 +185,7 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
             if (!$this->product->isAssociatedToShop() || !$this->product->active) {
                 $this->adminNotifications['inactive_product'] = [
                     'type' => 'warning',
-                    'message' => $this->trans('This product is not visible to your customers.', [], 'Shop.Notifications.Warning'),
+                    'message' => $this->trans('This product is not visible to your customers. You can see it because you are in preview mode.', [], 'Shop.Notifications.Warning'),
                 ];
             }
 
@@ -1757,7 +1757,10 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
         if ($this->product->customizable) {
             $page['body_classes']['product-customizable'] = true;
         }
+
+        // Add our own notifications that can emerge about product previews
         $page['admin_notifications'] = array_merge($page['admin_notifications'], $this->adminNotifications);
+
         $page['meta']['title'] = $this->getProductPageTitle($page['meta']);
 
         return $page;
