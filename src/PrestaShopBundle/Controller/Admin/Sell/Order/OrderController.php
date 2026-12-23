@@ -258,14 +258,17 @@ class OrderController extends PrestaShopAdminController
             return $this->redirectToRoute('admin_orders_index');
         }
 
-        $summaryForm = $this->createForm(CartSummaryType::class);
+        // Preselect the shop's processing status for new back-office orders.
+        $configuration = $this->getConfiguration();
+        $summaryForm = $this->createForm(CartSummaryType::class, [
+            'order_state' => (int) $configuration->get('PS_OS_PREPARATION'),
+        ]);
+
         $languages = $languageChoiceProvider->getChoices(
             [
                 'shop_id' => $this->getShopContext()->getShopConstraint()->getShopId()?->getValue(),
             ]
         );
-
-        $configuration = $this->getConfiguration();
 
         return $this->render('@PrestaShop/Admin/Sell/Order/Order/create.html.twig', [
             'currencies' => $currencyChoiceProvider->getChoices(),
