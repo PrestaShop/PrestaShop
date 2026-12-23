@@ -189,6 +189,9 @@ function appendConditionToGroup(html)
 }
 
 $(function() {
+	$('#condition_group_list').on('click', '.js-delete-specific-price-rule-condition', function() {
+		return delete_condition($(this).closest('tr').attr('id'));
+	});
 	$('#leave_bprice_on').on('click', function() {
 		if (this.checked)
 			$('#price').attr('disabled', 'disabled');
@@ -217,7 +220,7 @@ $(function() {
 		if (!id_condition)
 			return false;
 
-		var html = '<tr id="'+id_condition+'"><td>{l s='Category'}</td><td>'+$('#id_category option:selected').html()+'</td><td><a href="#" onclick="delete_condition(\''+id_condition+'\');" class="btn btn-default"><i class="icon-remove"></i> {l s='Delete' d='Admin.Actions'}</a></td></tr>';
+		var html = '<tr id="'+id_condition+'"><td>{l s='Category'}</td><td>'+$('#id_category option:selected').html()+'</td><td><a href="#" class="btn btn-default js-delete-specific-price-rule-condition"><i class="icon-remove"></i> {l s='Delete' d='Admin.Actions'}</a></td></tr>';
 		appendConditionToGroup(html);
 
 		return false;
@@ -228,7 +231,7 @@ $(function() {
 		if (!id_condition)
 			return false;
 
-		var html = '<tr id="'+id_condition+'"><td>{l s='Brand'}</td><td>'+$('#id_manufacturer option:selected').html()+'</td><td><a href="#" onclick="delete_condition(\''+id_condition+'\');" class="btn btn-default"><i class="icon-remove"></i> {l s='Delete' d='Admin.Actions'}</a></td></tr>';
+		var html = '<tr id="'+id_condition+'"><td>{l s='Brand'}</td><td>'+$('#id_manufacturer option:selected').html()+'</td><td><a href="#" class="btn btn-default js-delete-specific-price-rule-condition"><i class="icon-remove"></i> {l s='Delete' d='Admin.Actions'}</a></td></tr>';
 		appendConditionToGroup(html);
 
 		return false;
@@ -239,7 +242,7 @@ $(function() {
 		if (!id_condition)
 			return false;
 
-		var html = '<tr id="'+id_condition+'"><td>{l s='Supplier'}</td><td>'+$('#id_supplier option:selected').html()+'</td><td><a href="#" onclick="delete_condition(\''+id_condition+'\');" class="btn btn-default"><i class="icon-remove"></i> {l s='Delete' d='Admin.Actions'}</a></td></tr>';
+		var html = '<tr id="'+id_condition+'"><td>{l s='Supplier'}</td><td>'+$('#id_supplier option:selected').html()+'</td><td><a href="#" class="btn btn-default js-delete-specific-price-rule-condition"><i class="icon-remove"></i> {l s='Delete' d='Admin.Actions'}</a></td></tr>';
 		appendConditionToGroup(html);
 
 		return false;
@@ -250,7 +253,7 @@ $(function() {
 		if (!id_condition)
 			return false;
 
-		var html = '<tr id="'+id_condition+'"><td>{l s='Attribute' d='Admin.Global'}</td><td>'+$('#id_attribute_group option:selected').html()+': '+$('#id_attribute_'+$('#id_attribute_group option:selected').val()+' option:selected').html()+'</td><td><a href="#" onclick="delete_condition(\''+id_condition+'\');" class="btn btn-default"><i class="icon-remove"></i> {l s='Delete' d='Admin.Actions'}</a></td></tr>';
+		var html = '<tr id="'+id_condition+'"><td>{l s='Attribute' d='Admin.Global'}</td><td>'+$('#id_attribute_group option:selected').html()+': '+$('#id_attribute_'+$('#id_attribute_group option:selected').val()+' option:selected').html()+'</td><td><a href="#" class="btn btn-default js-delete-specific-price-rule-condition"><i class="icon-remove"></i> {l s='Delete' d='Admin.Actions'}</a></td></tr>';
 		appendConditionToGroup(html);
 
 		return false;
@@ -261,7 +264,7 @@ $(function() {
 		if (!id_condition)
 			return false;
 
-		var html = '<tr id="'+id_condition+'"><td>{l s='Feature' d='Admin.Global'}</td><td>'+$('#id_feature option:selected').html()+': '+$('#id_feature_'+$('#id_feature option:selected').val()+' option:selected').html()+'</td><td><a href="#" onclick="delete_condition(\''+id_condition+'\');" class="btn btn-default"><i class="icon-remove"></i> {l s='Delete' d='Admin.Actions'}</a></td></tr>';
+		var html = '<tr id="'+id_condition+'"><td>{l s='Feature' d='Admin.Global'}</td><td>'+$('#id_feature option:selected').html()+': '+$('#id_feature_'+$('#id_feature option:selected').val()+' option:selected').html()+'</td><td><a href="#" class="btn btn-default js-delete-specific-price-rule-condition"><i class="icon-remove"></i> {l s='Delete' d='Admin.Actions'}</a></td></tr>';
 		appendConditionToGroup(html);
 
 		return false;
