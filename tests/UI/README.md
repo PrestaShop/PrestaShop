@@ -128,9 +128,6 @@ latest commits of your branch, so you can push a fix and run the failed campaign
 when your branch changed since the launch: the campaigns then tested several commits, launch a new run to validate your
 pull request.
 
-The `8.2.x` branch does not have this workflow yet, its pull requests are still tested with
-[ga.tests.ui.pr](https://github.com/PrestaShop/ga.tests.ui.pr/).
-
 ## Available command line parameters
 
 ### PrestaShop parameters
