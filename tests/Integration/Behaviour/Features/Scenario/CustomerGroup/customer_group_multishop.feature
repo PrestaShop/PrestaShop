@@ -114,6 +114,30 @@ Feature: Customer group in multistore
       | authorizedModulesShop | shop1    |
       | authorizedModules     | bankwire |
 
+  Scenario: A shop removed from the group loses its authorized modules
+    When I create a customer group "RemovedShopGroup" with the following details:
+      | name[en-US]             | Removed shop group |
+      | reduction               | 0                  |
+      | displayPriceTaxExcluded | false              |
+      | showPrice               | true               |
+      | shopIds                 | shop1,shop2        |
+    And I update customer group "RemovedShopGroup" with the following details:
+      | authorizedModulesShop | shop1    |
+      | authorizedModules     | bankwire |
+    And I update customer group "RemovedShopGroup" with the following details:
+      | shopIds | shop1 |
+    Then customer group "RemovedShopGroup" should have the following values:
+      | shopIds               | shop1    |
+      | authorizedModulesShop | shop1    |
+      | authorizedModules     | bankwire |
+    And customer group "RemovedShopGroup" should have no authorized modules for shop "shop2"
+    # A shop added back gets every installed module again
+    When I update customer group "RemovedShopGroup" with the following details:
+      | shopIds | shop1,shop2 |
+    Then customer group "RemovedShopGroup" should have the following values:
+      | authorizedModulesShop | shop2                 |
+      | authorizedModules     | all installed modules |
+
   Scenario: A shop given twice is associated once
     When I create a customer group "RepeatedShopGroup" with the following details:
       | name[en-US]             | Repeated shop group |

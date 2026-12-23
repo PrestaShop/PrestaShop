@@ -61,12 +61,14 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
         $previousShopIds = $this->customerGroupRepository->getAssociatedShopIds((int) $customerGroup->id);
         if (null !== $command->getShopIds()) {
             $shopIds = array_values(array_unique(array_map(fn (ShopId $shopId) => $shopId->getValue(), $command->getShopIds())));
-            $this->customerGroupValidator->assertEmployeeCanAccessShops(array_diff($shopIds, $previousShopIds));
+            $this->customerGroupValidator->assertEmployeeCanAccessShops($shopIds);
             $customerGroup->id_shop_list = array_values(array_unique(array_merge($shopIds, $this->getShopIdsHiddenFromEmployee($previousShopIds))));
         } else {
             // We force the id_shop_list with the currently associated values or the associations will be messed with whatever is in the legacy context
             $customerGroup->id_shop_list = $previousShopIds;
         }
+        $addedShopIds = array_diff($customerGroup->id_shop_list, $previousShopIds);
+        $removedShopIds = array_diff($previousShopIds, $customerGroup->id_shop_list);
 
         $this->customerGroupValidator->validate($customerGroup);
         if (null !== $command->getCategoryReductions()) {
@@ -83,10 +85,12 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
         }
         $this->customerGroupRepository->partialUpdate($customerGroup, $propertiesToUpdate);
 
-        $addedShopIds = array_diff(array_map('intval', $customerGroup->id_shop_list), $previousShopIds);
         // Like on creation, the shops added to the group authorize every installed module
         foreach ($addedShopIds as $shopId) {
             $this->customerGroupRepository->setAuthorizedModules($groupId, $shopId, $this->moduleRepository->getInstalledModuleIds());
+        }
+        foreach ($removedShopIds as $shopId) {
+            $this->customerGroupRepository->setAuthorizedModules($groupId, $shopId, []);
         }
         if (null !== $command->getAuthorizedModulesShopId()) {
             $this->customerGroupRepository->setAuthorizedModules(
@@ -96,7 +100,7 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
             );
         }
 
-        if (!empty($addedShopIds) || null !== $command->getAuthorizedModulesShopId()) {
+        if (!empty($addedShopIds) || !empty($removedShopIds) || null !== $command->getAuthorizedModulesShopId()) {
             // The front office caches the modules executed per hook, filtered on the customer groups
             Cache::clean(Hook::MODULE_LIST_BY_HOOK_KEY . '*');
         }
