@@ -47,7 +47,7 @@ class CustomerGroupFormDataHandlerTest extends TestCase
         $this->assertSame([1 => 'Wholesale', 2 => 'Grossiste'], $command->getLocalizedNames());
         $this->assertSame('12.5', (string) $command->getReductionPercent());
         $this->assertTrue($command->displayPriceTaxExcluded());
-        $this->assertFalse($command->showPrice());
+        $this->assertFalse($command->showPrices());
         $this->assertSame([3], $this->getShopIdValues($command->getShopIds()));
     }
 
@@ -90,7 +90,7 @@ class CustomerGroupFormDataHandlerTest extends TestCase
         $this->assertSame([1 => 'Wholesale'], $command->getLocalizedNames());
         $this->assertSame('5', (string) $command->getReductionPercent());
         $this->assertFalse($command->displayPriceTaxExcluded());
-        $this->assertTrue($command->showPrice());
+        $this->assertTrue($command->showPrices());
         $this->assertSame([1, 2], $this->getShopIdValues($command->getShopIds()));
         $this->assertSame(
             [[4, '10.5'], [9, '20']],

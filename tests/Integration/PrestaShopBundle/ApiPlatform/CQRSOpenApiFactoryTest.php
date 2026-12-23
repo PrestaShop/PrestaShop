@@ -1340,7 +1340,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
             ]),
         ];
 
-        // The constructor parameters whose getter has no get/is/has prefix (displayPriceTaxExcluded, showPrice) are
+        // The constructor parameters whose getter has no get/is/has prefix (displayPriceTaxExcluded, showPrices) are
         // documented and required, shopIds is not required since the context shops are its default value
         yield 'CustomerGroup.AddCustomerGroupCommand schema' => [
             'CustomerGroup.AddCustomerGroupCommand',
@@ -1364,7 +1364,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
                     'displayPriceTaxExcluded' => new ArrayObject([
                         'type' => 'boolean',
                     ]),
-                    'showPrice' => new ArrayObject([
+                    'showPrices' => new ArrayObject([
                         'type' => 'boolean',
                     ]),
                     'names' => new ArrayObject([
@@ -1379,7 +1379,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
                     'names',
                     'reductionPercent',
                     'displayPriceTaxExcluded',
-                    'showPrice',
+                    'showPrices',
                 ],
             ]),
         ];

@@ -36,7 +36,7 @@ final class CustomerGroupFormDataProvider implements FormDataProviderInterface
             'name' => $customerGroup->getLocalizedNames(),
             'reduction' => (float) (string) $customerGroup->getReduction(),
             'price_display_method' => $customerGroup->displayPriceTaxExcluded() ? CustomerGroupType::PRICE_DISPLAY_TAX_EXCLUDED : CustomerGroupType::PRICE_DISPLAY_TAX_INCLUDED,
-            'show_prices' => $customerGroup->showPrice(),
+            'show_prices' => $customerGroup->showPrices(),
             'shop_association' => $customerGroup->getShopIds(),
             'category_reductions' => array_map(
                 static fn (EditableCategoryReduction $categoryReduction): array => [

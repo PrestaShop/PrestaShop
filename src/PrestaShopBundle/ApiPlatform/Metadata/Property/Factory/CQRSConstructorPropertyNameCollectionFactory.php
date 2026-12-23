@@ -16,7 +16,7 @@ use ReflectionClass;
  * Adds the constructor parameters of the CQRS commands to their properties.
  *
  * The properties are detected from the accessors, so a parameter whose getter has no get/is/has prefix (like
- * AddCustomerGroupCommand::showPrice()) was missing from the documented input, although the command requires it.
+ * AddCustomerGroupCommand::showPrices()) was missing from the documented input, although the command requires it.
  */
 class CQRSConstructorPropertyNameCollectionFactory implements PropertyNameCollectionFactoryInterface
 {

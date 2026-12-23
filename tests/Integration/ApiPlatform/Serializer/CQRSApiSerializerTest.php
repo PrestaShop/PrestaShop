@@ -171,7 +171,7 @@ class CQRSApiSerializerTest extends KernelTestCase
                 ],
                 'reductionPercent' => 12.87,
                 'displayPriceTaxExcluded' => false,
-                'showPrice' => true,
+                'showPrices' => true,
                 'shopIds' => [1, 3],
             ],
             $addCustomerGroupCommand,
@@ -340,7 +340,7 @@ class CQRSApiSerializerTest extends KernelTestCase
                 ],
                 'reductionPercent' => 10.3,
                 'displayPriceTaxExcluded' => true,
-                'showPrice' => true,
+                'showPrices' => true,
                 'shopIds' => [1],
             ],
             new AddCustomerGroupCommand(
@@ -1069,7 +1069,7 @@ class CQRSApiSerializerTest extends KernelTestCase
                 ],
                 'reduction' => 10.67,
                 'displayPriceTaxExcluded' => false,
-                'showPrice' => true,
+                'showPrices' => true,
                 'shopIds' => [
                     1,
                 ],
@@ -1089,7 +1089,7 @@ class CQRSApiSerializerTest extends KernelTestCase
                 'reduction' => 10.67,
                 'reductionPercent' => 10.67,
                 'displayPriceTaxExcluded' => false,
-                'showPrice' => true,
+                'showPrices' => true,
                 'shopIds' => [
                     1,
                 ],

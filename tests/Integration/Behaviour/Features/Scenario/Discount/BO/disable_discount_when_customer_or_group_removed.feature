@@ -54,7 +54,7 @@ Feature: Disable discount when the only selected customer or customer group is r
       | name[en-US]             | Discount Group A |
       | reduction               | 0                |
       | displayPriceTaxExcluded | true             |
-      | showPrice               | true             |
+      | showPrices              | true             |
       | shopIds                 | shop1            |
     And I create a "cart_level" discount "discountForGroupA" with following properties:
       | name[en-US]            | Discount for Group A   |
@@ -73,13 +73,13 @@ Feature: Disable discount when the only selected customer or customer group is r
       | name[en-US]             | Discount Group B |
       | reduction               | 0                |
       | displayPriceTaxExcluded | true             |
-      | showPrice               | true             |
+      | showPrices              | true             |
       | shopIds                 | shop1            |
     And I create a customer group "DiscountGroupC" with the following details:
       | name[en-US]             | Discount Group C |
       | reduction               | 0                |
       | displayPriceTaxExcluded | true             |
-      | showPrice               | true             |
+      | showPrices              | true             |
       | shopIds                 | shop1            |
     And I create a "cart_level" discount "discountForGroupBOrC" with following properties:
       | name[en-US]            | Discount for Group B or C    |
@@ -100,7 +100,7 @@ Feature: Disable discount when the only selected customer or customer group is r
       | name[en-US]             | Discount Group D |
       | reduction               | 0                |
       | displayPriceTaxExcluded | true             |
-      | showPrice               | true             |
+      | showPrices              | true             |
       | shopIds                 | shop1            |
     And I create a "cart_level" discount "discountForGroupD" with following properties:
       | name[en-US]            | Discount for Group D   |

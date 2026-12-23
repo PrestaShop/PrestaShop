@@ -34,7 +34,7 @@ class EditableCustomerGroup
     /**
      * @var bool
      */
-    private $showPrice;
+    private $showPrices;
 
     /**
      * @var array<int>
@@ -56,7 +56,7 @@ class EditableCustomerGroup
      * @param array<int, string> $localizedNames array of names indexed by language id
      * @param DecimalNumber $reduction
      * @param bool $displayPriceTaxExcluded
-     * @param bool $showPrice
+     * @param bool $showPrices
      * @param array<int> $shopIds
      * @param EditableCategoryReduction[] $categoryReductions
      * @param int[]|null $authorizedModuleIds null when they were not read for a shop of the group
@@ -66,7 +66,7 @@ class EditableCustomerGroup
         array $localizedNames,
         DecimalNumber $reduction,
         bool $displayPriceTaxExcluded,
-        bool $showPrice,
+        bool $showPrices,
         array $shopIds,
         array $categoryReductions,
         ?array $authorizedModuleIds,
@@ -75,7 +75,7 @@ class EditableCustomerGroup
         $this->localizedNames = $localizedNames;
         $this->reduction = $reduction;
         $this->displayPriceTaxExcluded = $displayPriceTaxExcluded;
-        $this->showPrice = $showPrice;
+        $this->showPrices = $showPrices;
         $this->shopIds = $shopIds;
         $this->categoryReductions = $categoryReductions;
         $this->authorizedModuleIds = $authorizedModuleIds;
@@ -116,9 +116,9 @@ class EditableCustomerGroup
     /**
      * @return bool
      */
-    public function showPrice(): bool
+    public function showPrices(): bool
     {
-        return $this->showPrice;
+        return $this->showPrices;
     }
 
     /**

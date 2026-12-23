@@ -46,7 +46,7 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
             ->setLocalizedNames($data['name'])
             ->setReductionPercent(new DecimalNumber((string) $data['reduction']))
             ->setDisplayPriceTaxExcluded(CustomerGroupType::PRICE_DISPLAY_TAX_EXCLUDED === (int) $data['price_display_method'])
-            ->setShowPrice((bool) $data['show_prices'])
+            ->setShowPrices((bool) $data['show_prices'])
         ;
         if (isset($data['shop_association'])) {
             $command->setShopIds(array_map('intval', $data['shop_association']));

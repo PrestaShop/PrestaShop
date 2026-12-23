@@ -28,7 +28,7 @@ class EditCustomerGroupCommand
 
     private ?bool $displayPriceTaxExcluded = null;
 
-    private ?bool $showPrice = null;
+    private ?bool $showPrices = null;
 
     /**
      * @var ShopId[]|null
@@ -99,14 +99,14 @@ class EditCustomerGroupCommand
         return $this;
     }
 
-    public function showPrice(): ?bool
+    public function showPrices(): ?bool
     {
-        return $this->showPrice;
+        return $this->showPrices;
     }
 
-    public function setShowPrice(bool $showPrice): self
+    public function setShowPrices(bool $showPrices): self
     {
-        $this->showPrice = $showPrice;
+        $this->showPrices = $showPrices;
 
         return $this;
     }

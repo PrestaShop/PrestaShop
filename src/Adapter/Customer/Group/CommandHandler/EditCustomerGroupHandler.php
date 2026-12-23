@@ -51,8 +51,8 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
             $propertiesToUpdate[] = 'price_display_method';
         }
 
-        if (null !== $command->showPrice()) {
-            $customerGroup->show_prices = $command->showPrice();
+        if (null !== $command->showPrices()) {
+            $customerGroup->show_prices = $command->showPrices();
             $propertiesToUpdate[] = 'show_prices';
         }
 

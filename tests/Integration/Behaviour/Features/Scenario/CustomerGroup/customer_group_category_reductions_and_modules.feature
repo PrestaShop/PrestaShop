@@ -23,7 +23,7 @@ Feature: Customer group category reductions and authorized modules
       | name[en-US]             | Default group |
       | reduction               | 0             |
       | displayPriceTaxExcluded | false         |
-      | showPrice               | true          |
+      | showPrices              | true          |
       | shopIds                 | shop1         |
     Then customer group "DefaultGroup" should have the following values:
       | categoryReductions    |                       |
@@ -36,7 +36,7 @@ Feature: Customer group category reductions and authorized modules
       | name[en-US]             | Read group |
       | reduction               | 0          |
       | displayPriceTaxExcluded | false      |
-      | showPrice               | true       |
+      | showPrices              | true       |
       | shopIds                 | shop1      |
     # Without a shop, the modules are not read
     Then customer group "ReadGroup" should have the following values:
@@ -47,7 +47,7 @@ Feature: Customer group category reductions and authorized modules
       | name[en-US]             | Reduction group |
       | reduction               | 0               |
       | displayPriceTaxExcluded | false           |
-      | showPrice               | true            |
+      | showPrices              | true            |
       | shopIds                 | shop1           |
     And I update customer group "ReductionGroup" with the following details:
       | categoryReductions | men:15, accessories:20 |
@@ -79,7 +79,7 @@ Feature: Customer group category reductions and authorized modules
       | name[en-US]             | Invalid reduction group |
       | reduction               | 0                       |
       | displayPriceTaxExcluded | false                   |
-      | showPrice               | true                    |
+      | showPrices              | true                    |
       | shopIds                 | shop1                   |
     And I update customer group "InvalidReductionGroup" with the following details:
       | categoryReductions | men:101 |
@@ -101,7 +101,7 @@ Feature: Customer group category reductions and authorized modules
       | name[en-US]             | Module group |
       | reduction               | 0            |
       | displayPriceTaxExcluded | false        |
-      | showPrice               | true         |
+      | showPrices              | true         |
       | shopIds                 | shop1        |
     And I update customer group "ModuleGroup" with the following details:
       | authorizedModulesShop | shop1                |
@@ -111,9 +111,9 @@ Feature: Customer group category reductions and authorized modules
       | authorizedModules     | ps_emailsubscription |
     # Updating other fields leaves the authorized modules untouched
     When I update customer group "ModuleGroup" with the following details:
-      | showPrice | false |
+      | showPrices | false |
     Then customer group "ModuleGroup" should have the following values:
-      | showPrice             | false                |
+      | showPrices            | false                |
       | authorizedModulesShop | shop1                |
       | authorizedModules     | ps_emailsubscription |
     When I update customer group "ModuleGroup" with the following details:
@@ -128,13 +128,13 @@ Feature: Customer group category reductions and authorized modules
       | name[en-US]             | Full update group |
       | reduction               | 0                 |
       | displayPriceTaxExcluded | false             |
-      | showPrice               | true              |
+      | showPrices              | true              |
       | shopIds                 | shop1             |
     And I update customer group "FullUpdateGroup" with the following details:
       | name[en-US]             | Fully updated group |
       | reduction               | 5                   |
       | displayPriceTaxExcluded | true                |
-      | showPrice               | false               |
+      | showPrices              | false               |
       | shopIds                 | shop1               |
       | categoryReductions      | men:15, art:10      |
       | authorizedModulesShop   | shop1               |
@@ -143,7 +143,7 @@ Feature: Customer group category reductions and authorized modules
       | name[en-US]             | Fully updated group |
       | reduction               | 5                   |
       | displayPriceTaxExcluded | true                |
-      | showPrice               | false               |
+      | showPrices              | false               |
       | shopIds                 | shop1               |
       | categoryReductions      | men:15, art:10      |
       | authorizedModulesShop   | shop1               |
@@ -154,7 +154,7 @@ Feature: Customer group category reductions and authorized modules
       | name[en-US]             | Atomic group |
       | reduction               | 0            |
       | displayPriceTaxExcluded | false        |
-      | showPrice               | true         |
+      | showPrices              | true         |
       | shopIds                 | shop1        |
     And I update customer group "AtomicGroup" with the following details:
       | name[en-US]           | Renamed atomic group |

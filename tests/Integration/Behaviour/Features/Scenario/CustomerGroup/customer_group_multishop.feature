@@ -26,7 +26,7 @@ Feature: Customer group in multistore
       | name[en-US]             | Per shop group |
       | reduction               | 0              |
       | displayPriceTaxExcluded | false          |
-      | showPrice               | true           |
+      | showPrices              | true           |
       | shopIds                 | shop1,shop2    |
     Then customer group "PerShopGroup" should have the following values:
       | authorizedModulesShop | shop1                 |
@@ -62,7 +62,7 @@ Feature: Customer group in multistore
       | name[en-US]             | Not associated group |
       | reduction               | 0                    |
       | displayPriceTaxExcluded | false                |
-      | showPrice               | true                 |
+      | showPrices              | true                 |
       | shopIds                 | shop1                |
     And I update customer group "NotAssociatedGroup" with the following details:
       | name[en-US]           | Renamed not associated group |
@@ -88,7 +88,7 @@ Feature: Customer group in multistore
       | name[en-US]             | Added shop group |
       | reduction               | 0                |
       | displayPriceTaxExcluded | false            |
-      | showPrice               | true             |
+      | showPrices              | true             |
       | shopIds                 | shop1            |
     And I update customer group "AddedShopGroup" with the following details:
       | authorizedModulesShop | shop1    |
@@ -119,7 +119,7 @@ Feature: Customer group in multistore
       | name[en-US]             | Removed shop group |
       | reduction               | 0                  |
       | displayPriceTaxExcluded | false              |
-      | showPrice               | true               |
+      | showPrices              | true               |
       | shopIds                 | shop1,shop2        |
     And I update customer group "RemovedShopGroup" with the following details:
       | authorizedModulesShop | shop1    |
@@ -143,7 +143,7 @@ Feature: Customer group in multistore
       | name[en-US]             | Repeated shop group |
       | reduction               | 0                   |
       | displayPriceTaxExcluded | false               |
-      | showPrice               | true                |
+      | showPrices              | true                |
       | shopIds                 | shop1,shop1         |
     Then customer group "RepeatedShopGroup" should have the following values:
       | shopIds               | shop1                 |

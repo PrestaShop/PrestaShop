@@ -55,7 +55,7 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
                 $data['name'],
                 new DecimalNumber($data['reduction']),
                 PrimitiveUtils::castStringBooleanIntoBoolean($data['displayPriceTaxExcluded']),
-                PrimitiveUtils::castStringBooleanIntoBoolean($data['showPrice']),
+                PrimitiveUtils::castStringBooleanIntoBoolean($data['showPrices']),
                 $this->referencesToIds($data['shopIds'])
             );
 
@@ -90,8 +90,8 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
             if (!empty($data['displayPriceTaxExcluded'])) {
                 $command->setDisplayPriceTaxExcluded(PrimitiveUtils::castStringBooleanIntoBoolean($data['displayPriceTaxExcluded']));
             }
-            if (!empty($data['showPrice'])) {
-                $command->setShowPrice(PrimitiveUtils::castStringBooleanIntoBoolean($data['showPrice']));
+            if (!empty($data['showPrices'])) {
+                $command->setShowPrices(PrimitiveUtils::castStringBooleanIntoBoolean($data['showPrices']));
             }
             if (!empty($data['shopIds'])) {
                 $command->setShopIds($this->referencesToIds($data['shopIds']));
@@ -421,8 +421,8 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
         if (isset($data['displayPriceTaxExcluded'])) {
             Assert::assertSame(PrimitiveUtils::castStringBooleanIntoBoolean($data['displayPriceTaxExcluded']), $customerGroup->displayPriceTaxExcluded());
         }
-        if (isset($data['showPrice'])) {
-            Assert::assertSame(PrimitiveUtils::castStringBooleanIntoBoolean($data['showPrice']), $customerGroup->showPrice());
+        if (isset($data['showPrices'])) {
+            Assert::assertSame(PrimitiveUtils::castStringBooleanIntoBoolean($data['showPrices']), $customerGroup->showPrices());
         }
         if (isset($data['shopIds'])) {
             Assert::assertEquals($this->referencesToIds($data['shopIds']), $customerGroup->getShopIds());
