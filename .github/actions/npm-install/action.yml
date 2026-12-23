@@ -12,7 +12,6 @@ runs:
     # npm ci also checks that package.json and package-lock.json match, so both are part of the key, as is the .npmrc configuring it, if any.
     # The cache version depends on the path spelling too ("./tests/UI/" or "tests/UI"), so it is normalized.
     - name: Compute node_modules cache key
-      if: github.repository == 'PrestaShop/PrestaShop'
       id: key
       shell: bash
       working-directory: ${{ inputs.DIRECTORY }}
@@ -21,9 +20,8 @@ runs:
         echo "path=$(realpath -m --relative-to="$GITHUB_WORKSPACE" node_modules)" >> $GITHUB_OUTPUT
 
     - name: Cache node_modules
-      if: github.repository == 'PrestaShop/PrestaShop'
       id: cache
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ${{ steps.key.outputs.path }}
         key: ${{ steps.key.outputs.key }}
