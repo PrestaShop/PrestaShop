@@ -104,7 +104,7 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
                     throw new RuntimeException('The authorized modules are set for one shop, authorizedModulesShop is required');
                 }
                 $command->setAuthorizedModuleIds(
-                    $this->referenceOrRawId($data['authorizedModulesShop']),
+                    $this->referenceToId($data['authorizedModulesShop']),
                     $this->parseModuleIds($data['authorizedModules'])
                 );
             }
@@ -208,6 +208,14 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     public function assertLastErrorIsModulesShopNotAssociated(): void
     {
         $this->assertLastErrorIs(GroupConstraintException::class, GroupConstraintException::MODULES_SHOP_NOT_ASSOCIATED);
+    }
+
+    /**
+     * @Then I should get an error that the employee has no access to the shop
+     */
+    public function assertLastErrorIsUnauthorizedShop(): void
+    {
+        $this->assertLastErrorIs(GroupConstraintException::class, GroupConstraintException::UNAUTHORIZED_SHOP);
     }
 
     /**
@@ -508,7 +516,7 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
             return $this->getInstalledModuleIds();
         }
 
-        $moduleIds = $this->parseModuleIds($moduleReferences);
+        $moduleIds = $this->referencesToIds($moduleReferences);
         sort($moduleIds);
 
         return $moduleIds;
@@ -536,6 +544,8 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * Raw IDs are accepted to send a module that does not exist.
+     *
      * @return int[]
      */
     private function parseModuleIds(string $moduleReferences): array

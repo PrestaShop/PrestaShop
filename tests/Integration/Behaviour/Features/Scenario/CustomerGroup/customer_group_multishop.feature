@@ -161,3 +161,79 @@ Feature: Customer group in multistore
     And customer group "RepeatedShopGroup" should have the following values:
       | authorizedModulesShop | shop2                 |
       | authorizedModules     | all installed modules |
+
+  Scenario: An employee cannot add a shop they have no access to, and keeps the shops hidden from them
+    Given I am logged in as "test@prestashop.com" employee
+    And I create a customer group "EmployeeAccessGroup" with the following details:
+      | name[en-US]             | Employee access group |
+      | reduction               | 0                     |
+      | displayPriceTaxExcluded | false                 |
+      | showPrices              | true                  |
+      | shopIds                 | shop1,shop2           |
+    And I Add new employee "shop1Logistician" to shop "shop1" with the following details:
+      | First name         | Shop                             |
+      | Last name          | Logistician                      |
+      | Email address      | customer.group.shop1@example.com |
+      | Password           | secretpassword                   |
+      | Default page       | Products                         |
+      | Language           | English (English)                |
+      | Active             | true                             |
+      | Permission profile | Logistician                      |
+    And I am logged in as "customer.group.shop1@example.com" employee
+    # shop2 is not shown to the employee, removing it from the command keeps it
+    When I update customer group "EmployeeAccessGroup" with the following details:
+      | shopIds | shop1 |
+    Then customer group "EmployeeAccessGroup" should have the following values:
+      | shopIds | shop1,shop2 |
+    When I update customer group "EmployeeAccessGroup" with the following details:
+      | shopIds | shop1,shop3 |
+    Then I should get an error that the employee has no access to the shop
+    And customer group "EmployeeAccessGroup" should have the following values:
+      | shopIds | shop1,shop2 |
+    # A shop already associated is refused too, the command still targets it
+    When I update customer group "EmployeeAccessGroup" with the following details:
+      | shopIds | shop1,shop2 |
+    Then I should get an error that the employee has no access to the shop
+    When I create a customer group "UnauthorizedShopGroup" with the following details:
+      | name[en-US]             | Unauthorized shop group |
+      | reduction               | 0                       |
+      | displayPriceTaxExcluded | false                   |
+      | showPrices              | true                    |
+      | shopIds                 | shop3                   |
+    Then I should get an error that the employee has no access to the shop
+
+  Scenario: A super admin can remove every shop
+    Given I am logged in as "test@prestashop.com" employee
+    And I create a customer group "SuperAdminGroup" with the following details:
+      | name[en-US]             | Super admin group |
+      | reduction               | 0                 |
+      | displayPriceTaxExcluded | false             |
+      | showPrices              | true              |
+      | shopIds                 | shop1,shop2       |
+    And I Add new employee "shop1SuperAdmin" to shop "shop1" with the following details:
+      | First name         | Shop                             |
+      | Last name          | Super admin                      |
+      | Email address      | customer.group.admin@example.com |
+      | Password           | secretpassword                   |
+      | Default page       | Dashboard                        |
+      | Language           | English (English)                |
+      | Active             | true                             |
+      | Permission profile | SuperAdmin                       |
+    And I am logged in as "customer.group.admin@example.com" employee
+    When I update customer group "SuperAdminGroup" with the following details:
+      | shopIds | shop1 |
+    Then customer group "SuperAdminGroup" should have the following values:
+      | shopIds | shop1 |
+
+  Scenario: Without an employee the shops of the command are the final association
+    Given I am not logged in as an employee
+    When I create a customer group "ApiShopsGroup" with the following details:
+      | name[en-US]             | Api shops group |
+      | reduction               | 0               |
+      | displayPriceTaxExcluded | false           |
+      | showPrices              | true            |
+      | shopIds                 | shop1,shop2     |
+    And I update customer group "ApiShopsGroup" with the following details:
+      | shopIds | shop2 |
+    Then customer group "ApiShopsGroup" should have the following values:
+      | shopIds | shop2 |

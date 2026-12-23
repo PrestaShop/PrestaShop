@@ -21,8 +21,8 @@ class EmployeeFeatureContext extends AbstractPrestaShopFeatureContext
      */
     public function logsInBackOffice($employeeEmail)
     {
-        $employee = new LegacyEmployee();
-        $legacyEmployee = $employee->getByEmail($employeeEmail);
+        // getByEmail does not load the shops associated to the employee, the constructor does
+        $legacyEmployee = new LegacyEmployee((int) (new LegacyEmployee())->getByEmail($employeeEmail)->id);
 
         Context::getContext()->employee = $legacyEmployee;
 
