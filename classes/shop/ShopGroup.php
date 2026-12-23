@@ -14,6 +14,50 @@ class ShopGroupCore extends ObjectModel
     public $deleted;
 
     /**
+     * Saves the shop group and restores individual stock rows atomically when stock sharing is disabled.
+     *
+     * @param bool $null_values
+     *
+     * @return bool
+     */
+    public function update($null_values = false)
+    {
+        $db = Db::getInstance();
+        $persistedShareStock = $this->id
+            ? $db->getValue('SELECT share_stock FROM ' . _DB_PREFIX_ . 'shop_group WHERE id_shop_group = ' . (int) $this->id)
+            : false;
+        if ($this->id && $persistedShareStock === false) {
+            return false;
+        }
+        $wasSharingStock = (bool) $persistedShareStock;
+        $isDisablingSharing = $wasSharingStock && !(bool) $this->share_stock;
+
+        if (!$isDisablingSharing) {
+            return parent::update($null_values);
+        }
+
+        if (!$db->execute('START TRANSACTION')) {
+            return false;
+        }
+
+        try {
+            if (!parent::update($null_values)
+                || !StockAvailable::restoreShopStockAfterDisablingSharing((int) $this->id)
+                || !$db->execute('COMMIT')
+            ) {
+                $db->execute('ROLLBACK');
+
+                return false;
+            }
+        } catch (Throwable $exception) {
+            $db->execute('ROLLBACK');
+            throw $exception;
+        }
+
+        return true;
+    }
+
+    /**
      * @see ObjectModel::$definition
      */
     public static $definition = [

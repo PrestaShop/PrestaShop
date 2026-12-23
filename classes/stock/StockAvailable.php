@@ -612,6 +612,81 @@ class StockAvailableCore extends ObjectModel
     }
 
     /**
+     * Recreates shop-scoped stock rows before a group stops sharing stock.
+     *
+     * @param int $idShopGroup
+     *
+     * @return bool
+     */
+    public static function restoreShopStockAfterDisablingSharing($idShopGroup)
+    {
+        $db = Db::getInstance();
+        $shops = $db->executeS(
+            'SELECT id_shop FROM ' . _DB_PREFIX_ . 'shop WHERE id_shop_group = ' . (int) $idShopGroup
+        );
+
+        if ($shops === false) {
+            return false;
+        }
+
+        foreach ($shops as $shop) {
+            $idShop = (int) $shop['id_shop'];
+            $scope = ' AND ps.id_shop = ' . $idShop;
+            $attributeAssociation = ' AND (sa.id_product_attribute = 0 OR EXISTS (
+                SELECT 1 FROM ' . _DB_PREFIX_ . 'product_attribute_shop pas
+                WHERE pas.id_product_attribute = sa.id_product_attribute AND pas.id_shop = ' . $idShop . '
+            ))';
+            $sharedAttributeAssociation = ' AND (shared.id_product_attribute = 0 OR EXISTS (
+                SELECT 1 FROM ' . _DB_PREFIX_ . 'product_attribute_shop pas
+                WHERE pas.id_product_attribute = shared.id_product_attribute AND pas.id_shop = ' . $idShop . '
+            ))';
+
+            if (!$db->execute('
+                UPDATE ' . _DB_PREFIX_ . 'stock_available sa
+                INNER JOIN ' . _DB_PREFIX_ . 'product_shop ps ON ps.id_product = sa.id_product' . $scope . '
+                INNER JOIN ' . _DB_PREFIX_ . 'stock_available shared
+                    ON shared.id_product = sa.id_product
+                    AND shared.id_product_attribute = sa.id_product_attribute
+                    AND shared.id_shop = 0 AND shared.id_shop_group = ' . (int) $idShopGroup . '
+                SET sa.quantity = 0
+                WHERE sa.id_shop = ' . $idShop . ' AND sa.id_shop_group = 0
+                    ' . $attributeAssociation
+            )) {
+                return false;
+            }
+
+            if (!$db->execute('
+                INSERT INTO ' . _DB_PREFIX_ . 'stock_available
+                    (id_product, id_product_attribute, id_shop, id_shop_group, quantity, physical_quantity,
+                     reserved_quantity, depends_on_stock, out_of_stock, location)
+                SELECT shared.id_product, shared.id_product_attribute, ' . $idShop . ', 0, 0, 0, 0,
+                    shared.depends_on_stock, shared.out_of_stock, shared.location
+                FROM ' . _DB_PREFIX_ . 'stock_available shared
+                INNER JOIN ' . _DB_PREFIX_ . 'product_shop ps
+                    ON ps.id_product = shared.id_product AND ps.id_shop = ' . $idShop . '
+                WHERE shared.id_shop = 0 AND shared.id_shop_group = ' . (int) $idShopGroup . $sharedAttributeAssociation . '
+                    AND NOT EXISTS (
+                        SELECT 1 FROM ' . _DB_PREFIX_ . 'stock_available existing
+                        WHERE existing.id_product = shared.id_product
+                            AND existing.id_product_attribute = shared.id_product_attribute
+                            AND existing.id_shop = ' . $idShop . ' AND existing.id_shop_group = 0
+                    )
+            ')) {
+                return false;
+            }
+        }
+
+        // Stock movements reference id_stock_available; removing shared rows can hide their history in stock movement queries.
+        if (!$db->delete('stock_available', 'id_shop = 0 AND id_shop_group = ' . (int) $idShopGroup)) {
+            return false;
+        }
+
+        Cache::clean('StockAvailable::getQuantityAvailableByProduct_*');
+
+        return true;
+    }
+
+    /**
      * For a given product, get its "out of stock" flag.
      *
      * @param int $id_product

@@ -359,8 +359,9 @@ class AdminShopGroupControllerCore extends AdminController
      */
     protected function afterUpdate($new_shop_group)
     {
-        // Reset available quantitites
-        StockAvailable::resetProductFromStockAvailableByShopGroup($new_shop_group);
+        if ($new_shop_group->share_stock) {
+            StockAvailable::resetProductFromStockAvailableByShopGroup($new_shop_group);
+        }
     }
 
     /**
