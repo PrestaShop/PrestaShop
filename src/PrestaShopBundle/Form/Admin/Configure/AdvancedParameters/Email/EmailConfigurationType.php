@@ -60,6 +60,26 @@ class EmailConfigurationType extends TranslatorAwareType
                 'choice_translation_domain' => false,
             ])
             ->add('mail_method', ChoiceType::class, [
+                'label' => $this->trans('Mail configuration', 'Admin.Advparameters.Feature'),
+                'help' => $this->trans(
+                    'Choose how your shop sends emails.',
+                    'Admin.Advparameters.Help'
+                ) . '<br />' . $this->trans(
+                    'Sendmail is the default and works on most servers, but some hosting providers block it for security reasons.',
+                    'Admin.Advparameters.Help'
+                ) . '<br />' . $this->trans(
+                    'The native PHP mail() function is an older option that may work if your hosting provider blocks direct access to Sendmail.',
+                    'Admin.Advparameters.Help'
+                ) . ' ' . $this->trans(
+                    'Check that your server delivers blind copies without revealing Bcc addresses to other recipients.',
+                    'Admin.Advparameters.Help'
+                ) . '<br />' . $this->trans(
+                    'SMTP is a reliable option for advanced users, enter your SMTP server settings below.',
+                    'Admin.Advparameters.Help'
+                ) . '<br />' . $this->trans(
+                    'You can also disable all outgoing emails for testing.',
+                    'Admin.Advparameters.Help'
+                ),
                 'attr' => [
                     'class' => 'js-email-method',
                     'data-smtp-mail-method' => MailOption::METHOD_SMTP,
