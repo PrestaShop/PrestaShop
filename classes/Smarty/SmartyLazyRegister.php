@@ -9,7 +9,14 @@
 class SmartyLazyRegister
 {
     protected $registry = [];
-    protected static $instances = [];
+
+    /**
+     * Registries by Smarty instance. The key is the object, not its id: PHP gives the id of a destroyed object
+     * to a new one, which would then get a registry that lists plugins the new object does not have.
+     *
+     * @var WeakMap<object, self>|null
+     */
+    protected static $instances;
 
     /**
      * Register a function or method to be dynamically called later.
@@ -63,12 +70,8 @@ class SmartyLazyRegister
 
     public static function getInstance($smarty)
     {
-        $hash = spl_object_id($smarty);
+        self::$instances ??= new WeakMap();
 
-        if (!isset(self::$instances[$hash])) {
-            self::$instances[$hash] = new self();
-        }
-
-        return self::$instances[$hash];
+        return self::$instances[$smarty] ??= new self();
     }
 }
