@@ -525,12 +525,165 @@ class StockAvailableCore extends ObjectModel
         $shop_list = $shop_group->share_stock ? Shop::getShops(false, $shop_group->id, true) : [];
 
         if (count($shop_list) > 0) {
-            $id_shops_list = implode(', ', $shop_list);
+            $id_shops_list = implode(', ', array_map('intval', $shop_list));
 
-            return Db::getInstance()->update('stock_available', ['quantity' => 0], 'id_shop IN (' . $id_shops_list . ')');
+            $db = Db::getInstance();
+
+            $db->update(
+                'stock_available',
+                ['quantity' => 0],
+                'id_shop IN (' . $id_shops_list . ')'
+            );
+
+            // Keep one row per product/combination before switching to group scope,
+            // otherwise multiple shop-level rows could collide on the shared-stock unique key.
+            // Collect the lower-priority duplicate ids first, then delete by primary key:
+            // a self-join DELETE crashes the optimizer on MariaDB 10.10-11.4 (CVE-2023-52971).
+            $duplicate_ids = $db->executeS('
+                SELECT DISTINCT sa.id_stock_available
+                FROM ' . _DB_PREFIX_ . 'stock_available sa
+                INNER JOIN ' . _DB_PREFIX_ . 'stock_available duplicate
+                    ON duplicate.id_product = sa.id_product
+                    AND duplicate.id_product_attribute = sa.id_product_attribute
+                    AND duplicate.id_shop IN (' . $id_shops_list . ')
+                    AND duplicate.id_shop < sa.id_shop
+                WHERE sa.id_shop IN (' . $id_shops_list . ')
+            ');
+
+            if (!empty($duplicate_ids)) {
+                $ids = array_map(
+                    'intval',
+                    array_column($duplicate_ids, 'id_stock_available')
+                );
+
+                foreach (array_chunk($ids, 1000) as $ids_chunk) {
+                    $db->execute('
+                        DELETE FROM ' . _DB_PREFIX_ . 'stock_available
+                        WHERE id_stock_available IN (' . implode(', ', $ids_chunk) . ')
+                    ');
+                }
+            }
+
+            // A row may already exist at group scope for this product/combination
+            // (id_shop = 0, id_shop_group = X). Moving a shop-level row onto it would hit the
+            // `product_sqlstock` unique key, so drop that stale group-scope row first; the
+            // reset shop-level row then takes its place at quantity 0.
+            $stale_group_ids = $db->executeS('
+                SELECT DISTINCT sa.id_stock_available
+                FROM ' . _DB_PREFIX_ . 'stock_available sa
+                INNER JOIN ' . _DB_PREFIX_ . 'stock_available shop_row
+                    ON shop_row.id_product = sa.id_product
+                    AND shop_row.id_product_attribute = sa.id_product_attribute
+                    AND shop_row.id_shop IN (' . $id_shops_list . ')
+                WHERE sa.id_shop = 0
+                    AND sa.id_shop_group = ' . (int) $shop_group->id . '
+            ');
+
+            if (!empty($stale_group_ids)) {
+                $ids = array_map(
+                    'intval',
+                    array_column($stale_group_ids, 'id_stock_available')
+                );
+
+                foreach (array_chunk($ids, 1000) as $ids_chunk) {
+                    $db->execute('
+                        DELETE FROM ' . _DB_PREFIX_ . 'stock_available
+                        WHERE id_stock_available IN (' . implode(', ', $ids_chunk) . ')
+                    ');
+                }
+            }
+
+            // Move the remaining rows to the shared stock scope expected by shop groups.
+            return $db->update(
+                'stock_available',
+                [
+                    'id_shop' => 0,
+                    'id_shop_group' => (int) $shop_group->id,
+                ],
+                'id_shop IN (' . $id_shops_list . ')'
+            );
         }
 
-        return Db::getInstance()->update('stock_available', ['quantity' => 0], 'id_shop_group = ' . $shop_group->id);
+        return Db::getInstance()->update(
+            'stock_available',
+            ['quantity' => 0],
+            'id_shop_group = ' . (int) $shop_group->id
+        );
+    }
+
+    /**
+     * Recreates shop-scoped stock rows before a group stops sharing stock.
+     *
+     * @param int $idShopGroup
+     *
+     * @return bool
+     */
+    public static function restoreShopStockAfterDisablingSharing($idShopGroup)
+    {
+        $db = Db::getInstance();
+        $shops = $db->executeS(
+            'SELECT id_shop FROM ' . _DB_PREFIX_ . 'shop WHERE id_shop_group = ' . (int) $idShopGroup
+        );
+
+        if ($shops === false) {
+            return false;
+        }
+
+        foreach ($shops as $shop) {
+            $idShop = (int) $shop['id_shop'];
+            $scope = ' AND ps.id_shop = ' . $idShop;
+            $attributeAssociation = ' AND (sa.id_product_attribute = 0 OR EXISTS (
+                SELECT 1 FROM ' . _DB_PREFIX_ . 'product_attribute_shop pas
+                WHERE pas.id_product_attribute = sa.id_product_attribute AND pas.id_shop = ' . $idShop . '
+            ))';
+            $sharedAttributeAssociation = ' AND (shared.id_product_attribute = 0 OR EXISTS (
+                SELECT 1 FROM ' . _DB_PREFIX_ . 'product_attribute_shop pas
+                WHERE pas.id_product_attribute = shared.id_product_attribute AND pas.id_shop = ' . $idShop . '
+            ))';
+
+            if (!$db->execute('
+                UPDATE ' . _DB_PREFIX_ . 'stock_available sa
+                INNER JOIN ' . _DB_PREFIX_ . 'product_shop ps ON ps.id_product = sa.id_product' . $scope . '
+                INNER JOIN ' . _DB_PREFIX_ . 'stock_available shared
+                    ON shared.id_product = sa.id_product
+                    AND shared.id_product_attribute = sa.id_product_attribute
+                    AND shared.id_shop = 0 AND shared.id_shop_group = ' . (int) $idShopGroup . '
+                SET sa.quantity = 0
+                WHERE sa.id_shop = ' . $idShop . ' AND sa.id_shop_group = 0
+                    ' . $attributeAssociation
+            )) {
+                return false;
+            }
+
+            if (!$db->execute('
+                INSERT INTO ' . _DB_PREFIX_ . 'stock_available
+                    (id_product, id_product_attribute, id_shop, id_shop_group, quantity, physical_quantity,
+                     reserved_quantity, depends_on_stock, out_of_stock, location)
+                SELECT shared.id_product, shared.id_product_attribute, ' . $idShop . ', 0, 0, 0, 0,
+                    shared.depends_on_stock, shared.out_of_stock, shared.location
+                FROM ' . _DB_PREFIX_ . 'stock_available shared
+                INNER JOIN ' . _DB_PREFIX_ . 'product_shop ps
+                    ON ps.id_product = shared.id_product AND ps.id_shop = ' . $idShop . '
+                WHERE shared.id_shop = 0 AND shared.id_shop_group = ' . (int) $idShopGroup . $sharedAttributeAssociation . '
+                    AND NOT EXISTS (
+                        SELECT 1 FROM ' . _DB_PREFIX_ . 'stock_available existing
+                        WHERE existing.id_product = shared.id_product
+                            AND existing.id_product_attribute = shared.id_product_attribute
+                            AND existing.id_shop = ' . $idShop . ' AND existing.id_shop_group = 0
+                    )
+            ')) {
+                return false;
+            }
+        }
+
+        // Stock movements reference id_stock_available; removing shared rows can hide their history in stock movement queries.
+        if (!$db->delete('stock_available', 'id_shop = 0 AND id_shop_group = ' . (int) $idShopGroup)) {
+            return false;
+        }
+
+        Cache::clean('StockAvailable::getQuantityAvailableByProduct_*');
+
+        return true;
     }
 
     /**
