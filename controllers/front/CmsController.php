@@ -69,9 +69,10 @@ class CmsControllerCore extends FrontController
                     $this->redirect_after = '404';
                     $this->redirect();
                 }
-            } else {
-                $this->assignCase = self::CMS_CASE_PAGE;
             }
+
+            // Render the CMS page for both public visits and authorized previews
+            $this->assignCase = self::CMS_CASE_PAGE;
         } elseif (Validate::isLoadedObject($this->cms_category) && $this->cms_category->active) {
             $this->assignCase = self::CMS_CASE_CATEGORY;
         } else {
@@ -201,6 +202,14 @@ class CmsControllerCore extends FrontController
             $page['body_classes']['cms-id-' . $this->cms->id] = true;
             if (!$this->cms->indexation) {
                 $page['meta']['robots'] = 'noindex';
+            }
+
+            // Let employees know they are previewing an inactive CMS page
+            if (!$this->cms->active) {
+                $page['admin_notifications']['inactive_cms_page'] = [
+                    'type' => 'warning',
+                    'message' => $this->trans('This page is not visible to your customers. You can see it because you are in preview mode.', [], 'Shop.Notifications.Warning'),
+                ];
             }
         }
 

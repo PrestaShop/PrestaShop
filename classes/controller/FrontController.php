@@ -1870,31 +1870,8 @@ class FrontControllerCore extends Controller
         $page_name = $this->getPageName();
         $meta_tags = Meta::getMetaTags($this->context->language->id, $page_name);
 
-        $my_account_controllers = [
-            'address',
-            'authentication',
-            'discount',
-            'history',
-            'identity',
-            'order-follow',
-            'order-slip',
-            'password',
-            'registration',
-            'guest-tracking',
-        ];
-
-        $body_classes = [
-            'lang-' . $this->context->language->iso_code => true,
-            'lang-rtl' => (bool) $this->context->language->is_rtl,
-            'country-' . $this->context->country->iso_code => true,
-            'currency-' . $this->context->currency->iso_code => true,
-            $this->getLayoutName() => true,
-            'page-' . $this->php_self => true,
-            'tax-display-' . ($this->getDisplayTaxesLabel() ? 'enabled' : 'disabled') => true,
-            'page-customer-account' => false,
-        ];
-
         $page = [
+            // Basic meta information
             'title' => '',
             'canonical' => $this->getCanonicalURL(),
             'meta' => [
@@ -1903,8 +1880,20 @@ class FrontControllerCore extends Controller
                 'robots' => 'index',
             ],
             'page_name' => $page_name,
-            'body_classes' => $body_classes,
+            // Classes that will be appended to the <body> tag in the HTML
+            'body_classes' => [
+                'lang-' . $this->context->language->iso_code => true,
+                'lang-rtl' => (bool) $this->context->language->is_rtl,
+                'country-' . $this->context->country->iso_code => true,
+                'currency-' . $this->context->currency->iso_code => true,
+                $this->getLayoutName() => true,
+                'page-' . $this->php_self => true,
+                'tax-display-' . ($this->getDisplayTaxesLabel() ? 'enabled' : 'disabled') => true,
+                'page-customer-account' => false,
+            ],
+            // Information bars shown on top of the page that are not closable, intended for admin only information
             'admin_notifications' => [],
+            // Translations for zxcvbn password strength library
             'password-policy' => [
                 'feedbacks' => [
                     0 => $this->getTranslator()->trans('Very weak', [], 'Shop.Theme.Global'),
@@ -1943,8 +1932,29 @@ class FrontControllerCore extends Controller
             ],
         ];
 
-        if (in_array($this->php_self, $my_account_controllers)) {
+        // If we are on any page related to customer account, add the corresponding body class
+        // Modules with their own custom account pages should follow the same logic for consistency
+        if (in_array($this->php_self, [
+            'address',
+            'authentication',
+            'discount',
+            'history',
+            'identity',
+            'order-follow',
+            'order-slip',
+            'password',
+            'registration',
+            'guest-tracking',
+        ])) {
             $page['body_classes']['page-customer-account'] = true;
+        }
+
+        // If the administrator can see the shop, inform him that the shop is in maintenance mode
+        if ($this->maintenance) {
+            $page['admin_notifications']['maintenance'] = [
+                'type' => 'info',
+                'message' => $this->trans('The shop is currently in maintenance mode.', [], 'Shop.Notifications.Warning'),
+            ];
         }
 
         $this->templateVarPageCache = $page;
