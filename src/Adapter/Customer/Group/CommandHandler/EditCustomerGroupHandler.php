@@ -10,7 +10,6 @@ namespace PrestaShop\PrestaShop\Adapter\Customer\Group\CommandHandler;
 
 use Cache;
 use Hook;
-use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\CategoryReductionRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Validate\CustomerGroupValidator;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
@@ -28,7 +27,6 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
         private readonly CustomerGroupValidator $customerGroupValidator,
         private readonly GroupRepository $customerGroupRepository,
         private readonly ModuleRepository $moduleRepository,
-        private readonly CategoryReductionRepository $categoryReductionRepository,
         private readonly EmployeeContext $employeeContext,
     ) {
     }
@@ -81,7 +79,7 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
 
         $groupId = $command->getCustomerGroupId()->getValue();
         if (null !== $command->getCategoryReductions()) {
-            $this->categoryReductionRepository->setCategoryReductions($groupId, $command->getCategoryReductions());
+            $this->customerGroupRepository->setCategoryReductions($groupId, $command->getCategoryReductions());
         }
         $this->customerGroupRepository->partialUpdate($customerGroup, $propertiesToUpdate);
 

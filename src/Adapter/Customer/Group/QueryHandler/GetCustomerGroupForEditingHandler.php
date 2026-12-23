@@ -8,7 +8,6 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Adapter\Customer\Group\QueryHandler;
 
 use PrestaShop\Decimal\DecimalNumber;
-use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\CategoryReductionRepository;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsQueryHandler;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundException;
@@ -22,7 +21,6 @@ class GetCustomerGroupForEditingHandler implements GetCustomerGroupForEditingHan
 {
     public function __construct(
         private readonly GroupRepository $customerGroupRepository,
-        private readonly CategoryReductionRepository $categoryReductionRepository,
     ) {
     }
 
@@ -43,7 +41,7 @@ class GetCustomerGroupForEditingHandler implements GetCustomerGroupForEditingHan
             ? $this->customerGroupRepository->getAuthorizedModuleIds($customerGroupId->getValue(), $moduleShopId)
             : null;
 
-        $categoryReductions = $this->categoryReductionRepository->getCategoryReductions($customerGroupId->getValue());
+        $categoryReductions = $this->customerGroupRepository->getCategoryReductions($customerGroupId->getValue());
 
         return new EditableCustomerGroup(
             $customerGroupId->getValue(),
