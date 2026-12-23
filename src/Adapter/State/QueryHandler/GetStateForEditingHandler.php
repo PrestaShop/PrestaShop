@@ -40,7 +40,7 @@ class GetStateForEditingHandler implements GetStateForEditingHandlerInterface
         return new EditableState(
             $stateId,
             new CountryId((int) $state->id_country),
-            new ZoneId((int) $state->id_zone),
+            (int) $state->id_zone > 0 ? new ZoneId((int) $state->id_zone) : null,
             (string) $state->name,
             $state->iso_code,
             (bool) $state->active,
