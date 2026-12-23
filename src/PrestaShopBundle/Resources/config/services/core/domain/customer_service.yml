@@ -36,6 +36,7 @@ services:
     autoconfigure: true
     arguments:
       - '@prestashop.adapter.legacy.configuration'
+      - '@PrestaShop\PrestaShop\Core\Language\LanguageRepositoryInterface'
 
   prestashop.core.domain.customer_service.command_handler.forward_customer_thread_handler:
     class: 'PrestaShop\PrestaShop\Core\Domain\CustomerService\CommandHandler\ForwardCustomerThreadHandler'
