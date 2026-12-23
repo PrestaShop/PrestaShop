@@ -148,7 +148,10 @@ class CombinationCore extends ObjectModel
             }
         }
 
-        if (!$this->hasMultishopEntries() && !$this->deleteAssociations()) {
+        // Feature values are removed here rather than in deleteAssociations(), which setAttributes() also
+        // calls: replacing the attributes of a combination must keep its feature values.
+        if (!$this->hasMultishopEntries()
+            && (!$this->deleteAssociations() || !$this->deleteFeatureValues())) {
             return false;
         }
 
@@ -285,16 +288,20 @@ class CombinationCore extends ObjectModel
             'product_attribute_image',
             '`id_product_attribute` = ' . (int) $this->id
         );
-        $result = $result && Db::getInstance()->delete(
-            'feature_product_attribute',
-            '`id_product_attribute` = ' . (int) $this->id
-        );
 
         if ($result) {
             Hook::exec('actionAttributeCombinationDelete', ['id_product_attribute' => (int) $this->id]);
         }
 
         return $result;
+    }
+
+    protected function deleteFeatureValues(): bool
+    {
+        return Db::getInstance()->delete(
+            'feature_product_attribute',
+            '`id_product_attribute` = ' . (int) $this->id
+        );
     }
 
     /**
