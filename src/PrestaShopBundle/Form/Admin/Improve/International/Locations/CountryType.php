@@ -22,6 +22,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Validator\Constraints\GreaterThanOrEqual;
 use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class CountryType extends AbstractType
@@ -107,8 +108,11 @@ class CountryType extends AbstractType
                 'placeholder' => $this->translator->trans('Default store currency', [], 'Admin.International.Feature'),
             ])
             ->add('zone', ChoiceType::class, [
-                'required' => false,
+                'required' => true,
                 'label' => $this->translator->trans('Zone', [], 'Admin.Global'),
+                'constraints' => [
+                    new NotBlank(),
+                ],
                 'choices' => $this->zoneChoiceProvider->getChoices(
                     [
                         'active' => false,

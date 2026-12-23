@@ -154,7 +154,7 @@ class CountryControllerTest extends FormGridControllerTestCase
      *
      * @return int
      */
-    public function testEditCountryWithoutZone(int $countryId): int
+    public function testEditCountryWithoutZoneRequiresToChooseOne(int $countryId): int
     {
         $this->client->disableReboot();
         $this->resetGridFilters();
@@ -174,7 +174,7 @@ class CountryControllerTest extends FormGridControllerTestCase
         $this->assertSame('', $form['country[zone]']->getValue());
 
         $this->client->submit($form);
-        $this->assertResponseRedirects();
+        $this->assertFalse($this->client->getResponse()->isRedirect());
         $this->assertSame(0, $this->getCountryZone($countryId));
 
         $this->editEntityFromPage(['countryId' => $countryId], ['country[zone]' => 2]);
@@ -184,7 +184,7 @@ class CountryControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testEditCountryWithoutZone
+     * @depends testEditCountryWithoutZoneRequiresToChooseOne
      *
      * @param int $countryId
      */
