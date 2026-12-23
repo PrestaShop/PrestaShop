@@ -1294,4 +1294,21 @@ class ToolsTest extends TestCase
             @unlink($fileName);
         }
     }
+
+    /**
+     * @dataProvider truncateProvider
+     */
+    public function testTruncate(string $string, int $maxLength, string $expected): void
+    {
+        $this->assertSame($expected, Tools::truncate($string, $maxLength));
+    }
+
+    public static function truncateProvider(): iterable
+    {
+        yield 'short string kept' => ['Hello', 10, 'Hello'];
+        yield 'ascii' => ['Hello world', 8, 'Hello...'];
+        yield 'latin-1 accents' => ['Équipé à fond', 8, 'Équip...'];
+        yield 'cyrillic' => ['Привет мир', 8, 'Приве...'];
+        yield 'euro sign' => ['Prix 100 € TTC', 13, 'Prix 100 €...'];
+    }
 }
