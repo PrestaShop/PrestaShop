@@ -209,6 +209,12 @@
         "symfony/stopwatch": "~6.4.0",
         "vincentlanglet/twig-cs-fixer": "^3.1"
     },
+    "replace": {
+        "paragonie/random_compat": "*",
+        "symfony/polyfill-php72": "*",
+        "symfony/polyfill-php80": "*",
+        "symfony/polyfill-php81": "*"
+    },
     "repositories": {
         "api-platform-core": {
             "type": "vcs",
