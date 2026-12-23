@@ -5,6 +5,7 @@
  */
 use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
 use PrestaShop\PrestaShop\Core\Addon\Theme\ThemeManagerBuilder;
+use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 use PrestaShop\PrestaShop\Core\Foundation\Filesystem\FileSystem;
 use PrestaShop\PrestaShop\Core\Security\Permission;
 
@@ -1997,7 +1998,9 @@ class AdminTranslationsControllerCore extends AdminController
                     $module_instances[$tmp_instance->displayName] = $tmp_instance;
                 }
             }
-            ksort($module_instances);
+
+            // Order modules by their displayed names.
+            FormChoiceFormatter::sortChoicesByLabel($module_instances, $this->context->language->locale);
 
             return $module_instances;
         }

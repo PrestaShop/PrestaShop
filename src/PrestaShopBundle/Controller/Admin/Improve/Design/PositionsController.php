@@ -27,6 +27,7 @@ use PrestaShop\PrestaShop\Core\Domain\Hook\Query\GetHookStatus;
 use PrestaShop\PrestaShop\Core\Domain\Hook\Query\GetPossibleHooksForModule;
 use PrestaShop\PrestaShop\Core\Domain\Hook\QueryResult\HookStatus;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
+use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 use PrestaShop\PrestaShop\Core\Shop\ShopContextInterface;
 use PrestaShopBundle\Controller\Admin\PrestaShopAdminController;
 use PrestaShopBundle\Form\Admin\Improve\Design\HookModuleType;
@@ -480,7 +481,9 @@ class PositionsController extends PrestaShopAdminController
                 $choices[$module->displayName] = (int) $module->id;
             }
         }
-        ksort($choices);
+
+        // Order modules by their displayed names.
+        FormChoiceFormatter::sortChoicesByLabel($choices);
 
         return $choices;
     }
