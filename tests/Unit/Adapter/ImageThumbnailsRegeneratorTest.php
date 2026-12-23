@@ -57,6 +57,25 @@ class ImageThumbnailsRegeneratorTest extends TestCase
         yield 'failure' => ['echo "boom"; exit(1);', ['boom']];
     }
 
+    public function testKilledWorkerDoesNotStopTheOthers(): void
+    {
+        if (!function_exists('posix_kill')) {
+            $this->markTestSkipped('The posix extension is required to kill a worker.');
+        }
+
+        $finishedFile = $this->imageDir . 'finished';
+        $regenerator = $this->createRegenerator(sprintf(
+            'if (in_array("--worker=0/2", $argv, true)) { posix_kill(getmypid(), 9); } usleep(500000); touch(%s);',
+            var_export($finishedFile, true)
+        ));
+        $regenerator->setWorkers(2);
+
+        $errors = $regenerator->regenerateNewImages($this->imageDir, [$this->createImageType('home'), $this->createImageType('large')], true);
+
+        $this->assertSame(['The process has been signaled with signal "9".'], $errors);
+        $this->assertFileExists($finishedFile);
+    }
+
     public function testWorkersDeleteTheirOwnProductThumbnails(): void
     {
         $repository = $this->createMock(ProductImageRepository::class);

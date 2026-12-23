@@ -17,6 +17,7 @@ use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\ImageTypeException
 use PrestaShop\PrestaShop\Core\Image\ImageFormatConfiguration;
 use PrestaShop\PrestaShop\Core\Language\LanguageRepositoryInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Process\Exception\ProcessSignaledException;
 use Symfony\Component\Process\PhpExecutableFinder;
 use Symfony\Component\Process\Process;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -316,7 +317,14 @@ class ImageThumbnailsRegenerator
 
         $errors = [];
         foreach ($processes as $process) {
-            $exitCode = $process->wait();
+            try {
+                $exitCode = $process->wait();
+            } catch (ProcessSignaledException $e) {
+                // Leaving the loop would stop the workers still running, after they deleted their thumbnails
+                $errors[] = $e->getMessage();
+
+                continue;
+            }
             if ($exitCode === self::WORKER_TIMEOUT_EXIT_CODE) {
                 $errors[] = 'timeout';
             } elseif ($exitCode !== 0) {
@@ -332,8 +340,11 @@ class ImageThumbnailsRegenerator
      */
     protected function getWorkerCommand(): array
     {
+        $phpIni = php_ini_loaded_file();
+
         return [
             (new PhpExecutableFinder())->find(false) ?: PHP_BINARY,
+            ...($phpIni ? ['-c', $phpIni] : []),
             '-d',
             'memory_limit=' . ini_get('memory_limit'),
             _PS_ROOT_DIR_ . '/bin/console',

@@ -239,6 +239,10 @@ class ImageManagerTest extends TestCase
 
     public function testExifOrientationIsAppliedToEveryResizeOfTheSource(): void
     {
+        if (!function_exists('exif_read_data')) {
+            $this->markTestSkipped('The exif extension is required to read the orientation.');
+        }
+
         // 400x200 pixels displayed as 200x400 once rotated
         $source = $this->createSource(400, 200);
         $content = file_get_contents($source);
