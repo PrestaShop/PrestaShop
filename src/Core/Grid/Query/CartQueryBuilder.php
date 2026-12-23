@@ -25,6 +25,17 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
     private const CUSTOMER_ONLINE_TIME = 1800; // 30 min
 
     /**
+     * Alias of the joined table each filter reads. Filters missing from this list only read the cart table.
+     */
+    private const FILTER_JOINS = [
+        'id_order' => 'o',
+        'status' => 'o',
+        'customer_name' => 'cu',
+        'carrier_name' => 'ca',
+        'customer_online' => 'co',
+    ];
+
+    /**
      * @param Connection $connection
      * @param string $dbPrefix
      * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
@@ -44,7 +55,7 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
      */
     public function getSearchQueryBuilder(SearchCriteriaInterface $searchCriteria)
     {
-        $qb = $this->getQueryBuilder($searchCriteria);
+        $qb = $this->getQueryBuilder($searchCriteria, array_unique(self::FILTER_JOINS));
 
         $qb
             ->select('c.`id_cart`')
@@ -74,7 +85,11 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
      */
     public function getCountQueryBuilder(SearchCriteriaInterface $searchCriteria)
     {
-        return $this->getQueryBuilder($searchCriteria)
+        // These are all LEFT JOINs, so one that no filter reads cannot change how many carts are found,
+        // but it is still resolved for every cart of the shop: only join what the filters need.
+        $joins = array_unique(array_intersect_key(self::FILTER_JOINS, $searchCriteria->getFilters()));
+
+        return $this->getQueryBuilder($searchCriteria, $joins)
             ->select('COUNT(DISTINCT c.`id_cart`)');
     }
 
@@ -98,12 +113,13 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
      * Gets query builder with the common sql used for displaying carts list and applying filter actions.
      *
      * @param SearchCriteriaInterface $searchCriteria
+     * @param string[] $joins aliases of the tables to join, among the values of FILTER_JOINS
      *
      * @return QueryBuilder
      *
      * @throws InvalidArgumentException
      */
-    private function getQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder
+    private function getQueryBuilder(SearchCriteriaInterface $searchCriteria, array $joins): QueryBuilder
     {
         if (!$searchCriteria instanceof ShopSearchCriteriaInterface) {
             throw new InvalidArgumentException('Invalid search criteria type');
@@ -111,43 +127,51 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
 
         $filters = $searchCriteria->getFilters();
 
-        $qbOnline = $this->connection
-            ->createQueryBuilder()
-            ->select('DISTINCT co.`id_guest`')
-            ->from($this->dbPrefix . 'connections', 'co')
-            ->where('co.`date_add` > DATE_SUB(\'' . pSQL(date('Y-m-d H:i:00', time())) . '\', INTERVAL ' . self::CUSTOMER_ONLINE_TIME . ' SECOND)');
-
         $qb = $this->connection
             ->createQueryBuilder()
             ->from($this->dbPrefix . 'cart', 'c');
 
-        $qb->leftJoin(
-            'c',
-            $this->dbPrefix . 'carrier',
-            'ca',
-            'c.`id_carrier` = ca.`id_carrier`'
-        );
+        if (in_array('ca', $joins, true)) {
+            $qb->leftJoin(
+                'c',
+                $this->dbPrefix . 'carrier',
+                'ca',
+                'c.`id_carrier` = ca.`id_carrier`'
+            );
+        }
 
-        $qb->leftJoin(
-            'c',
-            $this->dbPrefix . 'orders',
-            'o',
-            'c.`id_cart` = o.`id_cart`'
-        );
+        if (in_array('o', $joins, true)) {
+            $qb->leftJoin(
+                'c',
+                $this->dbPrefix . 'orders',
+                'o',
+                'c.`id_cart` = o.`id_cart`'
+            );
+        }
 
-        $qb->leftJoin(
-            'c',
-            $this->dbPrefix . 'customer',
-            'cu',
-            'c.`id_customer` = cu.`id_customer`'
-        );
+        if (in_array('cu', $joins, true)) {
+            $qb->leftJoin(
+                'c',
+                $this->dbPrefix . 'customer',
+                'cu',
+                'c.`id_customer` = cu.`id_customer`'
+            );
+        }
 
-        $qb->leftJoin(
-            'c',
-            '(' . $qbOnline->getSQL() . ')',
-            'co',
-            'co.`id_guest` = c.`id_guest`'
-        );
+        if (in_array('co', $joins, true)) {
+            $qbOnline = $this->connection
+                ->createQueryBuilder()
+                ->select('DISTINCT co.`id_guest`')
+                ->from($this->dbPrefix . 'connections', 'co')
+                ->where('co.`date_add` > DATE_SUB(\'' . pSQL(date('Y-m-d H:i:00', time())) . '\', INTERVAL ' . self::CUSTOMER_ONLINE_TIME . ' SECOND)');
+
+            $qb->leftJoin(
+                'c',
+                '(' . $qbOnline->getSQL() . ')',
+                'co',
+                'co.`id_guest` = c.`id_guest`'
+            );
+        }
 
         $qb->leftJoin(
             'c',
