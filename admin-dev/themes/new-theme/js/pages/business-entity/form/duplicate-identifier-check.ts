@@ -7,7 +7,7 @@ import BusinessEntityIdentifierCollection, {
   BusinessEntityIdentifier,
 } from '@pages/business-entity/form/business-entity-identifier-collection';
 import {ConfirmModal} from '@components/modal';
-import {escape} from 'lodash';
+import escape from 'lodash/escape';
 
 interface Duplicate {
   label: string;
