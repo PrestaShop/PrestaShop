@@ -25,6 +25,7 @@ class EditableBusinessEntityTest extends TestCase
             BusinessEntityStatus::ACTIVE,
             5,
             2,
+            [4 => 'FR123'],
         );
 
         $this->assertSame(10, $editable->getBusinessEntityId());
@@ -35,11 +36,12 @@ class EditableBusinessEntityTest extends TestCase
         $this->assertSame(BusinessEntityStatus::ACTIVE, $editable->getStatus());
         $this->assertSame(5, $editable->getCustomerGroupId());
         $this->assertSame(2, $editable->getShopId());
+        $this->assertSame([4 => 'FR123'], $editable->getIdentifierValues());
     }
 
     public function testItAcceptsNullLegalNameAndExternalRef(): void
     {
-        $editable = new EditableBusinessEntity(1, 'Name', null, null, false, BusinessEntityStatus::PENDING, 3, 1);
+        $editable = new EditableBusinessEntity(1, 'Name', null, null, false, BusinessEntityStatus::PENDING, 3, 1, []);
 
         $this->assertNull($editable->getLegalName());
         $this->assertNull($editable->getExternalRef());

@@ -15,6 +15,9 @@ use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
  */
 class EditableBusinessEntity
 {
+    /**
+     * @param array<int, string> $identifierValues values indexed by business identifier id
+     */
     public function __construct(
         private readonly int $businessEntityId,
         private readonly string $name,
@@ -24,6 +27,7 @@ class EditableBusinessEntity
         private readonly BusinessEntityStatus $status,
         private readonly int $customerGroupId,
         private readonly int $shopId,
+        private readonly array $identifierValues,
     ) {
     }
 
@@ -65,5 +69,13 @@ class EditableBusinessEntity
     public function getShopId(): int
     {
         return $this->shopId;
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function getIdentifierValues(): array
+    {
+        return $this->identifierValues;
     }
 }

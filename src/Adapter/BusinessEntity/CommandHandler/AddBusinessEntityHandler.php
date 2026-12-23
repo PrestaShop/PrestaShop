@@ -11,10 +11,12 @@ namespace PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler;
 use Address;
 use Exception;
 use PrestaShop\PrestaShop\Adapter\Address\Repository\AddressRepository;
+use PrestaShop\PrestaShop\Adapter\BusinessEntity\Identifier\BusinessEntityIdentifierUpdater;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Address\ValueObject\AddressId;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\AddBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\CommandHandler\AddBusinessEntityHandlerInterface;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessIdentifierNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\UnableToCreateBusinessEntityAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\AbstractBusinessEntityAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
@@ -31,6 +33,7 @@ final class AddBusinessEntityHandler implements AddBusinessEntityHandlerInterfac
 {
     public function __construct(
         private readonly BusinessEntityRepository $businessEntityRepository,
+        private readonly BusinessEntityIdentifierUpdater $identifierUpdater,
         private readonly AddressRepository $addressRepository,
         #[Autowire(service: 'prestashop.adapter.legacy.logger')]
         private readonly LoggerInterface $logger,
@@ -38,6 +41,7 @@ final class AddBusinessEntityHandler implements AddBusinessEntityHandlerInterfac
     }
 
     /**
+     * @throws BusinessIdentifierNotFoundException
      * @throws UnableToCreateBusinessEntityAddress
      */
     public function handle(AddBusinessEntityCommand $command): BusinessEntityId
@@ -50,6 +54,8 @@ final class AddBusinessEntityHandler implements AddBusinessEntityHandlerInterfac
         $businessEntity->setStatus($command->getStatus());
         $businessEntity->setIdShop($command->getShopId());
         $businessEntity->setIdCustomerGroup($command->getCustomerGroupId());
+
+        $this->identifierUpdater->update($businessEntity, $command->getIdentifiers());
 
         /** @var AddressId[] $createdAddressIds */
         $createdAddressIds = [];

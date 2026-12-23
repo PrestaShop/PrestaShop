@@ -100,7 +100,12 @@ class BusinessEntity
     private Collection $businessEntityAddresses;
 
     /**
-     * @ORM\OneToMany(targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntityIdentifier", mappedBy="businessEntity")
+     * @ORM\OneToMany(
+     *     targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntityIdentifier",
+     *     mappedBy="businessEntity",
+     *     cascade={"persist", "remove"},
+     *     orphanRemoval=true
+     * )
      *
      * @var Collection<BusinessEntityIdentifier>
      */
@@ -299,6 +304,20 @@ class BusinessEntity
         $this->businessEntityIdentifiers->removeElement($businessEntityIdentifier);
 
         return $this;
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    public function getIdentifierValues(): array
+    {
+        $identifierValues = [];
+        foreach ($this->businessEntityIdentifiers as $businessEntityIdentifier) {
+            $identifierValues[$businessEntityIdentifier->getBusinessIdentifier()->getId()] = $businessEntityIdentifier->getValue();
+        }
+        ksort($identifierValues);
+
+        return $identifierValues;
     }
 
     /**

@@ -48,6 +48,7 @@ final class GetBusinessEntityForEditingHandler implements GetBusinessEntityForEd
             $businessEntity->getStatus(),
             $businessEntity->getIdCustomerGroup(),
             $businessEntity->getIdShop(),
+            $businessEntity->getIdentifierValues(),
         );
     }
 }
