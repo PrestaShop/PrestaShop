@@ -25,18 +25,39 @@ Feature: CustomerGroup Management
       | name[fr-FR]             | Name FR           |
       | reduction               | 1.23              |
       | displayPriceTaxExcluded | true              |
-      | showPrice               | true              |
+      | showPrices              | true              |
       | shopIds                 | shop1,shop2,shop4 |
-    # See CustomerGroupFeatureContext::transformEditableCustomerGroup
-    Then customer group "CustomerGroup1" have the following values:
-      | customer group          | value             |
-      | reference_id            | CustomerGroup1    |
+    Then customer group "CustomerGroup1" should have the following values:
       | name[en-US]             | Name EN           |
       | name[fr-FR]             | Name FR           |
       | reduction               | 1.23              |
       | displayPriceTaxExcluded | true              |
-      | showPrice               | true              |
+      | showPrices              | true              |
       | shopIds                 | shop1,shop2,shop4 |
+
+  Scenario: The length of the name is counted in characters, not in bytes
+    When I create a customer group "CyrillicGroup" with the following details:
+      | name[en-US]             | Оптовые покупатели из Варшавы |
+      | reduction               | 0                             |
+      | displayPriceTaxExcluded | false                         |
+      | showPrices              | true                          |
+      | shopIds                 | shop1                         |
+    Then customer group "CyrillicGroup" should have the following values:
+      | name[en-US]             | Оптовые покупатели из Варшавы |
+      | name[fr-FR]             | Оптовые покупатели из Варшавы |
+      | reduction               | 0                             |
+      | displayPriceTaxExcluded | false                         |
+      | showPrices              | true                          |
+      | shopIds                 | shop1                         |
+
+  Scenario: The name cannot contain < > { }
+    When I create a customer group "InvalidNameGroup" with the following details:
+      | name[en-US]             | <b>{wholesale} |
+      | reduction               | 0              |
+      | displayPriceTaxExcluded | false          |
+      | showPrices              | true           |
+      | shopIds                 | shop1          |
+    Then I should get an error that the customer group name is invalid
 
   Scenario: Update the created customer group
     When I update customer group "CustomerGroup1" with the following details:
@@ -44,41 +65,35 @@ Feature: CustomerGroup Management
       | name[fr-FR]             | New Name FR |
       | reduction               | 2.56        |
       | displayPriceTaxExcluded | false       |
-      | showPrice               | false       |
+      | showPrices              | false       |
       | shopIds                 | shop2,shop3 |
-    Then customer group "CustomerGroup1" have the following values:
-      | customer group          | value          |
-      | reference_id            | CustomerGroup1 |
+    Then customer group "CustomerGroup1" should have the following values:
       | name[en-US]             | New Name EN    |
       | name[fr-FR]             | New Name FR    |
       | reduction               | 2.56           |
       | displayPriceTaxExcluded | false          |
-      | showPrice               | false          |
+      | showPrices              | false          |
       | shopIds                 | shop2,shop3    |
     # Test partial update
     When I update customer group "CustomerGroup1" with the following details:
       | displayPriceTaxExcluded | true |
-      | showPrice               | true |
-    Then customer group "CustomerGroup1" have the following values:
-      | customer group          | value          |
-      | reference_id            | CustomerGroup1 |
+      | showPrices              | true |
+    Then customer group "CustomerGroup1" should have the following values:
       | name[en-US]             | New Name EN    |
       | name[fr-FR]             | New Name FR    |
       | reduction               | 2.56           |
       | displayPriceTaxExcluded | true           |
-      | showPrice               | true           |
+      | showPrices              | true           |
       | shopIds                 | shop2,shop3    |
     # Test partial update
     When I update customer group "CustomerGroup1" with the following details:
       | name[en-US] | Partial New Name EN |
-    Then customer group "CustomerGroup1" have the following values:
-      | customer group          | value               |
-      | reference_id            | CustomerGroup1      |
+    Then customer group "CustomerGroup1" should have the following values:
       | name[en-US]             | Partial New Name EN |
       | name[fr-FR]             | New Name FR         |
       | reduction               | 2.56                |
       | displayPriceTaxExcluded | true                |
-      | showPrice               | true                |
+      | showPrices              | true                |
       | shopIds                 | shop2,shop3         |
 
   Scenario: The reduction must be between 0 and 100
@@ -87,7 +102,7 @@ Feature: CustomerGroup Management
       | name[fr-FR]             | Name FR |
       | reduction               | 150     |
       | displayPriceTaxExcluded | true    |
-      | showPrice               | true    |
+      | showPrices              | true    |
       | shopIds                 | shop1   |
     Then I should get an error that the customer group reduction is invalid
     When I create a customer group "InvalidCustomerGroup" with the following details:
@@ -95,7 +110,7 @@ Feature: CustomerGroup Management
       | name[fr-FR]             | Name FR |
       | reduction               | -1      |
       | displayPriceTaxExcluded | true    |
-      | showPrice               | true    |
+      | showPrices              | true    |
       | shopIds                 | shop1   |
     Then I should get an error that the customer group reduction is invalid
     When I create a customer group "CustomerGroup2" with the following details:
@@ -103,7 +118,7 @@ Feature: CustomerGroup Management
       | name[fr-FR]             | Name FR |
       | reduction               | 0       |
       | displayPriceTaxExcluded | true    |
-      | showPrice               | true    |
+      | showPrices              | true    |
       | shopIds                 | shop1   |
     And I update customer group "CustomerGroup2" with the following details:
       | reduction | 150 |
@@ -113,14 +128,12 @@ Feature: CustomerGroup Management
     Then I should get an error that the customer group reduction is invalid
     When I update customer group "CustomerGroup2" with the following details:
       | reduction | 100 |
-    Then customer group "CustomerGroup2" have the following values:
-      | customer group          | value          |
-      | reference_id            | CustomerGroup2 |
+    Then customer group "CustomerGroup2" should have the following values:
       | name[en-US]             | Name EN        |
       | name[fr-FR]             | Name FR        |
       | reduction               | 100            |
       | displayPriceTaxExcluded | true           |
-      | showPrice               | true           |
+      | showPrices              | true           |
       | shopIds                 | shop1          |
 
   Scenario: Delete the customer group

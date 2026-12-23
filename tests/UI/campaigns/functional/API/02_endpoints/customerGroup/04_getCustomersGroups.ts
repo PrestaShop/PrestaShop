@@ -82,7 +82,7 @@ describe('API : GET /customers/groups', async () => {
           'customers',
           'name',
           'reductionPercent',
-          'showPrice',
+          'showPrices',
         );
       }
     });
@@ -146,7 +146,7 @@ describe('API : GET /customers/groups', async () => {
         expect(reductionPercent).to.equal(jsonResponse.items[idxItem].reductionPercent);
 
         const showPrice = (await boCustomerGroupsPage.getTextColumn(page, 1, 'show_prices') === 'Yes');
-        expect(showPrice).to.equal(jsonResponse.items[idxItem].showPrice);
+        expect(showPrice).to.equal(jsonResponse.items[idxItem].showPrices);
       }
     });
 

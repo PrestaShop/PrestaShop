@@ -86,13 +86,13 @@ Feature: Duplicate discount
       | name[en-US]             | VIP Members       |
       | reduction               | 0.0               |
       | displayPriceTaxExcluded | false             |
-      | showPrice               | true              |
+      | showPrices              | true              |
       | shopIds                 | shop1             |
     And I create a customer group "group2" with the following details:
       | name[en-US]             | Premium Members   |
       | reduction               | 0.0               |
       | displayPriceTaxExcluded | false             |
-      | showPrice               | true              |
+      | showPrices              | true              |
       | shopIds                 | shop1             |
     When I create a "cart_level" discount "discount_with_groups" with following properties:
       | name[en-US]              | VIP and Premium discount |

@@ -171,7 +171,7 @@ class CQRSApiSerializerTest extends KernelTestCase
                 ],
                 'reductionPercent' => 12.87,
                 'displayPriceTaxExcluded' => false,
-                'showPrice' => true,
+                'showPrices' => true,
                 'shopIds' => [1, 3],
             ],
             $addCustomerGroupCommand,
@@ -340,7 +340,7 @@ class CQRSApiSerializerTest extends KernelTestCase
                 ],
                 'reductionPercent' => 10.3,
                 'displayPriceTaxExcluded' => true,
-                'showPrice' => true,
+                'showPrices' => true,
                 'shopIds' => [1],
             ],
             new AddCustomerGroupCommand(
@@ -355,10 +355,11 @@ class CQRSApiSerializerTest extends KernelTestCase
             ),
         ];
 
-        $customerGroupQuery = new GetCustomerGroupForEditing(51);
+        $customerGroupQuery = new GetCustomerGroupForEditing(51, 1);
         yield 'value object with wrong parameter name converted via mapping' => [
             [
                 'groupId' => 51,
+                'shopId' => 1,
             ],
             $customerGroupQuery,
             [
@@ -366,10 +367,11 @@ class CQRSApiSerializerTest extends KernelTestCase
             ],
         ];
 
-        $customerGroupQuery = new GetCustomerGroupForEditing(51);
+        $customerGroupQuery = new GetCustomerGroupForEditing(51, 1);
         yield 'value object with proper parameter, extra mapping for normalization should ignore absent data and not override it with null' => [
             [
                 'customerGroupId' => 51,
+                'shopId' => 1,
             ],
             $customerGroupQuery,
             [
@@ -378,16 +380,29 @@ class CQRSApiSerializerTest extends KernelTestCase
             ],
         ];
 
-        $customerGroupQuery = new GetCustomerGroupForEditing(51);
+        $customerGroupQuery = new GetCustomerGroupForEditing(51, 1);
         yield 'value object with wrong parameter plus extra mapping for normalization' => [
             [
                 'groupId' => 51,
+                'shopId' => 1,
             ],
             $customerGroupQuery,
             [
                 '[groupId]' => '[customerGroupId]',
                 '[id]' => '[customerGroupId]',
                 '[reduction]' => '[reductionPercent]',
+            ],
+        ];
+
+        $customerGroupQuery = new GetCustomerGroupForEditing(51, null);
+        yield 'nullable parameter without default value given as null' => [
+            [
+                'groupId' => 51,
+                'shopId' => null,
+            ],
+            $customerGroupQuery,
+            [
+                '[groupId]' => '[customerGroupId]',
             ],
         ];
 
@@ -1053,6 +1068,8 @@ class CQRSApiSerializerTest extends KernelTestCase
             [
                 1,
             ],
+            [],
+            [],
         );
         yield 'normalize object with displayPriceTaxExcluded that is a getter not starting by get' => [
             $editableCustomerGroup,
@@ -1064,10 +1081,12 @@ class CQRSApiSerializerTest extends KernelTestCase
                 ],
                 'reduction' => 10.67,
                 'displayPriceTaxExcluded' => false,
-                'showPrice' => true,
+                'showPrices' => true,
                 'shopIds' => [
                     1,
                 ],
+                'categoryReductions' => [],
+                'authorizedModuleIds' => [],
             ],
         ];
 
@@ -1082,10 +1101,12 @@ class CQRSApiSerializerTest extends KernelTestCase
                 'reduction' => 10.67,
                 'reductionPercent' => 10.67,
                 'displayPriceTaxExcluded' => false,
-                'showPrice' => true,
+                'showPrices' => true,
                 'shopIds' => [
                     1,
                 ],
+                'categoryReductions' => [],
+                'authorizedModuleIds' => [],
             ],
             [
                 '[reduction]' => '[reductionPercent]',

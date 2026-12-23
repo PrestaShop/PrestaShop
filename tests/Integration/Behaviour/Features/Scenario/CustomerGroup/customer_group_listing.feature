@@ -34,13 +34,13 @@ Feature: Customer groups listing actions
       | name[en-US]             | Shop2 visitors |
       | reduction               | 0              |
       | displayPriceTaxExcluded | false          |
-      | showPrice               | true           |
+      | showPrices              | true           |
       | shopIds                 | shop1,shop2    |
     And I create a customer group "shop2_other_group" with the following details:
       | name[en-US]             | Shop2 other |
       | reduction               | 0           |
       | displayPriceTaxExcluded | false       |
-      | showPrice               | true        |
+      | showPrices              | true        |
       | shopIds                 | shop2       |
     And the default customer groups for shop "shop2" are "shop2_visitors_group", "shop2_other_group" and "shop2_other_group"
     Then the default customer groups for shop "shop2" should be named "Shop2 visitors", "Shop2 other" and "Shop2 other"
@@ -57,7 +57,7 @@ Feature: Customer groups listing actions
       | name[en-US]             | Shop group guests |
       | reduction               | 0                 |
       | displayPriceTaxExcluded | false             |
-      | showPrice               | true              |
+      | showPrices              | true              |
       | shopIds                 | shop1,shop2       |
     And the default customer groups for shop group "default_shop_group" are "visitors_group", "shop_group_guests_group" and "customers_group"
     And single shop "shop1" context is loaded
@@ -76,7 +76,7 @@ Feature: Customer groups listing actions
       | name[en-US]             | Overridden guests |
       | reduction               | 0                 |
       | displayPriceTaxExcluded | false             |
-      | showPrice               | true              |
+      | showPrices              | true              |
       | shopIds                 | overriding_shop   |
     And the default customer groups for shop group "overriding_shop_group" are "visitors_group", "overridden_guests_group" and "customers_group"
     And the default customer groups for shop "overriding_shop" are "visitors_group", "guests_group" and "customers_group"
@@ -89,13 +89,13 @@ Feature: Customer groups listing actions
       | name[en-US]             | Bulk group 1 |
       | reduction               | 0            |
       | displayPriceTaxExcluded | false        |
-      | showPrice               | true         |
+      | showPrices              | true         |
       | shopIds                 | shop1        |
     And I create a customer group "bulk_group_2" with the following details:
       | name[en-US]             | Bulk group 2 |
       | reduction               | 5            |
       | displayPriceTaxExcluded | true         |
-      | showPrice               | false        |
+      | showPrices              | false        |
       | shopIds                 | shop1,shop2  |
     When I bulk delete customer groups "bulk_group_1, guests_group, bulk_group_2"
     Then I should get a bulk customer group exception refusing 1 default group

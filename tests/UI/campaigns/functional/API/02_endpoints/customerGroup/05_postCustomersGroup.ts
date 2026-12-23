@@ -73,7 +73,7 @@ describe('API : POST /customers/groups', async () => {
           },
           reductionPercent: createGroup.discount,
           displayPriceTaxExcluded: createGroup.priceDisplayMethod === 'Tax excluded',
-          showPrice: createGroup.shownPrices,
+          showPrices: createGroup.shownPrices,
         },
       });
       expect(apiResponse.status()).to.eq(201);
@@ -91,7 +91,7 @@ describe('API : POST /customers/groups', async () => {
         'names',
         'reductionPercent',
         'displayPriceTaxExcluded',
-        'showPrice',
+        'showPrices',
         'shopIds',
       );
     });
@@ -106,7 +106,7 @@ describe('API : POST /customers/groups', async () => {
       });
       expect(jsonResponse.reductionPercent).to.equal(createGroup.discount);
       expect(jsonResponse.displayPriceTaxExcluded).to.equal(createGroup.priceDisplayMethod === 'Tax excluded');
-      expect(jsonResponse.showPrice).to.equal(createGroup.shownPrices);
+      expect(jsonResponse.showPrices).to.equal(createGroup.shownPrices);
       expect(jsonResponse.shopIds).to.deep.equal([1]);
     });
   });
@@ -197,11 +197,11 @@ describe('API : POST /customers/groups', async () => {
       expect(jsonResponse.displayPriceTaxExcluded).to.be.equal(value);
     });
 
-    it('should check the JSON Response : `showPrice`', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'checkResponseShowPrice', baseContext);
+    it('should check the JSON Response : `showPrices`', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'checkResponseShowPrices', baseContext);
 
       const value = (await boCustomerGroupsCreatePage.getValue(page, 'showPrice')) === '1';
-      expect(jsonResponse.showPrice).to.be.equal(value);
+      expect(jsonResponse.showPrices).to.be.equal(value);
     });
   });
 

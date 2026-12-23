@@ -150,7 +150,7 @@ describe('API : GET /customers/groups/{customerGroupId}', async () => {
         'names',
         'reductionPercent',
         'displayPriceTaxExcluded',
-        'showPrice',
+        'showPrices',
         'shopIds',
       );
     });
@@ -188,12 +188,12 @@ describe('API : GET /customers/groups/{customerGroupId}', async () => {
       expect(jsonResponse.displayPriceTaxExcluded).to.be.equal(displayPriceTaxExcluded);
     });
 
-    it('should check the JSON Response : `showPrice`', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'checkResponseShowPrice', baseContext);
+    it('should check the JSON Response : `showPrices`', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'checkResponseShowPrices', baseContext);
 
-      expect(jsonResponse).to.have.property('showPrice');
-      expect(jsonResponse.showPrice).to.be.a('boolean');
-      expect(jsonResponse.showPrice).to.be.equal(showPrice);
+      expect(jsonResponse).to.have.property('showPrices');
+      expect(jsonResponse.showPrices).to.be.a('boolean');
+      expect(jsonResponse.showPrices).to.be.equal(showPrice);
     });
 
     it('should check the JSON Response : `shopIds`', async function () {

@@ -34,7 +34,7 @@ class EditableCustomerGroup
     /**
      * @var bool
      */
-    private $showPrice;
+    private $showPrices;
 
     /**
      * @var array<int>
@@ -42,27 +42,43 @@ class EditableCustomerGroup
     private $shopIds;
 
     /**
+     * @var EditableCategoryReduction[]
+     */
+    private array $categoryReductions;
+
+    /**
+     * @var int[]|null
+     */
+    private ?array $authorizedModuleIds;
+
+    /**
      * @param int $id
      * @param array<int, string> $localizedNames array of names indexed by language id
      * @param DecimalNumber $reduction
      * @param bool $displayPriceTaxExcluded
-     * @param bool $showPrice
+     * @param bool $showPrices
      * @param array<int> $shopIds
+     * @param EditableCategoryReduction[] $categoryReductions
+     * @param int[]|null $authorizedModuleIds null when they were not read for a shop of the group
      */
     public function __construct(
         int $id,
         array $localizedNames,
         DecimalNumber $reduction,
         bool $displayPriceTaxExcluded,
-        bool $showPrice,
-        array $shopIds
+        bool $showPrices,
+        array $shopIds,
+        array $categoryReductions,
+        ?array $authorizedModuleIds,
     ) {
         $this->id = $id;
         $this->localizedNames = $localizedNames;
         $this->reduction = $reduction;
         $this->displayPriceTaxExcluded = $displayPriceTaxExcluded;
-        $this->showPrice = $showPrice;
+        $this->showPrices = $showPrices;
         $this->shopIds = $shopIds;
+        $this->categoryReductions = $categoryReductions;
+        $this->authorizedModuleIds = $authorizedModuleIds;
     }
 
     /**
@@ -100,9 +116,9 @@ class EditableCustomerGroup
     /**
      * @return bool
      */
-    public function showPrice(): bool
+    public function showPrices(): bool
     {
-        return $this->showPrice;
+        return $this->showPrices;
     }
 
     /**
@@ -111,5 +127,24 @@ class EditableCustomerGroup
     public function getShopIds(): array
     {
         return $this->shopIds;
+    }
+
+    /**
+     * @return EditableCategoryReduction[]
+     */
+    public function getCategoryReductions(): array
+    {
+        return $this->categoryReductions;
+    }
+
+    /**
+     * Null means the modules are not readable here: no shop was given, or the group is not associated to it.
+     * An empty array means no module is authorized.
+     *
+     * @return int[]|null
+     */
+    public function getAuthorizedModuleIds(): ?array
+    {
+        return $this->authorizedModuleIds;
     }
 }

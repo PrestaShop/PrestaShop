@@ -153,7 +153,7 @@ describe('API : PATCH /customers/groups/{customerGroupId}', async () => {
           },
           reductionPercent: updateGroupData.discount,
           displayPriceTaxExcluded: updateGroupData.priceDisplayMethod === 'Tax excluded',
-          showPrice: updateGroupData.shownPrices,
+          showPrices: updateGroupData.shownPrices,
         },
       });
       expect(apiResponse.status()).to.eq(200);
@@ -171,7 +171,7 @@ describe('API : PATCH /customers/groups/{customerGroupId}', async () => {
         'names',
         'reductionPercent',
         'displayPriceTaxExcluded',
-        'showPrice',
+        'showPrices',
         'shopIds',
       );
     });
@@ -186,7 +186,7 @@ describe('API : PATCH /customers/groups/{customerGroupId}', async () => {
       });
       expect(jsonResponse.reductionPercent).to.equal(updateGroupData.discount);
       expect(jsonResponse.displayPriceTaxExcluded).to.equal(updateGroupData.priceDisplayMethod === 'Tax excluded');
-      expect(jsonResponse.showPrice).to.equal(updateGroupData.shownPrices);
+      expect(jsonResponse.showPrices).to.equal(updateGroupData.shownPrices);
       expect(jsonResponse.shopIds).to.deep.equal([1]);
     });
   });
@@ -242,11 +242,11 @@ describe('API : PATCH /customers/groups/{customerGroupId}', async () => {
       expect(jsonResponse.displayPriceTaxExcluded).to.be.equal(value);
     });
 
-    it('should check the JSON Response : `showPrice`', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'checkResponseShowPrice', baseContext);
+    it('should check the JSON Response : `showPrices`', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'checkResponseShowPrices', baseContext);
 
       const value = (await boCustomerGroupsCreatePage.getValue(page, 'showPrice')) === '1';
-      expect(jsonResponse.showPrice).to.be.equal(value);
+      expect(jsonResponse.showPrices).to.be.equal(value);
     });
   });
 

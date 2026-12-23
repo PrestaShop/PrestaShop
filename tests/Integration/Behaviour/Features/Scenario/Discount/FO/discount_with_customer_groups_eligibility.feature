@@ -21,14 +21,14 @@ Feature: Customer using discount with customer groups eligibility
       | name[fr-FR]             | Membres VIP       |
       | reduction               | 0.0               |
       | displayPriceTaxExcluded | false             |
-      | showPrice               | true              |
+      | showPrices              | true              |
       | shopIds                 | shop1             |
     And I create a customer group "group2" with the following details:
       | name[en-US]             | Premium Members   |
       | name[fr-FR]             | Membres Premium   |
       | reduction               | 0.0               |
       | displayPriceTaxExcluded | false             |
-      | showPrice               | true              |
+      | showPrices              | true              |
       | shopIds                 | shop1             |
     And there is a customer named "john_vip" whose email is "john.vip@example.com"
     And there is a customer named "jane_premium" whose email is "jane.premium@example.com"

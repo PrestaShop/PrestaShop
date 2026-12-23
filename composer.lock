@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "097536033a721c98e200df1b1685c67e",
+    "content-hash": "a626fa66801448e9d5ece51d670d4631",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -5335,16 +5335,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "dev-dev",
+            "version": "dev-sf-migration-customer-group-form",
             "source": {
                 "type": "git",
-                "url": "https://github.com/PrestaShop/ps_apiresources.git",
-                "reference": "ec651d7a2f83a7a9b4b7b840f78fe6cadb8f06e4"
+                "url": "https://github.com/pbalcerzak/ps_apiresources.git",
+                "reference": "fb8247c5208a10dee8cf6079435c1e07627874cc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_apiresources/zipball/ec651d7a2f83a7a9b4b7b840f78fe6cadb8f06e4",
-                "reference": "ec651d7a2f83a7a9b4b7b840f78fe6cadb8f06e4",
+                "url": "https://api.github.com/repos/pbalcerzak/ps_apiresources/zipball/fb8247c5208a10dee8cf6079435c1e07627874cc",
+                "reference": "fb8247c5208a10dee8cf6079435c1e07627874cc",
                 "shasum": ""
             },
             "require": {
@@ -5358,7 +5358,6 @@
                 "prestashop/php-dev-tools": "^4.3",
                 "rector/rector": "^2.0"
             },
-            "default-branch": true,
             "type": "prestashop-module",
             "autoload": {
                 "psr-4": {
@@ -5429,10 +5428,9 @@
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
             "support": {
-                "source": "https://github.com/PrestaShop/ps_apiresources/tree/dev",
-                "issues": "https://github.com/PrestaShop/ps_apiresources/issues"
+                "source": "https://github.com/pbalcerzak/ps_apiresources/tree/sf-migration-customer-group-form"
             },
-            "time": "2026-12-22T12:29:23+00:00"
+            "time": "2026-12-23T14:14:02+00:00"
         },
         {
             "name": "prestashop/ps_banner",
@@ -18840,5 +18838,5 @@
     "platform-overrides": {
         "php": "8.1.0"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }

@@ -10,7 +10,9 @@ namespace PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command;
 
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\CategoryReduction;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
+use PrestaShop\PrestaShop\Core\Domain\Module\ValueObject\ModuleId;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 
 class EditCustomerGroupCommand
@@ -26,12 +28,24 @@ class EditCustomerGroupCommand
 
     private ?bool $displayPriceTaxExcluded = null;
 
-    private ?bool $showPrice = null;
+    private ?bool $showPrices = null;
 
     /**
      * @var ShopId[]|null
      */
     private ?array $shopIds = null;
+
+    /**
+     * @var CategoryReduction[]|null
+     */
+    private ?array $categoryReductions = null;
+
+    /**
+     * @var ModuleId[]|null
+     */
+    private ?array $authorizedModuleIds = null;
+
+    private ?ShopId $authorizedModulesShopId = null;
 
     public function __construct(int $customerGroupId)
     {
@@ -85,14 +99,14 @@ class EditCustomerGroupCommand
         return $this;
     }
 
-    public function showPrice(): ?bool
+    public function showPrices(): ?bool
     {
-        return $this->showPrice;
+        return $this->showPrices;
     }
 
-    public function setShowPrice(bool $showPrice): self
+    public function setShowPrices(bool $showPrices): self
     {
-        $this->showPrice = $showPrice;
+        $this->showPrices = $showPrices;
 
         return $this;
     }
@@ -112,6 +126,57 @@ class EditCustomerGroupCommand
         $this->shopIds = array_map(function (int $shopId) {
             return new ShopId($shopId);
         }, $shopIds);
+
+        return $this;
+    }
+
+    /**
+     * @return CategoryReduction[]|null
+     */
+    public function getCategoryReductions(): ?array
+    {
+        return $this->categoryReductions;
+    }
+
+    /**
+     * Replaces all the category reductions of the group.
+     *
+     * @param array<int, array{categoryId: int, reduction: string}> $categoryReductions
+     *
+     * @throws GroupConstraintException
+     */
+    public function setCategoryReductions(array $categoryReductions): self
+    {
+        $this->categoryReductions = CategoryReduction::fromList($categoryReductions);
+
+        return $this;
+    }
+
+    /**
+     * @return ModuleId[]|null
+     */
+    public function getAuthorizedModuleIds(): ?array
+    {
+        return $this->authorizedModuleIds;
+    }
+
+    public function getAuthorizedModulesShopId(): ?ShopId
+    {
+        return $this->authorizedModulesShopId;
+    }
+
+    /**
+     * Replaces the modules authorized on one shop the group is associated to, the other shops are left as they are.
+     *
+     * @param int[] $moduleIds
+     */
+    public function setAuthorizedModuleIds(int $shopId, array $moduleIds): self
+    {
+        $this->authorizedModulesShopId = new ShopId($shopId);
+        $this->authorizedModuleIds = array_map(
+            static fn (int $moduleId): ModuleId => new ModuleId($moduleId),
+            array_values(array_unique($moduleIds))
+        );
 
         return $this;
     }

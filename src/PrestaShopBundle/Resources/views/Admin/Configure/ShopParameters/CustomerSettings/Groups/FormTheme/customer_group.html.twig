@@ -1,0 +1,116 @@
+{#
+ # For the full copyright and license information, please view the
+ # docs/licenses/LICENSE.txt file that was distributed with this source code.
+ #}
+
+{% block customer_group_category_reductions_widget %}
+  <div class="customer-group-category-reductions js-category-reductions"
+       data-prototype="{{ form_row(form.vars.prototype)|e('html_attr') }}"
+       data-prototype-name="{{ form.vars.prototype.vars.name }}"
+       data-row-index="{{ form|length > 0 ? (max(form|keys) + 1) : 0 }}"
+       data-modal-title="{{ 'New group category discount'|trans({}, 'Admin.Shopparameters.Feature') }}"
+       data-missing-category-error="{{ 'Select a category.'|trans({}, 'Admin.Shopparameters.Notification') }}"
+       data-invalid-reduction-error="{{ 'The discount value is incorrect (must be a percentage).'|trans({}, 'Admin.Shopparameters.Notification') }}"
+       data-duplicate-category-error="{{ 'This category already exists for this group.'|trans({}, 'Admin.Shopparameters.Feature') }}"
+  >
+    <table class="table js-category-reductions-table{% if form|length == 0 %} d-none{% endif %}">
+      <thead>
+        <tr>
+          <th>{{ 'Category'|trans({}, 'Admin.Global') }}</th>
+          <th>{{ 'Discount'|trans({}, 'Admin.Global') }}</th>
+          <th class="text-right">{{ 'Actions'|trans({}, 'Admin.Global') }}</th>
+        </tr>
+      </thead>
+      <tbody class="js-category-reductions-rows">
+        {% for child in form %}
+          {{ form_row(child) }}
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <p class="text-muted js-category-reductions-empty{% if form|length > 0 %} d-none{% endif %}">
+      {{ 'There is no category discount for this group.'|trans({}, 'Admin.Shopparameters.Feature') }}
+    </p>
+
+    <button type="button" class="btn btn-outline-primary js-add-category-reduction">
+      <i class="material-icons">add_circle_outline</i>
+      {{ 'Add a category discount'|trans({}, 'Admin.Shopparameters.Feature') }}
+    </button>
+  </div>
+{% endblock %}
+
+{% block customer_group_category_reduction_row %}
+  <tr class="js-category-reduction-row">
+    <td class="align-middle">
+      <span class="js-category-reduction-breadcrumb">
+        {%- for categoryId, categoryName in breadcrumb -%}
+          <a href="{{ path('admin_categories_edit', {categoryId: categoryId}) }}" target="_blank">{{ categoryName }}</a>
+          {%- if not loop.last %} &gt; {% endif -%}
+        {%- endfor -%}
+      </span>
+      {{ form_widget(form.category_id, {attr: {class: 'js-category-reduction-category-id'}}) }}
+    </td>
+    <td class="align-middle">
+      {{ form_widget(form.reduction) }}
+      {{ form_errors(form.reduction) }}
+    </td>
+    <td class="align-middle text-right">
+      <button type="button" class="btn btn-link px-0 js-remove-category-reduction" title="{{ 'Delete'|trans({}, 'Admin.Actions') }}">
+        <i class="material-icons">delete</i>
+      </button>
+    </td>
+  </tr>
+{% endblock %}
+
+{# Hidden in the page, the JS displays it in the "Add a category discount" modal #}
+{% block customer_group_category_reduction_picker_row %}
+  <div class="d-none js-category-reduction-picker-container">
+    <div class="js-category-reduction-picker">
+      <div class="alert alert-info" role="alert">
+        <p class="alert-text">{{ 'Caution: The discount applied to a category does not stack with the overall reduction but instead replaces it.'|trans({}, 'Admin.Shopparameters.Notification') }}</p>
+      </div>
+      <div class="alert alert-warning" role="alert">
+        <p class="alert-text">{{ 'Only products that have this category as the default category will be affected.'|trans({}, 'Admin.Shopparameters.Notification') }}</p>
+      </div>
+      {{ form_row(form.category) }}
+      {{ form_row(form.reduction) }}
+      <div class="alert alert-danger d-none js-category-reduction-picker-error" role="alert">
+        <p class="alert-text"></p>
+      </div>
+      <div class="text-right">
+        <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">
+          {{ 'Cancel'|trans({}, 'Admin.Actions') }}
+        </button>
+        <button type="button" class="btn btn-primary js-confirm-category-reduction">
+          {{ 'Add'|trans({}, 'Admin.Actions') }}
+        </button>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block customer_group_authorized_modules_widget %}
+  <div class="row" id="{{ form.vars.id }}">
+    {% for child in form %}
+      <div class="col-md-6 col-xl-4">
+        <div class="d-flex align-items-center justify-content-between py-1">
+          <label for="{{ child.vars.id }}" class="d-flex align-items-center text-truncate mb-0">
+            {% if child.vars.attr['data-logo'] is defined and child.vars.attr['data-logo'] is not empty %}
+              <img src="{{ child.vars.attr['data-logo'] }}" alt="" width="16" height="16" loading="lazy" class="flex-shrink-0 mr-2">
+            {% endif %}
+            {{ child.vars.label }}
+          </label>
+          <input type="checkbox"
+                 id="{{ child.vars.id }}"
+                 name="{{ child.vars.full_name }}"
+                 value="{{ child.vars.value }}"
+                 class="flex-shrink-0 ml-3"
+                 data-toggle="switch"
+                 {% if child.vars.checked %}checked="checked"{% endif %}
+                 {% if child.vars.disabled %}disabled="disabled"{% endif %}
+          >
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

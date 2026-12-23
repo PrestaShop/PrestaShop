@@ -214,14 +214,14 @@ class CustomerGroupsQueryBuilderTest extends KernelTestCase
     /**
      * @param int[] $shopIds
      */
-    private static function addGroup(CommandBusInterface $commandBus, string $name, string $reduction, bool $showPrice, array $shopIds = [self::SHOP_ID]): int
+    private static function addGroup(CommandBusInterface $commandBus, string $name, string $reduction, bool $showPrices, array $shopIds = [self::SHOP_ID]): int
     {
         /** @var GroupId $groupId */
         $groupId = $commandBus->handle(new AddCustomerGroupCommand(
             [self::LANGUAGE_ID => $name],
             new DecimalNumber($reduction),
             false,
-            $showPrice,
+            $showPrices,
             $shopIds
         ));
 

@@ -31,7 +31,7 @@ class AddCustomerGroupCommand
     /**
      * @var bool
      */
-    private $showPrice;
+    private $showPrices;
 
     /**
      * @var ShopId[]
@@ -42,14 +42,14 @@ class AddCustomerGroupCommand
      * @param string[] $localizedNames
      * @param DecimalNumber $reductionPercent
      * @param bool $displayPriceTaxExcluded
-     * @param bool $showPrice
+     * @param bool $showPrices
      * @param array<int> $shopIds
      */
     public function __construct(
         array $localizedNames,
         DecimalNumber $reductionPercent,
         bool $displayPriceTaxExcluded,
-        bool $showPrice,
+        bool $showPrices,
         array $shopIds
     ) {
         $this->assertReductionIsValid($reductionPercent);
@@ -57,7 +57,7 @@ class AddCustomerGroupCommand
         $this->localizedNames = $localizedNames;
         $this->reductionPercent = $reductionPercent;
         $this->displayPriceTaxExcluded = $displayPriceTaxExcluded;
-        $this->showPrice = $showPrice;
+        $this->showPrices = $showPrices;
         $this->shopIds = array_map(function (int $shopId) {
             return new ShopId($shopId);
         }, $shopIds);
@@ -90,9 +90,9 @@ class AddCustomerGroupCommand
     /**
      * @return bool
      */
-    public function showPrice(): bool
+    public function showPrices(): bool
     {
-        return $this->showPrice;
+        return $this->showPrices;
     }
 
     /**
