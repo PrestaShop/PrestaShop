@@ -104,14 +104,16 @@ class PrestaShopBackupCore
             throw new PrestaShopException(Context::getContext()->getTranslator()->trans('"Backup" directory does not exist.', [], 'Admin.Advparameters.Notification'));
         }
 
+        $backupdirPrefix = rtrim($backupdir, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+
         // Check the realpath so we can validate the backup file is under the backup directory
         if (!empty($filename)) {
             $backupfile = realpath($backupdir . DIRECTORY_SEPARATOR . $filename);
         } else {
-            $backupfile = $backupdir . DIRECTORY_SEPARATOR;
+            $backupfile = $backupdirPrefix;
         }
 
-        if ($backupfile === false || strncmp($backupdir, $backupfile, strlen($backupdir)) != 0) {
+        if ($backupfile === false || strncmp($backupdirPrefix, $backupfile, strlen($backupdirPrefix)) !== 0) {
             throw new PrestaShopException('Invalid backup file.');
         }
 
