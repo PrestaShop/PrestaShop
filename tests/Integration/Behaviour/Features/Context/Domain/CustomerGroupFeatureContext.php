@@ -211,6 +211,14 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @Then I should get an error that a default customer group cannot be removed from its shop
+     */
+    public function assertLastErrorIsDefaultGroupShopRemoved(): void
+    {
+        $this->assertLastErrorIs(GroupConstraintException::class, GroupConstraintException::DEFAULT_GROUP_SHOP_REMOVED);
+    }
+
+    /**
      * @Then I should get an error that the employee has no access to the shop
      */
     public function assertLastErrorIsUnauthorizedShop(): void

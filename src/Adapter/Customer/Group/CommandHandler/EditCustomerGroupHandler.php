@@ -69,6 +69,7 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
         $removedShopIds = array_diff($previousShopIds, $customerGroup->id_shop_list);
 
         $this->customerGroupValidator->validate($customerGroup);
+        $this->customerGroupValidator->assertIsNotDefaultGroupOfRemovedShops($command->getCustomerGroupId(), $removedShopIds);
         if (null !== $command->getCategoryReductions()) {
             $this->customerGroupValidator->validateCategoryReductions($command->getCategoryReductions());
         }

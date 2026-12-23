@@ -111,6 +111,25 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
     }
 
     /**
+     * The front office of a shop relies on its default groups, inherited from the shop group or all shops included.
+     *
+     * @param int[] $removedShopIds
+     *
+     * @throws GroupConstraintException
+     */
+    public function assertIsNotDefaultGroupOfRemovedShops(GroupId $groupId, array $removedShopIds): void
+    {
+        foreach ($removedShopIds as $shopId) {
+            if (in_array($groupId->getValue(), $this->groupRepository->getDefaultGroupIds(ShopConstraint::shop($shopId)), true)) {
+                throw new GroupConstraintException(
+                    sprintf('Customer group #%d is a default group of shop #%d and cannot be removed from it', $groupId->getValue(), $shopId),
+                    GroupConstraintException::DEFAULT_GROUP_SHOP_REMOVED
+                );
+            }
+        }
+    }
+
+    /**
      * Like the legacy page, the group must be associated to at least one shop of the constraint.
      *
      * @throws GroupNotFoundException

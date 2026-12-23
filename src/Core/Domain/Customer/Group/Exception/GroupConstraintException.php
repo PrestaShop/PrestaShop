@@ -47,4 +47,9 @@ class GroupConstraintException extends GroupException
      * When the employee associates the group to a shop they have no access to
      */
     public const UNAUTHORIZED_SHOP = 120;
+
+    /**
+     * When the group is removed from a shop that uses it as a default group
+     */
+    public const DEFAULT_GROUP_SHOP_REMOVED = 130;
 }

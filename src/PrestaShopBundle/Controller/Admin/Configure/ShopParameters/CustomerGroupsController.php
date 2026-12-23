@@ -347,6 +347,11 @@ class CustomerGroupsController extends PrestaShopAdminController
                     [],
                     'Admin.Shopparameters.Help'
                 ),
+                GroupConstraintException::DEFAULT_GROUP_SHOP_REMOVED => $this->trans(
+                    'This group is a default group of a store you are removing. Choose another default group for this store first.',
+                    [],
+                    'Admin.Shopparameters.Notification'
+                ),
                 GroupConstraintException::UNAUTHORIZED_SHOP => $this->trans('You do not have permission to edit this.', [], 'Admin.Notifications.Error'),
             ],
             GroupException::class => $this->trans('An unexpected error occurred.', [], 'Admin.Notifications.Error'),

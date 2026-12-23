@@ -138,6 +138,60 @@ Feature: Customer group in multistore
       | authorizedModulesShop | shop2                 |
       | authorizedModules     | all installed modules |
 
+  Scenario: A default group cannot be removed from the shop using it
+    Given the default customer groups for all shops are referenced as "visitors_group", "guests_group" and "customers_group"
+    And I create a customer group "ShopDefaultGroup" with the following details:
+      | name[en-US]             | Shop default group |
+      | reduction               | 0                  |
+      | displayPriceTaxExcluded | false              |
+      | showPrices              | true               |
+      | shopIds                 | shop1,shop2        |
+    Given the default customer groups for shop "shop2" are "ShopDefaultGroup", "guests_group" and "customers_group"
+    When I update customer group "ShopDefaultGroup" with the following details:
+      | name[en-US] | Renamed default group |
+      | shopIds     | shop1                 |
+    Then I should get an error that a default customer group cannot be removed from its shop
+    Given the default customer groups for shop "shop2" are "visitors_group", "ShopDefaultGroup" and "customers_group"
+    When I update customer group "ShopDefaultGroup" with the following details:
+      | name[en-US] | Renamed default group |
+      | shopIds     | shop1                 |
+    Then I should get an error that a default customer group cannot be removed from its shop
+    Given the default customer groups for shop "shop2" are "visitors_group", "guests_group" and "ShopDefaultGroup"
+    When I update customer group "ShopDefaultGroup" with the following details:
+      | name[en-US] | Renamed default group |
+      | shopIds     | shop1                 |
+    Then I should get an error that a default customer group cannot be removed from its shop
+    And customer group "ShopDefaultGroup" should have the following values:
+      | name[en-US]           | Shop default group    |
+      | shopIds               | shop1,shop2           |
+      | authorizedModulesShop | shop2                 |
+      | authorizedModules     | all installed modules |
+    # The other shops do not use it as a default group
+    When I update customer group "ShopDefaultGroup" with the following details:
+      | shopIds | shop2 |
+    Then customer group "ShopDefaultGroup" should have the following values:
+      | shopIds | shop2 |
+
+  Scenario: A default group inherited from the shop group cannot be removed from the shop until it is overridden
+    Given the default customer groups for all shops are referenced as "visitors_group", "guests_group" and "customers_group"
+    And I create a customer group "InheritedDefaultGroup" with the following details:
+      | name[en-US]             | Inherited default group |
+      | reduction               | 0                       |
+      | displayPriceTaxExcluded | false                   |
+      | showPrices              | true                    |
+      | shopIds                 | shop1,shop3             |
+    And the default customer groups for shop group "second_shop_group" are "InheritedDefaultGroup", "guests_group" and "customers_group"
+    When I update customer group "InheritedDefaultGroup" with the following details:
+      | shopIds | shop1 |
+    Then I should get an error that a default customer group cannot be removed from its shop
+    And customer group "InheritedDefaultGroup" should have the following values:
+      | shopIds | shop1,shop3 |
+    Given the default customer groups for shop "shop3" are "visitors_group", "guests_group" and "customers_group"
+    When I update customer group "InheritedDefaultGroup" with the following details:
+      | shopIds | shop1 |
+    Then customer group "InheritedDefaultGroup" should have the following values:
+      | shopIds | shop1 |
+
   Scenario: A shop given twice is associated once
     When I create a customer group "RepeatedShopGroup" with the following details:
       | name[en-US]             | Repeated shop group |
