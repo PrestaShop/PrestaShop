@@ -8,10 +8,13 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Adapter\Customer\Group\Repository;
 
+use Cache;
+use Category;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use PrestaShop\PrestaShop\Adapter\Customer\Group\Repository\GroupRepository;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\CustomerGroupSettings;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\CategoryReduction;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 class GroupRepositoryTest extends KernelTestCase
@@ -26,6 +29,8 @@ class GroupRepositoryTest extends KernelTestCase
     private const GROUP_OF_DELETED_SHOP_GROUP = 904;
     private const GROUP_OF_SHOP_GROUP_WITH_ZERO_SHOP = 905;
     private const GROUP_OF_ALL_SHOPS_WITH_ZEROS = 906;
+    private const GROUP_WITH_CATEGORY_REDUCTION = 907;
+    private const EXISTING_CATEGORY_ID = 2;
 
     private GroupRepository $groupRepository;
     private Connection $connection;
@@ -56,6 +61,10 @@ class GroupRepositoryTest extends KernelTestCase
             ->setParameter('keys', [CustomerGroupSettings::VISITORS_GROUP_KEY, CustomerGroupSettings::GUESTS_GROUP_KEY, CustomerGroupSettings::CUSTOMERS_GROUP_KEY], ArrayParameterType::STRING)
             ->setParameter('values', [self::GROUP_OF_EXISTING_SHOP, self::GROUP_OF_EXISTING_SHOP_GROUP, self::GROUP_OF_DELETED_SHOP, self::GROUP_OF_DELETED_SHOP_GROUP, self::GROUP_OF_SHOP_GROUP_WITH_ZERO_SHOP, self::GROUP_OF_ALL_SHOPS_WITH_ZEROS], ArrayParameterType::INTEGER)
             ->executeStatement();
+        foreach (['category_group', 'group_reduction', 'product_group_reduction_cache'] as $table) {
+            $this->connection->delete($this->dbPrefix . $table, ['id_group' => self::GROUP_WITH_CATEGORY_REDUCTION]);
+        }
+        Cache::clean('Category::getGroups_*');
 
         parent::tearDown();
     }
@@ -75,6 +84,19 @@ class GroupRepositoryTest extends KernelTestCase
     {
         $this->assertTrue($this->groupRepository->isUsedAsDefaultGroup(self::GROUP_OF_SHOP_GROUP_WITH_ZERO_SHOP));
         $this->assertTrue($this->groupRepository->isUsedAsDefaultGroup(self::GROUP_OF_ALL_SHOPS_WITH_ZEROS));
+    }
+
+    public function testCategoryAccessGrantedByAReductionIsReadInTheSameRequest(): void
+    {
+        $category = new Category(self::EXISTING_CATEGORY_ID);
+        $this->assertNotContains(self::GROUP_WITH_CATEGORY_REDUCTION, $category->getGroups());
+
+        $this->groupRepository->setCategoryReductions(
+            self::GROUP_WITH_CATEGORY_REDUCTION,
+            CategoryReduction::fromList([['categoryId' => self::EXISTING_CATEGORY_ID, 'reduction' => '10']])
+        );
+
+        $this->assertContains(self::GROUP_WITH_CATEGORY_REDUCTION, $category->getGroups());
     }
 
     private function insertDefaultGroupRow(string $key, int $groupId, ?int $shopGroupId, ?int $shopId): void

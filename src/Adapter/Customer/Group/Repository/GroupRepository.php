@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\Customer\Group\Repository;
 
+use Cache;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Group as CustomerGroup;
@@ -357,6 +358,8 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
                 ->setParameter('groupId', $groupId)
                 ->executeStatement()
             ;
+            // Category::getGroups() caches the groups for the whole request
+            Cache::clean('Category::getGroups_' . $categoryId);
         }
     }
 }
