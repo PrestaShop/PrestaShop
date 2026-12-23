@@ -69,6 +69,24 @@ class StockType extends TranslatorAwareType
                 'required' => false,
                 'multistore_configuration_key' => 'PS_DISP_UNAVAILABLE_ATTR',
             ])
+            ->add('combination_preselection', ChoiceType::class, [
+                'label' => $this->trans(
+                    'Combination selected when opening a product',
+                    'Admin.Shopparameters.Feature'
+                ),
+                'help' => $this->trans(
+                    'Only used when unavailable attributes are displayed and the customer has not chosen a combination yet. If all combinations are out of stock, the default one is selected.',
+                    'Admin.Shopparameters.Help'
+                ),
+                'choices' => [
+                    'Default combination' => 'default',
+                    'First available combination if the default one is out of stock' => 'first_available',
+                ],
+                'choice_translation_domain' => 'Admin.Shopparameters.Feature',
+                'required' => false,
+                'placeholder' => false,
+                'multistore_configuration_key' => 'PS_COMBINATION_PRESELECTION',
+            ])
             ->add('display_last_quantities', IntegerType::class, [
                 'label' => $this->trans(
                     'Display remaining quantities when the quantity is lower than',

@@ -31,6 +31,8 @@ class ProductListDisplayUnavailableAttrTest extends TestCase
     private int $availableCombinationId;
     /** @var mixed */
     private $originalSetting;
+    /** @var mixed */
+    private $originalPreselection;
 
     protected function setUp(): void
     {
@@ -38,6 +40,8 @@ class ProductListDisplayUnavailableAttrTest extends TestCase
         self::mockContext();
 
         $this->originalSetting = Configuration::get('PS_DISP_UNAVAILABLE_ATTR');
+        $this->originalPreselection = Configuration::get('PS_COMBINATION_PRESELECTION');
+        Configuration::updateValue('PS_COMBINATION_PRESELECTION', 'default');
         $idLang = (int) Configuration::get('PS_LANG_DEFAULT');
         $idShop = (int) Configuration::get('PS_SHOP_DEFAULT');
 
@@ -60,6 +64,7 @@ class ProductListDisplayUnavailableAttrTest extends TestCase
     protected function tearDown(): void
     {
         Configuration::updateValue('PS_DISP_UNAVAILABLE_ATTR', $this->originalSetting);
+        Configuration::updateValue('PS_COMBINATION_PRESELECTION', $this->originalPreselection ?: 'default');
         if (!empty($this->productId)) {
             (new Product($this->productId))->delete();
         }
@@ -78,6 +83,25 @@ class ProductListDisplayUnavailableAttrTest extends TestCase
         Configuration::updateValue('PS_DISP_UNAVAILABLE_ATTR', 1);
 
         self::assertSame($this->defaultCombinationId, $this->resolveListCombination());
+    }
+
+    public function testListSurfacesAvailableCombinationWhenItHasToBePreselected(): void
+    {
+        Configuration::updateValue('PS_DISP_UNAVAILABLE_ATTR', 1);
+        Configuration::updateValue('PS_COMBINATION_PRESELECTION', 'first_available');
+
+        self::assertSame($this->availableCombinationId, $this->resolveListCombination());
+    }
+
+    public function testFirstAvailableCombinationFollowsAttributePosition(): void
+    {
+        $idShop = (int) Configuration::get('PS_SHOP_DEFAULT');
+        // Created in reverse order: L comes before XL whatever their ids are
+        (new Combination($this->availableCombinationId))->delete();
+        $this->addCombination($idShop, $this->attributeId('Size', 'XL'), 10);
+        $expected = $this->addCombination($idShop, $this->attributeId('Size', 'L'), 10);
+
+        self::assertSame($expected, Product::getDefaultAttribute($this->productId, 1, true));
     }
 
     /**
