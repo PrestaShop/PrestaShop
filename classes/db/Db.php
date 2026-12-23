@@ -364,9 +364,7 @@ abstract class DbCore
         try {
             $this->result = $this->_query($sql);
         } catch (Throwable $exception) {
-            // Drivers report a closed connection by throwing rather than by returning false since
-            // PHP 8, which made the reconnection below unreachable. Every other failure is still
-            // the caller's to handle.
+            // A closed connection is handled below, whether the driver throws or returns false.
             if (!$this->hasServerGoneAway()) {
                 throw $exception;
             }
