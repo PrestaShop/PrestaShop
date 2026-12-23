@@ -26,4 +26,8 @@ There are number of ways to contribute, it is not only about coding! You can rea
 
 The PrestaShop project adopts [our own flavor of git flow branching strategy](https://build.prestashop-project.org/news/2015/introducing-new-branching-model-prestashop/).
 
-tl;dr Put bug fixes in 8.x or [other supported branches](https://github.com/PrestaShop/PrestaShop/branches), put new compatible and incompatible features in [the develop branch](https://github.com/PrestaShop/PrestaShop).
+tl;dr Target the lowest branch the change applies to; it is merged upward, so one pull request is enough.
+
+* Bug fixes go to the most recent release branch: the `X.Y.x` branch with the highest version number among the [supported branches](https://github.com/PrestaShop/PrestaShop/branches).
+* New features go to [the develop branch](https://github.com/PrestaShop/PrestaShop). Backward-incompatible changes are only accepted in a major version, see the [backward compatibility promise](https://github.com/PrestaShop/adr/blob/master/0017-backward-compatibility-promise.md).
+* Older release branches, such as the 8.x LTS, only receive security fixes. Never disclose a vulnerability in a public pull request: follow the [security policy](.github/SECURITY.md) instead.
