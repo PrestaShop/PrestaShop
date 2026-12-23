@@ -3927,7 +3927,7 @@ exit;
     }
 
     /**
-     * Reproduce array_unique working before php version 5.2.9.
+     * array_unique() comparing the values without casting them to string, so it also works on arrays of arrays.
      *
      * @param array $array
      *
