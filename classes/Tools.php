@@ -3282,11 +3282,7 @@ exit;
      */
     public static function checkPhpVersion()
     {
-        if (defined('PHP_VERSION')) {
-            $version = PHP_VERSION;
-        } else {
-            $version = phpversion('');
-        }
+        $version = PHP_VERSION;
 
         // Specific ubuntu usecase: php version returns 5.2.4-2ubuntu5.2
         if (strpos($version, '-') !== false) {
