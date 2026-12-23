@@ -11,6 +11,7 @@ use PrestaShop\PrestaShop\Core\Domain\ValueObject\Reduction;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+use Symfony\Component\Validator\Exception\UnexpectedValueException;
 
 /**
  * Validates reduction type and value
@@ -31,7 +32,7 @@ final class ReductionValidator extends ConstraintValidator
         }
 
         if (!is_array($value)) {
-            throw new UnexpectedTypeException($value, 'array');
+            throw new UnexpectedValueException($value, 'array');
         }
 
         if (null === $value['value'] || null === $value['type']) {

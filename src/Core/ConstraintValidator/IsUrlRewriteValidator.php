@@ -11,6 +11,7 @@ use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\IsUrlRewrite;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+use Symfony\Component\Validator\Exception\UnexpectedValueException;
 
 /**
  * Class IsUrlRewriteValidator is responsible of validating url rewrites according to several patterns
@@ -49,7 +50,7 @@ class IsUrlRewriteValidator extends ConstraintValidator
         }
 
         if (!is_string($value)) {
-            throw new UnexpectedTypeException($value, 'string');
+            throw new UnexpectedValueException($value, 'string');
         }
 
         if (!$this->isUrlRewriteValid($value)) {

@@ -18,6 +18,8 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
  */
 class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
 {
+    use WrongTypeViolationAssertionTrait;
+
     /**
      * @var bool
      */
@@ -56,11 +58,14 @@ class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
     /**
      * @dataProvider getIncorrectTypeRewriteUrls
      */
-    public function testItThrowsUnexpectedTypeExceptionOnIncorrectValueTypeProvided($incorrectTypeRewriteUrl)
+    public function testWrongValueTypeIsConvertedToViolation($incorrectTypeRewriteUrl)
     {
-        $this->expectException(UnexpectedTypeException::class);
-
-        $this->validator->validate($incorrectTypeRewriteUrl, new IsUrlRewrite());
+        $this->assertWrongTypeViolation(
+            $incorrectTypeRewriteUrl,
+            new IsUrlRewrite(),
+            $this->createValidator(),
+            'string'
+        );
     }
 
     /**

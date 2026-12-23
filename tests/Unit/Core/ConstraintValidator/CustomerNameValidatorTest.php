@@ -12,6 +12,18 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
 class CustomerNameValidatorTest extends ConstraintValidatorTestCase
 {
+    use WrongTypeViolationAssertionTrait;
+
+    public function testWrongValueTypeIsConvertedToViolation(): void
+    {
+        $this->assertWrongTypeViolation(
+            ['invalid'],
+            new CustomerName(),
+            $this->createValidator(),
+            'string'
+        );
+    }
+
     /**
      * @return array
      */
