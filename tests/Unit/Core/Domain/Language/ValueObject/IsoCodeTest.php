@@ -32,7 +32,7 @@ class IsoCodeTest extends TestCase
         new IsoCode($invalidIsoCode);
     }
 
-    public function getValidTwoLetterIsoCodes()
+    public static function getValidTwoLetterIsoCodes()
     {
         yield ['lt', 'lt'];
         yield ['fr', 'fr'];
@@ -40,7 +40,7 @@ class IsoCodeTest extends TestCase
         yield ['SW', 'sw'];
     }
 
-    public function getInvalidCodes()
+    public static function getInvalidCodes()
     {
         yield [''];
         yield ['12'];

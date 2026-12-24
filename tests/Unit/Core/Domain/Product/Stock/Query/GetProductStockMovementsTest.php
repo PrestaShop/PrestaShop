@@ -37,7 +37,7 @@ class GetProductStockMovementsTest extends TestCase
         Assert::assertSame($limit, $query->getLimit());
     }
 
-    public function getValidValues(): Generator
+    public static function getValidValues(): Generator
     {
         yield 'nominal case' => [
             'productId' => 1,
@@ -73,7 +73,7 @@ class GetProductStockMovementsTest extends TestCase
         );
     }
 
-    public function getInvalidValues(): Generator
+    public static function getInvalidValues(): Generator
     {
         yield 'productId is negative' => [
             'exceptionClass' => ProductConstraintException::class,

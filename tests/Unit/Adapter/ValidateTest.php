@@ -33,7 +33,7 @@ class ValidateTest extends TestCase
         self::assertEquals($expected, $this->validate::isOrderWay($input));
     }
 
-    public function getIsOrderWay(): iterable
+    public static function getIsOrderWay(): iterable
     {
         yield [0, 'test'];
         yield [0, 1];
@@ -54,7 +54,7 @@ class ValidateTest extends TestCase
         $this->assertSame($expected, $this->validate->isEmail($email));
     }
 
-    public function isEmailDataProvider(): array
+    public static function isEmailDataProvider(): array
     {
         return [
             [true, 'john.doe@prestashop.com'],
@@ -84,7 +84,7 @@ class ValidateTest extends TestCase
         self::assertEquals($expected, $this->validate->isUnsignedInt($value));
     }
 
-    public function isUnsignedIntProvider(): array
+    public static function isUnsignedIntProvider(): array
     {
         return [
             [true, 1],
@@ -127,7 +127,7 @@ class ValidateTest extends TestCase
         $this->assertSame($expectedResult, $this->validate->isCleanHtml($html, $allowFrame));
     }
 
-    public function isValidObjectClassNameDataProvider(): array
+    public static function isValidObjectClassNameDataProvider(): array
     {
         return [
             [true, 'MyClassName'],
@@ -143,7 +143,7 @@ class ValidateTest extends TestCase
         ];
     }
 
-    public function isCleanHtmlDataProvider()
+    public static function isCleanHtmlDataProvider()
     {
         return [
             [

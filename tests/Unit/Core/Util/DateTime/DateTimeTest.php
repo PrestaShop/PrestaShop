@@ -40,7 +40,7 @@ class DateTimeTest extends TestCase
         $this->assertNull($output);
     }
 
-    public function getNullableDates(): iterable
+    public static function getNullableDates(): iterable
     {
         yield [null];
         yield [''];
@@ -61,7 +61,7 @@ class DateTimeTest extends TestCase
         $this->assertEquals($expectedOutput, $output);
     }
 
-    public function getDates(): iterable
+    public static function getDates(): iterable
     {
         yield [self::DATE_SAMPLE, new DateTimeImmutable(self::DATE_SAMPLE)];
         yield [self::DATE_TIME_SAMPLE, new DateTimeImmutable(self::DATE_TIME_SAMPLE)];
@@ -78,7 +78,7 @@ class DateTimeTest extends TestCase
         $this->assertEquals($isNull, DateTime::isNull($input));
     }
 
-    public function getCheckedValues(): iterable
+    public static function getCheckedValues(): iterable
     {
         yield [null, true];
         yield ['', true];

@@ -26,7 +26,7 @@ class CurrencyExchangeRateTest extends TestCase
         $exchangeRate = new ExchangeRate($incorrectExchangeRate);
     }
 
-    public function getIncorrectExchangeRates()
+    public static function getIncorrectExchangeRates()
     {
         return [
             [
@@ -51,7 +51,7 @@ class CurrencyExchangeRateTest extends TestCase
         $this->assertEquals($correctRate, $exchangeRate->getValue());
     }
 
-    public function getCorrectExchangeRates()
+    public static function getCorrectExchangeRates()
     {
         yield [1.55];
         yield [1];

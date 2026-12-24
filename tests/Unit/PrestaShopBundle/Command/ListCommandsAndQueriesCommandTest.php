@@ -79,7 +79,7 @@ class ListCommandsAndQueriesCommandTest extends TestCase
         );
     }
 
-    public function optionsProvider(): array
+    public static function optionsProvider(): array
     {
         return [
             [

@@ -29,7 +29,7 @@ class SaveSqlRequestSettingsHandlerTest extends TestCase
         $this->assertNull($handler->handle(new SaveSqlRequestSettingsCommand($configuredValue, $separator)));
     }
 
-    public function getSettings()
+    public static function getSettings()
     {
         return [
             [

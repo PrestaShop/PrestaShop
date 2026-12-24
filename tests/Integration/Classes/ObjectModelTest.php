@@ -242,7 +242,7 @@ class ObjectModelTest extends TestCase
         $this->checkObjectFields($updatedObject, $expectedProperties);
     }
 
-    public function getPartialUpdates(): iterable
+    public static function getPartialUpdates(): iterable
     {
         $initQuantity = 42;
         $updatedQuantity = 51;
@@ -415,7 +415,7 @@ class ObjectModelTest extends TestCase
         }
     }
 
-    public function getMultiShopValues(): iterable
+    public static function getMultiShopValues(): iterable
     {
         $initQuantity = 42;
         $localizedNames = [
@@ -547,7 +547,7 @@ class ObjectModelTest extends TestCase
         }
     }
 
-    public function getPartialMultiShopValues(): iterable
+    public static function getPartialMultiShopValues(): iterable
     {
         $initQuantity = 42;
         $localizedNames = [

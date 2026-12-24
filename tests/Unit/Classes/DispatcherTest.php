@@ -105,7 +105,7 @@ class DispatcherTest extends TestCase
         $this->assertEquals($expectedErrors, $errors);
     }
 
-    public function validateRouteProvider()
+    public static function validateRouteProvider()
     {
         return [
             // Valid route: all keywords present, none unknown

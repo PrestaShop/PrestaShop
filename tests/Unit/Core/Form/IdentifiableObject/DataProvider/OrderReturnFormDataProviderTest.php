@@ -99,7 +99,7 @@ class OrderReturnFormDataProviderTest extends TestCase
     /**
      * @return Generator
      */
-    public function getExpectedChoices(): Generator
+    public static function getExpectedChoices(): Generator
     {
         yield [
             new OrderReturnForEditing(

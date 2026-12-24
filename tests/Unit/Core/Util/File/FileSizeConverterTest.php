@@ -34,7 +34,7 @@ class FileSizeConverterTest extends TestCase
         $this->assertEquals($expectedResult, $result);
     }
 
-    public function sizeDataProvider(): array
+    public static function sizeDataProvider(): array
     {
         return [
             [0, '0B'],

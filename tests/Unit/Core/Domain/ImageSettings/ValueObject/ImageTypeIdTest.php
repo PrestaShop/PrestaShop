@@ -23,7 +23,7 @@ class ImageTypeIdTest extends TestCase
         $this->assertEquals($imageTypeId, $vo->getValue());
     }
 
-    public function getValidInput(): iterable
+    public static function getValidInput(): iterable
     {
         yield [1000];
         yield [1];
@@ -38,7 +38,7 @@ class ImageTypeIdTest extends TestCase
         new ImageTypeId($imageTypeId);
     }
 
-    public function getInvalidInput(): iterable
+    public static function getInvalidInput(): iterable
     {
         yield [0];
         yield [-1];

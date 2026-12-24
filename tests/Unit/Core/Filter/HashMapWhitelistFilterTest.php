@@ -206,7 +206,7 @@ class HashMapWhitelistFilterTest extends TestCase
         $this->assertSame(1, TestLazyArray::$countedPropertyCalls);
     }
 
-    public function provideTestCases(): array
+    public static function provideTestCases(): array
     {
         $basicArray = [
             'foo' => 'something',

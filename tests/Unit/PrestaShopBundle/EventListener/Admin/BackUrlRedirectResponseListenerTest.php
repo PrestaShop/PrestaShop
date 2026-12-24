@@ -168,7 +168,7 @@ class BackUrlRedirectResponseListenerTest extends TestCase
         $this->assertEquals($expectedTarget, $actual->getTargetUrl());
     }
 
-    public function getBackUrlsToTest(): iterable
+    public static function getBackUrlsToTest(): iterable
     {
         yield 'redirect to current url without back url, nothing changes' => [
             Request::create('http://localhost.org'),
@@ -278,7 +278,7 @@ class BackUrlRedirectResponseListenerTest extends TestCase
         );
     }
 
-    public function getRelativeBackUrlsToTest(): iterable
+    public static function getRelativeBackUrlsToTest(): iterable
     {
         yield 'relative legacy url is resolved against the admin folder' => [
             'index.php?controller=AdminGroups&id_group=5&viewgroup',

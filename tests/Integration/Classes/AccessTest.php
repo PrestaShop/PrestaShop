@@ -77,7 +77,7 @@ class AccessTest extends TestCase
         );
     }
 
-    public function providerSluggifyTab(): iterable
+    public static function providerSluggifyTab(): iterable
     {
         yield [
             'ROLE_MOD_TAB_ADMINCLASSNAMETEST_',

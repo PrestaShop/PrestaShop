@@ -29,7 +29,7 @@ class RowPositionTest extends TestCase
         $this->assertEquals($newPosition, $rowPosition->getNewPosition());
     }
 
-    public function getValidValues(): iterable
+    public static function getValidValues(): iterable
     {
         yield [1, 1, 2];
         yield [1, 3, 2];
@@ -53,7 +53,7 @@ class RowPositionTest extends TestCase
         new RowPosition($rowId, $oldPosition, $newPosition);
     }
 
-    public function getInvalidValues(): iterable
+    public static function getInvalidValues(): iterable
     {
         yield [0, 1, 2, PositionConstraintException::INVALID_ROW_ID];
         yield [-1, 1, 2, PositionConstraintException::INVALID_ROW_ID];

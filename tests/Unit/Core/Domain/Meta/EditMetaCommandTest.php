@@ -63,7 +63,7 @@ class EditMetaCommandTest extends TestCase
         $command->setLocalisedMetaDescriptions($incorrectNames);
     }
 
-    public function getIncorrectPageNames()
+    public static function getIncorrectPageNames()
     {
         return [
             [
@@ -78,7 +78,7 @@ class EditMetaCommandTest extends TestCase
         ];
     }
 
-    public function getIncorrectMultiLanguageNames()
+    public static function getIncorrectMultiLanguageNames()
     {
         return [
             [
@@ -89,7 +89,7 @@ class EditMetaCommandTest extends TestCase
         ];
     }
 
-    public function getIncorrectIds()
+    public static function getIncorrectIds()
     {
         return [
             [

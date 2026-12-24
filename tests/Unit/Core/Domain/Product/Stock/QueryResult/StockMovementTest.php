@@ -59,7 +59,7 @@ class StockMovementTest extends TestCase
         Assert::assertSame($apiClientNames, $history->getApiClientNames());
     }
 
-    public function getSingleHistoryValidValues(): Generator
+    public static function getSingleHistoryValidValues(): Generator
     {
         yield 'single history is order' => [
             'dateAdd' => '2022-01-13 18:21:33',
@@ -148,7 +148,7 @@ class StockMovementTest extends TestCase
         Assert::assertEquals($apiClientNames, $history->getApiClientNames());
     }
 
-    public function getGroupHistoryValidValues(): Generator
+    public static function getGroupHistoryValidValues(): Generator
     {
         yield 'group history is order' => [
             'fromDate' => '2022-01-13 18:20:58',
@@ -200,7 +200,7 @@ class StockMovementTest extends TestCase
         $history->getDate($key);
     }
 
-    public function getInvalidDateKeyFromHistory(): Generator
+    public static function getInvalidDateKeyFromHistory(): Generator
     {
         $singleHistory = StockMovement::createEditionMovement(
             '2022-01-13 18:21:33',

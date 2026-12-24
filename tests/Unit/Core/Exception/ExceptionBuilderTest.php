@@ -36,7 +36,7 @@ class ExceptionBuilderTest extends TestCase
         $this->assertEquals($expectedException, $builtException);
     }
 
-    public function getExceptionValues(): iterable
+    public static function getExceptionValues(): iterable
     {
         $previousException = new Exception('test');
 

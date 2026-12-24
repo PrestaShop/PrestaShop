@@ -58,7 +58,7 @@ class DetailsTypeTest extends TestCase
     /**
      * @return array<array<bool|array<string>>>
      */
-    public function providerBuildForm(): array
+    public static function providerBuildForm(): array
     {
         return [
             [

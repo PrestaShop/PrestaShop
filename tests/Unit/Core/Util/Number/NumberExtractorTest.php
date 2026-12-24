@@ -57,7 +57,7 @@ class NumberExtractorTest extends TestCase
     /**
      * @return Generator
      */
-    public function getValidData(): Generator
+    public static function getValidData(): Generator
     {
         $fakeClass = new FakeClass();
 
@@ -91,7 +91,7 @@ class NumberExtractorTest extends TestCase
     /**
      * @return Generator
      */
-    public function getDataWithInvalidResourcePropertyType(): Generator
+    public static function getDataWithInvalidResourcePropertyType(): Generator
     {
         $obj = new FakeClass3();
 

@@ -42,7 +42,7 @@ class RedirectOptionTest extends TestCase
     /**
      * @return Generator
      */
-    public function getValidDataForCreation(): Generator
+    public static function getValidDataForCreation(): Generator
     {
         yield ['404', 0];
         yield ['301-category', 0];
@@ -68,7 +68,7 @@ class RedirectOptionTest extends TestCase
     /**
      * @return Generator
      */
-    public function getInvalidDataForCreation(): Generator
+    public static function getInvalidDataForCreation(): Generator
     {
         yield ['301-product', 0];
         yield ['302-product', 0];

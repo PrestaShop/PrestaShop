@@ -65,7 +65,7 @@ class HookDispatcherTest extends TestCase
         $this->hookDispatcherMock->dispatch($this->hookEventMock, $eventName);
     }
 
-    public function getHookEventNames()
+    public static function getHookEventNames()
     {
         yield [
             'normalHook',
