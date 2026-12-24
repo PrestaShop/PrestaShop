@@ -10,10 +10,16 @@ namespace Tests\Integration\PrestaShopBundle\Controller\Sell\Customer\Address;
 
 use Country;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinition;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyRegistryInterface;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyType;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Value\ExtraPropertyWriterInterface;
 use Symfony\Component\DomCrawler\Crawler;
 use Tests\Integration\Core\Form\IdentifiableObject\Handler\FormHandlerChecker;
 use Tests\Integration\PrestaShopBundle\Controller\FormGridControllerTestCase;
 use Tests\Integration\PrestaShopBundle\Controller\TestEntityDTO;
+use Tests\Resources\DatabaseDump;
 use Tests\Resources\Resetter\ConfigurationResetter;
 
 class AddressControllerTest extends FormGridControllerTestCase
@@ -170,6 +176,85 @@ class AddressControllerTest extends FormGridControllerTestCase
 
         $newAddresses = $this->getEntitiesFromGrid();
         $this->assertCount($initialEntityCount - 1, $newAddresses);
+    }
+
+    public function testEditOrderAddressPersistsExtraPropertiesOnTheNewAddress(): void
+    {
+        $this->client->disableReboot();
+        $container = $this->client->getContainer();
+        $connection = $container->get('doctrine.dbal.default_connection');
+        $registry = $container->get(ExtraPropertyRegistryInterface::class);
+        $definition = new ExtraPropertyDefinition(
+            entityName: 'address',
+            propertyName: 'issue43766_boolean',
+            type: ExtraPropertyType::BOOL,
+            associatedForms: ['customer_address'],
+            labelWording: 'Issue 43766 boolean',
+        );
+        $registry->register($definition);
+
+        try {
+            // Use an existing order and an unrelated address with the same numeric id.
+            $order = $connection->fetchAssociative(
+                'SELECT o.id_order, o.id_address_invoice FROM ' . _DB_PREFIX_ . 'orders o'
+                . ' INNER JOIN ' . _DB_PREFIX_ . 'address a ON a.id_address = o.id_order'
+                . ' ORDER BY o.id_order LIMIT 1'
+            );
+            $this->assertNotFalse($order);
+            $orderId = (int) $order['id_order'];
+            $addressData = $connection->fetchAssociative(
+                'SELECT * FROM ' . _DB_PREFIX_ . 'address WHERE id_address = :id',
+                ['id' => $order['id_address_invoice']]
+            );
+            $this->assertNotFalse($addressData);
+            unset($addressData['id_address']);
+            $addressData['deleted'] = 0;
+            $connection->insert(_DB_PREFIX_ . 'address', $addressData);
+            $originalAddressId = (int) $connection->lastInsertId();
+            $this->assertNotSame($orderId, $originalAddressId);
+            $connection->update(_DB_PREFIX_ . 'orders', [
+                'id_address_invoice' => $originalAddressId,
+            ], ['id_order' => $orderId]);
+
+            $writer = $container->get(ExtraPropertyWriterInterface::class);
+            foreach ([$originalAddressId, $orderId] as $addressId) {
+                $writer->writeAll('address', 'id_address', $addressId, [
+                    '_core' => ['issue43766_boolean' => true],
+                ], ShopConstraint::allShops());
+            }
+
+            $url = $this->router->generate('admin_order_addresses_edit', [
+                'orderId' => $orderId,
+                'addressType' => 'invoice',
+            ]);
+            $this->fillAndSubmitEntityForm($url, [
+                'customer_address[' . $definition->getFieldName() . ']' => false,
+            ], $this->getEditSubmitButtonSelector());
+            $this->assertResponseRedirects($this->router->generate('admin_orders_view', ['orderId' => $orderId]));
+
+            $newAddressId = (int) $connection->fetchOne(
+                'SELECT id_address_invoice FROM ' . _DB_PREFIX_ . 'orders WHERE id_order = :id',
+                ['id' => $orderId]
+            );
+            $this->assertNotSame($originalAddressId, $newAddressId);
+            $this->assertNotSame($orderId, $newAddressId);
+
+            // Check actual rows, not reader defaults, so a missing write cannot pass as false.
+            foreach ([$newAddressId => 0, $originalAddressId => 1, $orderId => 1] as $addressId => $expectedValue) {
+                $value = $connection->fetchOne(
+                    'SELECT issue43766_boolean FROM ' . _DB_PREFIX_ . 'address_extra WHERE id_address = :id',
+                    ['id' => $addressId]
+                );
+                $this->assertNotFalse($value);
+                $this->assertSame($expectedValue, (int) $value);
+            }
+        } finally {
+            try {
+                $registry->unregister($definition, true);
+            } finally {
+                DatabaseDump::restoreAllTables();
+            }
+        }
     }
 
     /**
