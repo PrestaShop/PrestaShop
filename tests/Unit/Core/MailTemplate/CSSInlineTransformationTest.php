@@ -32,16 +32,16 @@ class CSSInlineTransformationTest extends TestCase
     }
 
     /**
-     * @dataProvider getEmptyContent
+     * @dataProvider getContentWithoutRoot
      */
-    public function testApplyWithEmptyContent(string $templateContent): void
+    public function testApplyWithoutRootElement(string $templateContent): void
     {
         $transformation = new CSSInlineTransformation();
 
         $this->assertSame($templateContent, $transformation->apply($templateContent, []));
     }
 
-    public static function getEmptyContent(): array
+    public static function getContentWithoutRoot(): array
     {
         return [
             'empty string' => [''],
@@ -51,7 +51,21 @@ class CSSInlineTransformationTest extends TestCase
             'carriage returns' => ["\r\r"],
             'CRLF' => ["\r\n"],
             'mixed whitespace' => [" \t\r\n \n\t "],
+            'comment only' => ['<!-- {shop_url} still belongs to the original content -->'],
+            'doctype only' => ['<!DOCTYPE html>'],
+            'nested comment marker' => ['<!-- outer <!-- inner -->'],
+            'comment and doctype' => ["\n<!-- header -->\n<!DOCTYPE html>\n"],
         ];
+    }
+
+    public function testApplyWithTextAfterDoctype(): void
+    {
+        $transformation = new CSSInlineTransformation();
+
+        $transformedHtml = $transformation->apply('<!DOCTYPE html>visible content', []);
+
+        $crawler = new Crawler($transformedHtml);
+        $this->assertSame('visible content', $crawler->filter('body')->text());
     }
 
     public function testApplyWithZeroContent(): void
