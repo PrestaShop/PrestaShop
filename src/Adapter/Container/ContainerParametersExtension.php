@@ -62,6 +62,7 @@ class ContainerParametersExtension implements ContainerBuilderExtensionInterface
         // but it should! So for now let's do it the right way here and let's fix the rest later when EnvironmentInterface
         // will be correctly/fully integrated.
         $container->setParameter('kernel.cache_dir', $this->environment->getCacheDir());
+        $container->setParameter('kernel.build_dir', $this->environment->getCacheDir());
 
         // Init the active modules
         if ($this->environment->getName() === 'test') {
