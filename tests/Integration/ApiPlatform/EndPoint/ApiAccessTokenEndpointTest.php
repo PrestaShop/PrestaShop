@@ -255,4 +255,23 @@ class ApiAccessTokenEndpointTest extends ApiTestCase
             'message' => 'Client authentication failed',
         ], $decodedResponse);
     }
+
+    public function testArrayClientId(): void
+    {
+        $options = [
+            'extra' => ['parameters' => [
+                'client_id' => ['invalid_client'],
+                'client_secret' => 'invalid_secret',
+                'grant_type' => 'client_credentials',
+            ]],
+            'headers' => [
+                'content-type' => 'application/x-www-form-urlencoded',
+            ],
+        ];
+        $response = static::createClient()->request('POST', '/access_token', $options);
+        $this->assertEquals(400, $response->getInfo('http_code'));
+        $decodedResponse = json_decode($response->getContent(false), true);
+        $this->assertEquals('invalid_request', $decodedResponse['error']);
+        $this->assertEquals('Check the `client_id` parameter', $decodedResponse['hint']);
+    }
 }
