@@ -96,4 +96,81 @@ class NumberTest extends TestCase
 
         $this->latinNumberSpec->getSymbolsByNumberingSystem('foobar');
     }
+
+    /**
+     * @dataProvider provideInvalidBounds
+     */
+    public function testInvalidBoundsThrowLocalizationException(
+        int $maxFractionDigits,
+        int $minFractionDigits,
+        bool $groupingUsed,
+        int $primaryGroupSize,
+        int $secondaryGroupSize
+    ): void {
+        $this->expectException(LocalizationException::class);
+
+        new NumberSpecification(
+            '#,##0.###',
+            '-#,##0.###',
+            ['latin' => $this->latinSymbolList],
+            $maxFractionDigits,
+            $minFractionDigits,
+            $groupingUsed,
+            $primaryGroupSize,
+            $secondaryGroupSize
+        );
+    }
+
+    /**
+     * @return array<string, array{0: int, 1: int, 2: bool, 3: int, 4: int}>
+     */
+    public static function provideInvalidBounds(): array
+    {
+        return [
+            'negative maxFractionDigits' => [-1, 0, false, 0, 0],
+            'negative maxFractionDigits with positive min' => [-1, 2, false, 0, 0],
+            'negative minFractionDigits' => [2, -1, false, 0, 0],
+            'negative primaryGroupSize when ungrouped' => [2, 0, false, -1, 0],
+            'negative secondaryGroupSize when ungrouped' => [2, 0, false, 0, -1],
+            'zero primaryGroupSize when grouped' => [2, 0, true, 0, 3],
+            'negative primaryGroupSize when grouped' => [2, 0, true, -2, 3],
+            'zero secondaryGroupSize when grouped' => [2, 0, true, 3, 0],
+            'negative secondaryGroupSize when grouped' => [2, 0, true, 3, -1],
+        ];
+    }
+
+    public function testZeroGroupSizesAreAllowedWhenGroupingIsDisabled(): void
+    {
+        $spec = new NumberSpecification(
+            '0.######',
+            '-0.######',
+            ['latin' => $this->latinSymbolList],
+            6,
+            0,
+            false,
+            0,
+            0
+        );
+
+        $this->assertFalse($spec->isGroupingUsed());
+        $this->assertSame(0, $spec->getPrimaryGroupSize());
+        $this->assertSame(0, $spec->getSecondaryGroupSize());
+    }
+
+    public function testMinFractionDigitsIsClampedToMaxFractionDigits(): void
+    {
+        $spec = new NumberSpecification(
+            '#,##0.00',
+            '-#,##0.00',
+            ['latin' => $this->latinSymbolList],
+            2,
+            5,
+            true,
+            3,
+            3
+        );
+
+        $this->assertSame(2, $spec->getMaxFractionDigits());
+        $this->assertSame(2, $spec->getMinFractionDigits());
+    }
 }

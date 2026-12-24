@@ -16,6 +16,7 @@ use PrestaShop\PrestaShop\Core\Localization\Specification\Number as NumberSpecif
 use PrestaShop\PrestaShop\Core\Localization\Specification\NumberInterface as NumberSpecificationInterface;
 use PrestaShop\PrestaShop\Core\Localization\Specification\NumberSymbolList;
 use PrestaShop\PrestaShop\Core\Localization\Specification\Price as PriceSpecification;
+use stdClass;
 
 class FormatterTest extends TestCase
 {
@@ -291,6 +292,178 @@ class FormatterTest extends TestCase
                 'number' => 123456.781,
                 'expected' => 'USD 123,456.78',
             ],
+        ];
+    }
+
+    /**
+     * @dataProvider provideExtendedCldrPatterns
+     *
+     * @param int|float|string $number
+     */
+    public function testFormatHandlesExtendedCldrPatterns(
+        NumberSpecificationInterface $specification,
+        $number,
+        string $expected
+    ): void {
+        $formatter = new Formatter(Rounding::ROUND_HALF_UP, 'latn');
+
+        $this->assertSame($expected, $formatter->format($number, $specification));
+    }
+
+    /**
+     * @return array<string, array{0: NumberSpecificationInterface, 1: int|float|string, 2: string}>
+     */
+    public static function provideExtendedCldrPatterns(): array
+    {
+        $enSymbols = ['latn' => new NumberSymbolList('.', ',', ';', '%', '-', '+', 'E', '^', '‰', '∞', 'NaN')];
+
+        return [
+            'double-hash ungrouped pattern' => [
+                new NumberSpecification('##0.00', '-##0.00', $enSymbols, 2, 2, false, 0, 0),
+                1234.56,
+                '1234.56',
+            ],
+            'double-hash grouped pattern' => [
+                new NumberSpecification('##,##0.00', '-##,##0.00', $enSymbols, 2, 2, true, 3, 3),
+                1234.56,
+                '1,234.56',
+            ],
+            'multi-zero ungrouped pattern' => [
+                new NumberSpecification('000.00', '-000.00', $enSymbols, 2, 2, false, 0, 0),
+                42.5,
+                '42.50',
+            ],
+            'multi-zero grouped pattern' => [
+                new NumberSpecification('000,000.00', '-000,000.00', $enSymbols, 2, 2, true, 3, 3),
+                1234.5,
+                '1,234.50',
+            ],
+            'POSIX ungrouped decimal' => [
+                new NumberSpecification('0.######', '-0.######', $enSymbols, 3, 0, false, 0, 0),
+                1234568.12345,
+                '1234568.123',
+            ],
+            'POSIX ungrouped price' => [
+                new PriceSpecification("¤\u{00A0}0.00", "-¤\u{00A0}0.00", $enSymbols, 2, 2, false, 0, 0, 'symbol', '$', 'USD'),
+                1234568.123,
+                "$\u{00A0}1234568.12",
+            ],
+            'integer-only price pattern' => [
+                new PriceSpecification("#,##0\u{00A0}¤", "-#,##0\u{00A0}¤", $enSymbols, 0, 0, true, 3, 3, 'symbol', '¥', 'JPY'),
+                1234568,
+                "1,234,568\u{00A0}¥",
+            ],
+            'quoted zero in prefix literal' => [
+                new NumberSpecification("'0' #,##0.00", "-'0' #,##0.00", $enSymbols, 2, 2, true, 3, 3),
+                1234.56,
+                "'0' 1,234.56",
+            ],
+            'escaped quotes with zero in prefix literal' => [
+                new NumberSpecification("'it''s 0' #,##0.00", "-'it''s 0' #,##0.00", $enSymbols, 2, 2, true, 3, 3),
+                1234.56,
+                "'it''s 0' 1,234.56",
+            ],
+            'quoted zero in suffix literal' => [
+                new NumberSpecification("#,##0.00 '0'", "-#,##0.00 '0'", $enSymbols, 2, 2, true, 3, 3),
+                1234.56,
+                "1,234.56 '0'",
+            ],
+            'currency symbol with dollar sign' => [
+                new PriceSpecification('¤ #,##0.00', '-¤ #,##0.00', $enSymbols, 2, 2, true, 3, 3, 'symbol', 'US$', 'USD'),
+                1234.56,
+                'US$ 1,234.56',
+            ],
+        ];
+    }
+
+    /**
+     * Defense-in-depth: custom NumberInterface implementations returning non-positive group sizes
+     * must never trigger an infinite loop or corrupt grouping output.
+     *
+     * @dataProvider provideNonPositiveGroupSizes
+     */
+    public function testFormatGuardsAgainstNonPositiveGroupSizes(int $primaryGroupSize, int $secondaryGroupSize): void
+    {
+        $spec = $this->createMock(NumberSpecificationInterface::class);
+        $spec->method('getPositivePattern')->willReturn('#,##0.00');
+        $spec->method('getNegativePattern')->willReturn('-#,##0.00');
+        $spec->method('getSymbolsByNumberingSystem')->willReturn(
+            new NumberSymbolList('.', ',', ';', '%', '-', '+', 'E', '^', '‰', '∞', 'NaN')
+        );
+        $spec->method('getMaxFractionDigits')->willReturn(2);
+        $spec->method('getMinFractionDigits')->willReturn(2);
+        $spec->method('isGroupingUsed')->willReturn(true);
+        $spec->method('getPrimaryGroupSize')->willReturn($primaryGroupSize);
+        $spec->method('getSecondaryGroupSize')->willReturn($secondaryGroupSize);
+
+        $formatter = new Formatter(Rounding::ROUND_HALF_UP, 'latn');
+
+        $this->assertSame('123456.78', $formatter->format(123456.78, $spec));
+    }
+
+    /**
+     * @return array<string, array{0: int, 1: int}>
+     */
+    public static function provideNonPositiveGroupSizes(): array
+    {
+        return [
+            'zero primary group size' => [0, 3],
+            'negative primary group size' => [-2, 3],
+            'zero secondary group size' => [3, 0],
+            'negative secondary group size' => [3, -1],
+            'both zero group sizes' => [0, 0],
+        ];
+    }
+
+    public function testFormatPreservesFractionZeroesWhenCustomSpecMinExceedsMax(): void
+    {
+        $spec = $this->createMock(NumberSpecificationInterface::class);
+        $spec->method('getPositivePattern')->willReturn('#,##0.00');
+        $spec->method('getNegativePattern')->willReturn('-#,##0.00');
+        $spec->method('getSymbolsByNumberingSystem')->willReturn(
+            new NumberSymbolList('.', ',', ';', '%', '-', '+', 'E', '^', '‰', '∞', 'NaN')
+        );
+        $spec->method('getMaxFractionDigits')->willReturn(2);
+        $spec->method('getMinFractionDigits')->willReturn(3);
+        $spec->method('isGroupingUsed')->willReturn(true);
+        $spec->method('getPrimaryGroupSize')->willReturn(3);
+        $spec->method('getSecondaryGroupSize')->willReturn(3);
+
+        $formatter = new Formatter(Rounding::ROUND_HALF_UP, 'latn');
+
+        $this->assertSame('1.50', $formatter->format('1.50', $spec));
+    }
+
+    /**
+     * @dataProvider provideInvalidNumberInputs
+     *
+     * @param mixed $invalidNumber
+     */
+    public function testFormatRejectsInvalidNumberInputs($invalidNumber): void
+    {
+        $enSymbols = ['latn' => new NumberSymbolList('.', ',', ';', '%', '-', '+', 'E', '^', '‰', '∞', 'NaN')];
+        $spec = new NumberSpecification('#,##0.00', '-#,##0.00', $enSymbols, 2, 2, true, 3, 3);
+        $formatter = new Formatter(Rounding::ROUND_HALF_UP, 'latn');
+
+        $this->expectException(LocalizationException::class);
+        $formatter->format($invalidNumber, $spec);
+    }
+
+    /**
+     * @return array<string, array{0: mixed}>
+     */
+    public static function provideInvalidNumberInputs(): array
+    {
+        return [
+            'non-numeric string' => ['not-a-number'],
+            'empty string' => [''],
+            'positive infinity' => [INF],
+            'negative infinity' => [-INF],
+            'NaN' => [NAN],
+            'array' => [[]],
+            'object' => [new stdClass()],
+            'null' => [null],
+            'boolean' => [true],
         ];
     }
 }
