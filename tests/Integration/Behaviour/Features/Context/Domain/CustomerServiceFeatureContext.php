@@ -14,6 +14,7 @@ use Employee;
 use PHPUnit\Framework\Assert;
 use PrestaShop\PrestaShop\Adapter\Entity\CustomerMessage;
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\Command\DeleteCustomerThreadCommand;
+use PrestaShop\PrestaShop\Core\Domain\CustomerService\Command\ForwardCustomerThreadCommand;
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\Command\ReplyToCustomerThreadCommand;
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\Command\UpdateCustomerThreadStatusCommand;
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\Exception\CustomerServiceException;
@@ -159,6 +160,68 @@ class CustomerServiceFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * Without forwarding employee, the one of the context is used.
+     *
+     * @When /^I try to forward customer thread "([^"]+)" to employee "([^"]+)" with comment "([^"]+)"$/
+     * @When /^I try to forward customer thread "([^"]+)" to employee "([^"]+)" with comment "([^"]+)" as employee "([^"]+)"$/
+     */
+    public function tryToForwardToEmployee(string $threadReference, string $employeeReference, string $comment, ?string $forwardingEmployeeReference = null): void
+    {
+        $this->tryToForward($threadReference, $comment, $this->getEmployeeId($employeeReference), null, $forwardingEmployeeReference);
+    }
+
+    /**
+     * @When /^I try to forward customer thread "([^"]+)" to email "([^"]+)" with comment "([^"]+)"$/
+     * @When /^I try to forward customer thread "([^"]+)" to email "([^"]+)" with comment "([^"]+)" as employee "([^"]+)"$/
+     */
+    public function tryToForwardToEmail(string $threadReference, string $email, string $comment, ?string $forwardingEmployeeReference = null): void
+    {
+        $this->tryToForward($threadReference, $comment, null, $email, $forwardingEmployeeReference);
+    }
+
+    private function tryToForward(string $threadReference, string $comment, ?int $employeeId, ?string $email, ?string $forwardingEmployeeReference): void
+    {
+        $customerThreadId = SharedStorage::getStorage()->exists($threadReference)
+            ? (int) SharedStorage::getStorage()->get($threadReference)->id
+            : 999999;
+
+        // Like for the replies, the messages are sorted by date
+        sleep(1);
+        try {
+            $this->getCommandBus()->handle(new ForwardCustomerThreadCommand(
+                $customerThreadId,
+                $comment,
+                $employeeId,
+                $email,
+                null === $forwardingEmployeeReference ? null : $this->getEmployeeId($forwardingEmployeeReference)
+            ));
+        } catch (CustomerServiceException|EmployeeNotFoundException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    private function getEmployeeId(string $employeeReference): int
+    {
+        return SharedStorage::getStorage()->exists($employeeReference)
+            ? (int) SharedStorage::getStorage()->get($employeeReference)
+            : 999999;
+    }
+
+    /**
+     * @Then the latest message of customer thread :threadReference should contain :text
+     */
+    public function assertLatestMessageContains(string $threadReference, string $text): void
+    {
+        $customerThread = SharedStorage::getStorage()->get($threadReference);
+        $message = (string) Db::getInstance()->getValue(
+            'SELECT message FROM `' . _DB_PREFIX_ . 'customer_message` WHERE id_customer_thread = ' . (int) $customerThread->id
+            . ' ORDER BY id_customer_message DESC'
+        );
+        Assert::assertStringContainsString($text, $message);
+    }
+
+    /**
+     * @Then I should get an error that the forward needs an employee
      * @Then I should get an error that the reply needs an employee
      */
     public function assertLastErrorIsMissingEmployee(): void

@@ -42,7 +42,8 @@ services:
     autoconfigure: true
     arguments:
       - '@=service("prestashop.adapter.legacy.context").getContext()'
-      - '@prestashop.adapter.legacy.configuration'
+      - '@PrestaShop\PrestaShop\Adapter\Employee\EmployeeRepository'
+      - '@PrestaShopBundle\Routing\AdminUrlGenerator'
 
   prestashop.core.domain.customer_service.command_handler.reply_to_customer_thread_handler:
     class: 'PrestaShop\PrestaShop\Core\Domain\CustomerService\CommandHandler\ReplyToCustomerThreadHandler'

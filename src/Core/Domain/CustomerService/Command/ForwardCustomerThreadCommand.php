@@ -36,6 +36,8 @@ class ForwardCustomerThreadCommand
      */
     private $comment;
 
+    private ?int $forwardingEmployeeId;
+
     /**
      * Creates command for forwarding customer thread for another employee
      *
@@ -69,6 +71,7 @@ class ForwardCustomerThreadCommand
      * @param string $comment
      * @param int|null $employeeId Forward to another employee. Mutually exclusive with $email.
      * @param string|null $email Forward to someone else by email. Mutually exclusive with $employeeId.
+     * @param int|null $forwardingEmployeeId The employee who forwards the thread, the context employee when null
      *
      * @throws CustomerServiceException if neither or both of $employeeId and $email are provided
      */
@@ -76,7 +79,8 @@ class ForwardCustomerThreadCommand
         int $customerThreadId,
         string $comment,
         ?int $employeeId = null,
-        ?string $email = null
+        ?string $email = null,
+        ?int $forwardingEmployeeId = null
     ) {
         if ((null === $employeeId) === (null === $email)) {
             throw new CustomerServiceException(
@@ -87,6 +91,7 @@ class ForwardCustomerThreadCommand
 
         $this->customerThreadId = new CustomerThreadId($customerThreadId);
         $this->comment = $comment;
+        $this->forwardingEmployeeId = $forwardingEmployeeId;
         if (null !== $employeeId) {
             $this->employeeId = new EmployeeId($employeeId);
         }
@@ -125,6 +130,11 @@ class ForwardCustomerThreadCommand
     public function getComment()
     {
         return $this->comment;
+    }
+
+    public function getForwardingEmployeeId(): ?int
+    {
+        return $this->forwardingEmployeeId;
     }
 
     /**
