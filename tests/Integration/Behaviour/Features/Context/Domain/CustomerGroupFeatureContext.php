@@ -14,11 +14,14 @@ use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\DeleteCustomerGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\EditCustomerGroupCommand;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\CannotDeleteGroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Query\GetCustomerGroupForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustomerGroup;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use Tests\Integration\Behaviour\Features\Context\Util\PrimitiveUtils;
 
 class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
@@ -103,7 +106,49 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
      */
     public function deleteCustomerGroupUsingCommand(string $customerGroupReference)
     {
-        $this->getCommandBus()->handle(new DeleteCustomerGroupCommand($this->referenceToId($customerGroupReference)));
+        try {
+            $this->getCommandBus()->handle(new DeleteCustomerGroupCommand($this->referenceToId($customerGroupReference)));
+        } catch (GroupException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @Given the default customer groups for all shops are referenced as :visitorsReference, :guestsReference and :customersReference
+     */
+    public function referenceDefaultCustomerGroups(string $visitorsReference, string $guestsReference, string $customersReference): void
+    {
+        $configuration = $this->getContainer()->get('prestashop.adapter.legacy.configuration');
+        $allShops = ShopConstraint::allShops();
+
+        $this->getSharedStorage()->set($visitorsReference, (int) $configuration->get('PS_UNIDENTIFIED_GROUP', null, $allShops));
+        $this->getSharedStorage()->set($guestsReference, (int) $configuration->get('PS_GUEST_GROUP', null, $allShops));
+        $this->getSharedStorage()->set($customersReference, (int) $configuration->get('PS_CUSTOMER_GROUP', null, $allShops));
+    }
+
+    /**
+     * @Given the default customer groups for shop :shopReference are :visitorsReference, :guestsReference and :customersReference
+     */
+    public function setShopDefaultCustomerGroups(
+        string $shopReference,
+        string $visitorsReference,
+        string $guestsReference,
+        string $customersReference
+    ): void {
+        $configuration = $this->getContainer()->get('prestashop.adapter.legacy.configuration');
+        $shopConstraint = ShopConstraint::shop($this->referenceToId($shopReference));
+
+        $configuration->set('PS_UNIDENTIFIED_GROUP', $this->referenceToId($visitorsReference), $shopConstraint);
+        $configuration->set('PS_GUEST_GROUP', $this->referenceToId($guestsReference), $shopConstraint);
+        $configuration->set('PS_CUSTOMER_GROUP', $this->referenceToId($customersReference), $shopConstraint);
+    }
+
+    /**
+     * @Then I should get an error that a default customer group cannot be deleted
+     */
+    public function assertDefaultCustomerGroupCannotBeDeleted(): void
+    {
+        $this->assertLastErrorIs(CannotDeleteGroupException::class, CannotDeleteGroupException::GROUP_USED_AS_DEFAULT);
     }
 
     /**

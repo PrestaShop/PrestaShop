@@ -68,6 +68,20 @@ Feature: Disable discount when the only selected customer or customer group is r
     When I delete customer group "DiscountGroupA"
     Then discount "discountForGroupA" applies to all customers and is disabled
 
+  Scenario: Discount for a default customer group is left untouched when the deletion of that group is refused
+    Given the default customer groups for all shops are referenced as "visitors_group", "guests_group" and "customers_group"
+    And I create a "cart_level" discount "discountForCustomersGroup" with following properties:
+      | name[en-US]            | Discount for customers |
+      | code                   | CUSTOMERS_GROUP_44040  |
+      | active                 | true                   |
+      | reduction_amount       | 10                     |
+      | reduction_currency     | usd                    |
+      | reduction_tax_included | false                  |
+      | customer_groups        | customers_group        |
+    When I delete customer group "customers_group"
+    Then I should get an error that a default customer group cannot be deleted
+    And discount "discountForCustomersGroup" is enabled and applies only to group "customers_group"
+
   Scenario: Discount for two customer groups stays enabled and applies only to remaining group when one group is deleted
     Given I create a customer group "DiscountGroupB" with the following details:
       | name[en-US]             | Discount Group B |
