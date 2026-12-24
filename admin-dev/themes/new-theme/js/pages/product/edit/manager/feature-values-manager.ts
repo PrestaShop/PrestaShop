@@ -424,9 +424,9 @@ export default class FeatureValuesManager {
   /**
    * Turn the row into a custom one. A row that was custom before gets its value back; a predefined
    * one is prefilled with the current value text in the employee language, the one that text is in,
-   * and in the shop default language, which is required; the other languages are left empty rather
-   * than saved with a foreign text. Its id is cleared, so that saving creates a new custom value
-   * instead of rewriting the shared predefined one, which other products use.
+   * and in the shop default language, which is required; the other languages are left empty in the
+   * form (ObjectModel stores the default language text in them). Its id is cleared, so that saving
+   * creates a new custom value instead of rewriting the shared predefined one, which other products use.
    */
   private setCustomValue($featureValueRow: JQuery): void {
     if (this.isCustomRow($featureValueRow)) {
