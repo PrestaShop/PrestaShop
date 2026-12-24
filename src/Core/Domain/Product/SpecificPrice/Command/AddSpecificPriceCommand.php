@@ -20,6 +20,7 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\NoCurrencyId;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupIdInterface;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\NoGroupId;
+use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\NoCustomerId;
 use PrestaShop\PrestaShop\Core\Domain\Exception\DomainConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\ValueObject\CombinationId;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\ValueObject\CombinationIdInterface;
@@ -118,8 +119,8 @@ class AddSpecificPriceCommand
      * @param bool $includeTax
      * @param string $fixedPrice
      * @param int $fromQuantity
-     * @param DateTimeInterface $dateTimeFrom
-     * @param DateTimeInterface $dateTimeTo
+     * @param DateTimeInterface|null $dateTimeFrom null for no start date (stored as a NullDateTime)
+     * @param DateTimeInterface|null $dateTimeTo null for no end date (stored as a NullDateTime)
      *
      * @throws DomainConstraintException
      * @throws ProductConstraintException
@@ -131,8 +132,8 @@ class AddSpecificPriceCommand
         bool $includeTax,
         string $fixedPrice,
         int $fromQuantity,
-        DateTimeInterface $dateTimeFrom,
-        DateTimeInterface $dateTimeTo
+        ?DateTimeInterface $dateTimeFrom,
+        ?DateTimeInterface $dateTimeTo
     ) {
         $this->productId = new ProductId($productId);
         $this->reduction = new Reduction($reductionType, $reductionValue);
@@ -144,8 +145,8 @@ class AddSpecificPriceCommand
         $this->currencyId = new NoCurrencyId();
         $this->groupId = new NoGroupId();
         $this->countryId = new NoCountryId();
-        $this->dateTimeFrom = $dateTimeFrom;
-        $this->dateTimeTo = $dateTimeTo;
+        $this->setDateTimeFrom($dateTimeFrom);
+        $this->setDateTimeTo($dateTimeTo);
     }
 
     /**
@@ -197,16 +198,16 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param DateTimeInterface $dateTimeFrom
+     * @param DateTimeInterface|null $dateTimeFrom null for no start date (stored as a NullDateTime)
      *
      * @see DateTime
      * @see NullDateTime
      *
      * @return AddSpecificPriceCommand
      */
-    public function setDateTimeFrom(DateTimeInterface $dateTimeFrom): self
+    public function setDateTimeFrom(?DateTimeInterface $dateTimeFrom): self
     {
-        $this->dateTimeFrom = $dateTimeFrom;
+        $this->dateTimeFrom = $dateTimeFrom ?? new NullDateTime();
 
         return $this;
     }
@@ -220,16 +221,16 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param DateTimeInterface $dateTimeTo
+     * @param DateTimeInterface|null $dateTimeTo null for no end date (stored as a NullDateTime)
      *
      * @see DateTime
      * @see NullDateTime
      *
      * @return AddSpecificPriceCommand
      */
-    public function setDateTimeTo(DateTimeInterface $dateTimeTo): self
+    public function setDateTimeTo(?DateTimeInterface $dateTimeTo): self
     {
-        $this->dateTimeTo = $dateTimeTo;
+        $this->dateTimeTo = $dateTimeTo ?? new NullDateTime();
 
         return $this;
     }
@@ -243,13 +244,13 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $shopId
+     * @param int|null $shopId 0 or null for every shop
      *
      * @return $this
      */
-    public function setShopId(int $shopId): self
+    public function setShopId(?int $shopId): self
     {
-        if (NoShopId::NO_SHOP_ID === $shopId) {
+        if (null === $shopId || NoShopId::NO_SHOP_ID === $shopId) {
             $this->shopId = new NoShopId();
         } else {
             $this->shopId = new ShopId($shopId);
@@ -267,13 +268,13 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $combinationId
+     * @param int|null $combinationId 0 or null for every combination
      *
      * @return $this
      */
-    public function setCombinationId(int $combinationId): self
+    public function setCombinationId(?int $combinationId): self
     {
-        if (NoCombinationId::NO_COMBINATION_ID === $combinationId) {
+        if (null === $combinationId || NoCombinationId::NO_COMBINATION_ID === $combinationId) {
             $this->combinationId = new NoCombinationId();
         } else {
             $this->combinationId = new CombinationId($combinationId);
@@ -291,13 +292,13 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $currencyId
+     * @param int|null $currencyId 0 or null for every currency
      *
      * @return $this
      */
-    public function setCurrencyId(int $currencyId): self
+    public function setCurrencyId(?int $currencyId): self
     {
-        if (NoCurrencyId::NO_CURRENCY_ID === $currencyId) {
+        if (null === $currencyId || NoCurrencyId::NO_CURRENCY_ID === $currencyId) {
             $this->currencyId = new NoCurrencyId();
         } else {
             $this->currencyId = new CurrencyId($currencyId);
@@ -315,15 +316,15 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $countryId
+     * @param int|null $countryId 0 or null for every country
      *
      * @return $this
      *
      * @throws CountryConstraintException
      */
-    public function setCountryId(int $countryId): self
+    public function setCountryId(?int $countryId): self
     {
-        if (NoCountryId::NO_COUNTRY_ID_VALUE === $countryId) {
+        if (null === $countryId || NoCountryId::NO_COUNTRY_ID_VALUE === $countryId) {
             $this->countryId = new NoCountryId();
         } else {
             $this->countryId = new CountryId($countryId);
@@ -341,13 +342,13 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $groupId
+     * @param int|null $groupId 0 or null for every group
      *
      * @return $this
      */
-    public function setGroupId(int $groupId): self
+    public function setGroupId(?int $groupId): self
     {
-        if (NoGroupId::NO_GROUP_ID === $groupId) {
+        if (null === $groupId || NoGroupId::NO_GROUP_ID === $groupId) {
             $this->groupId = new NoGroupId();
         } else {
             $this->groupId = new GroupId($groupId);
@@ -365,13 +366,13 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $customerId
+     * @param int|null $customerId 0 or null for every customer
      *
      * @return $this
      */
-    public function setCustomerId(int $customerId): self
+    public function setCustomerId(?int $customerId): self
     {
-        $this->customerId = $customerId;
+        $this->customerId = $customerId ?? NoCustomerId::NO_CUSTOMER_ID_VALUE;
 
         return $this;
     }
