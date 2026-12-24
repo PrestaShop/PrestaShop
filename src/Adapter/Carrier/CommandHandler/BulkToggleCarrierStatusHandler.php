@@ -35,6 +35,7 @@ class BulkToggleCarrierStatusHandler implements BulkToggleCarrierStatusHandlerIn
         foreach ($command->getCarrierIds() as $carrierId) {
             $carrier = $this->carrierRepository->get($carrierId);
             $carrier->active = $command->getExpectedStatus();
+            $carrier->setFieldsToUpdate(['active' => true]);
 
             try {
                 if (!$carrier->save()) {

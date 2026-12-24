@@ -37,6 +37,7 @@ final class BulkDisableCmsPageCategoryHandler implements BulkDisableCmsPageCateg
                 }
 
                 $entity->active = false;
+                $entity->setFieldsToUpdate(['active' => true]);
 
                 if (false === $entity->update()) {
                     throw new CannotDisableCmsPageCategoryException(sprintf('Unable to disable cms category object with id "%s"', $cmsPageCategoryId->getValue()));

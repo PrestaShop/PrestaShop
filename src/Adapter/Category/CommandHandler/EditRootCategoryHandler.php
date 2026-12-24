@@ -65,32 +65,36 @@ final class EditRootCategoryHandler extends AbstractEditCategoryHandler implemen
      */
     private function updateRootCategoryFromCommandData(Category $category, EditRootCategoryCommand $command)
     {
+        // These fields are computed by Category::update()
+        $fieldsToUpdate = ['level_depth' => true, 'is_root_category' => true];
+
         if (null !== $command->isActive()) {
             $category->active = $command->isActive();
+            $fieldsToUpdate['active'] = true;
         }
 
         if (null !== $command->getLocalizedNames()) {
-            $category->name = $command->getLocalizedNames();
+            $this->fillLocalizedField($category, 'name', $command->getLocalizedNames(), $fieldsToUpdate);
         }
 
         if (null !== $command->getLocalizedLinkRewrites()) {
-            $category->link_rewrite = $command->getLocalizedLinkRewrites();
+            $this->fillLocalizedField($category, 'link_rewrite', $command->getLocalizedLinkRewrites(), $fieldsToUpdate);
         }
 
         if (null !== $command->getLocalizedDescriptions()) {
-            $category->description = $command->getLocalizedDescriptions();
+            $this->fillLocalizedField($category, 'description', $command->getLocalizedDescriptions(), $fieldsToUpdate);
         }
 
         if (null !== $command->getLocalizedAdditionalDescriptions()) {
-            $category->additional_description = $command->getLocalizedAdditionalDescriptions();
+            $this->fillLocalizedField($category, 'additional_description', $command->getLocalizedAdditionalDescriptions(), $fieldsToUpdate);
         }
 
         if (null !== $command->getLocalizedMetaTitles()) {
-            $category->meta_title = $command->getLocalizedMetaTitles();
+            $this->fillLocalizedField($category, 'meta_title', $command->getLocalizedMetaTitles(), $fieldsToUpdate);
         }
 
         if (null !== $command->getLocalizedMetaDescriptions()) {
-            $category->meta_description = $command->getLocalizedMetaDescriptions();
+            $this->fillLocalizedField($category, 'meta_description', $command->getLocalizedMetaDescriptions(), $fieldsToUpdate);
         }
 
         if (null !== $command->getAssociatedGroupIds()) {
@@ -99,11 +103,15 @@ final class EditRootCategoryHandler extends AbstractEditCategoryHandler implemen
 
         if (null !== $command->getRedirectOption()) {
             $this->fillWithRedirectOption($category, $command->getRedirectOption());
+            $fieldsToUpdate['redirect_type'] = true;
+            $fieldsToUpdate['id_type_redirected'] = true;
         }
 
         if ($command->getAssociatedShopIds()) {
             $this->associateWithShops($category, $command->getAssociatedShopIds());
         }
+
+        $category->setFieldsToUpdate($fieldsToUpdate);
 
         if (false === $category->validateFields(false)) {
             throw new CategoryException('Invalid data for updating root category.');

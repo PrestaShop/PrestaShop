@@ -21,6 +21,25 @@ use Shop;
 abstract class AbstractObjectModelHandler
 {
     /**
+     * Sets the localized values of a field, and marks only the languages provided as fields to update.
+     *
+     * An object is loaded with the texts of one shop, but update() writes its texts in every shop of the context: without
+     * the list of the fields to update, the texts which did not change would replace those of the other shops.
+     *
+     * @param ObjectModel $objectModel
+     * @param string $fieldName
+     * @param array<int, string> $localizedValues
+     * @param array<string, bool|array<int, bool>> $fieldsToUpdate the list expected by ObjectModel::setFieldsToUpdate()
+     */
+    protected function fillLocalizedField(ObjectModel $objectModel, string $fieldName, array $localizedValues, array &$fieldsToUpdate): void
+    {
+        foreach ($localizedValues as $langId => $localizedValue) {
+            $objectModel->{$fieldName}[$langId] = $localizedValue;
+            $fieldsToUpdate[$fieldName][$langId] = true;
+        }
+    }
+
+    /**
      * This function assigns stores ids to the given object. It removes previously set shop ids and adds new ids instead.
      *
      * @param ObjectModel $objectModel
