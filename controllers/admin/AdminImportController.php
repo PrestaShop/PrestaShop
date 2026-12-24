@@ -5,6 +5,7 @@
  */
 use PhpOffice\PhpSpreadsheet\IOFactory;
 use PhpOffice\PhpSpreadsheet\Writer\Csv;
+use PrestaShop\PrestaShop\Core\Crypto\Hashing;
 use PrestaShop\PrestaShop\Core\Security\PharDetector;
 
 @ini_set('max_execution_time', '0');
@@ -2720,8 +2721,19 @@ class AdminImportControllerCore extends AdminController
 
         AdminImportController::arrayWalk($info, ['AdminImportController', 'fillInfo'], $customer);
 
+        $password_error = null;
         if ($customer->passwd) {
-            $customer->passwd = $this->get('hashing')->hash($customer->passwd, _COOKIE_KEY_);
+            /** @var Hashing $hashing */
+            $hashing = $this->get('hashing');
+            if ($hashing->isPasswordTooLong($customer->passwd)) {
+                $password_error = $this->trans(
+                    '%1$s is too long. Maximum length: %2$d',
+                    [$this->trans('Password', [], 'Admin.Global'), Hashing::MAX_PASSWORD_LENGTH_IN_BYTES],
+                    'Admin.Notifications.Error'
+                );
+            } else {
+                $customer->passwd = $hashing->hash($customer->passwd, _COOKIE_KEY_);
+            }
         }
 
         $id_shop_list = explode($this->multiple_value_separator, $customer->id_shop);
@@ -2772,7 +2784,7 @@ class AdminImportControllerCore extends AdminController
         }
 
         $res = false;
-        if (($field_error = $customer->validateFields(UNFRIENDLY_ERROR, true)) === true
+        if (($field_error = $password_error ?? $customer->validateFields(UNFRIENDLY_ERROR, true)) === true
             && ($lang_field_error = $customer->validateFieldsLang(UNFRIENDLY_ERROR, true)) === true) {
             $res = true;
             foreach ($customers_shop as $id_shop => $id_group) {

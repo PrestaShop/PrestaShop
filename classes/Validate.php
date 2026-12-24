@@ -684,6 +684,11 @@ class ValidateCore
      */
     public static function isAcceptablePasswordLength(string $password): bool
     {
+        // PASSWORD_BCRYPT ignores what comes after the first 72 bytes, whatever the configured maximum length is
+        if (strlen($password) > PasswordPolicyConfiguration::DEFAULT_MAXIMUM_LENGTH) {
+            return false;
+        }
+
         $passwordLength = Tools::strlen($password);
         if (Configuration::hasKey(PasswordPolicyConfiguration::CONFIGURATION_MINIMUM_LENGTH)
             && Configuration::hasKey(PasswordPolicyConfiguration::CONFIGURATION_MAXIMUM_LENGTH)
