@@ -292,7 +292,8 @@ class InstallControllerHttpProcess extends InstallControllerHttp implements Http
     {
         $this->initializeContext();
         Search::indexation(true);
-        $this->model_install->installTheme($this->session->content_theme);
+        // The modules chosen by the user are already installed, the theme must not install the other ones
+        $this->model_install->installTheme($this->session->content_theme, false);
         if ($this->model_install->getErrors()) {
             $this->ajaxJsonAnswer(false, $this->model_install->getErrors());
         }

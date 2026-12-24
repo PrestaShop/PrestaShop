@@ -32,7 +32,8 @@ class ThemeManagerBuilder
         private readonly Db $db,
         private ?ThemeValidator $themeValidator = null,
         ?LoggerInterface $logger = null,
-        ?ApiClientContext $apiClientContext = null
+        ?ApiClientContext $apiClientContext = null,
+        private readonly bool $installMissingModules = true,
     ) {
         $this->logger = $logger ?? new NullLogger();
         $this->apiClientContext = $apiClientContext ?: new ApiClientContext(null);
@@ -73,6 +74,7 @@ class ThemeManagerBuilder
             new ImageTypeRepository($this->db),
             $this->logger,
             $this->apiClientContext,
+            $this->installMissingModules,
         );
     }
 

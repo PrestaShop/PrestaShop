@@ -42,7 +42,8 @@ final class FakeHttpStreamWrapper
 
     public static function unregister(): void
     {
-        stream_wrapper_restore('http');
+        // Not every test registers the wrapper, PHP raises a notice when there is nothing to restore
+        @stream_wrapper_restore('http');
     }
 
     public function stream_open(string $path, string $mode, int $options, ?string &$openedPath): bool

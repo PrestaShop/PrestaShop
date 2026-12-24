@@ -1173,7 +1173,13 @@ class Install extends AbstractInstall
         return true;
     }
 
-    public function installTheme(?string $themeName = null): bool
+    /**
+     * PROCESS : installTheme
+     *
+     * @param string|null $themeName
+     * @param bool $installMissingModules false to only enable the theme modules that are already installed
+     */
+    public function installTheme(?string $themeName = null, bool $installMissingModules = true): bool
     {
         $themeName = $themeName ?: _THEME_NAME_;
         $this->getLogger()->logInfo('Installing theme ' . $themeName);
@@ -1185,6 +1191,8 @@ class Install extends AbstractInstall
             Db::getInstance(),
             null,
             $logger,
+            null,
+            $installMissingModules,
         );
 
         $theme_manager = $builder->build();
