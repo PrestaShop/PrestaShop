@@ -115,8 +115,9 @@ final class AddLanguageHandler extends AbstractLanguageHandler implements AddLan
         $language->is_rtl = $command->isRtl();
         $language->active = $command->isActive();
 
-        if (false === $language->validateFields(false)) {
-            throw new LanguageException('Cannot add language with invalid data');
+        // Validate the language fields and report the first error.
+        if (true !== ($error = $language->validateFields(false, true))) {
+            throw (new LanguageException('Cannot add language with invalid data'))->setTranslatedError((string) $error);
         }
 
         if (false === $language->add()) {

@@ -95,12 +95,14 @@ final class EditCategoryHandler extends AbstractEditCategoryHandler implements E
             $category->groupBox = $command->getAssociatedGroupIds();
         }
 
-        if (false === $category->validateFields(false)) {
-            throw new CannotEditCategoryException('Invalid data for updating category.');
+        // Validate the category fields and report the first error.
+        if (true !== ($error = $category->validateFields(false, true))) {
+            throw (new CannotEditCategoryException('Invalid data for updating category.'))->setTranslatedError((string) $error);
         }
 
-        if (false === $category->validateFieldsLang(false)) {
-            throw new CannotEditCategoryException('Invalid language data for updating category.');
+        // Validate the localized category fields.
+        if (true !== ($error = $category->validateFieldsLang(false, true))) {
+            throw (new CannotEditCategoryException('Invalid language data for updating category.'))->setTranslatedError((string) $error);
         }
 
         if (null !== $command->getRedirectOption()) {

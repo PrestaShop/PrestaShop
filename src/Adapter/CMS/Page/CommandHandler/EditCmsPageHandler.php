@@ -33,8 +33,10 @@ final class EditCmsPageHandler extends AbstractCmsPageHandler implements EditCms
         $cms = $this->createCmsFromCommand($command);
 
         try {
-            if (false === $cms->validateFields(false) || false === $cms->validateFieldsLang(false)) {
-                throw new CmsPageException('Cms page contains invalid field values');
+            // Validate the CMS page fields and report the first error.
+            if (true !== ($error = $cms->validateFields(false, true))
+                || true !== ($error = $cms->validateFieldsLang(false, true))) {
+                throw (new CmsPageException('Cms page contains invalid field values'))->setTranslatedError((string) $error);
             }
             if (false === $cms->update()) {
                 throw new CannotEditCmsPageException(sprintf('Failed to update cms page with id %s', $command->getCmsPageId()->getValue()));

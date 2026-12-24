@@ -35,8 +35,9 @@ final class EditOrderReturnStateHandler extends AbstractOrderReturnStateHandler 
 
         $this->assertRequiredFieldsAreNotMissing($orderReturnState);
 
-        if (false === $orderReturnState->validateFields(false)) {
-            throw new OrderReturnStateException('OrderReturnState contains invalid field values');
+        // Validate the order return status fields and report the first error.
+        if (true !== ($error = $orderReturnState->validateFields(false, true))) {
+            throw (new OrderReturnStateException('OrderReturnState contains invalid field values'))->setTranslatedError((string) $error);
         }
 
         if (false === $orderReturnState->update()) {

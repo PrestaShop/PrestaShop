@@ -36,8 +36,9 @@ final class AddSearchEngineHandler extends AbstractSearchEngineHandler implement
         $searchEngine->getvar = $command->getQueryKey();
 
         try {
-            if (false === $searchEngine->validateFields(false)) {
-                throw new SearchEngineException('Search engine contain invalid field values');
+            // Validate the search engine fields and report the first error.
+            if (true !== ($error = $searchEngine->validateFields(false, true))) {
+                throw (new SearchEngineException('Search engine contain invalid field values'))->setTranslatedError((string) $error);
             }
 
             if (false === $searchEngine->add()) {

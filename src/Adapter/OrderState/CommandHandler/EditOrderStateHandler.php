@@ -61,8 +61,9 @@ final class EditOrderStateHandler extends AbstractOrderStateHandler implements E
 
         $this->assertRequiredFieldsAreNotMissing($orderState);
 
-        if (false === $orderState->validateFields(false)) {
-            throw new OrderStateException('OrderState contains invalid field values');
+        // Validate the order status fields and report the first error.
+        if (true !== ($error = $orderState->validateFields(false, true))) {
+            throw (new OrderStateException('OrderState contains invalid field values'))->setTranslatedError((string) $error);
         }
 
         if (false === $orderState->update()) {

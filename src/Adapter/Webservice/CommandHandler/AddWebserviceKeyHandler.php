@@ -63,8 +63,9 @@ final class AddWebserviceKeyHandler extends AbstractWebserviceKeyHandler impleme
         $webserviceKey->description = $command->getDescription();
         $webserviceKey->active = $command->getStatus();
 
-        if (false === $webserviceKey->validateFields(false)) {
-            throw new WebserviceConstraintException('One or more fields are invalid in WebserviceKey');
+        // Validate the webservice key fields and report the first error.
+        if (true !== ($error = $webserviceKey->validateFields(false, true))) {
+            throw (new WebserviceConstraintException('One or more fields are invalid in WebserviceKey'))->setTranslatedError((string) $error);
         }
 
         if (false === $webserviceKey->add()) {

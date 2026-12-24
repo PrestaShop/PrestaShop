@@ -27,8 +27,9 @@ final class AddProfileHandler implements AddProfileHandlerInterface
         $profile = new Profile();
         $profile->name = $command->getLocalizedNames();
 
-        if (false === $profile->validateFieldsLang(false)) {
-            throw new ProfileException('Cannot create Profile because it contains invalid data');
+        // Validate the localized profile names.
+        if (true !== ($error = $profile->validateFieldsLang(false, true))) {
+            throw (new ProfileException('Cannot create Profile because it contains invalid data'))->setTranslatedError((string) $error);
         }
 
         if (false === $profile->add()) {

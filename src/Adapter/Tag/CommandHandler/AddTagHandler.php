@@ -53,8 +53,9 @@ class AddTagHandler implements AddTagCommandHandlerInterface
         $tag->name = $command->getName();
         $tag->id_lang = (int) $command->getLanguageId();
 
-        if (false === $tag->validateFields(false)) {
-            throw new TagConstraintException('One or more fields are invalid in Tag');
+        // Validate the tag fields and report the first error.
+        if (true !== ($error = $tag->validateFields(false, true))) {
+            throw (new TagConstraintException('One or more fields are invalid in Tag'))->setTranslatedError((string) $error);
         }
 
         if (false === $tag->add()) {

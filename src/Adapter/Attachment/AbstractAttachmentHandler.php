@@ -82,8 +82,11 @@ abstract class AbstractAttachmentHandler
      */
     protected function assertValidFields(Attachment $attachment)
     {
-        if (!$attachment->validateFields(false) && !$attachment->validateFieldsLang(false)) {
-            throw new AttachmentConstraintException('Attachment contains invalid field values', AttachmentConstraintException::INVALID_FIELDS);
+        // Report both field errors when the attachment and its translations are invalid.
+        if (true !== ($error = $attachment->validateFields(false, true))
+            && true !== ($languageError = $attachment->validateFieldsLang(false, true))) {
+            throw (new AttachmentConstraintException('Attachment contains invalid field values', AttachmentConstraintException::INVALID_FIELDS))
+                ->setTranslatedError(trim($error . ' ' . $languageError));
         }
     }
 

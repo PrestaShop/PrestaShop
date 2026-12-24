@@ -51,8 +51,9 @@ final class AddOrderStateHandler extends AbstractOrderStateHandler implements Ad
         $this->fillOrderStateWithCommandData($orderState, $command);
         $this->assertRequiredFieldsAreNotMissing($orderState);
 
-        if (false === $orderState->validateFields(false)) {
-            throw new OrderStateException('Order status contains invalid field values');
+        // Validate the order status fields and report the first error.
+        if (true !== ($error = $orderState->validateFields(false, true))) {
+            throw (new OrderStateException('Order status contains invalid field values'))->setTranslatedError((string) $error);
         }
 
         $orderState->add();

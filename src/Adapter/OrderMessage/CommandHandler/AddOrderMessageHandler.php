@@ -38,8 +38,11 @@ final class AddOrderMessageHandler implements AddOrderMessageHandlerInterface
         $orderMessage->message = $command->getLocalizedMessage();
 
         try {
-            $orderMessage->validateFields();
-            $orderMessage->validateFieldsLang();
+            // Validate the order message fields and report the first error.
+            if (true !== ($error = $orderMessage->validateFields(false, true))
+                || true !== ($error = $orderMessage->validateFieldsLang(false, true))) {
+                throw (new OrderMessageException('Order message contains invalid fields'))->setTranslatedError((string) $error);
+            }
         } catch (PrestaShopException $e) {
             throw new OrderMessageException('Order message contains invalid fields', 0, $e);
         }

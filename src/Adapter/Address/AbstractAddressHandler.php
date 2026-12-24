@@ -67,9 +67,10 @@ abstract class AbstractAddressHandler
      */
     protected function validateAddress(Address $address): void
     {
+        // Validate the address fields and report the first error.
         if (true !== ($validateResult = $address->validateFields(false, true))
             || true !== ($validateResult = $address->validateFieldsLang(false, true))) {
-            throw new InvalidAddressFieldException(sprintf('Address fields contain invalid values: %s', $validateResult));
+            throw (new InvalidAddressFieldException(sprintf('Address fields contain invalid values: %s', $validateResult)))->setTranslatedError((string) $validateResult);
         }
     }
 }

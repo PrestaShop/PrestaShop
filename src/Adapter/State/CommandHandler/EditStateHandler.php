@@ -58,9 +58,15 @@ class EditStateHandler implements EditStateHandlerInterface
                 $state->active = $command->getActive();
             }
 
-            $isValid = $state->validateFields(true);
-            if ($isValid !== true) {
-                throw new StateConstraintException('State contains invalid field values: ' . $isValid);
+            // Report the field error separately from failures during the update.
+            $validationResult = $state->validateFields(false, true);
+            if (is_string($validationResult)) {
+                throw (new StateException('An unexpected error occurred when updating state'))->setTranslatedError($validationResult);
+            }
+
+            // A boolean failure carries no field message.
+            if (false === $validationResult) {
+                throw new StateConstraintException('State contains invalid field values');
             }
 
             if (false === $state->update()) {
