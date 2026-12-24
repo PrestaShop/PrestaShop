@@ -3909,6 +3909,11 @@ class CartCore extends ObjectModel
         if ($orderTotalwithDiscounts >= (float) $shippingFreePrice && (float) $shippingFreePrice > 0) {
             // Allow module to override the shipping cost and return their custom value
             $shipping_cost = $this->getPackageShippingCostFromModule($carrier, $shipping_cost, $products);
+            if ($shipping_cost === false) {
+                Cache::store($cache_id, false);
+
+                return false;
+            }
 
             if (Configuration::get('PS_ATCP_SHIPWRAP')) {
                 if (!$use_tax) {
@@ -3947,6 +3952,11 @@ class CartCore extends ObjectModel
             && (float) $shippingFreeWeight > 0) {
             // Allow module to override the shipping cost and return their custom value
             $shipping_cost = $this->getPackageShippingCostFromModule($carrier, $shipping_cost, $products);
+            if ($shipping_cost === false) {
+                Cache::store($cache_id, false);
+
+                return false;
+            }
 
             if (Configuration::get('PS_ATCP_SHIPWRAP')) {
                 if (!$use_tax) {
