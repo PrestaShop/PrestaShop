@@ -9,8 +9,11 @@ declare(strict_types=1);
 namespace Tests\Integration\Behaviour\Features\Context\Domain;
 
 use Behat\Gherkin\Node\TableNode;
+use Db;
 use Module;
 use PHPUnit\Framework\Assert;
+use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateModulePermissionsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateTabPermissionsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Query\GetPermissionsForConfiguration;
@@ -139,6 +142,92 @@ class PermissionFeatureContext extends AbstractDomainFeatureContext
             $permission,
             $action === 'enable'
         ));
+    }
+
+    /**
+     * @When I try to enable view permission for tab :tabName for unknown profile :profileId
+     */
+    public function updateTabPermissionOfUnknownProfile(string $tabName, int $profileId): void
+    {
+        $this->tryCommand(new UpdateTabPermissionsCommand($profileId, Tab::getIdFromClassName($tabName), ControllerPermission::VIEW, true));
+    }
+
+    /**
+     * @When I try to enable view permission for module :moduleName for unknown profile :profileId
+     */
+    public function updateModulePermissionOfUnknownProfile(string $moduleName, int $profileId): void
+    {
+        $this->tryCommand(new UpdateModulePermissionsCommand($profileId, Module::getModuleIdByName($moduleName), ModulePermission::VIEW, true));
+    }
+
+    /**
+     * @When I try to enable view permission for unknown module :moduleId for profile :profileReference
+     */
+    public function updatePermissionOfUnknownModule(int $moduleId, string $profileReference): void
+    {
+        $this->tryCommand(new UpdateModulePermissionsCommand($this->getSharedStorage()->get($profileReference), $moduleId, ModulePermission::VIEW, true));
+    }
+
+    /**
+     * @When I try to get the permissions configuration for unknown profile :profileId
+     */
+    public function getPermissionsConfigurationOfUnknownProfile(int $profileId): void
+    {
+        try {
+            $this->getQueryBus()->handle(new GetPermissionsForConfiguration($profileId));
+        } catch (ProfileNotFoundException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @When /^I (disable|enable) (view|configure|uninstall) permission for all modules for profile (.*)$/
+     */
+    public function updateAllModulesPermission(string $action, string $permission, string $profileReference): void
+    {
+        $this->getCommandBus()->handle(new UpdateModulePermissionsCommand(
+            $this->getSharedStorage()->get($profileReference),
+            -1,
+            $permission,
+            $action === 'enable'
+        ));
+    }
+
+    /**
+     * @Then I should get an error that the profile of the permissions was not found
+     */
+    public function assertLastErrorIsProfileNotFound(): void
+    {
+        $this->assertLastErrorIs(ProfileNotFoundException::class);
+    }
+
+    /**
+     * @Then I should get an error that the module of the permissions was not found
+     */
+    public function assertLastErrorIsModuleNotFound(): void
+    {
+        $this->assertLastErrorIs(ModuleNotFoundException::class);
+    }
+
+    /**
+     * @Then no permission should be stored for unknown profile :profileId
+     */
+    public function assertNoStoredPermission(int $profileId): void
+    {
+        foreach (['access', 'module_access'] as $table) {
+            Assert::assertSame(0, (int) Db::getInstance()->getValue(
+                'SELECT COUNT(*) FROM `' . _DB_PREFIX_ . $table . '` WHERE `id_profile` = ' . $profileId
+            ));
+        }
+    }
+
+    private function tryCommand(object $command): void
+    {
+        try {
+            $this->getCommandBus()->handle($command);
+        } catch (ProfileNotFoundException|ModuleNotFoundException $e) {
+            $this->setLastException($e);
+        }
     }
 
     /**

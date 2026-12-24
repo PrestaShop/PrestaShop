@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Controller\Admin\Configure\AdvancedParameters;
 
+use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateModulePermissionsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateTabPermissionsCommand;
@@ -118,7 +119,7 @@ class PermissionController extends PrestaShopAdminController
 
             $response['success'] = true;
             $responseCode = Response::HTTP_OK;
-        } catch (ProfileException) {
+        } catch (ProfileException|ModuleNotFoundException) {
             $response['success'] = false;
             $responseCode = Response::HTTP_BAD_REQUEST;
         }
