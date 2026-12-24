@@ -612,6 +612,45 @@ class StockAvailableCore extends ObjectModel
     }
 
     /**
+     * Cleans the shop-level rows left in a group that already shares its stock, the shared quantities are kept.
+     *
+     * @param ShopGroup $shopGroup
+     *
+     * @return bool
+     */
+    public static function mergeShopStockIntoSharedStock(ShopGroup $shopGroup)
+    {
+        $shopIds = Shop::getShops(false, $shopGroup->id, true);
+        if (empty($shopIds)) {
+            return true;
+        }
+
+        $db = Db::getInstance();
+        $leftoverIds = $db->executeS('
+            SELECT shop_row.id_stock_available
+            FROM ' . _DB_PREFIX_ . 'stock_available shop_row
+            INNER JOIN ' . _DB_PREFIX_ . 'stock_available shared
+                ON shared.id_product = shop_row.id_product
+                AND shared.id_product_attribute = shop_row.id_product_attribute
+                AND shared.id_shop = 0
+                AND shared.id_shop_group = ' . (int) $shopGroup->id . '
+            WHERE shop_row.id_shop IN (' . implode(', ', array_map('intval', $shopIds)) . ')
+        ');
+        if ($leftoverIds === false) {
+            return false;
+        }
+
+        foreach (array_chunk(array_column($leftoverIds, 'id_stock_available'), 1000) as $ids) {
+            if (!$db->delete('stock_available', 'id_stock_available IN (' . implode(', ', array_map('intval', $ids)) . ')')) {
+                return false;
+            }
+        }
+
+        // Only the products without a shared row still have shop-level rows, so no shared quantity can be replaced.
+        return StockAvailable::resetProductFromStockAvailableByShopGroup($shopGroup);
+    }
+
+    /**
      * Recreates shop-scoped stock rows before a group stops sharing stock.
      *
      * @param int $idShopGroup

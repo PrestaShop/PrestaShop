@@ -9,11 +9,13 @@ declare(strict_types=1);
 namespace Tests\Integration\Classes;
 
 use AdminShopGroupController;
+use Cache;
 use Db;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Grid\Query\ProductCombinationQueryBuilder;
 use PrestaShop\PrestaShop\Core\Search\Filters\ProductCombinationFilters;
 use ReflectionClass;
+use Shop;
 use ShopGroup;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Tests\Resources\DatabaseDump;
@@ -156,6 +158,79 @@ class ShopGroupStockShareTest extends KernelTestCase
         self::assertSame(0, (int) $db->getValue('SELECT COUNT(*) FROM ' . _DB_PREFIX_ . 'stock_available
             WHERE id_product = ' . $productId . ' AND id_product_attribute = ' . $combinationId . '
                 AND id_shop = ' . $shopId . ' AND id_shop_group = 0', false));
+    }
+
+    public function testSavingAGroupAlreadySharingItsStockKeepsTheSharedQuantities(): void
+    {
+        self::bootKernel();
+        $db = Db::getInstance();
+        [$group, $shopId, $productId, $combinationId, $sharedStockId] = $this->createSharedCombinationStock($db);
+        // Shop-level row left by a version that did not migrate the stock when the sharing was enabled.
+        $this->insertShopStock($db, $productId, $combinationId, $shopId, 0);
+        $withoutSharedRow = $db->getRow('SELECT id_product, id_product_attribute FROM ' . _DB_PREFIX_ . 'stock_available
+            WHERE id_shop = ' . $shopId . ' AND id_product_attribute <> ' . $combinationId . ' ORDER BY id_stock_available');
+        self::assertNotFalse($withoutSharedRow);
+
+        $this->submitSharedStock($group);
+
+        self::assertSame(23, (int) $db->getValue(
+            'SELECT quantity FROM ' . _DB_PREFIX_ . 'stock_available WHERE id_stock_available = ' . $sharedStockId,
+            false
+        ));
+        self::assertSame(0, $this->countShopStocks($db, $shopId));
+        self::assertSame(1, (int) $db->getValue('SELECT COUNT(*) FROM ' . _DB_PREFIX_ . 'stock_available
+            WHERE id_product = ' . (int) $withoutSharedRow['id_product'] . '
+                AND id_product_attribute = ' . (int) $withoutSharedRow['id_product_attribute'] . '
+                AND id_shop = 0 AND id_shop_group = ' . (int) $group->id, false));
+    }
+
+    public function testEnablingSharedStockResetsTheQuantities(): void
+    {
+        self::bootKernel();
+        $db = Db::getInstance();
+        // The shared row of an earlier sharing period must not bring its quantity back.
+        [$group, $shopId, $productId, $combinationId] = $this->createSharedCombinationStock($db);
+        $this->insertShopStock($db, $productId, $combinationId, $shopId, 11);
+        self::assertTrue($db->update('shop_group', ['share_stock' => 0], 'id_shop_group = ' . (int) $group->id));
+        Cache::clean('objectmodel_ShopGroup_*');
+
+        $this->submitSharedStock($group);
+
+        self::assertSame(0, $this->countShopStocks($db, $shopId));
+        self::assertSame('0', (string) $db->getValue('SELECT SUM(quantity) FROM ' . _DB_PREFIX_ . 'stock_available
+            WHERE id_shop = 0 AND id_shop_group = ' . (int) $group->id, false));
+    }
+
+    private function submitSharedStock(ShopGroup $group): void
+    {
+        $post = $_POST;
+        $shopContext = Shop::getContext();
+        $shopContextId = Shop::getContextShopID() ?? Shop::getContextShopGroupID();
+        $_POST = ['id_shop_group' => (int) $group->id, 'name' => $group->name, 'share_stock' => 1];
+        try {
+            $controller = new AdminShopGroupController();
+            self::assertInstanceOf(ShopGroup::class, $controller->processUpdate());
+        } finally {
+            $_POST = $post;
+            // The back office controller selects its own shop context: the next tests must not inherit it
+            Shop::setContext($shopContext, $shopContextId);
+        }
+    }
+
+    private function insertShopStock(Db $db, int $productId, int $combinationId, int $shopId, int $quantity): void
+    {
+        self::assertTrue($db->insert('stock_available', [
+            'id_product' => $productId,
+            'id_product_attribute' => $combinationId,
+            'id_shop' => $shopId,
+            'id_shop_group' => 0,
+            'quantity' => $quantity,
+        ]));
+    }
+
+    private function countShopStocks(Db $db, int $shopId): int
+    {
+        return (int) $db->getValue('SELECT COUNT(*) FROM ' . _DB_PREFIX_ . 'stock_available WHERE id_shop = ' . $shopId, false);
     }
 
     private function createSharedCombinationStock(Db $db): array
