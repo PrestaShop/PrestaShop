@@ -314,7 +314,7 @@ describe('BO - Catalog - Products : Details tab', async () => {
     it('should turn a predefined feature value into a custom value', async function () {
       await testContext.addContextItem(this, 'testIdentifier', 'turnFeatureValueIntoCustomValue', baseContext);
 
-      await boProductsCreateTabDetailsPage.editFeatureValue(page, 1, 'Add a customized value');
+      await boProductsCreateTabDetailsPage.editFeatureValueToCustom(page, 1);
 
       // Prefilled in the employee and default language (English) only
       const customValueEn = await boProductsCreateTabDetailsPage.getFeatureCustomValue(page, 1, 1);
