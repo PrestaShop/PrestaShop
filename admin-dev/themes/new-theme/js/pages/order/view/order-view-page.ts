@@ -348,7 +348,8 @@ export default class OrderViewPage {
         this.orderProductRenderer.updateNumProducts(newNumProducts);
         this.orderProductRenderer.updatePaginationControls();
 
-        let numPage = 1;
+        // Stay on the current page when a product is edited
+        let numPage = currentPage;
         let message = '';
 
         // Display alert
