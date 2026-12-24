@@ -116,33 +116,24 @@ describe('BO - Orders : Bulk open on new tab', async () => {
       expect(pageTitle).to.contains(boOrdersViewBlockCustomersPage.pageTitle);
     });
 
-    it('should check the first opened order page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'checkFirstOrderPage', baseContext);
+    it('should check the two opened order pages', async function () {
+      await testContext.addContextItem(this, 'testIdentifier', 'checkOrderPages', baseContext);
 
-      // Check second customer information
-      const customerInfo = await boOrdersViewBlockCustomersPage.getCustomerInfoBlock(page);
-      expect(customerInfo).to.contains(secondCustomerData.socialTitle);
-      expect(customerInfo).to.contains(secondCustomerData.firstName);
-      expect(customerInfo).to.contains(secondCustomerData.lastName);
-    });
+      // A tab is only listed once it gets a response, so the second one may be missing, or come before the first one
+      if (browserContext.pages().length < 3) {
+        await browserContext.waitForEvent('page');
+      }
 
-    it('should close the tab and check that the second order page is opened', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'closeFirstOrderPage', baseContext);
+      const orderPages = browserContext.pages().slice(1);
+      expect(orderPages).to.have.lengthOf(2);
 
-      page = await boOrdersViewBlockCustomersPage.closePage(browserContext, page, 1);
+      const customersInfo = await Promise.all(
+        orderPages.map((orderPage: Page) => boOrdersViewBlockCustomersPage.getCustomerInfoBlock(orderPage)),
+      );
 
-      const pageTitle = await boOrdersViewBlockCustomersPage.getPageTitle(page);
-      expect(pageTitle).to.contains(boOrdersViewBlockCustomersPage.pageTitle);
-    });
-
-    it('should check the second order page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'checkSecondOrderPage', baseContext);
-
-      // Check second customer information
-      const customerInfo = await boOrdersViewBlockCustomersPage.getCustomerInfoBlock(page);
-      expect(customerInfo).to.contains(firstCustomerData.socialTitle);
-      expect(customerInfo).to.contains(firstCustomerData.firstName);
-      expect(customerInfo).to.contains(firstCustomerData.lastName);
+      [firstCustomerData, secondCustomerData].forEach((customer: FakerCustomer) => {
+        expect(customersInfo.join('\n')).to.contains(`${customer.socialTitle} ${customer.firstName} ${customer.lastName}`);
+      });
     });
   });
 
