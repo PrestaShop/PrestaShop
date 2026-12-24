@@ -156,6 +156,8 @@ class ModuleControllerTest extends WebTestCase
         // "?_token=..." query string, which is the condition that triggers the bug.
         $previousTokenEnv = getenv(TokenInUrls::ENV_VAR);
         putenv(TokenInUrls::ENV_VAR . '=' . TokenInUrls::DISABLED);
+        $previousGet = $_GET;
+        unset($_GET['page']);
 
         try {
             // Without a query string on the admin link, a module appending "&page=..." to its form
@@ -173,6 +175,9 @@ class ModuleControllerTest extends WebTestCase
             // module's default configuration page rather than the sub-page it was meant to reach.
             $this->assertSame('dataConsent', $this->client->getRequest()->query->get('page'));
 
+            // Outside the test environment Tools::getValue() reads $_GET, not the Symfony request.
+            $this->assertSame('dataConsent', $_GET['page'] ?? null);
+
             // A missing module must redirect to the module manager instead of triggering a 500.
             $response = $this->client->getResponse();
             $this->assertTrue(
@@ -181,6 +186,7 @@ class ModuleControllerTest extends WebTestCase
             );
             $this->assertStringContainsString('manage', (string) $response->headers->get('Location'));
         } finally {
+            $_GET = $previousGet;
             putenv(TokenInUrls::ENV_VAR . ($previousTokenEnv === false ? '' : '=' . $previousTokenEnv));
         }
     }

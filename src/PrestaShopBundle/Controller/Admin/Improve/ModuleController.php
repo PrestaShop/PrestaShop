@@ -117,6 +117,9 @@ class ModuleController extends ModuleAbstractController
             parse_str(ltrim($matches['tail'], '&?'), $gluedParameters);
             if (!empty($gluedParameters)) {
                 $request->query->add($gluedParameters);
+                // Tools::getValue(), getIsset() and getAllValues() read $_GET outside the test environment,
+                // a value already in the real query string is kept.
+                $_GET += $gluedParameters;
             }
         } else {
             $module_name = '';
