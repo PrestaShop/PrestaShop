@@ -11,6 +11,7 @@ namespace PrestaShop\PrestaShop\Adapter\Profile\Permission\CommandHandler;
 use Access;
 use Exception;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateTabPermissionsCommand;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\CommandHandler\UpdateTabPermissionsHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Exception\PermissionUpdateException;
@@ -29,11 +30,16 @@ final class UpdateTabPermissionsHandler implements UpdateTabPermissionsHandlerIn
      */
     public function handle(UpdateTabPermissionsCommand $command): void
     {
+        $profileId = $command->getProfileId()->getValue();
+        if (!Profile::existsInDatabase($profileId, 'profile')) {
+            throw new ProfileNotFoundException(sprintf('Profile with id "%d" was not found', $profileId));
+        }
+
         $access = new Access();
 
         try {
             $result = $access->updateLgcAccess(
-                $command->getProfileId()->getValue(),
+                $profileId,
                 $command->getTabId()->getValue(),
                 $command->getPermission()->getValue(),
                 $command->isActive(),
