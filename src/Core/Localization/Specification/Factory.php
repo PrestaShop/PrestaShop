@@ -4,6 +4,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace PrestaShop\PrestaShop\Core\Localization\Specification;
 
 use PrestaShop\PrestaShop\Core\Localization\CLDR\LocaleInterface as CldrLocaleInterface;
@@ -21,6 +23,16 @@ use PrestaShop\PrestaShop\Core\Localization\Specification\Price as PriceSpecific
  */
 class Factory
 {
+    /**
+     * Matches CLDR single-quoted literal segments ('...' and escaped '') in linear time.
+     */
+    private const QUOTED_LITERAL_PATTERN = "/'[^']*+'/";
+
+    /**
+     * Matches the integer and optional fraction sections of a CLDR number pattern.
+     */
+    private const NUMERIC_SUBPATTERN_PATTERN = '/(?<![#0,])(?<![#0]\.)((?:[#0]++,(?=[#0]))*+#*+0++)(?:\.([0#]++))?/';
+
     /**
      * Build a Number specification from a CLDR Locale object.
      *
@@ -41,6 +53,8 @@ class Factory
         $numbersSymbols = $cldrLocale->getAllNumberSymbols();
         // Use positive pattern to retrieve information
         $positivePattern = $this->getPositivePattern($decimalPattern);
+        $primaryGroupSize = $this->getPrimaryGroupSize($positivePattern);
+        $secondaryGroupSize = $this->getSecondaryGroupSize($positivePattern);
 
         return new NumberSpecification(
             $positivePattern,
@@ -48,9 +62,9 @@ class Factory
             $this->computeNumberSymbolLists($numbersSymbols),
             $maxFractionDigits,
             $this->getMinFractionDigits($positivePattern),
-            $numberGroupingUsed,
-            $this->getPrimaryGroupSize($positivePattern),
-            $this->getSecondaryGroupSize($positivePattern)
+            $numberGroupingUsed && $primaryGroupSize > 0 && $secondaryGroupSize > 0,
+            $primaryGroupSize,
+            $secondaryGroupSize
         );
     }
 
@@ -81,6 +95,8 @@ class Factory
         $numbersSymbols = $cldrLocale->getAllNumberSymbols();
         // Use positive pattern to retrieve information
         $positivePattern = $this->getPositivePattern($currencyPattern);
+        $primaryGroupSize = $this->getPrimaryGroupSize($positivePattern);
+        $secondaryGroupSize = $this->getSecondaryGroupSize($positivePattern);
 
         return new PriceSpecification(
             $positivePattern,
@@ -88,9 +104,9 @@ class Factory
             $this->computeNumberSymbolLists($numbersSymbols),
             $maxFractionDigits ?? $this->getMaxFractionDigits($positivePattern),
             $currency->getDecimalPrecision() ?: $this->getMinFractionDigits($positivePattern),
-            $numberGroupingUsed && $this->getPrimaryGroupSize($positivePattern) > 1,
-            $this->getPrimaryGroupSize($positivePattern),
-            $this->getSecondaryGroupSize($positivePattern),
+            $numberGroupingUsed && $primaryGroupSize > 0 && $secondaryGroupSize > 0,
+            $primaryGroupSize,
+            $secondaryGroupSize,
             $currencyDisplayType,
             $currency->getSymbol($localeCode),
             $currency->getIsoCode()
@@ -109,9 +125,9 @@ class Factory
      */
     protected function getPositivePattern($pattern)
     {
-        $patterns = explode(';', $pattern);
+        $patterns = explode(';', (string) $pattern);
 
-        return $patterns[0] ?? '';
+        return $patterns[0];
     }
 
     /**
@@ -126,9 +142,12 @@ class Factory
      */
     protected function getNegativePattern($pattern)
     {
-        $patterns = explode(';', $pattern);
+        $patterns = explode(';', (string) $pattern);
+        if (isset($patterns[1]) && '' !== $patterns[1]) {
+            return $patterns[1];
+        }
 
-        return $patterns[1] ?? '-' . $patterns[0];
+        return '-' . $patterns[0];
     }
 
     /**
@@ -189,9 +208,9 @@ class Factory
      */
     protected function getMinFractionDigits($pattern)
     {
-        $dotPos = (int) strpos($pattern, '.');
+        [, $fractionPattern] = $this->extractNumericSubpattern((string) $pattern);
 
-        return substr_count($pattern, '0', $dotPos);
+        return substr_count($fractionPattern, '0');
     }
 
     /**
@@ -203,9 +222,9 @@ class Factory
      */
     protected function getMaxFractionDigits($pattern)
     {
-        $dotPos = (int) strpos($pattern, '.');
+        [, $fractionPattern] = $this->extractNumericSubpattern((string) $pattern);
 
-        return strlen(substr($pattern, $dotPos + 1));
+        return strlen($fractionPattern);
     }
 
     /**
@@ -221,6 +240,9 @@ class Factory
     {
         $groups = $this->getPatternGroups($pattern);
         $nbGroups = count($groups);
+        if ($nbGroups < 2) {
+            return 0;
+        }
 
         return strlen($groups[$nbGroups - 1]);
     }
@@ -238,6 +260,9 @@ class Factory
     {
         $groups = $this->getPatternGroups($pattern);
         $nbGroups = count($groups);
+        if ($nbGroups < 2) {
+            return 0;
+        }
 
         if ($nbGroups > 2) {
             return strlen($groups[$nbGroups - 2]);
@@ -248,9 +273,28 @@ class Factory
 
     protected function getPatternGroups($pattern)
     {
-        $parts = explode('.', $pattern);
-        $integerPart = $parts[0];
+        [$integerPattern] = $this->extractNumericSubpattern((string) $pattern);
 
-        return explode(',', $integerPart);
+        return '' === $integerPattern ? [''] : explode(',', $integerPattern);
+    }
+
+    /**
+     * Extract the integer and fraction digit sections of a CLDR number pattern,
+     * ignoring affixes and single-quoted literal segments.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function extractNumericSubpattern(string $pattern): array
+    {
+        $unquoted = preg_replace(self::QUOTED_LITERAL_PATTERN, '', $pattern);
+        if (null === $unquoted) {
+            $unquoted = $pattern;
+        }
+
+        if (1 !== preg_match(self::NUMERIC_SUBPATTERN_PATTERN, $unquoted, $matches)) {
+            return ['', ''];
+        }
+
+        return [$matches[1], $matches[2] ?? ''];
     }
 }

@@ -4,6 +4,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace PrestaShop\PrestaShop\Core\Localization\Specification;
 
 use PrestaShop\PrestaShop\Core\Localization\Exception\LocalizationException;
@@ -114,18 +116,17 @@ class Number implements NumberInterface
         $this->positivePattern = $positivePattern;
         $this->negativePattern = $negativePattern;
         $this->symbols = $symbols;
-
-        if ($maxFractionDigits < $minFractionDigits) {
-            $minFractionDigits = $maxFractionDigits;
-        }
         $this->maxFractionDigits = $maxFractionDigits;
         $this->minFractionDigits = $minFractionDigits;
-
         $this->groupingUsed = $groupingUsed;
         $this->primaryGroupSize = $primaryGroupSize;
         $this->secondaryGroupSize = $secondaryGroupSize;
 
         $this->validateData();
+
+        if ($this->maxFractionDigits < $this->minFractionDigits) {
+            $this->minFractionDigits = $this->maxFractionDigits;
+        }
     }
 
     /**
@@ -266,12 +267,14 @@ class Number implements NumberInterface
 
         if (!isset($this->maxFractionDigits)
             || !is_int($this->maxFractionDigits)
+            || $this->maxFractionDigits < 0
         ) {
             throw new LocalizationException('Invalid maxFractionDigits');
         }
 
         if (!isset($this->minFractionDigits)
             || !is_int($this->minFractionDigits)
+            || $this->minFractionDigits < 0
         ) {
             throw new LocalizationException('Invalid minFractionDigits');
         }
@@ -284,12 +287,16 @@ class Number implements NumberInterface
 
         if (!isset($this->primaryGroupSize)
             || !is_int($this->primaryGroupSize)
+            || $this->primaryGroupSize < 0
+            || ($this->groupingUsed && $this->primaryGroupSize <= 0)
         ) {
             throw new LocalizationException('Invalid primaryGroupSize');
         }
 
         if (!isset($this->secondaryGroupSize)
             || !is_int($this->secondaryGroupSize)
+            || $this->secondaryGroupSize < 0
+            || ($this->groupingUsed && $this->secondaryGroupSize <= 0)
         ) {
             throw new LocalizationException('Invalid secondaryGroupSize');
         }
