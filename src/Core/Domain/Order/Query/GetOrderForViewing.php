@@ -28,7 +28,7 @@ class GetOrderForViewing
 
     /**
      * @param int $orderId
-     * @param string $productsSorting
+     * @param string $productsSorting Direction, by order of addition to the order
      *
      * @throws OrderException
      * @throws InvalidSortingException
