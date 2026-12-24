@@ -5971,12 +5971,16 @@ class ProductCore extends ObjectModel
             $customized_datas[(int) $row['id_product']][(int) $row['id_product_attribute']][(int) $cart->id_address_delivery][(int) $row['id_customization']]['datas'][(int) $row['type']][] = $row;
         }
 
+        // customization.quantity is no longer maintained since 9.0.0: each customization has its own
+        // cart_product row, which holds its quantity.
         if (!$result = Db::getInstance()->executeS(
-            'SELECT `id_product`, `id_product_attribute`, `id_customization`, `quantity`, `quantity_refunded`, `quantity_returned`
-            FROM `' . _DB_PREFIX_ . 'customization`
-            WHERE `id_cart` = ' . (int) $id_cart .
-            ((int) $id_customization ? ' AND `id_customization` = ' . (int) $id_customization : '') .
-            ($only_in_cart ? ' AND `in_cart` = 1' : '')
+            'SELECT c.`id_product`, c.`id_product_attribute`, c.`id_customization`, IFNULL(cp.`quantity`, 0) AS `quantity`,
+                c.`quantity_refunded`, c.`quantity_returned`
+            FROM `' . _DB_PREFIX_ . 'customization` c
+            LEFT JOIN `' . _DB_PREFIX_ . 'cart_product` cp ON (cp.`id_cart` = c.`id_cart` AND cp.`id_customization` = c.`id_customization`)
+            WHERE c.`id_cart` = ' . (int) $id_cart .
+            ((int) $id_customization ? ' AND c.`id_customization` = ' . (int) $id_customization : '') .
+            ($only_in_cart ? ' AND c.`in_cart` = 1' : '')
         )) {
             return false;
         }
