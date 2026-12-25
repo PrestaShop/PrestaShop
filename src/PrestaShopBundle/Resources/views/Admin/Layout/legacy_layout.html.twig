@@ -30,7 +30,9 @@
       <span id="shop_version">{{ ps.version }}</span>
 
       {{ component('LegacyQuickAccess') }}
-      {{ component('LegacySearchForm') }}
+      {% if is_granted('read', 'AdminSearch') %}
+        {{ component('LegacySearchForm') }}
+      {% endif %}
 
       {% if ps.debugMode|default(false) %}
         <div class="component hide-mobile-sm">
