@@ -13,8 +13,10 @@ use PHPUnit\Framework\Assert;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Command\AddSqlRequestCommand;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Command\EditSqlRequestCommand;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\DatabaseTableFields;
+use PrestaShop\PrestaShop\Core\Domain\SqlManagement\EditableSqlRequest;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Exception\SqlRequestConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Query\GetDatabaseTableFieldsList;
+use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Query\GetSqlRequestForEditing;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\ValueObject\DatabaseTableField;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\ValueObject\SqlRequestId;
 use RuntimeException;
@@ -157,16 +159,34 @@ class SqlManagerFeatureContext extends AbstractDomainFeatureContext
         $sqlRequestId = SharedStorage::getStorage()->get($sqlQueryReference);
         $data = $node->getRowsHash();
 
+        $command = new EditSqlRequestCommand(new SqlRequestId((int) $sqlRequestId));
+        if (isset($data['name'])) {
+            $command->setName($data['name']);
+        }
+        if (isset($data['sql'])) {
+            $command->setSql($data['sql']);
+        }
+
         try {
-            /** @var SqlRequestId $sqlRequestId */
-            $sqlRequestId = $this->getCommandBus()->handle(
-                (new EditSqlRequestCommand(new SqlRequestId((int) $sqlRequestId)))
-                    ->setName($data['name'])
-                    ->setSql($data['sql'])
-            );
+            $this->getCommandBus()->handle($command);
         } catch (Exception $e) {
             $this->setLastException($e);
         }
+    }
+
+    /**
+     * @Then /^the sql request "(.+)" should have the following properties$/
+     */
+    public function assertSqlRequestProperties(string $sqlQueryReference, TableNode $node): void
+    {
+        $data = $node->getRowsHash();
+        /** @var EditableSqlRequest $sqlRequest */
+        $sqlRequest = $this->getQueryBus()->handle(
+            new GetSqlRequestForEditing($this->referenceToId($sqlQueryReference))
+        );
+
+        Assert::assertSame($data['name'], $sqlRequest->getName());
+        Assert::assertSame($data['sql'], $sqlRequest->getSql());
     }
 
     /**

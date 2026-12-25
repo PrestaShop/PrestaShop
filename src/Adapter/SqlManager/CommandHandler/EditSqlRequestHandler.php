@@ -34,7 +34,10 @@ final class EditSqlRequestHandler extends AbstractSqlRequestHandler implements E
      */
     public function handle(EditSqlRequestCommand $command)
     {
-        $this->assertSqlQueryIsValid($command->getSql());
+        // A partial edit (the name only) keeps the stored query, so there is nothing to validate
+        if (null !== $command->getSql()) {
+            $this->assertSqlQueryIsValid($command->getSql());
+        }
 
         try {
             $entity = new RequestSql($command->getSqlRequestId()->getValue());

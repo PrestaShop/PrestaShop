@@ -18,6 +18,17 @@ Feature: SQL Manager
       | sql             | SELECT 1 FROM ps_configuration; |
     Then the sql request is valid
 
+  Scenario: Edit the name of a request only
+    Given I add sql request "sql-request-rename" with the following properties
+      | name            | sql request |
+      | sql             | SELECT 1 FROM ps_customer; |
+    When I edit sql request "sql-request-rename" with the following properties
+      | name            | Renamed SQL request |
+    Then the sql request is valid
+    And the sql request "sql-request-rename" should have the following properties
+      | name            | Renamed SQL request |
+      | sql             | SELECT 1 FROM ps_customer; |
+
   Scenario: Create an invalid SELECT request
     Given I add sql request "sql-request-invalid-select" with the following properties
       | name            | sql request |
