@@ -4088,7 +4088,7 @@ exit;
     public static function purifyHTML($html, $uri_unescape = null, $allow_style = false)
     {
         static $use_html_purifier = null;
-        static $purifier = null;
+        static $purifiers = [];
 
         if (defined('PS_INSTALLATION_IN_PROGRESS') || !Configuration::configurationIsLoaded()) {
             return $html;
@@ -4099,7 +4099,10 @@ exit;
         }
 
         if ($use_html_purifier) {
-            if ($purifier === null) {
+            // WHY: $uri_unescape and $allow_style change the configuration of the purifier.
+            $purifierCacheKey = md5(serialize([$uri_unescape, $allow_style]));
+
+            if (!isset($purifiers[$purifierCacheKey])) {
                 $config = HTMLPurifier_Config::createDefault();
                 $cacheDir = _PS_CACHE_DIR_ . 'purifier';
                 // Make sure the cache directory exists, as the purifier won't create it automatically
@@ -4205,10 +4208,10 @@ exit;
                     ]);
                 }
 
-                $purifier = new HTMLPurifier($config);
+                $purifiers[$purifierCacheKey] = new HTMLPurifier($config);
             }
 
-            $html = $purifier->purify($html);
+            $html = $purifiers[$purifierCacheKey]->purify($html);
         }
 
         return $html;
