@@ -10,6 +10,7 @@ use InvalidArgumentException;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\InvalidAmountException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\InvalidProductQuantityException;
+use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderException;
 use PrestaShop\PrestaShop\Core\Domain\Order\ValueObject\OrderId;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\ValueObject\CombinationId;
@@ -98,21 +99,19 @@ class AddProductToOrderCommand
         ?int $carrierId = null,
         ?bool $isVirtual = null
     ) {
-        $command = new self(
+        return new self(
             $orderId,
             $productId,
             $combinationId,
             $productPriceTaxIncluded,
             $productPriceTaxExcluded,
-            $productQuantity
+            $productQuantity,
+            null,
+            $hasFreeShipping,
+            $shipmentId,
+            $carrierId,
+            $isVirtual
         );
-
-        $command->hasFreeShipping = $hasFreeShipping;
-        $command->shipmentId = $shipmentId;
-        $command->carrierId = $carrierId;
-        $command->isVirtual = $isVirtual;
-
-        return $command;
     }
 
     /**
@@ -147,21 +146,19 @@ class AddProductToOrderCommand
         ?int $carrierId = null,
         ?bool $isVirtual = null
     ) {
-        $command = new self(
+        return new self(
             $orderId,
             $productId,
             $combinationId,
             $productPriceTaxIncluded,
             $productPriceTaxExcluded,
-            $productQuantity
+            $productQuantity,
+            $orderInvoiceId,
+            null,
+            $shipmentId,
+            $carrierId,
+            $isVirtual
         );
-
-        $command->orderInvoiceId = $orderInvoiceId;
-        $command->shipmentId = $shipmentId;
-        $command->carrierId = $carrierId;
-        $command->isVirtual = $isVirtual;
-
-        return $command;
     }
 
     /**
@@ -171,19 +168,37 @@ class AddProductToOrderCommand
      * @param string $productPriceTaxIncluded
      * @param string $productPriceTaxExcluded
      * @param int $productQuantity
+     * @param int|null $orderInvoiceId Add the product to this existing invoice. Mutually exclusive with $hasFreeShipping.
+     * @param bool|null $hasFreeShipping Free shipping on the new invoice. Mutually exclusive with $orderInvoiceId.
+     * @param int|null $shipmentId
+     * @param int|null $carrierId
+     * @param bool|null $isVirtual
      *
      * @throws InvalidProductQuantityException
      * @throws InvalidAmountException
+     * @throws OrderConstraintException if both $orderInvoiceId and $hasFreeShipping are provided
      * @throws OrderException
      */
-    private function __construct(
+    public function __construct(
         int $orderId,
         int $productId,
         int $combinationId,
         string $productPriceTaxIncluded,
         string $productPriceTaxExcluded,
-        int $productQuantity
+        int $productQuantity,
+        ?int $orderInvoiceId = null,
+        ?bool $hasFreeShipping = null,
+        ?int $shipmentId = null,
+        ?int $carrierId = null,
+        ?bool $isVirtual = null
     ) {
+        if (!empty($orderInvoiceId) && null !== $hasFreeShipping) {
+            throw new OrderConstraintException(
+                'Free shipping only applies to a new invoice, it cannot be set when adding the product to an existing invoice',
+                OrderConstraintException::INVALID_INVOICE_FOR_FREE_SHIPPING
+            );
+        }
+
         $this->orderId = new OrderId($orderId);
         $this->productId = new ProductId($productId);
         $this->combinationId = !empty($combinationId) ? new CombinationId($combinationId) : null;
@@ -194,6 +209,11 @@ class AddProductToOrderCommand
             throw new InvalidAmountException();
         }
         $this->setProductQuantity($productQuantity);
+        $this->orderInvoiceId = $orderInvoiceId;
+        $this->hasFreeShipping = $hasFreeShipping;
+        $this->shipmentId = $shipmentId;
+        $this->carrierId = $carrierId;
+        $this->isVirtual = $isVirtual;
     }
 
     /**
