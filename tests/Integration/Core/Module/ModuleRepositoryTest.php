@@ -29,7 +29,17 @@ class ModuleRepositoryTest extends TestCase
 
     protected function setUp(): void
     {
+        $this->moduleRepository = $this->buildModuleRepository(false);
+    }
+
+    /**
+     * @param bool $mainClassIsValid whether the module main classes can be instantiated, which is
+     *                               what decides if the repository reads the modules' own attributes
+     */
+    private function buildModuleRepository(bool $mainClassIsValid): ModuleRepository
+    {
         $mockModuleDataProvider = $this->createMock(ModuleDataProvider::class);
+        $mockModuleDataProvider->method('isModuleMainClassValid')->willReturn($mainClassIsValid);
         $mockModuleDataProvider->method('findByName')->willReturn([
             'installed' => 0,
             'active' => true,
@@ -73,7 +83,7 @@ class ModuleRepositoryTest extends TestCase
             $this->returnCallback($hookExecMethodMock)
         );
 
-        $this->moduleRepository = new ModuleRepository(
+        return new ModuleRepository(
             $mockModuleDataProvider,
             $this->createMock(AdminModuleDataProvider::class),
             $this->cache = new ArrayAdapter(),
@@ -126,5 +136,22 @@ class ModuleRepositoryTest extends TestCase
 
         $this->assertTrue($this->moduleRepository->clearCache());
         $this->assertCount(0, $this->cache->getValues());
+    }
+
+    public function testModuleAttributesCarryTheUpdateConfirmationMessage(): void
+    {
+        $moduleRepository = $this->buildModuleRepository(true);
+
+        $this->assertEquals(
+            'Your dummy payment settings will be reset by this update.',
+            $moduleRepository->getModule('dummy_payment')->get('confirmUpgrade')
+        );
+    }
+
+    public function testUpdateConfirmationMessageIsEmptyForAModuleThatSetsNone(): void
+    {
+        $moduleRepository = $this->buildModuleRepository(true);
+
+        $this->assertSame('', $moduleRepository->getModule('bankwire')->get('confirmUpgrade'));
     }
 }
