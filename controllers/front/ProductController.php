@@ -1576,13 +1576,18 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
                 'price' => number_format($product['price_amount'], $this->context->getComputingPrecision(), '.', ''),
                 'name' => $product['name'],
                 'url' => $this->getCanonicalURL(),
-                'priceValidUntil' => date('Y-m-d', strtotime('+15 day')),
                 'availability' => $product['seo_availability'],
                 'seller' => [
                     '@type' => 'Organization',
                     'name' => $this->context->shop->name,
                 ],
             ];
+
+            $structuredData['product']['offers'] += $this->getOfferValidityDates(
+                $product,
+                (int) Configuration::get('PS_UNIDENTIFIED_GROUP'),
+                new DateTimeImmutable()
+            );
 
             // Add item condition if available
             if (!empty($product['show_condition']) && !empty($product['condition']['schema_url'])) {
@@ -1599,6 +1604,55 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
         }
 
         return $structuredData;
+    }
+
+    /**
+     * Returns the validity dates of the specific price applied to a public, single-unit offer.
+     *
+     * @return array<string, string>
+     */
+    protected function getOfferValidityDates(array|ArrayAccess $product, int $visitorGroupId, DateTimeImmutable $now): array
+    {
+        $specificPrice = $product['specific_prices'] ?? null;
+        if (empty($specificPrice) || !is_array($specificPrice)) {
+            return [];
+        }
+
+        // A visitor can see prices for all groups or for the shop's visitors group.
+        $groupId = (int) ($specificPrice['id_group'] ?? 0);
+        if (empty($product['has_discount'])
+            || (int) ($specificPrice['from_quantity'] ?? 1) !== 1
+            || !empty($specificPrice['id_cart'])
+            || !empty($specificPrice['id_customer'])
+            || ($groupId !== 0 && $groupId !== $visitorGroupId)
+        ) {
+            return [];
+        }
+
+        // Open-ended discounts have only one date. Never publish a partial invalid window.
+        $dates = [];
+        foreach (['from' => 'validFrom', 'to' => 'priceValidUntil'] as $field => $property) {
+            $value = $specificPrice[$field] ?? null;
+            if ($value === null || $value === '' || $value === '0000-00-00 00:00:00') {
+                continue;
+            }
+
+            if (!is_string($value) || !Validate::isDate($value)) {
+                return [];
+            }
+
+            $date = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $value, $now->getTimezone());
+            if (!$date || $date->format('Y-m-d H:i:s') !== $value) {
+                return [];
+            }
+            if (($field === 'from' && $date > $now) || ($field === 'to' && $date < $now)) {
+                return [];
+            }
+
+            $dates[$property] = $date->format(DATE_ATOM);
+        }
+
+        return $dates;
     }
 
     /**
