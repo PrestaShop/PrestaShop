@@ -32,14 +32,13 @@ class LegacyEmailTemplateLister
     {
         $templates = [];
 
-        $corePath = $this->mailsDir . '/' . $isoCode . '/';
+        $corePath = rtrim($this->mailsDir, '/') . '/' . $isoCode . '/';
         if (is_dir($corePath)) {
-            $templates = array_merge($templates, $this->scanDirectory($corePath, '', true));
+            $templates = $this->scanDirectory($corePath, '', true);
         }
 
-        $templates = array_merge($templates, $this->scanModuleTemplates($isoCode));
-
-        return $templates;
+        // A core template wins over a module template of the same name, as in Mail::getTemplateBasePath()
+        return $templates + $this->scanModuleTemplates($isoCode);
     }
 
     private function scanDirectory(string $path, string $moduleName, bool $isCore = false): array
@@ -51,26 +50,30 @@ class LegacyEmailTemplateLister
         }
 
         $finder = new Finder();
-        $finder->files()->in($path)->depth(0)->name('*.html');
+        $finder->files()->in($path)->depth(0)->name(['*.html', '*.txt']);
 
         /** @var SplFileInfo $file */
         foreach ($finder as $file) {
-            $templateName = $file->getBasename('.html');
+            $templateName = $file->getBasename('.' . $file->getExtension());
 
-            if ($templateName[0] === '.') {
+            if ($templateName === '' || $templateName[0] === '.') {
                 continue;
             }
 
+            if (isset($templates[$templateName])) {
+                continue;
+            }
+
+            // One of the two files is enough, as in Mail::getTemplateBasePath()
+            $htmlFile = $path . $templateName . '.html';
             $txtFile = $path . $templateName . '.txt';
 
-            if (file_exists($txtFile)) {
-                $templates[$templateName] = [
-                    'module' => $moduleName,
-                    'is_core' => $isCore,
-                    'html_path' => $file->getPathname(),
-                    'txt_path' => $txtFile,
-                ];
-            }
+            $templates[$templateName] = [
+                'module' => $moduleName,
+                'is_core' => $isCore,
+                'html_path' => is_file($htmlFile) ? $htmlFile : null,
+                'txt_path' => is_file($txtFile) ? $txtFile : null,
+            ];
         }
 
         return $templates;
