@@ -104,6 +104,24 @@ class ProductListDisplayUnavailableAttrTest extends TestCase
         self::assertSame($expected, Product::getDefaultAttribute($this->productId, 1, true));
     }
 
+    public function testFirstAvailableCombinationCanBeOrderedWithItsMinimalQuantity(): void
+    {
+        $idShop = (int) Configuration::get('PS_SHOP_DEFAULT');
+        $nextCombinationId = $this->addCombination($idShop, $this->attributeId('Size', 'L'), 4);
+
+        $combination = new Combination($this->availableCombinationId);
+        $combination->minimal_quantity = 11;
+        $combination->save();
+
+        // 10 in stock, but at least 11 have to be ordered
+        self::assertSame($nextCombinationId, Product::getDefaultAttribute($this->productId, 1, true));
+
+        $combination->minimal_quantity = 10;
+        $combination->save();
+
+        self::assertSame($this->availableCombinationId, Product::getDefaultAttribute($this->productId, 1, true));
+    }
+
     /**
      * Feeds Product::getProductProperties() a listing-style row (no explicit
      * id_product_attribute) and returns the combination it resolves.

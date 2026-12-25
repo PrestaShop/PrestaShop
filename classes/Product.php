@@ -1055,7 +1055,8 @@ class ProductCore extends ObjectModel
      * Get the default attribute for a product.
      *
      * @param int $id_product Product ID
-     * @param int $minimum_quantity Minimal quantity there should be in stock of the combination
+     * @param int $minimum_quantity Minimal quantity there should be in stock of the combination. If it's set,
+     *                              the stock must also cover the minimal quantity of the combination itself
      * @param bool $reset Force reload new values and not use cache
      *
      * @return int Attributes list
@@ -1096,7 +1097,7 @@ class ProductCore extends ObjectModel
                 ' . Shop::addSqlAssociation('product_attribute', 'pa') . '
                 ' . ($minimum_quantity > 0 ? Product::sqlStock('pa', 'pa') : '') .
                 ' WHERE product_attribute_shop.default_on = 1 '
-                . ($minimum_quantity > 0 ? ' AND IFNULL(stock.quantity, 0) >= ' . (int) $minimum_quantity : '') .
+                . ($minimum_quantity > 0 ? ' AND IFNULL(stock.quantity, 0) >= GREATEST(' . (int) $minimum_quantity . ', product_attribute_shop.minimal_quantity)' : '') .
                 ' AND pa.id_product = ' . (int) $id_product;
         $result = (int) Db::getInstance()->getValue($sql);
 
@@ -1107,7 +1108,7 @@ class ProductCore extends ObjectModel
                     ' . Shop::addSqlAssociation('product_attribute', 'pa') . '
                     ' . ($minimum_quantity > 0 ? Product::sqlStock('pa', 'pa') : '') .
                     ' WHERE pa.id_product = ' . (int) $id_product
-                    . ($minimum_quantity > 0 ? ' AND IFNULL(stock.quantity, 0) >= ' . (int) $minimum_quantity : '')
+                    . ($minimum_quantity > 0 ? ' AND IFNULL(stock.quantity, 0) >= GREATEST(' . (int) $minimum_quantity . ', product_attribute_shop.minimal_quantity)' : '')
                     // Follow the position of the attributes, as displayed to the customer
                     . ' ORDER BY (
                         SELECT GROUP_CONCAT(LPAD(a.position, 10, "0") ORDER BY ag.position, ag.id_attribute_group)
