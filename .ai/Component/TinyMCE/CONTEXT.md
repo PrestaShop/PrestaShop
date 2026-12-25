@@ -16,6 +16,7 @@ Integrates the TinyMCE rich-text editor into back-office forms: a Symfony form t
 ## Non-obvious patterns
 
 - `autoload: true` option on `FormattedTextareaType` adds the `autoload_rte` CSS class — `tinymce_loader.js` picks it up automatically; no per-form JS setup needed
+- `content_security_policy: "script-src 'none'"` in both JS configurations keeps script in the edited content from running in the editor's iframe. It does not sanitize the value that is submitted
 - UTF-8 character limits mirror MySQL column types: `TEXT=21844` (default), `MEDIUMTEXT=5592415`, `LONGTEXT=1431655765` — the `limit` option must match the DB column
 - `TranslatableType` wrapping `FormattedTextareaType` produces **one TinyMCE instance per language tab** — each tab is an independent editor
 

@@ -91,6 +91,8 @@ class TinyMCEEditor {
       extended_valid_elements: 'em[class|name|id],@[role|data-*|aria-*]',
       valid_children: '+*[*]',
       valid_elements: '*[*]',
+      // Script in the content (inline event handlers...) must not run in the back office while it is edited
+      content_security_policy: "script-src 'none'",
       rel_list: [{title: 'nofollow', value: 'nofollow'}],
       editor_selector: ComponentsMap.tineMceEditor.selectorClass,
       init_instance_callback: () => {
