@@ -16,7 +16,7 @@ const baseContext: string = 'functional_BO_design_imageSettings_filterImageTypes
 /*
 Filter image types table by ID, name, Width, Height, Products, Categories, Brands, Suppliers and Stores
  */
-describe('BO - Design - Positions : Filter image types table', async () => {
+describe('BO - Design - Image Settings : Filter image types table', async () => {
   let browserContext: BrowserContext;
   let page: Page;
   let numberOfImageTypes: number = 0;
