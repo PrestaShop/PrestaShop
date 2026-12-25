@@ -24,6 +24,8 @@ class QueryStockMovementParamsCollection extends QueryStockParamsCollection
             'date_add',
             'id_employee',
             'id_stock_mvt_reason',
+            // Same status filter as the stock list
+            'active',
         ];
     }
 
