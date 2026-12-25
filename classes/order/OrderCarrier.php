@@ -174,7 +174,14 @@ class OrderCarrierCore extends ObjectModel
             }
 
             if (!$this->sendInTransitEmail($order)) {
-                return false;
+                // WHY: the row is already saved, and returning false would report a failed save to the webservice client.
+                PrestaShopLogger::addLog(
+                    sprintf('Order #%d: the "in transit" e-mail could not be sent.', (int) $this->id_order),
+                    3,
+                    null,
+                    'Order',
+                    (int) $this->id_order
+                );
             }
         }
 
