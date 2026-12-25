@@ -1565,25 +1565,34 @@ class OrderCore extends ObjectModel
     }
 
     /**
-     * The combination (reference, email) should be unique, of multiple entries are found, then we take the first one.
+     * Orders created from the same cart share their reference: the #N suffix of getUniqReference() selects one of them.
+     * Without a suffix, the first order is returned.
      *
-     * @param string $reference Order reference
+     * @param string $reference Order reference, with or without its suffix
      * @param string $email customer email address
      *
-     * @return Order The first order found
+     * @return Order The order found
      */
     public static function getByReferenceAndEmail($reference, $email)
     {
+        $reference = trim((string) $reference);
+        $baseReference = explode('#', $reference)[0];
         $sql = '
-          SELECT id_order
+          SELECT o.`id_order`
             FROM `' . _DB_PREFIX_ . 'orders` o
             LEFT JOIN `' . _DB_PREFIX_ . 'customer` c ON (o.`id_customer` = c.`id_customer`)
-                WHERE o.`reference` = \'' . pSQL($reference) . '\' AND c.`email` = \'' . pSQL($email) . '\'
+                WHERE o.`reference` = \'' . pSQL($baseReference) . '\' AND c.`email` = \'' . pSQL($email) . '\'
+                ORDER BY o.`id_order` ASC
         ';
 
-        $id = (int) Db::getInstance()->getValue($sql);
+        foreach (Db::getInstance()->executeS($sql) ?: [] as $row) {
+            $order = new Order((int) $row['id_order']);
+            if ($baseReference === $reference || strcasecmp($order->getUniqReference(), $reference) === 0) {
+                return $order;
+            }
+        }
 
-        return new Order($id);
+        return new Order(0);
     }
 
     public function getTotalWeight()
