@@ -12,6 +12,7 @@ use Context;
 use FrontControllerCore;
 use Link;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 use Tools;
 
 class FrontControllerTest extends TestCase
@@ -177,6 +178,31 @@ class FrontControllerTest extends TestCase
         yield 'empty back' => [''];
         yield 'missing back' => [null];
         yield 'external back' => ['https://external.example.test/order'];
+    }
+
+    public function testThePageIdentifierIsPhpSelfWhenTheControllerSetsOne(): void
+    {
+        $controller = new TestFrontController(new Context());
+        $controller->php_self = 'category';
+        $controller->page_name = 'category';
+
+        $this->assertSame('category', $this->getThemePageIdentifier($controller));
+    }
+
+    /**
+     * A module front controller has no php_self, only a 'module-<module>-<controller>' page_name.
+     */
+    public function testThePageIdentifierFallsBackToPageNameForAModuleController(): void
+    {
+        $controller = new TestFrontController(new Context());
+        $controller->page_name = 'module-ps_emailsubscription-verification';
+
+        $this->assertSame('module-ps_emailsubscription-verification', $this->getThemePageIdentifier($controller));
+    }
+
+    private function getThemePageIdentifier(FrontControllerCore $controller): string
+    {
+        return (new ReflectionMethod(FrontControllerCore::class, 'getThemePageIdentifier'))->invoke($controller);
     }
 
     private function getController(string $expectedPageName, ?array $expectedRequest, string $expectedPageLink): TestFrontController
