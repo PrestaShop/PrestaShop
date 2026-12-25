@@ -2,17 +2,37 @@
  # For the full copyright and license information, please view the
  # docs/licenses/LICENSE.txt file that was distributed with this source code.
  #}
-<div class="card" data-address-index="{{ index }}">
+<div class="card" data-address-index="{{ index }}"{% if linkedAddress %} data-country-id="{{ linkedAddress.countryId }}"{% if linkedAddress.default %} data-stored-default{% endif %}{% endif %}>
   <div class="card-header d-flex justify-content-between">
-    <div class="js-business-entity-address-position">
-      {{ 'Address #%position%'|trans({'%position%': position}, 'Admin.Global') }}
+    <div>
+      <span class="js-business-entity-address-position">{{ 'Address #%position%'|trans({'%position%': position}, 'Admin.Global') }}</span>
+      <span class="badge business-entity-address__default-badge js-business-entity-default-address-badge d-none">
+        {{ 'Default'|trans({}, 'Admin.Global') }}
+      </span>
     </div>
     <div class="d-flex">
-      <div class="set-as-default-business-entity-address-btn-placeholder"></div>
-      <div class="delete-business-entity-address-btn-placeholder"></div>
+      {% if address is not null %}
+        <button type="button" class="btn btn-link set-as-default-business-entity-address">
+          {{ 'Set as default'|trans({}, 'Admin.Actions') }}
+        </button>
+      {% endif %}
+      <button type="button" class="btn btn-link delete-business-entity-address" aria-label="{{ 'Delete'|trans({}, 'Admin.Actions') }}">
+        <i class="material-icons text-danger">delete</i>
+      </button>
     </div>
   </div>
   <div class="card-body">
-    {{ form_widget(address) }}
+    {% if linkedAddress %}
+      <strong>{{ linkedAddress.alias ?: 'Address'|trans({}, 'Admin.Global') }}</strong>
+      {{ include('@PrestaShop/Admin/Sell/BusinessEntity/Blocks/formatted_address.html.twig', {address: linkedAddress}) }}
+    {% endif %}
+    {% if address.id_address is defined %}
+      {{ form_widget(address) }}
+    {% elseif address is not null %}
+      <fieldset class="js-business-entity-new-address">
+        <legend class="sr-only">{{ 'Address'|trans({}, 'Admin.Global') }}</legend>
+        {{ form_widget(address) }}
+      </fieldset>
+    {% endif %}
   </div>
 </div>

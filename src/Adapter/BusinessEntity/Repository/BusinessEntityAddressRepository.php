@@ -22,8 +22,6 @@ class BusinessEntityAddressRepository
     }
 
     /**
-     * Default addresses first, then insertion order, soft-deleted addresses excluded.
-     *
      * @return BusinessEntityAddressRow[]
      */
     public function getAddresses(int $businessEntityId): array
@@ -32,6 +30,7 @@ class BusinessEntityAddressRepository
             ->select(
                 'a.id_address',
                 'a.alias',
+                'a.id_country',
                 'bea.address_type',
                 'bea.is_default'
             )
@@ -51,6 +50,7 @@ class BusinessEntityAddressRepository
                 (string) $row['alias'],
                 AddressTypeEnum::from((string) $row['address_type']),
                 (bool) $row['is_default'],
+                (int) $row['id_country'],
             ),
             $rows
         );
@@ -87,15 +87,11 @@ class BusinessEntityAddressRepository
             ->andWhere('a.deleted = 0')
             ->orderBy('bea.is_default', 'DESC')
             ->addOrderBy('bea.id_business_entity_address', 'ASC')
-            ->setParameter('addressTypes', self::billingAddressTypes(), ArrayParameterType::STRING)
+            ->setParameter(
+                'addressTypes',
+                array_map(static fn (AddressTypeEnum $addressType): string => $addressType->value, AddressTypeEnum::billingTypes()),
+                ArrayParameterType::STRING
+            )
             ->setMaxResults(1);
-    }
-
-    /**
-     * @return array<string>
-     */
-    private static function billingAddressTypes(): array
-    {
-        return [AddressTypeEnum::BOTH->value, AddressTypeEnum::INVOICE->value];
     }
 }

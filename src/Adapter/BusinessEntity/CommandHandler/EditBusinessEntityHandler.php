@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler;
 
+use PrestaShop\PrestaShop\Adapter\BusinessEntity\BusinessEntityAuditTrail;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityCommand;
@@ -16,8 +17,6 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityNot
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotUpdateBusinessEntityException;
 use PrestaShopBundle\Entity\B2B\BusinessEntity;
 use PrestaShopBundle\Entity\Repository\BusinessEntityRepository;
-use Psr\Log\LoggerInterface;
-use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Throwable;
 
 #[AsCommandHandler]
@@ -26,8 +25,7 @@ final class EditBusinessEntityHandler implements EditBusinessEntityHandlerInterf
     public function __construct(
         private readonly BusinessEntityRepository $businessEntityRepository,
         private readonly ShopContext $shopContext,
-        #[Autowire(service: 'prestashop.adapter.legacy.logger')]
-        private readonly LoggerInterface $logger,
+        private readonly BusinessEntityAuditTrail $auditTrail,
     ) {
     }
 
@@ -79,41 +77,8 @@ final class EditBusinessEntityHandler implements EditBusinessEntityHandlerInterf
         }
 
         if ([] !== $modifiedFields) {
-            $this->writeAuditTrail($businessEntityId, $modifiedFields);
+            $this->auditTrail->logUpdate($businessEntityId, $modifiedFields);
         }
-    }
-
-    /**
-     * @param array<string, array{old: mixed, new: mixed}> $modifiedFields
-     */
-    private function writeAuditTrail(int $businessEntityId, array $modifiedFields): void
-    {
-        try {
-            $this->logger->info(
-                $this->formatLogMessage($modifiedFields),
-                [
-                    'object_type' => 'BusinessEntity',
-                    'object_id' => $businessEntityId,
-                    // Without this the legacy logger drops an entry identical to a previous one
-                    // (PrestaShopLogger::addLog() only inserts if $allowDuplicate || !isPresent()),
-                    // which would silently lose repeated edits from the audit trail.
-                    'allow_duplicate' => true,
-                ]
-            );
-        } catch (Throwable) {
-            // The entity is saved: logging must never turn a successful edit into a failed one.
-        }
-    }
-
-    /**
-     * @param array<string, array{old: mixed, new: mixed}> $modifiedFields
-     */
-    private function formatLogMessage(array $modifiedFields): string
-    {
-        $baseMessage = 'Business entity updated successfully';
-        $encodedFields = json_encode($modifiedFields, JSON_INVALID_UTF8_SUBSTITUTE | JSON_UNESCAPED_UNICODE);
-
-        return false === $encodedFields ? $baseMessage : $baseMessage . ' ' . $encodedFields;
     }
 
     /**

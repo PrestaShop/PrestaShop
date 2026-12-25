@@ -106,14 +106,59 @@ class BusinessEntityForViewingTest extends TestCase
         yield 'multibyte name is uppercased safely' => ['éclair ölsen', 'ÉÖ'];
     }
 
-    private function buildBusinessEntity(string $name): BusinessEntityForViewing
+    public function testItReportsAMissingInvoiceAddress(): void
     {
+        $withoutInvoice = $this->buildBusinessEntity('Acme', true, [], [$this->buildAddress(2, AddressTypeEnum::DELIVERY, true)]);
+        $withInvoice = $this->buildBusinessEntity('Acme', true, [$this->buildAddress(1, AddressTypeEnum::INVOICE, false)], []);
+
+        $this->assertTrue($withoutInvoice->isMissingInvoiceAddress());
+        $this->assertFalse($withInvoice->isMissingInvoiceAddress());
+    }
+
+    /**
+     * @param AddressForViewing[] $deliveryAddresses
+     *
+     * @dataProvider provideDefaultDeliveryAddressCases
+     */
+    public function testItReportsAMissingDefaultDeliveryAddressOnlyWhenDeliveryIsAuthorized(
+        bool $deliveryAuthorized,
+        array $deliveryAddresses,
+        bool $expected,
+    ): void {
+        $businessEntity = $this->buildBusinessEntity('Acme', $deliveryAuthorized, [], $deliveryAddresses);
+
+        $this->assertSame($expected, $businessEntity->isMissingDefaultDeliveryAddress());
+    }
+
+    public static function provideDefaultDeliveryAddressCases(): iterable
+    {
+        $nonDefaultDelivery = new AddressForViewing(2, 'Warehouse', '1 Street', AddressTypeEnum::DELIVERY, false, 8);
+        $defaultDelivery = new AddressForViewing(3, 'Store', '2 Street', AddressTypeEnum::DELIVERY, true, 8);
+        $defaultBoth = new AddressForViewing(4, 'Head office', '3 Street', AddressTypeEnum::BOTH, true, 8);
+
+        yield 'authorized without delivery address' => [true, [], true];
+        yield 'authorized without default delivery address' => [true, [$nonDefaultDelivery], true];
+        yield 'authorized with a default delivery address' => [true, [$nonDefaultDelivery, $defaultDelivery], false];
+        yield 'authorized with a default both address' => [true, [$defaultBoth], false];
+        yield 'not authorized without delivery address' => [false, [], false];
+    }
+
+    /**
+     * @param AddressForViewing[] $invoiceAddresses
+     * @param AddressForViewing[] $deliveryAddresses
+     */
+    private function buildBusinessEntity(
+        string $name,
+        bool $deliveryAuthorized = true,
+        array $invoiceAddresses = [],
+        array $deliveryAddresses = [],
+    ): BusinessEntityForViewing {
         return new BusinessEntityForViewing(
             10,
             null,
             $name,
             null,
-            true,
+            $deliveryAuthorized,
             BusinessEntityStatus::ACTIVE,
             'Active',
             new DateTimeImmutable('2026-01-01 10:00:00'),
@@ -122,8 +167,8 @@ class BusinessEntityForViewingTest extends TestCase
             0,
             5,
             'Customers B2B',
-            [],
-            [],
+            $invoiceAddresses,
+            $deliveryAddresses,
             [],
         );
     }
@@ -136,6 +181,7 @@ class BusinessEntityForViewingTest extends TestCase
             "Company\n1 Street\n75000 Paris\nFrance",
             $type,
             $isDefault,
+            8,
         );
     }
 }

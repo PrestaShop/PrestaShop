@@ -8,8 +8,10 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Form\Admin\Sell\BusinessEntity;
 
+use PrestaShopBundle\Form\Admin\Type\CardType;
 use PrestaShopBundle\Form\Admin\Type\TranslatorAwareType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
  * The sections below carry inherit_data, so the data handled here stays a flat array keyed by
@@ -41,5 +43,17 @@ class BusinessEntityGeneralInformationType extends TranslatorAwareType
             ->add(self::SECTION_SETTINGS, BusinessEntitySettingsType::class, [
                 'columns_number' => 2,
             ]);
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        parent::configureOptions($resolver);
+
+        $resolver->setDefault('form_theme', '@PrestaShop/Admin/Sell/BusinessEntity/FormTheme/general_information.html.twig');
+    }
+
+    public function getParent(): string
+    {
+        return CardType::class;
     }
 }

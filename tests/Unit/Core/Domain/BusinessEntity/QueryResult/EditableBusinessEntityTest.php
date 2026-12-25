@@ -10,6 +10,7 @@ namespace Tests\Unit\Core\Domain\BusinessEntity\QueryResult;
 
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\EditableBusinessEntity;
+use PrestaShopBundle\Entity\Enum\AddressTypeEnum;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 
 class EditableBusinessEntityTest extends TestCase
@@ -26,6 +27,7 @@ class EditableBusinessEntityTest extends TestCase
             5,
             2,
             [4 => 'FR123'],
+            [['id_address' => 9, 'address_type' => AddressTypeEnum::BOTH, 'is_default' => true]],
         );
 
         $this->assertSame(10, $editable->getBusinessEntityId());
@@ -37,11 +39,12 @@ class EditableBusinessEntityTest extends TestCase
         $this->assertSame(5, $editable->getCustomerGroupId());
         $this->assertSame(2, $editable->getShopId());
         $this->assertSame([4 => 'FR123'], $editable->getIdentifierValues());
+        $this->assertSame([['id_address' => 9, 'address_type' => AddressTypeEnum::BOTH, 'is_default' => true]], $editable->getAddressValues());
     }
 
     public function testItAcceptsNullLegalNameAndExternalRef(): void
     {
-        $editable = new EditableBusinessEntity(1, 'Name', null, null, false, BusinessEntityStatus::PENDING, 3, 1, []);
+        $editable = new EditableBusinessEntity(1, 'Name', null, null, false, BusinessEntityStatus::PENDING, 3, 1, [], []);
 
         $this->assertNull($editable->getLegalName());
         $this->assertNull($editable->getExternalRef());

@@ -15,6 +15,7 @@ use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetBusinessEntityForEditing;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\EditableBusinessEntity;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider\BusinessEntityFormDataProvider;
+use PrestaShopBundle\Entity\Enum\AddressTypeEnum;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityAddressType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityGeneralInformationType;
@@ -73,6 +74,7 @@ class BusinessEntityFormDataProviderTest extends TestCase
             BusinessEntityStatus::PENDING,
             3,
             self::SHOP_ID,
+            [],
             []
         );
 
@@ -97,7 +99,7 @@ class BusinessEntityFormDataProviderTest extends TestCase
         // choices can be built. Dropping it used to leave this test green.
         $this->assertSame(
             self::SHOP_COUNTRY_ID,
-            $data[BusinessEntityType::BILLING_ADDRESS_TYPE][BusinessEntityFormDataProvider::DEFAULT_BILLING_ADDRESS_INDEX][BusinessEntityAddressType::FIELD_COUNTRY_ID]
+            $data[BusinessEntityType::BILLING_ADDRESS_TYPE][1][BusinessEntityAddressType::FIELD_COUNTRY_ID]
         );
     }
 
@@ -131,7 +133,77 @@ class BusinessEntityFormDataProviderTest extends TestCase
         );
     }
 
-    private function buildEditableBusinessEntity(): EditableBusinessEntity
+    public function testTheDefaultBothAddressTurnsTheSwitchOnAndListsTheLinkedAddressesBySide(): void
+    {
+        $data = $this->buildProvider($this->buildEditableBusinessEntity([
+            ['id_address' => 10, 'address_type' => AddressTypeEnum::INVOICE, 'is_default' => false],
+            ['id_address' => 9, 'address_type' => AddressTypeEnum::BOTH, 'is_default' => true],
+            ['id_address' => 13, 'address_type' => AddressTypeEnum::DELIVERY, 'is_default' => false],
+        ]))->getData(self::BUSINESS_ENTITY_ID);
+
+        $this->assertSame(
+            [[BusinessEntityAddressType::FIELD_ADDRESS_ID => 10], [BusinessEntityAddressType::FIELD_ADDRESS_ID => 9]],
+            $data[BusinessEntityType::BILLING_ADDRESS_TYPE]
+        );
+        $this->assertSame([[BusinessEntityAddressType::FIELD_ADDRESS_ID => 13]], $data[BusinessEntityType::SHIPPING_ADDRESS_TYPE]);
+        $this->assertTrue($data[BusinessEntityType::BILLING_ADDRESS_AS_SHIPPING_ADDRESS]);
+        $this->assertSame(1, $data[BusinessEntityType::DEFAULT_BILLING_ADDRESS]);
+        $this->assertSame(0, $data[BusinessEntityType::DEFAULT_SHIPPING_ADDRESS]);
+    }
+
+    public function testSeparateDefaultAddressesTurnTheSwitchOff(): void
+    {
+        $data = $this->buildProvider($this->buildEditableBusinessEntity([
+            ['id_address' => 9, 'address_type' => AddressTypeEnum::INVOICE, 'is_default' => true],
+            ['id_address' => 13, 'address_type' => AddressTypeEnum::DELIVERY, 'is_default' => false],
+            ['id_address' => 14, 'address_type' => AddressTypeEnum::DELIVERY, 'is_default' => true],
+        ]))->getData(self::BUSINESS_ENTITY_ID);
+
+        $this->assertFalse($data[BusinessEntityType::BILLING_ADDRESS_AS_SHIPPING_ADDRESS]);
+        $this->assertSame(0, $data[BusinessEntityType::DEFAULT_BILLING_ADDRESS]);
+        $this->assertSame(1, $data[BusinessEntityType::DEFAULT_SHIPPING_ADDRESS]);
+    }
+
+    public function testANonDefaultBothAddressLeavesTheSwitchOffAndTheFirstAddressAsDefault(): void
+    {
+        $data = $this->buildProvider($this->buildEditableBusinessEntity([
+            ['id_address' => 9, 'address_type' => AddressTypeEnum::INVOICE, 'is_default' => false],
+            ['id_address' => 10, 'address_type' => AddressTypeEnum::BOTH, 'is_default' => false],
+        ]))->getData(self::BUSINESS_ENTITY_ID);
+
+        $this->assertFalse($data[BusinessEntityType::BILLING_ADDRESS_AS_SHIPPING_ADDRESS]);
+        $this->assertSame(0, $data[BusinessEntityType::DEFAULT_BILLING_ADDRESS]);
+        $this->assertSame([], $data[BusinessEntityType::SHIPPING_ADDRESS_TYPE]);
+    }
+
+    public function testANonDefaultBothAddressListedFirstIsNotOfferedAsTheDefault(): void
+    {
+        $data = $this->buildProvider($this->buildEditableBusinessEntity([
+            ['id_address' => 10, 'address_type' => AddressTypeEnum::BOTH, 'is_default' => false],
+            ['id_address' => 9, 'address_type' => AddressTypeEnum::INVOICE, 'is_default' => false],
+            ['id_address' => 13, 'address_type' => AddressTypeEnum::DELIVERY, 'is_default' => true],
+        ]))->getData(self::BUSINESS_ENTITY_ID);
+
+        $this->assertFalse($data[BusinessEntityType::BILLING_ADDRESS_AS_SHIPPING_ADDRESS]);
+        $this->assertSame(1, $data[BusinessEntityType::DEFAULT_BILLING_ADDRESS]);
+    }
+
+    public function testALoneBothAddressTurnsTheSwitchOnWithoutAStoredDefault(): void
+    {
+        $bothAddress = ['id_address' => 9, 'address_type' => AddressTypeEnum::BOTH, 'is_default' => false];
+        $deliveryAddress = ['id_address' => 13, 'address_type' => AddressTypeEnum::DELIVERY, 'is_default' => true];
+
+        $withoutShipping = $this->buildProvider($this->buildEditableBusinessEntity([$bothAddress]))->getData(self::BUSINESS_ENTITY_ID);
+        $withShipping = $this->buildProvider($this->buildEditableBusinessEntity([$bothAddress, $deliveryAddress]))->getData(self::BUSINESS_ENTITY_ID);
+
+        $this->assertTrue($withoutShipping[BusinessEntityType::BILLING_ADDRESS_AS_SHIPPING_ADDRESS]);
+        $this->assertFalse($withShipping[BusinessEntityType::BILLING_ADDRESS_AS_SHIPPING_ADDRESS]);
+    }
+
+    /**
+     * @param array<int, array{id_address: int, address_type: AddressTypeEnum, is_default: bool}> $addressValues
+     */
+    private function buildEditableBusinessEntity(array $addressValues = []): EditableBusinessEntity
     {
         return new EditableBusinessEntity(
             self::BUSINESS_ENTITY_ID,
@@ -142,7 +214,8 @@ class BusinessEntityFormDataProviderTest extends TestCase
             BusinessEntityStatus::ACTIVE,
             9,
             self::SHOP_ID,
-            [4 => 'FR12345678901', 7 => '12345678900099']
+            [4 => 'FR12345678901', 7 => '12345678900099'],
+            $addressValues
         );
     }
 

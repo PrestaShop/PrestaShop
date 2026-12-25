@@ -10,9 +10,19 @@ services:
 
   PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler\EditBusinessEntityHandler: ~
 
+  PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler\SetBusinessEntityAddressesHandler: ~
+
   PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler\SetBusinessEntityIdentifiersHandler: ~
 
   PrestaShop\PrestaShop\Adapter\BusinessEntity\Address\BusinessEntityAddressFormatter: ~
+
+  PrestaShop\PrestaShop\Adapter\BusinessEntity\Address\BusinessEntityAddressUpdater:
+    arguments:
+      $logger: '@prestashop.adapter.legacy.logger'
+
+  PrestaShop\PrestaShop\Adapter\BusinessEntity\BusinessEntityAuditTrail:
+    arguments:
+      $logger: '@prestashop.adapter.legacy.logger'
 
   PrestaShop\PrestaShop\Adapter\BusinessEntity\Identifier\BusinessEntityIdentifierUpdater: ~
 
