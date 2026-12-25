@@ -31,6 +31,8 @@ export interface CartProduct {
 export default class CartEditor {
   router: Router;
 
+  private orderMessageSave: Promise<unknown> = Promise.resolve();
+
   constructor() {
     this.router = new Router();
   }
@@ -50,6 +52,26 @@ export default class CartEditor {
       )
       .catch((response: Record<string, any>) => window.showErrorMessage(response.responseJSON.message),
       );
+  }
+
+  /**
+   * Stores the order message typed while the order is still being prepared.
+   *
+   * The cart summary is deliberately not refreshed here: re-rendering it would replace the
+   * textarea the user is still typing in.
+   *
+   * @param {Number} cartId
+   * @param {String} orderMessage
+   */
+  changeOrderMessage(cartId: number, orderMessage: string): void {
+    const save = () => $.post(this.router.generate('admin_carts_set_order_message', {cartId}), {
+      orderMessage,
+    });
+
+    // One request at a time, so an older message cannot be stored after a newer one
+    this.orderMessageSave = this.orderMessageSave.then(save, save);
+    this.orderMessageSave.catch((response: Record<string, any>) => window.showErrorMessage(response.responseJSON.message),
+    );
   }
 
   /**
