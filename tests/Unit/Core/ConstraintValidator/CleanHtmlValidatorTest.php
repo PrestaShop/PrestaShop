@@ -60,6 +60,52 @@ class CleanHtmlValidatorTest extends ConstraintValidatorTestCase
         ;
     }
 
+    public function testItFailsWhenUnquotedNewerEventAttributeIsGiven()
+    {
+        // onbegin is not in the hard-coded event list; the generic on* check must
+        // also cover unquoted attribute values, like Validate::isCleanHtml does.
+        $htmlTag = '<svg><animate onbegin=alert(1) attributeName=x dur=1s></svg>';
+
+        $this->validator->validate($htmlTag, new CleanHtml());
+
+        $this->buildViolation((new CleanHtml())->message)
+            ->setParameter('%s', '"' . $htmlTag . '"')
+            ->assertRaised()
+        ;
+    }
+
+    public function testItFailsWhenUnquotedUnknownOnAttributeIsGiven()
+    {
+        $htmlTag = '<details open onbeforetoggle=alert(1)>x</details>';
+
+        $this->validator->validate($htmlTag, new CleanHtml());
+
+        $this->buildViolation((new CleanHtml())->message)
+            ->setParameter('%s', '"' . $htmlTag . '"')
+            ->assertRaised()
+        ;
+    }
+
+    public function testItFailsWhenEntityEncodedJavascriptSchemeIsGiven()
+    {
+        // Browsers decode the character reference before resolving the scheme.
+        $htmlTag = '<a href="java&#115;cript:alert(1)">x</a>';
+
+        $this->validator->validate($htmlTag, new CleanHtml());
+
+        $this->buildViolation((new CleanHtml())->message)
+            ->setParameter('%s', '"' . $htmlTag . '"')
+            ->assertRaised()
+        ;
+    }
+
+    public function testItSucceedsWithEscapedMarkupAndEntitiesInText()
+    {
+        $this->validator->validate('<p>Fish &amp; chips, escaped &lt;script&gt; example</p>', new CleanHtml());
+
+        $this->assertNoViolation();
+    }
+
     public function testItFailsWhenIframeIsGiven()
     {
         $htmlTag = '<iframe src="catvideo.html" /></iframe>';
