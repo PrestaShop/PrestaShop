@@ -3,24 +3,45 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
-import {zxcvbn, zxcvbnOptions, ZxcvbnResult} from '@zxcvbn-ts/core';
-import * as zxcvbnCommonPackage from '@zxcvbn-ts/language-common';
-import * as zxcvbnEnPackage from '@zxcvbn-ts/language-en';
+import type {ZxcvbnResult} from '@zxcvbn-ts/core';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const {sprintf} = require('sprintf-js');
 
-// Initialize zxcvbn-ts with language packages
-const zxcvbnConfig = {
-  translations: zxcvbnEnPackage.translations,
-  graphs: zxcvbnCommonPackage.adjacencyGraphs,
-  dictionary: {
-    ...zxcvbnCommonPackage.dictionary,
-    ...zxcvbnEnPackage.dictionary,
-  },
-};
+type ZxcvbnFunction = (password: string) => ZxcvbnResult;
 
-zxcvbnOptions.setOptions(zxcvbnConfig);
+let zxcvbnLoader: Promise<ZxcvbnFunction> | null = null;
+
+/**
+ * The dictionaries weigh ~1.7 MB, so they are fetched in a separate chunk,
+ * only once a password field is used.
+ */
+const loadZxcvbn = (): Promise<ZxcvbnFunction> => {
+  if (zxcvbnLoader === null) {
+    zxcvbnLoader = Promise.all([
+      import(/* webpackChunkName: "zxcvbn" */ '@zxcvbn-ts/core'),
+      import(/* webpackChunkName: "zxcvbn" */ '@zxcvbn-ts/language-common'),
+      import(/* webpackChunkName: "zxcvbn" */ '@zxcvbn-ts/language-en'),
+    ]).then(([zxcvbnCore, zxcvbnCommonPackage, zxcvbnEnPackage]) => {
+      zxcvbnCore.zxcvbnOptions.setOptions({
+        translations: zxcvbnEnPackage.translations,
+        graphs: zxcvbnCommonPackage.adjacencyGraphs,
+        dictionary: {
+          ...zxcvbnCommonPackage.dictionary,
+          ...zxcvbnEnPackage.dictionary,
+        },
+      });
+
+      return zxcvbnCore.zxcvbn;
+    }).catch((error) => {
+      // Allow a later keystroke to retry, the password stays invalid meanwhile
+      zxcvbnLoader = null;
+      throw error;
+    });
+  }
+
+  return zxcvbnLoader;
+};
 
 const {$} = window;
 
@@ -62,7 +83,11 @@ export default class ChangePasswordHandler {
     const self = this;
 
     $input.each((index, element) => {
-      $(element).on('keyup', function checkPasswordStrength() {
+      $(element).one('focus', () => {
+        loadZxcvbn().catch(() => undefined);
+      });
+
+      $(element).on('keyup', async function checkPasswordStrength() {
         const passwordValue = <string>$(this).val();
         let $feedbackContainer = $(this).parent().find(self.feedbackSelector);
 
@@ -91,6 +116,19 @@ export default class ChangePasswordHandler {
         if (passwordValue === '') {
           $feedbackContainer.toggleClass('d-none', true);
         } else {
+          let zxcvbn: ZxcvbnFunction;
+
+          try {
+            zxcvbn = await loadZxcvbn();
+          } catch {
+            return;
+          }
+
+          // The value changed while the chunk was loading: the later keystroke evaluates it
+          if ($(this).val() !== passwordValue) {
+            return;
+          }
+
           const result = zxcvbn(passwordValue);
           self.displayFeedback($(this), $feedbackContainer, result);
           $feedbackContainer.removeClass('d-none');
