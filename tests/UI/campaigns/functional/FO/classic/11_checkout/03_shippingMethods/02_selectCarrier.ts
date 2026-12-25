@@ -3,7 +3,7 @@ import testContext from '@utils/testContext';
 
 // Import common tests
 import {deleteCustomerTest} from '@commonTests/BO/customers/customer';
-import {createAccountTest} from '@commonTests/FO/hummingbird/account';
+import {createAccountTest} from '@commonTests/FO/classic/account';
 
 import {
   type BrowserContext,
@@ -51,11 +51,11 @@ describe('FO - Checkout - Shipping methods : Select carrier', async () => {
     state: 'Alabama',
   });
 
-  // Pre-condition: Create new account on FO
-  createAccountTest(customerData, `${baseContext}_preTest_0`);
-
   // Pre-condition : Enable the theme classic
   enableTheme('classic', `${baseContext}_preTest_1`);
+
+  // Pre-condition: Create new account on FO
+  createAccountTest(customerData, `${baseContext}_preTest_0`);
 
   before(async function () {
     browserContext = await utilsPlaywright.createBrowserContext(this.browser);

@@ -4,7 +4,7 @@ import testContext from '@utils/testContext';
 // Import common tests
 import {deleteCustomerTest} from '@commonTests/BO/customers/customer';
 import {resetSmtpConfigTest, setupSmtpConfigTest} from '@commonTests/BO/advancedParameters/smtp';
-import {createAccountTest} from '@commonTests/FO/hummingbird/account';
+import {createAccountTest} from '@commonTests/FO/classic/account';
 
 import {
   type BrowserContext,
@@ -61,11 +61,11 @@ describe('FO - Checkout - Personal information : Password reminder', async () =>
   // Pre-Condition : Setup config SMTP
   setupSmtpConfigTest(`${baseContext}_preTest_0`);
 
-  // Pre-condition : Create new customer on FO
-  createAccountTest(customerData, `${baseContext}_preTest_1`);
-
   // Pre-condition : Enable the theme classic
   enableTheme('classic', `${baseContext}_preTest_2`);
+
+  // Pre-condition : Create new customer on FO
+  createAccountTest(customerData, `${baseContext}_preTest_1`);
 
   before(async function () {
     browserContext = await utilsPlaywright.createBrowserContext(this.browser);
