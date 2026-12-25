@@ -47,7 +47,6 @@ class DbMySQLiCore extends Db
             $this->link = @new mysqli($this->server, $this->user, $this->password, $this->database);
         }
 
-        // Do not use object way for error because this work bad before PHP 5.2.9
         if (mysqli_connect_error()) {
             throw new PrestaShopDatabaseException(sprintf(
                 Context::getContext()->getTranslator()->trans(

@@ -509,9 +509,7 @@ abstract class ModuleCore implements ModuleInterface
     }
 
     /**
-     * Important: Do not type this method for compatibility reason.
-     * If your module aims to be compatible for older PHP versions, it will
-     * not be possible if we add strict typing as PHP 5.6 (for example) cannot strict type with bool.
+     * Not typed on purpose: a return type would break the modules that override it without one.
      *
      * @return bool
      */
