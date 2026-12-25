@@ -8,12 +8,14 @@ namespace PrestaShopBundle\Form\Admin\Configure\ShopParameters\OrderPreferences;
 
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Currency\CurrencyDataProviderInterface;
+use PrestaShop\PrestaShop\Core\Domain\Order\OrderReferenceFormat;
 use PrestaShopBundle\Form\Admin\Type\MoneyWithSuffixType;
 use PrestaShopBundle\Form\Admin\Type\MultistoreConfigurationType;
 use PrestaShopBundle\Form\Admin\Type\SwitchType;
 use PrestaShopBundle\Form\Admin\Type\TranslatorAwareType;
 use PrestaShopBundle\Form\Extension\MultistoreConfigurationTypeExtension;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -115,6 +117,15 @@ class GeneralType extends TranslatorAwareType
                 'choices' => $this->tosCmsChoices,
                 'multistore_configuration_key' => 'PS_CONDITIONS_CMS_ID',
                 'autocomplete' => true,
+            ])
+            ->add('order_reference_format', TextType::class, [
+                'label' => $this->trans('Order reference format', 'Admin.Shopparameters.Feature'),
+                'help' => $this->trans('Use fixed digits (0-9), YYYY or YY for the year, MM for the month and DD for the day. N generates a random digit (1-9 at the start) and L an uppercase letter (A-Z).', 'Admin.Shopparameters.Help')
+                    . ' ' . $this->trans('Use at least four random characters and allow room for more orders than you expect. For example, 1YYNNNNN gives 100,000 combinations per year, such as 12608317 in 2026.', 'Admin.Shopparameters.Help')
+                    . ' ' . $this->trans('If you use the reference to match payments, check the length and characters your payment method accepts.', 'Admin.Shopparameters.Help'),
+                'trim' => false,
+                'attr' => ['maxlength' => OrderReferenceFormat::MAX_LENGTH],
+                'multistore_configuration_key' => 'PS_ORDER_REFERENCE_FORMAT',
             ])
             ->add('enable_backorder_status', SwitchType::class, [
                 'required' => false,

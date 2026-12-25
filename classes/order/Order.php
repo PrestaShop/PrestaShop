@@ -4,6 +4,7 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Core\Domain\Order\OrderReferenceFormat;
 use PrestaShopBundle\Entity\MutatorType;
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
@@ -1768,20 +1769,34 @@ class OrderCore extends ObjectModel
     }
 
     /**
-     * Generate a unique reference for orders generated with the same cart id
-     * This reference is the primary order identifier for public use.
-     *
-     * Modules can return their own reference.
+     * Generates a candidate for the public order identifier, shared by all orders from one cart.
+     * PaymentModule reserves the reference before creating the orders.
      *
      * @return string
      */
     public static function generateReference()
     {
-        $reference = Hook::exec('actionGenerateDocumentReference', [
-            'type' => 'order',
-        ]);
+        // Ask modules on each attempt so they can supply a new candidate after a collision
+        $reference = Hook::exec('actionGenerateDocumentReference', ['type' => 'order']);
+        if (!empty($reference)) {
+            return $reference;
+        }
 
-        return !empty($reference) ? $reference : strtoupper(Tools::passwdGen(9, 'NO_NUMERIC'));
+        // Generate a reference using the format and local date of the shop placing the order
+        $shop = Context::getContext()->shop;
+        $format = Configuration::get('PS_ORDER_REFERENCE_FORMAT', null, $shop?->id_shop_group, $shop?->id, OrderReferenceFormat::DEFAULT_FORMAT);
+        $date = new DateTimeImmutable();
+        try {
+            return OrderReferenceFormat::generate($format, $date);
+        } catch (InvalidArgumentException $e) {
+            // Throw an exception in debug mode, otherwise log the issue and fall back to the default format
+            if (_PS_MODE_DEV_) {
+                throw $e;
+            }
+            PrestaShopLogger::addLog($e->getMessage(), 3);
+
+            return OrderReferenceFormat::generate(OrderReferenceFormat::DEFAULT_FORMAT, $date);
+        }
     }
 
     public function orderContainProduct($id_product)
