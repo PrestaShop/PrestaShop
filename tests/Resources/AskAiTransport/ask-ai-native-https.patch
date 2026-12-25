@@ -1,0 +1,28 @@
+diff --git a/src/Service/NeuronAiService.php b/src/Service/NeuronAiService.php
+index 9789ef3..d1f9358 100644
+--- a/src/Service/NeuronAiService.php
++++ b/src/Service/NeuronAiService.php
+@@ -1435,17 +1435 @@ class NeuronAiService
+-        $host = parse_url($publicUrl, PHP_URL_HOST);
+-
+-        // Server-to-server calls (BO PHP process talking to its own MCP endpoint)
+-        // can't reach the public URL — it loops out through tunnels/proxies. Force
+-        // DNS resolution of the shop host to 127.0.0.1 so the request stays on the
+-        // loopback while keeping the public Host header (PrestaShop URL routing).
+-        //
+-        // We also force the transport URL to http:// because local Apache inside
+-        // the container typically only listens on :80 — the tunnel does the TLS
+-        // termination. If the public base URL is https (the case when the BO
+-        // request itself came in over the tunnel), curl would try to TLS-handshake
+-        // against 127.0.0.1:443 and fail. PS routing only cares about the Host
+-        // header, not the scheme.
+-        //
+-        // Cold-start can be slow in dev mode (PrestaShop full bootstrap + OAuth
+-        // validator JWKs fetch) — up to ~60s observed. In prod this is much faster.
+-        $loopbackUrl = (string) preg_replace('#^https://#i', 'http://', $publicUrl);
++        // Preserve the shop HTTPS endpoint and normal TLS verification.
+@@ -1458 +1442 @@ class NeuronAiService
+-                    'url' => $loopbackUrl,
++                    'url' => $publicUrl,
+@@ -1461 +1444,0 @@ class NeuronAiService
+-                    'resolve' => ["$host:80:127.0.0.1"],
