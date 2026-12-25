@@ -8,6 +8,7 @@ namespace Tests\Integration\Adapter;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Mapping\ClassMetadata;
+use PDO;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Module\Banner\Repository\FrontRepository;
 use PrestaShop\PrestaShop\Adapter\ContainerBuilder;
@@ -59,6 +60,17 @@ class ContainerBuilderTest extends TestCase
         $repository = $container->get(ExtraPropertyDefinitionRepositoryInterface::class);
 
         $this->assertInstanceOf(ExtraPropertyDefinitionRepositoryInterface::class, $repository);
+    }
+
+    public function testWebserviceContainerConnectsWithResolvedOptions(): void
+    {
+        $container = ContainerBuilder::getContainer('webservice', true);
+        /** @var EntityManagerInterface $entityManager */
+        $entityManager = $container->get('doctrine.orm.entity_manager');
+
+        $sqlModeCommand = $entityManager->getConnection()->getParams()['driverOptions'][PDO::MYSQL_ATTR_INIT_COMMAND];
+
+        $this->assertSame("SET SESSION sql_mode = '" . _PS_MYSQL_SESSION_SQL_MODE_ . "'", $sqlModeCommand);
     }
 
     public function testContainerLoadsModuleAutoload()
