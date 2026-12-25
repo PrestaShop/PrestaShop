@@ -396,6 +396,8 @@ If your database is corrupted / data is lost, you can reset your data by running
    chmod -R 777 var/logs
    ```
 
+Thumbnail regeneration shares `var/cache/thumbnail_regeneration/`, including its `locks/` and `state/` subdirectories, between the Back Office and CLI. Before first use, ensure both processes can read and write this tree. Run the CLI as the web process user, or configure a shared group with setgid and a suitable umask for both users, or default ACLs. Permissions must also be inherited by subdirectories created later; a recursive `chmod` only fixes existing entries.
+
 ### Development Tools Issues
 
 #### Xdebug Not Working
