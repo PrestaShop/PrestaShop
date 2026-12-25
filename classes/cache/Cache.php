@@ -404,9 +404,7 @@ abstract class CacheCore
     private function addQueryKeyToTableMap($key, $table, $otherTables)
     {
         // the name of the cache entry which cache the table map
-        $cacheKey = $this->getTableMapCacheKey($table);
-
-        $this->initializeTableCache($table);
+        $cacheKey = $this->reloadTableCache($table);
 
         if (!isset($this->sql_tables_cached[$table][$key])) {
             if (count($this->sql_tables_cached[$table]) >= $this->maxCachedObjectsByTable) {
@@ -433,25 +431,30 @@ abstract class CacheCore
      */
     protected function updateQueryCacheStatistics()
     {
-        $changedTables = [];
+        $countsByTable = [];
 
         foreach ($this->queryCounter as $query => $count) {
             $key = $this->getQueryHash($query);
 
             if ($tables = $this->getTables($query)) {
                 foreach ($tables as $table) {
-                    $this->initializeTableCache($table);
-
-                    if (isset($this->sql_tables_cached[$table][$key])) {
-                        $this->sql_tables_cached[$table][$key]['count'] += $count;
-                        $changedTables[$table] = true;
-                    }
+                    $countsByTable[$table][$key] = ($countsByTable[$table][$key] ?? 0) + $count;
                 }
             }
         }
 
-        foreach (array_keys($changedTables) as $table) {
-            $this->set($this->getTableMapCacheKey($table), $this->sql_tables_cached[$table]);
+        foreach ($countsByTable as $table => $counts) {
+            $cacheKey = $this->reloadTableCache($table);
+            $changed = false;
+            foreach ($counts as $key => $count) {
+                if (isset($this->sql_tables_cached[$table][$key])) {
+                    $this->sql_tables_cached[$table][$key]['count'] += $count;
+                    $changed = true;
+                }
+            }
+            if ($changed) {
+                $this->set($cacheKey, $this->sql_tables_cached[$table]);
+            }
         }
 
         $this->queryCounter = [];
@@ -539,9 +542,11 @@ abstract class CacheCore
 
         $invalidKeys = [];
         $tableKeysToUpdate = [];
+        $reloadedTables = [];
         if ($tables = $this->getTables($query)) {
             foreach ($tables as $table) {
-                $cacheKey = $this->initializeTableCache($table);
+                $cacheKey = $this->reloadTableCache($table);
+                $reloadedTables[$table] = true;
 
                 if (!empty($this->sql_tables_cached[$table])) {
                     foreach ($this->sql_tables_cached[$table] as $fs_key => $tableMapInfos) {
@@ -549,6 +554,10 @@ abstract class CacheCore
                         $invalidKeys[] = $fs_key . '_nrows';
 
                         foreach ($tableMapInfos['otherTables'] as $otherTable) {
+                            if (!isset($reloadedTables[$otherTable])) {
+                                $this->reloadTableCache($otherTable);
+                                $reloadedTables[$otherTable] = true;
+                            }
                             if ($this->removeEntryInTableMapCache($fs_key, $otherTable)) {
                                 $tableKeysToUpdate[$otherTable] = 1;
                             }
@@ -599,6 +608,23 @@ abstract class CacheCore
         }
 
         return $cacheKey;
+    }
+
+    /**
+     * Load the table cache entry associated with $table from the cache backend, replacing the copy of this request.
+     *
+     * The map is shared by every request, so it is read again right before this request changes it:
+     * writing back or invalidating a copy loaded earlier drops the keys other requests added since.
+     *
+     * @param string $table
+     *
+     * @return string
+     */
+    private function reloadTableCache($table)
+    {
+        unset($this->sql_tables_cached[$table]);
+
+        return $this->initializeTableCache($table);
     }
 
     /**
