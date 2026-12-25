@@ -13,6 +13,23 @@ use Symfony\Component\Translation\Exception\NotFoundResourceException;
  */
 trait TranslatorLanguageTrait
 {
+    /** @var array<string, bool> Locales that must be rebuilt from their registered resources */
+    private array $invalidatedLocales = [];
+
+    protected function loadCatalogue(string $locale): void
+    {
+        if (isset($this->invalidatedLocales[$locale])) {
+            // A language pack can change during the request, before the deferred Symfony cache clear.
+            // Rebuild this catalogue without reading its previously compiled cache.
+            $this->initializeCatalogue($locale);
+            unset($this->invalidatedLocales[$locale]);
+
+            return;
+        }
+
+        parent::loadCatalogue($locale);
+    }
+
     /**
      * The "db" loader returns the translations of every domain at once, so they are merged once
      * the catalogue is built instead of being registered as one resource per domain, which ran
@@ -54,5 +71,6 @@ trait TranslatorLanguageTrait
     public function clearLanguage($locale)
     {
         unset($this->catalogues[$locale]);
+        $this->invalidatedLocales[$locale] = true;
     }
 }
