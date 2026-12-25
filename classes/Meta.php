@@ -544,7 +544,10 @@ class MetaCore extends ObjectModel
     }
 
     /**
-     * Add page number to title
+     * Append the listing page number to the meta title.
+     *
+     * The suffix is a front-office wording, so a merchant can replace the
+     * default "(4)" with another format, for example "- page 4".
      *
      * @param string $title
      *
@@ -554,7 +557,11 @@ class MetaCore extends ObjectModel
     {
         $page_num = (int) Tools::getValue('page');
         if ($page_num > 1) {
-            $title .= ' (' . $page_num . ')';
+            $title .= ' ' . Context::getContext()->getTranslator()->trans(
+                '(%page%)',
+                ['%page%' => $page_num],
+                'Shop.Theme.Catalog'
+            );
         }
 
         return $title;
