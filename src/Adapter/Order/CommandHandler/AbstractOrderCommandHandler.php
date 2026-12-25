@@ -41,17 +41,22 @@ abstract class AbstractOrderCommandHandler extends AbstractOrderHandler
         $reinjectableQuantity = (int) $orderDetail->product_quantity - (int) $orderDetail->product_quantity_reinjected;
         $quantityToReinject = $productQuantity > $reinjectableQuantity ? $reinjectableQuantity : $productQuantity;
 
-        StockAvailable::updateQuantity(
-            $orderDetail->product_id,
-            $orderDetail->product_attribute_id,
-            $quantityToReinject,
-            $orderDetail->id_shop,
-            true,
-            [
-                'id_order' => $orderDetail->id_order,
-                'id_stock_mvt_reason' => Configuration::get('PS_STOCK_CUSTOMER_RETURN_REASON'),
-            ]
-        );
+        // The units of a canceled order are already back in stock: the refund only counts them as reinjected,
+        // so that reactivating the order takes back what it still holds
+        $canceledOrErrorStatuses = [(int) Configuration::get('PS_OS_ERROR'), (int) Configuration::get('PS_OS_CANCELED')];
+        if (!in_array((int) (new Order((int) $orderDetail->id_order))->getCurrentState(), $canceledOrErrorStatuses, true)) {
+            StockAvailable::updateQuantity(
+                $orderDetail->product_id,
+                $orderDetail->product_attribute_id,
+                $quantityToReinject,
+                $orderDetail->id_shop,
+                true,
+                [
+                    'id_order' => $orderDetail->id_order,
+                    'id_stock_mvt_reason' => Configuration::get('PS_STOCK_CUSTOMER_RETURN_REASON'),
+                ]
+            );
+        }
 
         // sync all stock
         (new StockManager())->updatePhysicalProductQuantity(
