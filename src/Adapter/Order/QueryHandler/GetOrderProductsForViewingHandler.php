@@ -247,7 +247,9 @@ final class GetOrderProductsForViewingHandler extends AbstractOrderHandler imple
                 $product['customizations'],
                 $product['product_mpn'],
                 $shipmentIds,
-                max(0, (int) $product['product_quantity_in_stock'])
+                max(0, (int) $product['product_quantity_in_stock']),
+                (bool) $product['product_exists_in_catalog'],
+                (bool) $product['combination_exists_in_catalog']
             );
         }
 
