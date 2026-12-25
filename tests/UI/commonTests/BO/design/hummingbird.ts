@@ -11,18 +11,28 @@ import {
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
 
+// All the specs of the campaign use the same theme: enable it once, and leave the shop on it
+const keepTheme: boolean = process.env.KEEP_THEME === 'true';
+let keptTheme: string | null = null;
+
 function enableTheme(theme: string, baseContext: string = 'commonTests-enableTheme'): void {
   describe(`Enable ${utilsCore.capitalize(theme)} theme`, async () => {
     let browserContext: BrowserContext;
     let page: Page;
 
     before(async function () {
+      if (keptTheme === theme) {
+        this.skip();
+      }
       browserContext = await utilsPlaywright.createBrowserContext(this.browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
     after(async () => {
-      await utilsPlaywright.closeBrowserContext(browserContext);
+      // Not created when the block is skipped
+      if (browserContext) {
+        await utilsPlaywright.closeBrowserContext(browserContext);
+      }
     });
 
     it('should login in BO', async function () {
@@ -61,12 +71,15 @@ function enableTheme(theme: string, baseContext: string = 'commonTests-enableThe
         const result = await boThemeAndLogoPage.enableTheme(page, theme);
         expect(result).to.eq(boThemeAndLogoPage.successfulUpdateMessage);
       }
+      if (keepTheme) {
+        keptTheme = theme;
+      }
     });
   });
 }
 
 function disableTheme(theme: string, baseContext: string = 'commonTests-disableTheme'): void {
-  describe(`Disable ${utilsCore.capitalize(theme)} theme`, async () => {
+  (keepTheme ? describe.skip : describe)(`Disable ${utilsCore.capitalize(theme)} theme`, async () => {
     let browserContext: BrowserContext;
     let page: Page;
 

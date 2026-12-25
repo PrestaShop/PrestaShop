@@ -75,7 +75,7 @@ if [ "${DISABLE_MAKE}" != "1" ]; then
   chown -R www-data:www-data vendor modules themes
 
   echo "\n* Build assets ...";
-  runuser -g www-data -u www-data -- /var/www/html/tools/assets/build.sh
+  runuser -g www-data -u www-data -- /var/www/html/tools/assets/build.sh || { echo "Assets build failed"; exit 1; }
 
   echo "\n* Wait for assets built...";
   runuser -g www-data -u www-data -- /var/www/html/tools/assets/wait-build.sh

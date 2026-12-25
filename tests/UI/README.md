@@ -256,6 +256,8 @@ the actual results with the expected results.
 URL_FO="Your_Shop_URL_FO" npm run test:functional
 ```
 
+The `test:functional:FO:classic*` scripts enable the Classic theme once (`KEEP_THEME=true`) and leave the shop on it.
+
 ## Specific test
 
 If you want to run only one test from a campaign or a couple of tests in the same folder, you can use **`test:specific`

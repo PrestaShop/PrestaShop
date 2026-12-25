@@ -46,9 +46,9 @@ runs:
         # Colons are not allowed in artifact names
         echo "artifact_name=${ARTIFACT_NAME:-campaign-${TEST_CAMPAIGN//:/-}}" >> "$GITHUB_OUTPUT"
 
-    # The API campaign needs an API client and Keycloak
+    # The API campaigns need an API client and Keycloak
     - name: Create API client
-      if: inputs.TEST_CAMPAIGN == 'functional:API'
+      if: startsWith(inputs.TEST_CAMPAIGN, 'functional:API')
       shell: bash
       env:
         CLIENT_ID_API: ui-test-client
@@ -58,7 +58,7 @@ runs:
         docker exec -u www-data ${{ steps.names.outputs.docker_prefix }}-prestashop-git-1 php ./bin/console prestashop:api-client create "$CLIENT_ID_API" --all-scopes --name='Test client' --description='Test client with all scopes' --timeout=3600 --secret="$CLIENT_SECRET_API"
 
     - name: Setup Keycloak
-      if: inputs.TEST_CAMPAIGN == 'functional:API'
+      if: startsWith(inputs.TEST_CAMPAIGN, 'functional:API')
       uses: ./.github/actions/setup-keycloak
 
     - name: Run campaign
@@ -86,7 +86,7 @@ runs:
         mkdir -p "$LOGS_DIR"
         docker logs "$DOCKER_PREFIX-$DB_SERVER-1" > "$LOGS_DIR/$DB_SERVER.log" 2>&1 || true
         docker logs "$DOCKER_PREFIX-prestashop-git-1" > "$LOGS_DIR/prestashop.log" 2>&1 || true
-        if [ "$TEST_CAMPAIGN" = "functional:API" ]; then
+        if [[ "$TEST_CAMPAIGN" == functional:API* ]]; then
           docker logs keycloak_connector_demo-keycloak-1 > "$LOGS_DIR/keycloak.log" 2>&1 || true
         fi
 
