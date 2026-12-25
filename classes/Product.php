@@ -7499,11 +7499,30 @@ class ProductCore extends ObjectModel
     public function addWs($autodate = true, $null_values = false)
     {
         $success = $this->add($autodate, $null_values);
-        if ($success && Configuration::get('PS_SEARCH_INDEXATION')) {
-            Search::indexation(false, $this->id);
+        if ($success) {
+            $this->addDefaultCategoryFromWebservice();
+
+            if (Configuration::get('PS_SEARCH_INDEXATION')) {
+                Search::indexation(false, $this->id);
+            }
         }
 
         return $success;
+    }
+
+    /**
+     * Associates the product with its default category.
+     *
+     * A `categories` association of the same payload is applied after this and replaces it.
+     */
+    private function addDefaultCategoryFromWebservice(): void
+    {
+        $categoryId = (int) $this->id_category_default;
+        if ($categoryId <= 0 || !Category::categoryExists($categoryId)) {
+            return;
+        }
+
+        $this->addToCategories([$categoryId]);
     }
 
     /**
