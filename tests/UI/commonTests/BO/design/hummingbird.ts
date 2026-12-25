@@ -10,14 +10,20 @@ import {
   utilsCore,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 function enableTheme(theme: string, baseContext: string = 'commonTests-enableTheme'): void {
-  describe(`Enable ${utilsCore.capitalize(theme)} theme`, async () => {
+  describe(`Enable ${utilsCore.capitalize(theme)} theme`, () => {
     let browserContext: BrowserContext;
     let page: Page;
 
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -25,8 +31,8 @@ function enableTheme(theme: string, baseContext: string = 'commonTests-enableThe
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -35,8 +41,8 @@ function enableTheme(theme: string, baseContext: string = 'commonTests-enableThe
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Design > Theme & Logo\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToThemeAndLogoPage', baseContext);
+    it('should go to \'Design > Theme & Logo\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToThemeAndLogoPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -52,8 +58,8 @@ function enableTheme(theme: string, baseContext: string = 'commonTests-enableThe
       expect(numThemes).to.eq(2);
     });
 
-    it(`should enable the theme ${utilsCore.capitalize(theme)}`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'enableTheme', baseContext);
+    it(`should enable the theme ${utilsCore.capitalize(theme)}`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'enableTheme', baseContext);
 
       const activeTheme = await boThemeAndLogoPage.getActiveTheme(page);
 
@@ -66,12 +72,12 @@ function enableTheme(theme: string, baseContext: string = 'commonTests-enableThe
 }
 
 function disableTheme(theme: string, baseContext: string = 'commonTests-disableTheme'): void {
-  describe(`Disable ${utilsCore.capitalize(theme)} theme`, async () => {
+  describe(`Disable ${utilsCore.capitalize(theme)} theme`, () => {
     let browserContext: BrowserContext;
     let page: Page;
 
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -79,8 +85,8 @@ function disableTheme(theme: string, baseContext: string = 'commonTests-disableT
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -89,8 +95,8 @@ function disableTheme(theme: string, baseContext: string = 'commonTests-disableT
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Design > Theme & Logo\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToThemeAndLogoPage', baseContext);
+    it('should go to \'Design > Theme & Logo\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToThemeAndLogoPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -106,8 +112,8 @@ function disableTheme(theme: string, baseContext: string = 'commonTests-disableT
       expect(numThemes).to.eq(2);
     });
 
-    it(`should toggle the theme ${utilsCore.capitalize(theme)}`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'enableTheme', baseContext);
+    it(`should toggle the theme ${utilsCore.capitalize(theme)}`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'enableTheme', baseContext);
 
       const activeTheme = await boThemeAndLogoPage.getActiveTheme(page);
 

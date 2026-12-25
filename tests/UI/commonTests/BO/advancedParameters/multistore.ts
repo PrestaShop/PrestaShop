@@ -10,6 +10,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -20,10 +26,10 @@ let page: Page;
  * @param baseContext {string} String to identify the test
  */
 function setMultiStoreStatus(status: boolean, baseContext: string = 'commonTests-setMultiStoreStatus'): void {
-  describe(`${status ? 'Enable' : 'Disable'} the multistore`, async () => {
+  describe(`${status ? 'Enable' : 'Disable'} the multistore`, () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -31,8 +37,8 @@ function setMultiStoreStatus(status: boolean, baseContext: string = 'commonTests
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -41,8 +47,8 @@ function setMultiStoreStatus(status: boolean, baseContext: string = 'commonTests
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Shop Parameters > General\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToGeneralPage', baseContext);
+    it('should go to \'Shop Parameters > General\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToGeneralPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -55,8 +61,8 @@ function setMultiStoreStatus(status: boolean, baseContext: string = 'commonTests
       expect(pageTitle).to.contains(boShopParametersPage.pageTitle);
     });
 
-    it(`should ${status ? 'enable' : 'disable'} the multistore`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'setMultiStoreStatus', baseContext);
+    it(`should ${status ? 'enable' : 'disable'} the multistore`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'setMultiStoreStatus', baseContext);
 
       const result = await boShopParametersPage.setMultiStoreStatus(page, status);
       expect(result).to.contains(boShopParametersPage.successfulUpdateMessage);

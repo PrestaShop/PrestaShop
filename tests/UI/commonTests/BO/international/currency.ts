@@ -15,6 +15,12 @@ import {
 } from '@prestashop-core/ui-testing';
 
 import {expect} from 'chai';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -25,10 +31,10 @@ let page: Page;
  * @param baseContext {string} String to identify the test
  */
 function createCurrencyTest(currencyData: FakerCurrency, baseContext: string = 'commonTests-createCurrencyTest'): void {
-  describe('PRE-TEST: Create currency', async () => {
+  describe('PRE-TEST: Create currency', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -36,8 +42,8 @@ function createCurrencyTest(currencyData: FakerCurrency, baseContext: string = '
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -46,8 +52,8 @@ function createCurrencyTest(currencyData: FakerCurrency, baseContext: string = '
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'International > Localization\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToLocalizationPage', baseContext);
+    it('should go to \'International > Localization\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToLocalizationPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -61,8 +67,8 @@ function createCurrencyTest(currencyData: FakerCurrency, baseContext: string = '
       expect(pageTitle).to.contains(boLocalizationPage.pageTitle);
     });
 
-    it('should go to \'Currencies\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToCurrenciesPage', baseContext);
+    it('should go to \'Currencies\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToCurrenciesPage', baseContext);
 
       await boLocalizationPage.goToSubTabCurrencies(page);
 
@@ -70,8 +76,8 @@ function createCurrencyTest(currencyData: FakerCurrency, baseContext: string = '
       expect(pageTitle).to.contains(boCurrenciesPage.pageTitle);
     });
 
-    it('should go to create new currency page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAddNewCurrencyPage', baseContext);
+    it('should go to create new currency page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAddNewCurrencyPage', baseContext);
 
       await boCurrenciesPage.goToAddNewCurrencyPage(page);
 
@@ -79,8 +85,8 @@ function createCurrencyTest(currencyData: FakerCurrency, baseContext: string = '
       expect(pageTitle).to.contains(boCurrenciesCreatePage.pageTitle);
     });
 
-    it('should create currency', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'createOfficialCurrency', baseContext);
+    it('should create currency', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'createOfficialCurrency', baseContext);
 
       // Create and check successful message
       const textResult = await boCurrenciesCreatePage.addOfficialCurrency(page, currencyData);
@@ -95,10 +101,10 @@ function createCurrencyTest(currencyData: FakerCurrency, baseContext: string = '
  * @param baseContext {string} String to identify the test
  */
 function deleteCurrencyTest(currencyData: FakerCurrency, baseContext: string = 'commonTests-deleteCurrencyTest'): void {
-  describe('POST-TEST: Delete currency', async () => {
+  describe('POST-TEST: Delete currency', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -106,8 +112,8 @@ function deleteCurrencyTest(currencyData: FakerCurrency, baseContext: string = '
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -116,8 +122,8 @@ function deleteCurrencyTest(currencyData: FakerCurrency, baseContext: string = '
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'International > Localization\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToLocalizationPage2', baseContext);
+    it('should go to \'International > Localization\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToLocalizationPage2', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -130,8 +136,8 @@ function deleteCurrencyTest(currencyData: FakerCurrency, baseContext: string = '
       expect(pageTitle).to.contains(boLocalizationPage.pageTitle);
     });
 
-    it('should go to \'Currencies\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToCurrenciesPage2', baseContext);
+    it('should go to \'Currencies\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToCurrenciesPage2', baseContext);
 
       await boLocalizationPage.goToSubTabCurrencies(page);
 
@@ -139,8 +145,8 @@ function deleteCurrencyTest(currencyData: FakerCurrency, baseContext: string = '
       expect(pageTitle).to.contains(boCurrenciesPage.pageTitle);
     });
 
-    it(`should filter by iso code of currency '${currencyData.isoCode}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'filterToDelete', baseContext);
+    it(`should filter by iso code of currency '${currencyData.isoCode}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'filterToDelete', baseContext);
 
       // Filter
       await boCurrenciesPage.filterTable(page, 'input', 'iso_code', currencyData.isoCode);
@@ -150,8 +156,8 @@ function deleteCurrencyTest(currencyData: FakerCurrency, baseContext: string = '
       expect(textColumn).to.contains(currencyData.isoCode);
     });
 
-    it('should delete currency', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'deleteCurrency', baseContext);
+    it('should delete currency', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'deleteCurrency', baseContext);
 
       const result = await boCurrenciesPage.deleteCurrency(page, 1);
       expect(result).to.be.equal(boCurrenciesPage.successfulDeleteMessage);

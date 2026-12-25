@@ -10,6 +10,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -19,10 +25,10 @@ let page: Page;
  * @param baseContext {string} String to identify the test
  */
 function deleteCacheTest(baseContext: string = 'commonTests-deleteCache'): void {
-  describe('PRE-TEST: Delete cache', async () => {
+  describe('PRE-TEST: Delete cache', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -30,8 +36,8 @@ function deleteCacheTest(baseContext: string = 'commonTests-deleteCache'): void 
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -40,8 +46,8 @@ function deleteCacheTest(baseContext: string = 'commonTests-deleteCache'): void 
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > Performance\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToPerformancePage', baseContext);
+    it('should go to \'Advanced Parameters > Performance\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToPerformancePage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -54,8 +60,8 @@ function deleteCacheTest(baseContext: string = 'commonTests-deleteCache'): void 
       expect(pageTitle).to.contains(boPerformancePage.pageTitle);
     });
 
-    it('should clear cache', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'clearCache', baseContext);
+    it('should clear cache', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'clearCache', baseContext);
 
       const successMessage = await boPerformancePage.clearCache(page);
       expect(successMessage).to.equal(boPerformancePage.clearCacheSuccessMessage);

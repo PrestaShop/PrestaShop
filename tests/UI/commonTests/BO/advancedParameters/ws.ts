@@ -12,6 +12,12 @@ import {
   utilsPlaywright,
   type WebservicePermission,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -22,10 +28,10 @@ let page: Page;
  * @param baseContext {string} String to identify the test
  */
 function setWebserviceStatus(status: boolean, baseContext: string = 'commonTests-setWebserviceStatus'): void {
-  describe(`${status ? 'Enable' : 'Disable'} the Webservice`, async () => {
+  describe(`${status ? 'Enable' : 'Disable'} the Webservice`, () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -33,8 +39,8 @@ function setWebserviceStatus(status: boolean, baseContext: string = 'commonTests
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -43,8 +49,8 @@ function setWebserviceStatus(status: boolean, baseContext: string = 'commonTests
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > Webservice\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAdvParametersWebservice', baseContext);
+    it('should go to \'Advanced Parameters > Webservice\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAdvParametersWebservice', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -57,8 +63,8 @@ function setWebserviceStatus(status: boolean, baseContext: string = 'commonTests
       expect(pageTitle).to.contains(boWebservicesPage.pageTitle);
     });
 
-    it(`should ${status ? 'enable' : 'disable'} the webservice`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'setWebserviceStatus', baseContext);
+    it(`should ${status ? 'enable' : 'disable'} the webservice`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'setWebserviceStatus', baseContext);
 
       const textResult = await boWebservicesPage.setWebserviceStatus(page, status);
       expect(textResult).to.contains(boWebservicesPage.successfulUpdateMessage);
@@ -71,7 +77,7 @@ function addWebserviceKey(
   keyPermissions: WebservicePermission[],
   baseContext: string = 'commonTests-addWebserviceKey',
 ): void {
-  describe(`Add a new webservice key named "${keyDescription}"`, async () => {
+  describe(`Add a new webservice key named "${keyDescription}"`, () => {
     let numberOfWebserviceKeys: number = 0;
 
     const webserviceData: FakerWebservice = new FakerWebservice({
@@ -79,8 +85,8 @@ function addWebserviceKey(
       permissions: keyPermissions,
     });
 
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -88,8 +94,8 @@ function addWebserviceKey(
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -98,8 +104,8 @@ function addWebserviceKey(
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > Webservice\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToWebservicePage', baseContext);
+    it('should go to \'Advanced Parameters > Webservice\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToWebservicePage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -112,15 +118,15 @@ function addWebserviceKey(
       expect(pageTitle).to.contains(boWebservicesPage.pageTitle);
     });
 
-    it('should reset all filters and get number of webservices', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'firstReset', baseContext);
+    it('should reset all filters and get number of webservices', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'firstReset', baseContext);
 
       numberOfWebserviceKeys = await boWebservicesPage.resetAndGetNumberOfLines(page);
       expect(numberOfWebserviceKeys).to.be.greaterThanOrEqual(0);
     });
 
-    it('should go to add new webservice key page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAddNewWebserviceKeyPage', baseContext);
+    it('should go to add new webservice key page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAddNewWebserviceKeyPage', baseContext);
 
       await boWebservicesPage.goToAddNewWebserviceKeyPage(page);
 
@@ -128,8 +134,8 @@ function addWebserviceKey(
       expect(pageTitle).to.contains(boWebservicesCreatePage.pageTitleCreate);
     });
 
-    it('should create webservice key and check result', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'createWebserviceKey', baseContext);
+    it('should create webservice key and check result', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'createWebserviceKey', baseContext);
 
       const textResult = await boWebservicesCreatePage.createEditWebservice(page, webserviceData);
       expect(textResult).to.equal(boWebservicesCreatePage.successfulCreationMessage);
@@ -140,11 +146,11 @@ function addWebserviceKey(
   });
 }
 function removeWebserviceKey(keyDescription: string, baseContext: string = 'commonTests-removeWebserviceKey'): void {
-  describe(`Remove a new webservice key named "${keyDescription}"`, async () => {
+  describe(`Remove a new webservice key named "${keyDescription}"`, () => {
     let numberOfWebserviceKeys: number = 0;
 
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -152,8 +158,8 @@ function removeWebserviceKey(keyDescription: string, baseContext: string = 'comm
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -162,8 +168,8 @@ function removeWebserviceKey(keyDescription: string, baseContext: string = 'comm
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > Webservice\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToWebservicePage', baseContext);
+    it('should go to \'Advanced Parameters > Webservice\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToWebservicePage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -176,15 +182,15 @@ function removeWebserviceKey(keyDescription: string, baseContext: string = 'comm
       expect(pageTitle).to.contains(boWebservicesPage.pageTitle);
     });
 
-    it('should reset all filters and get number of webservices', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'firstReset', baseContext);
+    it('should reset all filters and get number of webservices', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'firstReset', baseContext);
 
       numberOfWebserviceKeys = await boWebservicesPage.resetAndGetNumberOfLines(page);
       expect(numberOfWebserviceKeys).to.be.greaterThanOrEqual(1);
     });
 
-    it('should filter list by key description', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'filterBeforeDelete', baseContext);
+    it('should filter list by key description', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'filterBeforeDelete', baseContext);
 
       await boWebservicesPage.filterWebserviceTable(
         page,
@@ -200,15 +206,15 @@ function removeWebserviceKey(keyDescription: string, baseContext: string = 'comm
       expect(key).to.contains(keyDescription);
     });
 
-    it('should delete webservice key', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'deleteWebserviceKey', baseContext);
+    it('should delete webservice key', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'deleteWebserviceKey', baseContext);
 
       const textResult = await boWebservicesPage.deleteWebserviceKey(page, 1);
       expect(textResult).to.equal(boWebservicesPage.successfulDeleteMessage);
     });
 
-    it('should reset filter and check the number of webservice keys', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFilterAfterDelete', baseContext);
+    it('should reset filter and check the number of webservice keys', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFilterAfterDelete', baseContext);
 
       const numberOfWebserviceKeyAfterDelete = await boWebservicesPage.resetAndGetNumberOfLines(page);
       expect(numberOfWebserviceKeyAfterDelete).to.be.equal(numberOfWebserviceKeys - 1);

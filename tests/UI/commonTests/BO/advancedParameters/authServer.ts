@@ -11,6 +11,12 @@ import {
   type Page,
   utilsPlaywright, utilsAPI, type APIRequestContext,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 /**
  * Function to create API Client
@@ -22,10 +28,10 @@ function createAPIClientTest(apiClient: FakerAPIClient, baseContext: string = 'c
   let page: Page;
   let numberOfAPIClient: number = 0;
 
-  describe('Create an API Client', async () => {
+  describe('Create an API Client', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -33,8 +39,8 @@ function createAPIClientTest(apiClient: FakerAPIClient, baseContext: string = 'c
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -43,8 +49,8 @@ function createAPIClientTest(apiClient: FakerAPIClient, baseContext: string = 'c
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > API Client\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAdminAPIPage', baseContext);
+    it('should go to \'Advanced Parameters > API Client\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAdminAPIPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -59,15 +65,15 @@ function createAPIClientTest(apiClient: FakerAPIClient, baseContext: string = 'c
       expect(numberOfAPIClient).to.gte(0);
     });
 
-    it('should check that no records found', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'checkThatNoRecordFound', baseContext);
+    it('should check that no records found', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'checkThatNoRecordFound', baseContext);
 
       const noRecordsFoundText = await boApiClientsPage.getTextForEmptyTable(page);
       expect(noRecordsFoundText).to.contains('warning No records found');
     });
 
-    it('should go to add New API Client page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToNewAPIClientPage', baseContext);
+    it('should go to add New API Client page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToNewAPIClientPage', baseContext);
 
       await boApiClientsPage.goToNewAPIClientPage(page);
 
@@ -75,8 +81,8 @@ function createAPIClientTest(apiClient: FakerAPIClient, baseContext: string = 'c
       expect(pageTitle).to.eq(boApiClientsCreatePage.pageTitleCreate);
     });
 
-    it('should create API Client', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'createAPIClient', baseContext);
+    it('should create API Client', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'createAPIClient', baseContext);
 
       const textResult = await boApiClientsCreatePage.addAPIClient(page, apiClient);
       expect(textResult).to.contains(boApiClientsCreatePage.successfulCreationMessage);
@@ -103,10 +109,10 @@ function deleteAPIClientTest(baseContext: string = 'commonTests-deleteAPIClientT
   let page: Page;
   let numberOfAPIClient: number = 0;
 
-  describe('Delete an API Client', async () => {
+  describe('Delete an API Client', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -114,8 +120,8 @@ function deleteAPIClientTest(baseContext: string = 'commonTests-deleteAPIClientT
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -124,8 +130,8 @@ function deleteAPIClientTest(baseContext: string = 'commonTests-deleteAPIClientT
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > API Client\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAdminAPIPage', baseContext);
+    it('should go to \'Advanced Parameters > API Client\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAdminAPIPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -140,8 +146,8 @@ function deleteAPIClientTest(baseContext: string = 'commonTests-deleteAPIClientT
       expect(numberOfAPIClient).to.greaterThanOrEqual(0);
     });
 
-    it(`should delete API Client by clientId ${clientId}`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'deleteAPIClient', baseContext);
+    it(`should delete API Client by clientId ${clientId}`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'deleteAPIClient', baseContext);
 
       const row = await boApiClientsPage.getNthRowByClientId(page, clientId);
       expect(row).to.be.a('number', `Could not find API client with client ID "${clientId}"`);

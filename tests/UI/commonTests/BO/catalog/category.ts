@@ -10,6 +10,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -24,10 +30,10 @@ function bulkDeleteCategoriesTest(
   categoryData: CategoryFilter,
   baseContext: string = 'commonTests-bulkDeleteCategoriesTest',
 ): void {
-  describe(`POST-TEST: Bulk delete categories (filtered by ${categoryData.filterBy} "${categoryData.value}")`, async () => {
+  describe(`POST-TEST: Bulk delete categories (filtered by ${categoryData.filterBy} "${categoryData.value}")`, () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -35,8 +41,8 @@ function bulkDeleteCategoriesTest(
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -45,8 +51,8 @@ function bulkDeleteCategoriesTest(
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Catalog > Categories\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToCategoriesPageToCheckImport', baseContext);
+    it('should go to \'Catalog > Categories\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToCategoriesPageToCheckImport', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -59,15 +65,15 @@ function bulkDeleteCategoriesTest(
       expect(pageTitle).to.contains(boCategoriesPage.pageTitle);
     });
 
-    it('should reset filter and get number of categories', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFirst', baseContext);
+    it('should reset filter and get number of categories', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFirst', baseContext);
 
       numberOfCategories = await boCategoriesPage.resetAndGetNumberOfLines(page);
       expect(numberOfCategories).to.be.above(0);
     });
 
-    it('should filter list by Name \'category\'', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'filterCategoriesTable', baseContext);
+    it('should filter list by Name \'category\'', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'filterCategoriesTable', baseContext);
 
       await boCategoriesPage.filterCategories(page, 'input', categoryData.filterBy, categoryData.value);
 
@@ -75,15 +81,15 @@ function bulkDeleteCategoriesTest(
       expect(textColumn).to.contains(categoryData.value);
     });
 
-    it('should delete categories', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'bulkDelete', baseContext);
+    it('should delete categories', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'bulkDelete', baseContext);
 
       const deleteTextResult = await boCategoriesPage.deleteCategoriesBulkActions(page);
       expect(deleteTextResult).to.be.equal(boCategoriesPage.successfulMultiDeleteMessage);
     });
 
-    it('should reset all filters', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetAfterDelete', baseContext);
+    it('should reset all filters', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetAfterDelete', baseContext);
 
       const numberOfCategoriesAfterReset = await boCategoriesPage.resetAndGetNumberOfLines(page);
       expect(numberOfCategoriesAfterReset).to.be.below(numberOfCategories);

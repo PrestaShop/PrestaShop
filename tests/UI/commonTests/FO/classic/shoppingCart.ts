@@ -13,6 +13,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 /**
  * Function to Create a non-ordered shopping cart connected in the FO
@@ -23,10 +29,10 @@ function createShoppingCart(orderData: FakerOrder, baseContext: string = 'common
   let browserContext: BrowserContext;
   let page: Page;
 
-  describe('PRE-TEST: Create a non-ordered shopping cart being connected in the FO', async () => {
+  describe('PRE-TEST: Create a non-ordered shopping cart being connected in the FO', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -34,8 +40,8 @@ function createShoppingCart(orderData: FakerOrder, baseContext: string = 'common
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should open FO page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'openFO', baseContext);
+    it('should open FO page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'openFO', baseContext);
 
       // Go to FO and change language
       await foClassicHomePage.goToFo(page);
@@ -45,8 +51,8 @@ function createShoppingCart(orderData: FakerOrder, baseContext: string = 'common
       expect(isHomePage).to.eq(true);
     });
 
-    it('should go to login page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToLoginPageFO', baseContext);
+    it('should go to login page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToLoginPageFO', baseContext);
 
       await foClassicHomePage.goToLoginPage(page);
 
@@ -54,8 +60,8 @@ function createShoppingCart(orderData: FakerOrder, baseContext: string = 'common
       expect(pageTitle).to.contains(foClassicLoginPage.pageTitle);
     });
 
-    it('should sign in with customer', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'signInFO', baseContext);
+    it('should sign in with customer', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'signInFO', baseContext);
 
       await foClassicLoginPage.customerLogin(page, orderData.customer);
 
@@ -63,8 +69,8 @@ function createShoppingCart(orderData: FakerOrder, baseContext: string = 'common
       expect(isCustomerConnected, 'Customer is not connected').to.eq(true);
     });
 
-    it(`should search for the product ${orderData.products[0].product.name}`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'searchForProduct', baseContext);
+    it(`should search for the product ${orderData.products[0].product.name}`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'searchForProduct', baseContext);
 
       await foClassicHomePage.searchProduct(page, orderData.products[0].product.name);
 
@@ -72,8 +78,8 @@ function createShoppingCart(orderData: FakerOrder, baseContext: string = 'common
       expect(pageTitle).to.equal(foClassicSearchResultsPage.pageTitle);
     });
 
-    it('should add product to cart', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'addProductToCart', baseContext);
+    it('should add product to cart', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'addProductToCart', baseContext);
 
       await foClassicSearchResultsPage.goToProductPage(page, 1);
       // Add the product to the cart
@@ -83,8 +89,8 @@ function createShoppingCart(orderData: FakerOrder, baseContext: string = 'common
       expect(notificationsNumber).to.be.equal(orderData.products[0].quantity);
     });
 
-    it('should sign out from FO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'signOutFo', baseContext);
+    it('should sign out from FO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'signOutFo', baseContext);
 
       await foClassicHomePage.logout(page);
 

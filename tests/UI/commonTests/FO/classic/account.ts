@@ -14,6 +14,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -24,10 +30,10 @@ let page: Page;
  * @param baseContext {string} String to identify the test
  */
 function createAccountTest(customerData: FakerCustomer, baseContext: string = 'commonTests-createAccountTest'): void {
-  describe('PRE-TEST: Create account on FO', async () => {
+  describe('PRE-TEST: Create account on FO', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -35,8 +41,8 @@ function createAccountTest(customerData: FakerCustomer, baseContext: string = 'c
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should open FO page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'openFO', baseContext);
+    it('should open FO page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'openFO', baseContext);
 
       // Go to FO and change language
       await foClassicHomePage.goToFo(page);
@@ -47,8 +53,8 @@ function createAccountTest(customerData: FakerCustomer, baseContext: string = 'c
       expect(isHomePage).to.eq(true);
     });
 
-    it('should go to create account page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToCreateAccountPage', baseContext);
+    it('should go to create account page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToCreateAccountPage', baseContext);
 
       await foClassicHomePage.goToLoginPage(page);
       await foClassicLoginPage.goToCreateAccountPage(page);
@@ -57,8 +63,8 @@ function createAccountTest(customerData: FakerCustomer, baseContext: string = 'c
       expect(pageHeaderTitle).to.equal(foClassicCreateAccountPage.formTitle);
     });
 
-    it('should create new account', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'createAccount', baseContext);
+    it('should create new account', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'createAccount', baseContext);
 
       await foClassicCreateAccountPage.createAccount(page, customerData);
 
@@ -66,8 +72,8 @@ function createAccountTest(customerData: FakerCustomer, baseContext: string = 'c
       expect(isCustomerConnected).to.eq(true);
     });
 
-    it('should sign out from FO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'signOutFO', baseContext);
+    it('should sign out from FO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'signOutFO', baseContext);
 
       await foClassicCreateAccountPage.goToHomePage(page);
       await foClassicHomePage.logout(page);
@@ -83,10 +89,10 @@ function createAddressTest(
   addressData: FakerAddress,
   baseContext: string = 'commonTests-createAddressTest',
 ): void {
-  describe('PRE-TEST: Create address on FO', async () => {
+  describe('PRE-TEST: Create address on FO', () => {
   // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -94,8 +100,8 @@ function createAddressTest(
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should open FO page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'openFO', baseContext);
+    it('should open FO page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'openFO', baseContext);
 
       // Go to FO and change language
       await foClassicHomePage.goToFo(page);
@@ -106,8 +112,8 @@ function createAddressTest(
       expect(isHomePage).to.eq(true);
     });
 
-    it('should go to login page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToLoginPageFO', baseContext);
+    it('should go to login page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToLoginPageFO', baseContext);
 
       await foClassicHomePage.goToLoginPage(page);
 
@@ -115,16 +121,16 @@ function createAddressTest(
       expect(pageTitle).to.contains(foClassicLoginPage.pageTitle);
     });
 
-    it('should sign in with default customer', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'signInFO', baseContext);
+    it('should sign in with default customer', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'signInFO', baseContext);
 
       await foClassicLoginPage.customerLogin(page, customerLoginData);
       const isCustomerConnected = await foClassicLoginPage.isCustomerConnected(page);
       expect(isCustomerConnected, 'Customer is not connected').to.eq(true);
     });
 
-    it('should go to \'My account\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAccountPage', baseContext);
+    it('should go to \'My account\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAccountPage', baseContext);
 
       await foClassicHomePage.goToMyAccountPage(page);
 
@@ -132,8 +138,8 @@ function createAddressTest(
       expect(pageTitle).to.equal(foClassicMyAccountPage.pageTitle);
     });
 
-    it('should go to \'Addresses\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goTofoClassicMyAddressesPage', baseContext);
+    it('should go to \'Addresses\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goTofoClassicMyAddressesPage', baseContext);
 
       await foClassicMyAccountPage.goToAddressesPage(page);
 
@@ -141,8 +147,8 @@ function createAddressTest(
       expect(pageHeaderTitle).to.include(foClassicMyAddressesPage.addressPageTitle);
     });
 
-    it('should go to create address page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToNewAddressPage', baseContext);
+    it('should go to create address page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToNewAddressPage', baseContext);
 
       await foClassicMyAddressesPage.openNewAddressForm(page);
 
@@ -150,15 +156,15 @@ function createAddressTest(
       expect(pageHeaderTitle).to.equal(foClassicMyAddressesCreatePage.creationFormTitle);
     });
 
-    it('should create address', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'createAddress', baseContext);
+    it('should create address', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'createAddress', baseContext);
 
       const textResult = await foClassicMyAddressesCreatePage.setAddress(page, addressData);
       expect(textResult).to.equal(foClassicMyAddressesPage.addAddressSuccessfulMessage);
     });
 
-    it('should sign out from FO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'signOutFO', baseContext);
+    it('should sign out from FO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'signOutFO', baseContext);
 
       await foClassicMyAddressesCreatePage.goToHomePage(page);
       await foClassicHomePage.logout(page);
