@@ -310,7 +310,18 @@ class CombinationCore extends ObjectModel
      */
     public function setAttributes($idsAttribute)
     {
-        $result = $this->deleteAssociations();
+        if ((int) $this->id === 0) {
+            return false;
+        }
+
+        // deleteAssociations() would also drop the images the other shops selected
+        $result = Db::getInstance()->delete(
+            'product_attribute_combination',
+            '`id_product_attribute` = ' . (int) $this->id
+        ) && $this->deleteImagesOfContextShops();
+        if ($result) {
+            Hook::exec('actionAttributeCombinationDelete', ['id_product_attribute' => (int) $this->id]);
+        }
         if ($result && !empty($idsAttribute)) {
             $sqlValues = [];
             foreach ($idsAttribute as $value) {
@@ -373,19 +384,40 @@ class CombinationCore extends ObjectModel
     }
 
     /**
+     * The association has no shop of its own: it belongs to the shops holding the image.
+     */
+    private function deleteImagesOfContextShops(): bool
+    {
+        $shopIds = Shop::getContextListShopID();
+        $shopRestriction = empty($shopIds)
+            ? ''
+            : ' AND ims.`id_shop` IN (' . implode(',', array_map('intval', $shopIds)) . ')';
+
+        return Db::getInstance()->execute('
+			DELETE pai FROM `' . _DB_PREFIX_ . 'product_attribute_image` pai
+			INNER JOIN `' . _DB_PREFIX_ . 'image_shop` ims ON ims.`id_image` = pai.`id_image`' . $shopRestriction . '
+			WHERE pai.`id_product_attribute` = ' . (int) $this->id);
+    }
+
+    /**
      * @param array<int> $idsImage
      *
      * @return bool
      */
     public function setImages($idsImage)
     {
-        if (Db::getInstance()->execute('
-			DELETE FROM `' . _DB_PREFIX_ . 'product_attribute_image`
-			WHERE `id_product_attribute` = ' . (int) $this->id) === false) {
+        if (!$this->deleteImagesOfContextShops()) {
             return false;
         }
 
         if (is_array($idsImage) && count($idsImage)) {
+            // An image the context shops do not hold survives the delete above
+            Db::getInstance()->execute(
+                'DELETE FROM `' . _DB_PREFIX_ . 'product_attribute_image`
+                WHERE `id_product_attribute` = ' . (int) $this->id . '
+                AND `id_image` IN (' . implode(',', array_map('intval', $idsImage)) . ')'
+            );
+
             $sqlValues = [];
 
             foreach ($idsImage as $value) {
