@@ -65,26 +65,19 @@ class ManufacturerRepository
      */
     public function getManufacturers()
     {
-        $query = str_replace(
-            '{table_prefix}',
-            $this->tablePrefix,
-            'SELECT
-            m.id_manufacturer AS manufacturer_id,
-            m.name
-            FROM {table_prefix}manufacturer m
-            INNER JOIN {table_prefix}manufacturer_shop ms ON (
-                ms.id_shop = :shop_id AND
-                ms.id_manufacturer = m.id_manufacturer
-            )'
-        );
-
-        $statement = $this->connection->prepare($query);
-
-        $statement->bindValue('shop_id', $this->shopId);
-
-        $result = $statement->executeQuery();
-
-        $rows = $result->fetchAllAssociative();
+        $rows = $this->connection->createQueryBuilder()
+            ->select('m.id_manufacturer AS manufacturer_id', 'm.name')
+            ->from($this->tablePrefix . 'manufacturer', 'm')
+            ->innerJoin(
+                'm',
+                $this->tablePrefix . 'manufacturer_shop',
+                'ms',
+                'ms.id_shop = :shop_id AND ms.id_manufacturer = m.id_manufacturer'
+            )
+            ->setParameter('shop_id', $this->shopId)
+            ->executeQuery()
+            ->fetchAllAssociative()
+        ;
 
         return $this->castNumericToInt($rows);
     }
