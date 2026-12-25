@@ -993,6 +993,16 @@ function hideOtherLanguage(id)
   updateCurrentText();
 }
 
+// A Content-Security-Policy without 'unsafe-inline' blocks "javascript:" links, so handle the click here
+$(document).on('click', 'a[href^="javascript:hideOtherLanguage("]', function (e) {
+  var call = /^javascript:hideOtherLanguage\((\d+)\);?$/.exec($(this).attr('href'));
+
+  if (call && !e.isDefaultPrevented()) {
+    e.preventDefault();
+    hideOtherLanguage(Number(call[1]));
+  }
+});
+
 function sendBulkAction(form, action)
 {
   String.prototype.splice = function(index, remove, string) {
