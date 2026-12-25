@@ -2430,6 +2430,8 @@ abstract class ModuleCore implements ModuleInterface
         if (isset($this->context->country)) {
             $cache_array[] = (int) $this->context->country->id;
         }
+        // Templates can branch on the device, so each device has its own cached version
+        $cache_array[] = (int) $this->context->getDevice();
 
         return implode('|', $cache_array);
     }
