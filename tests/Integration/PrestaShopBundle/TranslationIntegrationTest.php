@@ -6,6 +6,7 @@
 
 namespace Tests\Integration\PrestaShopBundle;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShopBundle\Translation\PrestaShopTranslatorTrait;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
@@ -26,14 +27,13 @@ class TranslationIntegrationTest extends KernelTestCase
     }
 
     /**
-     * @dataProvider getExpectedTranslations
-     *
      * @param string $expectedTranslatedMessage
      * @param string $message
      * @param string $domain
      * @param array $parameters
      * @param ?string $locale
      */
+    #[DataProvider('getExpectedTranslations')]
     public function testTranslator(string $expectedTranslatedMessage, string $message, string $domain, array $parameters, ?string $locale = null): void
     {
         self::assertEquals($expectedTranslatedMessage, $this->translator->trans($message, $parameters, $domain, $locale));
@@ -93,13 +93,12 @@ class TranslationIntegrationTest extends KernelTestCase
     }
 
     /**
-     * @dataProvider getExpectedTransChoices
-     *
      * @param string $expectedTranslatedMessage
      * @param string $message
      * @param string $domain
      * @param array $parameters
      */
+    #[DataProvider('getExpectedTransChoices')]
     public function testTranslatorChoice(string $expectedTranslatedMessage, string $message, int $number, string $domain, array $parameters): void
     {
         self::assertEquals($expectedTranslatedMessage, $this->translator->transChoice($message, $number, $parameters, $domain));

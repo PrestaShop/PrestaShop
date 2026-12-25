@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Integration\PrestaShopBundle\Controller\Sell\BusinessEntity;
 
 use DateTime;
+use PHPUnit\Framework\Attributes\Depends;
 use PrestaShop\PrestaShop\Adapter\LegacyLogger;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\AddBusinessEntityCommand;
@@ -98,9 +99,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         $this->assertCollectionContainsEntity($businessEntities, self::$pendingBusinessEntityId);
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testFilters(): void
     {
         $testCases = [
@@ -140,9 +139,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         $this->resetGridFilters();
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testEditPageIsPrefilled(): void
     {
         $crawler = $this->client->request('GET', $this->generateEditUrl(self::$activeBusinessEntityId));
@@ -162,9 +159,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         $this->assertSame('1', $formValues[$this->fieldName('delivery_authorized')]);
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testEditingAnUnknownEntityRedirectsToTheListingWithAnError(): void
     {
         $this->client->request('GET', $this->generateEditUrl(self::UNKNOWN_BUSINESS_ENTITY_ID));
@@ -182,9 +177,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         );
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testAFailedWriteLeavesTheEditPageInsteadOfRedisplayingIt(): void
     {
         $this->client->disableReboot();
@@ -214,9 +207,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         );
     }
 
-    /**
-     * @depends testEditPageIsPrefilled
-     */
+    #[Depends('testEditPageIsPrefilled')]
     public function testEditRedirectsToViewPageAndPersists(): void
     {
         $this->client->disableReboot();
@@ -264,9 +255,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         $this->restoreActiveBusinessEntity($editUrl);
     }
 
-    /**
-     * @depends testEditRedirectsToViewPageAndPersists
-     */
+    #[Depends('testEditRedirectsToViewPageAndPersists')]
     public function testEditClearsTheExternalReference(): void
     {
         $this->client->disableReboot();
@@ -307,9 +296,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         $this->client->followRedirect();
     }
 
-    /**
-     * @depends testEditPageIsPrefilled
-     */
+    #[Depends('testEditPageIsPrefilled')]
     public function testEditRejectsABlankRequiredField(): void
     {
         $this->client->disableReboot();
@@ -331,9 +318,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         $this->assertSame(self::ACTIVE_COMPANY_NAME, $formValues[$this->fieldName('name')]);
     }
 
-    /**
-     * @depends testEditPageIsPrefilled
-     */
+    #[Depends('testEditPageIsPrefilled')]
     public function testEditPageOffersACancelLinkBackToTheViewPage(): void
     {
         $crawler = $this->client->request('GET', $this->generateEditUrl(self::$activeBusinessEntityId));
@@ -350,9 +335,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         );
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testTheListAndTheViewPageBothLinkToTheEditPage(): void
     {
         // Admin urls carry a per-generation CSRF token, so the path is what identifies the target.

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\PrestaShopBundle\ApiPlatform\Serializer;
 
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShopBundle\ApiPlatform\Serializer\ApiResourceCollectionTypeExtractor;
@@ -58,9 +59,8 @@ class ScalarFirstUnionTypeExtractorTest extends TestCase
 
     /**
      * Anything that needs no reordering is the answer of the decorated chain, unchanged.
-     *
-     * @dataProvider nothingToReorderProvider
      */
+    #[DataProvider('nothingToReorderProvider')]
     public function testReturnsTheChainAnswerWhenThereIsNothingToReorder(?array $chainTypes): void
     {
         $this->assertSame($chainTypes, (new ScalarFirstUnionTypeExtractor($this->chainReturning($chainTypes)))->getTypes('Foo', 'bar'));

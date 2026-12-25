@@ -9,16 +9,16 @@ declare(strict_types=1);
 namespace Tests\Unit\Adapter\Image;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Image\ImagePathFactory;
 
 class ImagePathFactoryTest extends TestCase
 {
     /**
-     * @dataProvider getArgumentsForSmokeTest
-     *
      * @param string $pathToBaseDir
      */
+    #[DataProvider('getArgumentsForSmokeTest')]
     public function testConstructImagePathFactory(string $pathToBaseDir): void
     {
         $imagePathFactory = new ImagePathFactory($pathToBaseDir);
@@ -36,12 +36,11 @@ class ImagePathFactoryTest extends TestCase
     }
 
     /**
-     * @dataProvider getDataForBaseImagePathBuilding
-     *
      * @param string $pathToBaseDir
      * @param int $entityId
      * @param string $expected
      */
+    #[DataProvider('getDataForBaseImagePathBuilding')]
     public function testGetPath(string $pathToBaseDir, int $entityId, string $expected): void
     {
         $imagePathFactory = new ImagePathFactory($pathToBaseDir);

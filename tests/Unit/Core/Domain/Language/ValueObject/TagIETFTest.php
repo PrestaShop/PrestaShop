@@ -6,15 +6,14 @@
 
 namespace Tests\Unit\Core\Domain\Language\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Language\ValueObject\TagIETF;
 
 class TagIETFTest extends TestCase
 {
-    /**
-     * @dataProvider getValidTagIETFValues
-     */
+    #[DataProvider('getValidTagIETFValues')]
     public function testTagIETFCanBeCreatedWithValidValues($validTagIETFValue)
     {
         $tagIETF = new TagIETF($validTagIETFValue);
@@ -22,9 +21,7 @@ class TagIETFTest extends TestCase
         $this->assertEquals($validTagIETFValue, $tagIETF->getValue());
     }
 
-    /**
-     * @dataProvider getInvalidTagIETFValues
-     */
+    #[DataProvider('getInvalidTagIETFValues')]
     public function testTagIETFCanBeCreatedWithInvalidValues($invalidTagIETFValue)
     {
         $this->expectException(LanguageConstraintException::class);

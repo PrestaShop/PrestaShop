@@ -9,15 +9,14 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\Import\ValueObject;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Import\Exception\ImportJobConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Import\ValueObject\EntityType;
 
 class EntityTypeTest extends TestCase
 {
-    /**
-     * @dataProvider provideAcceptedTypes
-     */
+    #[DataProvider('provideAcceptedTypes')]
     public function testItAcceptsAnImporterDeclaredType(string $value): void
     {
         $this->assertSame($value, (new EntityType($value))->getValue());
@@ -31,9 +30,7 @@ class EntityTypeTest extends TestCase
         yield 'exactly the column length' => [str_repeat('a', 64)];
     }
 
-    /**
-     * @dataProvider provideRejectedTypes
-     */
+    #[DataProvider('provideRejectedTypes')]
     public function testItRefusesAMalformedType(string $value): void
     {
         $this->expectException(ImportJobConstraintException::class);

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Constraint;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\DefaultLanguage;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\TypedRegex;
@@ -234,9 +235,7 @@ final class ExtraPropertyConstraintGrammarTest extends TestCase
 
     // -- options ---------------------------------------------------------------------------------
 
-    /**
-     * @dataProvider forbiddenOptionProvider
-     */
+    #[DataProvider('forbiddenOptionProvider')]
     public function testIsForbiddenOptionRefusesCallablesAndPropertyPaths(string $option, bool $expected): void
     {
         $this->assertSame($expected, ExtraPropertyConstraintGrammar::isForbiddenOption($option));

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Sell\Catalog;
 
+use PHPUnit\Framework\Attributes\Depends;
 use PrestaShop\PrestaShop\Core\Domain\Product\Stock\ValueObject\OutOfStockType;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\DeliveryTimeNoteType;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductCondition;
@@ -48,12 +49,11 @@ class ProductControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testIndex
-     *
      * @param int $initialEntityCount
      *
      * @return int
      */
+    #[Depends('testIndex')]
     public function testCreate(int $initialEntityCount): int
     {
         $this->client->disableReboot();
@@ -82,12 +82,11 @@ class ProductControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testCreate
-     *
      * @param int $productId
      *
      * @return int
      */
+    #[Depends('testCreate')]
     public function testEdit(int $productId): int
     {
         $this->client->disableReboot();
@@ -207,12 +206,11 @@ class ProductControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testEdit
-     *
      * @param int $productId
      *
      * @return int
      */
+    #[Depends('testEdit')]
     public function testFilters(int $productId): int
     {
         // These are filters which are only supposed to match the created product, they might need to be updated
@@ -248,10 +246,9 @@ class ProductControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testFilters
-     *
      * @param int $productId
      */
+    #[Depends('testFilters')]
     public function testDelete(int $productId): void
     {
         $this->client->disableReboot();

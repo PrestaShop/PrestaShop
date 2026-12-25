@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Security;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Exception\FileNotFoundException;
 use PrestaShop\PrestaShop\Core\Security\HtaccessFolderGuard;
@@ -37,9 +38,7 @@ class HtaccessFolderGuardTest extends TestCase
         new HtaccessFolderGuard($invalidPath);
     }
 
-    /**
-     * @dataProvider getInvalidFolders
-     */
+    #[DataProvider('getInvalidFolders')]
     public function testProtectInvalidFolders($invalidFolder)
     {
         $this->expectException(FileNotFoundException::class);

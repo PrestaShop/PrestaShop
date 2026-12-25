@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Customer;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Customer\CustomerConfiguration;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
@@ -28,10 +29,9 @@ class CustomerConfigurationTest extends AbstractConfigurationTestCase
     ];
 
     /**
-     * @dataProvider provideShopConstraints
-     *
      * @param ShopConstraint $shopConstraint
      */
+    #[DataProvider('provideShopConstraints')]
     public function testGetConfiguration(ShopConstraint $shopConstraint): void
     {
         $maintenanceConfiguration = new CustomerConfiguration(
@@ -62,11 +62,10 @@ class CustomerConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideInvalidConfiguration
-     *
      * @param string $exception
      * @param array $values
      */
+    #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {
         $maintenanceConfiguration = new CustomerConfiguration(

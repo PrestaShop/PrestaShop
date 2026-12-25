@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Debug;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Cache\Clearer\ClassIndexCacheClearer;
@@ -58,9 +59,7 @@ class DebugModeConfigurationTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider provideInvalidCookies
-     */
+    #[DataProvider('provideInvalidCookies')]
     public function testUpdateConfigurationRejectsUnexpectedCharacters(string $name, string $value, string $field): void
     {
         $this->configuration->expects($this->never())->method('set');

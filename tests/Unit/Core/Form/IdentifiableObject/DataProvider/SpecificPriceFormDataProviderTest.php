@@ -10,6 +10,7 @@ namespace Tests\Unit\Core\Form\IdentifiableObject\DataProvider;
 
 use DateTime;
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
@@ -50,11 +51,10 @@ class SpecificPriceFormDataProviderTest extends TestCase
     }
 
     /**
-     * @dataProvider getExpectedData
-     *
      * @param SpecificPriceForEditing $specificPriceForEditing
      * @param array $expectedData
      */
+    #[DataProvider('getExpectedData')]
     public function testGetData(SpecificPriceForEditing $specificPriceForEditing, array $expectedData): void
     {
         $queryBusMock = $this->createQueryBusMock($specificPriceForEditing);

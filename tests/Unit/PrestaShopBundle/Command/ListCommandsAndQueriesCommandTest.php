@@ -16,6 +16,7 @@ use ApiPlatform\Metadata\Resource\Factory\ResourceMetadataCollectionFactoryInter
 use ApiPlatform\Metadata\Resource\Factory\ResourceNameCollectionFactoryInterface;
 use ApiPlatform\Metadata\Resource\ResourceMetadataCollection;
 use ApiPlatform\Metadata\Resource\ResourceNameCollection;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\CommandBus\Parser\CommandDefinitionParser;
@@ -63,9 +64,7 @@ class ListCommandsAndQueriesCommandTest extends TestCase
         parent::setUp();
     }
 
-    /**
-     * @dataProvider optionsProvider
-     */
+    #[DataProvider('optionsProvider')]
     public function testExecute(array $options, string $result): void
     {
         $this->resourceNameCollectionMock->method('create')->willReturn(new ResourceNameCollection());

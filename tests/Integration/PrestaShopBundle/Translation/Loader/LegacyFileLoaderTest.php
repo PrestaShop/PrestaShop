@@ -6,6 +6,7 @@
 
 namespace Tests\Integration\PrestaShopBundle\Translation\Loader;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Translation\MessageCatalogueInterface;
 use Tests\Integration\PrestaShopBundle\Translation\CatalogueVerifier;
@@ -40,9 +41,8 @@ class LegacyFileLoaderTest extends KernelTestCase
     /**
      * @param string $locale
      * @param array[] $expected
-     *
-     * @dataProvider provideTestCases
      */
+    #[DataProvider('provideTestCases')]
     public function testItExtractsTranslationsFromLegacyFiles($locale, $expected)
     {
         self::bootKernel();

@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Domain\Country;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Country\ZipCodePatternResolver;
 
@@ -22,12 +23,11 @@ class ZipCodePatternResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider regexpPatternDataProvider
-     *
      * @param string $format
      * @param string $isoCode
      * @param string $expectedResult
      */
+    #[DataProvider('regexpPatternDataProvider')]
     public function testGetRegexpPattern(string $format, string $isoCode, string $expectedResult)
     {
         $result = $this->resolver->getRegexPattern($format, $isoCode);
@@ -36,12 +36,11 @@ class ZipCodePatternResolverTest extends TestCase
     }
 
     /**
-     * @dataProvider humanReadablePatternDataProvider
-     *
      * @param string $format
      * @param string $isoCode
      * @param string $expectedResult
      */
+    #[DataProvider('humanReadablePatternDataProvider')]
     public function testGetHumanReadablePattern(string $format, string $isoCode, string $expectedResult)
     {
         $result = $this->resolver->getHumanReadablePattern($format, $isoCode);

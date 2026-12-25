@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Form;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyType;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Form\ExtraPropertyFormTypeMap;
@@ -23,9 +24,7 @@ use Symfony\Component\Form\FormTypeInterface;
 
 class ExtraPropertyFormTypeMapTest extends TestCase
 {
-    /**
-     * @dataProvider defaultTypeProvider
-     */
+    #[DataProvider('defaultTypeProvider')]
     public function testDefaultTypePerLogicalType(ExtraPropertyType $type, string $expectedFormType): void
     {
         [$formType] = (new ExtraPropertyFormTypeMap())->getDefaultFor($type);

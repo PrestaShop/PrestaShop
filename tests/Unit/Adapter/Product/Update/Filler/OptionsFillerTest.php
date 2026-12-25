@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Product\Update\Filler;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Product\Update\Filler\OptionsFiller;
 use PrestaShop\PrestaShop\Core\Domain\Product\Command\UpdateProductCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductCondition;
@@ -16,14 +17,13 @@ use Product;
 class OptionsFillerTest extends ProductFillerTestCase
 {
     /**
-     * @dataProvider getDataToTestUpdatablePropertiesFilling
-     * @dataProvider getDataToTestShowPriceAndAvailableForOrderPropertiesFilling
-     *
      * @param Product $product
      * @param UpdateProductCommand $command
      * @param array $expectedUpdatableProperties
      * @param Product $expectedProduct
      */
+    #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
+    #[DataProvider('getDataToTestShowPriceAndAvailableForOrderPropertiesFilling')]
     public function testFillsUpdatableProperties(
         Product $product,
         UpdateProductCommand $command,

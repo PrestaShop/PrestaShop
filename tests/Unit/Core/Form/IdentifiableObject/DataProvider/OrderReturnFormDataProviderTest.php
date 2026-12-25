@@ -10,6 +10,7 @@ namespace Tests\Unit\Core\Form\IdentifiableObject\DataProvider;
 
 use DateTimeImmutable;
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturn\QueryResult\OrderReturnForEditing;
@@ -20,9 +21,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class OrderReturnFormDataProviderTest extends TestCase
 {
-    /**
-     * @dataProvider getExpectedChoices
-     */
+    #[DataProvider('getExpectedChoices')]
     public function testBuildOrderReturnInformation(OrderReturnForEditing $orderReturnForEditing, array $expectedResult): void
     {
         $formDataProvider = new OrderReturnFormDataProvider(

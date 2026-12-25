@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\Product\Query;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Language\Exception\LanguageException;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Query\SearchCombinationsForAssociation;
@@ -23,8 +24,6 @@ class SearchCombinationsForAssociationTest extends TestCase
     private const SHOP_ID = 51;
 
     /**
-     * @dataProvider getValidParameters
-     *
      * @param string $phrase
      * @param int $languageId
      * @param int $shopId
@@ -34,6 +33,7 @@ class SearchCombinationsForAssociationTest extends TestCase
      * @throws ProductConstraintException
      * @throws ShopException
      */
+    #[DataProvider('getValidParameters')]
     public function testValidQuery(string $phrase, int $languageId, int $shopId, array $filters, ?int $limit): void
     {
         $query = new SearchCombinationsForAssociation($phrase, $languageId, $shopId, $filters, $limit);
@@ -80,8 +80,6 @@ class SearchCombinationsForAssociationTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidParameters
-     *
      * @param string $phrase
      * @param int $languageId
      * @param int $shopId
@@ -90,6 +88,7 @@ class SearchCombinationsForAssociationTest extends TestCase
      * @param string $exceptionClass
      * @param int $errorCode
      */
+    #[DataProvider('getInvalidParameters')]
     public function testInvalidQuery(string $phrase, int $languageId, int $shopId, ?int $limit, ?array $filters, string $exceptionClass, int $errorCode): void
     {
         $caughtException = null;

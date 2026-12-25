@@ -7,6 +7,7 @@
 namespace Tests\Unit\Core\FeatureFlag;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagManager;
 use PrestaShop\PrestaShop\Core\FeatureFlag\Layer\DbLayer;
@@ -21,9 +22,8 @@ class FeatureFlagManagerTest extends TestCase
 {
     /**
      * Test FeatureFlagManager with some cases.
-     *
-     * @dataProvider provideLayersTestsData
      */
+    #[DataProvider('provideLayersTestsData')]
     public function testManagerForDbFeatureFlag(array $testsData): void
     {
         $featureFlag = new FeatureFlag('test_ff');

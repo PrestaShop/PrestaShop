@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Adapter\Kpi;
 
 use Db;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\Configuration\KpiConfiguration;
 use PrestaShop\PrestaShop\Adapter\Kpi\AbandonedCartKpi;
@@ -59,9 +60,7 @@ class KpiConfigurationTest extends KernelTestCase
         );
     }
 
-    /**
-     * @dataProvider provideKpiAdapters
-     */
+    #[DataProvider('provideKpiAdapters')]
     public function testTheKpiAdaptersAreGivenTheKpiConfiguration(string $kpiClass): void
     {
         self::bootKernel();

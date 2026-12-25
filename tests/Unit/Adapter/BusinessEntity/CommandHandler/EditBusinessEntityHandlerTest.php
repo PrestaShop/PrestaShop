@@ -10,6 +10,7 @@ namespace Tests\Unit\Adapter\BusinessEntity\CommandHandler;
 
 use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\ORM\Exception\ORMException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\BusinessEntity\CommandHandler\EditBusinessEntityHandler;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
@@ -287,9 +288,8 @@ class EditBusinessEntityHandlerTest extends TestCase
      * The sibling AddBusinessEntityHandler translates a persistence failure into a domain
      * exception, and BusinessEntitiesController::getErrorMessages() only maps domain exceptions:
      * a raw Doctrine exception would fall through to the generic "unexpected error" message.
-     *
-     * @dataProvider providePersistenceFailures
      */
+    #[DataProvider('providePersistenceFailures')]
     public function testItTranslatesAnyPersistenceFailureIntoADomainException(Throwable $failure): void
     {
         $businessEntity = $this->buildBusinessEntity();

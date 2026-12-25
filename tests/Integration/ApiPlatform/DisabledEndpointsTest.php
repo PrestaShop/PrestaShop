@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\ApiPlatform;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagManager;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShopBundle\ApiPlatform\Scopes\ApiResourceScopesExtractor;
@@ -62,12 +63,11 @@ class DisabledEndpointsTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider getConfigurations
-     *
      * @param bool $isDebug
      * @param bool $expectedEndpointStatus
      * @param bool $forceExperimentalEndpoints
      */
+    #[DataProvider('getConfigurations')]
     public function testDisabledEndpoints(bool $isDebug, bool $forceExperimentalEndpoints, bool $expectedEndpointStatus): void
     {
         // Boot kernel with appropriate configuration, exceptionally we force the environment, so we have
@@ -133,9 +133,7 @@ class DisabledEndpointsTest extends ApiTestCase
         ];
     }
 
-    /**
-     * @dataProvider getNotFoundEndpoints
-     */
+    #[DataProvider('getNotFoundEndpoints')]
     public function testEndpointWithCQRSNotFound(bool $isDebug, bool $forceExperimentalEndpoints, string $endpointMethod, string $endpointUrl, string $endpointScope): void
     {
         // Boot kernel with appropriate configuration, exceptionally we force the environment, so we have

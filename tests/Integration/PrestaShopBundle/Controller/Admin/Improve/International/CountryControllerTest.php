@@ -10,6 +10,7 @@ namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Improve\Internatio
 
 use Cache;
 use Db;
+use PHPUnit\Framework\Attributes\Depends;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\DomCrawler\Field\ChoiceFormField;
 use Tests\Integration\Core\Form\IdentifiableObject\Handler\FormHandlerChecker;
@@ -28,10 +29,9 @@ class CountryControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testIndex
-     *
      * @param int $initialEntityCount
      */
+    #[Depends('testIndex')]
     public function testCreate(int $initialEntityCount): int
     {
         $this->client->disableReboot();
@@ -74,10 +74,9 @@ class CountryControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testCreate
-     *
      * @param int $countryId
      */
+    #[Depends('testCreate')]
     public function testEdit(int $countryId): int
     {
         $this->client->disableReboot();
@@ -119,12 +118,11 @@ class CountryControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testEdit
-     *
      * @param int $countryId
      *
      * @return int
      */
+    #[Depends('testEdit')]
     public function testFilters(int $countryId): int
     {
         $gridFilters = [
@@ -149,12 +147,11 @@ class CountryControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testFilters
-     *
      * @param int $countryId
      *
      * @return int
      */
+    #[Depends('testFilters')]
     public function testEditCountryWithoutZoneRequiresToChooseOne(int $countryId): int
     {
         $this->client->disableReboot();
@@ -185,10 +182,9 @@ class CountryControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testEditCountryWithoutZoneRequiresToChooseOne
-     *
      * @param int $countryId
      */
+    #[Depends('testEditCountryWithoutZoneRequiresToChooseOne')]
     public function testDelete(int $countryId): void
     {
         $this->client->disableReboot();

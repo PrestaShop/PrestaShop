@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\PrestaShopBundle\Twig\Extension;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Twig\Extension\EntitySearchExtension;
 use Symfony\Component\Form\FormView;
@@ -16,12 +17,11 @@ use Symfony\Component\Form\FormView;
 class EntitySearchExtensionTest extends TestCase
 {
     /**
-     * @dataProvider getEntityFieldData
-     *
      * @param FormView $form
      * @param string $fieldName
      * @param string $expectedValue
      */
+    #[DataProvider('getEntityFieldData')]
     public function testGetEntityFieldValue(FormView $form, string $fieldName, string $expectedValue): void
     {
         $extension = new EntitySearchExtension();

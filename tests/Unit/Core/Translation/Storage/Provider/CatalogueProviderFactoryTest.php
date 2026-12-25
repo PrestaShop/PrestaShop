@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Translation\Storage\Provider;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
 use PrestaShop\PrestaShop\Core\Addon\Theme\ThemeRepository;
@@ -77,10 +78,9 @@ class CatalogueProviderFactoryTest extends TestCase
     }
 
     /**
-     * @dataProvider getProviderData
-     *
      * @throws UnexpectedTranslationTypeException
      */
+    #[DataProvider('getProviderData')]
     public function testGetProvider($providerDefinition, $providerClass): void
     {
         $provider = $this->factory->getProvider($providerDefinition);

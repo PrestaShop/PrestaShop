@@ -6,15 +6,14 @@
 
 namespace Tests\Unit\Core\Domain\Customer\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\ApeCode;
 
 class ApeCodeTest extends TestCase
 {
-    /**
-     * @dataProvider getValidApeCodes
-     */
+    #[DataProvider('getValidApeCodes')]
     public function testItCreatesApeCodeWithValidValue($code)
     {
         $apeCode = new ApeCode($code);
@@ -22,9 +21,7 @@ class ApeCodeTest extends TestCase
         $this->assertEquals($code, $apeCode->getValue());
     }
 
-    /**
-     * @dataProvider getInvalidApeCodes
-     */
+    #[DataProvider('getInvalidApeCodes')]
     public function testItThrowExceptionWhenCreatingApeCodeWithInvalidValue($code)
     {
         $this->expectException(CustomerConstraintException::class);

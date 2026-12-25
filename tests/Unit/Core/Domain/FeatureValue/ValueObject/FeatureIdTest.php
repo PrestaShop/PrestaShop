@@ -8,15 +8,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\FeatureValue\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Feature\Exception\FeatureConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Feature\ValueObject\FeatureId;
 
 class FeatureIdTest extends TestCase
 {
-    /**
-     * @dataProvider getValidInput
-     */
+    #[DataProvider('getValidInput')]
     public function testValidInput(int $featureValueId): void
     {
         $vo = new FeatureId($featureValueId);
@@ -29,9 +28,7 @@ class FeatureIdTest extends TestCase
         yield [1];
     }
 
-    /**
-     * @dataProvider getInvalidInput
-     */
+    #[DataProvider('getInvalidInput')]
     public function testInvalidInput($featureValueId): void
     {
         $this->expectException(FeatureConstraintException::class);

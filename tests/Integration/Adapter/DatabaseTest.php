@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Adapter;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Database;
 
@@ -23,9 +24,7 @@ class DatabaseTest extends TestCase
         yield ['4\\\'200', '4\'200'];
     }
 
-    /**
-     * @dataProvider providerEscape
-     */
+    #[DataProvider('providerEscape')]
     public function testValuesAreEscaped($expected, $actual): void
     {
         $db = new Database();
