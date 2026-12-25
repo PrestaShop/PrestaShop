@@ -1012,6 +1012,28 @@ function sendBulkAction(form, action)
   $(form).submit();
 }
 
+// Bulk actions menu of the legacy lists (helpers/list/list_footer.tpl and its overrides)
+$(document).on('click', '.bulk-actions .dropdown-menu a[data-legacy-bulk-select]', function(e) {
+  e.preventDefault();
+  var form = $(this).closest('form').get(0);
+  if (form)
+    checkDelBoxes(form, $(this).attr('data-legacy-bulk-select'), true);
+});
+$(document).on('click', '.bulk-actions .dropdown-menu a[data-legacy-bulk-unselect]', function(e) {
+  e.preventDefault();
+  var form = $(this).closest('form').get(0);
+  if (form)
+    checkDelBoxes(form, $(this).attr('data-legacy-bulk-unselect'), false);
+});
+$(document).on('click', '.bulk-actions .dropdown-menu a[data-legacy-bulk-action]', function(e) {
+  e.preventDefault();
+  var form = $(this).closest('form').get(0);
+  // The attribute is only rendered when a confirmation is set, an empty text still asks for it
+  if (!form || (this.hasAttribute('data-legacy-bulk-confirm') && !confirm($(this).attr('data-legacy-bulk-confirm'))))
+    return;
+  sendBulkAction(form, $(this).attr('data-legacy-bulk-action'));
+});
+
 /**
  * Searches for current controller and current CRUD action. This data can be used to know from where an ajax call is done (source tracking for example).
  * Action is 'index' by default.
