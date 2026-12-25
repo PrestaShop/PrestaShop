@@ -29,6 +29,7 @@ class StockConfiguration extends AbstractMultistoreConfiguration
         'oos_show_label_listing_pages',
         'display_last_quantities',
         'display_unavailable_attributes',
+        'combination_preselection',
     ];
 
     public function __construct(Configuration $configuration, Context $shopContext, FeatureInterface $multistoreFeature)
@@ -55,6 +56,7 @@ class StockConfiguration extends AbstractMultistoreConfiguration
             'oos_show_label_listing_pages' => (bool) $this->configuration->get('PS_SHOW_LABEL_OOS_LISTING_PAGES', false, $shopConstraint),
             'display_last_quantities' => (int) $this->configuration->get('PS_LAST_QTIES', 0, $shopConstraint),
             'display_unavailable_attributes' => (bool) $this->configuration->get('PS_DISP_UNAVAILABLE_ATTR', false, $shopConstraint),
+            'combination_preselection' => (string) $this->configuration->get('PS_COMBINATION_PRESELECTION', 'default', $shopConstraint),
         ];
     }
 
@@ -78,6 +80,7 @@ class StockConfiguration extends AbstractMultistoreConfiguration
             $this->updateConfigurationValue('PS_SHOW_LABEL_OOS_LISTING_PAGES', 'oos_show_label_listing_pages', $config, $shopConstraint);
             $this->updateConfigurationValue('PS_LAST_QTIES', 'display_last_quantities', $config, $shopConstraint);
             $this->updateConfigurationValue('PS_DISP_UNAVAILABLE_ATTR', 'display_unavailable_attributes', $config, $shopConstraint);
+            $this->updateConfigurationValue('PS_COMBINATION_PRESELECTION', 'combination_preselection', $config, $shopConstraint);
         }
 
         return $errors;
@@ -100,6 +103,7 @@ class StockConfiguration extends AbstractMultistoreConfiguration
             ->setAllowedTypes('pack_stock_management', 'int')
             ->setAllowedTypes('oos_show_label_listing_pages', 'bool')
             ->setAllowedTypes('display_last_quantities', 'int')
-            ->setAllowedTypes('display_unavailable_attributes', 'bool');
+            ->setAllowedTypes('display_unavailable_attributes', 'bool')
+            ->setAllowedValues('combination_preselection', ['default', 'first_available']);
     }
 }
