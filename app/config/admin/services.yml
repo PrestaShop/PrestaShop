@@ -62,6 +62,10 @@ services:
   # Locale listener to define translator locale correctly
   PrestaShopBundle\EventListener\Admin\UserLocaleSubscriber: ~
 
+  PrestaShopBundle\EventListener\Admin\DatabaseToolsListener:
+    tags:
+      - { name: kernel.event_listener, event: kernel.controller, method: onKernelController, priority: 10 }
+
   PrestaShopBundle\EventListener\Admin\DemoModeEnabledListener: ~
 
   # Context listeners, these are event subscribers, so they define their priority themselves
