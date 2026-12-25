@@ -7,6 +7,7 @@
 namespace PrestaShop\PrestaShop\Core\Domain\CustomerService\Command;
 
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\ValueObject\CustomerThreadId;
+use PrestaShop\PrestaShop\Core\Domain\CustomerService\ValueObject\ReplyAttachment;
 
 /**
  * Reply to given customer thread
@@ -24,6 +25,8 @@ class ReplyToCustomerThreadCommand
     private $replyMessage;
 
     private ?int $employeeId;
+
+    private ?ReplyAttachment $attachment = null;
 
     /**
      * @param int $customerThreadId
@@ -56,5 +59,17 @@ class ReplyToCustomerThreadCommand
     public function getEmployeeId(): ?int
     {
         return $this->employeeId;
+    }
+
+    public function getAttachment(): ?ReplyAttachment
+    {
+        return $this->attachment;
+    }
+
+    public function setAttachment(string $pathName, string $originalName, string $mimeType): self
+    {
+        $this->attachment = new ReplyAttachment($pathName, $originalName, $mimeType);
+
+        return $this;
     }
 }
