@@ -37,6 +37,7 @@ final class EditUnofficialCurrencyHandler extends AbstractCurrencyHandler implem
      * @throws CurrencyException
      * @throws CurrencyNotFoundException
      * @throws DefaultCurrencyInMultiShopException
+     * @throws InvalidUnofficialCurrencyException
      * @throws LocalizationException
      * @throws LanguageNotFoundException
      */
@@ -44,8 +45,11 @@ final class EditUnofficialCurrencyHandler extends AbstractCurrencyHandler implem
     {
         try {
             $entity = new Currency($command->getCurrencyId()->getValue());
-            if (0 >= $entity->id) {
+            if (0 >= $entity->id || $entity->deleted) {
                 throw new CurrencyNotFoundException(sprintf('Currency object with id "%s" was not found for currency update', $command->getCurrencyId()->getValue()));
+            }
+            if (!$entity->unofficial) {
+                throw new InvalidUnofficialCurrencyException(sprintf('Currency with id "%s" is an official currency and cannot be edited as an unofficial one', $command->getCurrencyId()->getValue()), $entity->iso_code);
             }
             $this->verify($entity, $command);
 

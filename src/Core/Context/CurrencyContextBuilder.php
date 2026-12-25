@@ -44,7 +44,8 @@ class CurrencyContextBuilder implements LegacyContextBuilderInterface
             $localizedNames[$languageId] ?? reset($localizedNames),
             $legacyCurrency->getLocalizedNames(),
             $legacyCurrency->iso_code,
-            $legacyCurrency->numeric_iso_code,
+            // An unofficial currency has no numeric ISO code
+            (string) $legacyCurrency->numeric_iso_code,
             (string) $legacyCurrency->getConversionRate(),
             $localizedSymbols[$languageId] ?? reset($localizedSymbols),
             $legacyCurrency->getLocalizedSymbols(),

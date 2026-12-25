@@ -49,7 +49,7 @@ final class ToggleCurrencyStatusHandler implements ToggleCurrencyStatusHandlerIn
     {
         $entity = new Currency($command->getCurrencyId()->getValue());
 
-        if (0 >= $entity->id) {
+        if (0 >= $entity->id || $entity->deleted) {
             throw new CurrencyNotFoundException(sprintf('Currency object with id "%s" has not been found for toggling.', $command->getCurrencyId()->getValue()));
         }
 

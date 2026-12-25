@@ -54,7 +54,7 @@ final class GetCurrencyForEditingHandler implements GetCurrencyForEditingHandler
             $this->contextShopId
         );
 
-        if (0 >= $entity->id) {
+        if (0 >= $entity->id || $entity->deleted) {
             throw new CurrencyNotFoundException(sprintf('Currency object with id "%s" was not found for editing', $query->getCurrencyId()->getValue()));
         }
 

@@ -39,11 +39,17 @@ class CLDRFeatureContext extends AbstractPrestaShopFeatureContext
     {
         /*
          * Currency::getIdByIsoCode only returns not deleted currency so we check the storage to avoid
-         * duplicate contents, if it matches the expected iso code then we do nothing
+         * duplicate contents, if it matches the expected iso code then we only restore it when a previous
+         * scenario deleted it (the background is played before each scenario)
          */
         if (SharedStorage::getStorage()->exists($reference)) {
             $currency = $this->getCurrency($reference);
             if ($currency->iso_code == $isoCode) {
+                if ($currency->deleted) {
+                    $currency->deleted = false;
+                    $currency->save();
+                }
+
                 return;
             }
         }

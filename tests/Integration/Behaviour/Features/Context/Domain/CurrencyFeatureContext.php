@@ -20,7 +20,9 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CannotDisableDefaultCur
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CurrencyConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CurrencyException;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CurrencyNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\DefaultCurrencyInMultiShopException;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\InvalidUnofficialCurrencyException;
+use PrestaShop\PrestaShop\Core\Domain\Currency\Query\GetCurrencyForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Query\GetReferenceCurrency;
 use PrestaShop\PrestaShop\Core\Domain\Currency\QueryResult\ReferenceCurrency;
 use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\CurrencyId;
@@ -193,7 +195,7 @@ class CurrencyFeatureContext extends AbstractDomainFeatureContext
 
         try {
             $this->getCommandBus()->handle(new ToggleCurrencyStatusCommand((int) $currency->id));
-        } catch (CannotDisableDefaultCurrencyException $e) {
+        } catch (CurrencyException $e) {
             $this->setLastException($e);
         }
     }
@@ -207,9 +209,32 @@ class CurrencyFeatureContext extends AbstractDomainFeatureContext
 
         try {
             $this->getCommandBus()->handle(new DeleteCurrencyCommand((int) $currency->id));
-        } catch (CannotDeleteDefaultCurrencyException $e) {
+        } catch (CurrencyException $e) {
             $this->setLastException($e);
         }
+    }
+
+    /**
+     * @When I request currency :reference for editing
+     */
+    public function getCurrencyForEditing(string $reference): void
+    {
+        $currency = $this->getCurrency($reference);
+
+        try {
+            $this->getQueryBus()->handle(new GetCurrencyForEditing((int) $currency->id));
+        } catch (CurrencyException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @Given currency :currencyReference is the default currency of shop :shopReference
+     */
+    public function setDefaultCurrencyOfShop(string $currencyReference, string $shopReference): void
+    {
+        $shopId = (int) $this->getSharedStorage()->get($shopReference);
+        Configuration::updateValue('PS_CURRENCY_DEFAULT', (int) $this->getCurrency($currencyReference)->id, false, null, $shopId);
     }
 
     /**
@@ -305,6 +330,14 @@ class CurrencyFeatureContext extends AbstractDomainFeatureContext
     public function assertLastErrorIsCurrencyAlreadyExists()
     {
         $this->assertLastErrorIs(CurrencyConstraintException::class, CurrencyConstraintException::CURRENCY_ALREADY_EXISTS);
+    }
+
+    /**
+     * @Then I should get error that the default currency of another shop cannot be disabled
+     */
+    public function assertLastErrorIsDefaultCurrencyOfAnotherShopCannotBeDisabled(): void
+    {
+        $this->assertLastErrorIs(DefaultCurrencyInMultiShopException::class, DefaultCurrencyInMultiShopException::CANNOT_DISABLE_CURRENCY);
     }
 
     /**
