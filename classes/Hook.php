@@ -468,7 +468,12 @@ class HookCore extends ObjectModel
                 '\\PrestaShop\\PrestaShop\\Adapter\\Environment'
             );
             if ($environment->isDebug()) {
-                throw new CoreException($e->getMessage(), $e->getCode(), $e);
+                // WHY: the debug page reports Hook.php as the location, so the message has to name the hook and the module.
+                throw new CoreException(
+                    sprintf('Hook "%s" failed in module "%s": %s', $hookName, $module->name, $e->getMessage()),
+                    $e->getCode(),
+                    $e
+                );
             }
             self::logModuleError($module, $hookName, $e);
         }
@@ -1238,7 +1243,11 @@ class HookCore extends ObjectModel
                 '\\PrestaShop\\PrestaShop\\Adapter\\Environment'
             );
             if ($environment->isDebug()) {
-                throw new CoreException($e->getMessage(), $e->getCode(), $e);
+                throw new CoreException(
+                    sprintf('Widget hook "%s" failed in module "%s": %s', $hook_name, $module->name, $e->getMessage()),
+                    $e->getCode(),
+                    $e
+                );
             }
             self::logModuleError($module, $hook_name, $e);
         }
