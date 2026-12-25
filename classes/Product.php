@@ -4408,7 +4408,8 @@ class ProductCore extends ObjectModel
         }
 
         $query->groupBy('id_attribute_group, id_product_attribute');
-        $query->orderBy('ag.position ASC, a.position ASC, agl.name ASC');
+        // The combination id makes the order total: the front office selects the first matching combination
+        $query->orderBy('ag.position ASC, a.position ASC, agl.name ASC, product_attribute_shop.id_product_attribute ASC');
 
         Hook::exec('actionProductGetAttributesGroupsBefore', [
             'product' => $this,
