@@ -61,7 +61,7 @@ class CountryFormDataProvider implements FormDataProviderInterface
             'iso_code' => $editableCountry->getIsoCode(),
             'call_prefix' => $editableCountry->getCallPrefix(),
             'default_currency' => $editableCountry->getDefaultCurrency(),
-            'zone' => $editableCountry->getZone(),
+            'zone' => $editableCountry->getZone() ?: null,
             'need_zip_code' => $editableCountry->isNeedZipCode(),
             'zip_code_format' => null !== $editableCountry->getZipCodeFormat() ? $editableCountry->getZipCodeFormat()->getValue() : null,
             'address_format' => $editableCountry->getAddressFormat(),

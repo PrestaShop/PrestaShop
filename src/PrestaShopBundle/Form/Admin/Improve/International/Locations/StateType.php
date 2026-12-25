@@ -69,6 +69,10 @@ class StateType extends AbstractType
             $builder->getData()['id_country'] :
             null;
 
+        // Without a placeholder the browser would silently preselect the first zone
+        $data = $builder->getData() ?? [];
+        $hasNoZone = array_key_exists('id_zone', $data) && null === $data['id_zone'];
+
         $builder
             ->add('name', TextType::class, [
                 'required' => true,
@@ -152,7 +156,7 @@ class StateType extends AbstractType
                 'constraints' => [
                     new NotBlank(),
                 ],
-                'placeholder' => false,
+                'placeholder' => $hasNoZone ? '--' : false,
                 'choices' => $this->zonesChoiceProvider->getChoices([]),
             ])
             ->add('active', SwitchType::class, [

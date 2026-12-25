@@ -31,7 +31,7 @@ runs:
     - name: Cache built assets
       if: github.repository == 'PrestaShop/PrestaShop'
       id: cache
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: |
           ${{ inputs.PRESTASHOP_DIR }}/admin-dev/themes/default/public

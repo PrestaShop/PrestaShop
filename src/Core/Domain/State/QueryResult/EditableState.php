@@ -27,7 +27,7 @@ class EditableState
     private $countryId;
 
     /**
-     * @var ZoneId
+     * @var ZoneId|null
      */
     private $zoneId;
 
@@ -54,7 +54,7 @@ class EditableState
     /**
      * @param StateId $stateId
      * @param CountryId $countryId
-     * @param ZoneId $zoneId
+     * @param ZoneId|null $zoneId Null when the state has no zone, e.g. after its zone was deleted
      * @param string $name
      * @param string $isoCode
      * @param bool $enabled
@@ -63,7 +63,7 @@ class EditableState
     public function __construct(
         StateId $stateId,
         CountryId $countryId,
-        ZoneId $zoneId,
+        ?ZoneId $zoneId,
         string $name,
         string $isoCode,
         bool $enabled,
@@ -95,9 +95,9 @@ class EditableState
     }
 
     /**
-     * @return ZoneId
+     * @return ZoneId|null
      */
-    public function getZoneId(): ZoneId
+    public function getZoneId(): ?ZoneId
     {
         return $this->zoneId;
     }
