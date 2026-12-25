@@ -171,27 +171,30 @@ class LogoUploader
         return false;
     }
 
+    /**
+     * Deletes the previous file when the logo of this scope is its own rather than one inherited from
+     * the group or from all shops.
+     *
+     * WHY: each scope is read with the shop parameters of Configuration::get(), so the global shop context
+     * the rest of the request depends on is never touched.
+     */
     private function updateInMultiShopContext(&$idShop, &$idShopGroup, $fieldName)
     {
         if (Shop::getContext() == Shop::CONTEXT_SHOP) {
             $idShop = Shop::getContextShopID();
             $idShopGroup = Shop::getContextShopGroupID();
-            Shop::setContext(Shop::CONTEXT_ALL);
-            $logoAll = Configuration::get($fieldName);
-            Shop::setContext(Shop::CONTEXT_GROUP, $idShopGroup);
-            $logoGroup = Configuration::get($fieldName);
-            Shop::setContext(Shop::CONTEXT_SHOP, $idShop);
-            $logoShop = Configuration::get($fieldName);
+            $logoAll = Configuration::getGlobalValue($fieldName);
+            $logoGroup = Configuration::get($fieldName, null, $idShopGroup, 0);
+            $logoShop = Configuration::get($fieldName, null, $idShopGroup, $idShop);
             if ($logoAll != $logoShop && $logoGroup != $logoShop && $logoShop != false) {
-                @unlink($this->imageDirection . Configuration::get($fieldName));
+                @unlink($this->imageDirection . $logoShop);
             }
         } elseif (Shop::getContext() == Shop::CONTEXT_GROUP) {
             $idShopGroup = Shop::getContextShopGroupID();
-            Shop::setContext(Shop::CONTEXT_ALL);
-            $logoAll = Configuration::get($fieldName);
-            Shop::setContext(Shop::CONTEXT_GROUP, $idShopGroup);
-            if ($logoAll != Configuration::get($fieldName)) {
-                @unlink($this->imageDirection . Configuration::get($fieldName));
+            $logoAll = Configuration::getGlobalValue($fieldName);
+            $logoGroup = Configuration::get($fieldName, null, $idShopGroup, 0);
+            if ($logoAll != $logoGroup) {
+                @unlink($this->imageDirection . $logoGroup);
             }
         }
     }
