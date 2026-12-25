@@ -483,6 +483,21 @@ class CartControllerCore extends FrontController
         if (!$this->errors) {
             // Add cart if no cart found
             if (!$this->context->cart->id) {
+                // Without the shop cookie, the request comes from a script: do not leave a ghost cart.
+                // A link opened by a new visitor is retried once, with the cookie set by this response.
+                if (!$this->context->cookie->exists()) {
+                    if (!$this->ajax && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && !Tools::getIsset('cookie_check')) {
+                        $this->context->cookie->write();
+                        Tools::redirect(Tools::url(Tools::getCurrentUrl(), 'cookie_check=1'));
+                    }
+                    $this->{$ErrorKey}[] = $this->trans(
+                        'Your cart could not be created. Please make sure cookies are enabled in your browser, then try again.',
+                        [],
+                        'Shop.Notifications.Error'
+                    );
+
+                    return;
+                }
                 $this->context->cart->add();
                 if (Validate::isLoadedObject($this->context->cart)) {
                     $this->context->cookie->id_cart = (int) $this->context->cart->id;
