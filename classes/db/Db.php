@@ -20,6 +20,9 @@ abstract class DbCore
     /** @var int Constant used by insert() method */
     public const ON_DUPLICATE_KEY = 4;
 
+    /** @var int[] MySQL error numbers for a connection the server closed before it received the statement */
+    private const LOST_CONNECTION_ERRORS = [2006, 4031];
+
     /** @var string Server (eg. localhost) */
     protected $server;
 
@@ -358,9 +361,18 @@ abstract class DbCore
             $sql = $sql->build();
         }
 
-        $this->result = $this->_query($sql);
+        try {
+            $this->result = $this->_query($sql);
+        } catch (Throwable $exception) {
+            // A closed connection is handled below, whether the driver throws or returns false.
+            if (!$this->hasServerGoneAway()) {
+                throw $exception;
+            }
 
-        if (!$this->result && $this->getNumberError() == 2006) {
+            $this->result = false;
+        }
+
+        if (!$this->result && $this->hasServerGoneAway()) {
             $this->connect();
             $this->result = $this->_query($sql);
         }
@@ -370,6 +382,22 @@ abstract class DbCore
         }
 
         return $this->result;
+    }
+
+    /**
+     * Whether the last failure was the server closing the connection, which is the one failure
+     * worth reconnecting for.
+     *
+     * @return bool
+     */
+    private function hasServerGoneAway()
+    {
+        try {
+            return in_array((int) $this->getNumberError(), self::LOST_CONNECTION_ERRORS, true);
+        } catch (Throwable $exception) {
+            // Reading the driver's error must not replace the failure being handled.
+            return false;
+        }
     }
 
     /**
