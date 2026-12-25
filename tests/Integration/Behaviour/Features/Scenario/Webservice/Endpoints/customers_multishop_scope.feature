@@ -49,6 +49,31 @@ Feature: Webservice multishop scope
     And product "product1" should have following prices information for shops "shop1,shop2,shop3":
       | price | 77 |
 
+  Scenario: The quantity of a product comes from the shop or the shop group of the request
+    Given I add a new webservice key with specified properties:
+      | key              | QUANTITIESQUANTITIESQUANTITIESQU |
+      | description      | Product quantities               |
+      | is_enabled       | 1                                |
+      | shop_association | shop1,shop2,shop3                |
+      | permission_GET   | products                         |
+    And shop context "test_shop" is loaded
+    And I add product "product2" to shop "shop1" with following information:
+      | name[en-US] | multishop stock product |
+      | type        | standard                |
+    And I set following shops for product "product2":
+      | source shop | shop1       |
+      | shops       | shop1,shop3 |
+    And I update product "product2" stock for shop "shop1" with following information:
+      | delta_quantity | 300 |
+    And I update product "product2" stock for shop "shop3" with following information:
+      | delta_quantity | 77 |
+    When I use Webservice with key "QUANTITIESQUANTITIESQUANTITIESQU" to view "products" for reference "product2" with "id_shop_group" from group reference "other_shop_group"
+    Then I should get 0 errors
+    And webservice response should contain text "<quantity notFilterable="true"><![CDATA[77]]></quantity>"
+    When I use Webservice with key "QUANTITIESQUANTITIESQUANTITIESQU" to view "products" for reference "product2" with "id_shop" from shop reference "shop1"
+    Then I should get 0 errors
+    And webservice response should contain text "<quantity notFilterable="true"><![CDATA[300]]></quantity>"
+
   Scenario: A single-shop key cannot reach another shop, nor a customer of another shop
     Given I add a new webservice key with specified properties:
       | key               | SHOPONEONLYSHOPONEONLYSHOPONEONL |
