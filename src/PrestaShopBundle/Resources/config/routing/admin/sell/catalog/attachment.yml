@@ -36,6 +36,47 @@ admin_attachments_edit:
   requirements:
     attachmentId: \d+
 
+admin_attachments_products:
+  path: /{attachmentId}/products
+  methods: [ GET ]
+  defaults:
+    _controller: PrestaShopBundle\Controller\Admin\Sell\Catalog\AttachmentController::productsAction
+    _legacy_controller: AdminAttachments
+  requirements:
+    attachmentId: \d+
+
+admin_attachments_products_filter:
+  path: /{attachmentId}/products
+  methods: [ POST ]
+  defaults:
+    _controller: PrestaShopBundle\Controller\Admin\CommonController::searchGridAction
+    _legacy_controller: AdminAttachments
+    gridDefinitionFactoryServiceId: prestashop.core.grid.definition.factory.attachment_product
+    redirectRoute: admin_attachments_products
+    redirectQueryParamsToKeep:
+      - 'attachmentId'
+  requirements:
+    attachmentId: \d+
+
+admin_attachments_remove_product:
+  path: /{attachmentId}/products/{productId}/remove
+  methods: [ POST ]
+  defaults:
+    _controller: PrestaShopBundle\Controller\Admin\Sell\Catalog\AttachmentController::removeProductAction
+    _legacy_controller: AdminAttachments
+  requirements:
+    attachmentId: \d+
+    productId: \d+
+
+admin_attachments_remove_products_bulk:
+  path: /{attachmentId}/products/remove-bulk
+  methods: [ POST ]
+  defaults:
+    _controller: PrestaShopBundle\Controller\Admin\Sell\Catalog\AttachmentController::removeProductsBulkAction
+    _legacy_controller: AdminAttachments
+  requirements:
+    attachmentId: \d+
+
 admin_attachments_view:
   path: /{attachmentId}/view
   methods: [ GET, POST ]
