@@ -43,6 +43,7 @@ use PrestaShop\PrestaShop\Core\Group\Provider\DefaultGroupsProviderInterface;
 use PrestaShop\PrestaShop\Core\Image\Uploader\Exception\UploadedImageConstraintException;
 use PrestaShop\PrestaShop\Core\Kpi\Row\KpiRowFactoryInterface;
 use PrestaShop\PrestaShop\Core\Search\Filters\CategoryFilters;
+use PrestaShop\PrestaShop\Core\Search\Filters\CategoryProductFilters;
 use PrestaShopBundle\Component\CsvResponse;
 use PrestaShopBundle\Controller\Admin\PrestaShopAdminController;
 use PrestaShopBundle\Form\Admin\Sell\Category\DeleteCategoriesType;
@@ -303,8 +304,54 @@ class CategoryController extends PrestaShopAdminController
                     ],
                     'Admin.Navigation.Menu'
                 ),
+                'layoutHeaderToolbarBtn' => [
+                    'products' => [
+                        'href' => $this->generateUrl('admin_categories_products', ['categoryId' => $categoryId]),
+                        'desc' => $this->trans('Products', [], 'Admin.Global'),
+                        'icon' => 'list',
+                    ],
+                ],
             ]
         );
+    }
+
+    /**
+     * The products associated directly with a category, on a page of their own.
+     */
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_categories_index')]
+    public function productsAction(
+        int $categoryId,
+        Request $request,
+        CategoryProductFilters $categoryProductFilters,
+        #[Autowire(service: 'prestashop.core.grid.factory.category_product')]
+        GridFactoryInterface $categoryProductGridFactory,
+    ): Response {
+        try {
+            /** @var EditableCategory $editableCategory */
+            $editableCategory = $this->dispatchQuery(new GetCategoryForEditing($categoryId));
+        } catch (Exception $e) {
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+
+            return $this->redirectToRoute('admin_categories_index');
+        }
+
+        return $this->render('@PrestaShop/Admin/Sell/Catalog/Categories/products.html.twig', [
+            'enableSidebar' => true,
+            'layoutTitle' => $this->trans(
+                'Products of category %category_name%',
+                ['%category_name%' => $editableCategory->getName()[$this->getLanguageContext()->getId()]],
+                'Admin.Navigation.Menu'
+            ),
+            'categoryProductGrid' => $this->presentGrid($categoryProductGridFactory->getGrid($categoryProductFilters)),
+            'help_link' => $this->generateSidebarLink($request->attributes->get('_legacy_controller')),
+            'layoutHeaderToolbarBtn' => [
+                'edit' => [
+                    'href' => $this->generateUrl('admin_categories_edit', ['categoryId' => $categoryId]),
+                    'desc' => $this->trans('Edit', [], 'Admin.Actions'),
+                    'icon' => 'mode_edit',
+                ],
+            ],
+        ]);
     }
 
     /**
