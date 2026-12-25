@@ -50,6 +50,54 @@ class CustomerNameValidatorTest extends ConstraintValidatorTestCase
         ];
     }
 
+    /**
+     * @return array
+     */
+    public function getPunctuationOnlyNames()
+    {
+        return [
+            ['-'], ['--'], ['- -'], ["'"], ["''"],
+            ["-'-"], [' - '], [' '], ["\t"], ['. .'],
+        ];
+    }
+
+    /**
+     * @return array
+     */
+    public function getValidNames()
+    {
+        return [
+            ['E'], ['Li'], ['Xu Li'], ["O'Brien"], ['Jean-Luc'],
+            ['Ann-Marie'], ['李'], ['Þór'], ['van der Berg'], ['D. Smith'],
+        ];
+    }
+
+    /**
+     * @dataProvider getPunctuationOnlyNames
+     *
+     * @param string $input
+     */
+    public function testIfFailsWhenNameContainsNoLetter($input)
+    {
+        $this->validator->validate($input, new CustomerName());
+
+        $this->buildViolation((new CustomerName())->message)
+            ->assertRaised()
+        ;
+    }
+
+    /**
+     * @dataProvider getValidNames
+     *
+     * @param string $input
+     */
+    public function testIfSucceedsWhenNameContainsALetter($input)
+    {
+        $this->validator->validate($input, new CustomerName());
+
+        $this->assertNoViolation();
+    }
+
     public function testIfFailsWhenInputIsOnlyBlank()
     {
         $this->validator->validate(' ', new CustomerName());
