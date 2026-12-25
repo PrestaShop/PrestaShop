@@ -509,7 +509,7 @@ class CookieCore
             throw new CoreException('Invalid user id');
         }
 
-        $session->setToken(sha1(time() . uniqid()));
+        $session->setToken(bin2hex(random_bytes(20)));
         $session->add();
 
         $this->session_id = $session->getId();
