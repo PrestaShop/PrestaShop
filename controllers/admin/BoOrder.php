@@ -12,6 +12,7 @@ class BoOrderCore extends PaymentModule
 
     public function __construct()
     {
+        parent::__construct();
         $this->displayName = $this->trans('Back office order', [], 'Admin.Orderscustomers.Feature');
     }
 }
