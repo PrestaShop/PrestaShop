@@ -61,6 +61,43 @@ Feature: Order from Back Office (BO)
     And order "bo_order1" should have 101 products in total
     And order "bo_order1" should contain 99 products "Test Product Max Stock"
 
+  Scenario: Keep track of units in stock when a product quantity changes in an order
+    Given order out of stock products is allowed
+    And there is a product in the catalog named "Partially available mug" with a price of 15.0 and 7 items in stock
+    When I add products to order "bo_order1" with new invoice and the following products details:
+      | name   | Partially available mug |
+      | amount | 5                       |
+      | price  | 15                      |
+    Then product "Partially available mug" in order "bo_order1" has following details:
+      | product_quantity          | 5 |
+      | product_quantity_in_stock | 5 |
+    And the available stock for product "Partially available mug" should be 2
+    When I edit product "Partially available mug" to order "bo_order1" with following products details:
+      | amount | 8  |
+      | price  | 15 |
+    Then product "Partially available mug" in order "bo_order1" has following details:
+      | product_quantity          | 8 |
+      | product_quantity_in_stock | 7 |
+    And the available stock for product "Partially available mug" should be -1
+    When I edit product "Partially available mug" to order "bo_order1" with following products details:
+      | amount | 9  |
+      | price  | 15 |
+    Then product "Partially available mug" in order "bo_order1" has following details:
+      | product_quantity          | 9 |
+      | product_quantity_in_stock | 7 |
+    When I edit product "Partially available mug" to order "bo_order1" with following products details:
+      | amount | 7  |
+      | price  | 15 |
+    Then product "Partially available mug" in order "bo_order1" has following details:
+      | product_quantity          | 7 |
+      | product_quantity_in_stock | 7 |
+    When I edit product "Partially available mug" to order "bo_order1" with following products details:
+      | amount | 6  |
+      | price  | 15 |
+    Then product "Partially available mug" in order "bo_order1" has following details:
+      | product_quantity          | 6 |
+      | product_quantity_in_stock | 6 |
+
   Scenario: Update combination in order with the exact amount of stock
     Given there is a product in the catalog named "Test Product Max Stock" with a price of 15.0 and 100 items in stock
     And product "Test Product Max Stock" has combinations with following details:
