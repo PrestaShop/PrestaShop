@@ -3,6 +3,10 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
+
+use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
+
 class TaxConfigurationCore
 {
     private $taxCalculationMethod = [];
@@ -12,7 +16,7 @@ class TaxConfigurationCore
      */
     public function includeTaxes()
     {
-        if (!Configuration::get('PS_TAX')) {
+        if (!ServiceLocator::get(TaxationResolver::class)->isTaxEnabled()) {
             return false;
         }
 

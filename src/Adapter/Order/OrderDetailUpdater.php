@@ -18,6 +18,7 @@ use Order;
 use OrderDetail;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Adapter\ContextStateManager;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderException;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
@@ -48,7 +49,8 @@ class OrderDetailUpdater
      */
     public function __construct(
         ContextStateManager $contextStateManager,
-        ShopConfigurationInterface $shopConfiguration
+        ShopConfigurationInterface $shopConfiguration,
+        private readonly TaxationResolver $taxationResolver,
     ) {
         $this->contextStateManager = $contextStateManager;
         $this->shopConfiguration = $shopConfiguration;
@@ -264,8 +266,7 @@ class OrderDetailUpdater
     {
         $shopConstraint = ShopConstraint::shop((int) $order->id_shop);
         $roundType = (int) $this->shopConfiguration->get('PS_ROUND_TYPE', null, $shopConstraint);
-        $taxAddressType = $this->shopConfiguration->get('PS_TAX_ADDRESS_TYPE', null, $shopConstraint);
-        $taxAddress = new Address($order->{$taxAddressType});
+        $taxAddress = new Address($this->taxationResolver->getAddressId((int) $order->id_address_delivery, (int) $order->id_address_invoice, (int) $order->id_shop));
         $country = new Country($taxAddress->id_country);
         $currency = new Currency($order->id_currency);
         $shop = new Shop($order->id_shop);

@@ -545,6 +545,45 @@ Feature: Order from Back Office (BO)
       | total_price_tax_incl        | 23.800 |
       | total_price_tax_excl        | 23.800 |
 
+  Scenario: Taxes follow the delivery address when it is in the store country and the option forces it
+    Given shop configuration for "PS_TAX_ADDRESS_TYPE" is set to id_address_invoice
+    # 8 is France
+    And shop configuration for "PS_SHOP_COUNTRY_ID" is set to 8
+    And shop configuration for "PS_TAX_FORCE_SHOP_COUNTRY" is set to 1
+    And I edit carrier "price_carrier" with specified properties and update its reference:
+      | active | true |
+    And I select carrier "price_carrier" for cart "dummy_cart"
+    And I add order "bo_order1" with the following details:
+      | cart                | dummy_cart                 |
+      | message             | test                       |
+      | payment module name | dummy_payment              |
+      | status              | Awaiting bank wire payment |
+    # Invoiced and delivered in the US: taxes of the invoice address
+    Then order "bo_order1" should have following details:
+      | total_products    | 23.800 |
+      | total_products_wt | 25.230 |
+      | carrier_tax_rate  | 6.0    |
+    When I add new address to customer "testCustomer" with following details:
+      | Address alias    | forced-tax-france-address    |
+      | First name       | testFirstName                |
+      | Last name        | testLastName                 |
+      | Address          | 36 Avenue des Champs Elysees |
+      | City             | Paris                        |
+      | Country          | France                       |
+      | Postal code      | 75008                        |
+    And I change order "bo_order1" shipping address to "forced-tax-france-address"
+    # Still invoiced in the US but delivered in the store country: taxes of the delivery address
+    # (no tax applied because France tax rules are not installed)
+    Then order "bo_order1" should have following details:
+      | total_products    | 23.800 |
+      | total_products_wt | 23.800 |
+      | carrier_tax_rate  | 0.0    |
+    And product "Mug The best is yet to come" in order "bo_order1" has following details:
+      | unit_price_tax_incl | 11.900 |
+      | unit_price_tax_excl | 11.900 |
+    And shop configuration for "PS_TAX_FORCE_SHOP_COUNTRY" is set to 0
+    And shop configuration for "PS_SHOP_COUNTRY_ID" is set to 0
+
   Scenario: I change the customer delivery address to another zone and check that shipping fees have been updated
     Given shop configuration for "PS_TAX_ADDRESS_TYPE" is set to id_address_delivery
     And I edit carrier "price_carrier" with specified properties and update its reference:

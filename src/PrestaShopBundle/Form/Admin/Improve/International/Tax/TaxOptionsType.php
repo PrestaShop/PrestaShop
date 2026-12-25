@@ -108,6 +108,15 @@ class TaxOptionsType extends TranslatorAwareType
                 'choices' => $this->taxAddressTypeChoiceProvider->getChoices(),
                 'multistore_configuration_key' => 'PS_TAX_ADDRESS_TYPE',
             ])
+            ->add('force_tax_in_shop_country', SwitchType::class, [
+                'label' => $this->trans('Always apply tax to deliveries in the store country', 'Admin.International.Feature'),
+                'help' => $this->trans(
+                    'When the delivery address is in the country of your store (Shop parameters > Contact > Stores), tax is computed from the delivery address and customers with a VAT number are not exempted, even if they are invoiced in another country.',
+                    'Admin.International.Help'
+                ),
+                'required' => false,
+                'multistore_configuration_key' => 'PS_TAX_FORCE_SHOP_COUNTRY',
+            ])
             ->add('use_eco_tax', SwitchType::class, [
                 'label' => $this->trans('Use ecotax', 'Admin.International.Feature'),
                 'required' => false,
