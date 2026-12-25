@@ -41,7 +41,7 @@ final class AddPaymentHandler extends AbstractOrderHandler implements AddPayment
             throw new OrderException('The selected currency is invalid.');
         }
 
-        if ($orderHasInvoice && !Validate::isLoadedObject($orderInvoice)) {
+        if ($orderHasInvoice && (!Validate::isLoadedObject($orderInvoice) || (int) $orderInvoice->id_order !== (int) $order->id)) {
             throw new OrderException('The invoice is invalid.');
         }
 
