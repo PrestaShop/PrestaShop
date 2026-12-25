@@ -28,7 +28,11 @@ final class ProductSuppliersCommandsBuilder implements ProductCommandsBuilderInt
             return [];
         }
 
-        $associatedSuppliers = $formData['options']['suppliers']['supplier_ids'] ?? [];
+        // The form values are strings and SupplierId needs an int. Blank entries are dropped.
+        $associatedSuppliers = array_values(array_filter(array_map(
+            'intval',
+            $formData['options']['suppliers']['supplier_ids'] ?? []
+        )));
         if (empty($associatedSuppliers)) {
             return [new RemoveAllAssociatedProductSuppliersCommand($productId->getValue())];
         }
