@@ -162,9 +162,13 @@ export default class OrderProductCancel {
     const previousSuggestion = parseFloat($productAmount.data('suggestedAmount'));
     const isUntouched = !Number.isNaN(previousSuggestion) && amountValue === previousSuggestion;
 
-    if ($productAmount.val() === '' || amountValue === 0 || isUntouched || amountValue > guessedAmount) {
+    if ($productAmount.val() === '' || amountValue === 0 || isUntouched) {
       $productAmount.val(guessedAmount);
       $productAmount.data('suggestedAmount', guessedAmount);
+    } else if (amountValue > guessedAmount) {
+      // A typed amount is capped but stays the choice of the merchant, so it does not grow back with the quantity.
+      $productAmount.val(guessedAmount);
+      $productAmount.removeData('suggestedAmount');
     }
   }
 
