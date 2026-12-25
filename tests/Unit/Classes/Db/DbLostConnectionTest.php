@@ -14,15 +14,24 @@ use PrestaShopException;
 
 class DbLostConnectionTest extends TestCase
 {
-    public function testAConnectionClosedByTheServerIsRetriedOnceWhenTheDriverThrows(): void
+    /**
+     * @dataProvider provideLostConnections
+     */
+    public function testAConnectionClosedByTheServerIsRetriedOnceWhenTheDriverThrows(string $answer): void
     {
-        // What PDO does since PHP 8: PDO::ERRMODE_EXCEPTION is its default, so a lost connection
-        // arrives as an exception instead of a falsy result.
-        $db = new ScriptedDb(['throw-gone-away', 'ok']);
+        $db = new ScriptedDb([$answer, 'ok']);
 
         $this->assertTrue($db->query('SELECT 1'));
         $this->assertSame(1, $db->connectCalls);
         $this->assertSame(2, $db->queryCalls);
+    }
+
+    public static function provideLostConnections(): array
+    {
+        return [
+            'server has gone away' => ['throw-gone-away'],
+            'idle timeout, MySQL 8.0.24 and later' => ['throw-idle-timeout'],
+        ];
     }
 
     public function testAConnectionClosedByTheServerIsRetriedOnceWhenTheDriverReturnsFalse(): void
@@ -119,6 +128,9 @@ class ScriptedDb extends Db
             case 'throw-gone-away':
                 $this->fail(2006, 'MySQL server has gone away');
                 throw new PrestaShopException('SQLSTATE[HY000]: General error: 2006 MySQL server has gone away');
+            case 'throw-idle-timeout':
+                $this->fail(4031, 'The client was disconnected by the server because of inactivity.');
+                throw new PrestaShopException('SQLSTATE[HY000]: General error: 4031 The client was disconnected by the server because of inactivity.');
             case 'false-gone-away':
                 $this->fail(2006, 'MySQL server has gone away');
 

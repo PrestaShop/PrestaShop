@@ -20,8 +20,8 @@ abstract class DbCore
     /** @var int Constant used by insert() method */
     public const ON_DUPLICATE_KEY = 4;
 
-    /** @var int MySQL error number for a connection the server has closed */
-    public const SERVER_GONE_AWAY = 2006;
+    /** @var int[] MySQL error numbers for a connection the server closed before it received the statement */
+    private const LOST_CONNECTION_ERRORS = [2006, 4031];
 
     /** @var string Server (eg. localhost) */
     protected $server;
@@ -393,7 +393,7 @@ abstract class DbCore
     private function hasServerGoneAway()
     {
         try {
-            return self::SERVER_GONE_AWAY === (int) $this->getNumberError();
+            return in_array((int) $this->getNumberError(), self::LOST_CONNECTION_ERRORS, true);
         } catch (Throwable $exception) {
             // Reading the driver's error must not replace the failure being handled.
             return false;
