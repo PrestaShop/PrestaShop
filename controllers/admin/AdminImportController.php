@@ -3682,7 +3682,9 @@ class AdminImportControllerCore extends AdminController
 
     public function utf8EncodeArray($array)
     {
-        return is_array($array) ? array_map('utf8_encode', $array) : utf8_encode($array);
+        $toUtf8 = static fn ($value): string => mb_convert_encoding((string) $value, 'UTF-8', 'ISO-8859-1');
+
+        return is_array($array) ? array_map($toUtf8, $array) : $toUtf8($array);
     }
 
     protected function getNbrColumn($handle, $glue)
