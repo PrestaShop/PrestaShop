@@ -29,12 +29,47 @@ class KpiConfiguration extends Configuration
      */
     public function get($key, $default = null, ?ShopConstraint $shopConstraint = null): mixed
     {
-        ConfigurationKPI::setKpiDefinition();
-        try {
-            return parent::get($key, $default, $shopConstraint);
-        } finally {
-            ConfigurationKPI::unsetKpiDefinition();
-        }
+        return $this->onKpiTable(fn () => parent::get($key, $default, $shopConstraint));
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function set($key, $value, ?ShopConstraint $shopConstraint = null, array $options = [])
+    {
+        return $this->onKpiTable(fn () => parent::set($key, $value, $shopConstraint, $options));
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function has($key, ?ShopConstraint $shopConstraint = null): bool
+    {
+        return $this->onKpiTable(fn () => parent::has($key, $shopConstraint));
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function remove($key)
+    {
+        return $this->onKpiTable(fn () => parent::remove($key));
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function deleteFromContext(string $key, ShopConstraint $shopConstraint): void
+    {
+        $this->onKpiTable(fn () => parent::deleteFromContext($key, $shopConstraint));
+    }
+
+    /**
+     * {@inheritdoc}
+     */
+    public function setTemporary(string $key, $value): void
+    {
+        $this->onKpiTable(fn () => parent::setTemporary($key, $value));
     }
 
     /**
@@ -53,6 +88,23 @@ class KpiConfiguration extends Configuration
             ConfigurationKPI::unsetKpiDefinition();
 
             return $result;
+        }
+    }
+
+    /**
+     * Every public method of the parent has to go through here: a declared method never reaches __call().
+     *
+     * @return mixed
+     */
+    private function onKpiTable(callable $call)
+    {
+        ConfigurationKPI::setKpiDefinition();
+
+        try {
+            return $call();
+        } finally {
+            // The definition is static and shared by every Configuration call of the request
+            ConfigurationKPI::unsetKpiDefinition();
         }
     }
 }
