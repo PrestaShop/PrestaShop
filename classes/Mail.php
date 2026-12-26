@@ -984,8 +984,9 @@ class MailCore extends ObjectModel
             return $to;
         }
 
+        // idn_to_ascii() returns false for some valid domains, e.g. ab--cd.com
         if (defined('INTL_IDNA_VARIANT_UTS46')) {
-            return $address[0] . '@' . idn_to_ascii($address[1], 0, INTL_IDNA_VARIANT_UTS46);
+            return $address[0] . '@' . (idn_to_ascii($address[1], 0, INTL_IDNA_VARIANT_UTS46) ?: $address[1]);
         }
 
         /*
@@ -993,10 +994,10 @@ class MailCore extends ObjectModel
          * See https://wiki.php.net/rfc/deprecate-and-remove-intl_idna_variant_2003
          */
         if (defined('INTL_IDNA_VARIANT_2003')) {
-            return $address[0] . '@' . idn_to_ascii($address[1], 0, INTL_IDNA_VARIANT_2003);
+            return $address[0] . '@' . (idn_to_ascii($address[1], 0, INTL_IDNA_VARIANT_2003) ?: $address[1]);
         }
 
-        return $address[0] . '@' . idn_to_ascii($address[1]);
+        return $address[0] . '@' . (idn_to_ascii($address[1]) ?: $address[1]);
     }
 
     /**

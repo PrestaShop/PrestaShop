@@ -24,14 +24,15 @@ class InternationalizedDomainNameConverter
             return $email;
         }
 
+        // idn_to_utf8() returns false for some valid domains, e.g. ab--cd.com
         if (defined('INTL_IDNA_VARIANT_UTS46')) {
-            return $parts[0] . '@' . idn_to_utf8($parts[1], 0, INTL_IDNA_VARIANT_UTS46);
+            return $parts[0] . '@' . (idn_to_utf8($parts[1], 0, INTL_IDNA_VARIANT_UTS46) ?: $parts[1]);
         }
 
         if (defined('INTL_IDNA_VARIANT_2003')) {
-            return $parts[0] . '@' . idn_to_utf8($parts[1], 0, INTL_IDNA_VARIANT_2003);
+            return $parts[0] . '@' . (idn_to_utf8($parts[1], 0, INTL_IDNA_VARIANT_2003) ?: $parts[1]);
         }
 
-        return $parts[0] . '@' . idn_to_utf8($parts[1]);
+        return $parts[0] . '@' . (idn_to_utf8($parts[1]) ?: $parts[1]);
     }
 }

@@ -1,0 +1,31 @@
+<?php
+/**
+ * For the full copyright and license information, please view the
+ * docs/licenses/LICENSE.txt file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
+namespace Tests\Unit\Core\Util;
+
+use PHPUnit\Framework\TestCase;
+use PrestaShop\PrestaShop\Core\Util\InternationalizedDomainNameConverter;
+
+class InternationalizedDomainNameConverterTest extends TestCase
+{
+    /**
+     * @dataProvider provideEmails
+     */
+    public function testEmailToUtf8(string $email, string $expected): void
+    {
+        $this->assertSame($expected, (new InternationalizedDomainNameConverter())->emailToUtf8($email));
+    }
+
+    public static function provideEmails(): iterable
+    {
+        yield 'punycode domain' => ['john@xn--e1aybc.xn--p1ai', 'john@тест.рф'];
+        yield 'ascii domain' => ['john@example.com', 'john@example.com'];
+        yield 'domain that cannot be converted' => ['john@ab--cd.com', 'john@ab--cd.com'];
+        yield 'subdomain that cannot be converted' => ['john@r3---sn.example.com', 'john@r3---sn.example.com'];
+    }
+}
