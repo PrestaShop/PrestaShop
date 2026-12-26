@@ -40,12 +40,26 @@ if [ "${DISABLE_MAKE}" != "1" ]; then
 
   echo "\n* Install node $NODE_VERSION...";
   export NVM_DIR=/usr/local/nvm
-  mkdir -p $NVM_DIR \
-      && curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash \
+  mkdir -p $NVM_DIR
+  install_node() {
+    curl -fsSL https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash \
+      && [ -s $NVM_DIR/nvm.sh ] \
       && . $NVM_DIR/nvm.sh \
       && nvm install $NODE_VERSION \
       && nvm alias default $NODE_VERSION \
       && nvm use default
+  }
+  # GitHub answers some of these downloads with an HTTP error
+  attempt=1
+  until install_node; do
+    if [ $attempt -ge 5 ]; then
+      echo Node installation failed
+      exit 1
+    fi
+    echo "\n* Node installation failed, trying again ...";
+    sleep $((attempt * 5))
+    attempt=$((attempt + 1))
+  done
 
   export NODE_PATH=$NVM_DIR/versions/node/v$NODE_VERSION/bin
   export PATH=$PATH:$NODE_PATH
