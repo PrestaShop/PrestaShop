@@ -6604,7 +6604,8 @@
                 "issues": "https://github.com/PrestaShop/ps_onepagecheckout/issues",
                 "source": "https://github.com/PrestaShop/ps_onepagecheckout/tree/v0.6.7"
             },
-            "time": "2026-09-09T14:08:18+00:00"
+            "time": "2026-09-09T14:08:18+00:00",
+            "published-time": "2026-09-11T09:05:18+00:00"
         },
         {
             "name": "prestashop/ps_searchbar",
