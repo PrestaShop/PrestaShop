@@ -14,10 +14,15 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  */
 class OrderReturnOptionsConfiguration extends AbstractMultistoreConfiguration
 {
+    public const MERCHANT_RETURN_COUNTRIES = 'PS_MERCHANT_RETURN_COUNTRIES';
+    public const MERCHANT_RETURN_POLICY_URL = 'PS_MERCHANT_RETURN_POLICY_URL';
+
     private const CONFIGURATION_FIELDS = [
         'enable_order_return',
         'order_return_period_in_days',
         'order_return_prefix',
+        'merchant_return_policy_url',
+        'merchant_return_countries',
     ];
 
     /**
@@ -26,11 +31,14 @@ class OrderReturnOptionsConfiguration extends AbstractMultistoreConfiguration
     public function getConfiguration()
     {
         $shopConstraint = $this->getShopConstraint();
+        $countries = json_decode((string) $this->configuration->get(self::MERCHANT_RETURN_COUNTRIES, '', $shopConstraint), true);
 
         return [
             'enable_order_return' => (bool) $this->configuration->get('PS_ORDER_RETURN', null, $shopConstraint),
             'order_return_period_in_days' => (int) $this->configuration->get('PS_ORDER_RETURN_NB_DAYS', null, $shopConstraint),
             'order_return_prefix' => $this->configuration->get('PS_RETURN_PREFIX', null, $shopConstraint),
+            'merchant_return_policy_url' => (array) $this->configuration->get(self::MERCHANT_RETURN_POLICY_URL, [], $shopConstraint),
+            'merchant_return_countries' => is_array($countries) && array_is_list($countries) ? $countries : [],
         ];
     }
 
@@ -68,6 +76,23 @@ class OrderReturnOptionsConfiguration extends AbstractMultistoreConfiguration
             $shopConstraint
         );
 
+        $this->updateConfigurationValue(
+            self::MERCHANT_RETURN_POLICY_URL,
+            'merchant_return_policy_url',
+            $configuration,
+            $shopConstraint
+        );
+        // Configuration arrays are translated values; countries must be stored as one JSON value.
+        if (array_key_exists('merchant_return_countries', $configuration)) {
+            $configuration['merchant_return_countries'] = json_encode($configuration['merchant_return_countries']);
+        }
+        $this->updateConfigurationValue(
+            self::MERCHANT_RETURN_COUNTRIES,
+            'merchant_return_countries',
+            $configuration,
+            $shopConstraint
+        );
+
         return [];
     }
 
@@ -80,6 +105,8 @@ class OrderReturnOptionsConfiguration extends AbstractMultistoreConfiguration
             ->setDefined(self::CONFIGURATION_FIELDS)
             ->setAllowedTypes('enable_order_return', 'bool')
             ->setAllowedTypes('order_return_period_in_days', 'int')
-            ->setAllowedTypes('order_return_prefix', 'array');
+            ->setAllowedTypes('order_return_prefix', 'array')
+            ->setAllowedTypes('merchant_return_policy_url', 'array')
+            ->setAllowedTypes('merchant_return_countries', 'array');
     }
 }

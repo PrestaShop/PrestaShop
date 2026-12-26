@@ -23,6 +23,8 @@ class OrderReturnOptionsConfigurationTest extends AbstractConfigurationTestCase
         OrderReturnOptionsType::FIELD_ENABLE_ORDER_RETURN => true,
         OrderReturnOptionsType::FIELD_ORDER_RETURN_PERIOD_IN_DAYS => 123,
         OrderReturnOptionsType::FIELD_ORDER_RETURN_PREFIX => ['#RE'],
+        OrderReturnOptionsType::FIELD_MERCHANT_RETURN_POLICY_URL => [1 => 'https://example.invalid/returns'],
+        OrderReturnOptionsType::FIELD_MERCHANT_RETURN_COUNTRIES => ['CA', 'US'],
     ];
 
     /**
@@ -46,6 +48,8 @@ class OrderReturnOptionsConfigurationTest extends AbstractConfigurationTestCase
             ->method('get')
             ->willReturnMap(
                 [
+                    ['PS_MERCHANT_RETURN_POLICY_URL', [], $shopConstraint, self::VALID_CONFIGURATION[OrderReturnOptionsType::FIELD_MERCHANT_RETURN_POLICY_URL]],
+                    ['PS_MERCHANT_RETURN_COUNTRIES', '', $shopConstraint, '["CA","US"]'],
                     [
                         'PS_ORDER_RETURN',
                         null,
@@ -134,9 +138,15 @@ class OrderReturnOptionsConfigurationTest extends AbstractConfigurationTestCase
             $this->mockMultistoreFeature
         );
 
+        $written = [];
+        $this->mockConfiguration->method('set')->willReturnCallback(function ($key, $value) use (&$written) {
+            $written[$key] = $value;
+        });
         $res = $orderReturnOptionsConfiguration->updateConfiguration(self::VALID_CONFIGURATION);
 
         $this->assertSame([], $res);
+        $this->assertSame('["CA","US"]', $written['PS_MERCHANT_RETURN_COUNTRIES']);
+        $this->assertSame([1 => 'https://example.invalid/returns'], $written['PS_MERCHANT_RETURN_POLICY_URL']);
     }
 
     /**
