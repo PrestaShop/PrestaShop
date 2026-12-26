@@ -732,6 +732,10 @@ $(function()
     }
   });
 
+  $(document).on('click', '[data-ps-history-back]', function () {
+    window.history.back();
+  });
+
   // if count errors
   $('#hideError').on('click', function(e)
   {
