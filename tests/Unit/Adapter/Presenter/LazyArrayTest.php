@@ -20,7 +20,7 @@ class LazyArrayTest extends TestCase
         $test->getPropertyOne();
 
         $this->assertTrue($test->wasPropertyOneCalled());
-        $this->assertEquals(1, $test->count());
+        $this->assertCount(1, $test);
     }
 
     public function testAppendArray()
@@ -28,7 +28,7 @@ class LazyArrayTest extends TestCase
         $test = new LazyArrayImplementation();
         $test->appendArray(['a' => 1]);
 
-        $this->assertEquals(2, $test->count());
+        $this->assertCount(2, $test);
         $this->assertEquals(1, $test['a']);
     }
 
@@ -55,7 +55,7 @@ class LazyArrayTest extends TestCase
 
         $this->assertTrue(isset($test['extra_properties']));
         $this->assertInstanceOf(ExtraPropertiesBag::class, $test['extra_properties']);
-        $this->assertEquals(2, $test->count());
+        $this->assertCount(2, $test);
     }
 
     public function testBasicAppendClosureArray()
@@ -69,7 +69,7 @@ class LazyArrayTest extends TestCase
             return $counter;
         });
 
-        $this->assertEquals(2, $test->count());
+        $this->assertCount(2, $test);
 
         $this->assertEquals(1, $test['a']);
         // as result is stored in cache, next call does not increment the counter
@@ -87,7 +87,7 @@ class LazyArrayTest extends TestCase
             return $dummyLog->getPingCounter();
         });
 
-        $this->assertEquals(2, $test->count());
+        $this->assertCount(2, $test);
         $this->assertEquals(1, $test['b']);
         // as result is stored in cache, next call does not perform a ping
         $this->assertEquals(1, $test['b']);

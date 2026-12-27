@@ -29,9 +29,9 @@ class UpdateAttachmentFeatureContext extends AbstractProductFeatureContext
     {
         $attachments = $this->getProductForEditing($productReference)->getAssociatedAttachments();
 
-        Assert::assertEquals(
+        Assert::assertCount(
             count($attachments),
-            count($attachmentsInfo),
+            $attachmentsInfo,
             'Unexpected associated product attachments count'
         );
 

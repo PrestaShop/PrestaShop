@@ -290,7 +290,7 @@ class MultiShopProductControllerTest extends GridControllerTestCase
     {
         $this->updateShopConstraintTokenAttribute($shopContext);
         $products = $this->getFilteredEntitiesFromGrid($listFilters);
-        $this->assertEquals(1, $products->count(), 'Provided filters must match one product only');
+        $this->assertCount(1, $products, 'Provided filters must match one product only');
         /** @var TestEntityDTO $filteredProduct */
         $filteredProduct = $products->get(0);
 

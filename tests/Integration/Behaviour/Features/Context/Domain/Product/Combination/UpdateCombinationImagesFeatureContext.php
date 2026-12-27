@@ -54,7 +54,7 @@ class UpdateCombinationImagesFeatureContext extends AbstractCombinationFeatureCo
     public function assertCombinationImages(string $combinationReference, array $imageReferences): void
     {
         $images = $this->getCombinationForEditing($combinationReference, $this->getDefaultShopId())->getImageIds();
-        Assert::assertEquals(count($images), count($imageReferences));
+        Assert::assertCount(count($images), $imageReferences);
         foreach ($imageReferences as $imageReference) {
             $imageId = $this->getSharedStorage()->get($imageReference);
             if (!in_array($imageId, $images)) {

@@ -625,9 +625,9 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
         $images = $this->getProductImages($productReference, $shopConstraint);
 
         $dataRows = $this->localizeByColumns($tableNode);
-        Assert::assertEquals(
+        Assert::assertCount(
             count($dataRows),
-            count($images),
+            $images,
             sprintf('Expected and actual images count does not match. ShopConstraint: %s', var_export($shopConstraint, true))
         );
 

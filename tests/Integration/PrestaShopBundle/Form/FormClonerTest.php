@@ -251,7 +251,7 @@ class FormClonerTest extends AbstractFormTester
         $this->compareFormConfigs($originalForm->getConfig(), $clonedForm->getConfig(), $newOptions);
 
         // Compare children
-        $this->assertSame($originalForm->count(), $clonedForm->count());
+        $this->assertCount($originalForm->count(), $clonedForm);
         foreach ($originalForm->all() as $childName => $originalChild) {
             $this->assertTrue($clonedForm->has($childName));
             $clonedChild = $clonedForm->get($childName);
@@ -290,7 +290,7 @@ class FormClonerTest extends AbstractFormTester
      */
     private function compareFormOptions(array $originalOptions, array $clonedOptions, array $newOptions = []): void
     {
-        $this->assertSame(count($originalOptions), count($clonedOptions));
+        $this->assertCount(count($originalOptions), $clonedOptions);
         foreach ($originalOptions as $optionName => $originalOption) {
             $this->assertArrayHasKey($optionName, $clonedOptions);
             $clonedOption = $clonedOptions[$optionName];
@@ -322,7 +322,7 @@ class FormClonerTest extends AbstractFormTester
     {
         foreach ($originalDispatcher->getListeners() as $eventName => $originalListeners) {
             $clonedListeners = $clonedDispatcher->getListeners($eventName);
-            $this->assertSame(count($originalListeners), count($clonedListeners));
+            $this->assertCount(count($originalListeners), $clonedListeners);
             foreach ($originalListeners as $index => $originalListener) {
                 $this->assertArrayHasKey($index, $clonedListeners);
                 $clonedListener = $clonedListeners[$index];
@@ -332,7 +332,7 @@ class FormClonerTest extends AbstractFormTester
                 } elseif (is_array($originalListener) && 2 === count($originalListener) && is_object($originalListener[0])) {
                     // Probably a callback array
                     $this->assertIsArray($clonedListener);
-                    $this->assertSame(2, count($clonedListener));
+                    $this->assertCount(2, $clonedListener);
                     $this->assertIsObject($clonedListener[0]);
                     $this->assertInstanceOf(get_class($originalListener[0]), $clonedListener[0]);
                     // This is the event name
@@ -350,7 +350,7 @@ class FormClonerTest extends AbstractFormTester
      */
     private function compareDataTransformers(array $originalTransformers, array $clonedTransformers): void
     {
-        $this->assertSame(count($originalTransformers), count($clonedTransformers));
+        $this->assertCount(count($originalTransformers), $clonedTransformers);
         foreach ($originalTransformers as $index => $originalTransformer) {
             $this->assertArrayHasKey($index, $clonedTransformers);
             $clonedTransformer = $clonedTransformers[$index];

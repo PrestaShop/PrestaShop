@@ -61,13 +61,13 @@ class ModuleCollectionTest extends TestCase
     public function testCount(): void
     {
         $moduleCollection = new ModuleCollection();
-        $this->assertSame(0, count($moduleCollection));
+        $this->assertCount(0, $moduleCollection);
 
         $moduleCollection = ModuleCollection::createFrom([
             $this->createMock(Module::class),
             $this->createMock(Module::class),
         ]);
-        $this->assertSame(2, count($moduleCollection));
+        $this->assertCount(2, $moduleCollection);
     }
 
     public function testArrayAccess(): void
@@ -83,7 +83,7 @@ class ModuleCollectionTest extends TestCase
 
         $this->moduleCollection[] = $this->createMock(Module::class);
         $this->moduleCollection[] = $this->createMock(Module::class);
-        $this->assertSame(3, count($this->moduleCollection));
+        $this->assertCount(3, $this->moduleCollection);
         $this->assertTrue(isset($this->moduleCollection[3]));
 
         $this->expectException(PrestaShopException::class);
@@ -110,6 +110,6 @@ class ModuleCollectionTest extends TestCase
             }
         };
         $halfCollection = $this->moduleCollection->filter($halfCallback);
-        $this->assertSame(1, count($halfCollection));
+        $this->assertCount(1, $halfCollection);
     }
 }

@@ -644,9 +644,9 @@ class CategoryFeatureContext extends AbstractDomainFeatureContext
      */
     private function assertCategoriesInTree(array $actualCategories, array $expectedCategories): void
     {
-        Assert::assertEquals(
+        Assert::assertCount(
             count($actualCategories),
-            count($expectedCategories),
+            $expectedCategories,
             'Unexpected categories count'
         );
 
@@ -658,9 +658,9 @@ class CategoryFeatureContext extends AbstractDomainFeatureContext
             }, PrimitiveUtils::castStringArrayIntoArray($expectedCategory['direct child categories']));
 
             $actualCategoryChildren = $category->getChildren();
-            Assert::assertEquals(
+            Assert::assertCount(
                 count($actualCategoryChildren),
-                count($expectedChildrenCategoryIds),
+                $expectedChildrenCategoryIds,
                 'Unexpected children categories count'
             );
 

@@ -61,7 +61,7 @@ class GenerateMailTemplatesCommandTest extends KernelTestCase
         $finder->files()->in($outputFolder);
         // Core files + modules files, each one in html and txt type
         $totalLayoutsNb = ($themeInfos['coreLayoutsNb'] + $themeInfos['modulesLayoutsNb']) * 2;
-        $this->assertEquals($totalLayoutsNb, $finder->count());
+        $this->assertCount($totalLayoutsNb, $finder);
 
         $expectedFiles = [];
         foreach ($themeInfos['coreLayouts'] as $coreLayout) {
@@ -102,7 +102,7 @@ class GenerateMailTemplatesCommandTest extends KernelTestCase
         $finder->files()->in($outputFolder);
         // Core files + modules files, each one in html and txt type
         $totalLayoutsNb = ($themeInfos['coreLayoutsNb'] + $themeInfos['modulesLayoutsNb']) * 2;
-        $this->assertEquals($totalLayoutsNb, $finder->count());
+        $this->assertCount($totalLayoutsNb, $finder);
 
         $expectedFiles = [];
         foreach ($themeInfos['coreLayouts'] as $coreLayout) {

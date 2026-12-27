@@ -89,7 +89,7 @@ class CombinationControllerTest extends FormGridControllerTestCase
         $generatedCombinations = json_decode($this->client->getResponse()->getContent(), true);
         $this->assertNotFalse($generatedCombinations);
         $this->assertNotEmpty($generatedCombinations['combination_ids']);
-        $this->assertEquals(count($sizeAttributes), count($generatedCombinations['combination_ids']));
+        $this->assertCount(count($sizeAttributes), $generatedCombinations['combination_ids']);
 
         $generatedCombinations['product_id'] = $productId;
 

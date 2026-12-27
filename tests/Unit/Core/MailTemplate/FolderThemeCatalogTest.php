@@ -78,7 +78,7 @@ class FolderThemeCatalogTest extends TestCase
 
         $catalog = new FolderThemeCatalog($this->tempDir, new FolderThemeScanner(), $dispatcherMock);
         $listedThemes = $catalog->listThemes();
-        $this->assertEquals($this->expectedThemes->count(), $listedThemes->count());
+        $this->assertCount($this->expectedThemes->count(), $listedThemes);
         /** @var ThemeInterface $theme */
         $theme = $listedThemes[0];
         $this->assertEquals('classic', $theme->getName());

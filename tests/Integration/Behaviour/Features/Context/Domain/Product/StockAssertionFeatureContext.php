@@ -255,7 +255,7 @@ class StockAssertionFeatureContext extends AbstractProductFeatureContext
     {
         $movementsData = $table->getColumnsHash();
 
-        Assert::assertEquals(count($movementsData), count($stockMovements), sprintf(
+        Assert::assertCount(count($movementsData), $stockMovements, sprintf(
             'Unexpected number of movements for shop %d expected %d but got %d instead',
             $shopId,
             count($movementsData),

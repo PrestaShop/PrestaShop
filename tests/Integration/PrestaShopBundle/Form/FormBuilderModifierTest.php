@@ -40,7 +40,7 @@ class FormBuilderModifierTest extends AbstractFormTester
         );
 
         $builderChildren = $formBuilder->all();
-        $this->assertEquals(count($expectedChildren), count($builderChildren));
+        $this->assertCount(count($expectedChildren), $builderChildren);
 
         $builderIndex = 0;
         foreach (array_keys($builderChildren) as $childName) {
@@ -69,7 +69,7 @@ class FormBuilderModifierTest extends AbstractFormTester
         );
 
         $builderChildren = $formBuilder->all();
-        $this->assertEquals(count($expectedChildren), count($builderChildren));
+        $this->assertCount(count($expectedChildren), $builderChildren);
 
         $builderIndex = 0;
         foreach (array_keys($builderChildren) as $childName) {
@@ -119,7 +119,7 @@ class FormBuilderModifierTest extends AbstractFormTester
         );
 
         $builderChildren = $formBuilder->all();
-        $this->assertEquals(count($expectedChildren), count($builderChildren));
+        $this->assertCount(count($expectedChildren), $builderChildren);
 
         $builderIndex = 0;
         foreach (array_keys($builderChildren) as $childName) {
@@ -148,7 +148,7 @@ class FormBuilderModifierTest extends AbstractFormTester
         );
 
         $builderChildren = $formBuilder->all();
-        $this->assertEquals(count($expectedChildren), count($builderChildren));
+        $this->assertCount(count($expectedChildren), $builderChildren);
 
         $builderIndex = 0;
         foreach (array_keys($builderChildren) as $childName) {

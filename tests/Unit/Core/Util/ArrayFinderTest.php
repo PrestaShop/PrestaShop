@@ -167,7 +167,7 @@ class ArrayFinderTest extends TestCase
 
     public function testCount(): void
     {
-        $this->assertEquals(4, count($this->arrayFinder));
+        $this->assertCount(4, $this->arrayFinder);
     }
 
     public function testArrayAccessReference(): void

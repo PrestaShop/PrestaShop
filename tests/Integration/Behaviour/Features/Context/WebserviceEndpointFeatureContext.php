@@ -196,9 +196,9 @@ class WebserviceEndpointFeatureContext extends AbstractPrestaShopFeatureContext
         $output = $this->whenRequest($webserviceKey, 'GET', $endpoint . '/' . $id);
 
         foreach ($rows->getHash() as $hash) {
-            Assert::assertEquals(
+            Assert::assertCount(
                 1,
-                $output->filter('prestashop ' . $hash['key'])->count(),
+                $output->filter('prestashop ' . $hash['key']),
                 sprintf(
                     'The key %s has not been found',
                     $hash['key']
