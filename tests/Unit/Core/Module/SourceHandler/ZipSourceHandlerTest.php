@@ -119,7 +119,7 @@ class ZipSourceHandlerTest extends TestCase
         ]));
 
         $this->assertFileExists($this->resourceResetter::TEST_MODULES_DIR . 'archive_module/archive_module.php');
-        $this->assertFalse(file_exists($this->resourceResetter::TEST_MODULES_DIR . 'archive_module_extra.txt'));
+        $this->assertFileDoesNotExist($this->resourceResetter::TEST_MODULES_DIR . 'archive_module_extra.txt');
     }
 
     public function testHandleRejectsAnArchiveWithAnEntryOutsideTheModule(): void
@@ -138,10 +138,10 @@ class ZipSourceHandlerTest extends TestCase
             $this->assertInstanceOf(ZipExtractionException::class, $exception->getPrevious());
         }
 
-        $this->assertFalse(is_dir($this->resourceResetter::TEST_MODULES_DIR . 'archive_module'));
+        $this->assertDirectoryDoesNotExist($this->resourceResetter::TEST_MODULES_DIR . 'archive_module');
         // The handler extracts into the cache sandbox: a ../ entry would land next to its extraction folder
-        $this->assertFalse(file_exists(_PS_CACHE_DIR_ . 'sandbox' . DIRECTORY_SEPARATOR . $outsideFile));
-        $this->assertFalse(file_exists($this->resourceResetter::TEST_MODULES_DIR . $outsideFile));
+        $this->assertFileDoesNotExist(_PS_CACHE_DIR_ . 'sandbox' . DIRECTORY_SEPARATOR . $outsideFile);
+        $this->assertFileDoesNotExist($this->resourceResetter::TEST_MODULES_DIR . $outsideFile);
     }
 
     public function testHandleLeavesNothingInTheSandbox(): void

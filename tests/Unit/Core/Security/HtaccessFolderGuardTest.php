@@ -60,9 +60,9 @@ class HtaccessFolderGuardTest extends TestCase
 
         $protector = new HtaccessFolderGuard($this->htaccessTemplatePath);
 
-        $this->assertFalse(file_exists($testHtaccessPath));
+        $this->assertFileDoesNotExist($testHtaccessPath);
         $protector->protectFolder($testFolder);
-        $this->assertTrue(file_exists($testHtaccessPath));
+        $this->assertFileExists($testHtaccessPath);
         $this->assertEquals($this->htaccessTemplate, file_get_contents($testHtaccessPath));
 
         unlink($testHtaccessPath);
@@ -84,9 +84,9 @@ class HtaccessFolderGuardTest extends TestCase
 
         $protector = new HtaccessFolderGuard($this->htaccessTemplatePath);
 
-        $this->assertTrue(file_exists($testHtaccessPath));
+        $this->assertFileExists($testHtaccessPath);
         $protector->protectFolder($testFolder);
-        $this->assertTrue(file_exists($testHtaccessPath));
+        $this->assertFileExists($testHtaccessPath);
         $this->assertEquals($existingContent, file_get_contents($testHtaccessPath));
 
         unlink($testHtaccessPath);

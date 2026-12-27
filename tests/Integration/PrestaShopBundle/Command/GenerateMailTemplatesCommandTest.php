@@ -124,7 +124,7 @@ class GenerateMailTemplatesCommandTest extends KernelTestCase
     private function assertFilesExist(array $files)
     {
         foreach ($files as $file) {
-            $this->assertTrue(file_exists($file), sprintf('%s file not found', $file));
+            $this->assertFileExists($file, sprintf('%s file not found', $file));
         }
     }
 

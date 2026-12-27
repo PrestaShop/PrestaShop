@@ -48,7 +48,7 @@ class ThemeMailTemplatesFeatureContext extends AbstractDomainFeatureContext
     public function mailsFolderWithSubFolderExists(string $subFolder)
     {
         $mailsSubFolder = _PS_MAIL_DIR_ . $subFolder;
-        Assert::assertTrue(is_dir($mailsSubFolder));
+        Assert::assertDirectoryExists($mailsSubFolder);
     }
 
     /**

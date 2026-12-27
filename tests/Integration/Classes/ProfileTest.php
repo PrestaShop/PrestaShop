@@ -30,10 +30,10 @@ class ProfileTest extends TestCase
             )
             */
 
-            $this->assertTrue(is_array($tab));
+            $this->assertIsArray($tab);
 
             $this->assertArrayHasKey('id_tab', $tab);
-            $this->assertFalse(empty($tab['class_name']));
+            $this->assertNotEmpty($tab['class_name']);
             $this->assertSame($idProfile, $tab['id_profile']);
 
             // For each access type, we expect "granted" or "refused" boolean values
@@ -44,7 +44,7 @@ class ProfileTest extends TestCase
                 'delete',
             ] as $type) {
                 $this->assertArrayHasKey($type, $tab);
-                $this->assertTrue(in_array($tab[$type], ['0', '1']));
+                $this->assertContainsEquals($tab[$type], ['0', '1']);
             }
         }
     }

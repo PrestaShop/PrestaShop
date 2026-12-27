@@ -417,7 +417,7 @@ class CategoryFeatureContext extends AbstractDomainFeatureContext
      */
     public function assertFileDoesNotExist(string $imageReference): void
     {
-        Assert::assertFalse(file_exists($this->getSharedStorage()->get($imageReference)));
+        Assert::assertFileDoesNotExist($this->getSharedStorage()->get($imageReference));
     }
 
     /**

@@ -53,7 +53,7 @@ class ProductShopFeatureContext extends AbstractProductFeatureContext
             try {
                 $product = $this->getProductForEditing($productReference, $shopId);
                 foreach ($shopIds as $checkedShopId) {
-                    Assert::assertTrue(in_array($checkedShopId, $product->getShopIds()));
+                    Assert::assertContainsEquals($checkedShopId, $product->getShopIds());
                 }
             } catch (ProductShopAssociationNotFoundException $e) {
                 $caughtException = $e;

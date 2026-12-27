@@ -106,7 +106,7 @@ class FeatureFlagCommandTest extends KernelTestCase
         // DB layer selected
         $this->assertTrue(strpos($type, '[db]') !== false);
         $state = $matches[2];
-        $this->assertTrue(in_array($state, ['Enabled', 'Disabled']));
+        $this->assertContainsEquals($state, ['Enabled', 'Disabled']);
 
         return $state === 'Enabled';
     }

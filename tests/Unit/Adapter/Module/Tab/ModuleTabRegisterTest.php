@@ -221,10 +221,7 @@ class ModuleTabRegisterTest extends TestCase
         // We test there is no unexpected tab to register
         // Be aware, it also include which can throw an exception later when being validated
         foreach ($tabs as $tab) {
-            $this->assertTrue(
-                in_array($tab['class_name'], $this->expectedTabsToAdd[$moduleName]),
-                'Module ' . $moduleName . ' should not register ' . $tab['class_name']
-            );
+            $this->assertContainsEquals($tab['class_name'], $this->expectedTabsToAdd[$moduleName], 'Module ' . $moduleName . ' should not register ' . $tab['class_name']);
         }
 
         // In the opposite, we check no tab is missing

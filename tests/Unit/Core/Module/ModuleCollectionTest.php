@@ -75,8 +75,8 @@ class ModuleCollectionTest extends TestCase
         $this->assertTrue(isset($this->moduleCollection[0]));
         $this->assertFalse(isset($this->moduleCollection[2]));
 
-        $this->assertFalse(empty($this->moduleCollection[0]));
-        $this->assertTrue(empty($this->moduleCollection[2]));
+        $this->assertNotEmpty($this->moduleCollection[0]);
+        $this->assertEmpty($this->moduleCollection[2]);
 
         unset($this->moduleCollection[1]);
         $this->assertFalse(isset($this->moduleCollection[1]));
