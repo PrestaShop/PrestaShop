@@ -800,7 +800,7 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
             if (is_array($multiLangFieldsToUpdate)) {
                 $shopIdsByLang = [];
                 if ($this->isLangMultishop() && $id_shop_list) {
-                    $id_shop_list = array_unique(array_map('intval', $id_shop_list));
+                    $id_shop_list = array_unique(array_map(intval(...), $id_shop_list));
                     $langRows = Db::getInstance()->executeS(
                         'SELECT id_lang, id_shop FROM ' . pSQL(_DB_PREFIX_ . $this->def['table']) . '_lang
                         WHERE ' . pSQL($this->def['primary']) . ' = ' . (int) $this->id
@@ -882,7 +882,7 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
         } else {
             $shopIdsList = Shop::getContextListShopID();
         }
-        $shopIdsList = array_map('intval', $shopIdsList);
+        $shopIdsList = array_map(intval(...), $shopIdsList);
 
         if (Shop::isTableAssociated($this->def['table'])) {
             $result &= Db::getInstance()->delete($this->def['table'] . '_shop', '`' . $this->def['primary'] . '`=' .
@@ -2403,7 +2403,7 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
      */
     protected function resolveExtraPropertiesShopConstraint(): ShopConstraint
     {
-        $shopIdsList = array_map('intval', $this->id_shop_list);
+        $shopIdsList = array_map(intval(...), $this->id_shop_list);
         if (!empty($shopIdsList)) {
             return ShopCollection::shops($shopIdsList);
         }

@@ -873,7 +873,7 @@ class FrontControllerCore extends Controller
                 return;
             }
 
-            $allowed_ips = array_map('trim', explode(',', Configuration::get('PS_MAINTENANCE_IP')));
+            $allowed_ips = array_map(trim(...), explode(',', Configuration::get('PS_MAINTENANCE_IP')));
             if (!IpUtils::checkIp(Tools::getRemoteAddr(), $allowed_ips)) {
                 header('HTTP/1.1 503 Service Unavailable');
                 header('Retry-After: 3600');
@@ -1131,7 +1131,7 @@ class FrontControllerCore extends Controller
             $ips = array_merge($ips, explode("\n", $ip));
         }
 
-        $ips = array_map('trim', $ips);
+        $ips = array_map(trim(...), $ips);
         foreach ($ips as $ip) {
             if (!empty($ip) && preg_match('/^' . $ip . '.*/', $user_ip)) {
                 $allowed = true;
@@ -2449,7 +2449,7 @@ class FrontControllerCore extends Controller
                 continue;
             }
 
-            $params[Tools::safeOutput($key)] = is_array($value) ? array_walk_recursive($value, 'Tools::safeOutput') : Tools::safeOutput($value);
+            $params[Tools::safeOutput($key)] = is_array($value) ? array_walk_recursive($value, Tools::safeOutput(...)) : Tools::safeOutput($value);
         }
 
         // Build back the query

@@ -971,6 +971,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
 
         $results = $qb->executeQuery()->fetchAllAssociative();
 
-        return array_map('intval', array_column($results, 'id_attribute'));
+        return array_map(intval(...), array_column($results, 'id_attribute'));
     }
 }

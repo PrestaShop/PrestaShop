@@ -586,7 +586,7 @@ class TaxRulesGroupController extends PrestaShopAdminController
     {
         $taxRulesGroupIds = $request->request->all('tax_rules_group_bulk');
 
-        return array_map('intval', $taxRulesGroupIds);
+        return array_map(intval(...), $taxRulesGroupIds);
     }
 
     /**
@@ -598,7 +598,7 @@ class TaxRulesGroupController extends PrestaShopAdminController
     {
         $taxRuleIds = $request->request->all('tax_rules_bulk');
 
-        return array_map('intval', $taxRuleIds);
+        return array_map(intval(...), $taxRuleIds);
     }
 
     /**

@@ -56,7 +56,7 @@ class LegacySessionAlertTest extends TestCase
         $twig = new Environment(new FilesystemLoader(__DIR__ . '/../../../../src/PrestaShopBundle/Resources/views'));
         $twig->addFilter(new TwigFilter(
             'trans',
-            static fn (string $message, array $parameters = [], ?string $domain = null): string => strtr($message, array_map('strval', $parameters))
+            static fn (string $message, array $parameters = [], ?string $domain = null): string => strtr($message, array_map(strval(...), $parameters))
         ));
         $twig->addFilter(new TwigFilter(
             'raw_purified',

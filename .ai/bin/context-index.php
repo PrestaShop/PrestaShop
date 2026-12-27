@@ -296,7 +296,7 @@ function contextRules(array $docs): array
     $rules = [];
     $warnings = [];
     foreach (contextGlobs($docs) as $context => $globs) {
-        $usable = array_values(array_filter($globs, 'isUsableGlob'));
+        $usable = array_values(array_filter($globs, isUsableGlob(...)));
         foreach (array_diff($globs, $usable) as $glob) {
             $warnings[] = sprintf('%s: glob "%s" left out, a rule cannot use it', $context, $glob);
         }
@@ -337,7 +337,7 @@ function contextRules(array $docs): array
  */
 function codeRabbitPatterns(array $docs): string
 {
-    $globs = array_map(fn (array $list): array => array_values(array_filter($list, 'isUsableGlob')), contextGlobs($docs));
+    $globs = array_map(fn (array $list): array => array_values(array_filter($list, isUsableGlob(...))), contextGlobs($docs));
     $entries = [];
     foreach ($globs as $context => $usable) {
         if (!$usable) {

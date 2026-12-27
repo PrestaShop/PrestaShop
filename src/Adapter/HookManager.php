@@ -94,6 +94,6 @@ class HookManager
     {
         $registrations = Hook::getHookModuleExecList($hookName);
 
-        return $registrations ? array_map('intval', array_column($registrations, 'id_module')) : [];
+        return $registrations ? array_map(intval(...), array_column($registrations, 'id_module')) : [];
     }
 }

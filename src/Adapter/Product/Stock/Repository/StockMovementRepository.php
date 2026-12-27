@@ -118,7 +118,7 @@ class StockMovementRepository
             ->andWhere('m.mutation_row_id IN (:stockMovementIds)')
             ->setParameter('mutationTable', 'stock_mvt')
             ->setParameter('mutatorType', 'api_client')
-            ->setParameter('stockMovementIds', array_map('intval', $stockMovementIds), Connection::PARAM_INT_ARRAY)
+            ->setParameter('stockMovementIds', array_map(intval(...), $stockMovementIds), Connection::PARAM_INT_ARRAY)
         ;
 
         $apiClientsByStockMovementId = [];

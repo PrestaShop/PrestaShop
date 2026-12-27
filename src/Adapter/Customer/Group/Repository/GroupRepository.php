@@ -192,7 +192,7 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
             ->executeQuery()
             ->fetchFirstColumn();
 
-        return array_values(array_unique(array_map('intval', $values)));
+        return array_values(array_unique(array_map(intval(...), $values)));
     }
 
     /**
@@ -200,7 +200,7 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
      */
     public function getAuthorizedModuleIds(int $groupId, int $shopId): array
     {
-        return array_map('intval', $this->connection->createQueryBuilder()
+        return array_map(intval(...), $this->connection->createQueryBuilder()
             ->select('mg.id_module')
             ->from($this->dbPrefix . 'module_group', 'mg')
             ->where('mg.id_group = :groupId')
@@ -336,7 +336,7 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
             return;
         }
 
-        $accessibleCategoryIds = array_map('intval', $this->connection->createQueryBuilder()
+        $accessibleCategoryIds = array_map(intval(...), $this->connection->createQueryBuilder()
             ->select('cg.id_category')
             ->from($this->dbPrefix . 'category_group', 'cg')
             ->where('cg.id_group = :groupId')

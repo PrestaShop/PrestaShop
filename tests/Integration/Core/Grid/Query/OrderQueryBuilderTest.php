@@ -147,7 +147,7 @@ class OrderQueryBuilderTest extends KernelTestCase
             ->executeQuery()
             ->fetchAllAssociative();
 
-        return array_map('intval', array_column($rows, 'id_order'));
+        return array_map(intval(...), array_column($rows, 'id_order'));
     }
 
     /**

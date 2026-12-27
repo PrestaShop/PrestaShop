@@ -97,7 +97,7 @@ class PrestaShopLoggerCore extends ObjectModel
     {
         $config_severity = (int) Configuration::get('PS_LOGS_BY_EMAIL');
         if (!empty($config_severity) && $config_severity <= (int) $log->severity) {
-            $to = array_map('trim', explode(',', Configuration::get('PS_LOGS_EMAIL_RECEIVERS')));
+            $to = array_map(trim(...), explode(',', Configuration::get('PS_LOGS_EMAIL_RECEIVERS')));
             $language = new Language((int) Configuration::get('PS_LANG_DEFAULT'));
             Mail::Send(
                 (int) Configuration::get('PS_LANG_DEFAULT'),

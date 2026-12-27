@@ -353,7 +353,7 @@ class AdminCartRulesControllerCore extends AdminController
             );
 
             $allCartRuleIds = array_map(
-                'intval',
+                intval(...),
                 array_column($allCartRuleIds, 'id_cart_rule')
             );
 

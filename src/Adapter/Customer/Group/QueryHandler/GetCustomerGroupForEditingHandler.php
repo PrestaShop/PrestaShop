@@ -37,7 +37,7 @@ class GetCustomerGroupForEditingHandler implements GetCustomerGroupForEditingHan
         $customerGroup = $this->customerGroupRepository->get($customerGroupId);
         $shopIds = $customerGroup->getAssociatedShops();
         $moduleShopId = $query->getShopId()?->getValue();
-        $authorizedModuleIds = null !== $moduleShopId && in_array($moduleShopId, array_map('intval', $shopIds), true)
+        $authorizedModuleIds = null !== $moduleShopId && in_array($moduleShopId, array_map(intval(...), $shopIds), true)
             ? $this->customerGroupRepository->getAuthorizedModuleIds($customerGroupId->getValue(), $moduleShopId)
             : null;
 

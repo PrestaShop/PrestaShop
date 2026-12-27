@@ -88,7 +88,7 @@ final class DoctrineQueryParser implements QueryParserInterface
      */
     private function parseArrayParameter(array $value)
     {
-        return "'" . implode("', '", array_map('addslashes', $value)) . "'";
+        return "'" . implode("', '", array_map(addslashes(...), $value)) . "'";
     }
 
     /**

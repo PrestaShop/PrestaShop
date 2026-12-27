@@ -138,7 +138,7 @@ class BusinessEntityGeneralInformationTypeTest extends TypeTestCase
             // otherwise leave this test green while the field lost its sanitisation.
             $this->assertSame(
                 [NotBlank::class, Length::class, TypedRegex::class, CleanHtml::class],
-                array_map('get_class', $constraints),
+                array_map(get_class(...), $constraints),
                 sprintf('"%s" must keep its four constraints, in the order the create path uses.', $field)
             );
         }
@@ -180,7 +180,7 @@ class BusinessEntityGeneralInformationTypeTest extends TypeTestCase
         $this->assertFalse($config->getOption('required'));
         $this->assertSame(
             [Length::class],
-            array_map('get_class', $config->getOption('constraints'))
+            array_map(get_class(...), $config->getOption('constraints'))
         );
     }
 

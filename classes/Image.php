@@ -358,7 +358,7 @@ class ImageCore extends ObjectModel
             '
 			UPDATE `' . _DB_PREFIX_ . 'image_shop` image_shop
 			SET image_shop.`cover` = NULL
-			WHERE image_shop.id_shop IN (' . implode(',', array_map('intval', Shop::getContextListShopID())) . ') AND image_shop.`id_product` = ' . (int) $idProduct
+			WHERE image_shop.id_shop IN (' . implode(',', array_map(intval(...), Shop::getContextListShopID())) . ') AND image_shop.`id_product` = ' . (int) $idProduct
         );
     }
 
@@ -407,7 +407,7 @@ class ImageCore extends ObjectModel
     public static function duplicateProductImages($idProductOld, $idProductNew, $combinationImages)
     {
         $imagesTypes = ImageType::getImagesTypes('products');
-        $productNewShops = array_map('intval', array_column(
+        $productNewShops = array_map(intval(...), array_column(
             Db::getInstance()->executeS(
                 'SELECT `id_shop`
                 FROM `' . _DB_PREFIX_ . 'product_shop`

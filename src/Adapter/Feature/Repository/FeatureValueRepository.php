@@ -466,6 +466,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
             ->fetchFirstColumn()
         ;
 
-        return array_map('intval', $featureValueIds);
+        return array_map(intval(...), $featureValueIds);
     }
 }

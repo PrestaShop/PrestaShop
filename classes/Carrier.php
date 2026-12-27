@@ -578,7 +578,7 @@ class CarrierCore extends ObjectModel
             $sql .= ' AND EXISTS ('
                 . 'SELECT 1 FROM ' . _DB_PREFIX_ . 'carrier_group '
                 . 'WHERE ' . _DB_PREFIX_ . 'carrier_group.id_carrier = c.id_carrier '
-                . 'AND id_group IN (' . implode(',', array_map('intval', $ids_group)) . ')'
+                . 'AND id_group IN (' . implode(',', array_map(intval(...), $ids_group)) . ')'
                 . ') ';
         }
 
@@ -1378,7 +1378,7 @@ class CarrierCore extends ObjectModel
 
         $where = 'id_carrier = ' . (int) $this->id;
         if ($shops) {
-            $where .= ' AND id_shop IN(' . implode(', ', array_map('intval', $shops)) . ')';
+            $where .= ' AND id_shop IN(' . implode(', ', array_map(intval(...), $shops)) . ')';
         }
 
         return Db::getInstance()->delete('carrier_tax_rules_group_shop', $where);
@@ -1720,8 +1720,8 @@ class CarrierCore extends ObjectModel
             $id_group_list = [$id_group_list];
         }
 
-        $id_group_list = array_map('intval', $id_group_list);
-        $exception = array_map('intval', $exception);
+        $id_group_list = array_map(intval(...), $id_group_list);
+        $exception = array_map(intval(...), $exception);
 
         Db::getInstance()->execute('
             DELETE FROM `' . _DB_PREFIX_ . 'carrier_group`

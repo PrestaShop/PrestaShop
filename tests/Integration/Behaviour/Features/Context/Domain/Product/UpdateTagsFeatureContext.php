@@ -85,7 +85,7 @@ class UpdateTagsFeatureContext extends AbstractProductFeatureContext
             }
 
             // convert filled tags to array
-            $expectedTags = array_map('trim', explode(',', $tagsString));
+            $expectedTags = array_map(trim(...), explode(',', $tagsString));
             $valueInLangExists = false;
             foreach ($actualLocalizedTagsList as $actualLocalizedTags) {
                 if ($actualLocalizedTags->getLanguageId() !== $langId) {

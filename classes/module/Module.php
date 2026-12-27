@@ -862,7 +862,7 @@ abstract class ModuleCore implements ModuleInterface
             Module::upgradeModuleVersion($module_name, $module_version);
         }
 
-        usort($list, 'ps_module_version_sort');
+        usort($list, ps_module_version_sort(...));
 
         static::$modules_cache[$module_name]['upgrade']['upgrade_file_left'] = $list;
         static::$modules_cache[$module_name]['upgrade']['available_upgrade'] = count($list);
@@ -1316,7 +1316,7 @@ abstract class ModuleCore implements ModuleInterface
     {
         $sql = 'DELETE FROM `' . _DB_PREFIX_ . 'hook_module_exceptions`
             WHERE `id_module` = ' . (int) $this->id . ' AND `id_hook` = ' . (int) $hook_id
-            . (($shop_list) ? ' AND `id_shop` IN(' . implode(', ', array_map('intval', $shop_list)) . ')' : '');
+            . (($shop_list) ? ' AND `id_shop` IN(' . implode(', ', array_map(intval(...), $shop_list)) . ')' : '');
 
         return Db::getInstance()->execute($sql);
     }
@@ -2097,7 +2097,7 @@ abstract class ModuleCore implements ModuleInterface
         $sql = 'SELECT `id_module`, `id_shop`
             FROM `' . _DB_PREFIX_ . 'hook_module`
             WHERE `id_hook` = ' . (int) $id_hook . '
-            ' . ((null !== $shop_list && $shop_list) ? ' AND `id_shop` IN(' . implode(', ', array_map('intval', $shop_list)) . ')' : '') . '
+            ' . ((null !== $shop_list && $shop_list) ? ' AND `id_shop` IN(' . implode(', ', array_map(intval(...), $shop_list)) . ')' : '') . '
             ORDER BY `position`';
         $results = Db::getInstance()->executeS($sql);
         $position = [];
@@ -2324,7 +2324,7 @@ abstract class ModuleCore implements ModuleInterface
         return (bool) Db::getInstance()->getValue(
             'SELECT `id_module`
             FROM `' . _DB_PREFIX_ . 'module_shop`
-            WHERE `id_module`=' . (int) $this->id . ' AND `id_shop` IN (' . implode(',', array_map('intval', Shop::getContextListShopID())) . ')
+            WHERE `id_module`=' . (int) $this->id . ' AND `id_shop` IN (' . implode(',', array_map(intval(...), Shop::getContextListShopID())) . ')
             GROUP BY `id_module`
             HAVING COUNT(*)=' . (int) count(Shop::getContextListShopID())
         );
@@ -2838,7 +2838,7 @@ abstract class ModuleCore implements ModuleInterface
             LEFT JOIN `' . _DB_PREFIX_ . 'module` m ON (m.`id_module` = mg.`id_module`)
             WHERE mg.`id_group` = ' . (int) $group_id . '
             AND `id_shop` IN ('
-                . implode(',', array_map('intval', $shops))
+                . implode(',', array_map(intval(...), $shops))
             . ')'
         );
     }

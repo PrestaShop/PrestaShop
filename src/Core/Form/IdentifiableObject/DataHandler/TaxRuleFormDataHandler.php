@@ -35,7 +35,7 @@ class TaxRuleFormDataHandler implements FormDataHandlerInterface
         );
 
         if (!empty($data['state'])) {
-            $stateIds = is_array($data['state']) ? array_map('intval', $data['state']) : [(int) $data['state']];
+            $stateIds = is_array($data['state']) ? array_map(intval(...), $data['state']) : [(int) $data['state']];
             $command->setStateIds($stateIds);
         }
 

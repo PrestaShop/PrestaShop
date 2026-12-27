@@ -174,7 +174,7 @@ class ShopRepository extends AbstractObjectModelRepository implements ShopThemes
             ->fetchFirstColumn()
         ;
 
-        return array_map('intval', $shopIds);
+        return array_map(intval(...), $shopIds);
     }
 
     /**

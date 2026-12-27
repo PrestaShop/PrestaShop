@@ -94,7 +94,7 @@ class OutstandingQueryBuilderTest extends KernelTestCase
             ->executeQuery()
             ->fetchAllAssociative();
 
-        return array_map('intval', array_column($rows, 'id_invoice'));
+        return array_map(intval(...), array_column($rows, 'id_invoice'));
     }
 
     private function insertCustomer(string $firstname, string $lastname): int

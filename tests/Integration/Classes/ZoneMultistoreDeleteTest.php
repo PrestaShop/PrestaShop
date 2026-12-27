@@ -104,7 +104,7 @@ class ZoneMultistoreDeleteTest extends KernelTestCase
         $this->assertTrue($zone->delete());
 
         $this->assertSame(1, $this->countRows('zone'));
-        $this->assertSame([self::DEFAULT_SHOP_ID], array_map('intval', array_column(
+        $this->assertSame([self::DEFAULT_SHOP_ID], array_map(intval(...), array_column(
             Db::getInstance()->executeS('SELECT id_shop FROM ' . _DB_PREFIX_ . 'zone_shop WHERE id_zone = ' . $this->zoneId),
             'id_shop'
         )));

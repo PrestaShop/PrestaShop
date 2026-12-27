@@ -18,6 +18,6 @@ class AbstractCatalogueFinder
      */
     protected function assertIsArrayOfString(array $array): bool
     {
-        return count($array) === count(array_filter($array, 'is_string'));
+        return count($array) === count(array_filter($array, is_string(...)));
     }
 }

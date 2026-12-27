@@ -257,28 +257,28 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
 
         // The statuses mapped by the resource, described by their exceptions
         $responses = $paths->getPath('/test/open-api/zones/{zoneId}')->getGet()->getResponses();
-        $this->assertSame(['200', '404', '422'], array_map('strval', array_keys($responses)));
+        $this->assertSame(['200', '404', '422'], array_map(strval(...), array_keys($responses)));
         $this->assertSame('Zone not found, Shop not found', $responses['404']->getDescription());
         $this->assertSame('Missing zone required fields', $responses['422']->getDescription());
 
         // The generic 404 of API Platform is removed when no exception is mapped to it
         $responses = $paths->getPath('/test/open-api/zones/{zoneId}/unmapped')->getGet()->getResponses();
-        $this->assertSame(['200'], array_map('strval', array_keys($responses)));
+        $this->assertSame(['200'], array_map(strval(...), array_keys($responses)));
 
         // The operation mapping replaces the resource one, like at runtime
         $responses = $paths->getPath('/test/open-api/zones/{zoneId}/own-mapping')->getGet()->getResponses();
-        $this->assertSame(['200', '404'], array_map('strval', array_keys($responses)));
+        $this->assertSame(['200', '404'], array_map(strval(...), array_keys($responses)));
         $this->assertSame('Zone not found', $responses['404']->getDescription());
 
         // A response written by the resource is kept as is, a base exception is described as an error of its domain
         $responses = $paths->getPath('/test/open-api/zones/{zoneId}/own-responses')->getGet()->getResponses();
-        $this->assertSame(['200', '404', '422'], array_map('strval', array_keys($responses)));
+        $this->assertSame(['200', '404', '422'], array_map(strval(...), array_keys($responses)));
         $this->assertSame('The zone does not exist', $responses['404']->getDescription());
         $this->assertSame('Zone error', $responses['422']->getDescription());
 
         // A status documented by API Platform keeps its description, completed by the exceptions
         $responses = $paths->getPath('/test/open-api/zones')->getPost()->getResponses();
-        $this->assertSame(['201', '400', '404', '422'], array_map('strval', array_keys($responses)));
+        $this->assertSame(['201', '400', '404', '422'], array_map(strval(...), array_keys($responses)));
         $this->assertSame('Invalid input', $responses['400']->getDescription());
         $this->assertSame('Unprocessable entity: Missing zone required fields', $responses['422']->getDescription());
 
@@ -286,7 +286,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
         $this->assertContains(BulkDeleteCountriesCommand::class, $this->getContainer()->getParameter('prestashop.bulk_commands'));
         $this->assertNotContains(BulkDeleteZoneCommand::class, $this->getContainer()->getParameter('prestashop.bulk_commands'));
         $responses = $paths->getPath('/test/open-api/countries/bulk-delete')->getDelete()->getResponses();
-        $this->assertSame(['204', '207', '404', '422'], array_map('strval', array_keys($responses)));
+        $this->assertSame(['204', '207', '404', '422'], array_map(strval(...), array_keys($responses)));
         $this->assertSame('Some items could not be processed, each failed item is listed with its error', $responses['207']->getDescription());
         $this->assertArrayNotHasKey('207', $paths->getPath('/test/open-api/zones/bulk-delete')->getDelete()->getResponses());
     }
@@ -392,7 +392,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
 
         // Without query, the removal answers the list returned by the command, or nothing
         $deleteWithoutQuery = $openApi->getPaths()->getPath('/test/collections/products/{productId}/feature-value-ids')->getDelete();
-        $this->assertSame(['200', '204'], array_map('strval', array_keys($deleteWithoutQuery->getResponses())));
+        $this->assertSame(['200', '204'], array_map(strval(...), array_keys($deleteWithoutQuery->getResponses())));
         $this->assertEquals($listContent, $deleteWithoutQuery->getResponses()['200']->getContent()['application/json']->getSchema()->getArrayCopy());
 
         // A bulk delete documents its body as one resource, and answers the list

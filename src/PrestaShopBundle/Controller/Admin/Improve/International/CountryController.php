@@ -435,6 +435,6 @@ class CountryController extends PrestaShopAdminController
      */
     private function getBulkCountriesFromRequest(Request $request): array
     {
-        return array_map('intval', $request->request->all('country_bulk'));
+        return array_map(intval(...), $request->request->all('country_bulk'));
     }
 }

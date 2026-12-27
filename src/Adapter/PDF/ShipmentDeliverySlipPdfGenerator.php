@@ -57,7 +57,7 @@ final class ShipmentDeliverySlipPdfGenerator implements PDFGeneratorInterface
 
         $shipmentData = [];
 
-        $intShipmentIds = array_map('intval', $shipmentIds);
+        $intShipmentIds = array_map(intval(...), $shipmentIds);
         $shipments = $this->shipmentRepository->findByIds($intShipmentIds);
 
         // Index fetched shipments by their ID for quick lookup

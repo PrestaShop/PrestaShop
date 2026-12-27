@@ -28,7 +28,7 @@ class EditableImageSettings
 
     public function getFormats(): array
     {
-        return array_map('trim', explode(',', $this->formats));
+        return array_map(trim(...), explode(',', $this->formats));
     }
 
     public function getBaseFormat(): string

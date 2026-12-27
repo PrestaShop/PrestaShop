@@ -56,6 +56,6 @@ class ManufacturerRepository extends AbstractObjectModelRepository
             ->fetchFirstColumn()
         ;
 
-        return array_map('intval', $manufacturerIds);
+        return array_map(intval(...), $manufacturerIds);
     }
 }

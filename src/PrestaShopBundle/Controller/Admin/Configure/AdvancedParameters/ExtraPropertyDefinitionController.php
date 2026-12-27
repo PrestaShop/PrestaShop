@@ -264,7 +264,7 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
             if ($shopAssociationForm->isSubmitted() && $shopAssociationForm->isValid()) {
                 try {
                     // Empty selection = revert to the fallback (module's stores / all stores).
-                    $shopIds = array_map('intval', (array) $shopAssociationForm->get('shop_association')->getData());
+                    $shopIds = array_map(intval(...), (array) $shopAssociationForm->get('shop_association')->getData());
                     $this->dispatchCommand(
                         (new UpdateExtraPropertyDefinitionCommand($extraPropertyDefinitionId))->setAssociatedShopIds($shopIds)
                     );
@@ -377,7 +377,7 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
      */
     private function doBulkDelete(Request $request, bool $dropColumn): RedirectResponse
     {
-        $ids = array_map('intval', $request->request->all('extra_property_definition_bulk_action'));
+        $ids = array_map(intval(...), $request->request->all('extra_property_definition_bulk_action'));
 
         if (empty($ids)) {
             return $this->redirectToRoute('admin_extra_property_definitions_index');

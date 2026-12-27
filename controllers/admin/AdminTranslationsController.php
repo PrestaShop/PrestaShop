@@ -690,7 +690,7 @@ class AdminTranslationsControllerCore extends AdminController
 
     public static function checkTranslationFile($content)
     {
-        $lines = array_map('trim', explode("\n", $content));
+        $lines = array_map(trim(...), explode("\n", $content));
         $global = false;
         foreach ($lines as $line) {
             // PHP tags

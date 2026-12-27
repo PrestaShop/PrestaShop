@@ -284,7 +284,7 @@ final class ExtraPropertyDefinition
         // $associatedShopIds property docblock.
         $this->associatedShopIds = null === $associatedShopIds
             ? null
-            : array_values(array_unique(array_map('intval', $associatedShopIds)));
+            : array_values(array_unique(array_map(intval(...), $associatedShopIds)));
 
         // Entity names are SQL identifier fragments (tables + primary key column):
         // normalize to lower snake_case before validating and storing. Fully uppercase

@@ -126,7 +126,7 @@ class ModuleDataProvider
         $id_shops = (new Context())->getContextListShopID();
         if (count($id_shops) > 0) {
             $from .= ' LEFT JOIN `' . _DB_PREFIX_ . 'module_shop` ms ON ms.`id_module` = m.`id_module`';
-            $from .= ' AND ms.`id_shop` IN (' . implode(',', array_map('intval', $id_shops)) . ')';
+            $from .= ' AND ms.`id_shop` IN (' . implode(',', array_map(intval(...), $id_shops)) . ')';
         }
 
         $results = Db::getInstance()->executeS($select . $from);
@@ -189,7 +189,7 @@ class ModuleDataProvider
         FROM `' . _DB_PREFIX_ . 'module` m
         LEFT JOIN `' . _DB_PREFIX_ . 'module_shop` ms ON m.`id_module` = ms.`id_module`
         WHERE `name` = "' . pSQL($name) . '"
-        AND ms.`id_shop` IN (' . implode(',', array_map('intval', $id_shops)) . ')');
+        AND ms.`id_shop` IN (' . implode(',', array_map(intval(...), $id_shops)) . ')');
         if ($result) {
             return (bool) ($result['active'] && $result['shop_active']);
         } else {

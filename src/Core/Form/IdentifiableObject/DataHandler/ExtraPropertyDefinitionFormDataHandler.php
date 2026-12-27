@@ -92,7 +92,7 @@ class ExtraPropertyDefinitionFormDataHandler implements FormDataHandlerInterface
             // Absent key (multistore disabled → field not built) and empty selection both
             // mean "no restriction" on creation.
             associatedShopIds: !empty($visibility['shop_association'])
-                ? array_map('intval', $visibility['shop_association'])
+                ? array_map(intval(...), $visibility['shop_association'])
                 : null,
         ));
 
@@ -144,7 +144,7 @@ class ExtraPropertyDefinitionFormDataHandler implements FormDataHandlerInterface
         // absent key must leave the association untouched, never clear it. An empty
         // selection IS meaningful — it reverts to the fallback (no restriction).
         if (array_key_exists('shop_association', $visibility)) {
-            $command->setAssociatedShopIds(array_map('intval', (array) $visibility['shop_association']));
+            $command->setAssociatedShopIds(array_map(intval(...), (array) $visibility['shop_association']));
         }
 
         $this->commandBus->handle($command);

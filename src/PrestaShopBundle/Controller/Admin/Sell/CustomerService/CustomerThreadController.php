@@ -373,7 +373,7 @@ class CustomerThreadController extends PrestaShopAdminController
             return [];
         }
 
-        return array_map('intval', $customerThreadIds);
+        return array_map(intval(...), $customerThreadIds);
     }
 
     private function handleCustomerThreadStatusUpdate(int $customerThreadId, string $newStatus)

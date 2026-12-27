@@ -530,7 +530,7 @@ class XmlLoader
             }
 
             // Store INSERT queries in order to optimize install with grouped inserts
-            $this->delayed_inserts[$entity][] = array_map('pSQL', $data);
+            $this->delayed_inserts[$entity][] = array_map(pSQL(...), $data);
             if ($data_lang) {
                 $real_data_lang = [];
                 foreach ($data_lang as $field => $list) {
@@ -542,7 +542,7 @@ class XmlLoader
                 foreach ($real_data_lang as $id_lang => $insert_data_lang) {
                     $insert_data_lang[$primary] = $entity_id;
                     $insert_data_lang['id_lang'] = $id_lang;
-                    $this->delayed_inserts[$entity . '_lang'][] = array_map('pSQL', $insert_data_lang);
+                    $this->delayed_inserts[$entity . '_lang'][] = array_map(pSQL(...), $insert_data_lang);
                 }
 
                 // Store INSERT queries for _shop associations
@@ -581,7 +581,7 @@ class XmlLoader
         $data['id_configuration'] = $entity_id;
 
         // Store INSERT queries in order to optimize install with grouped inserts
-        $this->delayed_inserts[$entity][] = array_map('pSQL', $data);
+        $this->delayed_inserts[$entity][] = array_map(pSQL(...), $data);
         if ($data_lang) {
             $real_data_lang = [];
             foreach ($data_lang as $field => $list) {
@@ -593,7 +593,7 @@ class XmlLoader
             foreach ($real_data_lang as $id_lang => $insert_data_lang) {
                 $insert_data_lang['id_' . $entity] = $entity_id;
                 $insert_data_lang['id_lang'] = $id_lang;
-                $this->delayed_inserts[$entity . '_lang'][] = array_map('pSQL', $insert_data_lang);
+                $this->delayed_inserts[$entity . '_lang'][] = array_map(pSQL(...), $insert_data_lang);
             }
         }
 
@@ -692,7 +692,7 @@ class XmlLoader
         ksort($data);
 
         // Store INSERT queries in order to optimize install with grouped inserts
-        $this->delayed_inserts[$entity][] = array_map('pSQL', $data);
+        $this->delayed_inserts[$entity][] = array_map(pSQL(...), $data);
         if ($data_lang) {
             $real_data_lang = [];
             foreach ($data_lang as $field => $list) {
@@ -704,7 +704,7 @@ class XmlLoader
             foreach ($real_data_lang as $id_lang => $insert_data_lang) {
                 $insert_data_lang['id_' . $entity] = $entity_id;
                 $insert_data_lang['id_lang'] = $id_lang;
-                $this->delayed_inserts[$entity . '_lang'][] = array_map('pSQL', $insert_data_lang);
+                $this->delayed_inserts[$entity . '_lang'][] = array_map(pSQL(...), $insert_data_lang);
             }
         }
 
@@ -741,7 +741,7 @@ class XmlLoader
         }
 
         // For each path copy images
-        $path = array_map('trim', explode(',', $path));
+        $path = array_map(trim(...), explode(',', $path));
         foreach ($path as $p) {
             $from_path = $this->img_path . $p . '/';
             $dst_path = _PS_IMG_DIR_ . $p . '/';
@@ -1273,7 +1273,7 @@ class XmlLoader
         $is_association = false;
         if (str_contains($primary, ',')) {
             $is_association = true;
-            $primary = array_map('trim', explode(',', $primary));
+            $primary = array_map(trim(...), explode(',', $primary));
         }
 
         // Build query
@@ -1484,7 +1484,7 @@ class XmlLoader
             }
         }
 
-        $path_list = array_map('trim', explode(',', $path));
+        $path_list = array_map(trim(...), explode(',', $path));
         foreach ($path_list as $p) {
             $backup_path = $this->img_path . $p . '/';
             $from_path = _PS_IMG_DIR_ . $p . '/';

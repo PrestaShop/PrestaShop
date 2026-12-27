@@ -82,6 +82,6 @@ final class CartRuleQuantityReserver
             ['orderIds' => ArrayParameterType::INTEGER]
         );
 
-        return array_map('intval', $cartRuleIds);
+        return array_map(intval(...), $cartRuleIds);
     }
 }

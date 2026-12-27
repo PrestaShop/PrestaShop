@@ -44,7 +44,7 @@ class ModuleRepository
      */
     public function getInstalledModuleIds(): array
     {
-        return array_map('intval', $this->connection->createQueryBuilder()
+        return array_map(intval(...), $this->connection->createQueryBuilder()
             ->select('m.id_module')
             ->from($this->table, 'm')
             ->orderBy('m.id_module', 'ASC')

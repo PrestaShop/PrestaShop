@@ -366,6 +366,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
             ->fetchFirstColumn()
         ;
 
-        return array_map('intval', $featureIds);
+        return array_map(intval(...), $featureIds);
     }
 }

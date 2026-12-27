@@ -31,7 +31,7 @@ class InstalledApiResourceScopeValidator extends ConstraintValidator
             throw new UnexpectedTypeException($constraint, InstalledApiResourceScope::class);
         }
 
-        if (!is_array($value) || (count($value) !== count(array_filter($value, 'is_string')))) {
+        if (!is_array($value) || (count($value) !== count(array_filter($value, is_string(...))))) {
             throw new UnexpectedTypeException($value, 'string[]');
         }
 

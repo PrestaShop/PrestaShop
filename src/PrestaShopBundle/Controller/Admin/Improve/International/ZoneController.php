@@ -347,7 +347,7 @@ class ZoneController extends PrestaShopAdminController
     {
         $zoneIds = $request->request->all('zone_bulk');
 
-        return array_map('intval', $zoneIds);
+        return array_map(intval(...), $zoneIds);
     }
 
     /**

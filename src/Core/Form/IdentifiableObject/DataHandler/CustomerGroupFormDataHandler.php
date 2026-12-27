@@ -31,7 +31,7 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
             new DecimalNumber((string) $data['reduction']),
             CustomerGroupType::PRICE_DISPLAY_TAX_EXCLUDED === (int) $data['price_display_method'],
             (bool) $data['show_prices'],
-            array_map('intval', $data['shop_association'] ?? $this->shopContext->getAssociatedShopIds())
+            array_map(intval(...), $data['shop_association'] ?? $this->shopContext->getAssociatedShopIds())
         );
 
         /** @var GroupId $groupId */
@@ -49,7 +49,7 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
             ->setShowPrices((bool) $data['show_prices'])
         ;
         if (isset($data['shop_association'])) {
-            $command->setShopIds(array_map('intval', $data['shop_association']));
+            $command->setShopIds(array_map(intval(...), $data['shop_association']));
         }
         if (isset($data['category_reductions'])) {
             $command->setCategoryReductions(array_map(
@@ -61,7 +61,7 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
             ));
         }
         if (isset($data['authorized_modules']) && $this->isShopFromContextStillAssociated($data)) {
-            $command->setAuthorizedModuleIds($this->shopContext->getId(), array_map('intval', $data['authorized_modules']));
+            $command->setAuthorizedModuleIds($this->shopContext->getId(), array_map(intval(...), $data['authorized_modules']));
         }
 
         $this->commandBus->handle($command);
@@ -76,6 +76,6 @@ final class CustomerGroupFormDataHandler implements FormDataHandlerInterface
             return false;
         }
 
-        return !isset($data['shop_association']) || in_array($this->shopContext->getId(), array_map('intval', $data['shop_association']), true);
+        return !isset($data['shop_association']) || in_array($this->shopContext->getId(), array_map(intval(...), $data['shop_association']), true);
     }
 }

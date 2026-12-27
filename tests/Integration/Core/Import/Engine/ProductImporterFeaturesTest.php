@@ -65,11 +65,11 @@ class ProductImporterFeaturesTest extends AbstractProductImportEngineTestCase
 
         $secondProductFeatures = $this->fetchAll('SELECT id_feature, id_feature_value FROM {p}feature_product WHERE id_product = :id ORDER BY id_feature_value', ['id' => $secondProductId]);
         $this->assertCount(2, $secondProductFeatures);
-        $this->assertContains((string) $importedValueId, array_map('strval', array_column($secondProductFeatures, 'id_feature_value')));
+        $this->assertContains((string) $importedValueId, array_map(strval(...), array_column($secondProductFeatures, 'id_feature_value')));
 
         // the custom entry produced a custom feature value
         $customValueIds = array_values(array_diff(
-            array_map('strval', array_column($secondProductFeatures, 'id_feature_value')),
+            array_map(strval(...), array_column($secondProductFeatures, 'id_feature_value')),
             [(string) $importedValueId]
         ));
         $this->assertCount(1, $customValueIds);

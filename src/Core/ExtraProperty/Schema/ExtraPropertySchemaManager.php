@@ -249,7 +249,7 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
 
         if (ExtraPropertyType::CHOICE === $definition->getType()
             && null !== $definition->getEnumValues()
-            && ColumnDefinitionMapper::parseEnumValues($liveType) !== array_values(array_filter($definition->getEnumValues(), 'is_string'))
+            && ColumnDefinitionMapper::parseEnumValues($liveType) !== array_values(array_filter($definition->getEnumValues(), is_string(...)))
         ) {
             return false;
         }

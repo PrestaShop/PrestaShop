@@ -766,7 +766,7 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
                     $query = 'SELECT pac.`id_product_attribute`
                         FROM `' . _DB_PREFIX_ . 'product_attribute_combination` pac
                         INNER JOIN `' . _DB_PREFIX_ . 'product_attribute` pa ON pa.id_product_attribute = pac.id_product_attribute
-                        WHERE id_product = ' . $this->product->id . ' AND id_attribute IN (' . implode(',', array_map('intval', $current_selected_attributes)) . ')
+                        WHERE id_product = ' . $this->product->id . ' AND id_attribute IN (' . implode(',', array_map(intval(...), $current_selected_attributes)) . ')
                         GROUP BY id_product_attribute
                         HAVING COUNT(id_product) = ' . count($current_selected_attributes);
                     if ($results = Db::getInstance()->executeS($query)) {
@@ -779,8 +779,8 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
                         ' INNER JOIN `' . _DB_PREFIX_ . 'stock_available` pa ON pa.id_product_attribute = pac2.id_product_attribute
                         WHERE pa.quantity > 0 AND ' :
                         ' WHERE ') .
-                        'pac2.`id_product_attribute` IN (' . implode(',', array_map('intval', $id_product_attributes)) . ')
-                        AND pac2.id_attribute NOT IN (' . implode(',', array_map('intval', $current_selected_attributes)) . ')');
+                        'pac2.`id_product_attribute` IN (' . implode(',', array_map(intval(...), $id_product_attributes)) . ')
+                        AND pac2.id_attribute NOT IN (' . implode(',', array_map(intval(...), $current_selected_attributes)) . ')');
                     foreach ($id_attributes as $k => $row) {
                         $id_attributes[$k] = (int) $row['id_attribute'];
                     }

@@ -71,7 +71,7 @@ class CategoriesStep extends AbstractProductRowStep
             // found (or created) under; after the loop it holds the deepest
             // segment's own id — the one the product is associated with
             $currentCategoryId = (int) $this->configuration->get('PS_HOME_CATEGORY', null, $context->getShopConstraint());
-            foreach (array_map('trim', explode('/', $entry)) as $categoryName) {
+            foreach (array_map(trim(...), explode('/', $entry)) as $categoryName) {
                 if ('' === $categoryName) {
                     continue;
                 }

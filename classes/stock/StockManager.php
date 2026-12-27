@@ -472,7 +472,7 @@ class StockManagerCore implements StockManagerInterface
             }
 
             // casts for security reason
-            $ids_warehouse = array_map('intval', $ids_warehouse);
+            $ids_warehouse = array_map(intval(...), $ids_warehouse);
             if (!count($ids_warehouse)) {
                 return 0;
             }
@@ -507,7 +507,7 @@ class StockManagerCore implements StockManagerInterface
             }
 
             // casts for security reason
-            $ids_warehouse = array_map('intval', $ids_warehouse);
+            $ids_warehouse = array_map(intval(...), $ids_warehouse);
         }
 
         $client_orders_qty = 0;

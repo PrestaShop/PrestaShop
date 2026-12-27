@@ -208,6 +208,6 @@ class SearchEnginesController extends PrestaShopAdminController
     {
         $searchEngineIds = $request->request->all('search_engine_bulk');
 
-        return array_map('intval', $searchEngineIds);
+        return array_map(intval(...), $searchEngineIds);
     }
 }

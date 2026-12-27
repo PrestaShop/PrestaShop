@@ -94,7 +94,7 @@ class TagCore extends ObjectModel
         }
 
         if (!is_array($tagList)) {
-            $tagList = array_filter(array_unique(array_map('trim', preg_split('#\\' . $separator . '#', $tagList, 0, PREG_SPLIT_NO_EMPTY))));
+            $tagList = array_filter(array_unique(array_map(trim(...), preg_split('#\\' . $separator . '#', $tagList, 0, PREG_SPLIT_NO_EMPTY))));
         }
 
         $list = [];
@@ -143,7 +143,7 @@ class TagCore extends ObjectModel
     {
         if (!Module::getBatchMode()) {
             if ($tagList != null) {
-                $tagListQuery = ' AND pt.id_tag IN (' . implode(',', array_map('intval', $tagList)) . ')';
+                $tagListQuery = ' AND pt.id_tag IN (' . implode(',', array_map(intval(...), $tagList)) . ')';
                 Db::getInstance()->execute('DELETE pt FROM `' . _DB_PREFIX_ . 'tag_count` pt WHERE 1=1 ' . $tagListQuery);
             } else {
                 $tagListQuery = '';
@@ -275,7 +275,7 @@ class TagCore extends ObjectModel
     {
         $result = Db::getInstance()->delete('product_tag', 'id_tag = ' . (int) $this->id);
         if (is_array($array)) {
-            $array = array_map('intval', $array);
+            $array = array_map(intval(...), $array);
             $result = $result && ObjectModel::updateMultishopTable('Product', ['indexed' => 0], 'a.id_product IN (' . implode(',', $array) . ')');
 
             if ($result) {

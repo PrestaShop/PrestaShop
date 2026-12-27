@@ -418,7 +418,7 @@ class ToolsCore
             // CWE-348: Traverse right-to-left — the rightmost entries are appended by trusted
             // proxy infrastructure and cannot be forged by the client. Return the first
             // non-private, non-reserved IP to prevent XFF header spoofing (CWE-290).
-            $ips = array_map('trim', explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']));
+            $ips = array_map(trim(...), explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']));
             foreach (array_reverse($ips) as $ip) {
                 if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) !== false) {
                     return $ip;
@@ -1640,9 +1640,9 @@ class ToolsCore
         unset($row);
 
         if (Tools::strtolower($order_way) == 'desc') {
-            uasort($array, 'cmpPriceDesc');
+            uasort($array, cmpPriceDesc(...));
         } else {
-            uasort($array, 'cmpPriceAsc');
+            uasort($array, cmpPriceAsc(...));
         }
         foreach ($array as &$row) {
             unset($row['price_tmp']);
@@ -4521,7 +4521,7 @@ exit;
             return true;
         }
 
-        $allowed_ips = array_map('trim', explode(',', Configuration::get('PS_MAINTENANCE_IP')));
+        $allowed_ips = array_map(trim(...), explode(',', Configuration::get('PS_MAINTENANCE_IP')));
         if (IpUtils::checkIp(Tools::getRemoteAddr(), $allowed_ips)) {
             return true;
         }

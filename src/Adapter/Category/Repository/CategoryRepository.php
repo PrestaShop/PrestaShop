@@ -540,6 +540,6 @@ class CategoryRepository extends AbstractObjectModelRepository
         ;
         $this->applyShopConstraint($qb, $shopConstraint);
 
-        return array_map('intval', $qb->executeQuery()->fetchFirstColumn());
+        return array_map(intval(...), $qb->executeQuery()->fetchFirstColumn());
     }
 }

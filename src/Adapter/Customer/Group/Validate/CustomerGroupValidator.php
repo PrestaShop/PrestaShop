@@ -66,7 +66,7 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
      */
     public function assertModulesShopIsAssociated(ShopId $shopId, array $groupShopIds): void
     {
-        if (!in_array($shopId->getValue(), array_map('intval', $groupShopIds), true)) {
+        if (!in_array($shopId->getValue(), array_map(intval(...), $groupShopIds), true)) {
             throw new GroupConstraintException(
                 sprintf('The modules cannot be set for shop #%d, the group is not associated to it', $shopId->getValue()),
                 GroupConstraintException::MODULES_SHOP_NOT_ASSOCIATED

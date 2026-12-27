@@ -946,7 +946,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
 
         $this->assertSame(
             [$firstId, $secondId],
-            array_map('intval', $loggedIds),
+            array_map(intval(...), $loggedIds),
             'AC5: the bulk path must reach ps_log as well, once per deleted entity'
         );
     }

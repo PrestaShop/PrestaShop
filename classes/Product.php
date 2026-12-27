@@ -1391,10 +1391,10 @@ class ProductCore extends ObjectModel
             $categories = [$categories];
         }
 
-        $categories = array_map('intval', $categories);
+        $categories = array_map(intval(...), $categories);
 
         $current_categories = $this->getCategories();
-        $current_categories = array_map('intval', $current_categories);
+        $current_categories = array_map(intval(...), $current_categories);
 
         // for new categ, put product at last position
         $res_categ_new_pos = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
@@ -1451,7 +1451,7 @@ class ProductCore extends ObjectModel
             FROM `' . _DB_PREFIX_ . 'category_product` cp
             LEFT JOIN `' . _DB_PREFIX_ . 'category` c ON (c.`id_category` = cp.`id_category`)
             ' . Shop::addSqlAssociation('category', 'c', true, null, true) . '
-            WHERE cp.`id_category` NOT IN (' . implode(',', array_map('intval', $categories)) . ')
+            WHERE cp.`id_category` NOT IN (' . implode(',', array_map(intval(...), $categories)) . ')
             AND cp.id_product = ' . (int) $this->id
         );
 
@@ -4344,7 +4344,7 @@ class ProductCore extends ObjectModel
             JOIN `' . _DB_PREFIX_ . 'attribute` a ON (a.`id_attribute` = pac.`id_attribute`)
             JOIN `' . _DB_PREFIX_ . 'attribute_lang` al ON (a.`id_attribute` = al.`id_attribute` AND al.`id_lang` = ' . (int) $id_lang . ')
             JOIN `' . _DB_PREFIX_ . 'attribute_group` ag ON (a.id_attribute_group = ag.`id_attribute_group`)
-            WHERE pa.`id_product` IN (' . implode(',', array_map('intval', $products)) . ') AND ag.`is_color_group` = 1
+            WHERE pa.`id_product` IN (' . implode(',', array_map(intval(...), $products)) . ') AND ag.`is_color_group` = 1
             GROUP BY pa.`id_product`, a.`id_attribute`, `group_by`
             ' . ($check_stock ? 'HAVING qty > 0' : '') . '
             ORDER BY a.`position` ASC;'
@@ -7270,7 +7270,7 @@ class ProductCore extends ObjectModel
         if ($this->deleteWsTags()) {
             if ($ids) {
                 $sql_values = [];
-                $ids = array_map('intval', $ids);
+                $ids = array_map(intval(...), $ids);
                 foreach ($ids as $position => $id) {
                     $id_lang = Db::getInstance()->getValue('SELECT `id_lang` FROM `' . _DB_PREFIX_ . 'tag` WHERE `id_tag`=' . (int) $id);
                     $sql_values[] = '(' . (int) $this->id . ', ' . (int) $id . ', ' . (int) $id_lang . ')';
@@ -7474,7 +7474,7 @@ class ProductCore extends ObjectModel
             throw new PrestaShopException(sprintf('Invalid parameter $idAttributes with value: "%s"', print_r($idAttributes, true)));
         }
 
-        $idAttributesImploded = implode(',', array_map('intval', $idAttributes));
+        $idAttributesImploded = implode(',', array_map(intval(...), $idAttributes));
         $idProductAttribute = Db::getInstance()->getValue(
             'SELECT pac.`id_product_attribute`
                 FROM `' . _DB_PREFIX_ . 'product_attribute_combination` pac
@@ -7508,7 +7508,7 @@ class ProductCore extends ObjectModel
                     FROM `' . _DB_PREFIX_ . 'product_attribute_combination` pac
                     INNER JOIN `' . _DB_PREFIX_ . 'product_attribute` pa ON pa.id_product_attribute = pac.id_product_attribute
                     WHERE pa.id_product = ' . (int) $idProduct . '
-                    AND pac.id_attribute IN (' . implode(',', array_map('intval', $orderred)) . ')
+                    AND pac.id_attribute IN (' . implode(',', array_map(intval(...), $orderred)) . ')
                     GROUP BY pac.id_product_attribute
                     HAVING COUNT(pa.id_product) = ' . count($orderred)
                 );
@@ -8176,7 +8176,7 @@ class ProductCore extends ObjectModel
             AND cf.`is_deleted` = 0 ';
 
         if (is_array($customizationIds) && !empty($customizationIds)) {
-            $updateQuery .= 'AND cf.`id_customization_field` NOT IN (' . implode(',', array_map('intval', $customizationIds)) . ')';
+            $updateQuery .= 'AND cf.`id_customization_field` NOT IN (' . implode(',', array_map(intval(...), $customizationIds)) . ')';
         }
 
         $return = Db::getInstance()->execute($updateQuery);

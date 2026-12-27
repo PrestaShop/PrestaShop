@@ -43,7 +43,7 @@ final class OrderStateValidator
 
             $layoutNames ??= $this->getMailThemeLayoutNames();
             $isoCode = (string) Language::getIsoById((int) $languageId);
-            $legacyTemplateNames = array_map('strval', array_keys($this->legacyTemplateLister->getLegacyTemplates($isoCode)));
+            $legacyTemplateNames = array_map(strval(...), array_keys($this->legacyTemplateLister->getLegacyTemplates($isoCode)));
             if (!in_array($template, $layoutNames, true) && !in_array($template, $legacyTemplateNames, true)) {
                 throw new OrderStateConstraintException(
                     sprintf('Mail template "%s" does not exist for the language "%s".', $template, $isoCode),

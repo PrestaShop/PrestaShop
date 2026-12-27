@@ -149,7 +149,7 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
             ->fetchFirstColumn()
         ;
 
-        Assert::assertContains($this->referenceToId($categoryReference), array_map('intval', $accessibleCategoryIds));
+        Assert::assertContains($this->referenceToId($categoryReference), array_map(intval(...), $accessibleCategoryIds));
     }
 
     /**
@@ -193,7 +193,7 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
      */
     private function getInstalledModuleIds(): array
     {
-        return array_map('intval', $this->getConnection()->createQueryBuilder()
+        return array_map(intval(...), $this->getConnection()->createQueryBuilder()
             ->select('m.id_module')
             ->from(_DB_PREFIX_ . 'module', 'm')
             ->orderBy('m.id_module', 'ASC')
@@ -542,7 +542,7 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
         }
 
         return array_map(function (string $categoryReduction): array {
-            [$categoryReference, $reduction] = array_map('trim', explode(':', $categoryReduction));
+            [$categoryReference, $reduction] = array_map(trim(...), explode(':', $categoryReduction));
 
             return [
                 'categoryId' => $this->referenceOrRawId($categoryReference),
@@ -581,7 +581,7 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
      */
     private function getCategoryProductIds(string $categoryReference): array
     {
-        return array_map('intval', $this->getConnection()->createQueryBuilder()
+        return array_map(intval(...), $this->getConnection()->createQueryBuilder()
             ->select('cp.id_product')
             ->from(_DB_PREFIX_ . 'category_product', 'cp')
             ->where('cp.id_category = :categoryId')

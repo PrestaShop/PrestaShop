@@ -3823,7 +3823,7 @@ class AdminControllerCore extends Controller
                 $exclude_ids[] = $row['id_shop'];
             }
         }
-        Db::getInstance()->delete($this->table . '_shop', '`' . bqSQL($this->identifier) . '` = ' . (int) $id_object . ($exclude_ids ? ' AND id_shop NOT IN (' . implode(', ', array_map('intval', $exclude_ids)) . ')' : ''));
+        Db::getInstance()->delete($this->table . '_shop', '`' . bqSQL($this->identifier) . '` = ' . (int) $id_object . ($exclude_ids ? ' AND id_shop NOT IN (' . implode(', ', array_map(intval(...), $exclude_ids)) . ')' : ''));
 
         $insert = [];
         foreach ($assos_data as $id_shop) {

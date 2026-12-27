@@ -27,6 +27,6 @@ class EnumValuesParser
             return null;
         }
 
-        return array_values(array_filter(array_map('trim', explode("\n", $rawValue)), static fn (string $v): bool => '' !== $v)) ?: null;
+        return array_values(array_filter(array_map(trim(...), explode("\n", $rawValue)), static fn (string $v): bool => '' !== $v)) ?: null;
     }
 }

@@ -506,7 +506,7 @@ abstract class QueryParamsCollection
             $value = [$value];
         }
 
-        $value = array_map('intval', $value);
+        $value = array_map(intval(...), $value);
         $sqlParams[':categories_ids'] = implode(',', $value);
 
         return $sqlParams;
