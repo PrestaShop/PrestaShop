@@ -15,7 +15,9 @@ use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\Debug\DebugMode;
 use PrestaShop\PrestaShop\Adapter\Debug\DebugModeConfiguration;
 use PrestaShop\PrestaShop\Adapter\Debug\DebugProfiling;
+use PrestaShop\PrestaShop\Adapter\Debug\OverridesSwitch;
 use PrestaShop\PrestaShop\Core\Cache\Clearer\CacheClearerInterface;
+use Symfony\Component\Filesystem\Filesystem;
 
 class DebugModeConfigurationTest extends TestCase
 {
@@ -34,8 +36,13 @@ class DebugModeConfigurationTest extends TestCase
      */
     private $debugModeConfiguration;
 
+    private string $configDir;
+
     protected function setUp(): void
     {
+        $this->configDir = sys_get_temp_dir() . '/' . uniqid('ps_config_');
+        mkdir($this->configDir);
+        file_put_contents($this->configDir . '/defines.inc.php', "<?php\ndefine('_PS_DISABLE_OVERRIDES_', false);\n");
         $this->debugMode = $this->getMockBuilder(DebugMode::class)
             ->onlyMethods(['changePsModeDevValue'])
             ->getMock();
@@ -54,8 +61,40 @@ class DebugModeConfigurationTest extends TestCase
             '/config/defines.inc.php',
             new ClassIndexCacheClearer(),
             $debugProfiling,
-            $this->createMock(CacheClearerInterface::class)
+            $this->createMock(CacheClearerInterface::class),
+            new OverridesSwitch($this->configDir)
         );
+    }
+
+    protected function tearDown(): void
+    {
+        (new Filesystem())->remove($this->configDir);
+    }
+
+    public function testUpdateConfigurationDisablesOverrides(): void
+    {
+        $configuration = ['disable_overrides' => true] + $this->buildConfiguration('', '');
+
+        $this->assertSame([], $this->debugModeConfiguration->updateConfiguration($configuration));
+
+        $this->assertTrue((new OverridesSwitch($this->configDir))->areOverridesDisabled());
+    }
+
+    public function testUpdateConfigurationReportsThatTheOverridesSwitchCannotBeSaved(): void
+    {
+        file_put_contents($this->configDir . '/defines.inc.php', "<?php\n");
+        $savedKeys = [];
+        $this->configuration->method('set')->willReturnCallback(function (string $key) use (&$savedKeys) {
+            $savedKeys[] = $key;
+
+            return $this->configuration;
+        });
+
+        $errors = $this->debugModeConfiguration->updateConfiguration(['disable_overrides' => true] + $this->buildConfiguration('', ''));
+
+        $this->assertCount(1, $errors);
+        $this->assertSame('Error: Could not write to file. Make sure that the correct permissions are set on the file %s', $errors[0]['key']);
+        $this->assertNotContains('PS_DISABLE_OVERRIDES', $savedKeys);
     }
 
     /**

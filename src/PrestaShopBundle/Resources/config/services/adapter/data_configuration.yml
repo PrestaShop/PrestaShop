@@ -61,6 +61,7 @@ services:
       - '@prestashop.adapter.cache.clearer.class_index_cache_clearer'
       - '@prestashop.adapter.debug_profiling'
       - '@prestashop.core.cache.clearer.cache_clearer_chain'
+      - '@PrestaShop\PrestaShop\Adapter\Debug\OverridesSwitch'
 
   prestashop.adapter.optional_features.configuration:
     class: 'PrestaShop\PrestaShop\Adapter\OptionalFeatures\OptionalFeaturesConfiguration'
