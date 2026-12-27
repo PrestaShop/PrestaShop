@@ -1340,6 +1340,42 @@ function confirm_link(head_text, display_text, confirm_text, cancel_text, confir
 
 }
 
+/**
+ * The confirmation texts of the legacy lists are escaped for a JavaScript string: \n is a line break, \' a quote.
+ */
+function decodeListActionText(text)
+{
+  return text.replace(/\\([\s\S])/g, function(match, character) {
+    return {n: '\n', r: '\r', t: '\t'}[character] || character;
+  });
+}
+
+// Row actions of the legacy lists (helpers/list/list_action_*.tpl)
+$(document).on('click', 'a[data-list-action-link]', function(e) {
+  e.preventDefault();
+  var link = $(this).attr('data-list-action-link');
+  if (this.hasAttribute('data-list-action-confirm'))
+    confirm_link(
+      '',
+      decodeListActionText($(this).attr('data-list-action-confirm')),
+      $(this).attr('data-list-action-yes'),
+      $(this).attr('data-list-action-no'),
+      link,
+      $(this).attr('data-list-action-cancel-link')
+    );
+  else if (link)
+    document.location = link;
+});
+
+// Capture phase: ask before the handlers bound to the link itself, such as the one of .ajax_table_link
+document.addEventListener('click', function(e) {
+  var link = $(e.target).closest('a[data-list-action-native-confirm]');
+  if (link.length && !confirm(decodeListActionText(link.attr('data-list-action-native-confirm')))) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+}, true);
+
 function TogglePackage(detail)
 {
     var pack = $('#pack_items_' + detail);
