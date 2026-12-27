@@ -11,6 +11,8 @@ use PrestaShopBundle\Security\Annotation\DemoRestricted;
 use Rector\CodeQuality\Rector\Class_\InlineConstructorDefaultToPropertyRector;
 use Rector\CodeQuality\Rector\ClassMethod\OptionalParametersAfterRequiredRector;
 use Rector\Config\RectorConfig;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
 use Rector\Php53\Rector\Ternary\TernaryToElvisRector;
 use Rector\Php55\Rector\Class_\ClassConstantToSelfClassRector;
 use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
@@ -95,6 +97,14 @@ return static function (RectorConfig $rectorConfig): void {
         GetClassOnNullRector::class => '*',
         ClassConstantToSelfClassRector::class => '*',
         OptionalParametersAfterRequiredRector::class => '*',
+        // Changing this class makes PHPStan report the constructor of its child PaginationConfiguration,
+        // that passes ConfigurationInterface where Configuration is required
+        RemoveUselessParamTagRector::class => [
+            __DIR__ . '/src/Core/Configuration/AbstractMultistoreConfiguration.php',
+        ],
+        RemoveUselessReturnTagRector::class => [
+            __DIR__ . '/src/Core/Configuration/AbstractMultistoreConfiguration.php',
+        ],
     ]);
 
     $rectorConfig->ruleWithConfiguration(AnnotationToAttributeRector::class, [

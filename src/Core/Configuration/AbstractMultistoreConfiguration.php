@@ -34,6 +34,10 @@ abstract class AbstractMultistoreConfiguration implements DataConfigurationInter
 
     /**
      * AbstractMultistoreConfiguration constructor.
+     *
+     * @param Configuration $configuration
+     * @param Context $shopContext
+     * @param FeatureInterface $multistoreFeature
      */
     public function __construct(Configuration $configuration, Context $shopContext, FeatureInterface $multistoreFeature)
     {
@@ -44,6 +48,9 @@ abstract class AbstractMultistoreConfiguration implements DataConfigurationInter
 
     abstract protected function buildResolver(): OptionsResolver;
 
+    /**
+     * @return ShopConstraint|null
+     */
     public function getShopConstraint(): ?ShopConstraint
     {
         if ($this->shopContext->isAllShopContext()) {
@@ -55,7 +62,9 @@ abstract class AbstractMultistoreConfiguration implements DataConfigurationInter
 
     /**
      * @param string $configurationKey BO configuration key, ex: PS_SHOP_ENABLE (as stored in the configuration db table)
+     * @param string $fieldName
      * @param array $input an associative array where keys are field names and values are field values
+     * @param ShopConstraint|null $shopConstraint
      * @param array $options<int, string> Options @deprecated Will be removed in next major
      */
     protected function updateConfigurationValue(string $configurationKey, string $fieldName, array $input, ?ShopConstraint $shopConstraint, array $options = []): void
@@ -81,6 +90,10 @@ abstract class AbstractMultistoreConfiguration implements DataConfigurationInter
      * - In single or group shop context, multistore fields are added to the list of defined fields, so that no error
      * is triggered because of additional checkboxes
      * - In all shop context, all fields are required
+     *
+     * @param array $configurationInputValues
+     *
+     * @return bool
      */
     public function validateConfiguration(array $configurationInputValues): bool
     {
