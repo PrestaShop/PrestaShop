@@ -2815,6 +2815,7 @@ class ToolsCore
 <IfModule mod_expires.c>
     ExpiresActive On
     AddType image/webp .webp
+    AddType image/avif .avif
     ExpiresByType image/webp \"access plus 1 month\"
     ExpiresByType image/avif \"access plus 1 month\"
     ExpiresByType image/gif \"access plus 1 month\"
