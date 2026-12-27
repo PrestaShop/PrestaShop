@@ -11,6 +11,7 @@ namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Configure\ShopPara
 use Configuration;
 use Group;
 use Module;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
@@ -248,9 +249,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         $this->assertSame((string) self::CUSTOMERS_GROUP_ID, $this->getDefaultCustomersGroupValue($crawler));
     }
 
-    /**
-     * @dataProvider getActionsHandledByLegacyController
-     */
+    #[DataProvider('getActionsHandledByLegacyController')]
     public function testActionRedirectsToLegacyController(string $routeName, array $routeParameters, string $expectedLegacyAction): void
     {
         $featureFlagManager = $this->client->getContainer()->get(FeatureFlagManager::class);
@@ -280,9 +279,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         yield 'view' => ['admin_customer_groups_view', ['groupId' => self::CUSTOMERS_GROUP_ID], 'viewgroup'];
     }
 
-    /**
-     * @dataProvider getLegacyLinksOfMigratedActions
-     */
+    #[DataProvider('getLegacyLinksOfMigratedActions')]
     public function testLegacyLinkOpensTheMigratedAction(array $legacyParameters, string $routeName, array $routeParameters): void
     {
         $featureFlagManager = $this->client->getContainer()->get(FeatureFlagManager::class);

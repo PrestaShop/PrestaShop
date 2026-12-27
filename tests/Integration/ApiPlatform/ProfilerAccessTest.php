@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\ApiPlatform;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Integration\ApiPlatform\EndPoint\ApiTestCase;
 
 class ProfilerAccessTest extends ApiTestCase
@@ -18,9 +19,7 @@ class ProfilerAccessTest extends ApiTestCase
         self::updateConfiguration('PS_ADMIN_API_FORCE_DEBUG_SECURED', 1);
     }
 
-    /**
-     * @dataProvider getProfilerUrls
-     */
+    #[DataProvider('getProfilerUrls')]
     public function testProfilerIsForbiddenWhenDebugIsSecured(string $url): void
     {
         self::updateConfiguration('PS_ADMIN_API_FORCE_DEBUG_SECURED', 1);

@@ -12,6 +12,7 @@ use AdminAPIKernel;
 use AdminKernel;
 use AppKernel;
 use FrontKernel;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -21,10 +22,9 @@ use PHPUnit\Framework\TestCase;
 class ProdDebugToolsTest extends TestCase
 {
     /**
-     * @dataProvider getKernelClasses
-     *
      * @param class-string<AppKernel> $kernelClass
      */
+    #[DataProvider('getKernelClasses')]
     public function testDebugToolsAreNotLoadedInProd(string $kernelClass): void
     {
         $kernel = new $kernelClass('prod', false);

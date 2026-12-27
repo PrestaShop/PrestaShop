@@ -13,15 +13,14 @@ use CustomerForm;
 use CustomerFormatter;
 use CustomerPersister;
 use FormField;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Smarty;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class CustomerFormTest extends TestCase
 {
-    /**
-     * @dataProvider provideBackParameters
-     */
+    #[DataProvider('provideBackParameters')]
     public function testFillWithNormalizesBack(array $params, ?string $expectedBack): void
     {
         $form = $this->createForm();

@@ -10,6 +10,7 @@ namespace Tests\Integration\Controllers;
 
 use AdminSearchConfControllerCore;
 use Employee;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Tests\Integration\Utility\ContextMockerTrait;
 
@@ -23,9 +24,7 @@ class AdminSearchConfControllerCoreTest extends KernelTestCase
         self::mockContext();
     }
 
-    /**
-     * @dataProvider aliasPermissions
-     */
+    #[DataProvider('aliasPermissions')]
     public function testAddAliasButtonVisibility(bool $canView, bool $canAdd, bool $expected): void
     {
         // Initialize the search settings page with the employee's permissions for Aliases.

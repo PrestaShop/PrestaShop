@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Classes;
 
 use Db;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShopLogger;
 use ReflectionProperty;
 use Shop;
@@ -43,9 +44,7 @@ class PrestaShopLoggerTest extends KernelTestCase
         parent::tearDown();
     }
 
-    /**
-     * @dataProvider provideShopContexts
-     */
+    #[DataProvider('provideShopContexts')]
     public function testIdenticalLogIsWrittenOnce(int $shopContext, ?int $shopContextId): void
     {
         Shop::setContext($shopContext, $shopContextId);

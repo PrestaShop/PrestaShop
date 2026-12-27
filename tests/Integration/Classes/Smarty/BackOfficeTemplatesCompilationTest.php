@@ -8,15 +8,14 @@ declare(strict_types=1);
 
 namespace Tests\Integration\Classes\Smarty;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class BackOfficeTemplatesCompilationTest extends TestCase
 {
     private const TEMPLATES_DIR = _PS_ROOT_DIR_ . '/admin-dev/themes/default/template/';
 
-    /**
-     * @dataProvider getTemplates
-     */
+    #[DataProvider('getTemplates')]
     public function testTemplateDoesNotUseUnregisteredFunctions(string $template): void
     {
         global $smarty;

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\EventListener\API;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShopBundle\EventListener\API\SSLMiddlewareListener;
@@ -20,9 +21,7 @@ use Symfony\Component\HttpKernel\Profiler\ProfilerStorageInterface;
 
 class SSLMiddlewareListenerTest extends TestCase
 {
-    /**
-     * @dataProvider getDebugRoutes
-     */
+    #[DataProvider('getDebugRoutes')]
     public function testDebugRoutesAreForbiddenWhenDebugIsSecured(string $route): void
     {
         $listener = new SSLMiddlewareListener($this->createConfiguration(true), true);
@@ -31,9 +30,7 @@ class SSLMiddlewareListenerTest extends TestCase
         $this->assertSame(Response::HTTP_FORBIDDEN, $this->getResponseStatus($listener, $route, true));
     }
 
-    /**
-     * @dataProvider getDebugRoutes
-     */
+    #[DataProvider('getDebugRoutes')]
     public function testDebugRoutesAreAlwaysForbiddenWithoutDebug(string $route): void
     {
         $listener = new SSLMiddlewareListener($this->createConfiguration(false), false);
@@ -42,9 +39,7 @@ class SSLMiddlewareListenerTest extends TestCase
         $this->assertSame(Response::HTTP_FORBIDDEN, $this->getResponseStatus($listener, $route, true));
     }
 
-    /**
-     * @dataProvider getDebugRoutes
-     */
+    #[DataProvider('getDebugRoutes')]
     public function testDebugRoutesAreReachableWhenDebugIsNotSecured(string $route): void
     {
         $listener = new SSLMiddlewareListener($this->createConfiguration(false), true);

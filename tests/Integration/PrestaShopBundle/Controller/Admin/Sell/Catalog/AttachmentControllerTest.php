@@ -10,6 +10,7 @@ namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Sell\Catalog;
 
 use Attachment;
 use Configuration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\RouterInterface;
 use Tests\Integration\Utility\LoginTrait;
@@ -54,9 +55,7 @@ final class AttachmentControllerTest extends SymfonyIntegrationTestCase
         parent::tearDown();
     }
 
-    /**
-     * @dataProvider getNames
-     */
+    #[DataProvider('getNames')]
     public function testSearchFindsTheNameSentAsQueryParameter(string $name): void
     {
         $this->assertSame(

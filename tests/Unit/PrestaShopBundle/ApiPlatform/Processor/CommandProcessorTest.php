@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\PrestaShopBundle\ApiPlatform\Processor;
 
 use ApiPlatform\Metadata\Post;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\ApiClient\Command\GenerateApiClientSecretCommand;
@@ -22,9 +23,7 @@ class CommandProcessorTest extends TestCase
 {
     private const API_CLIENT_ID = 42;
 
-    /**
-     * @dataProvider getScalarCommandResults
-     */
+    #[DataProvider('getScalarCommandResults')]
     public function testScalarCommandResultIsForwardedToTheApiResource(mixed $commandResult): void
     {
         $payload = $this->processCommandReturning($commandResult, []);
@@ -37,9 +36,8 @@ class CommandProcessorTest extends TestCase
     /**
      * The scalar result is only usable if the CQRS command mapping can reach it, the same way
      * CQRSQueryMapping can reach "_queryResult" for scalar query results.
-     *
-     * @dataProvider getScalarCommandResults
      */
+    #[DataProvider('getScalarCommandResults')]
     public function testScalarCommandResultCanBeMappedByTheCommandMapping(mixed $commandResult): void
     {
         $payload = $this->processCommandReturning($commandResult, ['[_commandResult]' => '[secret]']);

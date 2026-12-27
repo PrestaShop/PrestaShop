@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Grid\Filter;
 
 use ArrayObject;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Grid\Action\Bulk\BulkActionCollection;
 use PrestaShop\PrestaShop\Core\Grid\Action\GridActionCollection;
@@ -54,9 +55,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class GridFilterValueSanitizerTest extends TestCase
 {
-    /**
-     * @dataProvider getFilterValues
-     */
+    #[DataProvider('getFilterValues')]
     public function testSanitize(array $filterValues, array $expectedFilterValues): void
     {
         $filterForm = $this->createFilterForm();
@@ -200,9 +199,7 @@ class GridFilterValueSanitizerTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider getLocales
-     */
+    #[DataProvider('getLocales')]
     public function testNumberValuesDoNotDependOnLocale(string $localeCode): void
     {
         $filterValues = ['quantity' => '1.5', 'weight' => '1,5', 'price' => ['min_field' => '-2', 'max_field' => '1e3']];

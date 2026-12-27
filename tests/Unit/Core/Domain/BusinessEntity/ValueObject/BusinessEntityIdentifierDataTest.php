@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\BusinessEntity\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIdentifierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
@@ -22,9 +23,7 @@ class BusinessEntityIdentifierDataTest extends TestCase
         $this->assertSame('FR12345678901', $identifier->getValue());
     }
 
-    /**
-     * @dataProvider getPaddedValues
-     */
+    #[DataProvider('getPaddedValues')]
     public function testItTrimsTheValueAndKeepsItsInnerSpaces(string $value, string $expectedValue): void
     {
         $this->assertSame($expectedValue, (new BusinessEntityIdentifierData(4, $value))->getValue());
@@ -47,9 +46,7 @@ class BusinessEntityIdentifierDataTest extends TestCase
         $this->assertSame($value, (new BusinessEntityIdentifierData(4, ' ' . $value . ' '))->getValue());
     }
 
-    /**
-     * @dataProvider getInvalidIdentifierIds
-     */
+    #[DataProvider('getInvalidIdentifierIds')]
     public function testItRejectsAnIdentifierTypeThatIsNotAPositiveInteger(int $businessIdentifierId): void
     {
         $this->expectException(BusinessEntityIdentifierConstraintException::class);
@@ -67,9 +64,7 @@ class BusinessEntityIdentifierDataTest extends TestCase
         yield 'negative' => [-1];
     }
 
-    /**
-     * @dataProvider getBlankValues
-     */
+    #[DataProvider('getBlankValues')]
     public function testItRejectsABlankValue(string $value): void
     {
         $this->expectException(BusinessEntityIdentifierConstraintException::class);

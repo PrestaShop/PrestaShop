@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Form\Admin\Sell\BusinessEntity;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Form\ChoiceProvider\BusinessIdentifierChoiceProvider;
 use PrestaShop\PrestaShop\Adapter\Form\ChoiceProvider\ZoneByIdChoiceProvider;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\CleanHtmlValidator;
@@ -134,9 +135,7 @@ class BusinessEntityIdentifiersTypeTest extends TypeTestCase
         $this->assertSame(3, $collection->vars['next_index']);
     }
 
-    /**
-     * @dataProvider provideInvalidTypeIds
-     */
+    #[DataProvider('provideInvalidTypeIds')]
     public function testItRejectsAnInvalidTypeId(string $typeId): void
     {
         $form = $this->submit([

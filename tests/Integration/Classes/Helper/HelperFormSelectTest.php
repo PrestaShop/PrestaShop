@@ -10,6 +10,7 @@ namespace Tests\Integration\Classes\Helper;
 
 use Context;
 use HelperForm;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class HelperFormSelectTest extends TestCase
@@ -32,9 +33,7 @@ class HelperFormSelectTest extends TestCase
         parent::tearDown();
     }
 
-    /**
-     * @dataProvider getSelectFields
-     */
+    #[DataProvider('getSelectFields')]
     public function testSelectFieldRendersOptionsAndSelection(array $options, bool $multiple, mixed $value, array $expectedSelection): void
     {
         $input = [
