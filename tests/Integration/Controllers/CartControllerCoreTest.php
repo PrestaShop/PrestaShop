@@ -12,6 +12,7 @@ use Cart;
 use CartControllerCore;
 use Configuration;
 use Context;
+use Cookie;
 use Currency;
 use CustomizationField;
 use Language;
@@ -26,6 +27,7 @@ use Tools;
 final class CartControllerCoreTest extends KernelTestCase
 {
     private ?Cart $previousCart = null;
+    private ?Cookie $previousCookie = null;
     private ?Currency $previousCurrency = null;
     private ?Cart $cart = null;
     private ?Product $product = null;
@@ -41,6 +43,8 @@ final class CartControllerCoreTest extends KernelTestCase
         $context = Context::getContext();
         $this->previousCart = $context->cart;
         $this->previousCurrency = $context->currency;
+        $this->previousCookie = $context->cookie;
+        $context->cookie = new Cookie('cart-controller-test');
         $context->currency = Currency::getDefaultCurrency();
         $this->previousGet = $_GET;
         $this->previousPost = $_POST;
@@ -48,11 +52,7 @@ final class CartControllerCoreTest extends KernelTestCase
         $_GET = $_POST = [];
         Tools::resetRequest();
 
-        $this->cart = new Cart();
-        $this->cart->id_lang = (int) $context->language->id;
-        $this->cart->id_currency = (int) $context->currency->id;
-        $this->cart->id_shop = (int) $context->shop->id;
-        $this->cart->id_shop_group = (int) $context->shop->id_shop_group;
+        $this->cart = $this->buildCart();
         self::assertTrue($this->cart->add());
         $context->cart = $this->cart;
 
@@ -82,6 +82,8 @@ final class CartControllerCoreTest extends KernelTestCase
         Configuration::updateValue('PS_CUSTOMIZATION_FEATURE_ACTIVE', $this->customizationFeatureActive);
         Context::getContext()->cart = $this->previousCart;
         Context::getContext()->currency = $this->previousCurrency;
+        unset($_COOKIE[Context::getContext()->cookie->getName()]);
+        Context::getContext()->cookie = $this->previousCookie;
         $_GET = $this->previousGet;
         $_POST = $this->previousPost;
         Tools::resetRequest();
@@ -169,6 +171,51 @@ final class CartControllerCoreTest extends KernelTestCase
         $method->invoke($controller);
         $this->assertNoErrors($controller);
         $this->assertQuantity(0);
+    }
+
+    /**
+     * @dataProvider provideChangeModes
+     */
+    public function testNoCartIsCreatedForVisitorWithoutShopCookie(string $mode, string $errorKey): void
+    {
+        $this->useUnsavedCart();
+
+        $controller = $this->changeProduct($mode, 1);
+
+        self::assertNull($this->cart->id);
+        self::assertSame([
+            'Your cart could not be created. Please make sure cookies are enabled in your browser, then try again.',
+        ], $this->readProperty($controller, $errorKey));
+    }
+
+    public function testCartIsCreatedForVisitorWithShopCookie(): void
+    {
+        $this->useUnsavedCart();
+        $_COOKIE[Context::getContext()->cookie->getName()] = 'sent-by-browser';
+
+        $controller = $this->changeProduct('add', 1);
+
+        $this->assertNoErrors($controller);
+        self::assertSame((int) $this->cart->id, (int) Context::getContext()->cookie->id_cart);
+        $this->assertQuantity(1);
+    }
+
+    private function useUnsavedCart(): void
+    {
+        $this->cart->delete();
+        $this->cart = Context::getContext()->cart = $this->buildCart();
+    }
+
+    private function buildCart(): Cart
+    {
+        $context = Context::getContext();
+        $cart = new Cart();
+        $cart->id_lang = (int) $context->language->id;
+        $cart->id_currency = (int) $context->currency->id;
+        $cart->id_shop = (int) $context->shop->id;
+        $cart->id_shop_group = (int) $context->shop->id_shop_group;
+
+        return $cart;
     }
 
     private function changeProduct(string $mode, int $quantity, string $operator = 'up', ?int $productId = null): CartControllerCore
