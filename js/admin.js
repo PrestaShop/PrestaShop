@@ -614,6 +614,11 @@ $(function()
 {
   // Delegate once for all legacy HelperList footers, including dynamically added lists.
   $(document).on('click', '.pagination-items-page[data-list-id][data-items], .pagination-link[data-list-id][data-page]', function (event) {
+    // An older module override may already have handled the click.
+    if (event.isDefaultPrevented()) {
+      return;
+    }
+
     event.preventDefault();
     var link = $(this);
     if (link.parent().hasClass('disabled')) {
