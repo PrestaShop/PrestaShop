@@ -1288,14 +1288,24 @@ function refresh_kpis()
     }
 
     var $content = $(this).children('.kpi-content[data-kpi-source]');
-    var name = this.id.replace(/-/g, '_');
+    var id = this.id;
+    var name = id.replace(/-/g, '_');
+    var functionName = 'refresh_' + name;
     if ($content.length) {
+      // Modules may also refresh one card directly after initialization.
+      if (typeof window[functionName] === 'undefined') {
+        window[functionName] = function (forceRefresh) {
+          var card = document.getElementById(id);
+          if (card) {
+            refreshKpiContent($(card).children('.kpi-content[data-kpi-source]'), name, forceRefresh == true);
+          }
+        };
+      }
       refreshKpiContent($content, name, force);
       return;
     }
 
     // Keep supporting templates that provide their own refresh callback.
-    var functionName = 'refresh_' + name;
     if (typeof window[functionName] === 'function') {
       if (force) {
         window[functionName](true); // force refresh, ignoring cache delay
