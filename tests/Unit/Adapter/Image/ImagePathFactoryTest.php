@@ -45,7 +45,7 @@ class ImagePathFactoryTest extends TestCase
     {
         $imagePathFactory = new ImagePathFactory($pathToBaseDir);
 
-        $this->assertEquals($expected, $imagePathFactory->getPath($entityId));
+        $this->assertSame($expected, $imagePathFactory->getPath($entityId));
     }
 
     public static function getDataForBaseImagePathBuilding(): Generator

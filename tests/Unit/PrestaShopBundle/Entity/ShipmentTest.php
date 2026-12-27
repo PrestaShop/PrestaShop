@@ -26,12 +26,12 @@ class ShipmentTest extends TestCase
         $shipment->setShippingCostTaxIncluded(12.6);
         $shipment->setTrackingNumber('FR123456789');
 
-        $this->assertEquals(1, $shipment->getCarrierId());
-        $this->assertEquals(1, $shipment->getAddressId());
-        $this->assertEquals(1, $shipment->getOrderId());
-        $this->assertEquals(10.5, $shipment->getShippingCostTaxExcluded());
-        $this->assertEquals(12.6, $shipment->getShippingCostTaxIncluded());
-        $this->assertEquals('FR123456789', $shipment->getTrackingNumber());
+        $this->assertSame(1, $shipment->getCarrierId());
+        $this->assertSame(1, $shipment->getAddressId());
+        $this->assertSame(1, $shipment->getOrderId());
+        $this->assertSame(10.5, $shipment->getShippingCostTaxExcluded());
+        $this->assertSame(12.6, $shipment->getShippingCostTaxIncluded());
+        $this->assertSame('FR123456789', $shipment->getTrackingNumber());
     }
 
     public function testShipmentLifecycle(): void
@@ -42,19 +42,19 @@ class ShipmentTest extends TestCase
         $shipment->setDeliveredAt(new DateTime('2024-02-03 15:00:00'));
         $shipment->setCancelledAt(new DateTime('2024-02-04 18:00:00'));
 
-        $this->assertEquals(
+        $this->assertSame(
             '2024-02-01 10:00:00',
             $shipment->getPackedAt()->format('Y-m-d H:i:s')
         );
-        $this->assertEquals(
+        $this->assertSame(
             '2024-02-02 12:00:00',
             $shipment->getShippedAt()->format('Y-m-d H:i:s')
         );
-        $this->assertEquals(
+        $this->assertSame(
             '2024-02-03 15:00:00',
             $shipment->getDeliveredAt()->format('Y-m-d H:i:s')
         );
-        $this->assertEquals(
+        $this->assertSame(
             '2024-02-04 18:00:00',
             $shipment->getCancelledAt()->format('Y-m-d H:i:s')
         );
@@ -70,8 +70,8 @@ class ShipmentTest extends TestCase
         $shipmentProduct->setQuantity(3);
         $shipmentProduct->setShipment($shipment);
 
-        $this->assertEquals(101, $shipmentProduct->getOrderDetailId());
-        $this->assertEquals(3, $shipmentProduct->getQuantity());
+        $this->assertSame(101, $shipmentProduct->getOrderDetailId());
+        $this->assertSame(3, $shipmentProduct->getQuantity());
         $this->assertSame($shipment, $shipmentProduct->getShipment());
     }
 

@@ -26,7 +26,7 @@ class EntitySearchExtensionTest extends TestCase
     {
         $extension = new EntitySearchExtension();
         $fieldValue = $extension->getEntityField($form, $fieldName);
-        $this->assertEquals($expectedValue, $fieldValue);
+        $this->assertSame($expectedValue, $fieldValue);
     }
 
     public static function getEntityFieldData(): Generator

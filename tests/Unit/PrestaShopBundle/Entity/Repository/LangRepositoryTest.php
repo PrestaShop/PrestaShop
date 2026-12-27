@@ -39,21 +39,21 @@ class LangRepositoryTest extends TestCase
         $language = $partialMock->getOneByLocale('en-US');
         $this->assertNotNull($language);
         $this->assertInstanceOf(LanguageInterface::class, $language);
-        $this->assertEquals('en-US', $language->getLocale());
+        $this->assertSame('en-US', $language->getLocale());
         $this->assertEquals($languageMock, $language);
 
         // Second call does not call findOneBy (cached result)
         $language = $partialMock->getOneByLocale('en-US');
         $this->assertNotNull($language);
         $this->assertInstanceOf(LanguageInterface::class, $language);
-        $this->assertEquals('en-US', $language->getLocale());
+        $this->assertSame('en-US', $language->getLocale());
         $this->assertEquals($languageMock, $language);
 
         // Third call by iso code still does not call findOneBy (cached result)
         $language = $partialMock->getOneByIsoCode('en');
         $this->assertNotNull($language);
         $this->assertInstanceOf(LanguageInterface::class, $language);
-        $this->assertEquals('en', $language->getIsoCode());
+        $this->assertSame('en', $language->getIsoCode());
         $this->assertEquals($languageMock, $language);
     }
 
@@ -72,21 +72,21 @@ class LangRepositoryTest extends TestCase
         $language = $partialMock->getOneByIsoCode('en');
         $this->assertNotNull($language);
         $this->assertInstanceOf(LanguageInterface::class, $language);
-        $this->assertEquals('en', $language->getIsoCode());
+        $this->assertSame('en', $language->getIsoCode());
         $this->assertEquals($languageMock, $language);
 
         // Second call does not call findOneBy (cached result)
         $language = $partialMock->getOneByLocale('en-US');
         $this->assertNotNull($language);
         $this->assertInstanceOf(LanguageInterface::class, $language);
-        $this->assertEquals('en', $language->getIsoCode());
+        $this->assertSame('en', $language->getIsoCode());
         $this->assertEquals($languageMock, $language);
 
         // Third call by iso code still does not call findOneBy (cached result)
         $language = $partialMock->getOneByIsoCode('en');
         $this->assertNotNull($language);
         $this->assertInstanceOf(LanguageInterface::class, $language);
-        $this->assertEquals('en', $language->getIsoCode());
+        $this->assertSame('en', $language->getIsoCode());
         $this->assertEquals($languageMock, $language);
     }
 

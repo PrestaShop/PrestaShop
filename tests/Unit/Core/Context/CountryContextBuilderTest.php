@@ -44,7 +44,7 @@ class CountryContextBuilderTest extends ContextBuilderTestCase
         $this->assertEquals($country->id_currency, $countryContext->getCurrencyId());
         $this->assertEquals($country->iso_code, $countryContext->getIsoCode());
         $this->assertEquals($country->call_prefix, $countryContext->getCallPrefix());
-        $this->assertEquals($expectedName, $countryContext->getName());
+        $this->assertSame($expectedName, $countryContext->getName());
         $this->assertEquals($country->contains_states, $countryContext->containsStates());
         $this->assertEquals($country->need_identification_number, $countryContext->isIdentificationNumberNeeded());
         $this->assertEquals($country->need_zip_code, $countryContext->isZipCodeNeeded());

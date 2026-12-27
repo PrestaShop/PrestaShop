@@ -30,6 +30,6 @@ class TitleIdTest extends TestCase
     {
         $valueInitialized = 2;
         $storeId = new TitleId($valueInitialized);
-        $this->assertEquals($storeId->getValue(), $valueInitialized);
+        $this->assertSame($storeId->getValue(), $valueInitialized);
     }
 }

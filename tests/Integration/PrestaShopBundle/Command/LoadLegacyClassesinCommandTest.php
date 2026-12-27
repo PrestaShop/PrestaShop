@@ -110,7 +110,7 @@ class LoadLegacyClassesinCommandTest extends KernelTestCase
         $commandTester->execute([
             'command' => $command->getName(),
         ]);
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
     }
 
     protected function tearDown(): void

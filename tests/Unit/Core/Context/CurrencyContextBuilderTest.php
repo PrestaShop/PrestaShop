@@ -44,15 +44,15 @@ class CurrencyContextBuilderTest extends ContextBuilderTestCase
 
         $currencyContext = $builder->build();
         $this->assertEquals($currency->id, $currencyContext->getId());
-        $this->assertEquals($expectedName, $currencyContext->getName());
+        $this->assertSame($expectedName, $currencyContext->getName());
         $this->assertEquals($currency->getLocalizedNames(), $currencyContext->getLocalizedNames());
         $this->assertEquals($currency->iso_code, $currencyContext->getIsoCode());
         $this->assertEquals($currency->numeric_iso_code, $currencyContext->getNumericIsoCode());
         $this->assertEquals(new DecimalNumber((string) $currency->getConversionRate()), $currencyContext->getConversionRate());
-        $this->assertEquals($expectedSymbol, $currencyContext->getSymbol());
+        $this->assertSame($expectedSymbol, $currencyContext->getSymbol());
         $this->assertEquals($currency->getLocalizedSymbols(), $currencyContext->getLocalizedSymbols());
         $this->assertEquals($currency->precision, $currencyContext->getPrecision());
-        $this->assertEquals($expectedPattern, $currencyContext->getPattern());
+        $this->assertSame($expectedPattern, $currencyContext->getPattern());
         $this->assertEquals($currency->getLocalizedPatterns(), $currencyContext->getLocalizedPatterns());
     }
 

@@ -61,7 +61,7 @@ class DotEnvLayerTest extends TestCase
     public function testGetTypeName()
     {
         $layer = $this->createLayer();
-        $this->assertEquals('dotenv', $layer->getTypeName());
+        $this->assertSame('dotenv', $layer->getTypeName());
     }
 
     public function testGetConstName()

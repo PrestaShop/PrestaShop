@@ -109,7 +109,7 @@ class DisabledEndpointsTest extends ApiTestCase
                 break;
             }
         }
-        $this->assertEquals($expectedEndpointStatus, $foundScope);
+        $this->assertSame($expectedEndpointStatus, $foundScope);
     }
 
     public function getConfigurations(): iterable
@@ -181,7 +181,7 @@ class DisabledEndpointsTest extends ApiTestCase
         }
 
         // If experimental endpoint is enabled the scope is found, if not it was filtered
-        $this->assertEquals($forceExperimentalEndpoints, $foundScope);
+        $this->assertSame($forceExperimentalEndpoints, $foundScope);
     }
 
     public static function getNotFoundEndpoints(): iterable

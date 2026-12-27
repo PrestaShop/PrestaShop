@@ -53,7 +53,7 @@ class GenerateHtaccessCommandTest extends KernelTestCase
         $display = $tester->getDisplay();
 
         // Check exit code
-        $this->assertEquals(0, $tester->getStatusCode(), 'Command did not exit successfully');
+        $this->assertSame(0, $tester->getStatusCode(), 'Command did not exit successfully');
 
         // Check that the command output indicates success
         $this->assertStringContainsString('.htaccess successfully generated', $display);

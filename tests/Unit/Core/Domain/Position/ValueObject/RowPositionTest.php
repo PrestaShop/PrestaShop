@@ -24,9 +24,9 @@ class RowPositionTest extends TestCase
     public function testItIsSuccessfullyConstructed(int $rowId, int $oldPosition, int $newPosition): void
     {
         $rowPosition = new RowPosition($rowId, $oldPosition, $newPosition);
-        $this->assertEquals($rowId, $rowPosition->getRowId());
-        $this->assertEquals($oldPosition, $rowPosition->getOldPosition());
-        $this->assertEquals($newPosition, $rowPosition->getNewPosition());
+        $this->assertSame($rowId, $rowPosition->getRowId());
+        $this->assertSame($oldPosition, $rowPosition->getOldPosition());
+        $this->assertSame($newPosition, $rowPosition->getNewPosition());
     }
 
     public static function getValidValues(): iterable

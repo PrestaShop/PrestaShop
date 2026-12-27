@@ -353,7 +353,7 @@ class RouterProviderTest extends TestCase
             $caughtException = $e;
         }
         $this->assertInstanceOf(RouteNotFoundException::class, $caughtException);
-        $this->assertEquals('Could not find a route matching for legacy controller: AdminCategories', $caughtException->getMessage());
+        $this->assertSame('Could not find a route matching for legacy controller: AdminCategories', $caughtException->getMessage());
 
         $caughtException = null;
 
@@ -363,7 +363,7 @@ class RouterProviderTest extends TestCase
             $caughtException = $e;
         }
         $this->assertInstanceOf(RouteNotFoundException::class, $caughtException);
-        $this->assertEquals('Could not find a route matching for legacy action: AdminProducts:edit', $caughtException->getMessage());
+        $this->assertSame('Could not find a route matching for legacy action: AdminProducts:edit', $caughtException->getMessage());
     }
 
     /**

@@ -23,7 +23,7 @@ class GroupIdTest extends TestCase
     {
         $groupId = new GroupId($value);
 
-        $this->assertEquals($value, $groupId->getValue());
+        $this->assertSame($value, $groupId->getValue());
     }
 
     /**

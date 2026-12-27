@@ -26,7 +26,7 @@ class ReductionTest extends TestCase
     {
         $reduction = new Reduction($type, $value);
 
-        Assert::assertEquals($reduction->getType(), $type);
+        Assert::assertSame($reduction->getType(), $type);
         Assert::assertTrue($reduction->getValue()->equals(new DecimalNumber($value)));
     }
 

@@ -57,7 +57,7 @@ class MultistoreUrlExtensionTest extends TestCase
 
         $result = $extension->generateUrl(25);
 
-        $this->assertEquals('/admin/index.php/categories/test?setShopContext=25', $result);
+        $this->assertSame('/admin/index.php/categories/test?setShopContext=25', $result);
     }
 
     public function testItSetShopContextWithPrefix(): void
@@ -70,7 +70,7 @@ class MultistoreUrlExtensionTest extends TestCase
 
         $result = $extension->generateUrl(25, 'ps-');
 
-        $this->assertEquals('/admin/index.php/categories/test?setShopContext=ps-25', $result);
+        $this->assertSame('/admin/index.php/categories/test?setShopContext=ps-25', $result);
     }
 
     public function testItSetShopContextWithMultipleParameter(): void
@@ -85,7 +85,7 @@ class MultistoreUrlExtensionTest extends TestCase
 
         $result = $extension->generateUrl(25);
 
-        $this->assertEquals('/admin/index.php/categories/test?category_id=12&setShopContext=25', $result);
+        $this->assertSame('/admin/index.php/categories/test?category_id=12&setShopContext=25', $result);
     }
 
     public function testItSetShopContextFromShop(): void
@@ -105,7 +105,7 @@ class MultistoreUrlExtensionTest extends TestCase
 
         $result = $extension->generateShopUrl($shop);
 
-        $this->assertEquals('/admin/index.php/categories/test?setShopContext=s-42', $result);
+        $this->assertSame('/admin/index.php/categories/test?setShopContext=s-42', $result);
     }
 
     public function testItSetShopContextFromShopGroup(): void
@@ -125,7 +125,7 @@ class MultistoreUrlExtensionTest extends TestCase
 
         $result = $extension->generateGroupUrl($shop);
 
-        $this->assertEquals('/admin/index.php/categories/test?setShopContext=g-43', $result);
+        $this->assertSame('/admin/index.php/categories/test?setShopContext=g-43', $result);
     }
 
     protected function mockRequest(InputBag $query): void

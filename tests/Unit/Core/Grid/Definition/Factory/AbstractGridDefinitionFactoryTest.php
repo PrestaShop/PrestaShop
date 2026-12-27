@@ -26,7 +26,7 @@ class AbstractGridDefinitionFactoryTest extends TestCase
             ->expects($this->once())
             ->method('dispatchWithParameters')
             ->willReturnCallback(function (string $hookName, array $parameters) {
-                $this->assertEquals('actionTestIdGridDefinitionModifier', $hookName);
+                $this->assertSame('actionTestIdGridDefinitionModifier', $hookName);
                 $this->assertArrayHasKey('definition', $parameters);
             });
 

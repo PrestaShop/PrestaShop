@@ -27,6 +27,6 @@ class OrderReturnForEditingReturnTest extends TestCase
             ''
         );
 
-        $this->assertEquals('John Doe', $orderReturnForEditing->getCustomerFullName());
+        $this->assertSame('John Doe', $orderReturnForEditing->getCustomerFullName());
     }
 }

@@ -43,13 +43,13 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
         $securitySchemes = $openApi->getComponents()->getSecuritySchemes();
         $oauthSecurityScheme = $securitySchemes['oauth'];
         $this->assertInstanceOf(SecurityScheme::class, $oauthSecurityScheme);
-        $this->assertEquals('oauth2', $oauthSecurityScheme->getType());
-        $this->assertEquals('OAuth 2.0 client credentials Grant', $oauthSecurityScheme->getDescription());
+        $this->assertSame('oauth2', $oauthSecurityScheme->getType());
+        $this->assertSame('OAuth 2.0 client credentials Grant', $oauthSecurityScheme->getDescription());
         $this->assertNotNull($oauthSecurityScheme->getFlows());
         $this->assertNotNull($oauthSecurityScheme->getFlows()->getClientCredentials());
         $clientCredentialsFlow = $oauthSecurityScheme->getFlows()->getClientCredentials();
         $this->assertEmpty($clientCredentialsFlow->getAuthorizationUrl());
-        $this->assertEquals('/admin-api/access_token', $clientCredentialsFlow->getTokenUrl());
+        $this->assertSame('/admin-api/access_token', $clientCredentialsFlow->getTokenUrl());
         $this->assertGreaterThan(0, $clientCredentialsFlow->getScopes()->count());
 
         // We don't test all the scopes as they are gonna evolve with time, but we can test a minimum of them

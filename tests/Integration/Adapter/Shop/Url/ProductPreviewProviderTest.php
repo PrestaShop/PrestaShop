@@ -26,7 +26,7 @@ class ProductPreviewProviderTest extends TestCase
         ;
         $provider = new ProductPreviewProvider($linkMock, true, $employeeId);
         $generatedUrlActive = $provider->getUrl($productId, true);
-        $this->assertEquals($expectedUrlActive, $generatedUrlActive);
+        $this->assertSame($expectedUrlActive, $generatedUrlActive);
 
         $expectedUrlInactive = 'http://superurl';
         $linkMock = $this->createMock(Link::class);

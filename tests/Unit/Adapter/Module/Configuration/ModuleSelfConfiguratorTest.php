@@ -172,13 +172,13 @@ class ModuleSelfConfiguratorTest extends TestCase
             ->method('copy')
             ->willReturnCallback(function (string $originFile, string $targetFile) use ($invokedCount, $basePath) {
                 if ($invokedCount->numberOfInvocations() === 1) {
-                    $this->assertEquals($basePath . '/modules/ganalytics/ganalytics.php', $originFile);
-                    $this->assertEquals($basePath . '/modules/ganalytics/ganalytics_copy.php', $targetFile);
+                    $this->assertSame($basePath . '/modules/ganalytics/ganalytics.php', $originFile);
+                    $this->assertSame($basePath . '/modules/ganalytics/ganalytics_copy.php', $targetFile);
                 }
 
                 if ($invokedCount->numberOfInvocations() === 2) {
-                    $this->assertEquals('http://localhost/img/logo.png', $originFile);
-                    $this->assertEquals($basePath . '/modules/ganalytics/another-logo.png', $targetFile);
+                    $this->assertSame('http://localhost/img/logo.png', $originFile);
+                    $this->assertSame($basePath . '/modules/ganalytics/another-logo.png', $targetFile);
                 }
             });
 

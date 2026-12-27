@@ -26,8 +26,8 @@ class OrderPreviewTest extends TestCase
         self::assertSame(['a'], $instance->getProductDetails());
         self::assertTrue($instance->isVirtual());
         self::assertFalse($instance->isTaxIncluded());
-        self::assertEquals('', $instance->getInvoiceAddressFormatted());
-        self::assertEquals('', $instance->getShippingAddressFormatted());
+        self::assertSame('', $instance->getInvoiceAddressFormatted());
+        self::assertSame('', $instance->getShippingAddressFormatted());
     }
 
     public function testConstructWithInvoiceAddressFormatted(): void
@@ -41,8 +41,8 @@ class OrderPreviewTest extends TestCase
         self::assertSame(['a'], $instance->getProductDetails());
         self::assertTrue($instance->isVirtual());
         self::assertFalse($instance->isTaxIncluded());
-        self::assertEquals('b', $instance->getInvoiceAddressFormatted());
-        self::assertEquals('', $instance->getShippingAddressFormatted());
+        self::assertSame('b', $instance->getInvoiceAddressFormatted());
+        self::assertSame('', $instance->getShippingAddressFormatted());
     }
 
     public function testConstructWithShippingAddressFormatted(): void
@@ -56,7 +56,7 @@ class OrderPreviewTest extends TestCase
         self::assertSame(['a'], $instance->getProductDetails());
         self::assertTrue($instance->isVirtual());
         self::assertFalse($instance->isTaxIncluded());
-        self::assertEquals('b', $instance->getInvoiceAddressFormatted());
-        self::assertEquals('c', $instance->getShippingAddressFormatted());
+        self::assertSame('b', $instance->getInvoiceAddressFormatted());
+        self::assertSame('c', $instance->getShippingAddressFormatted());
     }
 }

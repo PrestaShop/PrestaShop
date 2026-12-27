@@ -109,7 +109,7 @@ class MailTemplateGeneratorTest extends TestCase
             'Invalid core output folder "%s"',
             $fakeFolder
         );
-        $this->assertEquals($expectedMessage, $caughtException->getMessage());
+        $this->assertSame($expectedMessage, $caughtException->getMessage());
     }
 
     public function testInvalidModulesOutputFolders()
@@ -135,7 +135,7 @@ class MailTemplateGeneratorTest extends TestCase
             'Invalid modules output folder "%s"',
             $fakeFolder
         );
-        $this->assertEquals($expectedMessage, $caughtException->getMessage());
+        $this->assertSame($expectedMessage, $caughtException->getMessage());
     }
 
     public function testGenerateTemplates()

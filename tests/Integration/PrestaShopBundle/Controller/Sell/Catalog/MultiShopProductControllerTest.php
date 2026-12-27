@@ -135,7 +135,7 @@ class MultiShopProductControllerTest extends GridControllerTestCase
     {
         $this->updateShopConstraintTokenAttribute($shopContext);
         $products = $this->getFilteredEntitiesFromGrid($listFilters);
-        $this->assertEquals($totalCount, $products->getTotalCount(), sprintf(
+        $this->assertSame($totalCount, $products->getTotalCount(), sprintf(
             'Expected %d product(s) with filters %s but got %d instead',
             $totalCount,
             var_export($listFilters, true),

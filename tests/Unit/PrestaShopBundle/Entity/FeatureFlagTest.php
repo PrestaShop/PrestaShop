@@ -31,13 +31,13 @@ class FeatureFlagTest extends TestCase
         $featureFlag->setLabelWording('a b c d');
         $featureFlag->setLabelDomain('A.B.L');
 
-        $this->assertEquals('prestashop_800', $featureFlag->getName());
+        $this->assertSame('prestashop_800', $featureFlag->getName());
         $this->assertFalse($featureFlag->isEnabled());
-        $this->assertEquals('a_b_c', $featureFlag->getDescriptionWording());
-        $this->assertEquals('A.B.C', $featureFlag->getDescriptionDomain());
-        $this->assertEquals('a b c d', $featureFlag->getLabelWording());
-        $this->assertEquals('A.B.L', $featureFlag->getLabelDomain());
-        $this->assertEquals('env,dotenv,db', $featureFlag->getType());
+        $this->assertSame('a_b_c', $featureFlag->getDescriptionWording());
+        $this->assertSame('A.B.C', $featureFlag->getDescriptionDomain());
+        $this->assertSame('a b c d', $featureFlag->getLabelWording());
+        $this->assertSame('A.B.L', $featureFlag->getLabelDomain());
+        $this->assertSame('env,dotenv,db', $featureFlag->getType());
         $this->assertEquals(['env', 'dotenv', 'db'], $featureFlag->getOrderedTypes());
     }
 

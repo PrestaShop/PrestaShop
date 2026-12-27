@@ -22,6 +22,6 @@ class ModulePermissionTest extends TestCase
     public function testPermissionIsSupported()
     {
         $permission = new ModulePermission('configure');
-        $this->assertEquals('configure', $permission->getValue());
+        $this->assertSame('configure', $permission->getValue());
     }
 }

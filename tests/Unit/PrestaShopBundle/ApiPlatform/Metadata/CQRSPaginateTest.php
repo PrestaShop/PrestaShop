@@ -29,7 +29,7 @@ class CQRSPaginateTest extends TestCase
         // With positioned parameters
         $operation = new CQRSPaginate('/uri');
         $this->assertEquals(QueryListProvider::class, $operation->getProvider());
-        $this->assertEquals('/uri', $operation->getUriTemplate());
+        $this->assertSame('/uri', $operation->getUriTemplate());
         $this->assertEquals([], $operation->getExtraProperties());
         $this->assertEquals(['json'], $operation->getFormats());
 
@@ -50,14 +50,14 @@ class CQRSPaginateTest extends TestCase
             CQRSQuery: 'My\\Namespace\\MyQuery',
         );
         $this->assertEquals(['CQRSQuery' => 'My\\Namespace\\MyQuery'], $operation->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
 
         // Extra properties parameters in constructor
         $operation = new CQRSPaginate(
             extraProperties: ['CQRSQuery' => 'My\\Namespace\\MyQuery'],
         );
         $this->assertEquals(['CQRSQuery' => 'My\\Namespace\\MyQuery'], $operation->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
 
         // Extra properties AND CQRS query parameters in constructor, both values are equals no problem
         $operation = new CQRSPaginate(
@@ -65,16 +65,16 @@ class CQRSPaginateTest extends TestCase
             CQRSQuery: 'My\\Namespace\\MyQuery',
         );
         $this->assertEquals(['CQRSQuery' => 'My\\Namespace\\MyQuery'], $operation->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withCQRSQuery('My\\Namespace\\MyOtherQuery');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['CQRSQuery' => 'My\\Namespace\\MyOtherQuery'], $operation2->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyOtherQuery', $operation2->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyOtherQuery', $operation2->getCQRSQuery());
         // Initial operation not modified of course
         $this->assertEquals(['CQRSQuery' => 'My\\Namespace\\MyQuery'], $operation->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -89,7 +89,7 @@ class CQRSPaginateTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property CQRSQuery and a CQRSQuery argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property CQRSQuery and a CQRSQuery argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testCQRSQueryMapping(): void
@@ -141,7 +141,7 @@ class CQRSPaginateTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property CQRSQueryMapping and a CQRSQueryMapping argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property CQRSQueryMapping and a CQRSQueryMapping argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testItemsField(): void
@@ -151,14 +151,14 @@ class CQRSPaginateTest extends TestCase
             itemsField: 'items',
         );
         $this->assertEquals(['itemsField' => 'items'], $operation->getExtraProperties());
-        $this->assertEquals('items', $operation->getItemsField());
+        $this->assertSame('items', $operation->getItemsField());
 
         // Extra properties parameters in constructor
         $operation = new CQRSPaginate(
             extraProperties: ['itemsField' => 'items'],
         );
         $this->assertEquals(['itemsField' => 'items'], $operation->getExtraProperties());
-        $this->assertEquals('items', $operation->getItemsField());
+        $this->assertSame('items', $operation->getItemsField());
 
         // Extra properties AND CQRS query parameters in constructor, both values are equals no problem
         $operation = new CQRSPaginate(
@@ -166,16 +166,16 @@ class CQRSPaginateTest extends TestCase
             itemsField: 'items',
         );
         $this->assertEquals(['itemsField' => 'items'], $operation->getExtraProperties());
-        $this->assertEquals('items', $operation->getItemsField());
+        $this->assertSame('items', $operation->getItemsField());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withItemsField('combinations');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['itemsField' => 'combinations'], $operation2->getExtraProperties());
-        $this->assertEquals('combinations', $operation2->getItemsField());
+        $this->assertSame('combinations', $operation2->getItemsField());
         // Initial operation not modified of course
         $this->assertEquals(['itemsField' => 'items'], $operation->getExtraProperties());
-        $this->assertEquals('items', $operation->getItemsField());
+        $this->assertSame('items', $operation->getItemsField());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -190,7 +190,7 @@ class CQRSPaginateTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property itemsField and a itemsField argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property itemsField and a itemsField argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testCountFields(): void
@@ -201,14 +201,14 @@ class CQRSPaginateTest extends TestCase
         );
 
         $this->assertEquals(['countField' => 'count'], $operation->getExtraProperties());
-        $this->assertEquals('count', $operation->getCountField());
+        $this->assertSame('count', $operation->getCountField());
 
         // Extra properties parameters in constructor
         $operation = new CQRSPaginate(
             extraProperties: ['countField' => 'count'],
         );
         $this->assertEquals(['countField' => 'count'], $operation->getExtraProperties());
-        $this->assertEquals('count', $operation->getCountField());
+        $this->assertSame('count', $operation->getCountField());
 
         // Extra properties AND CQRS query mapping parameters in constructor, both values are equals no problem
         $operation = new CQRSPaginate(
@@ -216,16 +216,16 @@ class CQRSPaginateTest extends TestCase
             countField: 'count',
         );
         $this->assertEquals(['countField' => 'count'], $operation->getExtraProperties());
-        $this->assertEquals('count', $operation->getCountField());
+        $this->assertSame('count', $operation->getCountField());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withCountField('totalCombinations');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['countField' => 'totalCombinations'], $operation2->getExtraProperties());
-        $this->assertEquals('totalCombinations', $operation2->getCountField());
+        $this->assertSame('totalCombinations', $operation2->getCountField());
         // Initial operation not modified of course
         $this->assertEquals(['countField' => 'count'], $operation->getExtraProperties());
-        $this->assertEquals('count', $operation->getCountField());
+        $this->assertSame('count', $operation->getCountField());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -240,7 +240,7 @@ class CQRSPaginateTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property countField and a countField argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property countField and a countField argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testFiltersClass(): void
@@ -292,7 +292,7 @@ class CQRSPaginateTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property filtersClass and a filtersClass argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property filtersClass and a filtersClass argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testFiltersMapping(): void
@@ -344,7 +344,7 @@ class CQRSPaginateTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property filtersMapping and a filtersMapping argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property filtersMapping and a filtersMapping argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testScopes(): void
@@ -430,7 +430,7 @@ class CQRSPaginateTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property ApiResourceMapping and a ApiResourceMapping argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property ApiResourceMapping and a ApiResourceMapping argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testMultipleArguments(): void
@@ -452,10 +452,10 @@ class CQRSPaginateTest extends TestCase
         $this->assertEquals(QueryListProvider::class, $operation->getProvider());
         $this->assertEquals($resourceMapping, $operation->getApiResourceMapping());
         $this->assertEquals(['master_scope', 'scope1', 'scope2'], $operation->getScopes());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
         $this->assertEquals($queryMapping, $operation->getCQRSQueryMapping());
-        $this->assertEquals('items', $operation->getItemsField());
-        $this->assertEquals('count', $operation->getCountField());
+        $this->assertSame('items', $operation->getItemsField());
+        $this->assertSame('count', $operation->getCountField());
         $this->assertEquals([
             'CQRSQuery' => 'My\\Namespace\\MyQuery',
             'scopes' => ['master_scope', 'scope1', 'scope2'],
@@ -475,10 +475,10 @@ class CQRSPaginateTest extends TestCase
         // Check first clone operation2
         $this->assertEquals(QueryListProvider::class, $operation2->getProvider());
         $this->assertEquals($resourceMapping, $operation2->getApiResourceMapping());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
         $this->assertEquals($queryMapping, $operation2->getCQRSQueryMapping());
-        $this->assertEquals('items', $operation2->getItemsField());
-        $this->assertEquals('count', $operation2->getCountField());
+        $this->assertSame('items', $operation2->getItemsField());
+        $this->assertSame('count', $operation2->getCountField());
         $this->assertEquals(['scope3'], $operation2->getScopes());
         $this->assertEquals([
             'CQRSQuery' => 'My\\Namespace\\MyQuery',
@@ -493,8 +493,8 @@ class CQRSPaginateTest extends TestCase
         $this->assertEquals(QueryListProvider::class, $operation3->getProvider());
         $this->assertEquals($resourceMapping, $operation3->getApiResourceMapping());
         $this->assertEquals($queryMapping, $operation3->getCQRSQueryMapping());
-        $this->assertEquals('combinations', $operation3->getItemsField());
-        $this->assertEquals('count', $operation3->getCountField());
+        $this->assertSame('combinations', $operation3->getItemsField());
+        $this->assertSame('count', $operation3->getCountField());
         $this->assertEquals(['scope3'], $operation3->getScopes());
         $this->assertEquals([
             'CQRSQuery' => 'My\\Namespace\\MyQuery',
@@ -509,10 +509,10 @@ class CQRSPaginateTest extends TestCase
         $this->assertEquals(QueryListProvider::class, $operation->getProvider());
         $this->assertEquals($resourceMapping, $operation->getApiResourceMapping());
         $this->assertEquals(['master_scope', 'scope1', 'scope2'], $operation->getScopes());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
         $this->assertEquals($queryMapping, $operation->getCQRSQueryMapping());
-        $this->assertEquals('items', $operation->getItemsField());
-        $this->assertEquals('count', $operation->getCountField());
+        $this->assertSame('items', $operation->getItemsField());
+        $this->assertSame('count', $operation->getCountField());
         $this->assertEquals([
             'CQRSQuery' => 'My\\Namespace\\MyQuery',
             'scopes' => ['master_scope', 'scope1', 'scope2'],
@@ -574,7 +574,7 @@ class CQRSPaginateTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property experimentalOperation and a experimentalOperation argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property experimentalOperation and a experimentalOperation argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testMinVersion(): void
@@ -589,14 +589,14 @@ class CQRSPaginateTest extends TestCase
             minVersion: '9.2.0',
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Extra properties parameter in constructor
         $operation = new CQRSPaginate(
             extraProperties: ['minVersion' => '9.2.0']
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Extra properties AND minVersion parameters in constructor, no conflict when values are equal
         $operation = new CQRSPaginate(
@@ -604,16 +604,16 @@ class CQRSPaginateTest extends TestCase
             minVersion: '9.2.0',
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withMinVersion('9.3.0');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['minVersion' => '9.3.0'], $operation2->getExtraProperties());
-        $this->assertEquals('9.3.0', $operation2->getMinVersion());
+        $this->assertSame('9.3.0', $operation2->getMinVersion());
         // Initial operation not modified of course
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -628,7 +628,7 @@ class CQRSPaginateTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property minVersion and a minVersion argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property minVersion and a minVersion argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testMaxVersion(): void
@@ -643,14 +643,14 @@ class CQRSPaginateTest extends TestCase
             maxVersion: '9.2.0',
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Extra properties parameter in constructor
         $operation = new CQRSPaginate(
             extraProperties: ['maxVersion' => '9.2.0']
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Extra properties AND maxVersion parameters in constructor, no conflict when values are equal
         $operation = new CQRSPaginate(
@@ -658,16 +658,16 @@ class CQRSPaginateTest extends TestCase
             maxVersion: '9.2.0',
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withMaxVersion('9.3.0');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['maxVersion' => '9.3.0'], $operation2->getExtraProperties());
-        $this->assertEquals('9.3.0', $operation2->getMaxVersion());
+        $this->assertSame('9.3.0', $operation2->getMaxVersion());
         // Initial operation not modified of course
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -682,7 +682,7 @@ class CQRSPaginateTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property maxVersion and a maxVersion argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property maxVersion and a maxVersion argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testDefaultValues(): void
@@ -735,6 +735,6 @@ class CQRSPaginateTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property defaultValues and a defaultValues argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property defaultValues and a defaultValues argument that are different is invalid', $caughtException->getMessage());
     }
 }

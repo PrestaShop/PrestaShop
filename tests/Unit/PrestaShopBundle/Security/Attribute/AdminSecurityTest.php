@@ -27,13 +27,13 @@ class AdminSecurityTest extends TestCase
         );
 
         self::assertEquals('testValue', $adminSecurity->getAttribute());
-        self::assertEquals('testMessage', $adminSecurity->getMessage());
-        self::assertEquals('testDomain', $adminSecurity->getDomain());
-        self::assertEquals('testUrl', $adminSecurity->getUrl());
+        self::assertSame('testMessage', $adminSecurity->getMessage());
+        self::assertSame('testDomain', $adminSecurity->getDomain());
+        self::assertSame('testUrl', $adminSecurity->getUrl());
         self::assertEquals(['testRedirectQueryParamsToKeep'], $adminSecurity->getRedirectQueryParamsToKeep());
-        self::assertEquals(1, $adminSecurity->getStatusCode());
-        self::assertEquals(2, $adminSecurity->getExceptionCode());
-        self::assertEquals('testRedirectRoute', $adminSecurity->getRedirectRoute());
+        self::assertSame(1, $adminSecurity->getStatusCode());
+        self::assertSame(2, $adminSecurity->getExceptionCode());
+        self::assertSame('testRedirectRoute', $adminSecurity->getRedirectRoute());
     }
 
     public function testConstructorWithAttributeStyle(): void
@@ -50,13 +50,13 @@ class AdminSecurityTest extends TestCase
         );
 
         self::assertEquals('testValue', $adminSecurity->getAttribute());
-        self::assertEquals('testMessage', $adminSecurity->getMessage());
-        self::assertEquals('testDomain', $adminSecurity->getDomain());
-        self::assertEquals('testUrl', $adminSecurity->getUrl());
+        self::assertSame('testMessage', $adminSecurity->getMessage());
+        self::assertSame('testDomain', $adminSecurity->getDomain());
+        self::assertSame('testUrl', $adminSecurity->getUrl());
         self::assertEquals(['testRedirectQueryParamsToKeep'], $adminSecurity->getRedirectQueryParamsToKeep());
-        self::assertEquals(1, $adminSecurity->getStatusCode());
-        self::assertEquals(2, $adminSecurity->getExceptionCode());
-        self::assertEquals('testRedirectRoute', $adminSecurity->getRedirectRoute());
+        self::assertSame(1, $adminSecurity->getStatusCode());
+        self::assertSame(2, $adminSecurity->getExceptionCode());
+        self::assertSame('testRedirectRoute', $adminSecurity->getRedirectRoute());
     }
 
     public function testInvalidData(): void

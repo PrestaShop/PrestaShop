@@ -17,7 +17,7 @@ class OrderReturnIdTest extends TestCase
     public function testConstruct(): void
     {
         $orderReturnId = new OrderReturnId(5);
-        $this->assertEquals(5, $orderReturnId->getValue());
+        $this->assertSame(5, $orderReturnId->getValue());
 
         $this->expectException(OrderReturnConstraintException::class);
         new OrderReturnId(-5);

@@ -61,13 +61,13 @@ class LegacyControllerContextBuilderTest extends TestCase
         $legacyController = $builder->build();
 
         $this->assertEquals($className, $legacyController->className);
-        $this->assertEquals('admin', $legacyController->controller_type);
-        $this->assertEquals($expectedControllerName, $legacyController->php_self);
-        $this->assertEquals($expectedControllerName, $legacyController->controller_name);
-        $this->assertEquals(10, $legacyController->id);
-        $this->assertEquals($multishopContext, $legacyController->multishop_context);
-        $this->assertEquals($expectedCurrentIndex, $legacyController->currentIndex);
-        $this->assertEquals($expectedTable, $legacyController->table);
+        $this->assertSame('admin', $legacyController->controller_type);
+        $this->assertSame($expectedControllerName, $legacyController->php_self);
+        $this->assertSame($expectedControllerName, $legacyController->controller_name);
+        $this->assertSame(10, $legacyController->id);
+        $this->assertSame($multishopContext, $legacyController->multishop_context);
+        $this->assertSame($expectedCurrentIndex, $legacyController->currentIndex);
+        $this->assertSame($expectedTable, $legacyController->table);
         $this->assertTrue($legacyController->ajax);
     }
 
@@ -198,14 +198,14 @@ class LegacyControllerContextBuilderTest extends TestCase
         // We don't call setControllerName so the builder falls back on AdminNotFound
         $legacyController = $builder->build();
 
-        $this->assertEquals('NotFound', $legacyController->className);
-        $this->assertEquals('admin', $legacyController->controller_type);
-        $this->assertEquals('AdminNotFound', $legacyController->php_self);
-        $this->assertEquals('AdminNotFound', $legacyController->controller_name);
-        $this->assertEquals(-1, $legacyController->id);
-        $this->assertEquals(ShopConstraint::ALL_SHOPS | ShopConstraint::SHOP_GROUP | ShopConstraint::SHOP, $legacyController->multishop_context);
-        $this->assertEquals('index.php', $legacyController->currentIndex);
-        $this->assertEquals('configuration', $legacyController->table);
+        $this->assertSame('NotFound', $legacyController->className);
+        $this->assertSame('admin', $legacyController->controller_type);
+        $this->assertSame('AdminNotFound', $legacyController->php_self);
+        $this->assertSame('AdminNotFound', $legacyController->controller_name);
+        $this->assertSame(-1, $legacyController->id);
+        $this->assertSame(ShopConstraint::ALL_SHOPS | ShopConstraint::SHOP_GROUP | ShopConstraint::SHOP, $legacyController->multishop_context);
+        $this->assertSame('index.php', $legacyController->currentIndex);
+        $this->assertSame('configuration', $legacyController->table);
         $this->assertFalse($legacyController->ajax);
     }
 

@@ -23,7 +23,7 @@ class CurrencyIdTest extends TestCase
     {
         $currencyId = new CurrencyId($value);
 
-        $this->assertEquals($value, $currencyId->getValue());
+        $this->assertSame($value, $currencyId->getValue());
     }
 
     /**

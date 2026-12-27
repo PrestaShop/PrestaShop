@@ -22,6 +22,6 @@ class ControllerPermissionTest extends TestCase
     public function testPermissionIsSupported()
     {
         $permission = new ControllerPermission('view');
-        $this->assertEquals('view', $permission->getValue());
+        $this->assertSame('view', $permission->getValue());
     }
 }

@@ -76,19 +76,19 @@ class HookDispatcherTest extends KernelTestCase
 
     public function listenerCallback(Event $event, string $eventName): void
     {
-        $this->assertEquals('test_test', $eventName);
+        $this->assertSame('test_test', $eventName);
         $this->testedListenerCallbackCalled = true;
     }
 
     public function listenerCallback2(RenderingHookEvent $event, string $eventName): void
     {
-        $this->assertEquals('test_test_2', $eventName);
+        $this->assertSame('test_test_2', $eventName);
         $event->setContent(['result_test_2']);
     }
 
     public function listenerCallback2b(RenderingHookEvent $event, string $eventName): void
     {
-        $this->assertEquals('test_test_2', $eventName);
+        $this->assertSame('test_test_2', $eventName);
         $event->setContent(['result_test_2b'], 'overriden_listener_name');
     }
 }

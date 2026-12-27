@@ -117,7 +117,7 @@ class PathWithBackUrlExtensionTest extends TestCase
 
         $url = $extension->getPathWithBackUrl('prestashop');
 
-        $this->assertEquals(
+        $this->assertSame(
             $expectedUrl,
             $url
         );

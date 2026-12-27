@@ -69,7 +69,7 @@ class RoutingCacheKeyGeneratorTest extends KernelTestCase
 
         $this->assertInstanceOf(Route::class, $route);
 
-        $this->assertEquals('/modules/demo/demo', $route->getPath());
+        $this->assertSame('/modules/demo/demo', $route->getPath());
         $this->assertEquals([
             '_controller' => 'PsTest\Controller\Admin\DemoController::demoAction',
         ], $route->getDefaults());

@@ -23,7 +23,7 @@ class UrlCleanerTest extends TestCase
     public function testCleanUrl(string $url, array $removedParams, string $expectedUrl): void
     {
         $cleanUrl = UrlCleaner::cleanUrl($url, $removedParams);
-        $this->assertEquals($expectedUrl, $cleanUrl);
+        $this->assertSame($expectedUrl, $cleanUrl);
     }
 
     public static function getUrlsToClean(): iterable

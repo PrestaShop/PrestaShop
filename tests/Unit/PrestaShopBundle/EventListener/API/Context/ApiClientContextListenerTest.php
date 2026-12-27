@@ -42,11 +42,11 @@ class ApiClientContextListenerTest extends ContextEventListenerTestCase
 
         $apiClientContext = $builder->build();
         $this->assertNotNull($apiClientContext->getApiClient());
-        $this->assertEquals($apiId, $apiClientContext->getApiClient()->getId());
-        $this->assertEquals($clientId, $apiClientContext->getApiClient()->getClientId());
+        $this->assertSame($apiId, $apiClientContext->getApiClient()->getId());
+        $this->assertSame($clientId, $apiClientContext->getApiClient()->getClientId());
         $this->assertEquals($scopes, $apiClientContext->getApiClient()->getScopes());
         $this->assertEquals($externalIssuer, $apiClientContext->getApiClient()->getExternalIssuer());
-        $this->assertEquals(42, $apiClientContext->getApiClient()->getShopId());
+        $this->assertSame(42, $apiClientContext->getApiClient()->getShopId());
     }
 
     public function getExpectedClients(): iterable

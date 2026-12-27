@@ -78,15 +78,15 @@ class FormHandlerTest extends TestCase
             ->willReturnCallback(function (string|self $child, ?string $type = null) use ($invokedCount) {
                 if ($invokedCount->numberOfInvocations() === 1) {
                     $this->assertEquals('a', $child);
-                    $this->assertEquals('a', $type);
+                    $this->assertSame('a', $type);
                 }
                 if ($invokedCount->numberOfInvocations() === 2) {
                     $this->assertEquals('b', $child);
-                    $this->assertEquals('b', $type);
+                    $this->assertSame('b', $type);
                 }
                 if ($invokedCount->numberOfInvocations() === 3) {
                     $this->assertEquals('c', $child);
-                    $this->assertEquals('c', $type);
+                    $this->assertSame('c', $type);
                 }
 
                 return $this->formBuilderMock;

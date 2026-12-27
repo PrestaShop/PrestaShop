@@ -55,7 +55,7 @@ class GenerateMailTemplatesCommandTest extends KernelTestCase
             'locale' => 'en',
             'coreOutputFolder' => $outputFolder,
         ]);
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
 
         $finder = new Finder();
         $finder->files()->in($outputFolder);
@@ -96,7 +96,7 @@ class GenerateMailTemplatesCommandTest extends KernelTestCase
             'coreOutputFolder' => $coreOutputFolder,
             'modulesOutputFolder' => $modulesOutputFolder,
         ]);
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
 
         $finder = new Finder();
         $finder->files()->in($outputFolder);

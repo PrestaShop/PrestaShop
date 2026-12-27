@@ -30,7 +30,7 @@ class PaginatedListTest extends TestCase
         // With positioned parameters
         $operation = new PaginatedList('/uri');
         $this->assertEquals(QueryListProvider::class, $operation->getProvider());
-        $this->assertEquals('/uri', $operation->getUriTemplate());
+        $this->assertSame('/uri', $operation->getUriTemplate());
         $this->assertEquals([], $operation->getExtraProperties());
         $this->assertEquals(['json'], $operation->getFormats());
 
@@ -93,7 +93,7 @@ class PaginatedListTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property filtersClass and a filtersClass argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property filtersClass and a filtersClass argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testFiltersMapping(): void
@@ -145,7 +145,7 @@ class PaginatedListTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property filtersMapping and a filtersMapping argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property filtersMapping and a filtersMapping argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testScopes(): void
@@ -231,7 +231,7 @@ class PaginatedListTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property ApiResourceMapping and a ApiResourceMapping argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property ApiResourceMapping and a ApiResourceMapping argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testGridDataFactory(): void
@@ -241,23 +241,23 @@ class PaginatedListTest extends TestCase
             gridDataFactory: 'prestashop.core.api.query_builder.hook'
         );
         $this->assertEquals(['gridDataFactory' => 'prestashop.core.api.query_builder.hook'], $operation->getExtraProperties());
-        $this->assertEquals('prestashop.core.api.query_builder.hook', $operation->getGridDataFactory());
+        $this->assertSame('prestashop.core.api.query_builder.hook', $operation->getGridDataFactory());
 
         // Extra properties parameters in constructor
         $operation = new PaginatedList(
             extraProperties: ['gridDataFactory' => 'prestashop.core.api.query_builder.hook']
         );
         $this->assertEquals(['gridDataFactory' => 'prestashop.core.api.query_builder.hook'], $operation->getExtraProperties());
-        $this->assertEquals('prestashop.core.api.query_builder.hook', $operation->getGridDataFactory());
+        $this->assertSame('prestashop.core.api.query_builder.hook', $operation->getGridDataFactory());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withGridDataFactory('prestashop.core.api.query_builder.hook2');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['gridDataFactory' => 'prestashop.core.api.query_builder.hook2'], $operation2->getExtraProperties());
-        $this->assertEquals('prestashop.core.api.query_builder.hook2', $operation2->getGridDataFactory());
+        $this->assertSame('prestashop.core.api.query_builder.hook2', $operation2->getGridDataFactory());
         // Initial operation not modified of course
         $this->assertEquals(['gridDataFactory' => 'prestashop.core.api.query_builder.hook'], $operation->getExtraProperties());
-        $this->assertEquals('prestashop.core.api.query_builder.hook', $operation->getGridDataFactory());
+        $this->assertSame('prestashop.core.api.query_builder.hook', $operation->getGridDataFactory());
     }
 
     public function testMultipleArguments(): void
@@ -275,7 +275,7 @@ class PaginatedListTest extends TestCase
         $this->assertEquals(QueryListProvider::class, $operation->getProvider());
         $this->assertEquals($resourceMapping, $operation->getApiResourceMapping());
         $this->assertEquals(['master_scope', 'scope1', 'scope2'], $operation->getScopes());
-        $this->assertEquals('prestashop.core.api.query_builder.hook', $operation->getGridDataFactory());
+        $this->assertSame('prestashop.core.api.query_builder.hook', $operation->getGridDataFactory());
         $this->assertEquals([
             'scopes' => ['master_scope', 'scope1', 'scope2'],
             'ApiResourceMapping' => $resourceMapping,
@@ -292,7 +292,7 @@ class PaginatedListTest extends TestCase
         // Check first clone operation2
         $this->assertEquals(QueryListProvider::class, $operation2->getProvider());
         $this->assertEquals($resourceMapping, $operation2->getApiResourceMapping());
-        $this->assertEquals('prestashop.core.api.query_builder.hook', $operation2->getGridDataFactory());
+        $this->assertSame('prestashop.core.api.query_builder.hook', $operation2->getGridDataFactory());
         $this->assertEquals(['scope3'], $operation2->getScopes());
         $this->assertEquals([
             'scopes' => ['scope3'],
@@ -303,7 +303,7 @@ class PaginatedListTest extends TestCase
         // Check second clone operation3
         $this->assertEquals(QueryListProvider::class, $operation3->getProvider());
         $this->assertEquals($resourceMapping, $operation3->getApiResourceMapping());
-        $this->assertEquals('prestashop.core.api.query_builder.hook2', $operation3->getGridDataFactory());
+        $this->assertSame('prestashop.core.api.query_builder.hook2', $operation3->getGridDataFactory());
         $this->assertEquals(['scope3'], $operation3->getScopes());
         $this->assertEquals([
             'scopes' => ['scope3'],
@@ -373,7 +373,7 @@ class PaginatedListTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property experimentalOperation and a experimentalOperation argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property experimentalOperation and a experimentalOperation argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testMinVersion(): void
@@ -388,14 +388,14 @@ class PaginatedListTest extends TestCase
             minVersion: '9.2.0',
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Extra properties parameter in constructor
         $operation = new PaginatedList(
             extraProperties: ['minVersion' => '9.2.0']
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Extra properties AND minVersion parameters in constructor, no conflict when values are equal
         $operation = new PaginatedList(
@@ -403,16 +403,16 @@ class PaginatedListTest extends TestCase
             minVersion: '9.2.0',
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withMinVersion('9.3.0');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['minVersion' => '9.3.0'], $operation2->getExtraProperties());
-        $this->assertEquals('9.3.0', $operation2->getMinVersion());
+        $this->assertSame('9.3.0', $operation2->getMinVersion());
         // Initial operation not modified of course
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -427,7 +427,7 @@ class PaginatedListTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property minVersion and a minVersion argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property minVersion and a minVersion argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testMaxVersion(): void
@@ -442,14 +442,14 @@ class PaginatedListTest extends TestCase
             maxVersion: '9.2.0',
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Extra properties parameter in constructor
         $operation = new PaginatedList(
             extraProperties: ['maxVersion' => '9.2.0']
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Extra properties AND maxVersion parameters in constructor, no conflict when values are equal
         $operation = new PaginatedList(
@@ -457,16 +457,16 @@ class PaginatedListTest extends TestCase
             maxVersion: '9.2.0',
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withMaxVersion('9.3.0');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['maxVersion' => '9.3.0'], $operation2->getExtraProperties());
-        $this->assertEquals('9.3.0', $operation2->getMaxVersion());
+        $this->assertSame('9.3.0', $operation2->getMaxVersion());
         // Initial operation not modified of course
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -481,7 +481,7 @@ class PaginatedListTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property maxVersion and a maxVersion argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property maxVersion and a maxVersion argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testDefaultValues(): void
@@ -534,6 +534,6 @@ class PaginatedListTest extends TestCase
 
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property defaultValues and a defaultValues argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property defaultValues and a defaultValues argument that are different is invalid', $caughtException->getMessage());
     }
 }
