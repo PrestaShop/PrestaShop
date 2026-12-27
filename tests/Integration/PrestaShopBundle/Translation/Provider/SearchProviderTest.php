@@ -24,12 +24,9 @@ class SearchProviderTest extends TestCase
 
     protected function setUp(): void
     {
-        $loader = $this->getMockBuilder(LoaderInterface::class)
-            ->getMock()
+        $loader = $this->createMock(LoaderInterface::class)
         ;
-        $externalSystemProvider = $this->getMockBuilder(ExternalModuleLegacySystemProvider::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $externalSystemProvider = $this->createMock(ExternalModuleLegacySystemProvider::class)
         ;
 
         $resourcesDir = __DIR__ . '/../../../../Resources/translations';

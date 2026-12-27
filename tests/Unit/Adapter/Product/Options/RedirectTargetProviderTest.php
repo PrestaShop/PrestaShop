@@ -142,9 +142,7 @@ class RedirectTargetProviderTest extends TestCase
     private function getLegacyContext(?array $mockOptions = null): LegacyContext
     {
         $legacyContext = $this
-            ->getMockBuilder(LegacyContext::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+            ->createMock(LegacyContext::class)
         ;
 
         $languageId = $mockOptions['language_id'] ?? null;
@@ -174,9 +172,7 @@ class RedirectTargetProviderTest extends TestCase
     private function getCategoryPreviewRepository(?array $mockOptions = null): CategoryPreviewRepository
     {
         $categoryPreviewRepository = $this
-            ->getMockBuilder(CategoryPreviewRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+            ->createMock(CategoryPreviewRepository::class)
         ;
 
         $languageId = $mockOptions['language_id'] ?? null;
@@ -221,9 +217,7 @@ class RedirectTargetProviderTest extends TestCase
     private function getProductPreviewRepositoryMock(?array $mockOptions = null): ProductPreviewRepository
     {
         $productPreviewRepository = $this
-            ->getMockBuilder(ProductPreviewRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+            ->createMock(ProductPreviewRepository::class)
         ;
 
         $productId = $mockOptions['product_id'] ?? null;

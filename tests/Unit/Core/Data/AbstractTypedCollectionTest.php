@@ -202,9 +202,7 @@ class AbstractTypedCollectionTest extends TestCase
         $collection = new TestCollection();
         $this->assertCount(0, $collection);
 
-        $elementMock = $this->getMockBuilder(CollectionTestElement::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $elementMock = $this->createMock(CollectionTestElement::class)
         ;
 
         $collection->add($elementMock);

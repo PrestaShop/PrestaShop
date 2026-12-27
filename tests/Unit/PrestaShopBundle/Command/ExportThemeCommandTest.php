@@ -38,13 +38,9 @@ class ExportThemeCommandTest extends TestCase
 
     protected function mockThemeRepository(): ThemeRepository
     {
-        $themeMock = $this->getMockBuilder(Theme::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $themeMock = $this->createMock(Theme::class);
 
-        $themeRepositoryMock = $this->getMockBuilder(ThemeRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $themeRepositoryMock = $this->createMock(ThemeRepository::class);
 
         $themeRepositoryMock->method('getInstanceByName')
             ->willReturn($themeMock);
@@ -54,23 +50,17 @@ class ExportThemeCommandTest extends TestCase
 
     protected function mockTranslator(): Translator
     {
-        return $this->getMockBuilder(Translator::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(Translator::class);
     }
 
     protected function mockThemeExporter(): ThemeExporter
     {
-        return $this->getMockBuilder(ThemeExporter::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(ThemeExporter::class);
     }
 
     protected function mockContainer(): Container
     {
-        $containerMock = $this->getMockBuilder(Container::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $containerMock = $this->createMock(Container::class);
 
         $themeRepositoryMock = $this->mockThemeRepository();
         $translatorMock = $this->mockTranslator();
@@ -96,13 +86,9 @@ class ExportThemeCommandTest extends TestCase
 
     protected function mockHelperSet(): HelperSet
     {
-        $helperSetMock = $this->getMockBuilder(HelperSet::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $helperSetMock = $this->createMock(HelperSet::class);
 
-        $formatterHelperMock = $this->getMockBuilder(FormatterHelper::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $formatterHelperMock = $this->createMock(FormatterHelper::class);
 
         $helperSetMock->method('get')
             ->with('formatter')

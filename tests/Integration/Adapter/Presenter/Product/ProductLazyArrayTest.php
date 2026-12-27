@@ -103,18 +103,15 @@ class ProductLazyArrayTest extends TestCase
     {
         parent::setUp();
 
-        $this->mockConfiguration = $this->getMockBuilder(Configuration::class)
-            ->disableOriginalConstructor()->getMock()
+        $this->mockConfiguration = $this->createMock(Configuration::class)
         ;
-        $this->mockImageRetriever = $this->getMockBuilder(ImageRetriever::class)
-            ->disableOriginalConstructor()->getMock();
+        $this->mockImageRetriever = $this->createMock(ImageRetriever::class);
         $this->mockImageRetriever
             ->method('getAllProductImages')
             ->willReturn([])
         ;
 
-        $this->mockHookManager = $this->getMockBuilder(HookManager::class)
-            ->disableOriginalConstructor()->getMock()
+        $this->mockHookManager = $this->createMock(HookManager::class)
         ;
         $this->mockLanguage = $this->getMockBuilder(Language::class)
             ->disableOriginalConstructor()->getMock()
@@ -127,17 +124,13 @@ class ProductLazyArrayTest extends TestCase
         $this->mockLink = $this->getMockBuilder(Link::class)
             ->disableOriginalConstructor()->getMock()
         ;
-        $this->mockPriceFormatter = $this->getMockBuilder(PriceFormatter::class)
-            ->disableOriginalConstructor()->getMock()
+        $this->mockPriceFormatter = $this->createMock(PriceFormatter::class)
         ;
-        $this->mockProductColorsRetriever = $this->getMockBuilder(ProductColorsRetriever::class)
-            ->disableOriginalConstructor()->getMock()
+        $this->mockProductColorsRetriever = $this->createMock(ProductColorsRetriever::class)
         ;
-        $this->mockProductPresentationSettings = $this->getMockBuilder(ProductPresentationSettings::class)
-            ->disableOriginalConstructor()->getMock()
+        $this->mockProductPresentationSettings = $this->createMock(ProductPresentationSettings::class)
         ;
-        $this->mockTranslatorInterface = $this->getMockBuilder(TranslatorInterface::class)
-            ->disableOriginalConstructor()->getMock()
+        $this->mockTranslatorInterface = $this->createMock(TranslatorInterface::class)
         ;
         $this->mockTranslatorInterface
             ->method('trans')

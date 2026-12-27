@@ -277,9 +277,7 @@ class ExchangeRateProviderTest extends TestCase
      */
     private function buildCircuitBreakerMock($feedContent, $feedUrl)
     {
-        $circuitBreakerMock = $this->getMockBuilder(CircuitBreakerInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $circuitBreakerMock = $this->createMock(CircuitBreakerInterface::class)
         ;
 
         $circuitBreakerMock

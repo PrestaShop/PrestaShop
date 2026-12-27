@@ -166,9 +166,7 @@ class FeatureFlagManagerTest extends TestCase
 
     private function createContainerInterfaceMock($envLayer, $queryLayer, $dotenvLayer, $dbLayer)
     {
-        $mock = $this->getMockBuilder(ContainerInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mock = $this->createMock(ContainerInterface::class);
 
         $mock->expects($this->atLeastOnce())
             ->method('has')
@@ -195,9 +193,7 @@ class FeatureFlagManagerTest extends TestCase
 
     private function createFeatureFlagRepositoryMock(FeatureFlag $featureFlag)
     {
-        $mock = $this->getMockBuilder(FeatureFlagRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mock = $this->createMock(FeatureFlagRepository::class);
 
         $mock->expects($this->any())
             ->method('getByName')

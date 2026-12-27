@@ -26,9 +26,7 @@ class MaterialChoiceTableTypeTest extends TestCase
         array $expectedReturn
     ): void {
         $mockForm = $this
-            ->getMockBuilder(FormInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(FormInterface::class);
 
         $mockForm
             ->expects($this->once())

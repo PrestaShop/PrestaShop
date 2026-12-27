@@ -25,9 +25,7 @@ class UpdateSchemaCommandTest extends TestCase
     protected function setUp(): void
     {
         $manager = $this
-            ->getMockBuilder(EntityManager::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(EntityManager::class);
         $this->command = new UpdateSchemaCommand(
             'prestashop',
             'ps',

@@ -73,9 +73,7 @@ class ThemeExporterTest extends TestCase
 
         $this->dumperMock = new XliffFileDumper();
 
-        $this->zipManagerMock = $this->getMockBuilder(ZipManager::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $this->zipManagerMock = $this->createMock(ZipManager::class);
 
         $this->mockFilesystem();
 
@@ -132,9 +130,7 @@ class ThemeExporterTest extends TestCase
 
     protected function mockThemeExtractor(): void
     {
-        $this->extractorMock = $this->getMockBuilder(ThemeExtractor::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $this->extractorMock = $this->createMock(ThemeExtractor::class);
 
         $this->extractorMock->method('setOutputPath')
             ->willReturn($this->extractorMock);
@@ -142,9 +138,7 @@ class ThemeExporterTest extends TestCase
 
     protected function mockThemeRepository(): void
     {
-        $this->repositoryMock = $this->getMockBuilder(ThemeRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $this->repositoryMock = $this->createMock(ThemeRepository::class);
 
         $this->repositoryMock->method('getInstanceByName')
             ->willReturn(new Theme([
@@ -155,9 +149,7 @@ class ThemeExporterTest extends TestCase
 
     protected function mockFilesystem(): void
     {
-        $this->filesystemMock = $this->getMockBuilder(Filesystem::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $this->filesystemMock = $this->createMock(Filesystem::class);
 
         $this->filesystemMock->method('mkdir')
             ->willReturn(null);
@@ -167,9 +159,7 @@ class ThemeExporterTest extends TestCase
 
     protected function mockFinder(): void
     {
-        $finderMock = $this->getMockBuilder(Finder::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $finderMock = $this->createMock(Finder::class);
 
         $finderMock->method('in')
             ->willReturn($finderMock);
@@ -179,9 +169,7 @@ class ThemeExporterTest extends TestCase
 
     protected function mockThemeProvider(): void
     {
-        $this->providerMock = $this->getMockBuilder(ThemeProvider::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $this->providerMock = $this->createMock(ThemeProvider::class);
 
         $this->providerMock->method('getCatalogueFromPaths')
             ->willReturn(new MessageCatalogue(

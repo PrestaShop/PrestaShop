@@ -32,13 +32,9 @@ class NumberTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->latinSymbolList = $this->getMockBuilder(NumberSymbolList::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $this->latinSymbolList = $this->createMock(NumberSymbolList::class);
 
-        $this->arabSymbolList = $this->getMockBuilder(NumberSymbolList::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $this->arabSymbolList = $this->createMock(NumberSymbolList::class);
 
         $this->latinNumberSpec = new NumberSpecification(
             '',

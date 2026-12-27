@@ -20,15 +20,11 @@ class LayoutVariablesBuilderTest extends TestCase
     public function testConstructor()
     {
         /** @var HookDispatcherInterface&MockObject $dispatcherMock */
-        $dispatcherMock = $this->getMockBuilder(HookDispatcherInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $dispatcherMock = $this->createMock(HookDispatcherInterface::class)
         ;
 
         /** @var LanguageDefaultFontsCatalog&MockObject $fontCatalog */
-        $fontCatalog = $this->getMockBuilder(LanguageDefaultFontsCatalog::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $fontCatalog = $this->createMock(LanguageDefaultFontsCatalog::class)
         ;
 
         $builder = new LayoutVariablesBuilder($dispatcherMock, $fontCatalog);
@@ -124,9 +120,7 @@ class LayoutVariablesBuilderTest extends TestCase
      */
     private function createHookDispatcherMock(array $expectedVariables, LayoutInterface $mailLayout)
     {
-        $dispatcherMock = $this->getMockBuilder(HookDispatcherInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $dispatcherMock = $this->createMock(HookDispatcherInterface::class)
         ;
 
         $dispatcherMock
@@ -155,9 +149,7 @@ class LayoutVariablesBuilderTest extends TestCase
      */
     private function buildLanguageMock($isoCode = 'en', $isRTL = false)
     {
-        $languageMock = $this->getMockBuilder(LanguageInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $languageMock = $this->createMock(LanguageInterface::class)
         ;
 
         $languageMock
@@ -186,9 +178,7 @@ class LayoutVariablesBuilderTest extends TestCase
      */
     private function buildLayoutMock(array $expectedMethods)
     {
-        $layoutMock = $this->getMockBuilder(LayoutInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $layoutMock = $this->createMock(LayoutInterface::class)
         ;
 
         foreach ($expectedMethods as $methodName => $returnValue) {
@@ -207,9 +197,7 @@ class LayoutVariablesBuilderTest extends TestCase
      */
     private function buildFontCatalog()
     {
-        $fontCatalog = $this->getMockBuilder(LanguageDefaultFontsCatalog::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $fontCatalog = $this->createMock(LanguageDefaultFontsCatalog::class)
         ;
 
         $fontCatalog

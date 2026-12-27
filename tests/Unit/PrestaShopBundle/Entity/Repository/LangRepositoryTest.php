@@ -92,14 +92,10 @@ class LangRepositoryTest extends TestCase
 
     public function testInternalAbsentCache()
     {
-        $entityManagerMock = $this->getMockBuilder(EntityManager::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $entityManagerMock = $this->createMock(EntityManager::class)
         ;
 
-        $classMetadataMock = $this->getMockBuilder(ClassMetadata::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $classMetadataMock = $this->createMock(ClassMetadata::class)
         ;
 
         $partialMock = $this->getMockBuilder(LangRepository::class)
@@ -140,14 +136,10 @@ class LangRepositoryTest extends TestCase
      */
     private function buildPartialMock(array $expectedCriteria, LanguageInterface $language)
     {
-        $entityManagerMock = $this->getMockBuilder(EntityManager::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $entityManagerMock = $this->createMock(EntityManager::class)
         ;
 
-        $classMetadataMock = $this->getMockBuilder(ClassMetadata::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $classMetadataMock = $this->createMock(ClassMetadata::class)
         ;
 
         $partialMock = $this->getMockBuilder(LangRepository::class)
@@ -173,9 +165,7 @@ class LangRepositoryTest extends TestCase
      */
     private function buildLanguageMock()
     {
-        $languageMock = $this->getMockBuilder(LanguageInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $languageMock = $this->createMock(LanguageInterface::class)
         ;
 
         $languageMock

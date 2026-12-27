@@ -30,13 +30,11 @@ class HookDescriptionGeneratorTest extends TestCase
         parent::setUp();
 
         $this->stringValidatorMock = $this
-            ->getMockBuilder(StringValidatorInterface::class)
-            ->getMock()
+            ->createMock(StringValidatorInterface::class)
         ;
 
         $this->stringModifierMock = $this
-            ->getMockBuilder(StringModifierInterface::class)
-            ->getMock()
+            ->createMock(StringModifierInterface::class)
         ;
     }
 

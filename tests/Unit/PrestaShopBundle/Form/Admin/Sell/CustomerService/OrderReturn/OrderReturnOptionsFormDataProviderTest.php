@@ -19,9 +19,7 @@ class OrderReturnOptionsFormDataProviderTest extends TestCase
         $expectedReturn = [];
 
         $mockDataConfiguration = $this
-            ->getMockBuilder(DataConfigurationInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(DataConfigurationInterface::class);
 
         $mockDataConfiguration
             ->expects($this->once())
@@ -39,9 +37,7 @@ class OrderReturnOptionsFormDataProviderTest extends TestCase
         $expectedReturn = [];
 
         $mockDataConfiguration = $this
-            ->getMockBuilder(DataConfigurationInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(DataConfigurationInterface::class);
 
         $mockDataConfiguration
             ->expects($this->once())

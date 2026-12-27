@@ -39,9 +39,7 @@ class EntityLinkBuilderFactoryTest extends TestCase
      */
     private function getEntityLinkBuilderMock(array $managedEntities)
     {
-        $builderMock = $this->getMockBuilder(EntityLinkBuilderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $builderMock = $this->createMock(EntityLinkBuilderInterface::class)
         ;
 
         $builderMock

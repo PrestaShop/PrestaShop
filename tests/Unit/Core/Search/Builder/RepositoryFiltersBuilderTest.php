@@ -170,9 +170,7 @@ class RepositoryFiltersBuilderTest extends TestCase
      */
     private function buildRepositoryByFilterIdMock(array $filters, string $filterId): AdminFilterRepository
     {
-        $repositoryMock = $this->getMockBuilder(AdminFilterRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $repositoryMock = $this->createMock(AdminFilterRepository::class)
         ;
 
         $adminFilterMock = $this->buildAdminFilterMock($filters);
@@ -205,9 +203,7 @@ class RepositoryFiltersBuilderTest extends TestCase
      */
     private function buildRepositoryByRouteMock(array $filters, string $controller, string $action): AdminFilterRepository
     {
-        $repositoryMock = $this->getMockBuilder(AdminFilterRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $repositoryMock = $this->createMock(AdminFilterRepository::class)
         ;
 
         $adminFilterMock = $this->buildAdminFilterMock($filters);
@@ -237,9 +233,7 @@ class RepositoryFiltersBuilderTest extends TestCase
      */
     private function buildUnusedRepository(): AdminFilterRepository
     {
-        $repositoryMock = $this->getMockBuilder(AdminFilterRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $repositoryMock = $this->createMock(AdminFilterRepository::class)
         ;
 
         $repositoryMock
@@ -262,9 +256,7 @@ class RepositoryFiltersBuilderTest extends TestCase
      */
     private function buildAdminFilterMock(array $filters): AdminFilter
     {
-        $adminFilterMock = $this->getMockBuilder(AdminFilter::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $adminFilterMock = $this->createMock(AdminFilter::class)
         ;
 
         $adminFilterMock
@@ -281,9 +273,7 @@ class RepositoryFiltersBuilderTest extends TestCase
      */
     private function buildEmployeeProviderMock(): ContextEmployeeProviderInterface
     {
-        $employeeProviderMock = $this->getMockBuilder(ContextEmployeeProviderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $employeeProviderMock = $this->createMock(ContextEmployeeProviderInterface::class)
         ;
 
         $employeeProviderMock
@@ -302,9 +292,7 @@ class RepositoryFiltersBuilderTest extends TestCase
      */
     private function buildRequestMock(string $controller): Request
     {
-        $requestMock = $this->getMockBuilder(Request::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $requestMock = $this->createMock(Request::class)
         ;
 
         $requestMock

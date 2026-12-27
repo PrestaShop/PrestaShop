@@ -159,12 +159,8 @@ class AbstractFormTest extends TestCase
 
     protected function getMockAbstractForm(array $fields): AbstractForm
     {
-        $mockSmarty = $this->getMockBuilder(Smarty::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $mockTranslatorInterface = $this->getMockBuilder(TranslatorInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockSmarty = $this->createMock(Smarty::class);
+        $mockTranslatorInterface = $this->createMock(TranslatorInterface::class);
         $mockTranslatorInterface
             ->method('trans')
             ->willReturnArgument(0);

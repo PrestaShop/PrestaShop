@@ -23,9 +23,7 @@ class DbLayerTest extends TestCase
 
         $this->featureFlag = new FeatureFlag(self::FEATURE_FLAG_TEST);
 
-        $this->featureFlagRepository = $this->getMockBuilder(FeatureFlagRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $this->featureFlagRepository = $this->createMock(FeatureFlagRepository::class);
 
         $this->featureFlagRepository->expects($this->any())
             ->method('getByName')

@@ -87,33 +87,27 @@ class ProductToolbarButtonsProviderTest extends TestCase
 
     private function buildProvider(bool $withStats): ProductToolbarButtonsProvider
     {
-        $translatorMock = $this->getMockBuilder(TranslatorInterface::class)->getMock();
+        $translatorMock = $this->createMock(TranslatorInterface::class);
         $translatorMock
             ->method('trans')
             ->willReturnArgument(0)
         ;
-        $routerMock = $this->getMockBuilder(RouterInterface::class)->getMock();
+        $routerMock = $this->createMock(RouterInterface::class);
         $routerMock
             ->expects($this->once())
             ->method('generate')
             ->with('admin_products_light_list')
             ->willReturn('http://local.light_product_list')
         ;
-        $helpProviderMock = $this->getMockBuilder(HelpProvider::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $helpProviderMock = $this->createMock(HelpProvider::class);
         $helpProviderMock
             ->expects($this->once())
             ->method('getUrl')
             ->with('AdminProducts')
             ->willReturn('http://help.product.com')
         ;
-        $moduleDataProviderMock = $this->getMockBuilder(ModuleDataProvider::class)
-            ->disableOriginalConstructor()
-            ->getMock();
-        $legacyContextMock = $this->getMockBuilder(LegacyContext::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $moduleDataProviderMock = $this->createMock(ModuleDataProvider::class);
+        $legacyContextMock = $this->createMock(LegacyContext::class);
 
         if ($withStats) {
             $moduleDataProviderMock

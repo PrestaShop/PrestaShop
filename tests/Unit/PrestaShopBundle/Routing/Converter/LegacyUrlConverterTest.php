@@ -269,9 +269,7 @@ class LegacyUrlConverterTest extends TestCase
         ]);
         $request->overrideGlobals();
 
-        $contextMock = $this->getMockBuilder(RequestContext::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $contextMock = $this->createMock(RequestContext::class);
         $contextMock
             ->expects($this->once())
             ->method('fromRequest')
@@ -420,9 +418,7 @@ class LegacyUrlConverterTest extends TestCase
         ));
 
         $mockRouter = $this
-            ->getMockBuilder(Router::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(Router::class);
 
         $mockRouter
             ->method('getRouteCollection')
@@ -459,9 +455,7 @@ class LegacyUrlConverterTest extends TestCase
         $routeCollection = $this->buildRouteCollection($routes);
 
         $mockRouter = $this
-            ->getMockBuilder(Router::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(Router::class);
 
         $mockRouter
             ->method('getRouteCollection')

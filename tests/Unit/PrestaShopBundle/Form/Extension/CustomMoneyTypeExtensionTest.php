@@ -59,7 +59,7 @@ class CustomMoneyTypeExtensionTest extends TestCase
      */
     private function mockFormView(): FormView
     {
-        return $this->getMockBuilder(FormView::class)->getMock();
+        return $this->createMock(FormView::class);
     }
 
     /**
@@ -67,7 +67,7 @@ class CustomMoneyTypeExtensionTest extends TestCase
      */
     private function mockFormInterface(): FormInterface
     {
-        return $this->getMockBuilder(FormInterface::class)->getMock();
+        return $this->createMock(FormInterface::class);
     }
 
     /**

@@ -29,8 +29,7 @@ class MultistoreUrlExtensionTest extends TestCase
         parent::setUp();
 
         $this->requestStackMock = $this
-            ->getMockBuilder(RequestStack::class)
-            ->getMock()
+            ->createMock(RequestStack::class)
         ;
     }
 
@@ -97,8 +96,7 @@ class MultistoreUrlExtensionTest extends TestCase
         $this->mockRequest(new InputBag());
 
         $shop = $this
-            ->getMockBuilder(Shop::class)
-            ->getMock();
+            ->createMock(Shop::class);
 
         $shop->method('getId')
             ->willReturn(42);
@@ -117,8 +115,7 @@ class MultistoreUrlExtensionTest extends TestCase
         $this->mockRequest(new InputBag());
 
         $shop = $this
-            ->getMockBuilder(ShopGroup::class)
-            ->getMock();
+            ->createMock(ShopGroup::class);
 
         $shop->method('getId')
             ->willReturn(43);
@@ -131,8 +128,7 @@ class MultistoreUrlExtensionTest extends TestCase
     protected function mockRequest(InputBag $query): void
     {
         $requestMock = $this
-            ->getMockBuilder(Request::class)
-            ->getMock()
+            ->createMock(Request::class)
         ;
 
         $requestMock->query = $query;

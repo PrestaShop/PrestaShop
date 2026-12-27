@@ -376,9 +376,7 @@ class RouterProviderTest extends TestCase
         $routeCollection = $this->buildRouteCollection($routes);
 
         $mockRouter = $this
-            ->getMockBuilder(RouterInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(RouterInterface::class);
 
         $mockRouter
             ->expects($this->once())

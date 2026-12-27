@@ -24,8 +24,7 @@ class ThemeProviderTest extends TestCase
 
     protected function setUp(): void
     {
-        $loader = $this->getMockBuilder(LoaderInterface::class)
-            ->getMock();
+        $loader = $this->createMock(LoaderInterface::class);
 
         $resourcesDir = __DIR__ . '/../../../../Resources/themes/fakeThemeForTranslations';
 

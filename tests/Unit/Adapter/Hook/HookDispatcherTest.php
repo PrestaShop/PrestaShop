@@ -29,9 +29,7 @@ class HookDispatcherTest extends TestCase
         parent::setUp();
 
         $this->hookEventMock = $this
-            ->getMockBuilder(HookEvent::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+            ->createMock(HookEvent::class)
         ;
 
         $this->hookDispatcherMock = $this

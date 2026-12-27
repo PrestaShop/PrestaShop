@@ -320,9 +320,7 @@ class CartProductsComparatorTest extends TestCase
      */
     private function mockCart(array $initialProducts, array $newProducts)
     {
-        $cartMock = $this->getMockBuilder(Cart::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $cartMock = $this->createMock(Cart::class)
         ;
 
         $cartMock

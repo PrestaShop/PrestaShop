@@ -54,9 +54,7 @@ class SetUpUrlsDataConfigurationTest extends AbstractConfigurationTestCase
      */
     protected function createHtaccessFileGeneratorMock(): HtaccessFileGenerator
     {
-        $stub = $this->getMockBuilder(HtaccessFileGenerator::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $stub = $this->createMock(HtaccessFileGenerator::class);
 
         $stub->method('generateFile')
             ->willReturn(true);
@@ -69,9 +67,7 @@ class SetUpUrlsDataConfigurationTest extends AbstractConfigurationTestCase
      */
     protected function createTranslatorMock(): TranslatorInterface
     {
-        return $this->getMockBuilder(TranslatorInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(TranslatorInterface::class);
     }
 
     /**

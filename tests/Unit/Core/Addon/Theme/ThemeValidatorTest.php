@@ -32,8 +32,7 @@ class ThemeValidatorTest extends TestCase
     {
         $translator = $this->createMock(TranslatorInterface::class);
 
-        $configurationMock = $this->getMockBuilder(ConfigurationInterface::class)
-            ->getMock();
+        $configurationMock = $this->createMock(ConfigurationInterface::class);
         $configurationMock->method('get')
             ->will($this->returnValueMap([
                 ['_PS_ALL_THEMES_DIR_', null, null, '/themes/'],

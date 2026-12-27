@@ -57,9 +57,7 @@ class RepositoryTest extends TestCase
             ->willReturn('');
 
         /** CLDR LocaleRepository (returning the data object) */
-        $cldrLocaleRepository = $this->getMockBuilder(CldrLocaleRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $cldrLocaleRepository = $this->createMock(CldrLocaleRepository::class);
         $cldrLocaleRepository->method('getLocale')
             ->willReturnMap([
                 ['fr-FR', $cldrLocale],
@@ -67,18 +65,14 @@ class RepositoryTest extends TestCase
             ]);
 
         /** Currency */
-        $currency = $this->getMockBuilder(Currency::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $currency = $this->createMock(Currency::class);
         $currency->method('getSymbol')
             ->willReturn('€');
         $currency->method('getIsoCode')
             ->willReturn('EUR');
 
         /** CurrencyRepository (returning Currencies ) */
-        $currencyRepository = $this->getMockBuilder(CurrencyRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $currencyRepository = $this->createMock(CurrencyRepository::class);
         $currencyRepository->method('getAvailableCurrencies')
             ->willReturn([$currency]);
         $currencyRepository

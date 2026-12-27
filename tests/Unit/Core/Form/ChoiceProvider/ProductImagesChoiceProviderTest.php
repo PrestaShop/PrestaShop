@@ -20,9 +20,7 @@ class ProductImagesChoiceProviderTest extends TestCase
 {
     public function testGetEmptyChoices(): void
     {
-        $queryBus = $this->getMockBuilder(CommandBusInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $queryBus = $this->createMock(CommandBusInterface::class)
         ;
 
         $choiceProvider = new ProductImagesChoiceProvider($queryBus, 1, 2);
@@ -33,9 +31,7 @@ class ProductImagesChoiceProviderTest extends TestCase
     #[DataProvider('getChoicesProvider')]
     public function testGetChoices(int $productId, int $defaultShopId, ?int $contextShopId, ShopConstraint $expectedShopConstraint): void
     {
-        $queryBus = $this->getMockBuilder(CommandBusInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $queryBus = $this->createMock(CommandBusInterface::class)
         ;
 
         $productImages = $this->getProductImages();

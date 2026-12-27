@@ -316,9 +316,7 @@ class ProductTypeListenerTest extends FormListenerTestCase
      */
     private function buildHookInformationProvider(array $registeredModules = [])
     {
-        $hookInformationProvider = $this->getMockBuilder(HookInformationProvider::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $hookInformationProvider = $this->createMock(HookInformationProvider::class);
         $hookInformationProvider
             ->method('getRegisteredModulesByHookName')
             ->with(ExtraModulesType::HOOK_NAME)

@@ -280,9 +280,7 @@ class ModuleSelfConfiguratorTest extends TestCase
             ->method('hasValidInstance')
             ->willReturn(true);
 
-        $this->moduleRepository = $this->getMockBuilder(ModuleRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $this->moduleRepository = $this->createMock(ModuleRepository::class);
 
         $this->moduleRepository
             ->method('getModule')
