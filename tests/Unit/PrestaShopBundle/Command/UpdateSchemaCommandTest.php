@@ -149,7 +149,7 @@ class UpdateSchemaCommandTest extends TestCase
         $connection
             ->expects($this->any())
             ->method('executeQuery')
-            ->will($this->returnCallback([$this, 'columnsNames']));
+            ->willReturnCallback([$this, 'columnsNames']);
 
         $this->command->clearQueries($connection, $queries);
         $this->assertEquals(

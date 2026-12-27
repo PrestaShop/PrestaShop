@@ -249,7 +249,7 @@ class ModuleSelfConfiguratorTest extends TestCase
             ->expects($this->exactly(2))
             ->method('loadPhpFile')
             ->with($php_filepath)
-            ->will($this->returnValue($mock));
+            ->willReturn($mock);
 
         $this->assertTrue($moduleSelfConfigurator->module($name)->file($filepath)->configure());
     }

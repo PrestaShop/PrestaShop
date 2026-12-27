@@ -197,7 +197,7 @@ class FeatureFlagManagerTest extends TestCase
 
         $mock->expects($this->any())
             ->method('getByName')
-            ->will($this->returnValue($featureFlag));
+            ->willReturn($featureFlag);
 
         return $mock;
     }
@@ -211,11 +211,11 @@ class FeatureFlagManagerTest extends TestCase
 
         $mock->expects($this->any())
             ->method('canBeUsed')
-            ->will($this->returnValue($testCase['canBeUsed']));
+            ->willReturn($testCase['canBeUsed']);
 
         $mock->expects($this->any())
             ->method('isEnabled')
-            ->will($this->returnValue($testCase['isEnabled']));
+            ->willReturn($testCase['isEnabled']);
 
         return $mock;
     }

@@ -52,7 +52,7 @@ class DeliveryControllerTest extends WebTestCase
         ];
 
         $configurationMock->method('get')
-            ->will($this->returnValueMap($values));
+            ->willReturnMap($values);
 
         $this->client = self::createClient();
         $this->loginUser($this->client);

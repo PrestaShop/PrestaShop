@@ -50,9 +50,9 @@ class OrderControllerTest extends WebTestCase
             ->getMock();
 
         $configurationMock->method('get')
-            ->will($this->returnValueMap([
+            ->willReturnMap([
                 ['_PS_MODE_DEMO_', null, null, true],
-            ]));
+            ]);
 
         $this->client = self::createClient();
         $this->loginUser($this->client);

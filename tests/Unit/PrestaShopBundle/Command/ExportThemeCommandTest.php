@@ -67,7 +67,7 @@ class ExportThemeCommandTest extends TestCase
         $themeExporterMock = $this->mockThemeExporter();
 
         $containerMock->method('get')
-            ->will($this->returnCallback(function ($serviceId) use (
+            ->willReturnCallback(function ($serviceId) use (
                 $themeRepositoryMock,
                 $translatorMock,
                 $themeExporterMock
@@ -79,7 +79,7 @@ class ExportThemeCommandTest extends TestCase
                 ];
 
                 return $services[$serviceId];
-            }));
+            });
 
         return $containerMock;
     }

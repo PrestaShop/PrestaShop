@@ -33,7 +33,7 @@ class TranslationsFactoryTest extends TestCase
             ->willReturn('mock');
 
         $this->providerMock->method('setLocale')
-            ->will($this->returnSelf());
+            ->willReturnSelf();
 
         $this->providerMock->method('getMessageCatalogue')
             ->willReturn(new MessageCatalogue('en-US'));

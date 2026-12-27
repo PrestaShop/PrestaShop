@@ -145,7 +145,7 @@ class FormBuilderTest extends TestCase
 
         $formFactoryMock
             ->method('createBuilder')
-            ->will($this->returnValue($formBuilder));
+            ->willReturn($formBuilder);
 
         return $formFactoryMock;
     }
@@ -160,10 +160,10 @@ class FormBuilderTest extends TestCase
         $formBuilderMock = $this->createMock(SymfonyFormBuilderInterface::class);
         $formBuilderMock
             ->method('getForm')
-            ->will($this->returnValue($form));
+            ->willReturn($form);
         $formBuilderMock
             ->method('getName')
-            ->will($this->returnValue($formName));
+            ->willReturn($formName);
 
         return $formBuilderMock;
     }
@@ -231,7 +231,7 @@ class FormBuilderTest extends TestCase
         $dataProviderMock
             ->expects($this->once())
             ->method('getData')
-            ->will($this->returnValue([]));
+            ->willReturn([]);
 
         $dataProviderMock
             ->expects($this->never())
@@ -249,7 +249,7 @@ class FormBuilderTest extends TestCase
         $dataProviderMock
             ->expects($this->once())
             ->method('getDefaultData')
-            ->will($this->returnValue([]));
+            ->willReturn([]);
 
         $dataProviderMock
             ->expects($this->never())
@@ -269,7 +269,7 @@ class FormBuilderTest extends TestCase
         $optionProviderMock
             ->expects($this->once())
             ->method('getDefaultOptions')
-            ->will($this->returnValue($options));
+            ->willReturn($options);
 
         $optionProviderMock
             ->expects($this->never())
@@ -289,7 +289,7 @@ class FormBuilderTest extends TestCase
         $optionProviderMock
             ->expects($this->once())
             ->method('getOptions')
-            ->will($this->returnValue($options));
+            ->willReturn($options);
 
         $optionProviderMock
             ->expects($this->never())

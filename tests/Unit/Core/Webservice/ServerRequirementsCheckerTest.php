@@ -41,7 +41,7 @@ class ServerRequirementsCheckerTest extends TestCase
         $this->mockedTranslator = $this->createMock(TranslatorInterface::class);
         $this->mockedTranslator
             ->method('trans')
-            ->will($this->returnArgument(0));
+            ->willReturnArgument(0);
 
         $this->mockedConfiguration = $this->createMock(Configuration::class);
         $this->mockedHostingInformation = $this->createMock(HostingInformation::class);
@@ -53,7 +53,7 @@ class ServerRequirementsCheckerTest extends TestCase
     {
         $this->mockedConfiguration
             ->method('getBoolean')
-            ->will($this->returnValue(true));
+            ->willReturn(true);
 
         $errors = $this->createNewServerRequirementsChecker()->checkForErrors();
 
@@ -64,7 +64,7 @@ class ServerRequirementsCheckerTest extends TestCase
     {
         $this->mockedConfiguration
             ->method('getBoolean')
-            ->will($this->returnValue(false));
+            ->willReturn(false);
 
         $errors = $this->createNewServerRequirementsChecker()->checkForErrors();
 

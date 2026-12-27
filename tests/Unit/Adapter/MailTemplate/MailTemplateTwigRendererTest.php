@@ -198,9 +198,9 @@ class MailTemplateTwigRendererTest extends TestCase
                 $this->equalTo($initialTemplate),
                 $this->equalTo($expectedVariables)
             )
-            ->will($this->returnCallback(function ($templateContent, array $templateVariables) {
+            ->willReturnCallback(function ($templateContent, array $templateVariables) {
                 return $templateContent . '_transformed_' . $templateVariables['locale'];
-            }))
+            })
         ;
 
         $transformationMock

@@ -27,7 +27,7 @@ class DbLayerTest extends TestCase
 
         $this->featureFlagRepository->expects($this->any())
             ->method('getByName')
-            ->will($this->returnValue($this->featureFlag));
+            ->willReturn($this->featureFlag);
     }
 
     public function testIsReadonly()
