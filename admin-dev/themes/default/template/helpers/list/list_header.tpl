@@ -73,7 +73,7 @@
 {/if}
 
 {if !$simple_header}
-	<div class="leadin">
+	<div class="leadin" id="list_leadin_{$list_id|escape:'html':'UTF-8'}">
 		{block name="leadin"}{/block}
 	</div>
 {/if}
@@ -145,12 +145,12 @@
 					{assign var=sql_manager value=Profile::getProfileAccess(Context::getContext()->employee->id_profile, Tab::getIdFromClassName('AdminRequestSql'))}
 
 					{if $sql_manager.view == 1}
-						<a class="list-toolbar-btn" href="javascript:void(0);" onclick="$('.leadin').first().append('<div class=\'alert alert-info\'>' + $('#sql_query_{$list_id|escape:'html':'UTF-8'}').val() + '</div>'); $(this).attr('onclick', '');">
+						<a class="list-toolbar-btn js-show-sql-query" href="#" data-list-id="{$list_id|escape:'html':'UTF-8'}">
 							<span class="label-tooltip" data-toggle="tooltip" data-original-title="{l s='Show SQL query'}" data-html="true" data-placement="top" >
 								<i class="process-icon-terminal"></i>
 							</span>
 						</a>
-						<a class="list-toolbar-btn" href="javascript:void(0);" onclick="$('#sql_name_{$list_id|escape:'html':'UTF-8'}').val(createSqlQueryName()); $('#sql_query_{$list_id|escape:'html':'UTF-8'}').val($('#sql_query_{$list_id|escape:'html':'UTF-8'}').val().replace(/\s+limit\s+[0-9,\s]+$/ig, '').trim()); $('#sql_form_{$list_id|escape:'html':'UTF-8'}').submit();">
+						<a class="list-toolbar-btn js-export-sql-query" href="#" data-list-id="{$list_id|escape:'html':'UTF-8'}">
 							<span class="label-tooltip" data-toggle="tooltip" data-original-title="{l s='Export to SQL Manager'}" data-html="true" data-placement="top" >
 								<i class="process-icon-database"></i>
 							</span>

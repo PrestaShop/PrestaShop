@@ -732,6 +732,32 @@ $(function()
     }
   });
 
+  $(document).on('click', '.js-show-sql-query', function(e) {
+    e.preventDefault();
+    var listId = this.dataset.listId;
+    var query = document.getElementById('sql_query_' + listId);
+    var leadin = document.getElementById('list_leadin_' + listId);
+    if (!query || !leadin || $(this).data('sqlShown')) {
+      return;
+    }
+
+    $('<div class="alert alert-info">').text(query.value).appendTo(leadin);
+    $(this).data('sqlShown', true);
+  });
+
+  $(document).on('click', '.js-export-sql-query', function(e) {
+    e.preventDefault();
+    var form = document.getElementById('sql_form_' + this.dataset.listId);
+    if (!form || !form.elements.sql || !form.elements.name) {
+      return;
+    }
+
+    form.elements.name.value = createSqlQueryName();
+    var query = form.elements.sql;
+    query.value = query.value.replace(/\s+limit\s+[0-9,\s]+$/i, '').trim();
+    $(form).trigger('submit');
+  });
+
   // if count errors
   $('#hideError').on('click', function(e)
   {
