@@ -998,7 +998,7 @@ class LinkCore
         }
 
         // Default image like "fr-default"
-        if (strpos($idImage, 'default') !== false) {
+        if (str_contains($idImage, 'default')) {
             $theme = ((Shop::isFeatureActive() && file_exists(_PS_PRODUCT_IMG_DIR_ . $idImage . $type . '-' . Context::getContext()->shop->theme_name . '.jpg')) ? '-' . Context::getContext()->shop->theme_name : '');
             $uriPath = _THEME_PROD_DIR_ . $idImage . $type . $theme . '.' . $extension;
 

@@ -2510,7 +2510,7 @@ abstract class ModuleCore implements ModuleInterface
         }
 
         if (!isset($this->current_subtemplate[$template . '_' . $cache_id . '_' . $compile_id])) {
-            if (false === strpos($template, 'module:')
+            if (!str_contains($template, 'module:')
                 && !file_exists(_PS_ROOT_DIR_ . '/' . $template)
                 && !file_exists($template)
             ) {
@@ -2563,7 +2563,7 @@ abstract class ModuleCore implements ModuleInterface
     public function isCached($template, $cache_id = null, $compile_id = null)
     {
         Tools::enableCache();
-        if (false === strpos($template, 'module:') && !file_exists(_PS_ROOT_DIR_ . '/' . $template)) {
+        if (!str_contains($template, 'module:') && !file_exists(_PS_ROOT_DIR_ . '/' . $template)) {
             $template = $this->getTemplatePath($template);
         }
         if ($compile_id === null) {
@@ -3378,7 +3378,7 @@ abstract class ModuleCore implements ModuleInterface
                     if ($inside_property) {
                         $bracket_depth += substr_count($line_content, '(') - substr_count($line_content, ')');
                         $bracket_depth += substr_count($line_content, '[') - substr_count($line_content, ']');
-                        $is_end = ($bracket_depth <= 0 && false !== strpos($line_content, ';'));
+                        $is_end = ($bracket_depth <= 0 && str_contains($line_content, ';'));
                         $line_content = '#--remove--#';
 
                         if ($is_end) {
@@ -3412,7 +3412,7 @@ abstract class ModuleCore implements ModuleInterface
                     if ($inside_constant) {
                         $bracket_depth += substr_count($line_content, '(') - substr_count($line_content, ')');
                         $bracket_depth += substr_count($line_content, '[') - substr_count($line_content, ']');
-                        $is_end = ($bracket_depth <= 0 && false !== strpos($line_content, ';'));
+                        $is_end = ($bracket_depth <= 0 && str_contains($line_content, ';'));
                         $line_content = '#--remove--#';
 
                         if ($is_end) {

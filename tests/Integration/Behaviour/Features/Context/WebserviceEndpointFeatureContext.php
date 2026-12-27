@@ -93,7 +93,7 @@ class WebserviceEndpointFeatureContext extends AbstractPrestaShopFeatureContext
     public function whenRequestListWithShopReference(string $webserviceKey, string $endpoint, string $parameterName, string $shopReference): void
     {
         $shopId = (int) SharedStorage::getStorage()->get($shopReference);
-        $separator = strpos($endpoint, '?') === false ? '?' : '&';
+        $separator = !str_contains($endpoint, '?') ? '?' : '&';
         $this->lastOutput = $this->whenRequest($webserviceKey, 'GET', sprintf('%s%s%s=%d', $endpoint, $separator, $parameterName, $shopId));
     }
 
@@ -102,7 +102,7 @@ class WebserviceEndpointFeatureContext extends AbstractPrestaShopFeatureContext
      */
     public function whenRequestListWithShopParameterValue(string $webserviceKey, string $endpoint, string $parameterName, string $parameterValue): void
     {
-        $separator = strpos($endpoint, '?') === false ? '?' : '&';
+        $separator = !str_contains($endpoint, '?') ? '?' : '&';
         $this->lastOutput = $this->whenRequest($webserviceKey, 'GET', sprintf('%s%s%s=%s', $endpoint, $separator, $parameterName, $parameterValue));
     }
 
@@ -112,7 +112,7 @@ class WebserviceEndpointFeatureContext extends AbstractPrestaShopFeatureContext
     public function whenRequestListWithGroupReference(string $webserviceKey, string $endpoint, string $parameterName, string $shopGroupReference): void
     {
         $shopGroupId = (int) SharedStorage::getStorage()->get($shopGroupReference);
-        $separator = strpos($endpoint, '?') === false ? '?' : '&';
+        $separator = !str_contains($endpoint, '?') ? '?' : '&';
         $this->lastOutput = $this->whenRequest($webserviceKey, 'GET', sprintf('%s%s%s=%d', $endpoint, $separator, $parameterName, $shopGroupId));
     }
 
@@ -294,7 +294,7 @@ class WebserviceEndpointFeatureContext extends AbstractPrestaShopFeatureContext
      */
     public function assertWebserviceResponseContainsText(string $expectation, string $text): void
     {
-        $contains = strpos($this->lastRawOutput, $text) !== false;
+        $contains = str_contains($this->lastRawOutput, $text);
 
         if ($expectation === 'contain') {
             Assert::assertTrue($contains, sprintf('Expected response to contain "%s"', $text));
@@ -387,7 +387,7 @@ class WebserviceEndpointFeatureContext extends AbstractPrestaShopFeatureContext
 
         // dispatcher.php reads the request parameters from $_GET, and only the resource path from $_GET['url']
         $queryParameters = [];
-        if (strpos($url, '?') !== false) {
+        if (str_contains($url, '?')) {
             [$url, $queryString] = explode('?', $url, 2);
             parse_str($queryString, $queryParameters);
         }

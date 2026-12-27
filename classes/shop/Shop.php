@@ -1139,7 +1139,7 @@ class ShopCore extends ObjectModel
     public static function addSqlAssociation($table, $alias, $inner_join = true, $on = null, $force_not_default = false)
     {
         $table_alias = $table . '_shop';
-        if (strpos($table, '.') !== false) {
+        if (str_contains($table, '.')) {
             list($table_alias, $table) = explode('.', $table);
         }
 

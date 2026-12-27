@@ -145,7 +145,7 @@ class SearchCore
          * For this reason, if the original expression contained a dash, we will do the process once again,
          * but keeping the dashes.
          */
-        if (strpos($string, '-') !== false) {
+        if (str_contains($string, '-')) {
             // So, one more sanitization with different parameter, one more separation to get array.
             // We get an array ["prestashop", "test", "a-1000"]
             $sanitizedStringWithHyphens = Search::sanitize($string, $id_lang, $indexation, $iso_code, true);
@@ -153,7 +153,7 @@ class SearchCore
 
             // And we add all words to our final list, in both dashed and non dashed version.
             foreach ($wordsWithHyphens as $word) {
-                if (strpos($word, '-') === false) {
+                if (!str_contains($word, '-')) {
                     continue;
                 }
 
@@ -182,7 +182,7 @@ class SearchCore
         // tags are stripped without a separator so a styled word stays whole
         // (e.g. "<b>bio</b><span>logic</span>" -> "biologic"). The regex is skipped for tag-free
         // input, which is the common case for a front-office search query.
-        if (strpos($string, '<') !== false) {
+        if (str_contains($string, '<')) {
             $string = preg_replace(self::HTML_BLOCK_TAGS_REGEX, ' ', $string) ?? $string;
         }
         $string = Tools::strtolower(strip_tags($string));

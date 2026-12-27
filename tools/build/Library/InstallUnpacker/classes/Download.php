@@ -52,7 +52,7 @@ class Download
     {
         $curl_timeout = 60;
 
-        if (!extension_loaded('openssl') && strpos($url, 'https://') !== false) {
+        if (!extension_loaded('openssl') && str_contains($url, 'https://')) {
             $url = str_replace('https', 'http', $url);
         }
 

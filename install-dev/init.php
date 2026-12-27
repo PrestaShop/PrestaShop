@@ -106,7 +106,7 @@ if (file_exists(_PS_CORE_DIR_ . '/app/config/parameters.php')) {
          * Doctrine couldn't be loaded because database settings point to a
          * non existence database
          */
-        if (strpos($e->getMessage(), 'You can circumvent this by setting a \'server_version\' configuration value') === false) {
+        if (!str_contains($e->getMessage(), 'You can circumvent this by setting a \'server_version\' configuration value')) {
             throw $e;
         }
     } catch (\Symfony\Component\DependencyInjection\Exception\RuntimeException $e) {

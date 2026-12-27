@@ -894,7 +894,7 @@ class AdminTranslationsControllerCore extends AdminController
                 $content = file_get_contents($file_path);
 
                 // Module files can now be ignored by adding this string in a file
-                if (strpos($content, 'IGNORE_THIS_FILE_FOR_TRANSLATION') !== false) {
+                if (str_contains($content, 'IGNORE_THIS_FILE_FOR_TRANSLATION')) {
                     continue;
                 }
 
@@ -1727,7 +1727,7 @@ class AdminTranslationsControllerCore extends AdminController
                 foreach ($regexSf2Php as $reg) {
                     preg_match_all($reg, $content, $matches);
                     foreach ($matches[0] as $key => $match) {
-                        $domainKey = strpos($match, 'trans(') !== false ? 8 : 10;
+                        $domainKey = str_contains($match, 'trans(') ? 8 : 10;
                         $stringToTranslate = $matches[2][$key];
                         $prefix_key = $matches[$domainKey][$key];
 
@@ -1768,7 +1768,7 @@ class AdminTranslationsControllerCore extends AdminController
             foreach ($regexSf2Tpl as $reg) {
                 preg_match_all($reg, $content, $matches);
                 foreach ($matches[0] as $key => $match) {
-                    $domainKey = strpos($match, 'trans(') !== false ? 8 : 10;
+                    $domainKey = str_contains($match, 'trans(') ? 8 : 10;
                     $stringToTranslate = $matches[2][$key];
                     $prefix_key = $matches[$domainKey][$key];
 
@@ -1798,9 +1798,9 @@ class AdminTranslationsControllerCore extends AdminController
                 if (preg_match('/^(.*)\.php$/', $file) && Tools::file_exists_cache($file_path = $dir . $file) && !in_array($file, self::$ignore_folder)) {
                     $prefix_key = basename($file);
                     // -4 becomes -14 to remove the ending "Controller.php" from the filename
-                    if (strpos($file, 'Controller.php') !== false) {
+                    if (str_contains($file, 'Controller.php')) {
                         $prefix_key = basename(substr($file, 0, -14));
-                    } elseif (strpos($file, 'Helper') !== false) {
+                    } elseif (str_contains($file, 'Helper')) {
                         $prefix_key = 'Helper';
                     }
 
@@ -2615,7 +2615,7 @@ class AdminTranslationsControllerCore extends AdminController
                     if (!in_array($file, self::$ignore_folder)) {
                         $files_to_copy_iso[] = [
                             'from' => $dir . $file,
-                            'to' => str_replace((strpos($dir, _PS_CORE_DIR_) !== false) ? _PS_CORE_DIR_ : _PS_ROOT_DIR_, _PS_ROOT_DIR_ . '/themes/' . $current_theme, $dir) . $file,
+                            'to' => str_replace((str_contains($dir, _PS_CORE_DIR_)) ? _PS_CORE_DIR_ : _PS_ROOT_DIR_, _PS_ROOT_DIR_ . '/themes/' . $current_theme, $dir) . $file,
                         ];
                     }
                 }

@@ -1169,14 +1169,14 @@ class WebserviceRequestCore
         }
         $fields = [];
         foreach ($part as $str) {
-            $field_name = trim(substr($str, 0, strpos($str, '[') === false ? strlen($str) : strpos($str, '[')));
+            $field_name = trim(substr($str, 0, !str_contains($str, '[') ? strlen($str) : strpos($str, '[')));
             if (!isset($fields[$field_name])) {
                 $fields[$field_name] = null;
             }
-            if (strpos($str, '[') !== false) {
+            if (str_contains($str, '[')) {
                 $sub_fields = substr($str, strpos($str, '[') + 1, strlen($str) - strpos($str, '[') - 2);
                 $tmp_array = [];
-                if (strpos($sub_fields, ',') !== false) {
+                if (str_contains($sub_fields, ',')) {
                     $tmp_array = explode(',', $sub_fields);
                 } else {
                     $tmp_array = [$sub_fields];
@@ -2023,14 +2023,14 @@ class WebserviceRequestCore
         } elseif (strpos($this->urlFragments['language'], '[') === 0
             // if a range or a list is asked
             && strpos($this->urlFragments['language'], ']') === $length_values - 1) {
-            if (strpos($this->urlFragments['language'], '|') !== false
-                xor strpos($this->urlFragments['language'], ',') !== false) {
+            if (str_contains($this->urlFragments['language'], '|')
+                xor str_contains($this->urlFragments['language'], ',')) {
                 $params_values = str_replace([']', '['], '', $this->urlFragments['language']);
                 // it's a list
-                if (strpos($params_values, '|') !== false) {
+                if (str_contains($params_values, '|')) {
                     $list_enabled_lang = explode('|', $params_values);
                     $arr_languages = $list_enabled_lang;
-                } elseif (strpos($params_values, ',') !== false) {
+                } elseif (str_contains($params_values, ',')) {
                     // it's a range
                     $range_enabled_lang = explode(',', $params_values);
                     if (count($range_enabled_lang) != 2) {
@@ -2185,7 +2185,7 @@ class WebserviceRequestCore
             $headers = array_merge($_ENV, $_SERVER);
             foreach ($headers as $key => $val) {
                 // we need this header
-                if (strpos(strtolower($key), 'content-type') !== false) {
+                if (str_contains(strtolower($key), 'content-type')) {
                     continue;
                 }
                 if (strtoupper(substr($key, 0, 5)) != 'HTTP_') {

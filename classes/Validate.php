@@ -80,7 +80,7 @@ class ValidateCore
         } elseif (substr($url, -4) != '.tar' && substr($url, -4) != '.zip' && substr($url, -4) != '.tgz' && substr($url, -7) != '.tar.gz') {
             $errors[] = Context::getContext()->getTranslator()->trans('Unknown archive type.', [], 'Admin.Modules.Notification');
         } else {
-            if (strpos($url, 'http') === false) {
+            if (!str_contains($url, 'http')) {
                 $url = 'http://' . $url;
             }
             if (!is_array(@get_headers($url))) {
@@ -560,7 +560,7 @@ class ValidateCore
         $rloCharacters = "\xE2\x80\xAE";
 
         // Check if the RLO character is in the string
-        if (strpos($html, $rloCharacters) !== false) {
+        if (str_contains($html, $rloCharacters)) {
             // RLO character found, potential RLO attack
             return false;
         }
@@ -629,7 +629,7 @@ class ValidateCore
                 // References are decoded in values, and browsers ignore whitespaces in URL schemes (java&#9;script:)
                 $value = strtolower(preg_replace('/[\x00-\x20]+/', '', $attribute->value));
                 if (strpos($attributeName, 'on') === 0
-                    || strpos($value, 'script:') !== false
+                    || str_contains($value, 'script:')
                     || ($elementName === 'use' && $attributeName === 'href' && strpos($value, 'data:') === 0)
                 ) {
                     return false;

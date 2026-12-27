@@ -88,7 +88,7 @@ class FormFiller
      */
     private function enabledAssociatedField(Form $form, FormField $formField): void
     {
-        if (strpos($formField->getName(), DisablingSwitchExtension::FIELD_PREFIX) === false) {
+        if (!str_contains($formField->getName(), DisablingSwitchExtension::FIELD_PREFIX)) {
             return;
         }
 

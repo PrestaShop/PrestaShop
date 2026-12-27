@@ -1767,7 +1767,7 @@ class ToolsCore
         $tmp = $value * $precision_factor;
         $tmp2 = (string) $tmp;
         // If the current value has already the desired precision
-        if (strpos($tmp2, '.') === false) {
+        if (!str_contains($tmp2, '.')) {
             return $value;
         }
         if ($tmp2[strlen($tmp2) - 1] == 0) {
@@ -1791,7 +1791,7 @@ class ToolsCore
         $tmp = $value * $precision_factor;
         $tmp2 = (string) $tmp;
         // If the current value has already the desired precision
-        if (strpos($tmp2, '.') === false) {
+        if (!str_contains($tmp2, '.')) {
             return $value;
         }
         if ($tmp2[strlen($tmp2) - 1] == 0) {
@@ -2023,7 +2023,7 @@ class ToolsCore
         $port = isset($parts['port']) ? (int) $parts['port'] : static::UNTRUSTED_URL_ALLOWED_SCHEMES[$scheme];
         $ip = $publicIps[0];
 
-        return $host . ':' . $port . ':' . (strpos($ip, ':') === false ? $ip : '[' . $ip . ']');
+        return $host . ':' . $port . ':' . (!str_contains($ip, ':') ? $ip : '[' . $ip . ']');
     }
 
     /**
@@ -3289,7 +3289,7 @@ exit;
         }
 
         // Specific ubuntu usecase: php version returns 5.2.4-2ubuntu5.2
-        if (strpos($version, '-') !== false) {
+        if (str_contains($version, '-')) {
             $version = substr($version, 0, strpos($version, '-'));
         }
 
@@ -3451,7 +3451,7 @@ exit;
      */
     public static function url($begin, $end)
     {
-        return $begin . ((strpos($begin, '?') !== false) ? '&' : '?') . $end;
+        return $begin . ((str_contains($begin, '?')) ? '&' : '?') . $end;
     }
 
     /**
@@ -3713,7 +3713,7 @@ exit;
 
             // we need strpos (example, evasive can be evasive20)
             foreach ($apache_module_list as $module) {
-                if (strpos($module, $name) !== false) {
+                if (str_contains($module, $name)) {
                     return true;
                 }
             }
@@ -4480,7 +4480,7 @@ exit;
         $url = Tools::getCurrentUrlProtocolPrefix() . $_SERVER['HTTP_HOST'] . $uriWithoutParams;
         $params = [];
         $paramsFromUri = '';
-        if (strpos($_SERVER['REQUEST_URI'], '?') !== false) {
+        if (str_contains($_SERVER['REQUEST_URI'], '?')) {
             $paramsFromUri = explode('?', $_SERVER['REQUEST_URI'])[1];
         }
         parse_str($paramsFromUri, $params);

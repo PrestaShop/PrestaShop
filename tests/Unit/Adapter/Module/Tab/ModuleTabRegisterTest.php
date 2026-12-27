@@ -134,7 +134,7 @@ class ModuleTabRegisterTest extends TestCase
         $filesystemMock
             ->method('exists')
             ->willReturnCallback(function ($filePath) use ($service) {
-                if (false !== strpos($filePath, 'undeclared_symfony/config/routes.yml')) {
+                if (str_contains($filePath, 'undeclared_symfony/config/routes.yml')) {
                     return true;
                 }
 
@@ -164,7 +164,7 @@ class ModuleTabRegisterTest extends TestCase
                 ]);
                 $routeCollection->add('not_detected_route', $simpleRoute);
 
-                if (false !== strpos($routingFile, 'symfony/config/routes.yml')) {
+                if (str_contains($routingFile, 'symfony/config/routes.yml')) {
                     $route = new Route('/hidden-url', [
                         '_controller' => 'PrestaShop\\Module\\Test\\SecuredSymfonyController::securedAction',
                         '_legacy_controller' => 'UndeclaredLegacyController',

@@ -30,7 +30,7 @@ class AdminModulesPositionsControllerCore extends AdminController
         ]);
 
         $baseUrl = $this->context->link->getAdminLink('AdminModulesPositions');
-        if (strpos($baseUrl, '?') === false) {
+        if (!str_contains($baseUrl, '?')) {
             $baseUrl .= '?';
         }
 

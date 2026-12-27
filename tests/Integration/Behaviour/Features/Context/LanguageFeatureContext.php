@@ -122,7 +122,7 @@ class LanguageFeatureContext extends AbstractPrestaShopFeatureContext
 
         Assert::assertSame(
             $isAllowed,
-            strpos($robotsTxtFile, 'Disallow: ' . $directory . "\n") !== false
+            str_contains($robotsTxtFile, 'Disallow: ' . $directory . "\n")
         );
     }
 }

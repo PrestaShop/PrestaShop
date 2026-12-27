@@ -107,7 +107,7 @@ abstract class Controller extends ControllerCore
             $this->profiler->getSmartyVariables()
         );
 
-        if (strpos($content, '{$content}') === false) {
+        if (!str_contains($content, '{$content}')) {
             return str_replace(
                 '</html>',
                 $this->context->smarty->fetch(__DIR__ . '/templates/profiling.tpl') . '</html>',

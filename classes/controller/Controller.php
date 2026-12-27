@@ -254,8 +254,8 @@ abstract class ControllerCore
         if (
             !headers_sent()
             && isset($_SERVER['HTTP_USER_AGENT'])
-            && (strpos($_SERVER['HTTP_USER_AGENT'], 'MSIE') !== false
-            || strpos($_SERVER['HTTP_USER_AGENT'], 'Trident') !== false)
+            && (str_contains($_SERVER['HTTP_USER_AGENT'], 'MSIE')
+            || str_contains($_SERVER['HTTP_USER_AGENT'], 'Trident'))
         ) {
             header('X-UA-Compatible: IE=edge,chrome=1');
         }
