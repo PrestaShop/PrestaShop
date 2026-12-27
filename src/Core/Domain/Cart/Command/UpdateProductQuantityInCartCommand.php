@@ -104,9 +104,6 @@ class UpdateProductQuantityInCartCommand
         return $this->customizationId;
     }
 
-    /**
-     * @param int|null $combinationId
-     */
     private function setCombinationId(?int $combinationId)
     {
         if (null !== $combinationId) {
@@ -116,9 +113,6 @@ class UpdateProductQuantityInCartCommand
         $this->combinationId = $combinationId;
     }
 
-    /**
-     * @param int|null $customizationId
-     */
     private function setCustomizationId(?int $customizationId)
     {
         if (null !== $customizationId) {
@@ -129,8 +123,6 @@ class UpdateProductQuantityInCartCommand
     }
 
     /**
-     * @param int $qty
-     *
      * @throws CartConstraintException
      */
     private function assertQuantityIsPositive(int $qty)

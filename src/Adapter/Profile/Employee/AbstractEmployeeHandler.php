@@ -13,8 +13,6 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\ValueObject\EmployeeId;
 abstract class AbstractEmployeeHandler
 {
     /**
-     * @param EmployeeId $employeeId
-     *
      * @throws EmployeeNotFoundException
      */
     protected function getEmployee(EmployeeId $employeeId): Employee

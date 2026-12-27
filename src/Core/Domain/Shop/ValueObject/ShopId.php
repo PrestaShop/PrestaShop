@@ -19,8 +19,6 @@ class ShopId implements ShopIdInterface
     private $shopId;
 
     /**
-     * @param int $shopId
-     *
      * @throws ShopException
      */
     public function __construct(int $shopId)
@@ -36,8 +34,6 @@ class ShopId implements ShopIdInterface
     }
 
     /**
-     * @param int $shopId
-     *
      * @throws ShopException
      */
     private function assertIsGreaterThanZero(int $shopId): void

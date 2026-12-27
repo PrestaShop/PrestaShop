@@ -41,9 +41,6 @@ class ReplyToCustomerThreadHandler implements ReplyToCustomerThreadHandlerInterf
      */
     private $translator;
 
-    /**
-     * @param Context $context
-     */
     public function __construct(
         Context $context,
         private readonly EmployeeRepository $employeeRepository
@@ -53,8 +50,6 @@ class ReplyToCustomerThreadHandler implements ReplyToCustomerThreadHandlerInterf
     }
 
     /**
-     * @param ReplyToCustomerThreadCommand $command
-     *
      * @throws CustomerServiceException
      * @throws CustomerThreadNotFoundException
      * @throws EmployeeNotFoundException
@@ -111,7 +106,6 @@ class ReplyToCustomerThreadHandler implements ReplyToCustomerThreadHandlerInterf
     }
 
     /**
-     * @param CustomerThread $customerThread
      * @param string $replyMessage
      *
      * @return CustomerMessage
@@ -136,9 +130,6 @@ class ReplyToCustomerThreadHandler implements ReplyToCustomerThreadHandlerInterf
     }
 
     /**
-     * @param CustomerThread $customerThread
-     * @param CustomerMessage $customerMessage
-     *
      * @return bool
      */
     private function sendReplyEmail(CustomerThread $customerThread, CustomerMessage $customerMessage)

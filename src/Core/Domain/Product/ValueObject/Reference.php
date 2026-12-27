@@ -27,9 +27,6 @@ class Reference
      */
     private $value;
 
-    /**
-     * @param string $value
-     */
     public function __construct(string $value)
     {
         $this->assertReferenceIsValid($value);
@@ -42,8 +39,6 @@ class Reference
     }
 
     /**
-     * @param string $value
-     *
      * @throws ProductConstraintException
      */
     private function assertReferenceIsValid(string $value): void

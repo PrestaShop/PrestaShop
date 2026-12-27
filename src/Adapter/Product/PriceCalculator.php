@@ -37,7 +37,6 @@ class PriceCalculator
      *                                        this variable is filled with the corresponding SpecificPrice object
      * @param bool $withEcotax insert ecotax in price output
      * @param bool $useGroupReduction
-     * @param Context|null $context
      * @param bool $useCustomerPrice
      * @param int|null $idCustomization
      *

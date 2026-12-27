@@ -26,21 +26,11 @@ class LegacyContextLoader
      */
     private $context;
 
-    /**
-     * @param Context $context
-     */
     public function __construct(Context $context)
     {
         $this->context = $context;
     }
 
-    /**
-     * @param string|null $controllerClassName
-     * @param int|null $currencyId
-     * @param int|null $employeeId
-     * @param int|null $shopId
-     * @param int|null $shopGroupId
-     */
     public function loadGenericContext(
         ?string $controllerClassName = null,
         ?int $currencyId = null,
@@ -62,9 +52,6 @@ class LegacyContextLoader
         return $this;
     }
 
-    /**
-     * @param string|null $controllerClassName
-     */
     public function loadControllerContext(?string $controllerClassName = null): self
     {
         if (null === $controllerClassName) {
@@ -87,9 +74,6 @@ class LegacyContextLoader
         return $this;
     }
 
-    /**
-     * @param int|null $currencyId
-     */
     public function loadCurrencyContext(?int $currencyId = null): self
     {
         if (null === $currencyId) {
@@ -104,9 +88,6 @@ class LegacyContextLoader
         return $this;
     }
 
-    /**
-     * @param int|null $employeeId
-     */
     public function loadEmployeeContext(?int $employeeId = null): self
     {
         $this->context->employee = new Employee($employeeId);
@@ -114,9 +95,6 @@ class LegacyContextLoader
         return $this;
     }
 
-    /**
-     * @param int $shopId
-     */
     public function loadShopContext(int $shopId = 1): self
     {
         $this->context->shop = new Shop($shopId);
@@ -125,9 +103,6 @@ class LegacyContextLoader
         return $this;
     }
 
-    /**
-     * @param int $shopGroupId
-     */
     public function loadShopGroupId(int $shopGroupId): self
     {
         Shop::setContext(Shop::CONTEXT_GROUP, $shopGroupId);

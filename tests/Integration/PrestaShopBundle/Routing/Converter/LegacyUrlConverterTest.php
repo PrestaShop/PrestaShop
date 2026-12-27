@@ -260,12 +260,6 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
         $this->assertInstanceOf(LegacyUrlConverter::class, $converter);
     }
 
-    /**
-     * @param string $expectedUrl
-     * @param string $controller
-     * @param string|null $action
-     * @param array|null $params
-     */
     #[DataProvider('getMigratedControllers')]
     public function testConverterByParameters(
         string $expectedUrl,
@@ -375,12 +369,6 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
         $this->assertTrue($convertedUrl . ' is already a converted url' == $caughtException->getMessage());
     }
 
-    /**
-     * @param string $expectedUrl
-     * @param string $controller
-     * @param string|null $action
-     * @param array|null $params
-     */
     #[DataProvider('getMigratedControllers')]
     public function testLegacyLinkClass(
         string $expectedUrl,
@@ -415,10 +403,6 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
 
     /**
      * Mainly used to ensure the legacy links are not broken.
-     *
-     * @param string $expectedUrl
-     * @param string $controller
-     * @param array|null $parameters
      *
      * @return void
      *
@@ -494,10 +478,6 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
         $this->assertSameUrl('/improve/design/modules/positions/unhook?extra_get_param=test', $locationUrl);
     }
 
-    /**
-     * @param string $expectedUrl
-     * @param string $url
-     */
     private function assertSameUrl(string $expectedUrl, string $url)
     {
         $cleanUrl = $this->getCleanUrl($url);
@@ -508,9 +488,6 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
         ));
     }
 
-    /**
-     * @param string $url
-     */
     private function getCleanUrl(string $url): string
     {
         $parsedUrl = parse_url($url);

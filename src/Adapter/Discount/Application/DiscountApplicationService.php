@@ -90,8 +90,6 @@ class DiscountApplicationService
     /**
      * Check bidirectional compatibility between new discount and all existing discounts
      *
-     * @param array $existingDiscountsWithTypes
-     *
      * @return array{isCompatible: bool, incompatibleDiscounts: array}
      */
     private function checkAllCompatibilities(
@@ -125,8 +123,6 @@ class DiscountApplicationService
      * Priority is determined by: 1) Type, 2) Priority field, 3) Creation date
      *
      * @param array $newDiscountInfo Full discount info with type, priority, date_add
-     * @param array $existingDiscountsWithTypes
-     * @param array $incompatibleDiscounts
      */
     private function resolveByPriority(
         array $newDiscountInfo,

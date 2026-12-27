@@ -29,10 +29,6 @@ class GetProductCustomizationFields
      */
     private $shopConstraint;
 
-    /**
-     * @param int $productId
-     * @param ShopConstraint $shopConstraint
-     */
     public function __construct(
         int $productId,
         ShopConstraint $shopConstraint

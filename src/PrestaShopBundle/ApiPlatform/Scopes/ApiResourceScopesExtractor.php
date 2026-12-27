@@ -182,8 +182,6 @@ class ApiResourceScopesExtractor implements ApiResourceScopesExtractorInterface
     /**
      * Similar filter as in CQRSNotFoundMetadataCollectionFactoryDecorator, when operations are based on CQRS
      * queries or commands that don't exist yet are skipped.
-     *
-     * @param Operation $operation
      */
     private function skipCQRSNotFound(Operation $operation): bool
     {
@@ -209,8 +207,6 @@ class ApiResourceScopesExtractor implements ApiResourceScopesExtractorInterface
     /**
      * Similar filter as in CoreVersionCompatibilityMetadataCollectionFactoryDecorator, operations whose
      * minVersion/maxVersion extra properties don't match the running core version are skipped.
-     *
-     * @param Operation $operation
      */
     private function skipIncompatibleCoreVersion(Operation $operation): bool
     {

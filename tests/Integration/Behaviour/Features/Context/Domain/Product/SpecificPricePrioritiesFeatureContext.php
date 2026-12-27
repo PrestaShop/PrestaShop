@@ -40,9 +40,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
      * @see transformPriorityList
      *
      * @When I set following custom specific price priorities for product :productReference:
-     *
-     * @param string $productReference
-     * @param PriorityList $priorityList
      */
     public function setPrioritiesForProduct(string $productReference, PriorityList $priorityList): void
     {
@@ -58,8 +55,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
 
     /**
      * @When I remove custom specific price priorities for product ":productReference"
-     *
-     * @param string $productReference
      */
     public function removePrioritiesForProduct(string $productReference): void
     {
@@ -72,8 +67,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
      * @see transformPriorityList
      *
      * @When I set following default specific price priorities:
-     *
-     * @param PriorityList $priorityList
      */
     public function setDefaultPriorities(PriorityList $priorityList): void
     {
@@ -95,8 +88,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
      * @Given default specific price priorities are set to following:
      *
      * @Then default specific price priorities should be the following:
-     *
-     * @param PriorityList $priorityList
      */
     public function assertDefaultPriorities(PriorityList $priorityList): void
     {
@@ -109,9 +100,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
      * @see transformPriorityList
      *
      * @Then product :productReference should have following custom specific price priorities:
-     *
-     * @param string $productReference
-     * @param PriorityList $priorityList
      */
     public function assertProductPriorities(string $productReference, PriorityList $priorityList): void
     {
@@ -126,9 +114,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
      * @see transformPriorityList
      *
      * @Then following specific price priorities should be used for product :productReference:
-     *
-     * @param string $productReference
-     * @param PriorityList $priorityList
      */
     public function assertUsablePriorities(string $productReference, PriorityList $priorityList): void
     {
@@ -137,8 +122,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
 
     /**
      * @Then default specific price priorities should be used for product ":productReference"
-     *
-     * @param string $productReference
      */
     public function assertDefaultPrioritiesAreUsed(string $productReference): void
     {
@@ -156,8 +139,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
 
     /**
      * @Then product ":productReference" should not have custom specific price priorities
-     *
-     * @param string $productReference
      */
     public function assertProductHasNoCustomPriorities(string $productReference): void
     {
@@ -169,8 +150,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
 
     /**
      * @Transform table:priorities
-     *
-     * @param TableNode $tableNode
      */
     public function transformPriorityList(TableNode $tableNode): PriorityList
     {
@@ -183,10 +162,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
         return new PriorityList($priorities);
     }
 
-    /**
-     * @param PriorityList $expectedPriorities
-     * @param PriorityList $actualPriorities
-     */
     private function assertPriorities(PriorityList $expectedPriorities, PriorityList $actualPriorities)
     {
         Assert::assertEquals(

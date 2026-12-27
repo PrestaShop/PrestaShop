@@ -85,8 +85,6 @@ class PerformanceController extends PrestaShopAdminController
 
     /**
      * Process the Performance Smarty configuration form.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_performance')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_performance')]
@@ -104,8 +102,6 @@ class PerformanceController extends PrestaShopAdminController
 
     /**
      * Process the Performance Debug Mode configuration form.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_performance')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_performance')]
@@ -123,8 +119,6 @@ class PerformanceController extends PrestaShopAdminController
 
     /**
      * Process the Performance Optional Features configuration form.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_performance')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_performance')]
@@ -142,8 +136,6 @@ class PerformanceController extends PrestaShopAdminController
 
     /**
      * Process the Performance Combine Compress Cache configuration form.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_performance')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_performance')]
@@ -161,8 +153,6 @@ class PerformanceController extends PrestaShopAdminController
 
     /**
      * Process the Performance Media Servers configuration form.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_performance')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_performance')]
@@ -180,8 +170,6 @@ class PerformanceController extends PrestaShopAdminController
 
     /**
      * Process the Performance Caching configuration form.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_performance')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_performance')]
@@ -199,10 +187,6 @@ class PerformanceController extends PrestaShopAdminController
 
     /**
      * Process the Performance configuration form.
-     *
-     * @param Request $request
-     * @param FormHandlerInterface $formHandler
-     * @param string $hookName
      */
     protected function processForm(Request $request, FormHandlerInterface $formHandler, string $hookName): RedirectResponse
     {

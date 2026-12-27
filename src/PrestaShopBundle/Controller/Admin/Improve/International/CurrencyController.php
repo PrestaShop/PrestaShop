@@ -67,9 +67,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Show currency page.
-     *
-     * @param CurrencyFilters $filters
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -94,8 +91,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Displays and handles currency form.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index', message: 'You need permission to create this.')]
     public function createAction(
@@ -128,9 +123,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Displays currency form.
-     *
-     * @param int $currencyId
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index', message: 'You need permission to edit this.')]
     public function editAction(
@@ -179,9 +171,6 @@ class CurrencyController extends PrestaShopAdminController
         return $this->render('@PrestaShop/Admin/Improve/International/Currency/edit.html.twig', $templateVars);
     }
 
-    /**
-     * @param string $currencyIsoCode
-     */
     private function getLanguagesData(string $currencyIsoCode): array
     {
         /** @var LanguageRepositoryInterface $langRepository */
@@ -225,8 +214,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Deletes currency.
-     *
-     * @param int $currencyId
      */
     #[DemoRestricted(redirectRoute: 'admin_currencies_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index', message: 'You need permission to delete this.')]
@@ -247,8 +234,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Get the data for a currency (from CLDR)
-     *
-     * @param string $currencyIsoCode
      */
     #[DemoRestricted(redirectRoute: 'admin_currencies_index')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
@@ -291,8 +276,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Toggles status.
-     *
-     * @param int $currencyId
      */
     #[DemoRestricted(redirectRoute: 'admin_currencies_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index', message: 'You need permission to edit this.')]
@@ -334,8 +317,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Handles ajax request which updates live exchange rates.
-     *
-     * @param Request $request
      */
     public function updateLiveExchangeRatesAction(
         Request $request,
@@ -398,9 +379,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Toggles currencies status in bulk action
-     *
-     * @param Request $request
-     * @param string $status
      */
     #[DemoRestricted(redirectRoute: 'admin_currencies_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index')]
@@ -428,8 +406,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Deletes currencies in bulk action
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_currencies_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index')]
@@ -453,8 +429,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Gets an error by exception class and its code.
-     *
-     * @param Exception $e
      */
     private function getErrorMessages(Exception $e): array
     {
@@ -578,8 +552,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Get currencies ids from request for bulk action
-     *
-     * @param Request $request
      *
      * @return int[]
      */

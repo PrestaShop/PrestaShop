@@ -34,9 +34,7 @@ class SetCarriersCommand
     private $carrierReferenceIds;
 
     /**
-     * @param int $productId
      * @param int[] $carrierReferenceIds List of carrier reference IDs (instead of usual primary id as most entities)
-     * @param ShopConstraint $shopConstraint
      *
      * @throws ProductConstraintException
      */

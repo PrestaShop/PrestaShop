@@ -30,10 +30,6 @@ class AddSearchTermAliasesCommand
      */
     private $aliases;
 
-    /**
-     * @param string $searchTerm
-     * @param array $aliases
-     */
     public function __construct(array $aliases, string $searchTerm)
     {
         $this->assertArrayNotEmpty($aliases);

@@ -129,9 +129,6 @@ class ManufacturerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then manufacturer :manufacturerReference should have the following properties:
-     *
-     * @param string $manufacturerReference
-     * @param TableNode $tableNode
      */
     public function assertManufacturerData(string $manufacturerReference, TableNode $tableNode): void
     {
@@ -229,9 +226,6 @@ class ManufacturerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given manufacturer :manufacturerReference named :name exists
-     *
-     * @param string $name
-     * @param string $manufacturerReference
      */
     public function assertManufacturerExistsByName(string $name, string $manufacturerReference): void
     {
@@ -246,8 +240,6 @@ class ManufacturerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete the manufacturer :manufacturerReference logo image
-     *
-     * @param string $manufacturerReference
      */
     public function deleteCategoryLogoImage(string $manufacturerReference): void
     {
@@ -256,8 +248,6 @@ class ManufacturerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given the manufacturer :manufacturerReference has a logo image
-     *
-     * @param string $manufacturerReference
      */
     public function assertManufacturerHasLogoImage(string $manufacturerReference): void
     {
@@ -267,8 +257,6 @@ class ManufacturerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the manufacturer :manufacturerReference does not have a logo image
-     *
-     * @param string $manufacturerReference
      */
     public function assertManufacturerHasNotLogoImage(string $manufacturerReference): void
     {
@@ -278,10 +266,6 @@ class ManufacturerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then manufacturer :manufacturerReference should have :countOfAddresses addresses and :countOfProducts products
-     *
-     * @param string $manufacturerReference
-     * @param int $countOfAddresses
-     * @param int $countOfProducts
      */
     public function manufacturerShouldHaveAddedAddresses(
         string $manufacturerReference,
@@ -298,9 +282,6 @@ class ManufacturerFeatureContext extends AbstractDomainFeatureContext
         Assert::assertSame($countOfProducts, count($viewableManufacturer->getManufacturerProducts()));
     }
 
-    /**
-     * @param int $manufacturerId
-     */
     private function getEditableManufacturer(int $manufacturerId): EditableManufacturer
     {
         return $this->getQueryBus()->handle(new GetManufacturerForEditing($manufacturerId));

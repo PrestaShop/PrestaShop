@@ -486,11 +486,6 @@ class AdminCarrierWizardControllerCore extends AdminController
         return $template->fetch();
     }
 
-    /**
-     * @param Carrier $carrier
-     * @param array $tpl_vars
-     * @param array $fields_value
-     */
     protected function getTplRangesVarsAndValues(Carrier $carrier, array &$tpl_vars, array &$fields_value)
     {
         $tpl_vars['zones'] = Zone::getZones(false, true);

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Command\BulkUpdateCategoriesStatu
  */
 interface BulkUpdateCategoriesStatusHandlerInterface
 {
-    /**
-     * @param BulkUpdateCategoriesStatusCommand $command
-     */
     public function handle(BulkUpdateCategoriesStatusCommand $command);
 }

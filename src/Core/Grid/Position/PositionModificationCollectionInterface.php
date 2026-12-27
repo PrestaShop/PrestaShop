@@ -17,16 +17,12 @@ interface PositionModificationCollectionInterface extends Iterator, Countable
     /**
      * Add rowModification to collection.
      *
-     * @param PositionModificationInterface $positionModification
-     *
      * @return self
      */
     public function add(PositionModificationInterface $positionModification);
 
     /**
      * Remove positionModification from collection.
-     *
-     * @param PositionModificationInterface $positionModification
      *
      * @return self
      */

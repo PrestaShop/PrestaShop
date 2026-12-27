@@ -56,9 +56,6 @@ class ContextStateManager
      */
     private $contextFieldsStack = null;
 
-    /**
-     * @param LegacyContext $legacyContext
-     */
     public function __construct(LegacyContext $legacyContext)
     {
         $this->legacyContext = $legacyContext;
@@ -71,8 +68,6 @@ class ContextStateManager
 
     /**
      * Sets context cart and saves previous value
-     *
-     * @param Cart|null $cart
      *
      * @return $this
      */
@@ -104,8 +99,6 @@ class ContextStateManager
     /**
      * Sets context country and saves previous value
      *
-     * @param Country|null $country
-     *
      * @return $this
      */
     public function setCountry(?Country $country): self
@@ -119,8 +112,6 @@ class ContextStateManager
     /**
      * Sets context currency and saves previous value
      *
-     * @param Currency|null $currency
-     *
      * @return $this
      */
     public function setCurrency(?Currency $currency): self
@@ -133,8 +124,6 @@ class ContextStateManager
 
     /**
      * Sets context language and saves previous value
-     *
-     * @param Language|null $language
      *
      * @return $this
      */
@@ -152,8 +141,6 @@ class ContextStateManager
     /**
      * Sets context localization locale and saves previous value
      *
-     * @param LocaleInterface|null $locale
-     *
      * @return $this
      */
     public function setCurrentLocale(?LocaleInterface $locale): self
@@ -166,8 +153,6 @@ class ContextStateManager
 
     /**
      * Sets context customer and saves previous value
-     *
-     * @param Customer|null $customer
      *
      * @return $this
      */
@@ -182,8 +167,6 @@ class ContextStateManager
     /**
      * Sets context employee and saves previous value
      *
-     * @param Employee|null $employee
-     *
      * @return $this
      */
     public function setEmployee(?Employee $employee): self
@@ -196,8 +179,6 @@ class ContextStateManager
 
     /**
      * Sets context shop and saves previous value
-     *
-     * @param Shop $shop
      *
      * @return $this
      *
@@ -214,9 +195,6 @@ class ContextStateManager
 
     /**
      * Sets context shop and saves previous value
-     *
-     * @param int $shopContext
-     * @param int|null $shopContextId
      *
      * @return $this
      *
@@ -287,8 +265,6 @@ class ContextStateManager
 
     /**
      * Save context field into local array
-     *
-     * @param string $fieldName
      */
     private function saveContextField(string $fieldName)
     {
@@ -312,8 +288,6 @@ class ContextStateManager
 
     /**
      * Restores context saved value, and remove save value from local array
-     *
-     * @param string $fieldName
      */
     private function restoreContextField(string $fieldName): void
     {
@@ -352,8 +326,6 @@ class ContextStateManager
     /**
      * Restore the ShopContext, this is used when Shop has been overridden, we need to
      * restore context->shop of course But also the static fields in Shop class
-     *
-     * @param int $currentStashIndex
      */
     private function restoreShopContext(int $currentStashIndex): void
     {

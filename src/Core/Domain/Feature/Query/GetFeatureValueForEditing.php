@@ -22,8 +22,6 @@ class GetFeatureValueForEditing
     private $featureValueId;
 
     /**
-     * @param int $featureValueId
-     *
      * @throws InvalidFeatureValueIdException
      */
     public function __construct(int $featureValueId)

@@ -53,13 +53,6 @@ class ProductTypeUpdater
      */
     private $productPackRepository;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param ProductPackUpdater $productPackUpdater
-     * @param CombinationDeleter $combinationDeleter
-     * @param VirtualProductUpdater $virtualProductUpdater
-     * @param ProductStockUpdater $productStockUpdater
-     */
     public function __construct(
         ProductRepository $productRepository,
         ProductPackUpdater $productPackUpdater,

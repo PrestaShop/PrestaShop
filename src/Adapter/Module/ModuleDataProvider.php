@@ -201,9 +201,6 @@ class ModuleDataProvider
         return (bool) $this->getModuleIdByName($name);
     }
 
-    /**
-     * @param string $name
-     */
     public function isInstalledAndActive(string $name): bool
     {
         return (bool) $this->getModuleIdByName($name, true);

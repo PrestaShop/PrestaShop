@@ -86,11 +86,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         $this->multistoreFeature = self::$kernel->getContainer()->get('prestashop.adapter.multistore_feature');
     }
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     * @param array $data
-     * @param array $checkList
-     */
     #[DataProvider('updateDataProvider')]
     public function testUpdate(ShopConstraint $shopConstraint, array $data, array $checkList): void
     {
@@ -108,9 +103,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         }
     }
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     #[DataProvider('provideShopConstraints')]
     public function testUndefinedOptionsException(ShopConstraint $shopConstraint): void
     {
@@ -127,9 +119,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         }
     }
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     #[DataProvider('provideShopConstraints')]
     public function testInvalidOptionsException(ShopConstraint $shopConstraint): void
     {

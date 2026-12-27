@@ -167,7 +167,6 @@ class ExtraPropertiesGridQueryBuilderModifier
 
     /**
      * @param array<int, array{0: QueryBuilder, 1: string}> $builders [[builder, mainAlias], ...], search builder first
-     * @param ExtraPropertyDefinitionCollection $definitions
      */
     protected function applyEntityScope(
         array $builders,
@@ -197,7 +196,6 @@ class ExtraPropertiesGridQueryBuilderModifier
 
     /**
      * @param array<int, array{0: QueryBuilder, 1: string}> $builders [[builder, mainAlias], ...], search builder first
-     * @param ExtraPropertyDefinitionCollection $definitions
      */
     protected function applyLangScope(
         array $builders,
@@ -259,7 +257,6 @@ class ExtraPropertiesGridQueryBuilderModifier
 
     /**
      * @param array<int, array{0: QueryBuilder, 1: string}> $builders [[builder, mainAlias], ...], search builder first
-     * @param ExtraPropertyDefinitionCollection $definitions
      */
     protected function applyShopScope(
         array $builders,
@@ -332,7 +329,6 @@ class ExtraPropertiesGridQueryBuilderModifier
      * so the count stays consistent with the page).
      *
      * @param array<int, array{0: QueryBuilder, 1: string}> $builders [[builder, mainAlias], ...], search builder first
-     * @param ExtraPropertyDefinitionCollection $definitions
      */
     protected function applySelectsAndFilters(
         array $builders,

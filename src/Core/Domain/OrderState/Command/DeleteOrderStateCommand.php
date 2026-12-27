@@ -22,8 +22,6 @@ class DeleteOrderStateCommand
     private $orderStateId;
 
     /**
-     * @param int $orderStateId
-     *
      * @throws OrderStateException
      */
     public function __construct(int $orderStateId)

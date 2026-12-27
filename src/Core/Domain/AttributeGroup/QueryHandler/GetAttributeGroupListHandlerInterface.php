@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\AttributeGroup\Query\GetAttributeGroupList
  */
 interface GetAttributeGroupListHandlerInterface
 {
-    /**
-     * @param GetAttributeGroupList $query
-     */
     public function handle(GetAttributeGroupList $query): array;
 }

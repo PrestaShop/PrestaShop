@@ -51,8 +51,6 @@ class DefaultCatalogueFinder extends AbstractCatalogueFinder
     /**
      * Returns the translation catalogue for the provided locale
      *
-     * @param string $locale
-     *
      * @throws TranslationFilesNotFoundException
      */
     public function getCatalogue(string $locale): MessageCatalogue
@@ -76,8 +74,6 @@ class DefaultCatalogueFinder extends AbstractCatalogueFinder
 
     /**
      * Empties out the catalogue by removing translations but leaving keys
-     *
-     * @param MessageCatalogue $messageCatalogue
      *
      * @return MessageCatalogue Empty the catalogue
      */

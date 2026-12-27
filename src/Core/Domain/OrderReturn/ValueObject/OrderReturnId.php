@@ -21,8 +21,6 @@ class OrderReturnId
     private $id;
 
     /**
-     * @param int $id
-     *
      * @throws OrderReturnConstraintException
      */
     public function __construct(int $id)
@@ -38,8 +36,6 @@ class OrderReturnId
 
     /**
      * Validates that the value is integer and is greater than zero
-     *
-     * @param int $value
      *
      * @throws OrderReturnConstraintException
      */

@@ -16,10 +16,6 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Pr
 
 class ProductStockAvailableCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     public function testBuildCommand(array $formData, array $expectedCommands): void
     {
@@ -105,10 +101,6 @@ class ProductStockAvailableCommandsBuilderTest extends AbstractProductCommandBui
         ];
     }
 
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommandsMultiShop')]
     public function testBuildCommandMultiShop(array $formData, array $expectedCommands): void
     {

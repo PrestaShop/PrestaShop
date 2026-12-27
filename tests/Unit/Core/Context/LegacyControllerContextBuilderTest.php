@@ -29,14 +29,6 @@ class LegacyControllerContextBuilderTest extends TestCase
 {
     use MockConfigurationTrait;
 
-    /**
-     * @param string $controllerName
-     * @param string $expectedControllerName
-     * @param ?string $className
-     * @param int $multishopContext
-     * @param string $expectedCurrentIndex
-     * @param ?string $redirectionUrl
-     */
     #[DataProvider('getControllerValues')]
     public function testBuild(string $controllerName, string $expectedControllerName, ?string $className, int $multishopContext, string $expectedCurrentIndex, string $expectedTable, ?string $redirectionUrl = null): void
     {

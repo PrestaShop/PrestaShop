@@ -71,8 +71,6 @@ final class AddLanguageHandler extends AbstractLanguageHandler implements AddLan
     }
 
     /**
-     * @param IsoCode $isoCode
-     *
      * @throws LanguageConstraintException
      */
     private function assertLanguageWithIsoCodeDoesNotExist(IsoCode $isoCode)
@@ -84,9 +82,6 @@ final class AddLanguageHandler extends AbstractLanguageHandler implements AddLan
 
     /**
      * Add language and shop association
-     *
-     * @param Language $language
-     * @param AddLanguageCommand $command
      */
     private function addShopAssociation(Language $language, AddLanguageCommand $command)
     {
@@ -97,8 +92,6 @@ final class AddLanguageHandler extends AbstractLanguageHandler implements AddLan
     }
 
     /**
-     * @param AddLanguageCommand $command
-     *
      * @return Language
      */
     private function createLegacyLanguageObjectFromCommand(AddLanguageCommand $command)
@@ -126,10 +119,6 @@ final class AddLanguageHandler extends AbstractLanguageHandler implements AddLan
         return $language;
     }
 
-    /**
-     * @param Language $language
-     * @param AddLanguageCommand $command
-     */
     private function uploadFlagImage(Language $language, AddLanguageCommand $command)
     {
         $this->uploadImage(

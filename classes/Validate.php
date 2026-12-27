@@ -837,8 +837,6 @@ class ValidateCore
 
     /**
      * Check for barcode validity (GTIN)
-     *
-     * @param $gtin
      */
     public static function isGtin($gtin): bool
     {

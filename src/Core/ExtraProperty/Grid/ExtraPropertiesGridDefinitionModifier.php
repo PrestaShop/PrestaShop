@@ -39,7 +39,6 @@ class ExtraPropertiesGridDefinitionModifier
     }
 
     /**
-     * @param GridDefinition $definition
      * @param string $gridId Grid identifier (usually equals entity table name, e.g. "product")
      */
     public function apply(GridDefinition $definition, string $gridId): void

@@ -18,7 +18,6 @@ class OrderMessagesForViewing
 
     /**
      * @param OrderMessageForViewing[] $messages
-     * @param int $total
      */
     public function __construct(array $messages, int $total)
     {
@@ -42,9 +41,6 @@ class OrderMessagesForViewing
         return $this->total;
     }
 
-    /**
-     * @param OrderMessageForViewing $message
-     */
     private function add(OrderMessageForViewing $message): void
     {
         $this->messages[] = $message;

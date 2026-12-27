@@ -24,13 +24,7 @@ class StockMovementRepository extends StockManagementRepository
     /**
      * StockMovementRepository constructor.
      *
-     * @param ContainerInterface $container
-     * @param Connection $connection
-     * @param EntityManager $entityManager
-     * @param ContextAdapter $contextAdapter
-     * @param ImageManager $imageManager
      * @param string $tablePrefix
-     * @param string $dateFormatFull
      */
     public function __construct(
         ContainerInterface $container,
@@ -177,8 +171,6 @@ class StockMovementRepository extends StockManagementRepository
     }
 
     /**
-     * @param array $rows
-     *
      * @return array
      */
     protected function addAdditionalData(array $rows)
@@ -191,8 +183,6 @@ class StockMovementRepository extends StockManagementRepository
     }
 
     /**
-     * @param array $rows
-     *
      * @return array
      */
     private function addOrderLink(array $rows)
@@ -292,8 +282,6 @@ class StockMovementRepository extends StockManagementRepository
     }
 
     /**
-     * @param StockMvt $stockMvt
-     *
      * @return int
      */
     public function saveStockMvt(StockMvt $stockMvt)

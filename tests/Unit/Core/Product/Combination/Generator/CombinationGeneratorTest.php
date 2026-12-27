@@ -25,10 +25,6 @@ class CombinationGeneratorTest extends TestCase
         $this->combinationGenerator = new CombinationGenerator();
     }
 
-    /**
-     * @param array $valuesByGroup
-     * @param array $expectedCombinations
-     */
     #[DataProvider('getValidData')]
     public function testGenerateCombinationsFromValidData(array $valuesByGroup, array $expectedCombinations)
     {

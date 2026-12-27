@@ -19,9 +19,6 @@ final class BackupDataProvider implements FormDataProviderInterface
      */
     private $backupOptionsConfigurator;
 
-    /**
-     * @param DataConfigurationInterface $backupOptionsConfigurator
-     */
     public function __construct(DataConfigurationInterface $backupOptionsConfigurator)
     {
         $this->backupOptionsConfigurator = $backupOptionsConfigurator;

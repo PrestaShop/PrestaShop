@@ -12,8 +12,6 @@ namespace PrestaShop\PrestaShop\Core\Kpi\Row;
 interface KpiRowPresenterInterface
 {
     /**
-     * @param KpiRowInterface $kpiRow
-     *
      * @return array
      */
     public function present(KpiRowInterface $kpiRow);

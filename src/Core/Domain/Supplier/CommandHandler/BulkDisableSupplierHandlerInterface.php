@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Supplier\Command\BulkDisableSupplierComman
  */
 interface BulkDisableSupplierHandlerInterface
 {
-    /**
-     * @param BulkDisableSupplierCommand $command
-     */
     public function handle(BulkDisableSupplierCommand $command);
 }

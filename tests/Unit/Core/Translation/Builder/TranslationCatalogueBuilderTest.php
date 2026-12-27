@@ -121,10 +121,6 @@ class TranslationCatalogueBuilderTest extends TestCase
     }
 
     /**
-     * @param TranslationCatalogueBuilder $translationCatalogueBuilder
-     * @param array $parameters
-     * @param array $expectedArrayCatalogue
-     *
      * @throws Exception
      */
     #[DataProvider('getDomainCatalogueStructureProvider')]

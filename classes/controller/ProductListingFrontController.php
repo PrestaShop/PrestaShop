@@ -146,8 +146,6 @@ abstract class ProductListingFrontControllerCore extends ProductPresentingFrontC
      * Converts a Facet to an array with all necessary
      * information for templating.
      *
-     * @param Facet $facet
-     *
      * @return array ready for templating
      */
     protected function prepareFacetForTemplate(Facet $facet)
@@ -173,8 +171,6 @@ abstract class ProductListingFrontControllerCore extends ProductPresentingFrontC
 
     /**
      * Renders an array of facets.
-     *
-     * @param ProductSearchResult $result
      *
      * @return string the HTML of the facets
      */
@@ -211,8 +207,6 @@ abstract class ProductListingFrontControllerCore extends ProductPresentingFrontC
 
     /**
      * Renders an array of active filters.
-     *
-     * @param ProductSearchResult $result
      *
      * @return string the HTML of the facets
      */
@@ -465,8 +459,6 @@ abstract class ProductListingFrontControllerCore extends ProductPresentingFrontC
     /**
      * Removes price information from result (in facet collection and available sorters)
      * Usually used for catalog mode.
-     *
-     * @param ProductSearchResult $result
      */
     protected function disablePriceControls(ProductSearchResult $result)
     {
@@ -501,9 +493,6 @@ abstract class ProductListingFrontControllerCore extends ProductPresentingFrontC
      *
      * Generated URLs will include the page number, obviously,
      * but also the sort order and the "q" (facets) parameters.
-     *
-     * @param ProductSearchQuery $query
-     * @param ProductSearchResult $result
      *
      * @return array An array that makes rendering the pagination very easy
      */

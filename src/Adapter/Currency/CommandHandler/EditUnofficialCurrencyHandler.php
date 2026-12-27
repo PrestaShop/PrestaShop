@@ -59,9 +59,6 @@ final class EditUnofficialCurrencyHandler extends AbstractCurrencyHandler implem
     }
 
     /**
-     * @param Currency $entity
-     * @param EditUnofficialCurrencyCommand $command
-     *
      * @throws CannotDisableDefaultCurrencyException
      * @throws CurrencyConstraintException
      * @throws DefaultCurrencyInMultiShopException

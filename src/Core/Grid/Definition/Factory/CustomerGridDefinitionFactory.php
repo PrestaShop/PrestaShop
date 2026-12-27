@@ -61,11 +61,8 @@ final class CustomerGridDefinitionFactory extends AbstractGridDefinitionFactory
     private $contextDateFormat;
 
     /**
-     * @param HookDispatcherInterface $hookDispatcher
      * @param bool $isB2bFeatureEnabled
      * @param bool $isMultistoreFeatureEnabled
-     * @param string $contextDateFormat
-     * @param bool $isGroupsFeatureEnabled
      */
     public function __construct(
         HookDispatcherInterface $hookDispatcher,

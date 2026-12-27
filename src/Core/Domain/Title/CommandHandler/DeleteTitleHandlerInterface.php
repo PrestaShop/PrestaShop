@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Title\Command\DeleteTitleCommand;
  */
 interface DeleteTitleHandlerInterface
 {
-    /**
-     * @param DeleteTitleCommand $command
-     */
     public function handle(DeleteTitleCommand $command): void;
 }

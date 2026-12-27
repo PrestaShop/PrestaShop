@@ -19,8 +19,6 @@ class CombinationId implements CombinationIdInterface
     private $combinationId;
 
     /**
-     * @param int $combinationId
-     *
      * @throws CombinationConstraintException
      */
     public function __construct(int $combinationId)
@@ -35,8 +33,6 @@ class CombinationId implements CombinationIdInterface
     }
 
     /**
-     * @param int $value
-     *
      * @throws CombinationConstraintException
      */
     private function assertValueIsPositive(int $value)

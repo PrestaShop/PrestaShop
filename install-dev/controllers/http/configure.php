@@ -251,8 +251,6 @@ class InstallControllerHttpConfigure extends InstallControllerHttp implements Ht
 
     /**
      * Helper to display error for a field
-     *
-     * @param string $field
      */
     public function displayError(string $field): ?string
     {

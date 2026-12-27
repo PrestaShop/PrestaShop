@@ -83,21 +83,6 @@ class NotificationResult
 
     /**
      * NotificationResult constructor.
-     *
-     * @param int $orderId
-     * @param int $customerId
-     * @param string $customerName
-     * @param int $customerMessageId
-     * @param int $customerThreadId
-     * @param string $customerViewUrl
-     * @param string $totalPaid
-     * @param string $carrier
-     * @param string $isoCode
-     * @param string $company
-     * @param string $status
-     * @param string $dateAdd
-     * @param string $customerThreadViewUrl
-     * @param string $orderViewUrl
      */
     public function __construct(
         int $orderId,

@@ -42,7 +42,6 @@ class UpdateCategoryPositionCommand
      * @param int $categoryId
      * @param int $parentCategoryId
      * @param int $way
-     * @param array $positions
      * @param bool $foundFirst
      */
     public function __construct($categoryId, $parentCategoryId, $way, array $positions, $foundFirst)

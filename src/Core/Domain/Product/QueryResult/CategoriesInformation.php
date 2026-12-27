@@ -25,7 +25,6 @@ class CategoriesInformation
 
     /**
      * @param CategoryInformation[] $categoriesInformation
-     * @param int $defaultCategoryId
      */
     public function __construct(array $categoriesInformation, int $defaultCategoryId)
     {

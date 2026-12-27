@@ -20,8 +20,6 @@ class HookModuleCommand
     private array $exceptions;
 
     /**
-     * @param int $moduleId
-     * @param int $hookId
      * @param array $exceptions Filenames of pages where the module must NOT be displayed
      */
     public function __construct(int $moduleId, int $hookId, array $exceptions = [])

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Command\DeleteSearchEngineCom
  */
 interface DeleteSearchEngineHandlerInterface
 {
-    /**
-     * @param DeleteSearchEngineCommand $command
-     */
     public function handle(DeleteSearchEngineCommand $command): void;
 }

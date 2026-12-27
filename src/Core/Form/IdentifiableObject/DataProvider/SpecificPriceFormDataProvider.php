@@ -27,10 +27,6 @@ class SpecificPriceFormDataProvider implements FormDataProviderInterface
      */
     private $contextShopId;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     * @param int $contextShopId
-     */
     public function __construct(
         CommandBusInterface $queryBus,
         int $contextShopId

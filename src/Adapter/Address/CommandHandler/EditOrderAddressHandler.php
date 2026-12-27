@@ -47,11 +47,6 @@ class EditOrderAddressHandler implements EditOrderAddressHandlerInterface
      */
     private $invoiceAddressHandler;
 
-    /**
-     * @param EditCustomerAddressHandlerInterface $addressHandler
-     * @param ChangeOrderDeliveryAddressHandlerInterface $deliveryAddressHandler
-     * @param ChangeOrderInvoiceAddressHandlerInterface $invoiceAddressHandler
-     */
     public function __construct(
         EditCustomerAddressHandlerInterface $addressHandler,
         ChangeOrderDeliveryAddressHandlerInterface $deliveryAddressHandler,
@@ -97,8 +92,6 @@ class EditOrderAddressHandler implements EditOrderAddressHandlerInterface
     }
 
     /**
-     * @param EditOrderAddressCommand $orderCommand
-     *
      * @throws AddressConstraintException
      * @throws CountryConstraintException
      * @throws StateConstraintException

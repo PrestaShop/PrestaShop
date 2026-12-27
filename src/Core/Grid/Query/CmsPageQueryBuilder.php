@@ -30,10 +30,7 @@ final class CmsPageQueryBuilder extends AbstractDoctrineQueryBuilder
     private $contextIdLang;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param array $contextShopIds
      * @param int $contextIdLang
      */
     public function __construct(
@@ -85,8 +82,6 @@ final class CmsPageQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Gets query builder with the common sql for cms page listing.
-     *
-     * @param array $filters
      *
      * @return \Doctrine\DBAL\Query\QueryBuilder
      */

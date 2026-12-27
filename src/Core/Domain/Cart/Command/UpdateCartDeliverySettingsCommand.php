@@ -35,13 +35,6 @@ class UpdateCartDeliverySettingsCommand
      */
     private $giftMessage;
 
-    /**
-     * @param int $cartId
-     * @param bool $allowFreeShipping
-     * @param bool|null $isAGift
-     * @param bool|null $useRecycledPackaging
-     * @param string|null $giftMessage
-     */
     public function __construct(
         int $cartId,
         bool $allowFreeShipping,

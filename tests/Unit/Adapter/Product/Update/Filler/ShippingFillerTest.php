@@ -14,12 +14,6 @@ use Product;
 
 class ShippingFillerTest extends ProductFillerTestCase
 {
-    /**
-     * @param Product $product
-     * @param UpdateProductCommand $command
-     * @param array $expectedUpdatableProperties
-     * @param Product $expectedProduct
-     */
     #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     public function testFillsUpdatableProperties(
         Product $product,

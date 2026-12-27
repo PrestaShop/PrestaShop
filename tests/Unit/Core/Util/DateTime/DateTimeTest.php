@@ -19,9 +19,6 @@ class DateTimeTest extends TestCase
     private const DATE_SAMPLE = '1969-08-16';
     private const DATE_TIME_SAMPLE = '1969-08-16 15:45:18';
 
-    /**
-     * @param string|null $input
-     */
     #[DataProvider('getNullableDates')]
     public function testBuildNullDateTime(?string $input): void
     {
@@ -29,9 +26,6 @@ class DateTimeTest extends TestCase
         $this->assertInstanceOf(NullDateTime::class, $output);
     }
 
-    /**
-     * @param string|null $input
-     */
     #[DataProvider('getNullableDates')]
     public function testBuildDateTimeOrNull(?string $input): void
     {
@@ -48,10 +42,6 @@ class DateTimeTest extends TestCase
         yield [DateTime::NULL_DATETIME];
     }
 
-    /**
-     * @param string|null $input
-     * @param DateTimeImmutable $expectedOutput
-     */
     #[DataProvider('getDates')]
     public function testBuildDateTime(?string $input, DateTimeImmutable $expectedOutput): void
     {
@@ -67,7 +57,6 @@ class DateTimeTest extends TestCase
 
     /**
      * @param string|null $input
-     * @param bool $isNull
      */
     #[DataProvider('getCheckedValues')]
     public function testIsNull($input, bool $isNull): void

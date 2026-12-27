@@ -67,13 +67,8 @@ class EditableCurrency
     /**
      * @param int $currencyId
      * @param string $isoCode
-     * @param array $names
-     * @param array $symbols
-     * @param array $transformations
      * @param float $exchangeRate
-     * @param int $precision
      * @param bool $isEnabled
-     * @param bool $isUnofficial
      * @param int[] $associatedShopIds
      *
      * @throws CurrencyException

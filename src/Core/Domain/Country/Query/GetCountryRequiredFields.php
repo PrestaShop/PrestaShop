@@ -20,8 +20,6 @@ class GetCountryRequiredFields
     private $countryId;
 
     /**
-     * @param int $countryId
-     *
      * @throws CountryConstraintException
      */
     public function __construct(int $countryId)

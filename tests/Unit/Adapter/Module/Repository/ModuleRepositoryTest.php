@@ -62,10 +62,6 @@ class ModuleRepositoryTest extends TestCase
         }
     }
 
-    /**
-     * @param string $moduleName
-     * @param bool $isNative
-     */
     #[DataProvider('dataProviderNativeModules')]
     public function testNativeModulesCheckModules(string $moduleName, bool $isNative): void
     {
@@ -76,9 +72,6 @@ class ModuleRepositoryTest extends TestCase
         }
     }
 
-    /**
-     * @param string $moduleName
-     */
     #[DataProvider('dataProviderOnlyNativeModules')]
     public function testNonNativeModulesCheckModules(string $moduleName): void
     {

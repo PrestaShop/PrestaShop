@@ -70,11 +70,6 @@ class ShopContextListenerTest extends ContextEventListenerTestCase
         $this->assertEquals($expectedShopConstraint, $event->getRequest()->attributes->get('shopConstraint'));
     }
 
-    /**
-     * @param Request $request
-     * @param ShopConstraint $expectedShopConstraint
-     * @param int $expectedShopId
-     */
     #[DataProvider('getMultishopRequests')]
     public function testListenRequestParametersWhenMultishopIsEnabled(Request $request, ShopConstraint $expectedShopConstraint, int $expectedShopId): void
     {

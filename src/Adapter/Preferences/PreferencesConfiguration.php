@@ -116,8 +116,6 @@ class PreferencesConfiguration implements DataConfigurationInterface
     /**
      * Validate the SSL configuration can be disabled if the SameSite Cookie
      * is not settled to None
-     *
-     * @param array $configuration
      */
     protected function validateSameSiteConfiguration(array $configuration): bool
     {

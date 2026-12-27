@@ -23,10 +23,6 @@ class UpdateInvoiceNoteCommand
      */
     private $note;
 
-    /**
-     * @param int $orderInvoiceId
-     * @param string|null $note
-     */
     public function __construct(int $orderInvoiceId, ?string $note)
     {
         $this->orderInvoiceId = new OrderInvoiceId($orderInvoiceId);

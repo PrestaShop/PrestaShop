@@ -56,7 +56,6 @@ interface ExtraPropertyRegistryInterface
      * When $dropColumn is true, the physical SQL column is also dropped.
      *
      * @param ExtraPropertyDefinition $definition Definition identifying the property to unregister (entityName, propertyName and moduleName are used as the lookup key)
-     * @param bool $dropColumn
      *
      * @throws ExtraPropertyRegistryException code PERSISTENCE_FAILURE when deleting the definition row fails,
      *                                        SCHEMA_FAILURE when dropping the column fails (the definition row

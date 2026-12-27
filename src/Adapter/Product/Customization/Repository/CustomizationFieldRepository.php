@@ -41,11 +41,6 @@ class CustomizationFieldRepository extends AbstractMultiShopObjectModelRepositor
      */
     private $customizationFieldValidator;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param CustomizationFieldValidator $customizationFieldValidator
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -59,8 +54,6 @@ class CustomizationFieldRepository extends AbstractMultiShopObjectModelRepositor
     /**
      * This getter without specified shop is useful when the product is only fetched for deletion.
      * In which case the shopId doesn't matter we don't care about multishop content since the entity is about to be deleted.
-     *
-     * @param CustomizationFieldId $fieldId
      *
      * @throws CoreException
      */
@@ -77,9 +70,6 @@ class CustomizationFieldRepository extends AbstractMultiShopObjectModelRepositor
     }
 
     /**
-     * @param CustomizationFieldId $fieldId
-     * @param ShopId $shopId
-     *
      * @throws CoreException
      */
     public function getForShop(CustomizationFieldId $fieldId, ShopId $shopId): CustomizationField
@@ -96,9 +86,7 @@ class CustomizationFieldRepository extends AbstractMultiShopObjectModelRepositor
     }
 
     /**
-     * @param CustomizationField $customizationField
      * @param ShopId[] $shopIds
-     * @param int $errorCode
      *
      * @throws CoreException
      */
@@ -111,7 +99,6 @@ class CustomizationFieldRepository extends AbstractMultiShopObjectModelRepositor
     }
 
     /**
-     * @param CustomizationField $customizationField
      * @param ShopId[] $shopIds
      *
      * @throws CannotUpdateCustomizationFieldException
@@ -122,17 +109,11 @@ class CustomizationFieldRepository extends AbstractMultiShopObjectModelRepositor
         $this->updateObjectModelForShops($customizationField, $shopIds, CannotUpdateCustomizationFieldException::class);
     }
 
-    /**
-     * @param CustomizationField $customizationField
-     */
     public function delete(CustomizationField $customizationField): void
     {
         $this->deleteObjectModel($customizationField, CannotDeleteCustomizationFieldException::class);
     }
 
-    /**
-     * @param CustomizationField $customizationField
-     */
     public function softDelete(CustomizationField $customizationField): void
     {
         $this->softDeleteObjectModel($customizationField, CannotDeleteCustomizationFieldException::class);
@@ -141,9 +122,6 @@ class CustomizationFieldRepository extends AbstractMultiShopObjectModelRepositor
     /**
      * Returns the list of customization associated to a product (only their IDs), by default soft deleted entities
      * are filtered.
-     *
-     * @param ProductId $productId
-     * @param bool $includeSoftDeleted
      *
      * @return CustomizationFieldId[]
      */

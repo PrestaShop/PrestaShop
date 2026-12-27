@@ -14,8 +14,6 @@ interface FilterCollectionInterface
     /**
      * Add filter to collection.
      *
-     * @param FilterInterface $filter
-     *
      * @return self
      */
     public function add(FilterInterface $filter);

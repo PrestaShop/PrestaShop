@@ -44,9 +44,6 @@ final class AddOrderFromBackOfficeHandler extends AbstractOrderCommandHandler im
      */
     private $contextStateManager;
 
-    /**
-     * @param ContextStateManager $contextStateManager
-     */
     public function __construct(ContextStateManager $contextStateManager)
     {
         $this->contextStateManager = $contextStateManager;
@@ -114,9 +111,6 @@ final class AddOrderFromBackOfficeHandler extends AbstractOrderCommandHandler im
      * Records, as a private message attached to the order's customer thread, which employee
      * created the order from the back office, so it is displayed in the order "Messages" block.
      *
-     * @param int $orderId
-     * @param int $employeeId
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -164,9 +158,6 @@ final class AddOrderFromBackOfficeHandler extends AbstractOrderCommandHandler im
     /**
      * Saves customer message and link it to the cart.
      *
-     * @param Cart $cart
-     * @param string $orderMessage
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      * @throws OrderConstraintException
@@ -188,9 +179,6 @@ final class AddOrderFromBackOfficeHandler extends AbstractOrderCommandHandler im
         $message->save();
     }
 
-    /**
-     * @param Cart $cart
-     */
     private function assertAddressesAreNotDisabled(Cart $cart)
     {
         $isDeliveryCountryDisabled = !Address::isCountryActiveById((int) $cart->id_address_delivery);

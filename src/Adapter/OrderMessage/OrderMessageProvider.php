@@ -18,17 +18,11 @@ class OrderMessageProvider
      */
     private $contextLanguageId;
 
-    /**
-     * @param int $contextLanguageId
-     */
     public function __construct(int $contextLanguageId)
     {
         $this->contextLanguageId = $contextLanguageId;
     }
 
-    /**
-     * @param int|null $langId
-     */
     public function getMessages(?int $langId = null): array
     {
         $result = OrderMessage::getOrderMessages($langId ?? $this->contextLanguageId);

@@ -32,8 +32,6 @@ class SearchCustomers
 
     /**
      * @param string[] $phrases
-     * @param ShopConstraint|null $shopConstraint
-     * @param bool $excludeGuests
      */
     public function __construct(
         array $phrases,

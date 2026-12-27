@@ -39,8 +39,6 @@ class SetAssociatedProductCategoriesCommand
     private $shopConstraint;
 
     /**
-     * @param int $productId
-     * @param int $defaultCategoryId
      * @param int[] $categoryIds
      */
     public function __construct(

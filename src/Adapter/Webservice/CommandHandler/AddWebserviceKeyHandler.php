@@ -41,8 +41,6 @@ final class AddWebserviceKeyHandler extends AbstractWebserviceKeyHandler impleme
 
     /**
      * Asserts that new webservice key does not duplicate already existing keys
-     *
-     * @param Key $key
      */
     private function assertWebserviceKeyIsNotDuplicate(Key $key)
     {
@@ -52,8 +50,6 @@ final class AddWebserviceKeyHandler extends AbstractWebserviceKeyHandler impleme
     }
 
     /**
-     * @param AddWebserviceKeyCommand $command
-     *
      * @return WebserviceKey
      */
     private function createLegacyWebserviceKeyFromCommand(AddWebserviceKeyCommand $command)

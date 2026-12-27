@@ -69,8 +69,6 @@ final class EditCustomerAddressHandler extends AbstractAddressHandler implements
     }
 
     /**
-     * @param EditCustomerAddressCommand $command
-     *
      * @throws AddressException
      * @throws AddressNotFoundException
      */

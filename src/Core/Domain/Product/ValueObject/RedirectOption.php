@@ -25,10 +25,6 @@ class RedirectOption
      */
     private $redirectTarget;
 
-    /**
-     * @param string $redirectType
-     * @param int $redirectTarget
-     */
     public function __construct(string $redirectType, int $redirectTarget)
     {
         $this->redirectType = new RedirectType($redirectType);
@@ -47,8 +43,6 @@ class RedirectOption
     }
 
     /**
-     * @param int $value
-     *
      * @throws ProductConstraintException
      */
     private function setRedirectTarget(int $value): void

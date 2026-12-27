@@ -21,8 +21,6 @@ class FeatureValueId
     private $featureValueId;
 
     /**
-     * @param int $featureValueId
-     *
      * @throws InvalidFeatureValueIdException
      */
     public function __construct(int $featureValueId)
@@ -38,8 +36,6 @@ class FeatureValueId
     }
 
     /**
-     * @param int $featureValueId
-     *
      * @throws InvalidFeatureValueIdException
      */
     private function assertIsGreaterThanZero(int $featureValueId)

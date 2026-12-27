@@ -59,15 +59,9 @@ class EditableManufacturer
     private $associatedShops;
 
     /**
-     * @param ManufacturerId $manufacturerId
      * @param string $name
      * @param bool $enabled
-     * @param array $localizedShortDescriptions
-     * @param array $localizedDescriptions
-     * @param array $localizedMetaTitles
-     * @param array $localizedMetaDescriptions
      * @param array|null $logoImage
-     * @param array $associatedShops
      */
     public function __construct(
         ManufacturerId $manufacturerId,

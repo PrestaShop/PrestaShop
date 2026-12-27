@@ -174,8 +174,6 @@ class ArrayFinder implements ArrayAccess, Countable
     /**
      * Converts paths following format 'dot' structure a.4.9.d.10
      * to Symfony format [a][4][9][d][10]
-     *
-     * @param string $dotPath
      */
     private function convertDotPathToArrayPath(string $dotPath): string
     {

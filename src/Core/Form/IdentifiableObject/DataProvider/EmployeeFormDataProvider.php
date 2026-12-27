@@ -36,10 +36,7 @@ final class EmployeeFormDataProvider implements FormDataProviderInterface
     private $defaultAvatarUrl;
 
     /**
-     * @param CommandBusInterface $queryBus
      * @param bool $isMultistoreFeatureActive
-     * @param array $defaultShopAssociation
-     * @param string $defaultAvatarUrl
      */
     public function __construct(
         CommandBusInterface $queryBus,

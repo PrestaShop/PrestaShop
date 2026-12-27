@@ -30,9 +30,6 @@ final class GridDefinitionHookByServiceIdsProvider implements HookByServiceIdsPr
      */
     private $container;
 
-    /**
-     * @param ContainerInterface $container
-     */
     public function __construct(ContainerInterface $container)
     {
         $this->container = $container;
@@ -95,8 +92,6 @@ final class GridDefinitionHookByServiceIdsProvider implements HookByServiceIdsPr
 
     /**
      * Gets grid definition ids which are used in a grid hook formation.
-     *
-     * @param array $gridDefinitionServiceIds
      *
      * @return Generator
      */

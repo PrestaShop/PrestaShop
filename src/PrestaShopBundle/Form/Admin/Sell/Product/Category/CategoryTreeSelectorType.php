@@ -24,9 +24,6 @@ class CategoryTreeSelectorType extends CollectionType
      */
     private $translator;
 
-    /**
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         TranslatorInterface $translator
     ) {

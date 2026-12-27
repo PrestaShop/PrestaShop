@@ -40,14 +40,6 @@ class OrderReturnForViewing
      */
     private $idOrderReturn;
 
-    /**
-     * @param int $idOrderReturn
-     * @param int $orderInvoiceId
-     * @param DateTimeImmutable $date
-     * @param string $type
-     * @param string $stateName
-     * @param string $orderReturnNumber
-     */
     public function __construct(
         int $idOrderReturn,
         int $orderInvoiceId,

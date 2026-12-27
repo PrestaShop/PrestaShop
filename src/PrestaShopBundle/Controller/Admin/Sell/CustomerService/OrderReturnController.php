@@ -82,9 +82,6 @@ class OrderReturnController extends PrestaShopAdminController
 
     /**
      * Edit existing order return
-     *
-     * @param int $orderReturnId
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_merchandise_returns_index')]
     public function editAction(

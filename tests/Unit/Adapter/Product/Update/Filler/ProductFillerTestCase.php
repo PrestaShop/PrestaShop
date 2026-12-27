@@ -23,13 +23,6 @@ abstract class ProductFillerTestCase extends TestCase
     protected const DEFAULT_SHOP_ID = 2;
     protected const PRODUCT_ID = 3;
 
-    /**
-     * @param ProductFillerInterface $filler
-     * @param Product $product
-     * @param UpdateProductCommand $command
-     * @param array $expectedUpdatableProperties
-     * @param Product $expectedProduct
-     */
     protected function fillUpdatableProperties(
         ProductFillerInterface $filler,
         Product $product,

@@ -147,9 +147,6 @@ class OrderController extends PrestaShopAdminController
     /**
      * Shows list of orders
      *
-     * @param Request $request
-     * @param OrderFilters $filters
-     *
      * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
@@ -204,8 +201,6 @@ class OrderController extends PrestaShopAdminController
     /**
      * Places an order from BO
      *
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
@@ -237,8 +232,6 @@ class OrderController extends PrestaShopAdminController
      * Renders create order page.
      * Whole page dynamics are on javascript side.
      * To load specific cart pass cartId to url query params (handled by javascript)
-     *
-     * @param Request $request
      *
      * @return Response
      */
@@ -283,8 +276,6 @@ class OrderController extends PrestaShopAdminController
     }
 
     /**
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
@@ -302,8 +293,6 @@ class OrderController extends PrestaShopAdminController
 
     /**
      * Generates invoice PDF for given order
-     *
-     * @param int $orderId
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function generateInvoicePdfAction(
@@ -325,8 +314,6 @@ class OrderController extends PrestaShopAdminController
 
     /**
      * Generates delivery slip PDF for given order
-     *
-     * @param int $orderId
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function generateDeliverySlipPdfAction(
@@ -396,8 +383,6 @@ class OrderController extends PrestaShopAdminController
     }
 
     /**
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
@@ -424,8 +409,6 @@ class OrderController extends PrestaShopAdminController
     }
 
     /**
-     * @param OrderFilters $filters
-     *
      * @return CsvResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
@@ -482,10 +465,6 @@ class OrderController extends PrestaShopAdminController
             ->setFileName('order_' . date('Y-m-d_His') . '.csv');
     }
 
-    /**
-     * @param int $orderId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function viewAction(
         int $orderId,
@@ -747,10 +726,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', 'AdminOrders')", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
     public function mergeShipmentAction(int $orderId, Request $request, #[Autowire(service: 'prestashop.core.form.identifiable_object.builder.merge_shipment_form_builder')] FormBuilderInterface $formBuilder): RedirectResponse
     {
@@ -810,10 +785,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', 'AdminOrders')", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
     public function editShipmentAction(int $orderId, int $shipmentId, Request $request, #[Autowire(service: 'prestashop.core.form.identifiable_object.builder.edit_shipment_form_builder')] FormBuilderInterface $formBuilder): RedirectResponse
     {
@@ -855,10 +826,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', 'AdminOrders')", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
     public function fulfillShipmentAction(int $orderId, int $shipmentId, Request $request, #[Autowire(service: 'prestashop.core.form.identifiable_object.builder.fulfill_shipment_form_builder')] FormBuilderInterface $formBuilder): RedirectResponse
     {
@@ -978,9 +945,6 @@ class OrderController extends PrestaShopAdminController
     }
 
     /**
-     * @param int $orderId
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
@@ -1012,9 +976,6 @@ class OrderController extends PrestaShopAdminController
     }
 
     /**
-     * @param int $orderId
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))")]
@@ -1046,9 +1007,6 @@ class OrderController extends PrestaShopAdminController
     }
 
     /**
-     * @param int $orderId
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))")]
@@ -1079,10 +1037,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function addProductAction(
         int $orderId,
@@ -1183,9 +1137,6 @@ class OrderController extends PrestaShopAdminController
         return new Response($addedGridRows);
     }
 
-    /**
-     * @param int $orderId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function getProductPricesAction(int $orderId): Response
     {
@@ -1216,9 +1167,6 @@ class OrderController extends PrestaShopAdminController
         return $this->json($result);
     }
 
-    /**
-     * @param int $orderId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function getInvoicesAction(
         int $orderId,
@@ -1235,9 +1183,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function getDocumentsAction(int $orderId)
     {
@@ -1252,9 +1197,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function getShippingAction(int $orderId)
     {
@@ -1286,10 +1228,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
     public function updateShippingAction(int $orderId, Request $request): RedirectResponse
     {
@@ -1335,10 +1273,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     * @param int $orderCartRuleId
-     */
     #[AdminSecurity("is_granted('update', 'AdminOrders')", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
     public function removeCartRuleAction(int $orderId, int $orderCartRuleId): RedirectResponse
     {
@@ -1353,11 +1287,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     * @param int $orderInvoiceId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', 'AdminOrders')", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
     public function updateInvoiceNoteAction(int $orderId, int $orderInvoiceId, Request $request): RedirectResponse
     {
@@ -1379,11 +1308,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     * @param int $orderDetailId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function updateProductAction(
         int $orderId,
@@ -1468,10 +1392,6 @@ class OrderController extends PrestaShopAdminController
         }
     }
 
-    /**
-     * @param int $orderId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', 'AdminOrders')", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
     public function addCartRuleAction(int $orderId, Request $request): RedirectResponse
     {
@@ -1511,10 +1431,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function updateStatusAction(int $orderId, Request $request): RedirectResponse
     {
@@ -1544,9 +1460,6 @@ class OrderController extends PrestaShopAdminController
 
     /**
      * Updates order status directly from list page.
-     *
-     * @param int $orderId
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function updateStatusFromListAction(int $orderId, Request $request): RedirectResponse
@@ -1556,10 +1469,6 @@ class OrderController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_orders_index');
     }
 
-    /**
-     * @param int $orderId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', 'AdminOrders')", message: 'You do not have permission to edit this.', redirectQueryParamsToKeep: ['orderId'], redirectRoute: 'admin_orders_view')]
     public function addPaymentAction(
         int $orderId,
@@ -1604,9 +1513,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function previewAction(int $orderId): JsonResponse
     {
@@ -1632,8 +1538,6 @@ class OrderController extends PrestaShopAdminController
     /**
      * Duplicates cart from specified order
      *
-     * @param int $orderId
-     *
      * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
@@ -1649,10 +1553,6 @@ class OrderController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @param Request $request
-     * @param int $orderId
-     */
     #[DemoRestricted(redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'])]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
     public function sendMessageAction(
@@ -1720,9 +1620,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', 'AdminOrders')", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
     public function changeCustomerAddressAction(Request $request): RedirectResponse
     {
@@ -1768,10 +1665,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
     public function changeCurrencyAction(int $orderId, Request $request): RedirectResponse
     {
@@ -1825,11 +1718,6 @@ class OrderController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_orders_view', ['orderId' => $orderId]);
     }
 
-    /**
-     * @param int $orderId
-     * @param int $orderStatusId
-     * @param int $orderHistoryId
-     */
     #[AdminSecurity("is_granted('update', 'AdminOrders')", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
     public function resendEmailAction(int $orderId, int $orderStatusId, int $orderHistoryId): RedirectResponse
     {
@@ -1851,10 +1739,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     * @param int $orderDetailId
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function deleteProductAction(int $orderId, int $orderDetailId): JsonResponse
     {
@@ -1872,9 +1756,6 @@ class OrderController extends PrestaShopAdminController
         }
     }
 
-    /**
-     * @param int $orderId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function getDiscountsAction(int $orderId): Response
     {
@@ -1887,9 +1768,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function getPricesAction(int $orderId): JsonResponse
     {
@@ -1908,9 +1786,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $orderId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function getPaymentsAction(int $orderId): Response
     {
@@ -1930,9 +1805,6 @@ class OrderController extends PrestaShopAdminController
         }
     }
 
-    /**
-     * @param int $orderId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function getProductsListAction(
         int $orderId,
@@ -1981,8 +1853,6 @@ class OrderController extends PrestaShopAdminController
 
     /**
      * Generates invoice for given order
-     *
-     * @param int $orderId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to generate this.')]
     public function generateInvoiceAction(int $orderId): RedirectResponse
@@ -2002,8 +1872,6 @@ class OrderController extends PrestaShopAdminController
 
     /**
      * Sends email with process order link to customer
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function sendProcessOrderEmailAction(Request $request): JsonResponse
@@ -2023,9 +1891,6 @@ class OrderController extends PrestaShopAdminController
     }
 
     /**
-     * @param int $orderId
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_view', redirectQueryParamsToKeep: ['orderId'], message: 'You do not have permission to edit this.')]
@@ -2055,9 +1920,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function configureProductPaginationAction(Request $request): JsonResponse
     {
@@ -2080,9 +1942,6 @@ class OrderController extends PrestaShopAdminController
 
     /**
      * Method for downloading customization picture
-     *
-     * @param int $orderId
-     * @param string $value
      *
      * @return BinaryFileResponse|RedirectResponse
      */
@@ -2122,7 +1981,6 @@ class OrderController extends PrestaShopAdminController
      * Set order internal note.
      *
      * @param mixed $orderId
-     * @param Request $request
      *
      * @return Response
      */
@@ -2166,9 +2024,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) || is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to perform this search.')]
     public function searchProductsAction(Request $request): JsonResponse
     {
@@ -2206,9 +2061,6 @@ class OrderController extends PrestaShopAdminController
 
     /**
      * Initializes order status update
-     *
-     * @param int $orderId
-     * @param int $orderStatusId
      */
     private function handleOrderStatusUpdate(int $orderId, int $orderStatusId): void
     {
@@ -2228,8 +2080,6 @@ class OrderController extends PrestaShopAdminController
     }
 
     /**
-     * @param Exception $e
-     *
      * @return array
      */
     private function getErrorMessages(Exception $e)
@@ -2439,9 +2289,6 @@ class OrderController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param ChangeOrderStatusException $e
-     */
     private function handleChangeOrderStatusException(ChangeOrderStatusException $e)
     {
         $orderIds = array_merge(

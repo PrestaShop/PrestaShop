@@ -38,9 +38,6 @@ abstract class AbstractGridDefinitionFactory implements GridDefinitionFactoryInt
      */
     protected $extraPropertiesGridDefinitionModifier;
 
-    /**
-     * @param HookDispatcherInterface $hookDispatcher
-     */
     public function __construct(HookDispatcherInterface $hookDispatcher)
     {
         $this->hookDispatcher = $hookDispatcher;

@@ -33,8 +33,6 @@ final class ClassFiltersBuilder extends AbstractFiltersBuilder
     /**
      * Build the filters with the class defined by filtersClass
      *
-     * @param Filters|null $filters
-     *
      * @return Filters
      */
     public function buildFilters(?Filters $filters = null)
@@ -60,9 +58,6 @@ final class ClassFiltersBuilder extends AbstractFiltersBuilder
      * always use the same parameters in the same order:
      *  - for Filters: array $filters, string $filterId
      *  - for ShopFilters: ShopConstraint $shopConstraint, array $filters, string $filterId
-     *
-     * @param array $filters
-     * @param string $filterId
      */
     private function constructFilters(array $filters, string $filterId): Filters
     {

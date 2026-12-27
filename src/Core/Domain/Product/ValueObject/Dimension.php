@@ -18,8 +18,6 @@ class Dimension
     private $decimalValue;
 
     /**
-     * @param string $value
-     *
      * @throws DomainConstraintException
      */
     public function __construct(
@@ -34,8 +32,6 @@ class Dimension
     }
 
     /**
-     * @param string $rawValue
-     *
      * @throws DomainConstraintException
      */
     private function setDecimalValue(string $rawValue): void

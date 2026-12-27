@@ -31,7 +31,6 @@ class CurrencyDataProvider implements CurrencyDataProviderInterface
     private $defaultCurrency;
 
     /**
-     * @param ConfigurationInterface $configuration
      * @param int $shopId
      */
     public function __construct(ConfigurationInterface $configuration, $shopId)

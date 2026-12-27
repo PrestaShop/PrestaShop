@@ -29,8 +29,6 @@ class TagId
     /**
      * Validates that the value is integer and is greater than zero
      *
-     * @param int $value
-     *
      * @throws TagConstraintException
      */
     private function assertIsIntegerGreaterThanZero(int $value): void

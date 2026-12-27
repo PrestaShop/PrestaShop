@@ -27,9 +27,6 @@ class CommaTransformerExtension extends AbstractTypeExtension
         ];
     }
 
-    /**
-     * @param OptionsResolver $resolver
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);

@@ -61,8 +61,6 @@ class FrameworkBundleAdminController extends AbstractController
      *
      * Note: this annotation is a MUST-HAVE, we have to keep it
      *
-     * @param ContainerInterface $container
-     *
      * @required
      */
     public function setContainer(ContainerInterface $container): ?ContainerInterface
@@ -122,8 +120,6 @@ class FrameworkBundleAdminController extends AbstractController
      * having to refactor the controller completely with proper dependncy injection, but it's a temporary solution that
      * will disappear with this fix.
      *
-     * @param string $id
-     *
      * @throws \Psr\Container\ContainerExceptionInterface
      * @throws \Psr\Container\NotFoundExceptionInterface
      */
@@ -166,8 +162,6 @@ class FrameworkBundleAdminController extends AbstractController
      * Returns form errors for JS implementation.
      *
      * Parse all errors mapped by id html field
-     *
-     * @param FormInterface $form
      *
      * @return array<array<string>> Errors
      *
@@ -377,8 +371,6 @@ class FrameworkBundleAdminController extends AbstractController
     /**
      * Return errors as flash error messages.
      *
-     * @param array $errorMessages
-     *
      * @throws LogicException
      */
     protected function flashErrors(array $errorMessages)
@@ -504,8 +496,6 @@ class FrameworkBundleAdminController extends AbstractController
     /**
      * Present provided grid.
      *
-     * @param GridInterface $grid
-     *
      * @return array
      */
     protected function presentGrid(GridInterface $grid)
@@ -534,7 +524,6 @@ class FrameworkBundleAdminController extends AbstractController
     }
 
     /**
-     * @param array $errors
      * @param int $httpStatusCode
      *
      * @return JsonResponse
@@ -564,9 +553,6 @@ class FrameworkBundleAdminController extends AbstractController
         return $this->getContext()->shop->id;
     }
 
-    /**
-     * @param FormInterface $form
-     */
     protected function addFlashFormErrors(FormInterface $form)
     {
         foreach ($form->getErrors(true) as $formError) {
@@ -576,9 +562,6 @@ class FrameworkBundleAdminController extends AbstractController
 
     /**
      * Get error by exception from given messages
-     *
-     * @param Exception $e
-     * @param array $messages
      *
      * @return string
      */

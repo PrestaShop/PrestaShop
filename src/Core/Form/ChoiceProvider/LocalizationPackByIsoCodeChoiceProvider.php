@@ -37,12 +37,6 @@ final class LocalizationPackByIsoCodeChoiceProvider implements FormChoiceProvide
      */
     private $translator;
 
-    /**
-     * @param LocalizationPackLoaderInterface $remoteLocalizationPackLoader
-     * @param LocalizationPackLoaderInterface $localLocalizationPackLoader
-     * @param ConfigurationInterface $configuration
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         LocalizationPackLoaderInterface $remoteLocalizationPackLoader,
         LocalizationPackLoaderInterface $localLocalizationPackLoader,

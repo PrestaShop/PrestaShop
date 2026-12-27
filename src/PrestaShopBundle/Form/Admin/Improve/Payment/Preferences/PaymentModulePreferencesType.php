@@ -47,16 +47,6 @@ class PaymentModulePreferencesType extends TranslatorAwareType
      */
     private $currencyChoicesProvider;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param array $paymentModules
-     * @param array $countryChoices
-     * @param array $groupChoices
-     * @param array $carrierChoices
-     * @param CurrencyByIdChoiceProvider $currencyChoicesProvider
-     * @param CountryDataProvider $countryDataProvider
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,
@@ -240,8 +230,6 @@ class PaymentModulePreferencesType extends TranslatorAwareType
     /**
      * Get country choices by country ISO codes.
      *
-     * @param array $limitedCountryIsoCodes
-     *
      * @return array
      */
     private function getLimitedCountryChoices(array $limitedCountryIsoCodes)
@@ -261,8 +249,6 @@ class PaymentModulePreferencesType extends TranslatorAwareType
 
     /**
      * Sort payment modules by display name.
-     *
-     * @param array $paymentModules
      *
      * @return array
      */

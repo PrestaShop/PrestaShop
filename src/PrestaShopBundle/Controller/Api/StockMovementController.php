@@ -27,8 +27,6 @@ class StockMovementController extends ApiController
     public $queryParams;
 
     /**
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
@@ -47,8 +45,6 @@ class StockMovementController extends ApiController
     }
 
     /**
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
@@ -58,8 +54,6 @@ class StockMovementController extends ApiController
     }
 
     /**
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]

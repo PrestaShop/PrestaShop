@@ -90,9 +90,6 @@ final class PositionUpdateFactory implements PositionUpdateFactoryInterface
     }
 
     /**
-     * @param array $data
-     * @param PositionDefinition $positionDefinition
-     *
      * @throws PositionDataException
      */
     private function validateData(array $data, PositionDefinition $positionDefinition)
@@ -111,7 +108,6 @@ final class PositionUpdateFactory implements PositionUpdateFactoryInterface
     /**
      * Validate the position format, throw a PositionDataException if is not correct.
      *
-     * @param array $position
      * @param int $index
      *
      * @throws PositionDataException

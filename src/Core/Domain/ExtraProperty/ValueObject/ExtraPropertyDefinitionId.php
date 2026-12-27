@@ -22,8 +22,6 @@ class ExtraPropertyDefinitionId
     protected int $id;
 
     /**
-     * @param int $id
-     *
      * @throws ExtraPropertyConstraintException
      */
     public function __construct(int $id)
@@ -38,8 +36,6 @@ class ExtraPropertyDefinitionId
     }
 
     /**
-     * @param int $id
-     *
      * @throws ExtraPropertyConstraintException
      */
     protected function assertIsGreaterThanZero(int $id): void

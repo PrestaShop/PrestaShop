@@ -14,9 +14,6 @@ use PrestaShop\PrestaShop\Core\Module\ModuleInterface;
 interface ModuleComplexConfigurationInterface
 {
     /**
-     * @param ModuleInterface $module
-     * @param array $params
-     *
      * @return mixed
      */
     public function run(ModuleInterface $module, array $params);

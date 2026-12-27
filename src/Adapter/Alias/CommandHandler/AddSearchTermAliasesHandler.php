@@ -21,9 +21,6 @@ class AddSearchTermAliasesHandler implements AddSearchTermAliasesHandlerInterfac
      */
     private $aliasRepository;
 
-    /**
-     * @param AliasRepository $aliasRepository
-     */
     public function __construct(
         AliasRepository $aliasRepository
     ) {

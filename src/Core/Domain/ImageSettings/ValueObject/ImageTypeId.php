@@ -18,8 +18,6 @@ class ImageTypeId
     private int $imageTypeId;
 
     /**
-     * @param int $imageTypeId
-     *
      * @throws ImageTypeException
      */
     public function __construct(int $imageTypeId)
@@ -34,8 +32,6 @@ class ImageTypeId
     }
 
     /**
-     * @param int $imageTypeId
-     *
      * @throws ImageTypeException
      */
     private function assertIntegerIsGreaterThanZero(int $imageTypeId): void

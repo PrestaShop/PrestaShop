@@ -31,9 +31,7 @@ final class EmployeeQueryBuilder extends AbstractDoctrineQueryBuilder
     private $contextShopIds;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
      * @param string $contextIdLang
      * @param int[] $contextShopIds
      */
@@ -77,8 +75,6 @@ final class EmployeeQueryBuilder extends AbstractDoctrineQueryBuilder
     }
 
     /**
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return QueryBuilder
      */
     private function getEmployeeQueryBuilder(SearchCriteriaInterface $searchCriteria)
@@ -107,9 +103,6 @@ final class EmployeeQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Apply filters for Query builder.
-     *
-     * @param QueryBuilder $queryBuilder
-     * @param array $filters
      */
     private function applyFilters(QueryBuilder $queryBuilder, array $filters)
     {
@@ -153,10 +146,6 @@ final class EmployeeQueryBuilder extends AbstractDoctrineQueryBuilder
         }
     }
 
-    /**
-     * @param SearchCriteriaInterface $searchCriteria
-     * @param QueryBuilder $queryBuilder
-     */
     private function applySorting(SearchCriteriaInterface $searchCriteria, QueryBuilder $queryBuilder)
     {
         if ($searchCriteria->getOrderBy() && $searchCriteria->getOrderWay()) {

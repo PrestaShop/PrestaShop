@@ -28,11 +28,6 @@ class ProductPreview
      */
     private $image;
 
-    /**
-     * @param int $productId
-     * @param string $name
-     * @param string $imageUrl
-     */
     public function __construct(
         int $productId,
         string $name,

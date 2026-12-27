@@ -133,22 +133,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
      */
     private $categoryDisplayNameBuilder;
 
-    /**
-     * @param NumberExtractor $numberExtractor
-     * @param ProductRepository $productRepository
-     * @param CategoryRepository $categoryRepository
-     * @param StockAvailableRepository $stockAvailableRepository
-     * @param VirtualProductFileRepository $virtualProductFileRepository
-     * @param ProductImageRepository $productImageRepository
-     * @param AttachmentRepository $attachmentRepository
-     * @param TaxComputer $taxComputer
-     * @param int $countryId
-     * @param RedirectTargetProvider $targetProvider
-     * @param ProductImagePathFactory $productImageUrlFactory
-     * @param SpecificPriceRepository $specificPriceRepository
-     * @param Configuration $configuration
-     * @param CategoryDisplayNameBuilder $categoryDisplayNameBuilder
-     */
     public function __construct(
         NumberExtractor $numberExtractor,
         ProductRepository $productRepository,
@@ -214,8 +198,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @return AttachmentInformation[]
      */
     private function getAttachments(ProductId $productId): array
@@ -237,9 +219,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
         return $attachmentsInfo;
     }
 
-    /**
-     * @param Product $product
-     */
     private function getBasicInformation(Product $product): ProductBasicInformation
     {
         return new ProductBasicInformation(
@@ -250,10 +229,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
         );
     }
 
-    /**
-     * @param Product $product
-     * @param LanguageId $languageId
-     */
     private function getCategoriesInformation(Product $product, LanguageId $languageId): CategoriesInformation
     {
         $shopId = new ShopId($product->getShopId());
@@ -284,9 +259,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
     }
 
     /**
-     * @param Product $product
-     * @param ShopConstraint $shopConstraint
-     *
      * @throws NumberExtractorException
      */
     private function getPricesInformation(Product $product, ShopConstraint $shopConstraint): ProductPricesInformation
@@ -343,9 +315,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
         );
     }
 
-    /**
-     * @param Product $product
-     */
     private function getOptions(Product $product): ProductOptions
     {
         return new ProductOptions(
@@ -359,9 +328,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
         );
     }
 
-    /**
-     * @param Product $product
-     */
     private function getDetails(Product $product): ProductDetails
     {
         return new ProductDetails(
@@ -374,8 +340,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
     }
 
     /**
-     * @param Product $product
-     *
      * @throws NumberExtractorException
      */
     private function getShippingInformation(Product $product): ProductShippingInformation
@@ -398,8 +362,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
     }
 
     /**
-     * @param int $productId
-     *
      * @return LocalizedTags[]
      */
     private function getLocalizedTagsList(int $productId): array
@@ -419,9 +381,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
         return $localizedTagsList;
     }
 
-    /**
-     * @param Product $product
-     */
     private function getCustomizationOptions(Product $product): ProductCustomizationOptions
     {
         if (!Customization::isFeatureActive()) {
@@ -445,9 +404,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
         return $options;
     }
 
-    /**
-     * @param Product $product
-     */
     private function getSeoOptions(Product $product): ProductSeoOptions
     {
         $redirectTarget = null;
@@ -473,9 +429,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
 
     /**
      * Returns the product stock infos, it's important that the Product is fetched with stock data
-     *
-     * @param Product $product
-     * @param ShopConstraint $shopConstraint
      */
     private function getProductStockInformation(Product $product, ShopConstraint $shopConstraint): ProductStockInformation
     {
@@ -507,8 +460,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
     /**
      * Get virtual product file
      * Legacy object ProductDownload is referred as VirtualProductFile in Core
-     *
-     * @param Product $product
      */
     private function getVirtualProductFile(Product $product): ?VirtualProductFileForEditing
     {

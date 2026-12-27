@@ -26,10 +26,6 @@ final class CurrencyFormDataProvider implements FormDataProviderInterface
      */
     private $queryBus;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     * @param array $contextShopIds
-     */
     public function __construct(CommandBusInterface $queryBus, array $contextShopIds)
     {
         $this->contextShopIds = $contextShopIds;

@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\ValueObject\TaxRulesGroupId;
  */
 interface AddTaxRulesGroupHandlerInterface
 {
-    /**
-     * @param AddTaxRulesGroupCommand $command
-     */
     public function handle(AddTaxRulesGroupCommand $command): TaxRulesGroupId;
 }

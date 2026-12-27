@@ -399,8 +399,6 @@ class LegacyUrlConverterTest extends TestCase
      * @param string $routeName
      * @param string $routePath
      * @param string|array $legacyLink
-     * @param array|null $legacyParameters
-     * @param array|null $expectedParameters
      *
      * @return MockObject|RouterInterface
      */
@@ -450,8 +448,6 @@ class LegacyUrlConverterTest extends TestCase
     }
 
     /**
-     * @param array $routes
-     *
      * @return MockObject|RouterInterface
      */
     private function buildMultipleRouterMock(array $routes)
@@ -481,8 +477,6 @@ class LegacyUrlConverterTest extends TestCase
     }
 
     /**
-     * @param array $routes
-     *
      * @return RouteCollection
      */
     private function buildRouteCollection(array $routes)

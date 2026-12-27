@@ -24,12 +24,6 @@ class SearchCombinationsForAssociationTest extends TestCase
     private const SHOP_ID = 51;
 
     /**
-     * @param string $phrase
-     * @param int $languageId
-     * @param int $shopId
-     * @param array $filters
-     * @param int|null $limit
-     *
      * @throws ProductConstraintException
      * @throws ShopException
      */
@@ -80,13 +74,7 @@ class SearchCombinationsForAssociationTest extends TestCase
     }
 
     /**
-     * @param string $phrase
-     * @param int $languageId
-     * @param int $shopId
-     * @param int|null $limit
      * @param array $filters
-     * @param string $exceptionClass
-     * @param int $errorCode
      */
     #[DataProvider('getInvalidParameters')]
     public function testInvalidQuery(string $phrase, int $languageId, int $shopId, ?int $limit, ?array $filters, string $exceptionClass, int $errorCode): void

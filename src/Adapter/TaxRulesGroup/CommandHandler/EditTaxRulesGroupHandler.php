@@ -28,9 +28,6 @@ class EditTaxRulesGroupHandler extends AbstractTaxRulesGroupHandler implements E
      */
     protected $taxRulesGroupRepository;
 
-    /**
-     * @param TaxRulesGroupRepository $taxRulesGroupRepository
-     */
     public function __construct(TaxRulesGroupRepository $taxRulesGroupRepository)
     {
         $this->taxRulesGroupRepository = $taxRulesGroupRepository;

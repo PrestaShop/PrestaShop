@@ -45,8 +45,6 @@ class AttributeRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param AttributeId $attributeId
-     *
      * @throws AttributeNotFoundException
      * @throws CoreException
      */
@@ -68,8 +66,6 @@ class AttributeRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductAttribute $attribute
-     *
      * @throws CoreException
      */
     public function add(ProductAttribute $attribute): AttributeId
@@ -117,7 +113,6 @@ class AttributeRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ShopConstraint $shopConstraint
      * @param AttributeGroupId[] $attributeGroupIds
      * @param AttributeId[] $attributeIds get only certain attributes (e.g. when need to get only certain combinations attributes)
      *
@@ -205,7 +200,6 @@ class AttributeRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param CombinationId[] $combinationIds
-     * @param LanguageId $langId
      *
      * @return array<int, CombinationAttributeInformation[]>
      */
@@ -300,7 +294,6 @@ class AttributeRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param int[] $attributeIds
-     * @param int $langId
      *
      * @return array<int, array<string, mixed>>
      */
@@ -348,7 +341,6 @@ class AttributeRepository extends AbstractMultiShopObjectModelRepository
     /**
      * Retrieve attributes with values (id, name).
      *
-     * @param int $languageId
      * @param int[] $shopIds
      *
      * @return array<int, array{attribute_group_id: int, name: string, values: array<int, array{item_id: int, name: string}>}>

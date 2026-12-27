@@ -39,11 +39,6 @@ class UpdateProductStockAvailableHandler implements UpdateProductStockHandlerInt
      */
     private $combinationRepository;
 
-    /**
-     * @param ProductStockUpdater $productStockUpdater
-     * @param ProductRepository $productRepository
-     * @param CombinationRepository $combinationRepository
-     */
     public function __construct(
         ProductStockUpdater $productStockUpdater,
         ProductRepository $productRepository,

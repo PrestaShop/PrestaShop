@@ -54,7 +54,6 @@ class ColumnDefinitionMapper
     /**
      * Returns the base SQL type string (without NULL/NOT NULL or DEFAULT).
      *
-     * @param ExtraPropertyType $type
      * @param list<string> $enumValues Only used for Choice type
      * @param int|null $size For STRING type: varchar length (1–16383). Defaults to 255 when null.
      *                       Ignored for all other types.
@@ -136,7 +135,6 @@ class ColumnDefinitionMapper
      *
      * Numeric types are unquoted; string-like types are single-quoted with escaping.
      *
-     * @param ExtraPropertyType $type
      * @param scalar $defaultValue
      */
     private static function quoteDefaultValue(ExtraPropertyType $type, mixed $defaultValue): string

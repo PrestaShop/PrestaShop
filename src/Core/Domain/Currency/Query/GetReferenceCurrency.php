@@ -22,8 +22,6 @@ class GetReferenceCurrency
     private $isoCode;
 
     /**
-     * @param string $isoCode
-     *
      * @throws CurrencyException
      */
     public function __construct(string $isoCode)

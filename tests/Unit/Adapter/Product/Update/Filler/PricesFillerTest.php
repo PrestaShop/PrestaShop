@@ -18,13 +18,6 @@ use Product;
 
 class PricesFillerTest extends ProductFillerTestCase
 {
-    /**
-     * @param Product $product
-     * @param UpdateProductCommand $command
-     * @param array $expectedUpdatableProperties
-     * @param bool $ecoTaxEnabled
-     * @param Product $expectedProduct
-     */
     #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     #[DataProvider('getDataToTestUnitPriceAndPricePropertiesFilling')]
     public function testFillsUpdatableProperties(
@@ -139,10 +132,6 @@ class PricesFillerTest extends ProductFillerTestCase
         ];
     }
 
-    /**
-     * @param bool $ecoTaxEnabled
-     * @param ShopConstraint $shopConstraint
-     */
     private function getFiller(bool $ecoTaxEnabled, ShopConstraint $shopConstraint): PricesFiller
     {
         $numberExtractor = $this->getMockBuilder(NumberExtractor::class)

@@ -18,9 +18,6 @@ class BulkDeleteProfileCommand
      */
     private $profileIds = [];
 
-    /**
-     * @param array $profileIds
-     */
     public function __construct(array $profileIds)
     {
         $this->setProfileIds($profileIds);
@@ -34,9 +31,6 @@ class BulkDeleteProfileCommand
         return $this->profileIds;
     }
 
-    /**
-     * @param array $profileIds
-     */
     private function setProfileIds(array $profileIds)
     {
         foreach ($profileIds as $profileId) {

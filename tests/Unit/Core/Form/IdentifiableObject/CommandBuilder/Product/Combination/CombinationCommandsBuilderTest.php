@@ -16,11 +16,6 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Co
 
 class CombinationCommandsBuilderTest extends AbstractCombinationCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $commandBuilders
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     public function testBuildCommands(array $formData, array $commandBuilders, array $expectedCommands)
     {
@@ -104,7 +99,6 @@ class FakeCombinationCommand
     public $combinationId;
 
     /**
-     * @param CombinationId $combinationId
      * @param mixed $value
      */
     public function __construct(CombinationId $combinationId, $value)
@@ -127,7 +121,6 @@ class ConditionBuilder implements CombinationCommandsBuilderInterface
     private $command;
 
     /**
-     * @param array $formCondition
      * @param mixed $command
      */
     public function __construct(array $formCondition, $command)
@@ -171,8 +164,6 @@ class MultiCommandsBuilder implements CombinationCommandsBuilderInterface
 
     /**
      * MultiCommandsBuilder constructor.
-     *
-     * @param array $commandBuilders
      */
     public function __construct(array $commandBuilders)
     {

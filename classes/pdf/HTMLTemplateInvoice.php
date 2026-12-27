@@ -31,8 +31,6 @@ class HTMLTemplateInvoiceCore extends HTMLTemplate
     private $shipmentRepository;
 
     /**
-     * @param OrderInvoice $order_invoice
-     * @param Smarty $smarty
      * @param bool $bulk_mode
      *
      * @throws PrestaShopException

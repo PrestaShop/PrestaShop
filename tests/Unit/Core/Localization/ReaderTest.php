@@ -30,10 +30,6 @@ class ReaderTest extends TestCase
         $this->reader = new Reader();
     }
 
-    /**
-     * @param string $localeCode
-     * @param array $expectedData
-     */
     #[DataProvider('provideLocaleData')]
     public function testReadLocaleData(string $localeCode, array $expectedData): void
     {

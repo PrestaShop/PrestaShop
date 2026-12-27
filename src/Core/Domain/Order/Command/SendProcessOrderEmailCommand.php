@@ -20,8 +20,6 @@ class SendProcessOrderEmailCommand
     private $cartId;
 
     /**
-     * @param int $cartId
-     *
      * @throws CartConstraintException
      */
     public function __construct(int $cartId)

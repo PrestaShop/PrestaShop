@@ -134,9 +134,6 @@ class LanguageList
         return $countries;
     }
 
-    /**
-     * @param string|null $iso
-     */
     public function getCountriesByLanguage(?string $iso = null): array
     {
         $countryList = [];

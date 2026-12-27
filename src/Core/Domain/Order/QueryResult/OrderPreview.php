@@ -46,15 +46,6 @@ class OrderPreview
      */
     private $shippingAddressFormatted;
 
-    /**
-     * @param OrderPreviewInvoiceDetails $invoiceDetails
-     * @param OrderPreviewShippingDetails $shippingDetails
-     * @param array $productDetails
-     * @param bool $isVirtual
-     * @param bool $taxIncluded
-     * @param string $invoiceAddressFormatted
-     * @param string $shippingAddressFormatted
-     */
     public function __construct(
         OrderPreviewInvoiceDetails $invoiceDetails,
         OrderPreviewShippingDetails $shippingDetails,

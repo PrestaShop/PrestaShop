@@ -55,7 +55,6 @@ class BulkDeleteCartHandler extends AbstractBulkCommandHandler implements BulkDe
 
     /**
      * @param CartId $id
-     * @param mixed $command
      */
     protected function handleSingleAction(mixed $id, mixed $command): void
     {

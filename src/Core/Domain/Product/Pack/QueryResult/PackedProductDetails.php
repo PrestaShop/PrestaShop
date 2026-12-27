@@ -43,14 +43,6 @@ class PackedProductDetails
      */
     protected $imageUrl;
 
-    /**
-     * @param int $productId
-     * @param int $quantity
-     * @param int $combinationId
-     * @param string $productName
-     * @param string $reference
-     * @param string $imageUrl
-     */
     public function __construct(
         int $productId,
         int $quantity,

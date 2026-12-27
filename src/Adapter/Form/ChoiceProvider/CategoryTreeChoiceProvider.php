@@ -30,7 +30,6 @@ final class CategoryTreeChoiceProvider implements FormChoiceProviderInterface
     private $enabledCategoriesOnly;
 
     /**
-     * @param CategoryDataProvider $categoryDataProvider
      * @param int $contextShopRootCategoryId
      * @param bool $enabledCategoriesOnly
      */
@@ -57,8 +56,6 @@ final class CategoryTreeChoiceProvider implements FormChoiceProviderInterface
     }
 
     /**
-     * @param array $category
-     *
      * @return array
      */
     private function buildChoiceTree(array $category)

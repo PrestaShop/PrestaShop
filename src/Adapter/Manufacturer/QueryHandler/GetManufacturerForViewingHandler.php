@@ -37,8 +37,6 @@ final class GetManufacturerForViewingHandler implements GetManufacturerForViewin
     }
 
     /**
-     * @param ManufacturerId $manufacturerId
-     *
      * @return Manufacturer
      */
     private function getManufacturer(ManufacturerId $manufacturerId)
@@ -53,9 +51,6 @@ final class GetManufacturerForViewingHandler implements GetManufacturerForViewin
     }
 
     /**
-     * @param Manufacturer $manufacturer
-     * @param LanguageId $languageId
-     *
      * @return array
      */
     private function getManufacturerProducts(Manufacturer $manufacturer, LanguageId $languageId)
@@ -113,9 +108,6 @@ final class GetManufacturerForViewingHandler implements GetManufacturerForViewin
     }
 
     /**
-     * @param Manufacturer $manufacturer
-     * @param LanguageId $languageId
-     *
      * @return array
      */
     private function getManufacturerAddresses(Manufacturer $manufacturer, LanguageId $languageId)

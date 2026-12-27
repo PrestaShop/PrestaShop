@@ -39,10 +39,6 @@ class CustomizationFieldDeleter
      */
     private $productsById = [];
 
-    /**
-     * @param CustomizationFieldRepository $customizationFieldRepository
-     * @param ProductRepository $productRepository
-     */
     public function __construct(
         CustomizationFieldRepository $customizationFieldRepository,
         ProductRepository $productRepository
@@ -51,9 +47,6 @@ class CustomizationFieldDeleter
         $this->productRepository = $productRepository;
     }
 
-    /**
-     * @param CustomizationFieldId $customizationFieldId
-     */
     public function delete(CustomizationFieldId $customizationFieldId): void
     {
         $customizationField = $this->customizationFieldRepository->get($customizationFieldId);
@@ -61,8 +54,6 @@ class CustomizationFieldDeleter
     }
 
     /**
-     * @param array $customizationFieldIds
-     *
      * @throws CannotBulkDeleteCustomizationFieldException
      */
     public function bulkDelete(array $customizationFieldIds): void
@@ -88,9 +79,6 @@ class CustomizationFieldDeleter
         );
     }
 
-    /**
-     * @param CustomizationField $customizationField
-     */
     private function performDeletion(CustomizationField $customizationField): void
     {
         $product = $this->getProduct((int) $customizationField->id_product);
@@ -105,8 +93,6 @@ class CustomizationFieldDeleter
     }
 
     /**
-     * @param int $productId
-     *
      * @throws ProductException
      * @throws ProductNotFoundException
      */

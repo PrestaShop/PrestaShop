@@ -35,8 +35,6 @@ abstract class AbstractRepositoryFiltersBuilder extends AbstractFiltersBuilder
     protected $action;
 
     /**
-     * @param AdminFilterRepository $adminFilterRepository
-     * @param ContextEmployeeProviderInterface $employeeProvider
      * @param int $shopId
      */
     public function __construct(

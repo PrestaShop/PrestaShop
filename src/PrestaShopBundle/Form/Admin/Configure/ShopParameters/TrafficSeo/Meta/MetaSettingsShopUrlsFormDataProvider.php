@@ -36,10 +36,6 @@ final class MetaSettingsShopUrlsFormDataProvider implements FormDataProviderInte
 
     /**
      * MetaFormDataProvider constructor.
-     *
-     * @param DataConfigurationInterface $shopUrlsDataConfiguration
-     * @param TranslatorInterface $translator
-     * @param Validate $validate
      */
     public function __construct(
         DataConfigurationInterface $shopUrlsDataConfiguration,
@@ -75,8 +71,6 @@ final class MetaSettingsShopUrlsFormDataProvider implements FormDataProviderInte
 
     /**
      * Implements custom validation for configuration form.
-     *
-     * @param array $data
      *
      * @return array - if array is not empty then error strings are returned
      *

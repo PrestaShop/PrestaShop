@@ -19,9 +19,6 @@ class ImageManager
      */
     private $legacyContext;
 
-    /**
-     * @param LegacyContext $legacyContext
-     */
     public function __construct(LegacyContext $legacyContext)
     {
         $this->legacyContext = $legacyContext;

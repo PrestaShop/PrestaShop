@@ -20,7 +20,6 @@ interface ShopConfigurationInterface extends ConfigurationInterface
     /**
      * @param string $key
      * @param mixed|null $default
-     * @param ShopConstraint|null $shopConstraint
      *
      * @return mixed
      */
@@ -29,7 +28,6 @@ interface ShopConfigurationInterface extends ConfigurationInterface
     /**
      * @param string $key
      * @param mixed $value
-     * @param ShopConstraint|null $shopConstraint
      *
      * @return ShopConfigurationInterface
      */
@@ -37,7 +35,6 @@ interface ShopConfigurationInterface extends ConfigurationInterface
 
     /**
      * @param string $key
-     * @param ShopConstraint|null $shopConstraint
      *
      * @return bool
      */

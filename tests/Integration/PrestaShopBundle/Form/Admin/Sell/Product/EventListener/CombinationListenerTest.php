@@ -27,10 +27,6 @@ class CombinationListenerTest extends FormListenerTestCase
         $this->assertSame($expectedSubscribedEvents, array_keys($subscribedEvents));
     }
 
-    /**
-     * @param array $movementsData
-     * @param bool $shouldExist
-     */
     #[DataProvider('getStockMovements')]
     public function testStockMovementsRemovedBasedOnItsContent(array $movementsData, bool $shouldExist): void
     {

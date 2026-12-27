@@ -247,10 +247,6 @@ class ProductLazyArrayTest extends TestCase
         );
     }
 
-    /**
-     * @param array $product
-     * @param string $availabilityMessage
-     */
     #[DataProvider('providerQuantityInformationCases')]
     public function testQuantityInformations(
         array $product,
@@ -311,9 +307,6 @@ class ProductLazyArrayTest extends TestCase
      * The hint shown under the availability message when the chosen version cannot be ordered but
      * another one can. The translator mock returns the wording it is given, so this pins the wording
      * itself, which no other case in this file does.
-     *
-     * @param array $product
-     * @param string|null $expectedSubmessage
      */
     #[DataProvider('providerAvailabilitySubmessageCases')]
     public function testAvailabilitySubmessage(
@@ -377,10 +370,6 @@ class ProductLazyArrayTest extends TestCase
         ];
     }
 
-    /**
-     * @param array $product
-     * @param string|null $deliveryInformationMessage
-     */
     #[DataProvider('providerDeliveryInformationCases')]
     public function testDeliveryInformation(
         array $product,
@@ -982,10 +971,6 @@ class ProductLazyArrayTest extends TestCase
         ];
     }
 
-    /**
-     * @param array $product
-     * @param array $expectedFlags
-     */
     #[DataProvider('provideFlagsCases')]
     public function testFlags(array $product, array $expectedFlags): void
     {
@@ -1033,11 +1018,6 @@ class ProductLazyArrayTest extends TestCase
         ]];
     }
 
-    /**
-     * @param array $product
-     * @param array $expected
-     * @param bool $configOrderOutOfStock
-     */
     #[DataProvider('provideFlagOutOfStockCases')]
     public function testFlagsOutOfStock(
         array $product,
@@ -1171,11 +1151,6 @@ class ProductLazyArrayTest extends TestCase
         ], false];
     }
 
-    /**
-     * @param array $product
-     * @param array $expected
-     * @param bool $settingsCatalogMode
-     */
     #[DataProvider('provideFlagPriceCases')]
     public function testFlagsPrice(
         array $product,

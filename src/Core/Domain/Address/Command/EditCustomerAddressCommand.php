@@ -20,8 +20,6 @@ class EditCustomerAddressCommand extends AbstractEditAddressCommand
     private $addressId;
 
     /**
-     * @param int $addressId
-     *
      * @throws AddressConstraintException
      */
     public function __construct(int $addressId)

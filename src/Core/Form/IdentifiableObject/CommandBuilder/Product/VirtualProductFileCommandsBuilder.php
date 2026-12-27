@@ -45,7 +45,6 @@ final class VirtualProductFileCommandsBuilder implements ProductCommandsBuilderI
     }
 
     /**
-     * @param ProductId $productId
      * @param array<string, mixed> $virtualProductFileData
      */
     public function buildAddCommand(ProductId $productId, array $virtualProductFileData): ?AddVirtualProductFileCommand

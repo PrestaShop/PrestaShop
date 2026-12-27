@@ -114,8 +114,6 @@ class PrestaShopExceptionCore extends Exception
      * Prevent critical arguments to be displayed in the debug trace page (e.g. database password)
      * Returns the array of args with critical arguments replaced by placeholders.
      *
-     * @param array $trace
-     *
      * @return array
      */
     protected function hideCriticalArgs(array $trace)

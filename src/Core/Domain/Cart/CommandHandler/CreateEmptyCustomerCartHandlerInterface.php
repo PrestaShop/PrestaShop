@@ -16,8 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerNotFoundExcepti
 interface CreateEmptyCustomerCartHandlerInterface
 {
     /**
-     * @param CreateEmptyCustomerCartCommand $command
-     *
      * @return CartId
      *
      * @throws CustomerNotFoundException

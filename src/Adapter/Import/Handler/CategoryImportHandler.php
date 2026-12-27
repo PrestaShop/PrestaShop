@@ -63,22 +63,10 @@ final class CategoryImportHandler extends AbstractImportHandler
     private $dbPrefix;
 
     /**
-     * @param ImportDataFormatter $dataFormatter
-     * @param array $allShopIds
-     * @param array $contextShopIds
      * @param int $currentContextShopId
      * @param bool $isMultistoreEnabled
      * @param int $contextLanguageId
-     * @param TranslatorInterface $translator
-     * @param LoggerInterface $logger
      * @param int $employeeId
-     * @param Database $legacyDatabase
-     * @param CacheClearerInterface $cacheClearer
-     * @param Configuration $configuration
-     * @param Validate $validate
-     * @param ImageCopier $imageCopier
-     * @param Tools $tools
-     * @param Connection $connection
      * @param string $dbPrefix
      */
     public function __construct(
@@ -214,8 +202,6 @@ final class CategoryImportHandler extends AbstractImportHandler
     /**
      * Find the parent category for category that's being imported.
      *
-     * @param Category $category
-     * @param ImportRuntimeConfigInterface $runtimeConfig
      * @param int $categoryId
      */
     private function findParentCategory(
@@ -312,7 +298,6 @@ final class CategoryImportHandler extends AbstractImportHandler
     /**
      * Fill link rewrite value for category.
      *
-     * @param Category $category
      * @param int $categoryId
      */
     private function fillLinkRewrite(Category $category, $categoryId)
@@ -362,9 +347,6 @@ final class CategoryImportHandler extends AbstractImportHandler
     /**
      * Create the category.
      *
-     * @param Category $category
-     * @param ImportConfigInterface $importConfig
-     * @param ImportRuntimeConfigInterface $runtimeConfig
      * @param int $categoryId
      * @param string $categoryName
      * @param string $shopData

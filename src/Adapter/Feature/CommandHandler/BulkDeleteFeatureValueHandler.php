@@ -33,7 +33,6 @@ class BulkDeleteFeatureValueHandler extends AbstractBulkCommandHandler implement
 
     /**
      * @param FeatureValueId $id
-     * @param mixed $command
      */
     protected function handleSingleAction(mixed $id, mixed $command): void
     {

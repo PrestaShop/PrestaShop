@@ -23,9 +23,6 @@ class DeleteVirtualProductFileHandler implements DeleteVirtualProductFileHandler
      */
     private $virtualProductUpdater;
 
-    /**
-     * @param VirtualProductUpdater $virtualProductUpdater
-     */
     public function __construct(
         VirtualProductUpdater $virtualProductUpdater
     ) {

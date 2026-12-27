@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\FeatureValue\QueryResu
 interface GetCombinationFeatureValuesHandlerInterface
 {
     /**
-     * @param GetCombinationFeatureValues $query
-     *
      * @return CombinationFeatureValue[]
      */
     public function handle(GetCombinationFeatureValues $query): array;

@@ -83,16 +83,6 @@ class ThemeCatalogueLayersProvider implements CatalogueLayersProviderInterface
      */
     private $moduleCatalogueProviderFactory;
 
-    /**
-     * @param ModuleCatalogueProviderFactory $moduleCatalogueProviderFactory
-     * @param CatalogueLayersProviderInterface $coreFrontProvider
-     * @param DatabaseTranslationLoader $databaseTranslationLoader
-     * @param ThemeExtractor $themeExtractor
-     * @param ThemeRepository $themeRepository
-     * @param Filesystem $filesystem
-     * @param string $themeResourcesDir
-     * @param string $themeName
-     */
     public function __construct(
         ModuleCatalogueProviderFactory $moduleCatalogueProviderFactory,
         CatalogueLayersProviderInterface $coreFrontProvider,
@@ -131,8 +121,6 @@ class ThemeCatalogueLayersProvider implements CatalogueLayersProviderInterface
     }
 
     /**
-     * @param string $locale
-     *
      * @return MessageCatalogue
      *
      * The **file** translated catalogue for a theme other than classic corresponds
@@ -162,8 +150,6 @@ class ThemeCatalogueLayersProvider implements CatalogueLayersProviderInterface
     }
 
     /**
-     * @param string $locale
-     *
      * @return MessageCatalogue
      */
     public function getUserTranslatedCatalogue(string $locale): MessageCatalogue

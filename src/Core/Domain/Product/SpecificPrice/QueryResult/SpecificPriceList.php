@@ -25,7 +25,6 @@ class SpecificPriceList
 
     /**
      * @param SpecificPriceForListing[] $specificPrices
-     * @param int $totalSpecificPricesCount
      */
     public function __construct(
         array $specificPrices,

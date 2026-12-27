@@ -35,7 +35,6 @@ final class CreditSlipPdfGenerator implements PDFGeneratorInterface
 
     /**
      * @param string $dbPrefix
-     * @param Connection $connection
      */
     public function __construct(
         $dbPrefix,

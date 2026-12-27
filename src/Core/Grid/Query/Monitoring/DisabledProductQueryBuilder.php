@@ -42,8 +42,6 @@ final class DisabledProductQueryBuilder extends AbstractProductQueryBuilder
     /**
      * Get generic query builder.
      *
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return QueryBuilder
      */
     private function getQueryBuilder(SearchCriteriaInterface $searchCriteria)

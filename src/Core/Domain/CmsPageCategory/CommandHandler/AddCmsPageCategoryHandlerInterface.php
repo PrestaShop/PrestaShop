@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\ValueObject\CmsPageCategor
 interface AddCmsPageCategoryHandlerInterface
 {
     /**
-     * @param AddCmsPageCategoryCommand $command
-     *
      * @return CmsPageCategoryId
      */
     public function handle(AddCmsPageCategoryCommand $command);

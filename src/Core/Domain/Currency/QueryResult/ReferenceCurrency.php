@@ -38,14 +38,6 @@ class ReferenceCurrency
      */
     private $precision;
 
-    /**
-     * @param string $isoCode
-     * @param string $numericIsoCode
-     * @param array $names
-     * @param array $symbols
-     * @param array $patterns
-     * @param int $precision
-     */
     public function __construct(
         string $isoCode,
         string $numericIsoCode,

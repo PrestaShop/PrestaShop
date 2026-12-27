@@ -25,9 +25,6 @@ class AddressStateRequiredValidator extends ConstraintValidator
      */
     private $countryRequiredFieldsProvider;
 
-    /**
-     * @param CountryRequiredFieldsProviderInterface $countryRequiredFieldsProvider
-     */
     public function __construct(CountryRequiredFieldsProviderInterface $countryRequiredFieldsProvider)
     {
         $this->countryRequiredFieldsProvider = $countryRequiredFieldsProvider;

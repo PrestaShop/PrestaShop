@@ -16,8 +16,6 @@ interface AddonRepositoryInterface
     public function getInstanceByName($name);
 
     /**
-     * @param AddonListFilter $filter
-     *
      * @return AddonInterface[] retrieve a list of addons, regarding the $filter used
      */
     public function getFilteredList(AddonListFilter $filter);

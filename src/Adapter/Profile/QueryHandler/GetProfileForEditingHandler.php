@@ -35,11 +35,6 @@ final class GetProfileForEditingHandler extends AbstractObjectModelHandler imple
      */
     private $imgDir;
 
-    /**
-     * @param ImageTagSourceParserInterface $imageTagSourceParser
-     * @param string $imgDir
-     * @param string $defaultAvatarUrl
-     */
     public function __construct(
         string $defaultAvatarUrl,
         ImageTagSourceParserInterface $imageTagSourceParser,
@@ -68,8 +63,6 @@ final class GetProfileForEditingHandler extends AbstractObjectModelHandler imple
     }
 
     /**
-     * @param ProfileId $profileId
-     *
      * @return Profile
      *
      * @throws ProfileNotFoundException
@@ -85,9 +78,6 @@ final class GetProfileForEditingHandler extends AbstractObjectModelHandler imple
         return $profile;
     }
 
-    /**
-     * @param int $imageId
-     */
     private function getAvatarUrl(int $imageId): ?array
     {
         $imagePath = $this->imgDir . $imageId . '.jpg';

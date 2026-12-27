@@ -44,9 +44,6 @@ class DeliveryTimeNoteType
      */
     private $value;
 
-    /**
-     * @param int $value
-     */
     public function __construct(int $value)
     {
         $this->assertTypeValueIsValid($value);
@@ -59,8 +56,6 @@ class DeliveryTimeNoteType
     }
 
     /**
-     * @param int $type
-     *
      * @throws ProductConstraintException
      */
     private function assertTypeValueIsValid(int $type): void

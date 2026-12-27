@@ -26,9 +26,6 @@ class SqlLoader
      */
     protected $errors = [];
 
-    /**
-     * @param Db|null $db
-     */
     public function __construct(?Db $db = null)
     {
         if (null === $db) {
@@ -39,8 +36,6 @@ class SqlLoader
 
     /**
      * Set a list of keywords which will be replaced in queries.
-     *
-     * @param array $data
      */
     public function setMetaData(array $data)
     {

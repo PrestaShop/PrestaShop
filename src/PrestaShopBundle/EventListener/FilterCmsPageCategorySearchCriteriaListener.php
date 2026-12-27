@@ -23,17 +23,11 @@ class FilterCmsPageCategorySearchCriteriaListener
      */
     private $requestStack;
 
-    /**
-     * @param RequestStack $requestStack
-     */
     public function __construct(RequestStack $requestStack)
     {
         $this->requestStack = $requestStack;
     }
 
-    /**
-     * @param FilterSearchCriteriaEvent $event
-     */
     public function onFilterSearchCriteria(FilterSearchCriteriaEvent $event)
     {
         $isAvailableFilter = $event->getSearchCriteria() instanceof CmsPageCategoryFilters

@@ -99,8 +99,6 @@ class TranslatableCoreException extends CoreException
     }
 
     /**
-     * @param array $parameters
-     *
      * @return $this
      */
     public function setParameters(array $parameters)

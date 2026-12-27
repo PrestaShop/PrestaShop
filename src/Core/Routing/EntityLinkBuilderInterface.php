@@ -15,7 +15,6 @@ interface EntityLinkBuilderInterface
 {
     /**
      * @param string $entity
-     * @param array $parameters
      *
      * @return string
      */
@@ -23,7 +22,6 @@ interface EntityLinkBuilderInterface
 
     /**
      * @param string $entity
-     * @param array $parameters
      *
      * @return string
      */

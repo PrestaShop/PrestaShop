@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Image\ValueObject\ImageId;
  */
 interface AddProductImageHandlerInterface
 {
-    /**
-     * @param AddProductImageCommand $command
-     */
     public function handle(AddProductImageCommand $command): ImageId;
 }

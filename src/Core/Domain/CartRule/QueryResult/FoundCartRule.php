@@ -26,11 +26,6 @@ class FoundCartRule
      */
     private $code;
 
-    /**
-     * @param int $cartRuleId
-     * @param string $name
-     * @param string $code
-     */
     public function __construct(
         int $cartRuleId,
         string $name,

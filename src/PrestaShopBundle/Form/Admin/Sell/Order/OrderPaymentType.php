@@ -51,13 +51,6 @@ class OrderPaymentType extends AbstractType
      */
     private $installedPaymentModulesChoiceProvider;
 
-    /**
-     * @param ConfigurableFormChoiceProviderInterface $currencySymbolByIdChoiceProvider
-     * @param ConfigurableFormChoiceProviderInterface $orderInvoiceChoiceProvider
-     * @param FormChoiceProviderInterface $installedPaymentModulesChoiceProvider
-     * @param int $contextLanguageId
-     * @param int $contextShopId
-     */
     public function __construct(
         TranslatorInterface $translator,
         ConfigurableFormChoiceProviderInterface $currencySymbolByIdChoiceProvider,

@@ -72,8 +72,6 @@ class EditStateHandler implements EditStateHandlerInterface
     }
 
     /**
-     * @param StateId $stateId
-     *
      * @throws StateNotFoundException
      * @throws StateException
      */

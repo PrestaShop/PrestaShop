@@ -105,9 +105,6 @@ class EditSpecificPriceCommand
      */
     private $dateTimeTo;
 
-    /**
-     * @param int $specificPriceId
-     */
     public function __construct(int $specificPriceId)
     {
         $this->specificPriceId = new SpecificPriceId($specificPriceId);
@@ -123,10 +120,6 @@ class EditSpecificPriceCommand
         return $this->reduction;
     }
 
-    /**
-     * @param string $reductionType
-     * @param string $reductionValue
-     */
     public function setReduction(string $reductionType, string $reductionValue): self
     {
         $this->reduction = new Reduction($reductionType, $reductionValue);
@@ -139,9 +132,6 @@ class EditSpecificPriceCommand
         return $this->includesTax;
     }
 
-    /**
-     * @param bool $includesTax
-     */
     public function setIncludesTax(bool $includesTax): self
     {
         $this->includesTax = $includesTax;
@@ -154,9 +144,6 @@ class EditSpecificPriceCommand
         return $this->fixedPrice;
     }
 
-    /**
-     * @param string $fixedPrice
-     */
     public function setFixedPrice(string $fixedPrice): self
     {
         if (InitialPrice::isInitialPriceValue($fixedPrice)) {
@@ -173,9 +160,6 @@ class EditSpecificPriceCommand
         return $this->fromQuantity;
     }
 
-    /**
-     * @param int $fromQuantity
-     */
     public function setFromQuantity(int $fromQuantity): self
     {
         $this->fromQuantity = $fromQuantity;
@@ -188,9 +172,6 @@ class EditSpecificPriceCommand
         return $this->shopId;
     }
 
-    /**
-     * @param int $shopId
-     */
     public function setShopId(int $shopId): self
     {
         $this->shopId = NoShopId::NO_SHOP_ID === $shopId ? new NoShopId() : new ShopId($shopId);
@@ -203,9 +184,6 @@ class EditSpecificPriceCommand
         return $this->combinationId;
     }
 
-    /**
-     * @param int $combinationId
-     */
     public function setCombinationId(int $combinationId): self
     {
         $this->combinationId = NoCombinationId::NO_COMBINATION_ID === $combinationId ? new NoCombinationId() : new CombinationId($combinationId);
@@ -218,9 +196,6 @@ class EditSpecificPriceCommand
         return $this->currencyId;
     }
 
-    /**
-     * @param int $currencyId
-     */
     public function setCurrencyId(int $currencyId): self
     {
         $this->currencyId = NoCurrencyId::NO_CURRENCY_ID === $currencyId ? new NoCurrencyId() : new CurrencyId($currencyId);
@@ -233,9 +208,6 @@ class EditSpecificPriceCommand
         return $this->countryId;
     }
 
-    /**
-     * @param int $countryId
-     */
     public function setCountryId(int $countryId): self
     {
         $this->countryId = $countryId;
@@ -248,9 +220,6 @@ class EditSpecificPriceCommand
         return $this->groupId;
     }
 
-    /**
-     * @param int $groupId
-     */
     public function setGroupId(int $groupId): self
     {
         $this->groupId = NoGroupId::NO_GROUP_ID === $groupId ? new NoGroupId() : new GroupId($groupId);
@@ -263,9 +232,6 @@ class EditSpecificPriceCommand
         return $this->customerId;
     }
 
-    /**
-     * @param int $customerId
-     */
     public function setCustomerId(int $customerId): self
     {
         $this->customerId = $customerId;
@@ -278,9 +244,6 @@ class EditSpecificPriceCommand
         return $this->dateTimeFrom;
     }
 
-    /**
-     * @param DateTimeInterface $dateTimeFrom
-     */
     public function setDateTimeFrom(DateTimeInterface $dateTimeFrom): self
     {
         $this->dateTimeFrom = $dateTimeFrom;
@@ -293,9 +256,6 @@ class EditSpecificPriceCommand
         return $this->dateTimeTo;
     }
 
-    /**
-     * @param DateTimeInterface $dateTimeTo
-     */
     public function setDateTimeTo(DateTimeInterface $dateTimeTo): self
     {
         $this->dateTimeTo = $dateTimeTo;

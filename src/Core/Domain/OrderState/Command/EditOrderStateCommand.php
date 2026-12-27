@@ -340,12 +340,6 @@ class EditOrderStateCommand
         return $this;
     }
 
-    /**
-     * @param string $pathName
-     * @param int $fileSize
-     * @param string $mimeType
-     * @param string $originalName
-     */
     public function setFileInformation(
         string $pathName,
         int $fileSize,

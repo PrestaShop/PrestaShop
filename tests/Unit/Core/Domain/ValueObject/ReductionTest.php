@@ -17,10 +17,6 @@ use PrestaShop\PrestaShop\Core\Domain\ValueObject\Reduction;
 
 class ReductionTest extends TestCase
 {
-    /**
-     * @param string $type
-     * @param string $value
-     */
     #[DataProvider('getValidValuesForClassCreation')]
     public function testItCreatesClassWithValidValues(string $type, string $value): void
     {
@@ -30,9 +26,6 @@ class ReductionTest extends TestCase
         Assert::assertTrue($reduction->getValue()->equals(new DecimalNumber($value)));
     }
 
-    /**
-     * @param string $type
-     */
     #[DataProvider('getInvalidTypes')]
     public function testItThrowsExceptionWhenInvalidTypeIsProvided(string $type): void
     {
@@ -42,9 +35,6 @@ class ReductionTest extends TestCase
         new Reduction($type, '10');
     }
 
-    /**
-     * @param string $value
-     */
     #[DataProvider('getInvalidPercentages')]
     public function testItThrowsExceptionWhenInvalidPercentageIsProvided(string $value): void
     {
@@ -54,9 +44,6 @@ class ReductionTest extends TestCase
         new Reduction('percentage', $value);
     }
 
-    /**
-     * @param string $value
-     */
     #[DataProvider('getInvalidAmounts')]
     public function testItThrowsExceptionWhenInvalidAmountIsProvided(string $value): void
     {

@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\Command\BulkDeleteCurrenciesComma
  */
 interface BulkDeleteCurrenciesHandlerInterface
 {
-    /**
-     * @param BulkDeleteCurrenciesCommand $command
-     */
     public function handle(BulkDeleteCurrenciesCommand $command);
 }

@@ -42,7 +42,6 @@ class AddAttributeCommand
     private $pathName;
 
     /**
-     * @param array $localizedNames
      * @param int[] $associatedShopIds
      *
      * @throws AttributeConstraintException

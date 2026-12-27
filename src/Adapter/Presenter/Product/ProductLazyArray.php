@@ -915,9 +915,6 @@ class ProductLazyArray extends AbstractLazyArray
     /**
      * Prices should be shown for products with active "Show price" option
      * and customer groups with active "Show price" option.
-     *
-     * @param ProductPresentationSettings $settings
-     * @param array $product
      */
     protected function shouldShowPrice(
         ProductPresentationSettings $settings,
@@ -926,9 +923,6 @@ class ProductLazyArray extends AbstractLazyArray
         return $settings->shouldShowPrice() && (bool) $product['show_price'];
     }
 
-    /**
-     * @param array $product
-     */
     protected function shouldShowOutOfStockLabel(
         ProductPresentationSettings $settings,
         array $product,
@@ -954,10 +948,6 @@ class ProductLazyArray extends AbstractLazyArray
         return ($product['quantity_all_versions'] ?? 0) <= 0 && $product['quantity'] <= 0;
     }
 
-    /**
-     * @param array $product
-     * @param Language $language
-     */
     protected function fillImages(array $product, Language $language): void
     {
         // Get all product images assigned to this product.
@@ -1009,9 +999,6 @@ class ProductLazyArray extends AbstractLazyArray
     }
 
     /**
-     * @param array $images
-     * @param int $productAttributeId
-     *
      * @return array
      */
     protected function filterImagesForCombination(
@@ -1033,9 +1020,6 @@ class ProductLazyArray extends AbstractLazyArray
      * Method that prepares all pricing information to use. Most prices are provided in the default tax configuration,
      * but also in tax-excluded and tax-included formats, making them easy to display as needed. B2B shops usually
      * present most of the prices in tax-excluded format primarily.
-     *
-     * @param ProductPresentationSettings $settings
-     * @param array $product
      */
     protected function addPriceInformation(
         ProductPresentationSettings $settings,
@@ -1198,9 +1182,6 @@ class ProductLazyArray extends AbstractLazyArray
     }
 
     /**
-     * @param array $product
-     * @param ProductPresentationSettings $settings
-     *
      * @return bool
      */
     protected function shouldEnableAddToCartButton(
@@ -1332,8 +1313,6 @@ class ProductLazyArray extends AbstractLazyArray
     /**
      * {@inheritdoc}
      *
-     * @param array $product
-     * @param Language $language
      * @param bool $canonical
      *
      * @return string
@@ -1365,11 +1344,6 @@ class ProductLazyArray extends AbstractLazyArray
         );
     }
 
-    /**
-     * @param ProductPresentationSettings $settings
-     * @param array $product
-     * @param Language $language
-     */
     public function addQuantityInformation(
         ProductPresentationSettings $settings,
         array $product,
@@ -1727,8 +1701,6 @@ class ProductLazyArray extends AbstractLazyArray
 
     /**
      * Assemble the same features in one array.
-     *
-     * @param array $productFeatures
      *
      * @return array
      */

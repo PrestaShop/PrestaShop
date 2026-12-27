@@ -118,10 +118,6 @@ class CommandBuilder
      * array of either one, two or zero commands depending on the modifications that have been detected or not (the
      * single shop command is always returned before the all shops one though).
      *
-     * @param array $data
-     * @param object $singleShopCommand
-     * @param object|null $allShopsCommand
-     *
      * @return array Returns prepared commands (if no updated field was detected an empty array is returned)
      */
     public function buildCommands(
@@ -157,10 +153,6 @@ class CommandBuilder
     /**
      * Updates the provided command with data selected by field
      *
-     * @param object $command
-     * @param CommandField $commandField
-     * @param array $data
-     *
      * @return bool Returns true if command has been updated, or false otherwise
      */
     private function updateCommand(object $command, CommandField $commandField, array $data): bool
@@ -185,11 +177,6 @@ class CommandBuilder
 
     /**
      * Check if the data has a mapping checkbox to modify all shops for the tested field, if so use the allShopsCommand
-     *
-     * @param CommandField $commandField
-     * @param array $data
-     * @param object $singleShopCommand
-     * @param object|null $allShopsCommand
      */
     private function getAppropriateCommand(
         CommandField $commandField,
@@ -229,9 +216,6 @@ class CommandBuilder
     /**
      * Extracts field values from data
      *
-     * @param array $data
-     * @param CommandField $commandField
-     *
      * @return array<int, mixed>
      *
      * @throws DataFieldException
@@ -264,7 +248,6 @@ class CommandBuilder
      * Casts the provided value
      *
      * @param mixed $value
-     * @param string $type
      *
      * @return mixed
      */

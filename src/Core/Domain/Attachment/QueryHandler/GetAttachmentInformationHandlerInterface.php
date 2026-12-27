@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Attachment\QueryResult\AttachmentInformati
  */
 interface GetAttachmentInformationHandlerInterface
 {
-    /**
-     * @param GetAttachmentInformation $query
-     */
     public function handle(GetAttachmentInformation $query): AttachmentInformation;
 }

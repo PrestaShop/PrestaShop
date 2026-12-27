@@ -28,9 +28,6 @@ class CustomerConfigurationTest extends AbstractConfigurationTestCase
         'enable_offers' => true,
     ];
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     #[DataProvider('provideShopConstraints')]
     public function testGetConfiguration(ShopConstraint $shopConstraint): void
     {
@@ -61,10 +58,6 @@ class CustomerConfigurationTest extends AbstractConfigurationTestCase
         $this->assertSame(self::VALID_CONFIGURATION, $result);
     }
 
-    /**
-     * @param string $exception
-     * @param array $values
-     */
     #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {

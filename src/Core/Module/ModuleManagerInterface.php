@@ -12,7 +12,6 @@ namespace PrestaShop\PrestaShop\Core\Module;
 interface ModuleManagerInterface
 {
     /**
-     * @param string $name
      * @param mixed|null $source can be anything a SourceHandler can handle
      */
     public function install(string $name, $source = null): bool;

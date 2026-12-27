@@ -27,7 +27,6 @@ class SetSpecificPricePriorityForProductCommand
     private $priorityList;
 
     /**
-     * @param int $productId
      * @param string[] $priorities
      */
     public function __construct(

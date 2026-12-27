@@ -80,8 +80,6 @@ class DiscountControllerCore extends FrontController
     }
 
     /**
-     * @param array $voucher
-     *
      * @return mixed
      */
     protected function getCombinableVoucherTranslation(array $voucher)
@@ -97,10 +95,6 @@ class DiscountControllerCore extends FrontController
 
     /**
      * Formats a value of a voucher with fixed reduction
-     *
-     * @param bool $hasTaxIncluded
-     * @param float $amount
-     * @param int $currencyId
      *
      * @return string
      */
@@ -121,8 +115,6 @@ class DiscountControllerCore extends FrontController
     /**
      * Formats a value of a voucher with percentage reduction
      *
-     * @param float $percentage
-     *
      * @return string
      */
     protected function formatReductionInPercentage(float $percentage)
@@ -132,8 +124,6 @@ class DiscountControllerCore extends FrontController
 
     /**
      * Formats all reductions and benefits of a voucher. (One voucher can provide a discount and gift at the same time.)
-     *
-     * @param array $voucher
      *
      * @return array
      */
@@ -169,8 +159,6 @@ class DiscountControllerCore extends FrontController
 
     /**
      * Prepares a single row of voucher table to show it to customer.
-     *
-     * @param array $voucher
      */
     protected function buildCartRuleFromVoucher(array $voucher): array
     {

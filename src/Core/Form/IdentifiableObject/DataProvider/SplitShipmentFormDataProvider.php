@@ -49,7 +49,6 @@ class SplitShipmentFormDataProvider extends ShipmentFormDataProvider
     }
 
     /**
-     * @param int $shipmentId
      * @param array<array{selected: string, selected_quantity: string, order_detail_id: string}> $productsFromQuery
      *
      * @return array<array{

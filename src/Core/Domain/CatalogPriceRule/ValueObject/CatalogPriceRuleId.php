@@ -19,8 +19,6 @@ final class CatalogPriceRuleId
     private $catalogPriceRuleId;
 
     /**
-     * @param int $catalogPriceRuleId
-     *
      * @throws CatalogPriceRuleConstraintException
      */
     public function __construct(int $catalogPriceRuleId)
@@ -36,8 +34,6 @@ final class CatalogPriceRuleId
 
     /**
      * Validates that the value is greater than zero
-     *
-     * @param int $value
      *
      * @throws CatalogPriceRuleConstraintException
      */

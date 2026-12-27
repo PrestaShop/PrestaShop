@@ -16,8 +16,6 @@ class DiscountTypesFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @Then I should receive the following discount types:
-     *
-     * @param TableNode $table
      */
     public function assertDiscountTypes(TableNode $table): void
     {

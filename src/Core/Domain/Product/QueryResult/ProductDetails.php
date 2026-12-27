@@ -38,13 +38,6 @@ class ProductDetails
      */
     private $reference;
 
-    /**
-     * @param string $isbn
-     * @param string $upc
-     * @param string $gtin
-     * @param string $mpn
-     * @param string $reference
-     */
     public function __construct(
         string $isbn,
         string $upc,

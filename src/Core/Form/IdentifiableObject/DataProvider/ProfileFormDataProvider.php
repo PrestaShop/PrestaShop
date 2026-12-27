@@ -24,10 +24,6 @@ final class ProfileFormDataProvider implements FormDataProviderInterface
      */
     private $queryBus;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     * @param string $defaultAvatarUrl
-     */
     public function __construct(
         CommandBusInterface $queryBus,
         string $defaultAvatarUrl

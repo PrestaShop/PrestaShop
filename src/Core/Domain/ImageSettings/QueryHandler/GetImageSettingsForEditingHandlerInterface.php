@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\ImageSettings\QueryResult\EditableImageSet
  */
 interface GetImageSettingsForEditingHandlerInterface
 {
-    /**
-     * @param GetImageSettingsForEditing $query
-     */
     public function handle(GetImageSettingsForEditing $query): EditableImageSettings;
 }

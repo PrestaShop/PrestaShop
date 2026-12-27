@@ -32,8 +32,6 @@ class EditSearchEngineCommand
     private $queryKey;
 
     /**
-     * @param int $searchEngineId
-     *
      * @throws SearchEngineException
      */
     public function __construct(int $searchEngineId)
@@ -51,9 +49,6 @@ class EditSearchEngineCommand
         return $this->server;
     }
 
-    /**
-     * @param string|null $server
-     */
     public function setServer(?string $server): self
     {
         $this->server = $server;
@@ -66,9 +61,6 @@ class EditSearchEngineCommand
         return $this->queryKey;
     }
 
-    /**
-     * @param string|null $queryKey
-     */
     public function setQueryKey(?string $queryKey): self
     {
         $this->queryKey = $queryKey;

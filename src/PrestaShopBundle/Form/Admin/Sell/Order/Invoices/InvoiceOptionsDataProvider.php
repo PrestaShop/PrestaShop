@@ -26,7 +26,6 @@ final class InvoiceOptionsDataProvider implements FormDataProviderInterface
     private $nextInvoiceNumber;
 
     /**
-     * @param DataConfigurationInterface $invoiceOptionsConfiguration
      * @param int $nextInvoiceNumber next available invoice number
      */
     public function __construct(
@@ -59,8 +58,6 @@ final class InvoiceOptionsDataProvider implements FormDataProviderInterface
 
     /**
      * Perform validations on form data.
-     *
-     * @param array $data
      *
      * @return array Array of errors if any
      */

@@ -28,9 +28,6 @@ class ThemeProviderDefinition implements ProviderDefinitionInterface
      */
     private $themeName;
 
-    /**
-     * @param string|null $themeName
-     */
     public function __construct(?string $themeName = null)
     {
         if (null === $themeName) {

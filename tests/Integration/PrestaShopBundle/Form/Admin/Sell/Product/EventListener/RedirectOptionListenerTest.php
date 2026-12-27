@@ -107,10 +107,6 @@ class RedirectOptionListenerTest extends FormListenerTestCase
         ];
     }
 
-    /**
-     * @param FormInterface $form
-     * @param array $formData
-     */
     private function adaptRedirectOptions(FormInterface $form, array $formData): void
     {
         $listener = new RedirectOptionListener();

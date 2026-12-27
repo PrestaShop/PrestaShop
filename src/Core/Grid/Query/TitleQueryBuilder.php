@@ -27,12 +27,6 @@ class TitleQueryBuilder extends AbstractDoctrineQueryBuilder
      */
     private $languageId;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param int $languageId
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -68,9 +62,6 @@ class TitleQueryBuilder extends AbstractDoctrineQueryBuilder
         return $this->getTitleQueryBuilder($searchCriteria)->select('COUNT(g.id_gender)');
     }
 
-    /**
-     * @param SearchCriteriaInterface $searchCriteria
-     */
     private function getTitleQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder
     {
         $builder = $this->connection->createQueryBuilder()
@@ -85,10 +76,6 @@ class TitleQueryBuilder extends AbstractDoctrineQueryBuilder
         return $builder;
     }
 
-    /**
-     * @param QueryBuilder $builder
-     * @param SearchCriteriaInterface $searchCriteria
-     */
     private function applyFilters(QueryBuilder $builder, SearchCriteriaInterface $searchCriteria): void
     {
         $allowedFiltersMap = [

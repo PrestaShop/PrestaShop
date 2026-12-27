@@ -20,8 +20,6 @@ class OrderReturnStateRepository extends AbstractObjectModelRepository
     /**
      * Gets legacy OrderReturnState
      *
-     * @param OrderReturnStateId $orderReturnStateId
-     *
      * @throws CoreException
      * @throws OrderReturnStateNotFoundException
      */

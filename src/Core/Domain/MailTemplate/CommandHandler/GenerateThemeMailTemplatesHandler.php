@@ -38,9 +38,6 @@ class GenerateThemeMailTemplatesHandler implements GenerateThemeMailTemplatesHan
     private $defaultModulesMailFolder;
 
     /**
-     * @param LanguageRepositoryInterface $languageRepository
-     * @param ThemeCatalogInterface $themeCatalog
-     * @param MailTemplateGenerator $generator
      * @param string $defaultCoreMailsFolder
      * @param string $defaultModulesMailFolder
      */

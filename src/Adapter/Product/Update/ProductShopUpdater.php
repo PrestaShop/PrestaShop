@@ -111,11 +111,6 @@ class ProductShopUpdater
         $this->categoryRepository = $categoryRepository;
     }
 
-    /**
-     * @param ProductId $productId
-     * @param ShopId $sourceShopId
-     * @param ShopId $targetShopId
-     */
     public function copyToShop(ProductId $productId, ShopId $sourceShopId, ShopId $targetShopId): void
     {
         $this->shopRepository->assertShopExists($sourceShopId);
@@ -209,10 +204,6 @@ class ProductShopUpdater
         $this->combinationRepository->updateCombinationOutOfStockType($productId, $outOfStockType, $targetConstraint);
     }
 
-    /**
-     * @param Product $sourceProduct
-     * @param ShopId $targetShopId
-     */
     private function copyCarriersToShop(Product $sourceProduct, ShopId $targetShopId): void
     {
         $sourceCarriers = $sourceProduct->getCarriers();
@@ -229,10 +220,6 @@ class ProductShopUpdater
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopId $sourceShopId
-     * @param ShopId $targetShopId
-     *
      * @throws \PrestaShop\PrestaShop\Core\Domain\Shop\Exception\ShopException
      * @throws \PrestaShop\PrestaShop\Core\Exception\CoreException
      */

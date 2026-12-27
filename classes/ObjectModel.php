@@ -2087,7 +2087,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
      * Fill an object with given data. Data must be an array with this syntax:
      * array(objProperty => value, objProperty2 => value, etc.).
      *
-     * @param array $data
      * @param int|null $id_lang
      */
     public function hydrate(array $data, $id_lang = null)

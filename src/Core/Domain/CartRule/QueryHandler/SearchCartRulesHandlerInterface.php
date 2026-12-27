@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\CartRule\QueryResult\FoundCartRule;
 interface SearchCartRulesHandlerInterface
 {
     /**
-     * @param SearchCartRules $query
-     *
      * @return FoundCartRule[]
      */
     public function handle(SearchCartRules $query): array;

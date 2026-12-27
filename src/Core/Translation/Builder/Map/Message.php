@@ -76,8 +76,6 @@ class Message
 
     /**
      * Check if data contains search word.
-     *
-     * @param array $search
      */
     public function contains(array $search): bool
     {

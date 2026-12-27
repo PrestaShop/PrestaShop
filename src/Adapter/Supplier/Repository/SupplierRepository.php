@@ -26,8 +26,6 @@ class SupplierRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param SupplierId $supplierId
-     *
      * @throws SupplierNotFoundException
      */
     public function assertSupplierExists(SupplierId $supplierId): void
@@ -36,8 +34,6 @@ class SupplierRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param SupplierId $supplierId
-     *
      * @throws SupplierNotFoundException
      */
     public function get(SupplierId $supplierId): Supplier

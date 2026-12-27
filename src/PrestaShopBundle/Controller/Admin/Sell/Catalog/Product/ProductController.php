@@ -111,9 +111,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Shows products listing.
-     *
-     * @param Request $request
-     * @param ProductFilters $filters
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) || is_granted('update', request.get('_legacy_controller')) || is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -157,8 +154,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Process Grid search, but we need to add the category filter which is handled independently.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) || is_granted('update', request.get('_legacy_controller')) || is_granted('read', request.get('_legacy_controller'))")]
     public function searchGridAction(
@@ -239,10 +234,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Shows products shop details.
-     *
-     * @param ProductFilters $filters
-     * @param int $productId
-     * @param int|null $shopGroupId
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) || is_granted('update', request.get('_legacy_controller')) || is_granted('read', request.get('_legacy_controller'))")]
     public function productShopPreviewsAction(
@@ -317,10 +308,6 @@ class ProductController extends PrestaShopAdminController
         return $this->redirect($previewUrl);
     }
 
-    /**
-     * @param Request $request
-     * @param int $productId
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", message: 'You do not have permission to create this.')]
     public function selectProductShopsAction(
         Request $request,
@@ -358,9 +345,6 @@ class ProductController extends PrestaShopAdminController
         return $this->renderProductShopsForm($productShopsForm, $productId, $request->query->has('liteDisplaying'));
     }
 
-    /**
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", message: 'You do not have permission to create this.')]
     public function createAction(
         Request $request,
@@ -408,10 +392,6 @@ class ProductController extends PrestaShopAdminController
         return $this->renderCreateProductForm($productForm, $request->query->has('liteDisplaying'));
     }
 
-    /**
-     * @param Request $request
-     * @param int $productId
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_products_index')]
     public function editAction(
         Request $request,
@@ -490,8 +470,6 @@ class ProductController extends PrestaShopAdminController
      * but it will be removed in version 10.0 and its only usable via GET method.
      *
      * @deprecated Will be removed in 10.0
-     *
-     * @param int $id
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to update this.')]
     public function backwardCompatibleEditAction(int $id): RedirectResponse
@@ -499,9 +477,6 @@ class ProductController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_products_edit', ['productId' => $id]);
     }
 
-    /**
-     * @param int $productId
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to delete this.')]
     public function deleteFromAllShopsAction(int $productId): Response
     {
@@ -523,10 +498,6 @@ class ProductController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_products_index');
     }
 
-    /**
-     * @param int $productId
-     * @param int $shopId
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to delete this.')]
     public function deleteFromShopAction(int $productId, int $shopId): Response
     {
@@ -548,10 +519,6 @@ class ProductController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_products_index');
     }
 
-    /**
-     * @param int $productId
-     * @param int $shopGroupId
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to delete this.')]
     public function deleteFromShopGroupAction(int $productId, int $shopGroupId): Response
     {
@@ -573,9 +540,6 @@ class ProductController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_products_index');
     }
 
-    /**
-     * @param int $shopId
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to delete this.', jsonResponse: true)]
     public function bulkDeleteFromShopAction(Request $request, int $shopId): Response
     {
@@ -587,9 +551,6 @@ class ProductController extends PrestaShopAdminController
         return $this->bulkDeleteByShopConstraint($request, $shopConstraint);
     }
 
-    /**
-     * @param int $shopGroupId
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to delete this.', jsonResponse: true)]
     public function bulkDeleteFromShopGroupAction(Request $request, int $shopGroupId): Response
     {
@@ -601,9 +562,6 @@ class ProductController extends PrestaShopAdminController
         return $this->bulkDeleteByShopConstraint($request, $shopConstraint);
     }
 
-    /**
-     * @param int $productId
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", message: 'You do not have permission to create this.')]
     public function duplicateAllShopsAction(int $productId): Response
     {
@@ -615,10 +573,6 @@ class ProductController extends PrestaShopAdminController
         return $this->duplicateByShopConstraint($productId, $shopConstraint);
     }
 
-    /**
-     * @param int $productId
-     * @param int $shopId
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", message: 'You do not have permission to create this.')]
     public function duplicateShopAction(int $productId, int $shopId): Response
     {
@@ -630,10 +584,6 @@ class ProductController extends PrestaShopAdminController
         return $this->duplicateByShopConstraint($productId, $shopConstraint);
     }
 
-    /**
-     * @param int $productId
-     * @param int $shopGroupId
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", message: 'You do not have permission to create this.')]
     public function duplicateShopGroupAction(int $productId, int $shopGroupId): Response
     {
@@ -647,9 +597,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Toggles product status for specific shop
-     *
-     * @param int $productId
-     * @param int $shopId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index')]
     public function toggleStatusForShopAction(int $productId, int $shopId): JsonResponse
@@ -664,8 +611,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Toggles product status for all shops
-     *
-     * @param int $productId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index')]
     public function toggleStatusForAllShopsAction(int $productId): JsonResponse
@@ -680,8 +625,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Enable product status for all shops and redirect to product list.
-     *
-     * @param int $productId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index')]
     public function enableForAllShopsAction(int $productId): RedirectResponse
@@ -696,8 +639,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Disable product status for all shops and redirect to product list.
-     *
-     * @param int $productId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index')]
     public function disableForAllShopsAction(int $productId): RedirectResponse
@@ -712,9 +653,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Enable product status for shop group and redirect to product list.
-     *
-     * @param int $productId
-     * @param int $shopGroupId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index')]
     public function enableForShopGroupAction(int $productId, int $shopGroupId): RedirectResponse
@@ -729,9 +667,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Disable product status for shop group and redirect to product list.
-     *
-     * @param int $productId
-     * @param int $shopGroupId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index')]
     public function disableForShopGroupAction(int $productId, int $shopGroupId): RedirectResponse
@@ -746,8 +681,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Export filtered products
-     *
-     * @param ProductFilters $filters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index')]
     public function exportAction(
@@ -792,8 +725,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Updates product position.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_products_index', redirectQueryParamsToKeep: ['id_category'])]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index', redirectQueryParamsToKeep: ['id_category'], message: 'You do not have permission to edit this.')]
@@ -818,8 +749,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Delete products in bulk action.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index', message: 'You do not have permission to delete this.')]
     public function bulkDeleteFromAllShopsAction(Request $request): JsonResponse
@@ -848,8 +777,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Enable products in bulk action.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index', message: 'You do not have permission to edit this.', jsonResponse: true)]
     public function bulkEnableAllShopsAction(Request $request): JsonResponse
@@ -864,9 +791,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Enable products in bulk action for a specific shop.
-     *
-     * @param Request $request
-     * @param int $shopId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index', message: 'You do not have permission to edit this.', jsonResponse: true)]
     public function bulkEnableShopAction(Request $request, int $shopId): JsonResponse
@@ -881,9 +805,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Enable products in bulk action for a specific shop group.
-     *
-     * @param Request $request
-     * @param int $shopGroupId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index', message: 'You do not have permission to edit this.', jsonResponse: true)]
     public function bulkEnableShopGroupAction(Request $request, int $shopGroupId): JsonResponse
@@ -898,8 +819,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Disable products in bulk action.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index', message: 'You do not have permission to edit this.', jsonResponse: true)]
     public function bulkDisableAllShopsAction(Request $request): JsonResponse
@@ -914,9 +833,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Disable products in bulk action for a specific shop.
-     *
-     * @param Request $request
-     * @param int $shopId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index', message: 'You do not have permission to edit this.', jsonResponse: true)]
     public function bulkDisableShopAction(Request $request, int $shopId): JsonResponse
@@ -931,9 +847,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Disable products in bulk action for a specific shop group.
-     *
-     * @param Request $request
-     * @param int $shopGroupId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index', message: 'You do not have permission to edit this.', jsonResponse: true)]
     public function bulkDisableShopGroupAction(Request $request, int $shopGroupId): JsonResponse
@@ -948,8 +861,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Duplicate products in bulk action.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index', message: 'You do not have permission to edit this.', jsonResponse: true)]
     public function bulkDuplicateAllShopsAction(Request $request): JsonResponse
@@ -964,9 +875,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Duplicate products in bulk action for specific shop.
-     *
-     * @param Request $request
-     * @param int $shopId
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index', message: 'You do not have permission to edit this.', jsonResponse: true)]
     public function bulkDuplicateShopAction(Request $request, int $shopId): JsonResponse
@@ -981,9 +889,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Duplicate products in bulk action for specific shop group.
-     *
-     * @param Request $request
-     * @param int $shopGroupId
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_products_index', message: 'You do not have permission to edit this.', jsonResponse: true)]
     public function bulkDuplicateShopGroupAction(Request $request, int $shopGroupId): JsonResponse
@@ -998,8 +903,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Download the content of the virtual product.
-     *
-     * @param int $virtualProductFileId
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to read this.')]
     public function downloadVirtualFileAction(int $virtualProductFileId): BinaryFileResponse
@@ -1023,10 +926,6 @@ class ProductController extends PrestaShopAdminController
         return $response;
     }
 
-    /**
-     * @param Request $request
-     * @param string $languageCode
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function searchProductsForAssociationAction(
         Request $request,
@@ -1069,10 +968,6 @@ class ProductController extends PrestaShopAdminController
         return $this->json($this->formatProductsForAssociation($products));
     }
 
-    /**
-     * @param int $productId
-     * @param int $shopId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function quantityAction(
         int $productId,
@@ -1109,9 +1004,6 @@ class ProductController extends PrestaShopAdminController
         return $productsData;
     }
 
-    /**
-     * @param FormInterface $productForm
-     */
     private function renderCreateProductForm(FormInterface $productForm, bool $lightDisplay): Response
     {
         return $this->render('@PrestaShop/Admin/Sell/Catalog/Product/create.html.twig', [
@@ -1123,11 +1015,6 @@ class ProductController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param FormInterface $productForm
-     * @param int $productId
-     * @param FormBuilderInterface $categoryTreeFormBuilder
-     */
     private function renderEditProductForm(FormInterface $productForm, int $productId, FormBuilderInterface $categoryTreeFormBuilder): Response
     {
         $configuration = $this->getConfiguration();
@@ -1153,9 +1040,6 @@ class ProductController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param FormInterface $productShopsForm
-     */
     private function renderProductShopsForm(FormInterface $productShopsForm, int $productId, bool $lightDisplay): Response
     {
         return $this->render('@PrestaShop/Admin/Sell/Catalog/Product/shops.html.twig', [
@@ -1169,9 +1053,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Helper private method to duplicate some products
-     *
-     * @param Request $request
-     * @param ShopConstraint $shopConstraint
      */
     private function bulkDuplicateByShopConstraint(Request $request, ShopConstraint $shopConstraint): JsonResponse
     {
@@ -1195,9 +1076,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Helper private method to duplicate a product
-     *
-     * @param int $productId
-     * @param ShopConstraint $shopConstraint
      */
     private function duplicateByShopConstraint(int $productId, ShopConstraint $shopConstraint): Response
     {
@@ -1222,9 +1100,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Helper private method to delete some products
-     *
-     * @param Request $request
-     * @param ShopConstraint $shopConstraint
      */
     private function bulkDeleteByShopConstraint(Request $request, ShopConstraint $shopConstraint): JsonResponse
     {
@@ -1249,8 +1124,6 @@ class ProductController extends PrestaShopAdminController
     }
 
     /**
-     * @param string $securitySubject
-     *
      * @return array<string, array<string, mixed>>
      */
     private function getProductToolbarButtons(string $securitySubject): array
@@ -1278,10 +1151,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Helper private method to update a product's status.
-     *
-     * @param int $productId
-     * @param bool $isEnabled
-     * @param ShopConstraint $shopConstraint
      */
     private function updateProductStatusByShopConstraint(int $productId, bool $isEnabled, ShopConstraint $shopConstraint): RedirectResponse
     {
@@ -1325,10 +1194,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Helper private method to bulk update a product's status.
-     *
-     * @param Request $request
-     * @param bool $newStatus
-     * @param ShopConstraint $shopConstraint
      */
     private function bulkUpdateProductStatus(Request $request, bool $newStatus, ShopConstraint $shopConstraint): JsonResponse
     {
@@ -1353,8 +1218,6 @@ class ProductController extends PrestaShopAdminController
 
     /**
      * Format the bulk exception into an array of errors returned in a JsonResponse.
-     *
-     * @param BulkProductException $bulkProductException
      */
     private function jsonBulkErrors(BulkProductException $bulkProductException): JsonResponse
     {
@@ -1683,9 +1546,6 @@ class ProductController extends PrestaShopAdminController
         ];
     }
 
-    /**
-     * @param int $productId
-     */
     private function renderMissingAssociation(int $productId): Response
     {
         return $this->renderPreSelectShopPage(
@@ -1698,9 +1558,6 @@ class ProductController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @param int $productId
-     */
     private function renderIncompatibleContext(int $productId): Response
     {
         return $this->renderPreSelectShopPage(
@@ -1713,9 +1570,6 @@ class ProductController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @param int $productId
-     */
     private function renderPreSelectShopPage(int $productId, string $warningMessage): Response
     {
         $productRepository = $this->container->get(ProductRepository::class);
@@ -1760,8 +1614,6 @@ class ProductController extends PrestaShopAdminController
      *
      * @todo Remove this method once all pages depending on
      *       HelperTreeCategories have been migrated to Symfony.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) || is_granted('update', request.get('_legacy_controller')) || is_granted('read', request.get('_legacy_controller'))")]
     public function legacyCategoryTreeAction(

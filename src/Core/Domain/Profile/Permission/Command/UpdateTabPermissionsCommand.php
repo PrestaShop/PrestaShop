@@ -41,12 +41,6 @@ class UpdateTabPermissionsCommand
      */
     private $isActive;
 
-    /**
-     * @param int $profileId
-     * @param int $tabId
-     * @param string $permission
-     * @param bool $isActive
-     */
     public function __construct(int $profileId, int $tabId, string $permission, bool $isActive)
     {
         $this->profileId = new ProfileId($profileId);

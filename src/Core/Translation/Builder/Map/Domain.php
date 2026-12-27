@@ -39,9 +39,6 @@ class Domain
         return $this->domainName;
     }
 
-    /**
-     * @param Message $message
-     */
     public function addMessage(Message $message): self
     {
         // if called twice with the same key, the second call will be ignored
@@ -135,8 +132,6 @@ class Domain
      * ];
      * ```
      *
-     * @param array $tree
-     *
      * @phpstan-impure
      */
     public function mergeTree(array &$tree): array
@@ -181,8 +176,6 @@ class Domain
      * First, we split the camelcased name and add underscore between each part. For example DomainNameNumberOne will be Domain_Name_Number_One
      * Then, we explode the name in 3 parts based on _ separator. So Domain_Name_Number_One will be ['Domain', 'Name', 'Number_One']
      *
-     * @param string $domain
-     *
      * @return string[]
      */
     public static function splitDomain(string $domain): array
@@ -191,9 +184,6 @@ class Domain
         return explode('_', Inflector::getInflector()->tableize($domain), 3);
     }
 
-    /**
-     * @param bool $withMetadata
-     */
     public function toArray(bool $withMetadata = true): array
     {
         $data = [];

@@ -33,7 +33,6 @@ final class CustomerOrderGridDefinitionFactory extends AbstractGridDefinitionFac
     private $contextDateFormat;
 
     /**
-     * @param HookDispatcherInterface $hookDispatcher
      * @param string $contextDateFormat
      */
     public function __construct(

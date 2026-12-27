@@ -16,10 +16,6 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 class AdminSearchControllerCoreTest extends KernelTestCase
 {
-    /**
-     * @param string $query
-     * @param array $result
-     */
     #[DataProvider('dataProviderSearch')]
     public function testSearch(string $query, array $result): void
     {
@@ -81,9 +77,6 @@ class AdminSearchControllerCoreTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @param array $data
-     */
     private function cleanDataToken(array $data): array
     {
         foreach ($data as $key => $value) {

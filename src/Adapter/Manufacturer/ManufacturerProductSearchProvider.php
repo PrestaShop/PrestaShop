@@ -41,8 +41,6 @@ class ManufacturerProductSearchProvider implements ProductSearchProviderInterfac
     }
 
     /**
-     * @param ProductSearchContext $context
-     * @param ProductSearchQuery $query
      * @param string $type
      *
      * @return array|int
@@ -66,9 +64,6 @@ class ManufacturerProductSearchProvider implements ProductSearchProviderInterfac
     }
 
     /**
-     * @param ProductSearchContext $context
-     * @param ProductSearchQuery $query
-     *
      * @return ProductSearchResult
      */
     public function runQuery(

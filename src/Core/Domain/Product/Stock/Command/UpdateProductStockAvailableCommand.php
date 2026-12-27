@@ -45,10 +45,6 @@ class UpdateProductStockAvailableCommand
      */
     private $location;
 
-    /**
-     * @param int $productId
-     * @param ShopConstraint $shopConstraint
-     */
     public function __construct(
         int $productId,
         ShopConstraint $shopConstraint
@@ -72,9 +68,6 @@ class UpdateProductStockAvailableCommand
         return $this->deltaQuantity;
     }
 
-    /**
-     * @param int $deltaQuantity
-     */
     public function setDeltaQuantity(int $deltaQuantity): self
     {
         $this->deltaQuantity = $deltaQuantity;
@@ -88,8 +81,6 @@ class UpdateProductStockAvailableCommand
     }
 
     /**
-     * @param int $outOfStockType
-     *
      * @return $this
      *
      * @throws ProductStockConstraintException
@@ -106,9 +97,6 @@ class UpdateProductStockAvailableCommand
         return $this->location;
     }
 
-    /**
-     * @param string $location
-     */
     public function setLocation(string $location): self
     {
         $this->location = $location;

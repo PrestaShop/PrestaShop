@@ -175,7 +175,6 @@ class EntityRepository
      * Constructs and performs 'SELECT' in DB.
      *
      * @param bool $one
-     * @param array $cumulativeConditions
      *
      * @return array|mixed|null
      *

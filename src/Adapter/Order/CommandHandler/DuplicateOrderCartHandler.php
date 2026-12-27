@@ -28,9 +28,6 @@ final class DuplicateOrderCartHandler implements DuplicateOrderCartHandlerInterf
      */
     private $contextStateManager;
 
-    /**
-     * @param ContextStateManager $contextStateManager
-     */
     public function __construct(ContextStateManager $contextStateManager)
     {
         $this->contextStateManager = $contextStateManager;

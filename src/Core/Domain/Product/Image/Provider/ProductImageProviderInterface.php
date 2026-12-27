@@ -14,17 +14,11 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 interface ProductImageProviderInterface
 {
     /**
-     * @param ProductId $productId
-     * @param ShopId $shopId
-     *
      * @throws ShopAssociationNotFound
      */
     public function getProductCoverUrl(ProductId $productId, ShopId $shopId): string;
 
     /**
-     * @param CombinationId $combinationId
-     * @param ShopId $shopId
-     *
      * @throws ShopAssociationNotFound
      */
     public function getCombinationCoverUrl(CombinationId $combinationId, ShopId $shopId): string;

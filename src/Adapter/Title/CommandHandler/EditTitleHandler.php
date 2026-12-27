@@ -50,9 +50,6 @@ class EditTitleHandler extends AbstractTitleHandler implements EditTitleHandlerI
     /**
      * Update title's flag image if it has changed
      *
-     * @param Gender $title
-     * @param EditTitleCommand $command
-     *
      * @throws TitleImageUploadingException
      */
     private function uploadTitleImage(Gender $title, EditTitleCommand $command): void

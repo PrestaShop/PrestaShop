@@ -35,11 +35,6 @@ class CombinationDeleter
      */
     private $defaultCombinationUpdater;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param CombinationRepository $combinationRepository
-     * @param DefaultCombinationUpdater $defaultCombinationUpdater
-     */
     public function __construct(
         ProductRepository $productRepository,
         CombinationRepository $combinationRepository,
@@ -50,10 +45,6 @@ class CombinationDeleter
         $this->defaultCombinationUpdater = $defaultCombinationUpdater;
     }
 
-    /**
-     * @param CombinationId $combinationId
-     * @param ShopConstraint $shopConstraint
-     */
     public function deleteCombination(CombinationId $combinationId, ShopConstraint $shopConstraint): void
     {
         $combination = $this->combinationRepository->getByShopConstraint($combinationId, $shopConstraint);
@@ -66,7 +57,6 @@ class CombinationDeleter
     }
 
     /**
-     * @param ProductId $productId
      * @param CombinationId[] $combinationIds
      */
     public function bulkDeleteProductCombinations(ProductId $productId, array $combinationIds, ShopConstraint $shopConstraint): void
@@ -79,8 +69,6 @@ class CombinationDeleter
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @throws InvalidProductTypeException
      * @throws CannotDeleteCombinationException
      * @throws CoreException
@@ -95,9 +83,6 @@ class CombinationDeleter
         $this->combinationRepository->deleteByProductId($productId, $shopConstraint);
     }
 
-    /**
-     * @param ProductId $productId
-     */
     private function updateDefaultCombination(ProductId $productId, ShopConstraint $shopConstraint): void
     {
         $newDefaultCombinationId = $this->combinationRepository->findFirstCombinationId($productId, $shopConstraint);

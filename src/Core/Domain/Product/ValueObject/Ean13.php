@@ -30,9 +30,6 @@ class Ean13
      */
     private $value;
 
-    /**
-     * @param string $value
-     */
     public function __construct(string $value)
     {
         $this->assertEan13IsValid($value);
@@ -45,8 +42,6 @@ class Ean13
     }
 
     /**
-     * @param string $value
-     *
      * @throws ProductConstraintException
      */
     private function assertEan13IsValid(string $value): void

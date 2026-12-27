@@ -19,10 +19,6 @@ use Tests\Resources\DummyFileUploader;
 
 class VirtualProductFileCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     public function testBuildCommands(array $formData, array $expectedCommands): void
     {

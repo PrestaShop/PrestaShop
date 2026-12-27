@@ -51,7 +51,6 @@ class CommandField
     /**
      * Returns a new command field for single shop
      *
-     * @param string $commandSetter
      * @param array<int, DataField> $dataFields
      *
      * @return static
@@ -64,7 +63,6 @@ class CommandField
     /**
      * Returns a new command field for multiple shops
      *
-     * @param string $commandSetter
      * @param array<int, DataField> $dataFields
      *
      * @return static

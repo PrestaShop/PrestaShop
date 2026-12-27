@@ -48,15 +48,6 @@ class ProductOptions
      */
     private $manufacturerId;
 
-    /**
-     * @param string $visibility
-     * @param bool $availableForOrder
-     * @param bool $onlineOnly
-     * @param bool $showPrice
-     * @param string $condition
-     * @param bool $showCondition
-     * @param int $manufacturerId
-     */
     public function __construct(
         string $visibility,
         bool $availableForOrder,

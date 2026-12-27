@@ -35,8 +35,6 @@ class ProductValidator extends AbstractObjectModelValidator
     /**
      * This method is specific for product creation only.
      *
-     * @param Product $product
-     *
      * @throws CoreException
      */
     public function validateCreation(Product $product): void
@@ -51,8 +49,6 @@ class ProductValidator extends AbstractObjectModelValidator
 
     /**
      * Validates Product object model properties using legacy validation
-     *
-     * @param Product $product
      *
      * @throws CoreException
      * @throws ProductConstraintException
@@ -76,8 +72,6 @@ class ProductValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Product $product
-     *
      * @throws ProductConstraintException
      */
     private function validateProductType(Product $product): void
@@ -86,8 +80,6 @@ class ProductValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Product $product
-     *
      * @throws ProductConstraintException
      */
     private function validateCustomizability(Product $product): void
@@ -98,8 +90,6 @@ class ProductValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Product $product
-     *
      * @throws ProductConstraintException
      */
     private function validateBasicInfo(Product $product): void
@@ -116,10 +106,6 @@ class ProductValidator extends AbstractObjectModelValidator
      * (iframe, frame, form, input, embed, object) while the "Allow iframes on HTML fields" option is disabled.
      * If so, throws a ProductConstraintException with a dedicated error code before the generic
      * CleanHtml validation runs, so the caller can display a more specific error message.
-     *
-     * @param Product $product
-     * @param string $fieldName
-     * @param int $errorCode
      *
      * @throws ProductConstraintException
      */
@@ -145,8 +131,6 @@ class ProductValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Product $product
-     *
      * @throws CoreException
      */
     private function validateOptions(Product $product): void
@@ -162,8 +146,6 @@ class ProductValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Product $product
-     *
      * @throws ProductConstraintException
      */
     private function validateDetails(Product $product): void
@@ -176,8 +158,6 @@ class ProductValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Product $product
-     *
      * @throws ProductConstraintException
      */
     private function validateShipping(Product $product): void
@@ -193,8 +173,6 @@ class ProductValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Product $product
-     *
      * @throws ProductConstraintException
      */
     private function validatePrices(Product $product): void
@@ -207,8 +185,6 @@ class ProductValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Product $product
-     *
      * @throws ProductConstraintException
      * @throws ProductPackConstraintException
      * @throws ProductStockConstraintException
@@ -229,9 +205,6 @@ class ProductValidator extends AbstractObjectModelValidator
         );
     }
 
-    /**
-     * @param Product $product
-     */
     private function validateSeo(Product $product): void
     {
         $this->validateProductProperty($product, 'redirect_type', ProductConstraintException::INVALID_REDIRECT_TYPE);
@@ -242,10 +215,6 @@ class ProductValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Product $product
-     * @param string $propertyName
-     * @param int $errorCode
-     *
      * @throws ProductConstraintException
      */
     private function validateProductProperty(Product $product, string $propertyName, int $errorCode = 0): void
@@ -259,10 +228,6 @@ class ProductValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Product $product
-     * @param string $propertyName
-     * @param int $errorCode
-     *
      * @throws ProductConstraintException
      */
     private function validateProductLocalizedProperty(Product $product, string $propertyName, int $errorCode = 0): void
@@ -277,8 +242,6 @@ class ProductValidator extends AbstractObjectModelValidator
 
     /**
      * To be online a product has some minimum data to be set
-     *
-     * @param Product $product
      */
     private function validateOnlineRequirement(Product $product): void
     {

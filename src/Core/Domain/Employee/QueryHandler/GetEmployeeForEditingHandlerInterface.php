@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\QueryResult\EditableEmployee;
 interface GetEmployeeForEditingHandlerInterface
 {
     /**
-     * @param GetEmployeeForEditing $query
-     *
      * @return EditableEmployee
      */
     public function handle(GetEmployeeForEditing $query);

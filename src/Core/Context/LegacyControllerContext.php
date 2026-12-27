@@ -98,7 +98,6 @@ class LegacyControllerContext
      * @param string|null $className Legacy ObjectModel associated to the controller (if possible)
      * @param int $id Tab ID
      * @param string|null $token Legacy security token
-     * @param string $override_folder
      * @param string $currentIndex Legacy current index built like a legacy URL based on controller name
      */
     public function __construct(

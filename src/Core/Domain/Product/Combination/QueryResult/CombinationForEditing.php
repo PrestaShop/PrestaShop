@@ -59,15 +59,7 @@ class CombinationForEditing
     private $isDefault;
 
     /**
-     * @param int $combinationId
-     * @param int $productId
-     * @param string $name
-     * @param CombinationDetails $options
-     * @param CombinationPrices $prices
-     * @param CombinationStock $stock
      * @param int[] $imageIds
-     * @param string $coverThumbnailUrl
-     * @param bool $isDefault
      */
     public function __construct(
         int $combinationId,

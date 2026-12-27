@@ -18,9 +18,6 @@ class TransactionManager implements TransactionManagerInterface
      */
     private $entityManager;
 
-    /**
-     * @param EntityManager $entityManager
-     */
     public function __construct(EntityManager $entityManager)
     {
         $this->entityManager = $entityManager;

@@ -31,9 +31,6 @@ class OrderSourcesForViewing
         return $this->sources;
     }
 
-    /**
-     * @param OrderSourceForViewing $source
-     */
     private function addSource(OrderSourceForViewing $source): void
     {
         $this->sources[] = $source;

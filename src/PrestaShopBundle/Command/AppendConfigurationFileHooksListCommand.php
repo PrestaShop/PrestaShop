@@ -147,8 +147,6 @@ class AppendConfigurationFileHooksListCommand extends Command
     /**
      * Appends given hooks in the configuration file.
      *
-     * @param array $hooks
-     *
      * @return array
      *
      * @throws Exception
@@ -204,8 +202,6 @@ class AppendConfigurationFileHooksListCommand extends Command
     /**
      * Gets existing hook names which are already defined in the file.
      *
-     * @param SimpleXMLElement $hooksFromXmlFile
-     *
      * @return array
      */
     private function filterExistingHookNames(SimpleXMLElement $hooksFromXmlFile)
@@ -224,8 +220,6 @@ class AppendConfigurationFileHooksListCommand extends Command
 
     /**
      * Gets hook descriptions
-     *
-     * @param array $hookNames
      *
      * @return HookDescription[]
      */

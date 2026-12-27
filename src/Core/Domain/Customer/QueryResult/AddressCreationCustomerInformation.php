@@ -33,11 +33,6 @@ class AddressCreationCustomerInformation
      */
     private $company;
 
-    /**
-     * @param int $customerId
-     * @param string $firstName
-     * @param string $lastName
-     */
     public function __construct(int $customerId, string $firstName, string $lastName)
     {
         $this->customerId = new CustomerId($customerId);
@@ -65,9 +60,6 @@ class AddressCreationCustomerInformation
         return $this->company;
     }
 
-    /**
-     * @param string $company
-     */
     public function setCompany(string $company): AddressCreationCustomerInformation
     {
         $this->company = $company;

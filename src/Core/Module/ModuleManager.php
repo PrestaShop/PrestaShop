@@ -354,8 +354,6 @@ class ModuleManager implements ModuleManagerInterface
     /**
      * Load the module catalog in the translator (initial load only includes modules present at the beginning of the process,
      * so we manually add it in case the module has just been uploaded)
-     *
-     * @param string $moduleName
      */
     protected function updateTranslatorCatalogues(string $moduleName): void
     {
@@ -444,8 +442,6 @@ class ModuleManager implements ModuleManagerInterface
      * Before any action we dispatch this event, it allows the event to know a module action is undergoing, this
      * way even if it fails and the actual action event is not triggered (they are only triggered after success),
      * we can still clear the cache which can prevent some failure after an installation failed for example.
-     *
-     * @param ModuleInterface $module
      */
     private function dispatchPreAction(ModuleInterface $module): void
     {

@@ -71,10 +71,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Responsible for displaying page content.
-     *
-     * @param CmsPageCategoryFilters $categoryFilters
-     * @param CmsPageFilters $cmsFilters
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -127,8 +123,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * @deprecated since 1.7.8 and will be removed in next major. Use CommonController:searchGridAction instead
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function searchAction(Request $request): RedirectResponse
@@ -151,8 +145,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Creates cms page
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to add this.')]
     public function createAction(
@@ -211,10 +203,6 @@ class CmsPageController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @param Request $request
-     * @param int $cmsPageId
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to edit this.')]
     public function editAction(
         Request $request,
@@ -296,8 +284,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Displays cms category page form and handles create new cms page category logic.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to add this.')]
     public function createCmsCategoryAction(
@@ -342,9 +328,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Displays cms category page form and handles update cms page category logic.
-     *
-     * @param int $cmsCategoryId
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to edit this.')]
     public function editCmsCategoryAction(
@@ -410,8 +393,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Deletes cms page category and all its children categories.
-     *
-     * @param int $cmsCategoryId
      */
     #[DemoRestricted(redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'])]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to delete this.')]
@@ -438,8 +419,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Deletes multiple cms page categories.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'])]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to delete this.')]
@@ -470,8 +449,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Updates cms page category position.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'])]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to edit this.')]
@@ -570,8 +547,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Changes multiple cms page category statuses to enabled.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'])]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to edit this.')]
@@ -601,8 +576,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Changes multiple cms page category statuses to disabled.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'])]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to edit this.')]
@@ -662,8 +635,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Disables multiple cms pages.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'])]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to edit this.')]
@@ -694,8 +665,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Enables multiple cms pages.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'])]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to edit this.')]
@@ -731,8 +700,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * Deletes multiple cms pages.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'])]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_cms_pages_index', redirectQueryParamsToKeep: ['id_cms_category'], message: 'You do not have permission to delete this.')]
@@ -815,8 +782,6 @@ class CmsPageController extends PrestaShopAdminController
     /**
      * This function is used for redirecting to the specific cms page category page. It uses bulk action ids which
      * share the same parent cms category in all cases.
-     *
-     * @param array $cmsPageCategoryIds
      */
     private function redirectToParentIndexPageByCategoryBulkIds(array $cmsPageCategoryIds): RedirectResponse
     {
@@ -829,8 +794,6 @@ class CmsPageController extends PrestaShopAdminController
 
     /**
      * This function is used for redirecting to the specific cms page category page.
-     *
-     * @param array $cmsPageIds
      */
     private function redirectToParentIndexPageByBulkIds(array $cmsPageIds): RedirectResponse
     {

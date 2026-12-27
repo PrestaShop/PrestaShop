@@ -35,13 +35,6 @@ final class ExtraPropertyDefinitionQueryBuilder extends AbstractDoctrineQueryBui
      */
     protected string $definitionTable;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param ShopListResolverInterface $shopListResolver
-     * @param FeatureInterface $multistoreFeature
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,

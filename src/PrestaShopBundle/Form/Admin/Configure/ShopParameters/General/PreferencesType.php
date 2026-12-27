@@ -53,16 +53,6 @@ class PreferencesType extends TranslatorAwareType
      */
     private $requestStack;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param ConfigurationInterface $configuration
-     * @param bool $isShopFeatureEnabled
-     * @param bool $isSingleShopContext
-     * @param bool $isAllShopContext
-     * @param ?FeatureFlagStateCheckerInterface $featureFlagStateChecker
-     * @param ?UpdateShopModeFieldListener $updateShopModeFieldListener
-     */
     public function __construct(
         RequestStack $requestStack,
         TranslatorInterface $translator,

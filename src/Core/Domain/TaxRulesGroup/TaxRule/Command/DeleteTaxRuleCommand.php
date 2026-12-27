@@ -20,9 +20,6 @@ class DeleteTaxRuleCommand
      */
     private TaxRuleId $taxRuleId;
 
-    /**
-     * @param int $taxRuleId
-     */
     public function __construct(int $taxRuleId)
     {
         $this->taxRuleId = new TaxRuleId($taxRuleId);

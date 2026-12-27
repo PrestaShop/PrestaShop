@@ -19,8 +19,6 @@ class DetailsAssertionFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @Transform table:product detail,value
-     *
-     * @param TableNode $tableNode
      */
     public function transformDetails(TableNode $tableNode): ProductDetails
     {
@@ -37,9 +35,6 @@ class DetailsAssertionFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have following details:
-     *
-     * @param string $productReference
-     * @param ProductDetails $expectedDetails
      */
     public function assertDetailsForDefaultShop(string $productReference, ProductDetails $expectedDetails): void
     {
@@ -48,10 +43,6 @@ class DetailsAssertionFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have following details for shop(s) :shopReferences:
-     *
-     * @param string $productReference
-     * @param string $shopReferences
-     * @param ProductDetails $expectedDetails
      */
     public function assertDetailsForShops(string $productReference, string $shopReferences, ProductDetails $expectedDetails): void
     {

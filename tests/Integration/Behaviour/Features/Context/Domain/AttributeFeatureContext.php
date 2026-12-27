@@ -100,9 +100,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then attribute :reference should have the following properties:
-     *
-     * @param string $reference
-     * @param TableNode $tableNode
      */
     public function assertAttributeGroupProperties(string $reference, TableNode $tableNode): void
     {
@@ -123,10 +120,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param int $attributeGroupId
-     * @param array $localizedValues
-     * @param string $color
-     *
      * @throws AttributeConstraintException
      */
     private function createAttributeUsingCommand(
@@ -177,9 +170,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
         }
     }
 
-    /**
-     * @param string $reference
-     */
     private function getAttribute(string $reference): EditableAttribute
     {
         $id = $this->referenceToId($reference);

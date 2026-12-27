@@ -58,9 +58,6 @@ class ProductSupplierForEditing
      * @param int $productId the associated product id
      * @param int $supplierId the associated supplier id
      * @param string $reference the reference for this product supplier
-     * @param string $priceTaxExcluded
-     * @param int $currencyId
-     * @param int|null $combinationId
      */
     public function __construct(
         int $productSupplierId,

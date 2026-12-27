@@ -59,13 +59,6 @@ class ProductSupplierUpdater
      */
     private $defaultCurrencyId;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param CombinationRepository $combinationRepository
-     * @param SupplierRepository $supplierRepository
-     * @param ProductSupplierRepository $productSupplierRepository
-     * @param int $defaultCurrencyId
-     */
     public function __construct(
         ProductRepository $productRepository,
         CombinationRepository $combinationRepository,
@@ -85,7 +78,6 @@ class ProductSupplierUpdater
      * exist they are removed. If some associations are missing they are created with empty values. Existing and valid
      * association are not modified. If the product has combination the association is created for all of them.
      *
-     * @param ProductId $productId
      * @param SupplierId[] $supplierIds
      *
      * @return ProductSupplierAssociation[]
@@ -168,8 +160,6 @@ class ProductSupplierUpdater
      * When new combinations are created some product supplier are absent, so we get associated suppliers and associate
      * them again, it will only created the missing ones without modifying the existing ones.
      *
-     * @param ProductId $productId
-     *
      * @return ProductSupplierAssociation[]
      */
     public function updateMissingProductSuppliers(ProductId $productId): array
@@ -183,7 +173,6 @@ class ProductSupplierUpdater
     }
 
     /**
-     * @param ProductId $productId
      * @param array<int, ProductSupplier> $productSuppliers
      *
      * @return array<int, ProductSupplierAssociation>
@@ -202,8 +191,6 @@ class ProductSupplierUpdater
     }
 
     /**
-     * @param ProductId $productId
-     * @param CombinationId $combinationId
      * @param array<int, ProductSupplier> $productSuppliers
      *
      * @return array<int, ProductSupplierAssociation>
@@ -218,8 +205,6 @@ class ProductSupplierUpdater
 
     /**
      * Removes all product suppliers associated to specified product without combinations
-     *
-     * @param ProductId $productId
      */
     public function removeAllForProduct(ProductId $productId): void
     {
@@ -232,9 +217,6 @@ class ProductSupplierUpdater
 
     /**
      * When the default supplier is changed we must update all the synced field for the product and all its combinations.
-     *
-     * @param ProductId $productId
-     * @param SupplierId $defaultSupplierId
      */
     public function updateProductDefaultSupplier(ProductId $productId, SupplierId $defaultSupplierId): void
     {
@@ -279,9 +261,7 @@ class ProductSupplierUpdater
     }
 
     /**
-     * @param ProductId $productId
      * @param array<int, ProductSupplier> $productSuppliers
-     * @param CombinationIdInterface $combinationId
      *
      * @return ProductSupplierAssociation[]
      */
@@ -329,8 +309,6 @@ class ProductSupplierUpdater
 
     /**
      * Update the default data for combination since it has two fields that must be synced with the supplier
-     *
-     * @param ProductSupplier $defaultCombinationSupplier
      */
     private function updateDefaultSupplierDataForCombination(ProductSupplier $defaultCombinationSupplier): void
     {
@@ -352,8 +330,6 @@ class ProductSupplierUpdater
     /**
      * Update the default data for product since it has two fields that must be synced with the supplier, and most importantly
      * it is the one saving the default supplier association
-     *
-     * @param ProductSupplier $defaultProductSupplier
      */
     private function updateDefaultSupplierDataForProduct(ProductSupplier $defaultProductSupplier): void
     {
@@ -371,9 +347,6 @@ class ProductSupplierUpdater
 
     /**
      * Find the ProductSupplier associated to the default combination of a product.
-     *
-     * @param ProductId $productId
-     * @param SupplierId $supplierId
      */
     private function getDefaultCombinationProductSupplier(ProductId $productId, SupplierId $supplierId): ?ProductSupplier
     {
@@ -395,9 +368,6 @@ class ProductSupplierUpdater
     /**
      * Return the default ProductSupplier instance of a product, the one not associated to any combination.
      *
-     * @param ProductId $productId
-     * @param SupplierId $supplierId
-     *
      * @throws ProductSupplierNotFoundException
      */
     private function getDefaultProductSupplier(ProductId $productId, SupplierId $supplierId): ProductSupplier
@@ -409,9 +379,6 @@ class ProductSupplierUpdater
         ));
     }
 
-    /**
-     * @param Product $product
-     */
     private function resetDefaultSupplier(Product $product): void
     {
         $product->supplier_reference = '';
@@ -426,9 +393,6 @@ class ProductSupplierUpdater
     }
 
     /**
-     * @param ProductId $productId
-     * @param CombinationIdInterface|null $combinationId
-     *
      * @return array<int, ProductSupplierId>
      */
     private function getProductSupplierIds(ProductId $productId, ?CombinationIdInterface $combinationId = null): array
@@ -439,8 +403,6 @@ class ProductSupplierUpdater
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @throws InvalidProductTypeException
      */
     private function throwInvalidTypeException(ProductId $productId, string $appropriateMethod): void

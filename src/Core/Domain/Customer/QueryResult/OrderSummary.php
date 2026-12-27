@@ -43,13 +43,6 @@ class OrderSummary
 
     /**
      * OrderForOrderCreation constructor.
-     *
-     * @param int $orderId
-     * @param string $orderPlacedDate
-     * @param string $paymentMethodName
-     * @param string $orderStatus
-     * @param int $orderProductsCount
-     * @param string $totalPaid
      */
     public function __construct(
         int $orderId, string $orderPlacedDate,

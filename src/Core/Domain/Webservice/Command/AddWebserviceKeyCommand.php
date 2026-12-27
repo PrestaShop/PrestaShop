@@ -42,7 +42,6 @@ class AddWebserviceKeyCommand
      * @param string $key
      * @param string $description
      * @param bool $status
-     * @param array $permissions
      * @param int[] $associatedShops
      */
     public function __construct(

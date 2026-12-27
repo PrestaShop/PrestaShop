@@ -74,8 +74,6 @@ class DiscountRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param DiscountId $discountId
-     *
      * @return ProductRuleGroup[]
      *
      * @throws InvalidArgumentException

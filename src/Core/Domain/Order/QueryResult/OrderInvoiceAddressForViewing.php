@@ -92,19 +92,6 @@ class OrderInvoiceAddressForViewing
     private $dni;
 
     /**
-     * @param int $addressId
-     * @param string $firstName
-     * @param string $lastName
-     * @param string $companyName
-     * @param string $address1
-     * @param string $address2
-     * @param string $stateName
-     * @param string $cityName
-     * @param string $countryName
-     * @param string $postCode
-     * @param string $phone
-     * @param string $phoneMobile
-     * @param string|null $vatNumber
      * @param string|null $dni If null the DNI is not required for the country, else string
      */
     public function __construct(

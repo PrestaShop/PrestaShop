@@ -24,9 +24,6 @@ class GetAssociatedSuppliersHandler implements GetAssociatedSuppliersHandlerInte
      */
     private $productSupplierRepository;
 
-    /**
-     * @param ProductSupplierRepository $productSupplierRepository
-     */
     public function __construct(
         ProductSupplierRepository $productSupplierRepository
     ) {

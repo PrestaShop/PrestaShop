@@ -156,7 +156,6 @@ trait PrestaShopTranslatorTrait
      * Tries to translate the provided message using the legacy system
      *
      * @param string $message
-     * @param array $parameters
      * @param string $domain
      * @param string|null $locale
      *

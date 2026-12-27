@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\CreditSlip\ValueObject\CreditSlipId;
 interface GetCreditSlipIdsByDateRangeHandlerInterface
 {
     /**
-     * @param GetCreditSlipIdsByDateRange $query
-     *
      * @return CreditSlipId[]
      */
     public function handle(GetCreditSlipIdsByDateRange $query);

@@ -27,10 +27,6 @@ final class OutOfStockTypeChoiceProvider implements FormChoiceProviderInterface
      */
     private $configuration;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param ShopConfigurationInterface $configuration
-     */
     public function __construct(
         TranslatorInterface $translator,
         ShopConfigurationInterface $configuration

@@ -31,11 +31,8 @@ final class ContactQueryBuilder extends AbstractDoctrineQueryBuilder
     private $contextShopsIds;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
      * @param int $languageId
-     * @param array $contextShopsIds
      */
     public function __construct(
         Connection $connection,
@@ -81,8 +78,6 @@ final class ContactQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Get generic query builder.
-     *
-     * @param array $filters
      *
      * @return QueryBuilder
      */

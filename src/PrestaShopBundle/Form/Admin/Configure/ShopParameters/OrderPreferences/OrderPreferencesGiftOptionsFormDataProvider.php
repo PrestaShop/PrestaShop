@@ -63,8 +63,6 @@ class OrderPreferencesGiftOptionsFormDataProvider implements FormDataProviderInt
     /**
      * Perform validation on form data before saving it.
      *
-     * @param array $data
-     *
      * @return array Returns array of errors
      */
     protected function validate(array $data)

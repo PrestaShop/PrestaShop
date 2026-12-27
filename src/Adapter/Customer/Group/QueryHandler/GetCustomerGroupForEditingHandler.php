@@ -25,8 +25,6 @@ class GetCustomerGroupForEditingHandler implements GetCustomerGroupForEditingHan
     }
 
     /**
-     * @param GetCustomerGroupForEditing $query
-     *
      * @return EditableCustomerGroup
      *
      * @throws GroupNotFoundException

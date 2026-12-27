@@ -21,8 +21,6 @@ class ProductAssemblerCore
 
     /**
      * ProductAssemblerCore constructor.
-     *
-     * @param Context $context
      */
     public function __construct(Context $context)
     {
@@ -32,8 +30,6 @@ class ProductAssemblerCore
 
     /**
      * Add missing product fields.
-     *
-     * @param array $rawProduct
      *
      * @throws PrestaShopDatabaseException
      */
@@ -55,8 +51,6 @@ class ProductAssemblerCore
 
     /**
      * Add missing product fields to multiple products.
-     *
-     * @param array $rawProducts
      *
      * @throws PrestaShopDatabaseException
      */
@@ -91,8 +85,6 @@ class ProductAssemblerCore
 
     /**
      * Return the SQL query to get all product fields.
-     *
-     * @param array $productIds
      */
     private function getSqlQueryProductFields(array $productIds): string
     {
@@ -151,8 +143,6 @@ class ProductAssemblerCore
      * Get basic product data for single product.
      * The only required property is id_product.
      * If some data were already provided in $rawProduct, it won't be overwritten.
-     *
-     * @param array $rawProduct
      *
      * @return mixed
      *

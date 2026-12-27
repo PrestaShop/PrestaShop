@@ -26,10 +26,6 @@ final class ManufacturerGridDataFactory implements GridDataFactoryInterface
      */
     private $manufacturerLogoThumbnailProvider;
 
-    /**
-     * @param GridDataFactoryInterface $manufacturerDataFactory
-     * @param ImageProviderInterface $manufacturerLogoThumbnailProvider
-     */
     public function __construct(
         GridDataFactoryInterface $manufacturerDataFactory,
         ImageProviderInterface $manufacturerLogoThumbnailProvider
@@ -57,8 +53,6 @@ final class ManufacturerGridDataFactory implements GridDataFactoryInterface
     }
 
     /**
-     * @param array $manufacturers
-     *
      * @return array
      */
     private function applyModification(array $manufacturers)

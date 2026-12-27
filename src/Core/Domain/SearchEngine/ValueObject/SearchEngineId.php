@@ -21,8 +21,6 @@ class SearchEngineId
     private $searchEngineId;
 
     /**
-     * @param int $searchEngineId
-     *
      * @throws SearchEngineException
      */
     public function __construct(int $searchEngineId)
@@ -37,8 +35,6 @@ class SearchEngineId
     }
 
     /**
-     * @param int $searchEngineId
-     *
      * @throws SearchEngineException
      */
     private function assertIntegerIsGreaterThanZero(int $searchEngineId): void

@@ -47,9 +47,7 @@ class MultistoreConfigurationDropdownRenderer
     /**
      * Gathers data for multistore dropdown in group shop context
      *
-     * @param CustomizedConfigurationChecker $shopCustomizationChecker
      * @param ShopGroup[] $shopGroups
-     * @param string $configurationKey
      */
     private function groupShopDropdown(CustomizedConfigurationChecker $shopCustomizationChecker, array $shopGroups, string $configurationKey): array
     {
@@ -84,9 +82,7 @@ class MultistoreConfigurationDropdownRenderer
     /**
      * Gathers data for multistore dropdown in all shop context
      *
-     * @param CustomizedConfigurationChecker $shopCustomizationChecker
      * @param ShopGroup[] $shopGroups
-     * @param string $configurationKey
      */
     private function allShopDropdown(CustomizedConfigurationChecker $shopCustomizationChecker, array $shopGroups, string $configurationKey): array
     {

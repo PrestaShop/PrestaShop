@@ -35,10 +35,7 @@ class CategoryForTree
     private $children;
 
     /**
-     * @param int $categoryId
-     * @param bool $active
      * @param string $name,
-     * @param string $displayName
      * @param CategoryForTree[] $children
      */
     public function __construct(

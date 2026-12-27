@@ -67,19 +67,6 @@ class ProductStockInformation
 
     private ?int $packQuantity;
 
-    /**
-     * @param int $packStockType
-     * @param int $outOfStockType
-     * @param int $quantity
-     * @param int $minimalQuantity
-     * @param int $lowStockThreshold
-     * @param bool $lowStockAlertEnabled
-     * @param array $localizedAvailableNowLabels
-     * @param array $localizedAvailableLaterLabels
-     * @param string $location
-     * @param DateTimeInterface|null $availableDate
-     * @param int|null $packQuantity
-     */
     public function __construct(
         int $packStockType,
         int $outOfStockType,

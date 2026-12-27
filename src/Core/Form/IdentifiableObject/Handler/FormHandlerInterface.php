@@ -16,8 +16,6 @@ interface FormHandlerInterface
     /**
      * Handles form by creating new object.
      *
-     * @param FormInterface $form
-     *
      * @return FormHandlerResultInterface
      */
     public function handle(FormInterface $form);
@@ -26,7 +24,6 @@ interface FormHandlerInterface
      * Handles form for given object.
      *
      * @param int|string $id
-     * @param FormInterface $form
      *
      * @return FormHandlerResultInterface
      */

@@ -101,13 +101,10 @@ class StockMovementTest extends TestCase
     }
 
     /**
-     * @param string $fromDate
-     * @param string $toDate
      * @param string[]|int[] $stockMovementIds
      * @param string[]|int[] $stockIds
      * @param string[]|int[] $orderIds
      * @param string[]|int[] $employeeIds
-     * @param int $deltaQuantity
      */
     #[DataProvider('getGroupHistoryValidValues')]
     public function testGroupHistoryIsSuccessfullyConstructed(

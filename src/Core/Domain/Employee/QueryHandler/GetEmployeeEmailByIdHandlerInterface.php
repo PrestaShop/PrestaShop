@@ -11,8 +11,5 @@ use PrestaShop\PrestaShop\Core\Domain\ValueObject\Email;
 
 interface GetEmployeeEmailByIdHandlerInterface
 {
-    /**
-     * @param GetEmployeeEmailById $query
-     */
     public function handle(GetEmployeeEmailById $query): Email;
 }

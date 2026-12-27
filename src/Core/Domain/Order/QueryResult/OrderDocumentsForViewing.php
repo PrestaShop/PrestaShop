@@ -24,8 +24,6 @@ class OrderDocumentsForViewing
     private $canGenerateDeliverySlip;
 
     /**
-     * @param bool $canGenerateInvoice
-     * @param bool $canGenerateDeliverySlip
      * @param OrderDocumentForViewing[] $documents
      */
     public function __construct(bool $canGenerateInvoice, bool $canGenerateDeliverySlip, array $documents)

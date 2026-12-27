@@ -31,11 +31,7 @@ final class OrderReturnQueryBuilder extends AbstractDoctrineQueryBuilder
     private $searchCriteriaApplicator;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param int $contextLanguageId
-     * @param array $contextShopIds
      */
     public function __construct(
         Connection $connection,
@@ -77,8 +73,6 @@ final class OrderReturnQueryBuilder extends AbstractDoctrineQueryBuilder
     }
 
     /**
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return QueryBuilder
      */
     private function getOrderReturnQueryBuilder(SearchCriteriaInterface $searchCriteria)
@@ -114,9 +108,6 @@ final class OrderReturnQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Apply filters to the order returns query builder.
-     *
-     * @param array $filters
-     * @param QueryBuilder $qb
      */
     private function applyFilters(array $filters, QueryBuilder $qb)
     {

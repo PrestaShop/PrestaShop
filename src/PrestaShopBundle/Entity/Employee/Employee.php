@@ -221,8 +221,6 @@ class Employee implements UserInterface, PasswordAuthenticatedUserInterface, Equ
 
     /**
      * If you change this method you should probably also update the serialize/unserialize methods.
-     *
-     * @param UserInterface $user
      */
     public function isEqualTo(UserInterface $user): bool
     {

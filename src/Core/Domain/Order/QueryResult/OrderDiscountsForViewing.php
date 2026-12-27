@@ -31,9 +31,6 @@ class OrderDiscountsForViewing
         return $this->discounts;
     }
 
-    /**
-     * @param OrderDiscountForViewing $discount
-     */
     private function addDiscount(OrderDiscountForViewing $discount): void
     {
         $this->discounts[] = $discount;

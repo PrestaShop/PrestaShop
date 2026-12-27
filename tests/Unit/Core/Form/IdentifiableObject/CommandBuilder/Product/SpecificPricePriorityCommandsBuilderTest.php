@@ -15,10 +15,6 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Sp
 
 class SpecificPricePriorityCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     public function testBuildCommand(array $formData, array $expectedCommands)
     {

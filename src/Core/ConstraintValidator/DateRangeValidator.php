@@ -41,8 +41,6 @@ class DateRangeValidator extends ConstraintValidator
     /**
      * Validate that date range is not inverted. (the 'from' value is not higher than 'to')
      *
-     * @param DateTime $from
-     * @param DateTime $to
      * @param string $message
      */
     private function validateRange(DateTime $from, DateTime $to, $message)

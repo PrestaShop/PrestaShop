@@ -16,16 +16,12 @@ interface ImportFormDataProviderInterface
     /**
      * Get form's data.
      *
-     * @param ImportConfigInterface $importConfig
-     *
      * @return array
      */
     public function getData(ImportConfigInterface $importConfig);
 
     /**
      * Save the form's data.
-     *
-     * @param array $data
      *
      * @return array of errors, if occurred
      */

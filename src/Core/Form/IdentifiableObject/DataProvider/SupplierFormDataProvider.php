@@ -38,7 +38,6 @@ final class SupplierFormDataProvider implements FormDataProviderInterface
     private $contextCountryId;
 
     /**
-     * @param CommandBusInterface $queryBus
      * @param bool $multistoreEnabled
      * @param int[] $defaultShopAssociation
      * @param int $contextCountryId

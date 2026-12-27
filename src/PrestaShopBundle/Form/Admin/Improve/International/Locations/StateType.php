@@ -41,10 +41,6 @@ class StateType extends AbstractType
 
     /**
      * StateType constructor.
-     *
-     * @param TranslatorInterface $translator
-     * @param ConfigurableFormChoiceProviderInterface $countriesChoiceProvider
-     * @param ConfigurableFormChoiceProviderInterface $zonesChoiceProvider
      */
     public function __construct(
         TranslatorInterface $translator,

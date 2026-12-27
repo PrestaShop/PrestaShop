@@ -19,9 +19,6 @@ final class CarriersCommandsBuilder implements ProductCommandsBuilderInterface
      */
     private $modifyAllNamePrefix;
 
-    /**
-     * @param string $modifyAllNamePrefix
-     */
     public function __construct(
         string $modifyAllNamePrefix
     ) {

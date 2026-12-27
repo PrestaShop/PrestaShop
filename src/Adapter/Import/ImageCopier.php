@@ -41,10 +41,7 @@ final class ImageCopier
     private $hookDispatcher;
 
     /**
-     * @param ConfigurationInterface $configuration
-     * @param Tools $tools
      * @param int $contextShopId
-     * @param HookDispatcherInterface $hookDispatcher
      */
     public function __construct(
         ConfigurationInterface $configuration,

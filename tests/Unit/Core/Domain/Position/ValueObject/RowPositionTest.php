@@ -15,11 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Position\ValueObject\RowPosition;
 
 class RowPositionTest extends TestCase
 {
-    /**
-     * @param int $rowId
-     * @param int $oldPosition
-     * @param int $newPosition
-     */
     #[DataProvider('getValidValues')]
     public function testItIsSuccessfullyConstructed(int $rowId, int $oldPosition, int $newPosition): void
     {
@@ -37,12 +32,6 @@ class RowPositionTest extends TestCase
         yield [45, 1, 0];
     }
 
-    /**
-     * @param int $rowId
-     * @param int $oldPosition
-     * @param int $newPosition
-     * @param int $expectedErrorCode
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(int $rowId, int $oldPosition, int $newPosition, int $expectedErrorCode): void
     {

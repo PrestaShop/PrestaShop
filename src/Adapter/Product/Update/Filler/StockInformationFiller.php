@@ -22,9 +22,6 @@ class StockInformationFiller implements ProductFillerInterface
     use LocalizedObjectModelTrait;
 
     /**
-     * @param Product $product
-     * @param UpdateProductCommand $command
-     *
      * @return string[]|array<string, int[]>
      */
     public function fillUpdatableProperties(

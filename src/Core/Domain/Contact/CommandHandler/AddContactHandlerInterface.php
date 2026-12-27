@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Contact\ValueObject\ContactId;
 interface AddContactHandlerInterface
 {
     /**
-     * @param AddContactCommand $command
-     *
      * @return ContactId
      */
     public function handle(AddContactCommand $command);

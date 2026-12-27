@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Image\Command\UpdateProductImageCo
  */
 interface UpdateProductImageHandlerInterface
 {
-    /**
-     * @param UpdateProductImageCommand $command
-     */
     public function handle(UpdateProductImageCommand $command): void;
 }

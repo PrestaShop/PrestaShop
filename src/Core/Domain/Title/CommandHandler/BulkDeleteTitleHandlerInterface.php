@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Title\Command\BulkDeleteTitleCommand;
  */
 interface BulkDeleteTitleHandlerInterface
 {
-    /**
-     * @param BulkDeleteTitleCommand $command
-     */
     public function handle(BulkDeleteTitleCommand $command): void;
 }

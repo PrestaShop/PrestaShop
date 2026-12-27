@@ -42,8 +42,6 @@ class OutOfStockType
     private $value;
 
     /**
-     * @param int $outOfStockType
-     *
      * @throws ProductStockConstraintException
      */
     public function __construct(int $outOfStockType)
@@ -57,8 +55,6 @@ class OutOfStockType
     }
 
     /**
-     * @param int $outOfStockType
-     *
      * @throws ProductStockConstraintException
      */
     private function setOutOfStockType(int $outOfStockType): void

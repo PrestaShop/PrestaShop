@@ -22,8 +22,6 @@ class RoundModeConverter
     ];
 
     /**
-     * @param int $legacyRoundMode
-     *
      * @throws CoreException
      */
     public static function getNumberRoundMode(int $legacyRoundMode): string

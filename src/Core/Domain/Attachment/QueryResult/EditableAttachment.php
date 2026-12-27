@@ -34,7 +34,6 @@ class EditableAttachment
     private $file;
 
     /**
-     * @param string $fileName
      * @param string[] $name
      * @param string[] $description
      */
@@ -74,9 +73,6 @@ class EditableAttachment
         return $this->file;
     }
 
-    /**
-     * @param SplFileInfo|null $file
-     */
     public function setFile(?SplFileInfo $file): EditableAttachment
     {
         $this->file = $file;

@@ -124,11 +124,6 @@ class Module implements ModuleInterface
         'date_upd' => null,
     ];
 
-    /**
-     * @param array $attributes
-     * @param array $disk
-     * @param array $database
-     */
     public function __construct(array $attributes = [], array $disk = [], array $database = [])
     {
         $this->attributes = new ParameterBag($this->attributes_default);

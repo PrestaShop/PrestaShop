@@ -45,8 +45,6 @@ class ProductSeoOptions
      * @param string[] $localizedMetaTitles
      * @param string[] $localizedMetaDescriptions
      * @param string[] $localizedLinkRewrites
-     * @param string $redirectType
-     * @param RedirectTargetInformation|null $redirectTarget
      */
     public function __construct(
         array $localizedMetaTitles,

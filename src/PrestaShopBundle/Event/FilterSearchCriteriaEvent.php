@@ -26,9 +26,6 @@ class FilterSearchCriteriaEvent extends Event
      */
     private $searchCriteria;
 
-    /**
-     * @param SearchCriteriaInterface $searchCriteria
-     */
     public function __construct(SearchCriteriaInterface $searchCriteria)
     {
         $this->searchCriteria = $searchCriteria;
@@ -42,9 +39,6 @@ class FilterSearchCriteriaEvent extends Event
         return $this->searchCriteria;
     }
 
-    /**
-     * @param SearchCriteriaInterface $searchCriteria
-     */
     public function setSearchCriteria(SearchCriteriaInterface $searchCriteria)
     {
         $this->searchCriteria = $searchCriteria;

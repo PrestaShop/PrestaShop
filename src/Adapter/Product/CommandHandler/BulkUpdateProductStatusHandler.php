@@ -52,7 +52,6 @@ class BulkUpdateProductStatusHandler extends AbstractBulkHandler implements Bulk
     }
 
     /**
-     * @param ProductId $productId
      * @param BulkUpdateProductStatusCommand $command
      *
      * @return void

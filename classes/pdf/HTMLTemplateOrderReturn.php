@@ -16,9 +16,6 @@ class HTMLTemplateOrderReturnCore extends HTMLTemplate
     public $order;
 
     /**
-     * @param OrderReturn $order_return
-     * @param Smarty $smarty
-     *
      * @throws PrestaShopException
      */
     public function __construct(OrderReturn $order_return, Smarty $smarty)

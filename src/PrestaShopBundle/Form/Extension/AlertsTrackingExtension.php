@@ -23,9 +23,6 @@ use Symfony\Component\HttpFoundation\Session\Session;
  */
 class AlertsTrackingExtension extends AbstractTypeExtension
 {
-    /**
-     * @param RequestStack $requestStack
-     */
     public function __construct(
         private readonly RequestStack $requestStack
     ) {

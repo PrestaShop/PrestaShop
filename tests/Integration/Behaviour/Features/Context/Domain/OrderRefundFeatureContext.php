@@ -39,12 +39,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I issue a partial refund on "(.*)" (with|without) restock (with|without) credit slip (with|without) voucher on following products:$/
-     *
-     * @param string $orderReference
-     * @param string $restockProducts
-     * @param string $generateCreditSlip
-     * @param string $generateVoucher
-     * @param TableNode $table
      */
     public function issuePartialRefundOrder(
         string $orderReference,
@@ -76,11 +70,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I issue a standard refund on "(.*)" (with|without) credit slip (with|without) voucher on following products:$/
-     *
-     * @param string $orderReference
-     * @param string $generateCreditSlip
-     * @param string $generateVoucher
-     * @param TableNode $table
      */
     public function issueStandardRefundOrder(
         string $orderReference,
@@ -109,12 +98,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I issue a return product on "(.*)" (with|without) restock (with|without) credit slip (with|without) voucher on following products:$/
-     *
-     * @param string $orderReference
-     * @param string $restockProducts
-     * @param string $generateCreditSlip
-     * @param string $generateVoucher
-     * @param TableNode $table
      */
     public function issueReturnProductOrder(
         string $orderReference,
@@ -146,9 +129,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given :orderReference has :creditSlipNumber credit slips
-     *
-     * @param string $orderReference
-     * @param int $creditSlipNumber
      */
     public function checkOrderRefundsNumber(string $orderReference, int $creditSlipNumber): void
     {
@@ -164,9 +144,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given :orderReference last credit slip is:
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function checkOrderRefunds(string $orderReference, TableNode $table): void
     {
@@ -301,14 +278,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param int $orderId
-     * @param array $refunds
-     * @param bool $restockRefundedProducts
-     * @param bool $generateCreditSlip
-     * @param bool $generateVoucher
-     * @param int $voucherRefundType
-     * @param string|null $voucherRefundAmount
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      */
@@ -357,12 +326,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param int $orderId
-     * @param array $refunds
-     * @param bool $generateCreditSlip
-     * @param bool $generateVoucher
-     * @param int $voucherRefundType
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      */
@@ -406,13 +369,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param int $orderId
-     * @param array $refunds
-     * @param bool $restockRefundedProducts
-     * @param bool $generateCreditSlip
-     * @param bool $generateVoucher
-     * @param int $voucherRefundType
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      */
@@ -459,9 +415,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I cancel the following products from order :orderReference:
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function cancelOrderProduct(string $orderReference, TableNode $table)
     {

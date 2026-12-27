@@ -26,9 +26,6 @@ class TitleImageUploader extends AbstractImageUploader implements ImageUploaderI
     /**
      * {@inheritdoc}
      *
-     * @param int|null $imageWidth
-     * @param int|null $imageHeight
-     *
      * @throws ImageUploadException
      * @throws TitleImageUploadingException
      * @throws UploadedImageConstraintException
@@ -60,8 +57,6 @@ class TitleImageUploader extends AbstractImageUploader implements ImageUploaderI
 
     /**
      * Deletes old image
-     *
-     * @param int $id
      */
     protected function deleteOldImage(int $id): void
     {

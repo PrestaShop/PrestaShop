@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\CustomerService\Query\GetCustomerServiceSi
 interface GetCustomerServiceSignatureHandlerInterface
 {
     /**
-     * @param GetCustomerServiceSignature $query
-     *
      * @return string
      */
     public function handle(GetCustomerServiceSignature $query);

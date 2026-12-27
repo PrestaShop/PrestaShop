@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\AttributeGroup\Command\DeleteAttributeText
  */
 interface DeleteAttributeTextureImageHandlerInterface
 {
-    /**
-     * @param DeleteAttributeTextureImageCommand $command
-     */
     public function handle(DeleteAttributeTextureImageCommand $command);
 }

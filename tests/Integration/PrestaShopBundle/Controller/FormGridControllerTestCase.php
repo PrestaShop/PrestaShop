@@ -35,8 +35,6 @@ abstract class FormGridControllerTestCase extends GridControllerTestCase
      * - getFormHandlerChecker: return the form handler service which has been encapsulated and allows to get the created ID
      * - getCreateSubmitButtonSelector: returns the selector of the button allowing to select the form
      *
-     * @param array $formData
-     *
      * @return int Created entity ID
      */
     protected function createEntityFromPage(array $formData): int
@@ -57,9 +55,6 @@ abstract class FormGridControllerTestCase extends GridControllerTestCase
      *
      * - generateEditUrl: returns the edit form url
      * - getEditSubmitButtonSelector: returns the selector of the button allowing to select the form
-     *
-     * @param array $routeParams
-     * @param array $formData
      */
     protected function editEntityFromPage(array $routeParams, array $formData): void
     {
@@ -74,9 +69,6 @@ abstract class FormGridControllerTestCase extends GridControllerTestCase
      *
      * - generateEditUrl: returns the edit form url
      * - getEditSubmitButtonSelector: returns the selector of the button allowing to select the form
-     *
-     * @param array $routeParams
-     * @param array $expectedFormData
      */
     protected function assertFormValuesFromPage(array $routeParams, array $expectedFormData): void
     {
@@ -85,11 +77,6 @@ abstract class FormGridControllerTestCase extends GridControllerTestCase
         $this->formChecker->checkForm($entityForm, $expectedFormData);
     }
 
-    /**
-     * @param string $formUrl
-     * @param array $formData
-     * @param string $formButtonSelector
-     */
     protected function fillAndSubmitEntityForm(string $formUrl, array $formData, string $formButtonSelector = 'submit'): void
     {
         $filledEntityForm = $this->formFiller->fillForm(
@@ -100,10 +87,6 @@ abstract class FormGridControllerTestCase extends GridControllerTestCase
         $this->client->submit($filledEntityForm);
     }
 
-    /**
-     * @param string $formUrl
-     * @param string $formButtonSelector
-     */
     protected function getFormFromPage(string $formUrl, string $formButtonSelector): Form
     {
         $crawler = $this->client->request('GET', $formUrl);
@@ -131,8 +114,6 @@ abstract class FormGridControllerTestCase extends GridControllerTestCase
 
     /**
      * Returns the url of the edit page.
-     *
-     * @param array $routeParams
      */
     abstract protected function generateEditUrl(array $routeParams): string;
 

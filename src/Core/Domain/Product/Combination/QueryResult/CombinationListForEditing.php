@@ -24,7 +24,6 @@ class CombinationListForEditing
     private $totalCombinationsCount;
 
     /**
-     * @param int $totalCombinationsCount
      * @param EditableCombinationForListing[] $combinations
      */
     public function __construct(int $totalCombinationsCount, array $combinations)

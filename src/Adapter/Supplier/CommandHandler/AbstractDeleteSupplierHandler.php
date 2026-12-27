@@ -40,11 +40,6 @@ abstract class AbstractDeleteSupplierHandler
      */
     private $productSupplierUpdater;
 
-    /**
-     * @param SupplierAddressProvider $supplierAddressProvider
-     * @param ProductSupplierUpdater $productSupplierUpdater
-     * @param string $dbPrefix
-     */
     public function __construct(
         SupplierAddressProvider $supplierAddressProvider,
         ProductSupplierUpdater $productSupplierUpdater,
@@ -58,8 +53,6 @@ abstract class AbstractDeleteSupplierHandler
     /**
      * Removes supplier and all related content with it such as image, supplier and product relation
      * and supplier address.
-     *
-     * @param SupplierId $supplierId
      *
      * @throws SupplierException
      */
@@ -101,8 +94,6 @@ abstract class AbstractDeleteSupplierHandler
     /**
      * Deletes product supplier relation.
      *
-     * @param SupplierId $supplierId
-     *
      * @return bool
      */
     private function deleteProductSupplierRelation(SupplierId $supplierId)
@@ -127,8 +118,6 @@ abstract class AbstractDeleteSupplierHandler
 
     /**
      * Deletes supplier address.
-     *
-     * @param SupplierId $supplierId
      *
      * @return bool
      */

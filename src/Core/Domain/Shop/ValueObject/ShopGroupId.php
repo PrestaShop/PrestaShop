@@ -18,8 +18,6 @@ class ShopGroupId
     private $shopGroupId;
 
     /**
-     * @param int $shopGroupId
-     *
      * @throws ShopException
      */
     public function __construct(int $shopGroupId)
@@ -35,8 +33,6 @@ class ShopGroupId
     }
 
     /**
-     * @param int $shopGroupId
-     *
      * @throws ShopException
      */
     private function assertIsGreaterThanZero(int $shopGroupId): void

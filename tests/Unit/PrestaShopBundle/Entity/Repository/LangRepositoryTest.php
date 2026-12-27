@@ -133,9 +133,6 @@ class LangRepositoryTest extends TestCase
      */
 
     /**
-     * @param array $expectedCriteria
-     * @param LanguageInterface $language
-     *
      * @return MockObject
      */
     private function buildPartialMock(array $expectedCriteria, LanguageInterface $language)

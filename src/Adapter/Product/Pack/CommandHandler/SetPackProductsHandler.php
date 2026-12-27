@@ -24,9 +24,6 @@ final class SetPackProductsHandler implements SetPackProductsHandlerInterface
      */
     private $productPackUpdater;
 
-    /**
-     * @param ProductPackUpdater $productPackUpdater
-     */
     public function __construct(
         ProductPackUpdater $productPackUpdater
     ) {

@@ -17,10 +17,6 @@ class CountryRequiredFields
     /** @var bool */
     private $dniRequired;
 
-    /**
-     * @param bool $stateRequired
-     * @param bool $dniRequired
-     */
     public function __construct(bool $stateRequired, bool $dniRequired)
     {
         $this->stateRequired = $stateRequired;

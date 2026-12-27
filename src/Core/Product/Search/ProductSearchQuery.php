@@ -193,8 +193,6 @@ class ProductSearchQuery
     }
 
     /**
-     * @param SortOrder $sortOrder
-     *
      * @return $this
      */
     public function setSortOrder(SortOrder $sortOrder)

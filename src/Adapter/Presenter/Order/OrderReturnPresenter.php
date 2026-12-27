@@ -28,7 +28,6 @@ class OrderReturnPresenter implements PresenterInterface
      * OrderReturnPresenter constructor.
      *
      * @param string $prefix
-     * @param Link $link
      */
     public function __construct($prefix, Link $link)
     {

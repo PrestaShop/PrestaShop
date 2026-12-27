@@ -50,10 +50,6 @@ class Handler implements FormHandlerInterface
     /**
      * FormHandler constructor.
      *
-     * @param FormFactoryInterface $formFactory
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param FormDataProviderInterface $formDataProvider
-     * @param string $form
      * @param string $hookName
      * @param string $formName
      */

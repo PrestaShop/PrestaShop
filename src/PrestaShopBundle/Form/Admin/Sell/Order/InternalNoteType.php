@@ -26,8 +26,6 @@ class InternalNoteType extends AbstractType
 
     /**
      * InternalNoteType constructor.
-     *
-     * @param TranslatorInterface $translator
      */
     public function __construct(TranslatorInterface $translator)
     {

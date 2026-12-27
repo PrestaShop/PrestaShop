@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Zone\ValueObject\ZoneId;
  */
 interface AddZoneHandlerInterface
 {
-    /**
-     * @param AddZoneCommand $command
-     */
     public function handle(AddZoneCommand $command): ZoneId;
 }

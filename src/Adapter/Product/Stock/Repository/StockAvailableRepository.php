@@ -65,8 +65,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param StockAvailable $stockAvailable
-     *
      * @throws CoreException
      */
     public function update(StockAvailable $stockAvailable, ShopId $shopId): void
@@ -83,8 +81,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
      * When group shares its stock, StockAvailable id_shop value is 0, but sometimes we still need a fallback shop
      * ID (because some code only accepts this as input even if they later update the group), so we return the first
      * shop ID from the StockAvailable group.
-     *
-     * @param StockAvailable $stockAvailable
      */
     public function getFallbackShopId(StockAvailable $stockAvailable): ShopId
     {
@@ -100,8 +96,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param StockId $stockId
-     *
      * @throws CoreException
      * @throws StockAvailableNotFoundException
      */
@@ -118,9 +112,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopId $shopId
-     *
      * @throws StockAvailableNotFoundException
      */
     public function getStockIdByProduct(ProductId $productId, ShopId $shopId): StockId
@@ -138,9 +129,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopId $shopId
-     *
      * @throws CoreException
      * @throws StockAvailableNotFoundException
      */
@@ -152,8 +140,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @throws CoreException
      */
     public function delete(ProductId $productId, ShopId $shopId): void
@@ -162,9 +148,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CombinationId $combinationId
-     * @param ShopId $shopId
-     *
      * @throws CoreException
      * @throws StockAvailableNotFoundException
      */
@@ -220,8 +203,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CombinationId $combinationId
-     *
      * @throws CoreException
      * @throws StockAvailableNotFoundException
      */
@@ -233,9 +214,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param CombinationId|null $combinationId
-     *
      * @throws CoreException
      * @throws StockAvailableNotFoundException
      */
@@ -270,9 +248,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param CombinationIdInterface $combinationId
-     *
      * @return StockId[]
      */
     public function getAllShopsStockIds(ProductId $productId, CombinationIdInterface $combinationId): array
@@ -294,10 +269,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     /**
      * Updates the physical_quantity and reserved_quantity columns for the specified Stock. Most of this function logic comes from
      * StockManager::updatePhysicalProductQuantity
-     *
-     * @param StockId $stockId
-     * @param OrderStateId $errorStateId
-     * @param OrderStateId $canceledStateId
      */
     public function updatePhysicalProductQuantity(StockId $stockId, OrderStateId $errorStateId, OrderStateId $canceledStateId): void
     {

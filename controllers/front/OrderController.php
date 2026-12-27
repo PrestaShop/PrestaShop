@@ -153,8 +153,6 @@ class OrderControllerCore extends FrontController
 
     /**
      * Persists cart-related data in checkout session.
-     *
-     * @param CheckoutProcess $process
      */
     protected function saveDataToPersist(CheckoutProcess $process)
     {
@@ -171,8 +169,6 @@ class OrderControllerCore extends FrontController
 
     /**
      * Restores from checkout session some previously persisted cart-related data.
-     *
-     * @param CheckoutProcess $process
      */
     protected function restorePersistedData(CheckoutProcess $process)
     {
@@ -382,7 +378,6 @@ class OrderControllerCore extends FrontController
     }
 
     /**
-     * @param CheckoutSession $session
      * @param TranslatorComponent $translator
      *
      * @return CheckoutProcess

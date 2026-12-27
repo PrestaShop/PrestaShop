@@ -20,9 +20,6 @@ final class ImportMatchConfigurationChoiceProvider implements FormChoiceProvider
      */
     private $matchConfigurations;
 
-    /**
-     * @param array $matchConfigurations
-     */
     public function __construct(array $matchConfigurations)
     {
         $this->matchConfigurations = $matchConfigurations;

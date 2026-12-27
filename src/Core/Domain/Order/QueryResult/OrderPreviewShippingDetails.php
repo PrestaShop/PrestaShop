@@ -100,22 +100,6 @@ class OrderPreviewShippingDetails
 
     /**
      * InvoiceDetails constructor.
-     *
-     * @param string $firstName
-     * @param string $lastName
-     * @param string|null $company
-     * @param string|null $vatNumber
-     * @param string $address1
-     * @param string $address2
-     * @param string $city
-     * @param string $postalCode
-     * @param string|null $stateName
-     * @param string $country
-     * @param string $phone
-     * @param string|null $carrierName
-     * @param string|null $trackingNumber
-     * @param string|null $dni
-     * @param string|null $trackingUrl
      */
     public function __construct(
         string $firstName,

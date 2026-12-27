@@ -100,23 +100,9 @@ class EditableSupplier
     private $dni;
 
     /**
-     * @param SupplierId $supplierId
-     * @param string $name
      * @param string[] $localizedDescriptions
-     * @param string $address
-     * @param string $city
-     * @param string $address2
-     * @param int $countryId
-     * @param string $postCode
-     * @param int $stateId
-     * @param string $phone
-     * @param string $mobilePhone
      * @param string[] $localizedMetaTitles
      * @param string[] $localizedMetaDescriptions
-     * @param bool $enabled
-     * @param array $associatedShops
-     * @param string $dni
-     * @param array|null $logoImage
      */
     public function __construct(
         SupplierId $supplierId,

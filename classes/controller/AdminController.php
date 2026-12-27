@@ -4314,8 +4314,6 @@ class AdminControllerCore extends Controller
     /**
      * Prepare price specifications to display cldr prices in javascript context.
      *
-     * @param Context $context
-     *
      * @return array
      */
     private function preparePriceSpecifications(Context $context)
@@ -4333,8 +4331,6 @@ class AdminControllerCore extends Controller
 
     /**
      * Prepare number specifications to display cldr numbers in javascript context.
-     *
-     * @param Context $context
      *
      * @return array
      */
@@ -4423,9 +4419,6 @@ class AdminControllerCore extends Controller
         $this->page_header_toolbar_btn = $toolbarButtons;
     }
 
-    /**
-     * @param ActionsBarButtonInterface $actionBarButton
-     */
     private function transformActionBarButtonToToolbarButton(ActionsBarButtonInterface $actionBarButton): array
     {
         $buttonProperties = $actionBarButton->getProperties();

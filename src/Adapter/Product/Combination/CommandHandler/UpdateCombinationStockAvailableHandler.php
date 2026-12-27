@@ -26,9 +26,6 @@ class UpdateCombinationStockAvailableHandler implements UpdateCombinationStockAv
      */
     private $combinationStockUpdater;
 
-    /**
-     * @param CombinationStockUpdater $combinationStockUpdater
-     */
     public function __construct(
         CombinationStockUpdater $combinationStockUpdater
     ) {

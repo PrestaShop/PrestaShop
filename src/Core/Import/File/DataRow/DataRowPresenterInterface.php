@@ -17,8 +17,6 @@ interface DataRowPresenterInterface
     /**
      * Present a data row.
      *
-     * @param DataRowInterface $dataRow
-     *
      * @return array
      */
     public function present(DataRowInterface $dataRow);

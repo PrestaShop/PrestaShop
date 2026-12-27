@@ -51,12 +51,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
      */
     private $configuration;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param SpecificPriceValidator $specificPriceValidator
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -70,9 +64,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param SpecificPrice $specificPrice
-     * @param int $errorCode
-     *
      * @throws SpecificPriceConstraintException
      * @throws CoreException
      */
@@ -86,8 +77,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param SpecificPriceId $specificPriceId
-     *
      * @throws SpecificPriceNotFoundException
      */
     public function get(SpecificPriceId $specificPriceId): SpecificPrice
@@ -102,9 +91,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
         return $specificPrice;
     }
 
-    /**
-     * @param SpecificPriceId $specificPriceId
-     */
     public function delete(SpecificPriceId $specificPriceId): void
     {
         $objectModel = $this->getObjectModel(
@@ -117,7 +103,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param SpecificPrice $specificPrice
      * @param string[] $updatableProperties
      */
     public function partialUpdate(SpecificPrice $specificPrice, array $updatableProperties): void
@@ -132,10 +117,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param LanguageId $langId
-     * @param int|null $limit
-     * @param int|null $offset
      * @param array<string, mixed> $filters
      *
      * @return array<int, array<string, string|null>>
@@ -166,8 +147,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @return SpecificPriceId[]
      */
     public function getProductSpecificPricesIds(ProductId $productId): array
@@ -184,8 +163,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param LanguageId $langId
      * @param array<string, mixed> $filters
      */
     public function countProductSpecificPrices(ProductId $productId, LanguageId $langId, array $filters = []): int
@@ -199,17 +176,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
 
     /**
      * Finds id of specific price by properties which defines its uniqueness
-     *
-     * @param int $productId
-     * @param int $combinationId
-     * @param int $shopId
-     * @param int $groupId
-     * @param int $countryId
-     * @param int $currencyId
-     * @param int $customerId
-     * @param int $fromQuantity
-     * @param string $durationFrom
-     * @param string $durationTo
      *
      * @throws CoreException
      * @throws SpecificPriceConstraintException
@@ -254,9 +220,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
         return new SpecificPriceId($id);
     }
 
-    /**
-     * @param ProductId $productId
-     */
     public function findPrioritiesForProduct(ProductId $productId): ?PriorityList
     {
         $qb = $this->connection->createQueryBuilder()
@@ -294,8 +257,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param LanguageId $langId
      * @param array<string, mixed> $filters
      */
     private function getSpecificPricesQueryBuilder(ProductId $productId, LanguageId $langId, array $filters): QueryBuilder
@@ -353,8 +314,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param SpecificPrice $specificPrice
-     *
      * @throws SpecificPriceConstraintException
      */
     private function assertSpecificPriceIsUniquePerProduct(SpecificPrice $specificPrice): void

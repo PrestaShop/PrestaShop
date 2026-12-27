@@ -10,8 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\Command\SendEmployeePasswordReset
 
 interface SendEmployeePasswordResetEmailHandlerInterface
 {
-    /**
-     * @param SendEmployeePasswordResetEmailCommand $command
-     */
     public function handle(SendEmployeePasswordResetEmailCommand $command): void;
 }

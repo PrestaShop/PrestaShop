@@ -53,12 +53,6 @@ class TaxRulesGroupQueryBuilderTest extends TestCase
         return $mock;
     }
 
-    /**
-     * @param Filters $filters
-     * @param array $qbQueryParts
-     * @param array $qbQueryPartsCount
-     * @param array $qbParameters
-     */
     #[DataProvider('dataProviderQueryBuilder')]
     public function testQueryBuild(Filters $filters, array $qbQueryParts, array $qbQueryPartsCount, array $qbParameters): void
     {
@@ -82,12 +76,6 @@ class TaxRulesGroupQueryBuilderTest extends TestCase
         );
     }
 
-    /**
-     * @param Filters $filters
-     * @param array $qbQueryParts
-     * @param array $qbQueryPartsCount
-     * @param array $qbParameters
-     */
     #[DataProvider('dataProviderQueryBuilder')]
     public function testCountQueryBuild(Filters $filters, array $qbQueryParts, array $qbQueryPartsCount, array $qbParameters): void
     {

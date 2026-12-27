@@ -18,9 +18,6 @@ use ProductDownload as VirtualProductFile;
  */
 class VirtualProductFileValidator extends AbstractObjectModelValidator
 {
-    /**
-     * @param VirtualProductFile $virtualProductFile
-     */
     public function validate(VirtualProductFile $virtualProductFile): void
     {
         $this->validateVirtualProductFileProperty($virtualProductFile, 'id_product');
@@ -35,10 +32,6 @@ class VirtualProductFileValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param VirtualProductFile $virtualProductFile
-     * @param string $propertyName
-     * @param int $errorCode
-     *
      * @throws VirtualProductFileConstraintException
      */
     private function validateVirtualProductFileProperty(VirtualProductFile $virtualProductFile, string $propertyName, int $errorCode = 0): void

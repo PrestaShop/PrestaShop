@@ -14,13 +14,6 @@ use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 
 class FormChoiceFormatterTest extends TestCase
 {
-    /**
-     * @param array $rawOptions
-     * @param string $idKey
-     * @param string $nameKey
-     * @param bool $sortByName
-     * @param array $expectedFormattedChoices
-     */
     #[DataProvider('getFormOptionsToFormat')]
     public function testFormatFormChoices(array $rawOptions, string $idKey, string $nameKey, bool $sortByName, array $expectedFormattedChoices): void
     {

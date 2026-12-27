@@ -40,9 +40,6 @@ class PermissionFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then profile :profileReference should have the following permissions for tabs:
-     *
-     * @param string $profileReference
-     * @param TableNode $table
      */
     public function assertTabsPermissionForProfile(string $profileReference, TableNode $table): void
     {
@@ -76,10 +73,6 @@ class PermissionFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I (disable|enable) (view|add|edit|delete|all) permission for tab (.*) for profile (.*)/
-     *
-     * @param string $action
-     * @param string $permission
-     * @param string $profileReference
      */
     public function updateTabPermission(string $action, string $permission, string $tabName, string $profileReference): void
     {
@@ -93,9 +86,6 @@ class PermissionFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then profile :profileReference should have the following permissions for modules:
-     *
-     * @param string $profileReference
-     * @param TableNode $table
      */
     public function assertModulesPermissionForProfile(string $profileReference, TableNode $table): void
     {
@@ -126,10 +116,6 @@ class PermissionFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I (disable|enable) (view|configure|uninstall) permission for module (.*) for profile (.*)/
-     *
-     * @param string $action
-     * @param string $permission
-     * @param string $profileReference
      */
     public function updateModulePermission(string $action, string $permission, string $moduleName, string $profileReference): void
     {
@@ -142,8 +128,6 @@ class PermissionFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param array $tab
-     *
      * @return array<string, bool>
      */
     private function getPermissionsFromModuleArray(array $tab): array
@@ -156,8 +140,6 @@ class PermissionFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param array $tab
-     *
      * @return array<string, bool>
      */
     private function getPermissionsFromTabArray(array $tab): array
@@ -175,8 +157,6 @@ class PermissionFeatureContext extends AbstractDomainFeatureContext
      *
      *    "view,add" => [view => true, add => true, edit => false, delete => false]
      *    "edit,delete" => [view => false, add => false, edit => true, delete => true]
-     *
-     * @param string $serializedTabPermissions
      *
      * @return array<string, bool>
      */
@@ -197,8 +177,6 @@ class PermissionFeatureContext extends AbstractDomainFeatureContext
      *
      *    "view,configure" => [view => true, configure => true, uninstall => false]
      *    "view,uninstall" => [view => true, configure => false, uninstall => true]
-     *
-     * @param string $serializedTabPermissions
      *
      * @return array<string, bool>
      */

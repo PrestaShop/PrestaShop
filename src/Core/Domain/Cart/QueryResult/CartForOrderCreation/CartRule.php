@@ -31,12 +31,6 @@ class CartRule
      */
     private $value;
 
-    /**
-     * @param int $cartRuleId
-     * @param string $name
-     * @param string $description
-     * @param string $value
-     */
     public function __construct(
         int $cartRuleId,
         string $name,

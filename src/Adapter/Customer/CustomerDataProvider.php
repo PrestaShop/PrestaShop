@@ -71,8 +71,6 @@ class CustomerDataProvider
 
     /**
      * Provides customer messages
-     *
-     * @param int $customerId
      */
     public function getCustomerMessages(int $customerId, ?int $orderId = null, ?int $limit = null)
     {

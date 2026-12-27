@@ -20,9 +20,6 @@ class ColorBrightnessCalculatorExtension extends AbstractExtension
      */
     private $brightnessCalculator;
 
-    /**
-     * @param ColorBrightnessCalculator $brightnessCalculator
-     */
     public function __construct(ColorBrightnessCalculator $brightnessCalculator)
     {
         $this->brightnessCalculator = $brightnessCalculator;

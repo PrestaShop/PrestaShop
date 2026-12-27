@@ -28,11 +28,6 @@ class GroupInformation
      */
     private $isDefault;
 
-    /**
-     * @param int $groupId
-     * @param string $name
-     * @param bool $isDefault
-     */
     public function __construct(
         int $groupId,
         string $name,

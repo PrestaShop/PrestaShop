@@ -27,10 +27,6 @@ class CmsPageFormDataProvider implements FormDataProviderInterface
      */
     private $contextShopIds;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     * @param array $contextShopIds
-     */
     public function __construct(CommandBusInterface $queryBus, array $contextShopIds)
     {
         $this->queryBus = $queryBus;

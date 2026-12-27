@@ -29,10 +29,6 @@ class UpdateCartAddressesCommand
     private $newInvoiceAddressId;
 
     /**
-     * @param int $cartId
-     * @param int $newDeliveryAddressId
-     * @param int $newInvoiceAddressId
-     *
      * @throws AddressConstraintException
      * @throws CartConstraintException
      */
@@ -59,8 +55,6 @@ class UpdateCartAddressesCommand
     }
 
     /**
-     * @param int $newDeliveryAddressId
-     *
      * @throws AddressConstraintException
      */
     private function setNewDeliveryAddressId(int $newDeliveryAddressId): void
@@ -69,8 +63,6 @@ class UpdateCartAddressesCommand
     }
 
     /**
-     * @param int $newInvoiceAddressId
-     *
      * @throws AddressConstraintException
      */
     private function setNewInvoiceAddressId(int $newInvoiceAddressId): void

@@ -383,8 +383,6 @@ class HookCore extends ObjectModel
 
     /**
      * Returns a list containing the canonical name for the provided hook name followed by all its aliases.
-     *
-     * @param string $hookName
      */
     public static function getAllKnownNames(string $hookName): array
     {
@@ -422,10 +420,6 @@ class HookCore extends ObjectModel
 
     /**
      * Call a hook (or one of its alternative names) on a module.
-     *
-     * @param Module $module
-     * @param string $hookName
-     * @param array $hookArgs
      *
      * @return mixed
      */
@@ -1329,7 +1323,6 @@ class HookCore extends ObjectModel
      *     ]
      * ```
      *
-     * @param Context $context
      * @param string|null $hookName Hook name (to be used when the hook registration is dynamic and context sensitive)
      *
      * @return array[][]

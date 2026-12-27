@@ -24,7 +24,6 @@ class ProductImageSetting
     private $shopIds;
 
     /**
-     * @param int $productImageId
      * @param int[] $shopIds
      */
     public function __construct(int $productImageId, array $shopIds)

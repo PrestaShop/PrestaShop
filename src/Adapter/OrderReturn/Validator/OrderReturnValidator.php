@@ -17,8 +17,6 @@ use PrestaShop\PrestaShop\Core\Exception\CoreException;
 class OrderReturnValidator extends AbstractObjectModelValidator
 {
     /**
-     * @param OrderReturn $orderReturn
-     *
      * @throws OrderReturnConstraintException
      */
     public function validate(OrderReturn $orderReturn): void
@@ -32,10 +30,6 @@ class OrderReturnValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param OrderReturn $orderReturn
-     * @param string $propertyName
-     * @param int $errorCode
-     *
      * @throws CoreException
      */
     private function validateOrderReturnProperty(OrderReturn $orderReturn, string $propertyName, int $errorCode = 0): void

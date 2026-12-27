@@ -13,9 +13,6 @@ class UploadSizeConfiguration implements UploadSizeConfigurationInterface
      */
     private $iniConfiguration;
 
-    /**
-     * @param IniConfiguration $iniConfiguration
-     */
     public function __construct(IniConfiguration $iniConfiguration)
     {
         $this->iniConfiguration = $iniConfiguration;

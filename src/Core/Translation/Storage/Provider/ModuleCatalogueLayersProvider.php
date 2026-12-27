@@ -103,15 +103,8 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
     private $extraPropertyTranslationExtractor;
 
     /**
-     * @param DatabaseTranslationLoader $databaseTranslationLoader
-     * @param LegacyModuleExtractorInterface $legacyModuleExtractor
-     * @param LoaderInterface $legacyFileLoader
-     * @param string $modulesDirectory
-     * @param string $translationsDirectory
-     * @param string $moduleName
      * @param array<int, string> $filenameFilters
      * @param array<int, string> $translationDomains
-     * @param ExtraPropertyTranslationExtractor $extraPropertyTranslationExtractor
      */
     public function __construct(
         DatabaseTranslationLoader $databaseTranslationLoader,
@@ -164,8 +157,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
     }
 
     /**
-     * @param string $locale
-     *
      * @return MessageCatalogue
      */
     public function getFileTranslatedCatalogue(string $locale): MessageCatalogue
@@ -255,8 +246,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
 
     /**
      * Builds the catalogue including the translated wordings ONLY
-     *
-     * @param string $locale
      */
     private function buildTranslationCatalogueFromLegacyFiles(string $locale): MessageCatalogue
     {
@@ -310,8 +299,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
 
     /**
      * Returns the cached default catalogue
-     *
-     * @param string $locale
      */
     private function getDefaultCatalogueExtractedFromTemplates(string $locale): MessageCatalogue
     {
@@ -326,8 +313,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
 
     /**
      * Builds the default catalogue
-     *
-     * @param string $locale
      */
     private function buildFreshDefaultCatalogueFromTemplates(string $locale): MessageCatalogue
     {
@@ -359,8 +344,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
      *
      * When extracted from templates, the domain names are in format Modules.MODULENAME.DOMAIN.DOMAIN
      * The required catalogue domains format is something like ModulesModulenameDomain... : Camelcased with max 3 levels
-     *
-     * @param MessageCatalogue $catalogue
      */
     private function convertDomainsAndFilterCatalogue(MessageCatalogue $catalogue): MessageCatalogue
     {

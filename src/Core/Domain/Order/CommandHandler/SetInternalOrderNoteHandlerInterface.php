@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\SetInternalOrderNoteCommand;
  */
 interface SetInternalOrderNoteHandlerInterface
 {
-    /**
-     * @param SetInternalOrderNoteCommand $command
-     */
     public function handle(SetInternalOrderNoteCommand $command);
 }

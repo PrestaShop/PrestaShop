@@ -80,22 +80,6 @@ class OrderCustomerForViewing
      */
     private $groups;
 
-    /**
-     * @param int $id
-     * @param string $firstName
-     * @param string $lastName
-     * @param string $gender
-     * @param string $email
-     * @param DateTimeImmutable $accountRegistrationDate
-     * @param string $totalSpentSinceRegistration
-     * @param int $validOrdersPlaced
-     * @param string|null $privateNote
-     * @param bool $isGuest
-     * @param int $languageId
-     * @param string $ape
-     * @param string $siret
-     * @param array $groups
-     */
     public function __construct(
         int $id,
         string $firstName,

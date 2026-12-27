@@ -50,9 +50,6 @@ class SpecificPriceCombinationListener implements EventSubscriberInterface
         ];
     }
 
-    /**
-     * @param FormEvent $event
-     */
     public function updateCombinationChoices(FormEvent $event): void
     {
         $form = $event->getForm();

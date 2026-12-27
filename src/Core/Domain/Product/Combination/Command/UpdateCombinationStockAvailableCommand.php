@@ -39,9 +39,6 @@ class UpdateCombinationStockAvailableCommand
      */
     private $shopConstraint;
 
-    /**
-     * @param int $combinationId
-     */
     public function __construct(
         int $combinationId,
         ShopConstraint $shopConstraint
@@ -61,8 +58,6 @@ class UpdateCombinationStockAvailableCommand
     }
 
     /**
-     * @param int $deltaQuantity
-     *
      * @return $this
      */
     public function setDeltaQuantity(int $deltaQuantity): self
@@ -84,8 +79,6 @@ class UpdateCombinationStockAvailableCommand
     }
 
     /**
-     * @param int $fixedQuantity
-     *
      * @return $this
      */
     public function setFixedQuantity(int $fixedQuantity): self
@@ -107,8 +100,6 @@ class UpdateCombinationStockAvailableCommand
     }
 
     /**
-     * @param string $location
-     *
      * @return $this
      */
     public function setLocation(string $location): self

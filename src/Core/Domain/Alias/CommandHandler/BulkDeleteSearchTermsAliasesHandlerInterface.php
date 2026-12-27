@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Alias\Command\BulkDeleteSearchTermsAliases
  */
 interface BulkDeleteSearchTermsAliasesHandlerInterface
 {
-    /**
-     * @param BulkDeleteSearchTermsAliasesCommand $command
-     */
     public function handle(BulkDeleteSearchTermsAliasesCommand $command): void;
 }

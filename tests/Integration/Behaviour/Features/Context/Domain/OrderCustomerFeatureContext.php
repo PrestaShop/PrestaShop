@@ -17,9 +17,6 @@ class OrderCustomerFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @Then /^the customer of the order "(.+)" has the APE Code "(.*)"$/
-     *
-     * @param string $orderReference
-     * @param string $ape
      */
     public function orderCustomerHasAPECode(string $orderReference, string $ape): void
     {
@@ -39,9 +36,6 @@ class OrderCustomerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the customer of the order "(.+)" has the SIRET Code "(.*)"$/
-     *
-     * @param string $orderReference
-     * @param string $siret
      */
     public function orderCustomerHasSIRETCode(string $orderReference, string $siret): void
     {
@@ -61,8 +55,6 @@ class OrderCustomerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the customer of the order "(.+)" has been deleted$/
-     *
-     * @param string $orderReference
      */
     public function orderCustomerIsDeleted(string $orderReference): void
     {
@@ -81,8 +73,6 @@ class OrderCustomerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the customer lastname of the order "(.*)" is "(.+)"$/
-     *
-     * @param string $orderReference
      */
     public function orderCustomerCheckLastName(string $orderReference, string $value): void
     {
@@ -100,8 +90,6 @@ class OrderCustomerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the customer firstname of the order "(.*)" is "(.+)"$/
-     *
-     * @param string $orderReference
      */
     public function orderCustomerCheckFirstName(string $orderReference, string $value): void
     {
@@ -119,8 +107,6 @@ class OrderCustomerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the customer id of the order "(.*)" is "(.+)"$/
-     *
-     * @param string $orderReference
      */
     public function orderCustomerPropertyCheck(string $orderReference, string $value): void
     {

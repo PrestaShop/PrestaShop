@@ -43,10 +43,6 @@ class AddTitleCommand
 
     /**
      * @param array<string> $localizedNames
-     * @param int $gender
-     * @param UploadedFile|null $imgFile
-     * @param int|null $imgWidth
-     * @param int|null $imgHeight
      */
     public function __construct(
         array $localizedNames,

@@ -56,13 +56,6 @@ final class GetEditableCombinationsListHandler implements GetEditableCombination
      */
     private $combinationNameBuilder;
 
-    /**
-     * @param DoctrineQueryBuilderInterface $combinationQueryBuilder
-     * @param AttributeRepository $attributeRepository
-     * @param ProductImageRepository $productImageRepository
-     * @param ProductImagePathFactory $productImagePathFactory
-     * @param CombinationNameBuilderInterface $combinationNameBuilder
-     */
     public function __construct(
         DoctrineQueryBuilderInterface $combinationQueryBuilder,
         AttributeRepository $attributeRepository,
@@ -130,11 +123,7 @@ final class GetEditableCombinationsListHandler implements GetEditableCombination
     }
 
     /**
-     * @param array $combinations
      * @param array<int, CombinationAttributeInformation[]> $attributesInformationByCombinationId
-     * @param int $totalCombinationsCount
-     * @param array $imageIdsByCombinationIds
-     * @param array $defaultImageIds
      */
     private function formatEditableCombinationsForListing(
         array $combinations,

@@ -23,9 +23,6 @@ class BulkDeleteCombinationHandler implements BulkDeleteCombinationHandlerInterf
      */
     private $combinationDeleter;
 
-    /**
-     * @param CombinationDeleter $combinationDeleter
-     */
     public function __construct(
         CombinationDeleter $combinationDeleter
     ) {

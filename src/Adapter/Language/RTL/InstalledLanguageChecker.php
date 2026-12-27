@@ -19,9 +19,6 @@ final class InstalledLanguageChecker implements InstalledLanguageCheckerInterfac
      */
     private $languageDataProvider;
 
-    /**
-     * @param LanguageDataProvider $languageDataProvider
-     */
     public function __construct(LanguageDataProvider $languageDataProvider)
     {
         $this->languageDataProvider = $languageDataProvider;

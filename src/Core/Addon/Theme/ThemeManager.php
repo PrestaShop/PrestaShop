@@ -254,9 +254,6 @@ class ThemeManager implements AddonManagerInterface
         return $this->themeValidator->getErrors($themeName);
     }
 
-    /**
-     * @param array $hooks
-     */
     private function doCreateCustomHooks(array $hooks): self
     {
         foreach ($hooks as $hook) {
@@ -270,9 +267,6 @@ class ThemeManager implements AddonManagerInterface
         return $this;
     }
 
-    /**
-     * @param array $configuration
-     */
     private function doApplyConfiguration(array $configuration): self
     {
         foreach ($configuration as $key => $value) {
@@ -283,8 +277,6 @@ class ThemeManager implements AddonManagerInterface
     }
 
     /**
-     * @param array $modules
-     *
      * @throws Exception
      */
     private function doDisableModules(array $modules): self
@@ -308,8 +300,6 @@ class ThemeManager implements AddonManagerInterface
     }
 
     /**
-     * @param array $modules
-     *
      * @throws FailedToEnableThemeModuleException
      */
     private function doEnableModules(array $modules): self
@@ -362,9 +352,6 @@ class ThemeManager implements AddonManagerInterface
         return $this;
     }
 
-    /**
-     * @param array $hooks
-     */
     private function doHookModules(array $hooks): self
     {
         $this->hookConfigurator->setHooksConfiguration($hooks);
@@ -372,9 +359,6 @@ class ThemeManager implements AddonManagerInterface
         return $this;
     }
 
-    /**
-     * @param array $hooks
-     */
     private function doUnhookModules(array $hooks): self
     {
         $this->hookConfigurator->unhookModules($hooks);
@@ -382,9 +366,6 @@ class ThemeManager implements AddonManagerInterface
         return $this;
     }
 
-    /**
-     * @param array $types
-     */
     private function doApplyImageTypes(array $types): self
     {
         $this->imageTypeRepository->setTypes($types);
@@ -538,8 +519,6 @@ class ThemeManager implements AddonManagerInterface
 
     /**
      * Import translation from Theme to Database.
-     *
-     * @param Theme $theme
      */
     private function importTranslationToDatabase(Theme $theme)
     {
@@ -629,8 +608,6 @@ class ThemeManager implements AddonManagerInterface
     }
 
     /**
-     * @param TranslationService $translationService
-     * @param MessageCatalogue $messageCatalog
      * @param array $allDomains
      * @param \PrestaShopBundle\Entity\Lang $lang
      * @param string $locale

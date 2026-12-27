@@ -83,20 +83,12 @@ class DatabaseTranslationLoader
         return $catalogue;
     }
 
-    /**
-     * @param QueryBuilder $queryBuilder
-     * @param LanguageInterface $currentLang
-     */
     private function addLangConstraint(QueryBuilder $queryBuilder, LanguageInterface $currentLang): void
     {
         $queryBuilder->andWhere('t.lang =:lang')
             ->setParameter('lang', $currentLang);
     }
 
-    /**
-     * @param QueryBuilder $queryBuilder
-     * @param string|null $theme
-     */
     private function addThemeConstraint(QueryBuilder $queryBuilder, ?string $theme = null): void
     {
         if (null === $theme) {
@@ -108,10 +100,6 @@ class DatabaseTranslationLoader
         }
     }
 
-    /**
-     * @param QueryBuilder $queryBuilder
-     * @param string $domain
-     */
     private function addDomainConstraint(QueryBuilder $queryBuilder, string $domain): void
     {
         if ($domain !== '*') {

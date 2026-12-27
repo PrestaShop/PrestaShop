@@ -39,8 +39,6 @@ class AddAttributeGroupCommand
 
     /**
      * @param string[] $localizedNames
-     * @param array $localizedPublicNames
-     * @param string $type
      * @param int[] $associatedShopIds
      *
      * @throws AttributeGroupConstraintException

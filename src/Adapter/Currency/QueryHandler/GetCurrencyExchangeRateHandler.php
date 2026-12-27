@@ -24,9 +24,6 @@ class GetCurrencyExchangeRateHandler implements GetCurrencyExchangeRateHandlerIn
     /** @var ExchangeRateProvider */
     private $exchangeRateProvider;
 
-    /**
-     * @param ExchangeRateProvider $exchangeRateProvider
-     */
     public function __construct(ExchangeRateProvider $exchangeRateProvider)
     {
         $this->exchangeRateProvider = $exchangeRateProvider;

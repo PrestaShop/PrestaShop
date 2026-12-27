@@ -1103,8 +1103,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
      * If not try to return the first available attribute, if none are available
      * simply returns the input.
      *
-     * @param int $checkedIdProductAttribute
-     *
      * @return int
      */
     protected function tryToGetAvailableIdProductAttribute(int $checkedIdProductAttribute)
@@ -1316,9 +1314,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
         return $minimalQuantity;
     }
 
-    /**
-     * @param array $product
-     */
     protected function getProductEcotax(array $product): float
     {
         $ecotax = $product['ecotax'];
@@ -1346,8 +1341,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
     }
 
     /**
-     * @param int $combinationId
-     *
      * @return array<string, mixed>|null
      */
     public function findProductCombinationById(int $combinationId)
@@ -1587,9 +1580,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
     /**
      * Adds complete product features to the structured product data.
-     *
-     * @param array $structuredProductData
-     * @param array $features
      */
     protected function addProductFeaturesToStructuredData(array &$structuredProductData, array $features): void
     {
@@ -1748,8 +1738,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
     }
 
     /**
-     * @param array|null $meta
-     *
      * @return string
      */
     private function getProductPageTitle(?array $meta = null)
@@ -1782,9 +1770,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
      *
      * Indicates if the provided combination exists and belongs to the product
      *
-     * @param int $productAttributeId
-     * @param int $productId
-     *
      * @return bool
      */
     protected function isValidCombination(int $productAttributeId, int $productId)
@@ -1810,8 +1795,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
     /**
      * Set quick view mode.
-     *
-     * @param bool $enabled
      */
     public function setQuickViewMode(bool $enabled = true)
     {
@@ -1828,8 +1811,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
     /**
      * Set preview mode.
-     *
-     * @param bool $enabled
      */
     public function setPreviewMode(bool $enabled = true)
     {

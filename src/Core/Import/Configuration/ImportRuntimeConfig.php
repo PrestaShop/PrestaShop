@@ -77,8 +77,6 @@ final class ImportRuntimeConfig implements ImportRuntimeConfigInterface
      * @param bool $shouldValidateData
      * @param int $offset
      * @param int $limit
-     * @param array $sharedData
-     * @param array $entityFields
      */
     public function __construct(
         $shouldValidateData,
@@ -191,8 +189,6 @@ final class ImportRuntimeConfig implements ImportRuntimeConfigInterface
     }
 
     /**
-     * @param array $notices
-     *
      * @return array|void
      */
     public function setNotices(array $notices)
@@ -201,8 +197,6 @@ final class ImportRuntimeConfig implements ImportRuntimeConfigInterface
     }
 
     /**
-     * @param array $warnings
-     *
      * @return array|void
      */
     public function setWarnings(array $warnings)
@@ -211,8 +205,6 @@ final class ImportRuntimeConfig implements ImportRuntimeConfigInterface
     }
 
     /**
-     * @param array $errors
-     *
      * @return array|void
      */
     public function setErrors(array $errors)

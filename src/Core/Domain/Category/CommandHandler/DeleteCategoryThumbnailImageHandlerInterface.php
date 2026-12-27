@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Command\DeleteCategoryThumbnailIm
  */
 interface DeleteCategoryThumbnailImageHandlerInterface
 {
-    /**
-     * @param DeleteCategoryThumbnailImageCommand $command
-     */
     public function handle(DeleteCategoryThumbnailImageCommand $command);
 }

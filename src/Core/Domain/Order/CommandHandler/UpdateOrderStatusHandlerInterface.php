@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\UpdateOrderStatusCommand;
  */
 interface UpdateOrderStatusHandlerInterface
 {
-    /**
-     * @param UpdateOrderStatusCommand $command
-     */
     public function handle(UpdateOrderStatusCommand $command);
 }

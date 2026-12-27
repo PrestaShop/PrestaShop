@@ -120,8 +120,6 @@ class UpdateCombinationCommand
     private $shopConstraint;
 
     /**
-     * @param int $combinationId
-     *
      * @throws ProductConstraintException
      */
     public function __construct(
@@ -143,8 +141,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param bool|null $isDefault
-     *
      * @return static
      */
     public function setIsDefault(?bool $isDefault): self
@@ -165,8 +161,6 @@ class UpdateCombinationCommand
     /**
      * @deprecated since 9.0 will be removed in 10.0
      *
-     * @param string $gtin
-     *
      * @return $this
      */
     public function setEan13(string $gtin): self
@@ -180,8 +174,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param string $gtin
-     *
      * @return $this
      */
     public function setGtin(string $gtin): self
@@ -197,8 +189,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param string $isbn
-     *
      * @return $this
      */
     public function setIsbn(string $isbn): self
@@ -214,8 +204,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param string $mpn
-     *
      * @return $this
      */
     public function setMpn(string $mpn): self
@@ -231,8 +219,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param string $reference
-     *
      * @return $this
      */
     public function setReference(string $reference): self
@@ -248,8 +234,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param string $upc
-     *
      * @return $this
      */
     public function setUpc(string $upc): self
@@ -265,8 +249,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param string $impactOnWeight
-     *
      * @return $this
      */
     public function setImpactOnWeight(string $impactOnWeight): self
@@ -282,8 +264,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param string $impactOnPrice
-     *
      * @return $this
      */
     public function setImpactOnPrice(string $impactOnPrice): self
@@ -299,8 +279,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param string $ecoTax
-     *
      * @return $this
      */
     public function setEcoTax(string $ecoTax): self
@@ -316,8 +294,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param string $impactOnUnitPrice
-     *
      * @return $this
      */
     public function setImpactOnUnitPrice(string $impactOnUnitPrice): self
@@ -333,8 +309,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param string $wholesalePrice
-     *
      * @return $this
      */
     public function setWholesalePrice(string $wholesalePrice): self
@@ -350,8 +324,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param int $minimalQuantity
-     *
      * @return $this
      */
     public function setMinimalQuantity(int $minimalQuantity): self
@@ -367,8 +339,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param int $lowStockThreshold
-     *
      * @return $this
      */
     public function setLowStockThreshold(int $lowStockThreshold): self
@@ -384,8 +354,6 @@ class UpdateCombinationCommand
     }
 
     /**
-     * @param DateTimeInterface $availableDate
-     *
      * @return $this
      */
     public function setAvailableDate(DateTimeInterface $availableDate): self

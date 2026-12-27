@@ -29,7 +29,6 @@ class ModuleRepository
     private $table;
 
     /**
-     * @param Connection $connection
      * @param string $databasePrefix
      */
     public function __construct(Connection $connection, $databasePrefix)

@@ -30,8 +30,6 @@ abstract class AbstractAssetManagerCore
     abstract protected function getList();
 
     /**
-     * @param string $relativePath
-     *
      * @return bool|string
      */
     public function getFullPath(string $relativePath)

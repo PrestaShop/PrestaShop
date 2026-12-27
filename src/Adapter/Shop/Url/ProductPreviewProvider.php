@@ -42,9 +42,7 @@ class ProductPreviewProvider implements UrlProviderInterface
     /**
      * Create a link to a product.
      *
-     * @param int|null $productId
      * @param bool $active
-     * @param int|null $shopId
      */
     public function getUrl(?int $productId = null, ?bool $active = true, ?int $shopId = null): string
     {

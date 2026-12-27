@@ -17,10 +17,6 @@ class BulkCombinationFormDataFormatterTest extends TestCase
 {
     private const MODIFY_ALL_SHOPS_PREFIX = 'modify_all_shops_';
 
-    /**
-     * @param array $bulkFormData
-     * @param array $expectedFormattedData
-     */
     #[DataProvider('getDataToFormat')]
     public function testFormat(array $bulkFormData, array $expectedFormattedData): void
     {

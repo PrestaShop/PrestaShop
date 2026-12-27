@@ -45,12 +45,6 @@ class SearchCombinationsForAssociation
     protected $filters;
 
     /**
-     * @param string $phrase
-     * @param int $languageId
-     * @param int $shopId
-     * @param array $filters
-     * @param int|null $limit
-     *
      * @throws ProductConstraintException
      * @throws ShopException
      */

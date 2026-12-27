@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Command\SetCategoryIsEnabledComma
  */
 interface SetCategoryIsEnabledHandlerInterface
 {
-    /**
-     * @param SetCategoryIsEnabledCommand $command
-     */
     public function handle(SetCategoryIsEnabledCommand $command);
 }

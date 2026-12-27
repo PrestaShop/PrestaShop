@@ -41,10 +41,7 @@ class EditableAttributeGroup
     private $type;
 
     /**
-     * @param int $attributeGroupId
      * @param string[] $name
-     * @param array $publicName
-     * @param string $type
      * @param int[] $associatedShopIds
      */
     public function __construct(

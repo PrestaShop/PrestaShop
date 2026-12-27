@@ -58,13 +58,6 @@ class ProductImageUploader extends AbstractImageUploader
      */
     private $fileSystem;
 
-    /**
-     * @param ProductImagePathFactory $productImagePathFactory
-     * @param int $contextShopId
-     * @param ImageGenerator $imageGenerator
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param ProductImageRepository $productImageRepository
-     */
     public function __construct(
         ProductImagePathFactory $productImagePathFactory,
         int $contextShopId,
@@ -81,9 +74,6 @@ class ProductImageUploader extends AbstractImageUploader
     }
 
     /**
-     * @param Image $image
-     * @param string $filePath
-     *
      * @return string destination path of main image
      *
      * @throws CannotUnlinkImageException
@@ -112,8 +102,6 @@ class ProductImageUploader extends AbstractImageUploader
     }
 
     /**
-     * @param Image $image
-     *
      * @throws CannotUnlinkImageException
      */
     public function remove(Image $image): void
@@ -124,9 +112,6 @@ class ProductImageUploader extends AbstractImageUploader
     }
 
     /**
-     * @param ImageId $imageId
-     * @param int $productId
-     *
      * @throws ImageUploadException
      */
     private function createDestinationDirectory(ImageId $imageId, int $productId): void
@@ -147,8 +132,6 @@ class ProductImageUploader extends AbstractImageUploader
     }
 
     /**
-     * @param int $productId
-     *
      * @throws CannotUnlinkImageException
      */
     private function deleteCachedImages(int $productId): void
@@ -179,9 +162,6 @@ class ProductImageUploader extends AbstractImageUploader
      * because it expects the original image and the folder to be present in order to remove
      * them correctly. So for now this service only handles removing generated image types.
      * When Image ObjectModel is no longer used, it could also remove the remaining files.
-     *
-     * @param string $imagePath
-     * @param array $imageTypes
      *
      * @throws CannotUnlinkImageException
      */

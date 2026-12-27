@@ -57,7 +57,6 @@ abstract class AbstractBulkHandler
     }
 
     /**
-     * @param ProductId $productId
      * @param mixed|null $command
      *
      * @return mixed

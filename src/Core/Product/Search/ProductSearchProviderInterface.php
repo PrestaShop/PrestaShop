@@ -12,9 +12,6 @@ namespace PrestaShop\PrestaShop\Core\Product\Search;
 interface ProductSearchProviderInterface
 {
     /**
-     * @param ProductSearchContext $context
-     * @param ProductSearchQuery $query
-     *
      * @return ProductSearchResult
      */
     public function runQuery(

@@ -19,9 +19,6 @@ final class AvatarProvider implements AvatarProviderInterface
      */
     private $tools;
 
-    /**
-     * @param Tools $tools
-     */
     public function __construct(Tools $tools)
     {
         $this->tools = $tools;

@@ -10,8 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\Command\UpdateCartDeliverySettingsCom
 
 interface UpdateCartDeliverySettingsHandlerInterface
 {
-    /**
-     * @param UpdateCartDeliverySettingsCommand $command
-     */
     public function handle(UpdateCartDeliverySettingsCommand $command);
 }

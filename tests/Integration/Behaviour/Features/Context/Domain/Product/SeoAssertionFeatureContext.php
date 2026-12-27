@@ -19,10 +19,6 @@ class SeoAssertionFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @Then product :productReference should have following seo options for shops :shopReferences:
-     *
-     * @param string $productReference
-     * @param string $shopReferences
-     * @param TableNode $tableNode
      */
     public function assertSeoOptionsForShops(
         string $productReference,
@@ -40,9 +36,6 @@ class SeoAssertionFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have following seo options:
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
      */
     public function assertSeoOptionsForDefaultShop(string $productReference, TableNode $tableNode): void
     {
@@ -55,8 +48,6 @@ class SeoAssertionFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should not have a redirect target
-     *
-     * @param string $productReference
      */
     public function assertHasNoRedirectTargetId(string $productReference)
     {
@@ -70,11 +61,6 @@ class SeoAssertionFeatureContext extends AbstractProductFeatureContext
         Assert::assertNull($productForEditing->getProductSeoOptions()->getRedirectTarget());
     }
 
-    /**
-     * @param string $productReference
-     * @param int|null $shopId
-     * @param TableNode $tableNode
-     */
     private function assertSeoOptions(
         string $productReference,
         ?int $shopId,

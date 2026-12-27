@@ -20,8 +20,6 @@ class BulkEnableCmsPageCommand
     private $cmsPages;
 
     /**
-     * @param array $cmsPageIds
-     *
      * @throws CmsPageException
      */
     public function __construct(array $cmsPageIds)
@@ -38,8 +36,6 @@ class BulkEnableCmsPageCommand
     }
 
     /**
-     * @param array $cmsPageIds
-     *
      * @throws CmsPageException
      */
     private function setCmsPages(array $cmsPageIds)

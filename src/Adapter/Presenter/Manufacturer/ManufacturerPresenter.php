@@ -32,7 +32,6 @@ class ManufacturerPresenter
 
     /**
      * @param array|Manufacturer $manufacturer Manufacturer object or an array
-     * @param Language $language
      *
      * @return ManufacturerLazyArray
      */

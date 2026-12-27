@@ -86,8 +86,6 @@ class EmployeeController extends PrestaShopAdminController
 
     /**
      * Save employee options.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_employees_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))")]
@@ -359,8 +357,6 @@ class EmployeeController extends PrestaShopAdminController
 
     /**
      * Get tabs which are accessible for given profile.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_employees_index')]
     public function getAccessibleTabsAction(
@@ -382,8 +378,6 @@ class EmployeeController extends PrestaShopAdminController
 
     /**
      * Get human readable error messages.
-     *
-     * @param Exception $e
      */
     protected function getErrorMessages(Exception $e): array
     {

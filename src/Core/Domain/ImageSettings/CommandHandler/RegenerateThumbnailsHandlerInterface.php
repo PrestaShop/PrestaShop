@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Command\RegenerateThumbnails
  */
 interface RegenerateThumbnailsHandlerInterface
 {
-    /**
-     * @param RegenerateThumbnailsCommand $command
-     */
     public function handle(RegenerateThumbnailsCommand $command): void;
 }

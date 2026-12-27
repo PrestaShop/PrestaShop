@@ -69,12 +69,6 @@ class OrderAmountUpdater
      */
     private $keepOrderPrices = true;
 
-    /**
-     * @param ShopConfigurationInterface $shopConfiguration
-     * @param ContextStateManager $contextStateManager
-     * @param OrderDetailUpdater $orderDetailUpdater
-     * @param OrderProductRemover $orderProductRemover
-     */
     public function __construct(
         ShopConfigurationInterface $shopConfiguration,
         ContextStateManager $contextStateManager,
@@ -88,10 +82,6 @@ class OrderAmountUpdater
     }
 
     /**
-     * @param Order $order
-     * @param Cart $cart
-     * @param int|null $orderInvoiceId
-     *
      * @throws OrderException
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -149,8 +139,6 @@ class OrderAmountUpdater
      * Synchronizes modified products from the cart with the order
      *
      * @param CartProductUpdate[] $modifiedProducts
-     * @param Cart $cart
-     * @param Order $order
      *
      * @throws OrderException
      * @throws PrestaShopDatabaseException
@@ -187,10 +175,6 @@ class OrderAmountUpdater
         }
     }
 
-    /**
-     * @param CartProductUpdate $productUpdate
-     * @param Cart $cart
-     */
     private function findProductInCart(CartProductUpdate $productUpdate, Cart $cart): ?array
     {
         $combinationId = null === $productUpdate->getCombinationId()
@@ -206,10 +190,6 @@ class OrderAmountUpdater
         return null;
     }
 
-    /**
-     * @param CartProductUpdate $productUpdate
-     * @param Order $order
-     */
     private function findProductInOrder(CartProductUpdate $productUpdate, Order $order): ?array
     {
         $combinationId = null === $productUpdate->getCombinationId()
@@ -243,11 +223,6 @@ class OrderAmountUpdater
         Cache::clean('getPackageShippingCost_*');
     }
 
-    /**
-     * @param Order $order
-     * @param Cart $cart
-     * @param int $computingPrecision
-     */
     private function updateOrderTotals(Order $order, Cart $cart, int $computingPrecision): void
     {
         $orderProducts = $order->getCartProducts();
@@ -305,9 +280,6 @@ class OrderAmountUpdater
     }
 
     /**
-     * @param Order $order
-     * @param Cart $cart
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -335,9 +307,6 @@ class OrderAmountUpdater
     }
 
     /**
-     * @param Order $order
-     * @param Cart $cart
-     *
      * @throws OrderException
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -368,11 +337,6 @@ class OrderAmountUpdater
         }
     }
 
-    /**
-     * @param array $cartProducts
-     * @param int $productId
-     * @param int $productAttributeId
-     */
     private function getProductFromCart(array $cartProducts, int $productId, int $productAttributeId, int $customizationId = 0): array
     {
         $cartProduct = array_reduce($cartProducts, function ($carry, $item) use ($productId, $productAttributeId, $customizationId) {
@@ -400,11 +364,6 @@ class OrderAmountUpdater
      * - cart rules attached to new product may be added/removed
      * - global shop cart rules may be added/removed
      * - cart rules amount may vary because other cart rules have been added/removed
-     *
-     * @param Order $order
-     * @param Cart $cart
-     * @param int $computingPrecision
-     * @param int|null $orderInvoiceId
      *
      * @throws OrderException
      * @throws PrestaShopDatabaseException
@@ -488,10 +447,6 @@ class OrderAmountUpdater
     }
 
     /**
-     * @param Order $order
-     * @param Cart $cart
-     * @param int $computingPrecision
-     *
      * @throws OrderException
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -571,9 +526,6 @@ class OrderAmountUpdater
         }
     }
 
-    /**
-     * @param Order $order
-     */
     protected function isFreeShipping(Order $order): bool
     {
         foreach ($order->getCartRules() as $cartRule) {
@@ -585,9 +537,6 @@ class OrderAmountUpdater
         return false;
     }
 
-    /**
-     * @param Cart $cart
-     */
     private function getPrecisionFromCart(Cart $cart): int
     {
         $computingPrecision = new ComputingPrecision();
@@ -597,9 +546,6 @@ class OrderAmountUpdater
     }
 
     /**
-     * @param string $key
-     * @param Order $order
-     *
      * @return mixed
      */
     private function getOrderConfiguration(string $key, Order $order)
@@ -607,9 +553,6 @@ class OrderAmountUpdater
         return $this->shopConfiguration->get($key, null, $this->getOrderShopConstraint($order));
     }
 
-    /**
-     * @param Order $order
-     */
     private function getOrderShopConstraint(Order $order): ShopConstraint
     {
         $constraintKey = $order->id_shop . '-' . $order->id_shop_group;

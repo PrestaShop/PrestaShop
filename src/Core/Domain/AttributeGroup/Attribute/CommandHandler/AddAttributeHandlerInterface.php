@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\AttributeGroup\Attribute\ValueObject\Attri
  */
 interface AddAttributeHandlerInterface
 {
-    /**
-     * @param AddAttributeCommand $command
-     */
     public function handle(AddAttributeCommand $command): AttributeId;
 }

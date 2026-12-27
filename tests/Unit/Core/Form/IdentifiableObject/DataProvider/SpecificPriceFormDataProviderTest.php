@@ -50,10 +50,6 @@ class SpecificPriceFormDataProviderTest extends TestCase
         $this->assertEquals($expectedDefaultData, $provider->getDefaultData());
     }
 
-    /**
-     * @param SpecificPriceForEditing $specificPriceForEditing
-     * @param array $expectedData
-     */
     #[DataProvider('getExpectedData')]
     public function testGetData(SpecificPriceForEditing $specificPriceForEditing, array $expectedData): void
     {
@@ -160,9 +156,6 @@ class SpecificPriceFormDataProviderTest extends TestCase
         ];
     }
 
-    /**
-     * @param SpecificPriceForEditing $specificPriceForEditing
-     */
     private function createQueryBusMock(SpecificPriceForEditing $specificPriceForEditing): CommandBusInterface
     {
         $mock = $this->createMock(CommandBusInterface::class);

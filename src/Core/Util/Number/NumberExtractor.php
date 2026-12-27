@@ -51,7 +51,6 @@ class NumberExtractor
      * ->extract($simpleArray, '[someKey]')
      *
      * @param array|object $resource
-     * @param string $propertyPath
      *
      * @throws NumberExtractorException
      */
@@ -97,7 +96,6 @@ class NumberExtractor
      * Check if object contains provided public property and extract it as a DecimalNumber, else return null
      *
      * @param string|object $resource
-     * @param string $property
      *
      * @throws ReflectionException
      */

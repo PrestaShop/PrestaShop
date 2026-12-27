@@ -16,10 +16,6 @@ interface FileWriterInterface
 {
     /**
      * Write data to file.
-     *
-     * @param string $fileName
-     * @param ExportableDataInterface $data
-     * @param string $separator
      */
     public function write(string $fileName, ExportableDataInterface $data, string $separator): SplFileInfo;
 }

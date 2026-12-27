@@ -27,7 +27,6 @@ final class WebserviceKeyFormDataHandler implements FormDataHandlerInterface
     private $contextShopId;
 
     /**
-     * @param CommandBusInterface $commandBus
      * @param int $contextShopId
      */
     public function __construct(CommandBusInterface $commandBus, $contextShopId)

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\Command\DeleteSpecif
  */
 interface DeleteSpecificPriceHandlerInterface
 {
-    /**
-     * @param DeleteSpecificPriceCommand $command
-     */
     public function handle(DeleteSpecificPriceCommand $command): void;
 }

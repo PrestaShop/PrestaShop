@@ -152,7 +152,6 @@ class TaxRuleType extends TranslatorAwareType
      * Validates the zip code against the selected country's format.
      *
      * @param array $data form data
-     * @param ExecutionContextInterface $context
      */
     public function validateZipCode(array $data, ExecutionContextInterface $context): void
     {
@@ -233,8 +232,6 @@ class TaxRuleType extends TranslatorAwareType
 
     /**
      * Returns states for a country as [name => id] for ChoiceType.
-     *
-     * @param int $countryId
      *
      * @return array<string, int>
      */

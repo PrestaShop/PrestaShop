@@ -35,10 +35,6 @@ class GetProductImageHandler implements GetProductImageHandlerInterface
      */
     private $productImageUrlFactory;
 
-    /**
-     * @param ProductImageRepository $productImageRepository
-     * @param ProductImagePathFactory $productImageUrlFactory
-     */
     public function __construct(
         ProductImageRepository $productImageRepository,
         ProductImagePathFactory $productImageUrlFactory

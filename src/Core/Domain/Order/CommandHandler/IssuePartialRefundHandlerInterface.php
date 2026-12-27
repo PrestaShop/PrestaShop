@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\IssuePartialRefundCommand;
  */
 interface IssuePartialRefundHandlerInterface
 {
-    /**
-     * @param IssuePartialRefundCommand $command
-     */
     public function handle(IssuePartialRefundCommand $command): void;
 }

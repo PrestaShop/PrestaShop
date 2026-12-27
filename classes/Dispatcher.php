@@ -819,8 +819,6 @@ class DispatcherCore
      * @param string $rule Url rule
      * @param string $controller Controller to call if request uri match the rule
      * @param int $id_lang
-     * @param array $keywords
-     * @param array $params
      * @param int $id_shop
      */
     public function addRoute(
@@ -1028,7 +1026,6 @@ class DispatcherCore
      *
      * @param string $routeName Name the route
      * @param int $id_lang
-     * @param array $params
      * @param bool $force_routes
      * @param string $anchor Optional anchor to add at the end of this url
      * @param int|null $id_shop

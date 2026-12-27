@@ -24,9 +24,6 @@ abstract class AbstractCategoryDataFactory implements GridDataFactoryInterface
      */
     protected $doctrineCategoryDataFactory;
 
-    /**
-     * @param GridDataFactoryInterface $doctrineCategoryDataFactory
-     */
     public function __construct(GridDataFactoryInterface $doctrineCategoryDataFactory)
     {
         $this->doctrineCategoryDataFactory = $doctrineCategoryDataFactory;

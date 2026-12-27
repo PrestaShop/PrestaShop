@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Stock\Command\UpdateProductStockAv
  */
 interface UpdateProductStockHandlerInterface
 {
-    /**
-     * @param UpdateProductStockAvailableCommand $command
-     */
     public function handle(UpdateProductStockAvailableCommand $command): void;
 }

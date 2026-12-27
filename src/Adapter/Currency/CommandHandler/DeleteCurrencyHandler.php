@@ -80,8 +80,6 @@ final class DeleteCurrencyHandler implements DeleteCurrencyHandlerInterface
     /**
      * Prevents from removing the currency from any shop context.
      *
-     * @param Currency $currency
-     *
      * @throws DefaultCurrencyInMultiShopException
      */
     private function assertDefaultCurrencyIsNotBeingRemovedFromAnyShop(Currency $currency)

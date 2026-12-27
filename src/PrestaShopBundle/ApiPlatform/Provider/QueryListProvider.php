@@ -54,10 +54,6 @@ class QueryListProvider implements ProviderInterface
     }
 
     /**
-     * @param Operation $operation
-     * @param array $uriVariables
-     * @param array $context
-     *
      * @throws ExceptionInterface
      * @throws ReflectionException
      */

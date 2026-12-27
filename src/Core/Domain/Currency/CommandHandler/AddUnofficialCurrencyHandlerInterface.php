@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\CurrencyId;
 interface AddUnofficialCurrencyHandlerInterface
 {
     /**
-     * @param AddUnofficialCurrencyCommand $command
-     *
      * @return CurrencyId
      */
     public function handle(AddUnofficialCurrencyCommand $command);

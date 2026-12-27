@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\BulkDeleteCmsPageCommand;
  */
 interface BulkDeleteCmsPageHandlerInterface
 {
-    /**
-     * @param BulkDeleteCmsPageCommand $command
-     */
     public function handle(BulkDeleteCmsPageCommand $command);
 }

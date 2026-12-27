@@ -51,9 +51,6 @@ class EditTaxRuleCommand
      */
     private ?string $description = null;
 
-    /**
-     * @param int $taxRuleId
-     */
     public function __construct(int $taxRuleId)
     {
         $this->taxRuleId = new TaxRuleId($taxRuleId);
@@ -69,9 +66,6 @@ class EditTaxRuleCommand
         return $this->countryId;
     }
 
-    /**
-     * @param int $countryId
-     */
     public function setCountryId(int $countryId): self
     {
         $this->countryId = $countryId;
@@ -84,9 +78,6 @@ class EditTaxRuleCommand
         return $this->stateId;
     }
 
-    /**
-     * @param int $stateId
-     */
     public function setStateId(int $stateId): self
     {
         $this->stateId = $stateId;
@@ -99,9 +90,6 @@ class EditTaxRuleCommand
         return $this->taxId;
     }
 
-    /**
-     * @param int $taxId
-     */
     public function setTaxId(int $taxId): self
     {
         $this->taxId = $taxId;
@@ -115,8 +103,6 @@ class EditTaxRuleCommand
     }
 
     /**
-     * @param int $behavior
-     *
      * @throws TaxRuleConstraintException
      */
     public function setBehavior(int $behavior): self
@@ -138,9 +124,6 @@ class EditTaxRuleCommand
         return $this->zipCode;
     }
 
-    /**
-     * @param string $zipCode
-     */
     public function setZipCode(string $zipCode): self
     {
         $this->zipCode = $zipCode;
@@ -153,9 +136,6 @@ class EditTaxRuleCommand
         return $this->description;
     }
 
-    /**
-     * @param string $description
-     */
     public function setDescription(string $description): self
     {
         $this->description = $description;

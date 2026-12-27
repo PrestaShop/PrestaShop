@@ -22,9 +22,6 @@ class UpdateOrderShippingType extends AbstractType
      */
     private $carrierForOrderChoiceProvider;
 
-    /**
-     * @param ConfigurableFormChoiceProviderInterface $carrierForOrderChoiceProvider
-     */
     public function __construct(ConfigurableFormChoiceProviderInterface $carrierForOrderChoiceProvider)
     {
         $this->carrierForOrderChoiceProvider = $carrierForOrderChoiceProvider;

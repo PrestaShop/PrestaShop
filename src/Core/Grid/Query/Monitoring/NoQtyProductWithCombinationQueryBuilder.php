@@ -42,8 +42,6 @@ final class NoQtyProductWithCombinationQueryBuilder extends AbstractProductQuery
     /**
      * Gets generic query builder
      *
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return QueryBuilder
      */
     private function getQueryBuilder(SearchCriteriaInterface $searchCriteria)

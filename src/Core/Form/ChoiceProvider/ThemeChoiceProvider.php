@@ -19,9 +19,6 @@ final class ThemeChoiceProvider implements FormChoiceProviderInterface
      */
     private $themeProvider;
 
-    /**
-     * @param ThemeProviderInterface $themeProvider
-     */
     public function __construct(ThemeProviderInterface $themeProvider)
     {
         $this->themeProvider = $themeProvider;

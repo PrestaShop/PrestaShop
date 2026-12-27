@@ -40,12 +40,6 @@ class LegacyTranslationKey
      */
     private $hash;
 
-    /**
-     * @param string $module
-     * @param string $theme
-     * @param string $source
-     * @param string $hash
-     */
     public function __construct(string $module, string $theme, string $source, string $hash)
     {
         $this->module = $module;

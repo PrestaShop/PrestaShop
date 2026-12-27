@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\DeleteCartRuleFromOrderComma
  */
 interface DeleteCartRuleFromOrderHandlerInterface
 {
-    /**
-     * @param DeleteCartRuleFromOrderCommand $command
-     */
     public function handle(DeleteCartRuleFromOrderCommand $command);
 }

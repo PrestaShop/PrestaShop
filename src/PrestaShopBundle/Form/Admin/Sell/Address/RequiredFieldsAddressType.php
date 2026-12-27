@@ -21,9 +21,6 @@ class RequiredFieldsAddressType extends AbstractType
      */
     private $addressRequiredFieldsChoicesProvider;
 
-    /**
-     * @param FormChoiceProviderInterface $addressRequiredFieldsChoicesProvider
-     */
     public function __construct(FormChoiceProviderInterface $addressRequiredFieldsChoicesProvider)
     {
         $this->addressRequiredFieldsChoicesProvider = $addressRequiredFieldsChoicesProvider;

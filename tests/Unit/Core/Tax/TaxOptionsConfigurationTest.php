@@ -42,9 +42,6 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
             ->getMock();
     }
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     #[DataProvider('provideShopConstraints')]
     public function testGetConfiguration(ShopConstraint $shopConstraint): void
     {
@@ -79,10 +76,6 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
         );
     }
 
-    /**
-     * @param string $exception
-     * @param array $values
-     */
     #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {

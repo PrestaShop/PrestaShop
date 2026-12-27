@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Alias\Command\UpdateSearchTermAliasesComma
  */
 interface UpdateSearchTermAliasesHandlerInterface
 {
-    /**
-     * @param UpdateSearchTermAliasesCommand $command
-     */
     public function handle(UpdateSearchTermAliasesCommand $command): void;
 }

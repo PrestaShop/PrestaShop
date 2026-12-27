@@ -41,13 +41,6 @@ class AddStateCommand
      */
     private $active;
 
-    /**
-     * @param int $countryId
-     * @param int $zoneId
-     * @param string $name
-     * @param string $isoCode
-     * @param bool $active
-     */
     public function __construct(
         int $countryId,
         int $zoneId,

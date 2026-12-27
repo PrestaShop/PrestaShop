@@ -26,10 +26,6 @@ final class GeolocationByIpAddressFormDataProvider implements FormDataProviderIn
      */
     private $geoLiteCityChecker;
 
-    /**
-     * @param DataConfigurationInterface $dataConfiguration
-     * @param GeoLiteCityCheckerInterface $geoLiteCityChecker
-     */
     public function __construct(
         DataConfigurationInterface $dataConfiguration,
         GeoLiteCityCheckerInterface $geoLiteCityChecker

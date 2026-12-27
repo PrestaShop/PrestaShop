@@ -53,16 +53,6 @@ class ProductCombination
      */
     private $formattedPrice;
 
-    /**
-     * @param int $attributeCombinationId
-     * @param string $attribute
-     * @param int $stock
-     * @param string $formattedPrice
-     * @param float $priceTaxExcluded
-     * @param float $priceTaxIncluded
-     * @param string $location
-     * @param string $reference
-     */
     public function __construct(
         int $attributeCombinationId,
         string $attribute,
@@ -123,9 +113,6 @@ class ProductCombination
         return $this->reference;
     }
 
-    /**
-     * @param string $name
-     */
     public function appendAttributeName(string $name)
     {
         $this->attribute .= ' - ' . $name;

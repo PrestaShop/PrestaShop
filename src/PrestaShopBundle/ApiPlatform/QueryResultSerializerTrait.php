@@ -18,8 +18,6 @@ trait QueryResultSerializerTrait
 
     /**
      * @param mixed $CQRSQueryResult this is the QueryResult DTO returned by a CQRS query
-     * @param Operation $operation
-     * @param array $extraParameters
      *
      * @return mixed It returns the ApiResource DTO object
      */
@@ -74,8 +72,6 @@ trait QueryResultSerializerTrait
 
     /**
      * Return the mapping used for normalizing AND denormalizing the ApiResource DTO, if specified.
-     *
-     * @param Operation $operation
      */
     protected function getApiResourceMapping(Operation $operation): ?array
     {
@@ -84,8 +80,6 @@ trait QueryResultSerializerTrait
 
     /**
      * Return the mapping used for normalizing AND denormalizing the CQRS query, if specified.
-     *
-     * @param Operation $operation
      */
     protected function getCQRSQueryMapping(Operation $operation): ?array
     {
@@ -101,8 +95,6 @@ trait QueryResultSerializerTrait
      * A non-empty list whose every element is a scalar, e.g. a string[] or int[]. Such a result must be wrapped under
      * "_queryResult" to be mapped onto a single resource property; a list of arrays/objects must not (its elements are
      * mapped individually), and an empty list is left to the resource property default.
-     *
-     * @param array $result
      */
     private function isListOfScalars(array $result): bool
     {

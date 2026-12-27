@@ -28,8 +28,6 @@ class ThemeCollection implements ArrayAccess, Countable, IteratorAggregate
 
     /**
      * Initializes a new AddonsCollection.
-     *
-     * @param array $addons
      */
     public function __construct(array $addons = [])
     {

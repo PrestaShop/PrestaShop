@@ -22,11 +22,6 @@ class CommandBuilderTest extends TestCase
     private const MULTI_SHOP_PREFIX = 'multi_shop_';
     private const SHOP_ID = 1;
 
-    /**
-     * @param CommandBuilderConfig $config
-     * @param array $data
-     * @param array $expectedCommands
-     */
     #[DataProvider('getSingleCommandParameters')]
     public function testBuildSingleCommand(
         CommandBuilderConfig $config,
@@ -235,11 +230,6 @@ class CommandBuilderTest extends TestCase
         ];
     }
 
-    /**
-     * @param CommandBuilderConfig $config
-     * @param array $data
-     * @param array $expectedCommands
-     */
     #[DataProvider('getMultiShopCommandsParameters')]
     public function testBuildMultiShopCommands(
         CommandBuilderConfig $config,

@@ -36,7 +36,6 @@ class LegacyContext
 
     /**
      * @param string|null $mailThemesUri
-     * @param Tools|null $tools
      */
     public function __construct(
         $mailThemesUri = null,
@@ -292,9 +291,7 @@ class LegacyContext
     }
 
     /**
-     * @param bool $active
      * @param bool|int $id_shop
-     * @param bool $ids_only
      */
     private function getLegacyLanguages(bool $active = true, $id_shop = false, bool $ids_only = false): array
     {

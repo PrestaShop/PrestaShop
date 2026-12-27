@@ -42,11 +42,6 @@ final class GetProductImagesHandler implements GetProductImagesHandlerInterface
      */
     private $productRepository;
 
-    /**
-     * @param ProductImageRepository $productImageRepository
-     * @param ProductImagePathFactory $productImageUrlFactory
-     * @param ProductRepository $productRepository
-     */
     public function __construct(
         ProductImageRepository $productImageRepository,
         ProductImagePathFactory $productImageUrlFactory,
@@ -94,9 +89,6 @@ final class GetProductImagesHandler implements GetProductImagesHandlerInterface
         return $productImages;
     }
 
-    /**
-     * @param Image $image
-     */
     private function formatImage(Image $image, array $shopIds, ImageId $coverId): ProductImage
     {
         $imageIdValue = (int) $image->id;

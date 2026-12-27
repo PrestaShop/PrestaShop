@@ -42,7 +42,6 @@ class ShopLogosType extends AbstractType
     /**
      * @param bool $isMultiShopEnabled
      * @param bool $isSingleShopContext
-     * @param array $contextShopIds
      */
     public function __construct(
         $isMultiShopEnabled,
@@ -97,8 +96,6 @@ class ShopLogosType extends AbstractType
      * which are used to restrict certain configuration for specific shop only. It also has data transformer
      * which helps to map all the fields so the post is aware of the fields which are being modified for specific shop.
      * And it also disabled the fields which are not checked.
-     *
-     * @param FormBuilderInterface $builder
      */
     private function appendWithMultiShopCheckboxFormFields(FormBuilderInterface $builder)
     {
@@ -126,8 +123,6 @@ class ShopLogosType extends AbstractType
 
     /**
      * adds switch field to current form which toggles all multi-shop checkboxes on or off.
-     *
-     * @param FormBuilderInterface $builder
      */
     private function appendWithMultiShopSwitchField(FormBuilderInterface $builder)
     {
@@ -148,7 +143,6 @@ class ShopLogosType extends AbstractType
      * When form is submitted it adds extra form field called shop_restriction which is an object which holds
      * for which fields the checkbox has been clicked.
      *
-     * @param FormBuilderInterface $builder
      * @param string $suffix - helps to find multi shop checkbox field
      */
     private function transformMultiStoreFields(FormBuilderInterface $builder, $suffix)
@@ -183,7 +177,6 @@ class ShopLogosType extends AbstractType
     /**
      * The fields which does not have checked checkbox are being disabled by default
      *
-     * @param FormBuilderInterface $builder
      * @param string $suffix - helps to find multi shop checkbox field
      */
     private function disableAllShopContextFields(FormBuilderInterface $builder, $suffix)
@@ -217,7 +210,6 @@ class ShopLogosType extends AbstractType
      * Sets the source attribute fields so they can be mapped with the shop restriction checkbox fields later on in
      * javascript events.
      *
-     * @param FormBuilderInterface $builder
      * @param string $suffix - helps to find multi shop checkbox field
      */
     private function setShopRestrictionSource(FormBuilderInterface $builder, $suffix)

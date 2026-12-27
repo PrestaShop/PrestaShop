@@ -19,7 +19,6 @@ class OrderHistoryForViewing
     private $currentOrderStatusId;
 
     /**
-     * @param int $currentOrderStatusId
      * @param OrderStatusForViewing[] $statuses
      */
     public function __construct(int $currentOrderStatusId, array $statuses)
@@ -44,9 +43,6 @@ class OrderHistoryForViewing
         return $this->currentOrderStatusId;
     }
 
-    /**
-     * @param OrderStatusForViewing $orderStatusForViewing
-     */
     private function add(OrderStatusForViewing $orderStatusForViewing): void
     {
         $this->statuses[] = $orderStatusForViewing;

@@ -39,10 +39,6 @@ class GetSpecificPriceForEditingHandler implements GetSpecificPriceForEditingHan
      */
     private $customerRepository;
 
-    /**
-     * @param SpecificPriceRepository $specificPriceRepository
-     * @param CustomerRepository $customerRepository
-     */
     public function __construct(
         SpecificPriceRepository $specificPriceRepository,
         CustomerRepository $customerRepository
@@ -87,9 +83,6 @@ class GetSpecificPriceForEditingHandler implements GetSpecificPriceForEditingHan
         );
     }
 
-    /**
-     * @param SpecificPrice $specificPrice
-     */
     private function getCustomerInfo(SpecificPrice $specificPrice): ?CustomerInfo
     {
         $customerIdValue = (int) $specificPrice->id_customer;

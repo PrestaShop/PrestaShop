@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Language\Command\DeleteLanguageCommand;
  */
 interface DeleteLanguageHandlerInterface
 {
-    /**
-     * @param DeleteLanguageCommand $command
-     */
     public function handle(DeleteLanguageCommand $command);
 }

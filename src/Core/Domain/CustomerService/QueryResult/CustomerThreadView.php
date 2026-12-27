@@ -50,13 +50,8 @@ class CustomerThreadView
     private $timeline;
 
     /**
-     * @param CustomerThreadId $customerThreadId
-     * @param LanguageId $languageId
-     * @param array $actions
-     * @param CustomerInformation $customerInformation
      * @param string $contactName
      * @param CustomerThreadMessage[] $messages
-     * @param CustomerThreadTimeline $timeline
      */
     public function __construct(
         CustomerThreadId $customerThreadId,

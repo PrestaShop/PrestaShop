@@ -26,7 +26,6 @@ final class ContactByIdChoiceProvider implements FormChoiceProviderInterface
     private $langId;
 
     /**
-     * @param ContactRepositoryInterface $contactRepository
      * @param int $langId
      */
     public function __construct(

@@ -35,9 +35,6 @@ final class CustomerPreferencesFormHandler extends Handler
         return $errors;
     }
 
-    /**
-     * @param TabRepository $tabRepository
-     */
     public function setTabRepository(TabRepository $tabRepository)
     {
         $this->tabRepository = $tabRepository;

@@ -26,8 +26,6 @@ class StockModification
 
     /**
      * Builds class using delta quantity (delta means the quantity will be added up to the previous quantity)
-     *
-     * @param int $deltaQuantity
      */
     public static function buildDeltaQuantity(int $deltaQuantity): self
     {
@@ -36,8 +34,6 @@ class StockModification
 
     /**
      * Builds class using fixed quantity (fixed means the new quantity will replace the previous quantity)
-     *
-     * @param int $fixedQuantity
      */
     public static function buildFixedQuantity(int $fixedQuantity): self
     {
@@ -61,9 +57,6 @@ class StockModification
      * @see buildDeltaQuantity
      * @see buildFixedQuantity
      *
-     * @param int|null $deltaQuantity
-     * @param int|null $fixedQuantity
-     *
      * @throws ProductStockConstraintException
      */
     private function __construct(
@@ -75,9 +68,6 @@ class StockModification
         $this->fixedQuantity = $fixedQuantity;
     }
 
-    /**
-     * @param int|null $quantity
-     */
     private function assertDeltaQuantityIsNotZero(?int $quantity): void
     {
         if (0 === $quantity) {

@@ -16,8 +16,6 @@ interface RowActionCollectionInterface extends Iterator
     /**
      * Add row action to collection.
      *
-     * @param RowActionInterface $action
-     *
      * @return self
      */
     public function add(RowActionInterface $action);

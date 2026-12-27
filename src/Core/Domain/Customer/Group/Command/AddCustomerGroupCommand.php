@@ -40,9 +40,6 @@ class AddCustomerGroupCommand
 
     /**
      * @param string[] $localizedNames
-     * @param DecimalNumber $reductionPercent
-     * @param bool $displayPriceTaxExcluded
-     * @param bool $showPrices
      * @param array<int> $shopIds
      */
     public function __construct(

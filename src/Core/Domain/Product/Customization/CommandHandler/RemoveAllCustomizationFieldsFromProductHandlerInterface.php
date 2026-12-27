@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Customization\Command\RemoveAllCus
  */
 interface RemoveAllCustomizationFieldsFromProductHandlerInterface
 {
-    /**
-     * @param RemoveAllCustomizationFieldsFromProductCommand $command
-     */
     public function handle(RemoveAllCustomizationFieldsFromProductCommand $command): void;
 }

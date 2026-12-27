@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\ChangeOrderDeliveryAddressCo
  */
 interface ChangeOrderDeliveryAddressHandlerInterface
 {
-    /**
-     * @param ChangeOrderDeliveryAddressCommand $command
-     */
     public function handle(ChangeOrderDeliveryAddressCommand $command);
 }

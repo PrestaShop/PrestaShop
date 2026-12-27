@@ -23,9 +23,6 @@ class ShopInformation
      */
     private $context;
 
-    /**
-     * @param LegacyContext $legacyContext
-     */
     public function __construct(LegacyContext $legacyContext)
     {
         $this->context = $legacyContext->getContext();

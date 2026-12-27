@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Command\DeleteManufacturerLog
  */
 interface DeleteManufacturerLogoImageHandlerInterface
 {
-    /**
-     * @param DeleteManufacturerLogoImageCommand $command
-     */
     public function handle(DeleteManufacturerLogoImageCommand $command): void;
 }

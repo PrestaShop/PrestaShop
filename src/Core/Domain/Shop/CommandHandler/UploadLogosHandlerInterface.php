@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\Command\UploadLogosCommand;
  */
 interface UploadLogosHandlerInterface
 {
-    /**
-     * @param UploadLogosCommand $command
-     */
     public function handle(UploadLogosCommand $command);
 }

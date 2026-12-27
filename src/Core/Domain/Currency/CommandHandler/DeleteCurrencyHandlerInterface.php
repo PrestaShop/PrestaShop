@@ -15,8 +15,6 @@ interface DeleteCurrencyHandlerInterface
 {
     /**
      * Handles the deletion logic of currency.
-     *
-     * @param DeleteCurrencyCommand $command
      */
     public function handle(DeleteCurrencyCommand $command);
 }

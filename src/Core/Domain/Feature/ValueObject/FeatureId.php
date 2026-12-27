@@ -18,9 +18,6 @@ class FeatureId
      */
     private $featureId;
 
-    /**
-     * @param int $featureId
-     */
     public function __construct(int $featureId)
     {
         $this->assertIsGreaterThanZero($featureId);
@@ -33,8 +30,6 @@ class FeatureId
     }
 
     /**
-     * @param int $featureId
-     *
      * @throws FeatureConstraintException
      */
     private function assertIsGreaterThanZero(int $featureId): void

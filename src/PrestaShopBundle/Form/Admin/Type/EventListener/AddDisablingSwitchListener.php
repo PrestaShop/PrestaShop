@@ -68,8 +68,6 @@ class AddDisablingSwitchListener implements EventSubscriberInterface
     /**
      * On PRE_SET_DATA event we add the disabling switch, we make sure it is only added once, and pre-set its disabled state
      * based on the target initial value and the switch configuration.
-     *
-     * @param PreSetDataEvent $event
      */
     public function addDisablingSwitch(PreSetDataEvent $event): void
     {
@@ -115,10 +113,6 @@ class AddDisablingSwitchListener implements EventSubscriberInterface
         $this->addToggleAttribute($form, $disablingFieldName);
     }
 
-    /**
-     * @param FormInterface $form
-     * @param string $disablingFieldName
-     */
     private function addToggleAttribute(FormInterface $form, string $disablingFieldName): void
     {
         $formConfig = $form->getConfig();

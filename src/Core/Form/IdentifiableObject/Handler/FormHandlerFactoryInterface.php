@@ -16,8 +16,6 @@ interface FormHandlerFactoryInterface
     /**
      * Creates new form handler with given data handler.
      *
-     * @param FormDataHandlerInterface $dataHandler
-     *
      * @return FormHandlerInterface
      */
     public function create(FormDataHandlerInterface $dataHandler);

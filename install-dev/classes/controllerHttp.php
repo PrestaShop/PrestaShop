@@ -311,8 +311,6 @@ class InstallControllerHttp
 
     /**
      * Make a HTTP redirection to a step
-     *
-     * @param string $step
      */
     public function redirect(string $step)
     {
@@ -342,8 +340,6 @@ class InstallControllerHttp
 
     /**
      * Check is given step is already finished
-     *
-     * @param string $step
      */
     public function isStepFinished(string $step): bool
     {
@@ -353,7 +349,6 @@ class InstallControllerHttp
     /**
      * Send AJAX response in JSON format {success: bool, message: string}
      *
-     * @param bool $success
      * @param string $message
      */
     public function ajaxJsonAnswer(bool $success, $message = '', $warning = ''): void

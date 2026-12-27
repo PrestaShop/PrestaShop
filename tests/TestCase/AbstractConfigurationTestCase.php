@@ -77,9 +77,6 @@ abstract class AbstractConfigurationTestCase extends KernelTestCase
         return $this->getMockForAbstractClass(FeatureInterface::class);
     }
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     protected function getDummyMultistoreConfiguration(ShopConstraint $shopConstraint): DummyMultistoreConfiguration
     {
         // we mock the shop context so that its `getShopConstraint` method returns the ShopConstraint from our provider

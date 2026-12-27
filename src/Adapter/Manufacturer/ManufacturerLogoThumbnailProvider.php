@@ -21,9 +21,6 @@ final class ManufacturerLogoThumbnailProvider implements ImageProviderInterface
      */
     private $imageTagSourceParser;
 
-    /**
-     * @param ImageTagSourceParserInterface $imageTagSourceParser
-     */
     public function __construct(
         ImageTagSourceParserInterface $imageTagSourceParser
     ) {

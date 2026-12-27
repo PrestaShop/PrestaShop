@@ -31,9 +31,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 {
     /**
      * @When I update product :productReference with following customization fields:
-     *
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function updateCustomizationFieldsForDefaultShop(string $productReference, TableNode $table): void
     {
@@ -42,10 +39,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 
     /**
      * @When I update product :productReference with following customization fields for shop :shopReference:
-     *
-     * @param string $productReference
-     * @param string $shopReference
-     * @param TableNode $table
      */
     public function updateCustomizationFieldsForShop(string $productReference, TableNode $table, string $shopReference): void
     {
@@ -54,10 +47,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 
     /**
      * @When I update product :productReference with following customization fields for shops :shopReferences:
-     *
-     * @param string $productReference
-     * @param string $shopReferences
-     * @param TableNode $table
      */
     public function updateCustomizationFieldsForShopCollection(string $productReference, TableNode $table, string $shopReferences): void
     {
@@ -66,9 +55,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 
     /**
      * @When I update product :productReference customization field name with text containing :nameLength symbols
-     *
-     * @param string $productReference
-     * @param int $nameLength
      */
     public function addCustomizationFieldWithTooLongName(string $productReference, int $nameLength): void
     {
@@ -95,8 +81,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 
     /**
      * @Given product :productReference requires customization
-     *
-     * @param string $productReference
      */
     public function setProductRequiresCustomization(string $productReference): void
     {
@@ -119,8 +103,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 
     /**
      * @When I remove all customization fields from product :productReference
-     *
-     * @param string $productReference
      */
     public function updateCustomizationFieldsWithEmptyArray(string $productReference): void
     {
@@ -177,9 +159,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 
     /**
      * @Then /^product "(.+)" should (not be customizable|allow customization|require customization)$/
-     *
-     * @param string $productReference
-     * @param string $customizability
      */
     public function assertCustomizabilityForDefaultShop(string $productReference, string $customizability): void
     {
@@ -188,9 +167,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 
     /**
      * @Then /^product "(.+)" should (not be customizable|allow customization|require customization) for shops "(.+)"$/
-     *
-     * @param string $productReference
-     * @param string $customizability
      */
     public function assertCustomizabilityForShops(string $productReference, string $customizability, string $shopReferences): void
     {
@@ -201,9 +177,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 
     /**
      * @Then product :productReference should have following customization fields:
-     *
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function assertCustomizationFieldsForDefaultShop(string $productReference, TableNode $table): void
     {
@@ -212,9 +185,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 
     /**
      * @Then product :productReference should have following customization fields for shop(s) :shopReferences:
-     *
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function assertCustomizationFieldsForShops(string $productReference, TableNode $table, string $shopReferences): void
     {
@@ -225,10 +195,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 
     /**
      * @Then product :productReference should have :expectedCount customizable :customizationType field(s)
-     *
-     * @param string $productReference
-     * @param int $expectedCount
-     * @param string $customizationType
      */
     public function assertCustomizationOptionsForDefaultShop(string $productReference, int $expectedCount, string $customizationType): void
     {
@@ -237,10 +203,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
 
     /**
      * @Then product :productReference should have :expectedCount customizable :customizationType field(s) for shop(s) :shopReferences
-     *
-     * @param string $productReference
-     * @param int $expectedCount
-     * @param string $customizationType
      */
     public function assertCustomizationOptionsForShops(string $productReference, int $expectedCount, string $customizationType, string $shopReferences): void
     {
@@ -289,11 +251,6 @@ class UpdateCustomizationFieldsFeatureContext extends AbstractProductFeatureCont
         );
     }
 
-    /**
-     * @param string $productReference
-     * @param array $fieldReferences
-     * @param array $fieldsForUpdate
-     */
     private function updateProductCustomizationFields(string $productReference, array $fieldReferences, array $fieldsForUpdate, ShopConstraint $shopConstraint): void
     {
         try {

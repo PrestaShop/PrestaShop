@@ -19,10 +19,6 @@ class ProductCombination
      */
     private $combinationName;
 
-    /**
-     * @param int $combinationId
-     * @param string $combinationName
-     */
     public function __construct(
         int $combinationId,
         string $combinationName

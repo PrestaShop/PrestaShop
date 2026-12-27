@@ -56,10 +56,6 @@ class CommandBuilderConfig
     }
 
     /**
-     * @param string $propertyPath
-     * @param string $commandSetter
-     * @param string $propertyType
-     *
      * @return static
      *
      * @throws DataFieldException
@@ -77,10 +73,6 @@ class CommandBuilderConfig
     }
 
     /**
-     * @param string $propertyPath
-     * @param string $commandSetter
-     * @param string $propertyType
-     *
      * @return static
      *
      * @throws DataFieldException
@@ -98,7 +90,6 @@ class CommandBuilderConfig
     }
 
     /**
-     * @param string $commandSetter
      * @param array<string, string|array<string, mixed>> $dataFieldDescriptions
      *
      * @return static
@@ -116,7 +107,6 @@ class CommandBuilderConfig
     }
 
     /**
-     * @param string $commandSetter
      * @param array<string, string|array<string, mixed>> $dataFieldDescriptions
      *
      * @return static
@@ -165,7 +155,6 @@ class CommandBuilderConfig
     }
 
     /**
-     * @param string $path
      * @param string|array<string, mixed> $dataFieldDescription
      *
      * @throws DataFieldException

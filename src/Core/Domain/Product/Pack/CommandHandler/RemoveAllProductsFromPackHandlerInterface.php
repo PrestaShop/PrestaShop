@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Pack\Command\RemoveAllProductsFrom
  */
 interface RemoveAllProductsFromPackHandlerInterface
 {
-    /**
-     * @param RemoveAllProductsFromPackCommand $command
-     */
     public function handle(RemoveAllProductsFromPackCommand $command): void;
 }

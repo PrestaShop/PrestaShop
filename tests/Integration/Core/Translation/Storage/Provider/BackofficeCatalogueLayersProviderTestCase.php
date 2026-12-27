@@ -98,9 +98,6 @@ class BackofficeCatalogueLayersProviderTestCase extends AbstractCatalogueLayersP
         $this->assertResultIsAsExpected($expected, $catalogue);
     }
 
-    /**
-     * @param array $databaseContent
-     */
     protected function getProvider(array $databaseContent = []): CoreCatalogueLayersProvider
     {
         $providerDefinition = new BackofficeProviderDefinition();

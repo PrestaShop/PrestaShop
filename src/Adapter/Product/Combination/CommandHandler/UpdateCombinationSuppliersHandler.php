@@ -28,11 +28,6 @@ class UpdateCombinationSuppliersHandler extends AbstractProductSupplierHandler i
      */
     private $productSupplierUpdater;
 
-    /**
-     * @param CombinationRepository $combinationRepository
-     * @param ProductSupplierRepository $productSupplierRepository
-     * @param ProductSupplierUpdater $productSupplierUpdater
-     */
     public function __construct(
         CombinationRepository $combinationRepository,
         ProductSupplierRepository $productSupplierRepository,

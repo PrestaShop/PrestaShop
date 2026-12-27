@@ -27,7 +27,6 @@ class AddFeatureValueCommand
     private $localizedValues;
 
     /**
-     * @param int $featureId
      * @param string[] $localizedValues
      */
     public function __construct(int $featureId, array $localizedValues)

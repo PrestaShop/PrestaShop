@@ -23,8 +23,6 @@ use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Exception\PermissionUpd
 final class UpdateModulePermissionsHandler implements UpdateModulePermissionsHandlerInterface
 {
     /**
-     * @param UpdateModulePermissionsCommand $command
-     *
      * @throws PermissionUpdateException
      */
     public function handle(UpdateModulePermissionsCommand $command): void

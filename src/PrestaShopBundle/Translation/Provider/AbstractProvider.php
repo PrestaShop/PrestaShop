@@ -202,8 +202,6 @@ abstract class AbstractProvider implements ProviderInterface, XliffCatalogueInte
     /**
      * Empties out the catalogue by removing translations but leaving keys
      *
-     * @param MessageCatalogueInterface $messageCatalogue
-     *
      * @return MessageCatalogueInterface Empty the catalogue
      */
     public function emptyCatalogue(MessageCatalogueInterface $messageCatalogue)

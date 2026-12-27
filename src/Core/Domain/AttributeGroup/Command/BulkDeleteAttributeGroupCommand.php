@@ -38,8 +38,6 @@ final class BulkDeleteAttributeGroupCommand
     }
 
     /**
-     * @param array $attributeGroupIds
-     *
      * @throws AttributeGroupConstraintException
      */
     private function setAttributeGroupIds(array $attributeGroupIds)

@@ -12,9 +12,6 @@ namespace PrestaShop\PrestaShop\Core\Product\Search;
 interface FacetsRendererInterface
 {
     /**
-     * @param ProductSearchContext $context
-     * @param ProductSearchResult $result
-     *
      * @return string HTML content is expected here
      */
     public function renderFacets(
@@ -23,9 +20,6 @@ interface FacetsRendererInterface
     );
 
     /**
-     * @param ProductSearchContext $context
-     * @param ProductSearchResult $result
-     *
      * @return string HTML content is expected here
      */
     public function renderActiveFilters(

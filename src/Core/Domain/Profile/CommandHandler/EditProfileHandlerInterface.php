@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Profile\Command\EditProfileCommand;
  */
 interface EditProfileHandlerInterface
 {
-    /**
-     * @param EditProfileCommand $command
-     */
     public function handle(EditProfileCommand $command);
 }

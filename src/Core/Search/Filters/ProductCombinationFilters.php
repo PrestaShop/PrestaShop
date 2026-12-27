@@ -78,9 +78,6 @@ class ProductCombinationFilters extends ShopFilters
         ];
     }
 
-    /**
-     * @param int $productId
-     */
     public static function generateFilterId(int $productId): string
     {
         return self::FILTER_PREFIX . $productId;

@@ -12,8 +12,5 @@ use PrestaShop\PrestaShop\Core\Domain\Shipment\Command\EditShipment;
 
 interface EditShipmentHandlerInterface
 {
-    /**
-     * @param EditShipment $command
-     */
     public function handle(EditShipment $command): void;
 }

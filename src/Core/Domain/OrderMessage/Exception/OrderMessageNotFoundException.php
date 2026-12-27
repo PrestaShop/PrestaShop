@@ -19,12 +19,6 @@ class OrderMessageNotFoundException extends OrderMessageException
      */
     private $orderMessageId;
 
-    /**
-     * @param OrderMessageId $orderMessageId
-     * @param string $message
-     * @param int $code
-     * @param Throwable|null $previous
-     */
     public function __construct(
         OrderMessageId $orderMessageId,
         string $message = '',

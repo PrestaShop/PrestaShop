@@ -23,13 +23,6 @@ use Symfony\Component\DependencyInjection\Container;
  */
 class DoctrineGridDataFactory implements GridDataFactoryInterface
 {
-    /**
-     * @param DoctrineQueryBuilderInterface $gridQueryBuilder
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param QueryParserInterface $queryParser
-     * @param string $gridId
-     * @param ExtraPropertiesGridQueryBuilderModifier|null $extraPropertiesGridQueryBuilderModifier
-     */
     public function __construct(
         protected DoctrineQueryBuilderInterface $gridQueryBuilder,
         protected HookDispatcherInterface $hookDispatcher,
@@ -78,9 +71,6 @@ class DoctrineGridDataFactory implements GridDataFactoryInterface
         );
     }
 
-    /**
-     * @param QueryBuilder $queryBuilder
-     */
     private function getRawQuery(QueryBuilder $queryBuilder): string
     {
         $query = $queryBuilder->getSQL();

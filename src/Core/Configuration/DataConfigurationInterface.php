@@ -17,16 +17,12 @@ interface DataConfigurationInterface
     public function getConfiguration();
 
     /**
-     * @param array $configuration
-     *
      * @return array if not empty, populated by validation errors
      */
     public function updateConfiguration(array $configuration);
 
     /**
      * Ensure the parameters passed are valid.
-     *
-     * @param array $configuration
      *
      * @return bool Returns true if no exception are thrown
      */

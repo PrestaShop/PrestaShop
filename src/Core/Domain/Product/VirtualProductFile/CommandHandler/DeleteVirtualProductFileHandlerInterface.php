@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\VirtualProductFile\Command\DeleteV
  */
 interface DeleteVirtualProductFileHandlerInterface
 {
-    /**
-     * @param DeleteVirtualProductFileCommand $command
-     */
     public function handle(DeleteVirtualProductFileCommand $command): void;
 }

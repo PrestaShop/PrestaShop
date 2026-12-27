@@ -26,10 +26,6 @@ final class CreditSlipGridDataFactory implements GridDataFactoryInterface
      */
     private $translator;
 
-    /**
-     * @param GridDataFactoryInterface $creditSlipDataFactory
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         GridDataFactoryInterface $creditSlipDataFactory,
         TranslatorInterface $translator
@@ -57,8 +53,6 @@ final class CreditSlipGridDataFactory implements GridDataFactoryInterface
     }
 
     /**
-     * @param array $creditSlips
-     *
      * @return array
      */
     private function applyModification(array $creditSlips)

@@ -19,9 +19,6 @@ final class CmsProvider implements UrlProviderInterface
      */
     private $link;
 
-    /**
-     * @param Link $link
-     */
     public function __construct(Link $link)
     {
         $this->link = $link;

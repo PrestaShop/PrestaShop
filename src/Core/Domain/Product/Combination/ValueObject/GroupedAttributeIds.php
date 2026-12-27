@@ -29,9 +29,6 @@ class GroupedAttributeIds
     private $attributeIds = [];
 
     /**
-     * @param int $attributeGroupId
-     * @param array $attributeIds
-     *
      * @throws AttributeConstraintException
      * @throws AttributeGroupConstraintException
      */

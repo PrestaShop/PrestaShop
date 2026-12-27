@@ -35,9 +35,6 @@ class EditZoneCommand
      */
     private $shopAssociation;
 
-    /**
-     * @param int $zoneId
-     */
     public function __construct(int $zoneId)
     {
         $this->zoneId = new ZoneId($zoneId);
@@ -53,9 +50,6 @@ class EditZoneCommand
         return $this->name;
     }
 
-    /**
-     * @param string $name
-     */
     public function setName(string $name): self
     {
         $this->name = $name;
@@ -68,9 +62,6 @@ class EditZoneCommand
         return $this->enabled;
     }
 
-    /**
-     * @param bool $enabled
-     */
     public function setEnabled(bool $enabled): self
     {
         $this->enabled = $enabled;
@@ -83,9 +74,6 @@ class EditZoneCommand
         return $this->shopAssociation;
     }
 
-    /**
-     * @param array|null $shopAssociation
-     */
     public function setShopAssociation(?array $shopAssociation): self
     {
         $this->shopAssociation = $shopAssociation;

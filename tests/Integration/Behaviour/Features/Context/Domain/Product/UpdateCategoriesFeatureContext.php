@@ -22,9 +22,6 @@ class UpdateCategoriesFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @When I assign product :productReference to following categories:
-     *
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function assignToCategoriesForDefaultShop(string $productReference, TableNode $table)
     {
@@ -33,10 +30,6 @@ class UpdateCategoriesFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I assign product :productReference to following categories for shop :shopReference:
-     *
-     * @param string $productReference
-     * @param TableNode $table
-     * @param string $shopReference
      */
     public function assignToCategoriesForSpecificShop(string $productReference, TableNode $table, string $shopReference)
     {
@@ -45,10 +38,6 @@ class UpdateCategoriesFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I assign product :productReference to following categories for shops :shopReferences:
-     *
-     * @param string $productReference
-     * @param TableNode $table
-     * @param string $shopReferences
      */
     public function assignToCategoriesForSpecificShopCollection(string $productReference, TableNode $table, string $shopReferences)
     {
@@ -57,9 +46,6 @@ class UpdateCategoriesFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I assign product :productReference to following categories for all shops:
-     *
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function assignToCategoriesForAllShops(string $productReference, TableNode $table)
     {
@@ -68,9 +54,6 @@ class UpdateCategoriesFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should be assigned to following categories:
-     *
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function assertProductCategoriesForDefaultShop(string $productReference, TableNode $table)
     {
@@ -79,10 +62,6 @@ class UpdateCategoriesFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should be assigned to following categories for shop(s) :shopReferences:
-     *
-     * @param string $productReference
-     * @param TableNode $table
-     * @param string $shopReferences
      */
     public function assertProductCategoriesForShops(string $productReference, TableNode $table, string $shopReferences)
     {
@@ -93,8 +72,6 @@ class UpdateCategoriesFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I delete all categories from product :productReference
-     *
-     * @param string $productReference
      */
     public function deleteAllProductCategoriesForDefaultShop(string $productReference)
     {
@@ -103,9 +80,6 @@ class UpdateCategoriesFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I delete all categories from product :productReference for shop :shopReference
-     *
-     * @param string $productReference
-     * @param string $shopReference
      */
     public function deleteAllProductCategoriesForShop(string $productReference, string $shopReference)
     {
@@ -114,8 +88,6 @@ class UpdateCategoriesFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I delete all categories from product :productReference for all shops
-     *
-     * @param string $productReference
      */
     public function deleteAllProductCategoriesForAllShops(string $productReference)
     {
@@ -229,11 +201,6 @@ class UpdateCategoriesFeatureContext extends AbstractProductFeatureContext
         );
     }
 
-    /**
-     * @param int $productId
-     * @param int $defaultCategoryId
-     * @param array $categoryIds
-     */
     private function assignProductToCategories(int $productId, int $defaultCategoryId, array $categoryIds, ShopConstraint $shopConstraint): void
     {
         try {

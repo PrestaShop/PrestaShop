@@ -18,9 +18,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 class GeoCoordinatesType extends AbstractType
 {
-    /**
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         private readonly TranslatorInterface $translator
     ) {

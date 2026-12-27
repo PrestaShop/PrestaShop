@@ -75,9 +75,6 @@ class CustomerController extends PrestaShopAdminController
 {
     /**
      * Show customers listing.
-     *
-     * @param Request $request
-     * @param CustomerFilters $filters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index', message: 'You do not have permission to view this.')]
     public function indexAction(
@@ -112,8 +109,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Show customer create form & handle processing of it.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function createAction(
@@ -184,9 +179,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Show customer edit form & handle processing of it.
-     *
-     * @param int $customerId
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index')]
     public function editAction(
@@ -251,15 +243,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * View customer information.
-     *
-     * @param int $customerId
-     * @param Request $request
-     * @param CustomerDiscountFilters $customerDiscountFilters
-     * @param CustomerAddressFilters $customerAddressFilters
-     * @param CustomerCartFilters $customerCartFilters
-     * @param CustomerOrderFilters $customerOrderFilters
-     * @param CustomerBoughtProductFilters $customerBoughtProductFilters
-     * @param CustomerViewedProductFilters $customerViewedProductFilters
      */
     #[DemoRestricted(redirectRoute: 'admin_customers_index')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index')]
@@ -388,9 +371,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Set private note about customer.
-     *
-     * @param int $customerId
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index')]
     public function setPrivateNoteAction(int $customerId, Request $request): RedirectResponse
@@ -426,9 +406,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Transforms guest to customer
-     *
-     * @param int $customerId
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index')]
     public function transformGuestToCustomerAction(
@@ -460,8 +437,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Sets required fields for customer
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index')]
     public function setRequiredFieldsAction(Request $request): RedirectResponse
@@ -482,8 +457,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Search for customers by query.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function searchAction(Request $request): JsonResponse
@@ -529,8 +502,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Provides customer information for address creation in json format
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function getCustomerInformationAction(Request $request): JsonResponse
@@ -559,8 +530,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Toggle customer status.
-     *
-     * @param int $customerId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index', message: 'You do not have permission to edit this.')]
     public function toggleStatusAction(int $customerId): JsonResponse
@@ -590,8 +559,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Toggle customer newsletter subscription status.
-     *
-     * @param int $customerId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index', message: 'You do not have permission to edit this.')]
     public function toggleNewsletterSubscriptionAction(int $customerId): JsonResponse
@@ -623,8 +590,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Toggle customer partner offer subscription status.
-     *
-     * @param int $customerId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index', message: 'You do not have permission to edit this.')]
     public function togglePartnerOfferSubscriptionAction(int $customerId): JsonResponse
@@ -654,8 +619,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Delete customers in bulk action.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index', message: 'You do not have permission to delete this.')]
     public function deleteBulkAction(Request $request): RedirectResponse
@@ -692,8 +655,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Delete customer.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index', message: 'You do not have permission to delete this.')]
     public function deleteAction(Request $request): RedirectResponse
@@ -725,8 +686,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Enable customers in bulk action.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index', message: 'You do not have permission to edit this.')]
     public function enableBulkAction(Request $request): RedirectResponse
@@ -750,8 +709,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Disable customers in bulk action.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_customers_index', message: 'You do not have permission to edit this.')]
     public function disableBulkAction(Request $request): RedirectResponse
@@ -775,8 +732,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Export filtered customers
-     *
-     * @param CustomerFilters $filters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function exportAction(
@@ -829,9 +784,6 @@ class CustomerController extends PrestaShopAdminController
             ->setFileName('customer_' . date('Y-m-d_His') . '.csv');
     }
 
-    /**
-     * @param int $customerId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function getCartsAction(int $customerId): JsonResponse
     {
@@ -849,9 +801,6 @@ class CustomerController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $customerId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function getOrdersAction(int $customerId): JsonResponse
     {
@@ -879,8 +828,6 @@ class CustomerController extends PrestaShopAdminController
     /**
      * If customer form is submitted and groups are not selected
      * we add empty groups to request
-     *
-     * @param Request $request
      */
     private function addGroupSelectionToRequest(Request $request): void
     {
@@ -902,8 +849,6 @@ class CustomerController extends PrestaShopAdminController
 
     /**
      * Get errors that can be used to translate exceptions into user friendly messages
-     *
-     * @param Exception $e
      */
     private function getErrorMessages(Exception $e): array
     {

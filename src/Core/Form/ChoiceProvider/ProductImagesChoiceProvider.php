@@ -31,9 +31,6 @@ final class ProductImagesChoiceProvider implements ConfigurableFormChoiceProvide
      */
     private $contextShopId;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     */
     public function __construct(
         CommandBusInterface $queryBus,
         int $defaultShopId,

@@ -16,10 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\FeatureValue\Exception\InvalidProd
 
 class SetCombinationFeatureValuesCommandTest extends TestCase
 {
-    /**
-     * @param int $combinationId
-     * @param array $featureValues
-     */
     #[DataProvider('getValidInput')]
     public function testValidInput(int $combinationId, array $featureValues)
     {
@@ -27,11 +23,6 @@ class SetCombinationFeatureValuesCommandTest extends TestCase
         new SetCombinationFeatureValuesCommand($combinationId, $featureValues);
     }
 
-    /**
-     * @param int $combinationId
-     * @param array $featureValues
-     * @param string $expectedException
-     */
     #[DataProvider('getInvalidInput')]
     public function testInvalidInput(int $combinationId, array $featureValues, string $expectedException)
     {

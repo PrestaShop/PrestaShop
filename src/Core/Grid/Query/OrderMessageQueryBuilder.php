@@ -42,13 +42,6 @@ final class OrderMessageQueryBuilder implements DoctrineQueryBuilderInterface
      */
     private $doctrineSearchCriteriaApplicator;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param int $contextLanguageId
-     * @param DoctrineFilterApplicatorInterface $doctrineFilterApplicator
-     * @param DoctrineSearchCriteriaApplicatorInterface $doctrineSearchCriteriaApplicator
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -90,9 +83,6 @@ final class OrderMessageQueryBuilder implements DoctrineQueryBuilderInterface
         return $qb;
     }
 
-    /**
-     * @param SearchCriteriaInterface $criteria
-     */
     private function buildBaseQuery(SearchCriteriaInterface $criteria): QueryBuilder
     {
         $qb = $this->connection->createQueryBuilder();

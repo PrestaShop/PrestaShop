@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Tax\Command\BulkToggleTaxStatusCommand;
  */
 interface BulkToggleTaxStatusHandlerInterface
 {
-    /**
-     * @param BulkToggleTaxStatusCommand $command
-     */
     public function handle(BulkToggleTaxStatusCommand $command);
 }

@@ -67,9 +67,6 @@ final class AvailableCarriersForShipmentChoiceProvider implements ConfigurableFo
         );
     }
 
-    /**
-     * @param array $options
-     */
     private function resolveOptions(array $options): array
     {
         $resolver = new OptionsResolver();

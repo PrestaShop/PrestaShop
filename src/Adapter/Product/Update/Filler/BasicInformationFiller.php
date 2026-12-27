@@ -23,9 +23,6 @@ class BasicInformationFiller implements ProductFillerInterface
      */
     private $defaultLanguageId;
 
-    /**
-     * @param int $defaultLanguageId
-     */
     public function __construct(
         int $defaultLanguageId
     ) {

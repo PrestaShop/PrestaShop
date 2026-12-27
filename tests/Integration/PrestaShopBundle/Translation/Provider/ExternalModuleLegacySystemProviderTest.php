@@ -70,7 +70,6 @@ class ExternalModuleLegacySystemProviderTest extends KernelTestCase
 
     /**
      * @param string $locale
-     * @param array $expected
      */
     #[DataProvider('provideTestCases')]
     public function testTranslationsCatalogueIsBuiltFromKeysFoundInSourceAndTranslationsInLegacyFiles(

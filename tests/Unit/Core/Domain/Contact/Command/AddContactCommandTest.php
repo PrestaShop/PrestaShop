@@ -16,9 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Contact\Exception\ContactConstraintExcepti
  */
 class AddContactCommandTest extends TestCase
 {
-    /**
-     * @param array $incorrectTitle
-     */
     #[DataProvider('getIncorrectTitles')]
     public function testItThrowsAnExceptionOnIncorrectTitle(array $incorrectTitle): void
     {

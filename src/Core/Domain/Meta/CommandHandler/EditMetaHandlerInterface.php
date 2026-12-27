@@ -15,8 +15,6 @@ interface EditMetaHandlerInterface
 {
     /**
      * Handles meta entity editing.
-     *
-     * @param EditMetaCommand $command
      */
     public function handle(EditMetaCommand $command);
 }

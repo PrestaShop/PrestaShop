@@ -15,8 +15,6 @@ interface CloseShowcaseCardHandlerInterface
 {
     /**
      * Closes a showcase card permanently
-     *
-     * @param CloseShowcaseCardCommand $command
      */
     public function handle(CloseShowcaseCardCommand $command);
 }

@@ -20,9 +20,6 @@ class StepList implements IteratorAggregate
      */
     private $stepNames = [];
 
-    /**
-     * @param array $stepConfig
-     */
     public function __construct(array $stepConfig)
     {
         foreach ($stepConfig as $key => $config) {

@@ -37,12 +37,6 @@ class OrderProductCustomizationForViewing
      */
     private $allowHtml;
 
-    /**
-     * @param int $type
-     * @param string $name
-     * @param string $value
-     * @param bool $allowHtml
-     */
     public function __construct(int $type, string $name, string $value, bool $allowHtml = false)
     {
         $this->type = $type;

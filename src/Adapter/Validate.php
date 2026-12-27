@@ -58,8 +58,6 @@ class Validate
 
     /**
      * Check for a given email validity.
-     *
-     * @param string $email
      */
     public function isEmail(string $email): bool
     {

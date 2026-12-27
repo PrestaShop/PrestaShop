@@ -52,14 +52,7 @@ class CartShipping
     private $isVirtual;
 
     /**
-     * @param string $shippingPrice
-     * @param bool $freeShipping
      * @param CartDeliveryOption[] $deliveryOptions
-     * @param int|null $selectedCarrierId
-     * @param bool $isGift
-     * @param bool $isRecycledPackaging
-     * @param string $giftMessage
-     * @param bool $isVirtual
      */
     public function __construct(
         string $shippingPrice,

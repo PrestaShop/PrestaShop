@@ -24,8 +24,6 @@ abstract class AbstractFormTester extends KernelTestCase
     }
 
     /**
-     * @param string $type
-     * @param array $options
      * @param null $data
      */
     protected function createForm(string $type, array $options = [], $data = null): FormInterface
@@ -34,8 +32,6 @@ abstract class AbstractFormTester extends KernelTestCase
     }
 
     /**
-     * @param string $type
-     * @param array $options
      * @param null $data
      */
     protected function createFormBuilder(string $type, array $options = [], $data = null): FormBuilderInterface
@@ -44,9 +40,6 @@ abstract class AbstractFormTester extends KernelTestCase
     }
 
     /**
-     * @param string $name
-     * @param string $type
-     * @param array $options
      * @param null $data
      */
     protected function createNamedBuilder(string $name, string $type, array $options = [], $data = null): FormBuilderInterface

@@ -29,8 +29,6 @@ class AttributeGroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param AttributeGroup $attributeGroup
-     *
      * @throws CoreException
      */
     public function add(AttributeGroup $attributeGroup): AttributeGroupId
@@ -55,8 +53,6 @@ class AttributeGroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param AttributeGroupId $attributeGroupId
-     *
      * @throws ShopAssociationNotFound
      * @throws CoreException
      */
@@ -73,7 +69,6 @@ class AttributeGroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ShopConstraint $shopConstraint
      * @param AttributeGroupId[] $attributeGroupIds get only certain attribute groups (e.g. when need to get only certain combinations attributes groups)
      *
      * @return array<int, AttributeGroup> array key is the id of attribute group

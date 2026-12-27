@@ -23,7 +23,6 @@ class BulkUpdateDiscountsStatusCommand
 
     /**
      * @param int[] $discountIds
-     * @param bool $newStatus
      *
      * @throws DiscountConstraintException
      */

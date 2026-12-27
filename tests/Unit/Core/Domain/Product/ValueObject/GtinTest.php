@@ -24,9 +24,6 @@ class GtinTest extends TestCase
         Assert::assertSame('97802013796212', $gtin->getValue());
     }
 
-    /**
-     * @param string $value
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(string $value): void
     {

@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPage\QueryResult\EditableCmsPage;
 interface GetCmsPageForEditingHandlerInterface
 {
     /**
-     * @param GetCmsPageForEditing $query
-     *
      * @return EditableCmsPage
      */
     public function handle(GetCmsPageForEditing $query);

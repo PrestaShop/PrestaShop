@@ -39,13 +39,6 @@ class CartProductUpdate
      */
     private $created;
 
-    /**
-     * @param int $productId
-     * @param int $combinationId
-     * @param int $deltaQuantity
-     * @param bool $created
-     * @param int $customizationId
-     */
     public function __construct(int $productId, int $combinationId, int $deltaQuantity, bool $created, int $customizationId = 0)
     {
         $this->productId = new ProductId($productId);
@@ -55,9 +48,6 @@ class CartProductUpdate
         $this->created = $created;
     }
 
-    /**
-     * @param CartProductUpdate $cartProductUpdate
-     */
     public function productMatches(CartProductUpdate $cartProductUpdate): bool
     {
         if ($this->getProductId()->getValue() !== $cartProductUpdate->getProductId()->getValue()) {
@@ -93,8 +83,6 @@ class CartProductUpdate
     }
 
     /**
-     * @param int $deltaQuantity
-     *
      * @return $this
      */
     public function setDeltaQuantity(int $deltaQuantity): self

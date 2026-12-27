@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\OrderReturn\QueryResult\OrderReturnForEdit
  */
 interface GetOrderReturnForEditingHandlerInterface
 {
-    /**
-     * @param GetOrderReturnForEditing $query
-     */
     public function handle(GetOrderReturnForEditing $query): OrderReturnForEditing;
 }

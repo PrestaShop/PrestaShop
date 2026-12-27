@@ -43,10 +43,6 @@ class AddCartRuleToOrderCommand
     private $orderInvoiceId;
 
     /**
-     * @param int $orderId
-     * @param string $cartRuleName
-     * @param string $cartRuleType
-     * @param string|null $value
      * @param int|null $orderInvoiceId
      */
     public function __construct(

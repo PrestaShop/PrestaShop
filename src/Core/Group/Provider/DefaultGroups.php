@@ -26,11 +26,6 @@ class DefaultGroups
      */
     private $customersGroup;
 
-    /**
-     * @param DefaultGroup $visitorsGroup
-     * @param DefaultGroup $guestsGroup
-     * @param DefaultGroup $customersGroup
-     */
     public function __construct(DefaultGroup $visitorsGroup, DefaultGroup $guestsGroup, DefaultGroup $customersGroup)
     {
         $this->visitorsGroup = $visitorsGroup;

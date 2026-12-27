@@ -18,9 +18,6 @@ class GetCustomerOrders
      */
     private $customerId;
 
-    /**
-     * @param int $customerId
-     */
     public function __construct(int $customerId)
     {
         $this->customerId = new CustomerId($customerId);

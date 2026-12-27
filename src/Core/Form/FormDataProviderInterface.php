@@ -21,8 +21,6 @@ interface FormDataProviderInterface
     /**
      * Persists form Data in Database and Filesystem.
      *
-     * @param array $data
-     *
      * @return array $errors if data can't persisted an array of errors messages
      *
      * @throws UndefinedOptionsException

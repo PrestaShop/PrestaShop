@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\QueryResult\AddressCreationCustom
  */
 interface GetCustomerForAddressCreationHandlerInterface
 {
-    /**
-     * @param GetCustomerForAddressCreation $query
-     */
     public function handle(GetCustomerForAddressCreation $query): AddressCreationCustomerInformation;
 }

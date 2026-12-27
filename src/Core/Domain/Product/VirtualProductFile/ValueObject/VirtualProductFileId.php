@@ -20,9 +20,6 @@ class VirtualProductFileId
      */
     private $value;
 
-    /**
-     * @param int $virtualProductFileId
-     */
     public function __construct(int $virtualProductFileId)
     {
         $this->assertValueIsGreaterThanZero($virtualProductFileId);
@@ -35,8 +32,6 @@ class VirtualProductFileId
     }
 
     /**
-     * @param int $value
-     *
      * @throws VirtualProductFileConstraintException
      */
     private function assertValueIsGreaterThanZero(int $value): void

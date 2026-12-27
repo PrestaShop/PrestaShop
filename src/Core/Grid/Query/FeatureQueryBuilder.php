@@ -32,9 +32,7 @@ class FeatureQueryBuilder extends AbstractDoctrineQueryBuilder
     private $featureRepository;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
      */
     public function __construct(
         Connection $connection,
@@ -87,8 +85,6 @@ class FeatureQueryBuilder extends AbstractDoctrineQueryBuilder
     }
 
     /**
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @throws InvalidArgumentException
      */
     private function getQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder

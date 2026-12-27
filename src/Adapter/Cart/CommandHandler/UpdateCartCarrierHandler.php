@@ -26,9 +26,6 @@ final class UpdateCartCarrierHandler extends AbstractCartHandler implements Upda
      */
     private $contextStateManager;
 
-    /**
-     * @param ContextStateManager $contextStateManager
-     */
     public function __construct(ContextStateManager $contextStateManager)
     {
         $this->contextStateManager = $contextStateManager;
@@ -57,8 +54,6 @@ final class UpdateCartCarrierHandler extends AbstractCartHandler implements Upda
     }
 
     /**
-     * @param int $carrierId
-     *
      * @throws CartConstraintException
      */
     private function assertActiveCarrier(int $carrierId): void
@@ -85,8 +80,6 @@ final class UpdateCartCarrierHandler extends AbstractCartHandler implements Upda
      *
      * However the structure of deliveryOptions is still used with comma in legacy, so
      * this method provides assurance for deliveryOption structure until major refactoring
-     *
-     * @param int $carrierId
      */
     private function formatLegacyDeliveryOptionFromCarrierId(int $carrierId): string
     {

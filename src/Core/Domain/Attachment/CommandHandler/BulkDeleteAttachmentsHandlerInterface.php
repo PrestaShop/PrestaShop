@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Attachment\Command\BulkDeleteAttachmentsCo
  */
 interface BulkDeleteAttachmentsHandlerInterface
 {
-    /**
-     * @param BulkDeleteAttachmentsCommand $command
-     */
     public function handle(BulkDeleteAttachmentsCommand $command);
 }

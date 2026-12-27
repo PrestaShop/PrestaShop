@@ -20,9 +20,6 @@ class GetStateForEditing
      */
     private $stateId;
 
-    /**
-     * @param int $stateId
-     */
     public function __construct(int $stateId)
     {
         $this->stateId = new StateId($stateId);

@@ -28,11 +28,6 @@ class PackedProduct
      */
     private $combinationId;
 
-    /**
-     * @param int $productId
-     * @param int $quantity
-     * @param int $combinationId
-     */
     public function __construct(
         int $productId,
         int $quantity,

@@ -33,12 +33,6 @@ class CombinationFeatureValue
      */
     private $custom;
 
-    /**
-     * @param int $featureId
-     * @param int $featureValueId
-     * @param array $localizedValues
-     * @param bool $custom
-     */
     public function __construct(
         int $featureId,
         int $featureValueId,

@@ -24,10 +24,7 @@ class TaxRuleQueryBuilder extends AbstractDoctrineQueryBuilder
     private $searchCriteriaApplicator;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param LanguageContext $languageContext
      */
     public function __construct(
         Connection $connection,
@@ -86,8 +83,6 @@ class TaxRuleQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Gets query builder with the common sql used for displaying tax rule groups list and applying filter actions.
-     *
-     * @param array $filters
      */
     private function getQueryBuilder(array $filters): QueryBuilder
     {
@@ -139,10 +134,6 @@ class TaxRuleQueryBuilder extends AbstractDoctrineQueryBuilder
         return $qb;
     }
 
-    /**
-     * @param QueryBuilder $qb
-     * @param array $filters
-     */
     private function applyFilters(QueryBuilder $qb, array $filters): void
     {
         // country_id, country_name, state_name and tax_name match the column aliases so the same field

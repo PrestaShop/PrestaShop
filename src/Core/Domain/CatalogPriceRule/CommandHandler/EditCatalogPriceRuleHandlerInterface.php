@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\EditCatalogPriceR
  */
 interface EditCatalogPriceRuleHandlerInterface
 {
-    /**
-     * @param EditCatalogPriceRuleCommand $command
-     */
     public function handle(EditCatalogPriceRuleCommand $command);
 }

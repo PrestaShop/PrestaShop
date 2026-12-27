@@ -28,9 +28,6 @@ final class BackUrlRedirectResponseListener
      */
     private $employeeId;
 
-    /**
-     * @param BackUrlProvider $backUrlProvider
-     */
     public function __construct(
         BackUrlProvider $backUrlProvider,
         LegacyContext $legacyContext

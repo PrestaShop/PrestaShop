@@ -25,8 +25,6 @@ use Shop;
 abstract class AbstractCartHandler
 {
     /**
-     * @param CartId $cartId
-     *
      * @return Cart
      *
      * @throws CartNotFoundException
@@ -46,10 +44,6 @@ abstract class AbstractCartHandler
         return $cart;
     }
 
-    /**
-     * @param ContextStateManager $contextStateManager
-     * @param Cart $cart
-     */
     protected function setCartContext(ContextStateManager $contextStateManager, Cart $cart): void
     {
         $contextStateManager

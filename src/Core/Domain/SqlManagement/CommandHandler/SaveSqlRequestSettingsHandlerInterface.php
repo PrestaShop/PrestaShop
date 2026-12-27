@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Command\SaveSqlRequestSettin
  */
 interface SaveSqlRequestSettingsHandlerInterface
 {
-    /**
-     * @param SaveSqlRequestSettingsCommand $command
-     */
     public function handle(SaveSqlRequestSettingsCommand $command);
 }

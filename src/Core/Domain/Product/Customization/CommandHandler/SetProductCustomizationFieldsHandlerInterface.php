@@ -17,8 +17,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Customization\ValueObject\Customiz
 interface SetProductCustomizationFieldsHandlerInterface
 {
     /**
-     * @param SetProductCustomizationFieldsCommand $command
-     *
      * @return CustomizationFieldId[]
      */
     public function handle(SetProductCustomizationFieldsCommand $command): array;

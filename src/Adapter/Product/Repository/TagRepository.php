@@ -32,10 +32,6 @@ class TagRepository
      */
     private $dbPrefix;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     */
     public function __construct(Connection $connection, string $dbPrefix)
     {
         $this->connection = $connection;
@@ -63,8 +59,6 @@ class TagRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @throws CannotUpdateProductException
      * @throws CoreException
      */
@@ -87,9 +81,6 @@ class TagRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param LanguageId $languageId
-     *
      * @throws CannotUpdateProductException
      * @throws CoreException
      */
@@ -113,8 +104,6 @@ class TagRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @return array Localized tags for a product
      */
     public function getLocalizedProductTags(ProductId $productId): array

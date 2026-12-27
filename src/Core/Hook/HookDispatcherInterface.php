@@ -16,8 +16,6 @@ interface HookDispatcherInterface extends EventDispatcherInterface
 {
     /**
      * Dispatch given hook.
-     *
-     * @param HookInterface $hook
      */
     public function dispatchHook(HookInterface $hook);
 
@@ -25,14 +23,11 @@ interface HookDispatcherInterface extends EventDispatcherInterface
      * Dispatch hook with raw parameters.
      *
      * @param string $hookName
-     * @param array $hookParameters
      */
     public function dispatchWithParameters($hookName, array $hookParameters = []);
 
     /**
      * Dispatch rendering hook.
-     *
-     * @param HookInterface $hook
      *
      * @return RenderedHookInterface
      */
@@ -42,7 +37,6 @@ interface HookDispatcherInterface extends EventDispatcherInterface
      * Dispatch rendering hook with parameters.
      *
      * @param string $hookName
-     * @param array $hookParameters
      *
      * @return RenderedHookInterface
      */

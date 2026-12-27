@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\Query\SearchShops;
  */
 interface SearchShopsHandlerInterface
 {
-    /**
-     * @param SearchShops $query
-     */
     public function handle(SearchShops $query): array;
 }

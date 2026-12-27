@@ -45,8 +45,6 @@ class CategoryRepository
     private $contextAdapter;
 
     /**
-     * @param Connection $connection
-     * @param ContextAdapter $contextAdapter
      * @param string $tablePrefix
      *
      * @throws NotImplementedException

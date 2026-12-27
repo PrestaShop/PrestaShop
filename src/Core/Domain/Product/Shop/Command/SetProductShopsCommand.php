@@ -70,7 +70,6 @@ class SetProductShopsCommand
     }
 
     /**
-     * @param int $sourceShopId
      * @param int[] $shopIds
      */
     private function assertSourceShopExistsInShops(int $sourceShopId, array $shopIds): void

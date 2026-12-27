@@ -25,9 +25,6 @@ class CustomizedConfigurationCheckerTest extends TestCase
         $this->assertFalse($customizedConfigurationChecker->isConfigurationCustomizedForThisShop('FAKE_CONFIG_KEY', $this->prophesizeShopEntity(), false));
     }
 
-    /**
-     * @param bool $hasConfig
-     */
     private function mockShopConfiguration(bool $hasConfig): ShopConfigurationInterface
     {
         $shopConfigurationMock = $this->createMock(ShopConfigurationInterface::class);

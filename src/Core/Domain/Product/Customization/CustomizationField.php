@@ -39,10 +39,7 @@ class CustomizationField
     private $customizationFieldId;
 
     /**
-     * @param int $type
      * @param string[] $localizedNames
-     * @param bool $required
-     * @param bool $addedByModule
      * @param int|null $customizationFieldId If provided, means that its existing CustomizationField and should be updated
      */
     public function __construct(

@@ -40,14 +40,6 @@ class AttachmentInformation
      */
     private $fileSize;
 
-    /**
-     * @param int $attachmentId
-     * @param array $localizedNames
-     * @param array $localizedDescriptions
-     * @param string $fileName
-     * @param string $mimeType
-     * @param int $fileSize
-     */
     public function __construct(
         int $attachmentId,
         array $localizedNames,

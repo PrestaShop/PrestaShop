@@ -26,10 +26,6 @@ class PaymentModulesPresenter
      */
     private $paymentModuleListProvider;
 
-    /**
-     * @param PresenterInterface $modulePresenter
-     * @param PaymentModuleListProvider $paymentModuleListProvider
-     */
     public function __construct(
         PresenterInterface $modulePresenter,
         PaymentModuleListProvider $paymentModuleListProvider

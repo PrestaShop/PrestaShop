@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\ValueObject\EmployeeId;
 interface AddEmployeeHandlerInterface
 {
     /**
-     * @param AddEmployeeCommand $command
-     *
      * @return EmployeeId Added employee's ID
      */
     public function handle(AddEmployeeCommand $command);

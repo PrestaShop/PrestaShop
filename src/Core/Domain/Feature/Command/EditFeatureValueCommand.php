@@ -33,8 +33,6 @@ class EditFeatureValueCommand
     private $localizedValues;
 
     /**
-     * @param int $featureValueId
-     *
      * @throws InvalidFeatureValueIdException
      */
     public function __construct(int $featureValueId)
@@ -53,8 +51,6 @@ class EditFeatureValueCommand
     }
 
     /**
-     * @param int $featureId
-     *
      * @return $this
      */
     public function setFeatureId(int $featureId): self
@@ -73,8 +69,6 @@ class EditFeatureValueCommand
     }
 
     /**
-     * @param array $localizedValues
-     *
      * @return $this
      */
     public function setLocalizedValues(array $localizedValues): self

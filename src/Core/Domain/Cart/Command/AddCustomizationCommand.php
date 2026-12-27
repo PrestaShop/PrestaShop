@@ -31,10 +31,6 @@ class AddCustomizationCommand
     private $customizationValuesByFieldIds;
 
     /**
-     * @param int $cartId
-     * @param int $productId
-     * @param array $customizationValuesByFieldIds
-     *
      * @throws CartConstraintException
      */
     public function __construct(int $cartId, int $productId, array $customizationValuesByFieldIds)

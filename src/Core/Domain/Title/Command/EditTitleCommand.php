@@ -49,8 +49,6 @@ class EditTitleCommand
     protected $imgHeight;
 
     /**
-     * @param int $titleId
-     *
      * @throws TitleConstraintException
      */
     public function __construct(int $titleId)
@@ -86,9 +84,6 @@ class EditTitleCommand
         return $this->gender;
     }
 
-    /**
-     * @param int $gender
-     */
     public function setGender(int $gender): self
     {
         $this->gender = new Gender($gender);
@@ -101,9 +96,6 @@ class EditTitleCommand
         return $this->imgFile;
     }
 
-    /**
-     * @param UploadedFile $imageFile
-     */
     public function setImageFile(UploadedFile $imageFile): self
     {
         $this->imgFile = $imageFile;
@@ -116,9 +108,6 @@ class EditTitleCommand
         return $this->imgWidth;
     }
 
-    /**
-     * @param int|null $imageWidth
-     */
     public function setImageWidth(?int $imageWidth): self
     {
         $this->imgWidth = $imageWidth;
@@ -131,9 +120,6 @@ class EditTitleCommand
         return $this->imgHeight;
     }
 
-    /**
-     * @param int|null $imageHeight
-     */
     public function setImageHeight(?int $imageHeight): self
     {
         $this->imgHeight = $imageHeight;

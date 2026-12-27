@@ -27,10 +27,6 @@ final class ProfileImageUploader extends AbstractImageUploader implements ImageU
      */
     private $tmpImageDir;
 
-    /**
-     * @param string $profileImageDir
-     * @param string $tmpImageDir
-     */
     public function __construct(
         string $profileImageDir = _PS_PROFILE_IMG_DIR_,
         string $tmpImageDir = _PS_TMP_IMG_DIR_

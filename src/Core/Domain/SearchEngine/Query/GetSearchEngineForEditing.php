@@ -22,8 +22,6 @@ class GetSearchEngineForEditing
     private $searchEngineId;
 
     /**
-     * @param int $searchEngineId
-     *
      * @throws SearchEngineException
      */
     public function __construct(int $searchEngineId)

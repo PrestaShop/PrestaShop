@@ -53,10 +53,6 @@ class ModuleRepository extends AbstractObjectModelRepository
      */
     protected $moduleDir;
 
-    /**
-     * @param string $rootDir
-     * @param string $moduleDir
-     */
     public function __construct(string $rootDir, string $moduleDir)
     {
         $this->rootDir = $rootDir;
@@ -64,8 +60,6 @@ class ModuleRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ModuleId $moduleId
-     *
      * @throws CoreException
      * @throws ModuleNotFoundException
      */

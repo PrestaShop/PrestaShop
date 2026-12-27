@@ -25,10 +25,6 @@ final class GetCategoriesTree
      */
     private $shopId;
 
-    /**
-     * @param int $languageId
-     * @param int $shopId
-     */
     public function __construct(
         int $languageId,
         int $shopId

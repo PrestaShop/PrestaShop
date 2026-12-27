@@ -226,8 +226,6 @@ class ShopContextSubscriber implements EventSubscriberInterface
 
     /**
      * Update token attribute value and redirect to current url to refresh the context.
-     *
-     * @param RequestEvent $requestEvent
      */
     private function redirectShopContext(RequestEvent $requestEvent): ?RedirectResponse
     {

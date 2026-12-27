@@ -30,9 +30,6 @@ class EditFeatureCommand
      */
     private $associatedShopIds;
 
-    /**
-     * @param int $featureId
-     */
     public function __construct(int $featureId)
     {
         $this->featureId = new FeatureId($featureId);

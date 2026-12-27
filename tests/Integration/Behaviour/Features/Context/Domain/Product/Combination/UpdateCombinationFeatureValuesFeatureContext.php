@@ -26,9 +26,6 @@ class UpdateCombinationFeatureValuesFeatureContext extends AbstractProductFeatur
 {
     /**
      * @When I set to combination :combinationReference the following feature values:
-     *
-     * @param string $combinationReference
-     * @param TableNode $table
      */
     public function setCombinationFeatureValues(string $combinationReference, TableNode $table): void
     {
@@ -64,8 +61,6 @@ class UpdateCombinationFeatureValuesFeatureContext extends AbstractProductFeatur
 
     /**
      * @When I remove all feature values from combination :combinationReference
-     *
-     * @param string $combinationReference
      */
     public function removeAllFeatureValuesFromCombination(string $combinationReference): void
     {
@@ -74,7 +69,6 @@ class UpdateCombinationFeatureValuesFeatureContext extends AbstractProductFeatur
 
     /**
      * @param FeatureValueId[] $featureValueIds
-     * @param array $featureValuesData
      */
     private function storeCreatedFeatureValuesReferences(array $featureValueIds, array $featureValuesData): void
     {
@@ -104,9 +98,6 @@ class UpdateCombinationFeatureValuesFeatureContext extends AbstractProductFeatur
 
     /**
      * @Then combination :combinationReference should have following feature values:
-     *
-     * @param string $combinationReference
-     * @param TableNode $table
      */
     public function assertCombinationFeatureValues(string $combinationReference, TableNode $table): void
     {
@@ -174,8 +165,6 @@ class UpdateCombinationFeatureValuesFeatureContext extends AbstractProductFeatur
 
     /**
      * @Then combination :combinationReference should have no feature values
-     *
-     * @param string $combinationReference
      */
     public function assertCombinationHasNoFeatureValues(string $combinationReference): void
     {

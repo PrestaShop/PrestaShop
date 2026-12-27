@@ -42,9 +42,6 @@ class UpdateVirtualProductFileCommand
      */
     private $downloadTimesLimit;
 
-    /**
-     * @param int $virtualProductFileId
-     */
     public function __construct(
         int $virtualProductFileId
     ) {
@@ -61,9 +58,6 @@ class UpdateVirtualProductFileCommand
         return $this->filePath;
     }
 
-    /**
-     * @param string|null $filePath
-     */
     public function setFilePath(?string $filePath): void
     {
         $this->filePath = $filePath;
@@ -74,9 +68,6 @@ class UpdateVirtualProductFileCommand
         return $this->displayName;
     }
 
-    /**
-     * @param string|null $displayName
-     */
     public function setDisplayName(?string $displayName): void
     {
         $this->displayName = $displayName;
@@ -87,9 +78,6 @@ class UpdateVirtualProductFileCommand
         return $this->expirationDate;
     }
 
-    /**
-     * @param DateTimeInterface|null $expirationDate
-     */
     public function setExpirationDate(?DateTimeInterface $expirationDate): void
     {
         $this->expirationDate = $expirationDate;
@@ -100,9 +88,6 @@ class UpdateVirtualProductFileCommand
         return $this->accessDays;
     }
 
-    /**
-     * @param int|null $accessDays
-     */
     public function setAccessDays(?int $accessDays): void
     {
         $this->accessDays = $accessDays;
@@ -113,9 +98,6 @@ class UpdateVirtualProductFileCommand
         return $this->downloadTimesLimit;
     }
 
-    /**
-     * @param int|null $downloadTimesLimit
-     */
     public function setDownloadTimesLimit(?int $downloadTimesLimit): void
     {
         $this->downloadTimesLimit = $downloadTimesLimit;

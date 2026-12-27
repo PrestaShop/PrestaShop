@@ -17,8 +17,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\QueryResult\ProductForEditing;
 interface GetProductForEditingHandlerInterface
 {
     /**
-     * @param GetProductForEditing $query
-     *
      * @throws ProductNotFoundException
      * @throws ProductShopAssociationNotFoundException
      */

@@ -34,10 +34,6 @@ class VoucherGenerator
      */
     private $translator;
 
-    /**
-     * @param Locale $locale
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         Locale $locale,
         TranslatorInterface $translator
@@ -47,11 +43,6 @@ class VoucherGenerator
     }
 
     /**
-     * @param Order $order
-     * @param float $voucherAmount
-     * @param string $currencyIsoCode
-     * @param bool $isTaxIncluded
-     *
      * @throws OrderException
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException

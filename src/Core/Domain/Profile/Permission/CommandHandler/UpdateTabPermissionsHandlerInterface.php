@@ -10,8 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateTabPermis
 
 interface UpdateTabPermissionsHandlerInterface
 {
-    /**
-     * @param UpdateTabPermissionsCommand $command
-     */
     public function handle(UpdateTabPermissionsCommand $command): void;
 }

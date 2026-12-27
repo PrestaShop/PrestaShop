@@ -16,8 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\ValueObject\CmsPageCategor
 interface GetCmsPageParentCategoryIdForRedirectionHandlerInterface
 {
     /**
-     * @param GetCmsPageParentCategoryIdForRedirection $query
-     *
      * @return CmsPageCategoryId
      */
     public function handle(GetCmsPageParentCategoryIdForRedirection $query);

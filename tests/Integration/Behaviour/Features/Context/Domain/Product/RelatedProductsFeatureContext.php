@@ -19,8 +19,6 @@ class RelatedProductsFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @Then product :productReference should have no related products
-     *
-     * @param string $productReference
      */
     public function assertProductHasNoRelatedProducts(string $productReference): void
     {
@@ -35,9 +33,6 @@ class RelatedProductsFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I set following related products to product :productReference:
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
      */
     public function setRelatedProducts(string $productReference, TableNode $tableNode): void
     {
@@ -54,9 +49,6 @@ class RelatedProductsFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have following related products:
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
      */
     public function assertRelatedProducts(string $productReference, TableNode $tableNode)
     {
@@ -120,8 +112,6 @@ class RelatedProductsFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I remove all related products from product :productReference
-     *
-     * @param string $productReference
      */
     public function removeAllRelatedProducts(string $productReference)
     {

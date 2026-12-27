@@ -24,9 +24,6 @@ class UpdatePackFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @When I update pack :packReference with following product quantities:
-     *
-     * @param string $packReference
-     * @param TableNode $table
      */
     public function updateProductPack(string $packReference, TableNode $table): void
     {
@@ -51,8 +48,6 @@ class UpdatePackFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I remove all products from pack :packReference
-     *
-     * @param string $packReference
      */
     public function removeAllProductsFromPack(string $packReference): void
     {
@@ -67,8 +62,6 @@ class UpdatePackFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When pack :packReference should be empty
-     *
-     * @param string $packReference
      */
     public function assertPackEmptyForDefaultShop(string $packReference): void
     {
@@ -77,9 +70,6 @@ class UpdatePackFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When pack :packReference should be empty for shop(s) :shopReferences
-     *
-     * @param string $packReference
-     * @param string $shopReferences
      */
     public function assertPackEmptyForShops(string $packReference, string $shopReferences): void
     {
@@ -90,9 +80,6 @@ class UpdatePackFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then pack :packReference should contain products with following details:
-     *
-     * @param string $packReference
-     * @param TableNode $table
      */
     public function assertPackContentsForDefaultShop(string $packReference, TableNode $table): void
     {
@@ -101,10 +88,6 @@ class UpdatePackFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then pack :packReference should contain products with following details for shop(s) :shopReferences:
-     *
-     * @param string $packReference
-     * @param TableNode $table
-     * @param string $shopReferences
      */
     public function assertPackContentsForShops(string $packReference, TableNode $table, string $shopReferences): void
     {

@@ -76,24 +76,11 @@ final class ProductImportHandler extends AbstractImportHandler
     private $imageCopier;
 
     /**
-     * @param ImportDataFormatter $dataFormatter
-     * @param array $allShopIds
-     * @param array $contextShopIds
      * @param int $currentContextShopId
      * @param bool $isMultistoreEnabled
      * @param int $contextLanguageId
-     * @param TranslatorInterface $translator
-     * @param LoggerInterface $logger
      * @param int $employeeId
-     * @param Database $legacyDatabase
-     * @param CacheClearerInterface $cacheClearer
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param Configuration $configuration
-     * @param Address $shopAddress
-     * @param Validate $validate
-     * @param Tools $tools
-     * @param ImageCopier $imageCopier
      */
     public function __construct(
         ImportDataFormatter $dataFormatter,
@@ -347,8 +334,6 @@ final class ProductImportHandler extends AbstractImportHandler
     /**
      * Fetch the product ID.
      *
-     * @param DataRowInterface $dataRow
-     * @param array $entityFields
      * @param bool $fetchByReference if true, will fallback to finding the product ID by reference
      *
      * @return int|null
@@ -385,8 +370,6 @@ final class ProductImportHandler extends AbstractImportHandler
 
     /**
      * Load stock data for the product.
-     *
-     * @param Product $product
      */
     private function loadStock(Product $product)
     {
@@ -410,8 +393,6 @@ final class ProductImportHandler extends AbstractImportHandler
     /**
      * Load shops data into the product object.
      *
-     * @param Product $product
-     * @param ImportConfigInterface $importConfig
      * @param string $productName used for error messages
      */
     private function loadShops(Product $product, ImportConfigInterface $importConfig, $productName)
@@ -454,8 +435,6 @@ final class ProductImportHandler extends AbstractImportHandler
 
     /**
      * Load taxes data into the product object.
-     *
-     * @param Product $product
      */
     private function loadTaxes(Product $product)
     {
@@ -485,7 +464,6 @@ final class ProductImportHandler extends AbstractImportHandler
     /**
      * Load manufacturer data into the product object.
      *
-     * @param Product $product
      * @param bool $validateOnly if true, will not create new manufacturer if not exists
      */
     private function loadManufacturer(Product $product, $validateOnly)
@@ -541,7 +519,6 @@ final class ProductImportHandler extends AbstractImportHandler
     /**
      * Load supplier data into the product object.
      *
-     * @param Product $product
      * @param bool $validateOnly if true, will not create new supplier if not exists
      */
     private function loadSupplier(Product $product, $validateOnly)
@@ -596,8 +573,6 @@ final class ProductImportHandler extends AbstractImportHandler
 
     /**
      * Load prices into product object.
-     *
-     * @param Product $product
      */
     private function loadPrice(Product $product)
     {
@@ -617,7 +592,6 @@ final class ProductImportHandler extends AbstractImportHandler
     /**
      * Load category data into product object.
      *
-     * @param Product $product
      * @param bool $validateOnly
      */
     private function loadCategory(Product $product, $validateOnly)
@@ -709,8 +683,6 @@ final class ProductImportHandler extends AbstractImportHandler
 
     /**
      * Load meta data into the product object.
-     *
-     * @param Product $product
      */
     private function loadMetaData(Product $product)
     {
@@ -753,8 +725,6 @@ final class ProductImportHandler extends AbstractImportHandler
 
     /**
      * Fix float values.
-     *
-     * @param Product $product
      */
     private function fixFloatValues(Product $product)
     {
@@ -769,13 +739,9 @@ final class ProductImportHandler extends AbstractImportHandler
     /**
      * Load other product data.
      *
-     * @param Product $product
-     * @param ImportConfigInterface $importConfig
      * @param bool $productExistsById
      * @param bool $productExistsByReference
      * @param bool $validateOnly
-     * @param DataRowInterface $dataRow
-     * @param array $entityFields
      *
      * @return bool
      */
@@ -873,8 +839,6 @@ final class ProductImportHandler extends AbstractImportHandler
 
     /**
      * Save product supplier data.
-     *
-     * @param Product $product
      */
     private function saveProductSupplier(Product $product)
     {
@@ -898,7 +862,6 @@ final class ProductImportHandler extends AbstractImportHandler
     /**
      * Save specific price for a product.
      *
-     * @param Product $product
      * @param string $reductionPrice
      * @param string $reductionPercent
      * @param string $reductionFrom
@@ -957,8 +920,6 @@ final class ProductImportHandler extends AbstractImportHandler
     /**
      * Save product tags data.
      *
-     * @param Product $product
-     * @param ImportConfigInterface $importConfig
      * @param string $productName product name, used for error messages
      */
     private function saveProductTags(Product $product, ImportConfigInterface $importConfig, $productName)
@@ -1033,9 +994,6 @@ final class ProductImportHandler extends AbstractImportHandler
 
     /**
      * Save product images.
-     *
-     * @param Product $product
-     * @param ImportConfigInterface $importConfig
      */
     private function saveProductImages(Product $product, ImportConfigInterface $importConfig)
     {
@@ -1118,7 +1076,6 @@ final class ProductImportHandler extends AbstractImportHandler
     /**
      * Update additional product data.
      *
-     * @param Product $product
      * @param bool $validateOnly
      */
     private function updateAdditionalData(Product $product, $validateOnly)
@@ -1135,9 +1092,6 @@ final class ProductImportHandler extends AbstractImportHandler
 
     /**
      * Save product features.
-     *
-     * @param Product $product
-     * @param ImportConfigInterface $importConfig
      */
     private function saveFeatures(Product $product, ImportConfigInterface $importConfig)
     {
@@ -1183,7 +1137,6 @@ final class ProductImportHandler extends AbstractImportHandler
     /**
      * Save stock data for the product.
      *
-     * @param Product $product
      * @param bool $validateOnly
      */
     private function saveStock(Product $product, $validateOnly)
@@ -1205,9 +1158,6 @@ final class ProductImportHandler extends AbstractImportHandler
 
     /**
      * Link product accessories.
-     *
-     * @param Product $product
-     * @param ImportRuntimeConfigInterface $runtimeConfig
      */
     private function linkAccessories(Product $product, ImportRuntimeConfigInterface $runtimeConfig)
     {
@@ -1232,8 +1182,6 @@ final class ProductImportHandler extends AbstractImportHandler
 
     /**
      * Import accessories.
-     *
-     * @param ImportRuntimeConfigInterface $runtimeConfig
      */
     private function importAccessories(ImportRuntimeConfigInterface $runtimeConfig)
     {

@@ -30,11 +30,6 @@ class SearchEngineForEditing
      */
     private $queryKey;
 
-    /**
-     * @param SearchEngineId $searchEngineId
-     * @param string $server
-     * @param string $queryKey
-     */
     public function __construct(SearchEngineId $searchEngineId, string $server, string $queryKey)
     {
         $this->searchEngineId = $searchEngineId;

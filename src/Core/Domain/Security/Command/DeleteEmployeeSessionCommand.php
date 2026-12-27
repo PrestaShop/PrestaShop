@@ -20,9 +20,6 @@ class DeleteEmployeeSessionCommand
      */
     private $sessionId;
 
-    /**
-     * @param int $sessionId
-     */
     public function __construct(int $sessionId)
     {
         $this->sessionId = new EmployeeSessionId($sessionId);

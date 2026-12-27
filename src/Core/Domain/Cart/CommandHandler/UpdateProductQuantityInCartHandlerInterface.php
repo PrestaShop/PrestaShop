@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\Command\UpdateProductQuantityInCartCo
  */
 interface UpdateProductQuantityInCartHandlerInterface
 {
-    /**
-     * @param UpdateProductQuantityInCartCommand $command
-     */
     public function handle(UpdateProductQuantityInCartCommand $command);
 }

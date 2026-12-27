@@ -21,9 +21,6 @@ interface LayoutVariablesBuilderInterface
     public const BUILD_MAIL_LAYOUT_VARIABLES_HOOK = 'actionBuildMailLayoutVariables';
 
     /**
-     * @param LayoutInterface $layout
-     * @param LanguageInterface $language
-     *
      * @return array
      */
     public function buildVariables(LayoutInterface $layout, LanguageInterface $language);

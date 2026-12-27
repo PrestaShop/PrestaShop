@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Payment\Command\AddPaymentCommand;
  */
 interface AddPaymentHandlerInterface
 {
-    /**
-     * @param AddPaymentCommand $command
-     */
     public function handle(AddPaymentCommand $command);
 }

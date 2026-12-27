@@ -53,14 +53,7 @@ class ConfigurablePermissions
     private $hasEmployeeEditPermission;
 
     /**
-     * @param array $profilePermissionsForTabs
-     * @param array $profilePermissionsForModules
-     * @param array $profiles
-     * @param array $tabs
-     * @param array $bulkConfiguration
      * @param string[] $permissions
-     * @param int $employeeProfileId
-     * @param bool $hasEmployeeEditPermission
      */
     public function __construct(
         array $profilePermissionsForTabs,
@@ -97,41 +90,26 @@ class ConfigurablePermissions
         return $this->tabs;
     }
 
-    /**
-     * @param int $profileId
-     */
     public function isBulkViewConfigurationEnabled(int $profileId): bool
     {
         return $this->bulkConfiguration[$profileId][ControllerPermission::VIEW];
     }
 
-    /**
-     * @param int $profileId
-     */
     public function isBulkAddConfigurationEnabled(int $profileId): bool
     {
         return $this->bulkConfiguration[$profileId][ControllerPermission::ADD];
     }
 
-    /**
-     * @param int $profileId
-     */
     public function isBulkEditConfigurationEnabled(int $profileId): bool
     {
         return $this->bulkConfiguration[$profileId][ControllerPermission::EDIT];
     }
 
-    /**
-     * @param int $profileId
-     */
     public function isBulkDeleteConfigurationEnabled(int $profileId): bool
     {
         return $this->bulkConfiguration[$profileId][ControllerPermission::DELETE];
     }
 
-    /**
-     * @param int $profileId
-     */
     public function isBulkAllConfigurationEnabled(int $profileId): bool
     {
         return $this->bulkConfiguration[$profileId][ControllerPermission::ALL];

@@ -36,11 +36,6 @@ class RemoveProductFromCartCommand
     private $customizationId;
 
     /**
-     * @param int $cartId
-     * @param int $productId
-     * @param int|null $combinationId
-     * @param int|null $customizationId
-     *
      * @throws CartConstraintException
      */
     public function __construct(

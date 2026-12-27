@@ -50,10 +50,7 @@ final class AddMetaHandler implements AddMetaHandlerInterface
     private $metaDataProvider;
 
     /**
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param ValidatorInterface $validator
      * @param int $defaultLanguageId
-     * @param MetaDataProvider $metaDataProvider
      */
     public function __construct(
         HookDispatcherInterface $hookDispatcher,
@@ -108,8 +105,6 @@ final class AddMetaHandler implements AddMetaHandlerInterface
     }
 
     /**
-     * @param AddMetaCommand $command
-     *
      * @throws MetaConstraintException
      */
     private function assertUrlRewriteHasDefaultLanguage(AddMetaCommand $command)
@@ -125,8 +120,6 @@ final class AddMetaHandler implements AddMetaHandlerInterface
     }
 
     /**
-     * @param AddMetaCommand $command
-     *
      * @throws MetaConstraintException
      */
     private function assertIsUrlRewriteValid(AddMetaCommand $command)
@@ -141,8 +134,6 @@ final class AddMetaHandler implements AddMetaHandlerInterface
     }
 
     /**
-     * @param AddMetaCommand $command
-     *
      * @throws MetaConstraintException
      */
     private function assertIsValidPageName(AddMetaCommand $command)

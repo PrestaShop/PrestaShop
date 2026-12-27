@@ -32,9 +32,6 @@ abstract class ContextStateTestCase extends TestCase
      */
     use ContextMockerTrait;
 
-    /**
-     * @param array $contextFields
-     */
     protected function createContextMock(array $contextFields): Context
     {
         $contextMock = $this->getMockBuilder(Context::class)
@@ -68,9 +65,6 @@ abstract class ContextStateTestCase extends TestCase
     }
 
     /**
-     * @param string $className
-     * @param int $objectId
-     *
      * @return MockObject|Cart|Country|Currency|Customer|Employee|Language|Shop
      */
     protected function createContextFieldMock(string $className, int $objectId)

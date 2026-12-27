@@ -17,9 +17,6 @@ class DeleteImageTypeCommand
 {
     private ImageTypeId $imageTypeId;
 
-    /**
-     * @param int $imageTypeId
-     */
     public function __construct(int $imageTypeId)
     {
         $this->imageTypeId = new ImageTypeId($imageTypeId);

@@ -31,10 +31,6 @@ final class UpdateVirtualProductFileHandler implements UpdateVirtualProductFileH
      */
     private $virtualProductFileRepository;
 
-    /**
-     * @param VirtualProductUpdater $virtualProductUpdater
-     * @param VirtualProductFileRepository $virtualProductFileRepository
-     */
     public function __construct(
         VirtualProductUpdater $virtualProductUpdater,
         VirtualProductFileRepository $virtualProductFileRepository
@@ -57,10 +53,6 @@ final class UpdateVirtualProductFileHandler implements UpdateVirtualProductFileH
         );
     }
 
-    /**
-     * @param VirtualProductFile $virtualProductFile
-     * @param UpdateVirtualProductFileCommand $command
-     */
     private function fillEntityWithCommandData(VirtualProductFile $virtualProductFile, UpdateVirtualProductFileCommand $command): void
     {
         if (null !== $command->getDisplayName()) {

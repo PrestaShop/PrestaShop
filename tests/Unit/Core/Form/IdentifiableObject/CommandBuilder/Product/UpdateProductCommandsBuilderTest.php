@@ -24,10 +24,6 @@ use PrestaShopBundle\Form\Extension\DisablingSwitchExtension;
 
 class UpdateProductCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     #[DataProvider('getExpectedCommandsMultiShop')]
     #[DataProvider('getExpectedCommandsForCombinationsTypeProduct')]

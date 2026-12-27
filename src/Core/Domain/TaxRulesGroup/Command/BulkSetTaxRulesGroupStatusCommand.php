@@ -25,9 +25,6 @@ class BulkSetTaxRulesGroupStatusCommand
     private $expectedStatus;
 
     /**
-     * @param array $taxRulesGroupIds
-     * @param bool $expectedStatus
-     *
      * @throws TaxRulesGroupConstraintException
      */
     public function __construct(array $taxRulesGroupIds, bool $expectedStatus)

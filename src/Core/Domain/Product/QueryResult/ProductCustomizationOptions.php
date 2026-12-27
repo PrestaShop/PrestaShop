@@ -36,10 +36,6 @@ class ProductCustomizationOptions
         return new self(ProductCustomizabilitySettings::NOT_CUSTOMIZABLE, 0, 0);
     }
 
-    /**
-     * @param int $availableTextCustomizationsCount
-     * @param int $availableFileCustomizationsCount
-     */
     public static function createAllowsCustomization(
         int $availableTextCustomizationsCount,
         int $availableFileCustomizationsCount
@@ -51,10 +47,6 @@ class ProductCustomizationOptions
         );
     }
 
-    /**
-     * @param int $availableTextCustomizationsCount
-     * @param int $availableFileCustomizationsCount
-     */
     public static function createRequiresCustomization(
         int $availableTextCustomizationsCount,
         int $availableFileCustomizationsCount
@@ -107,10 +99,6 @@ class ProductCustomizationOptions
 
     /**
      * Use static factories to instantiate this class
-     *
-     * @param int $value
-     * @param int $availableTextCustomizations
-     * @param int $availableFileCustomizations
      */
     private function __construct(int $value, int $availableTextCustomizations, int $availableFileCustomizations)
     {

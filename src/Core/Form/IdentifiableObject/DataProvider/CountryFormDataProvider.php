@@ -33,11 +33,6 @@ class CountryFormDataProvider implements FormDataProviderInterface
      */
     protected $defaultShopAssociation;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     * @param bool $multistoreEnabled
-     * @param array $defaultShopAssociation
-     */
     public function __construct(
         CommandBusInterface $queryBus,
         bool $multistoreEnabled,

@@ -16,7 +16,6 @@ class PageVoter extends BaseVoter
     /**
      * @param string $attribute
      * @param mixed $subject
-     * @param TokenInterface $token
      */
     protected function voteOnAttribute($attribute, $subject, TokenInterface $token): bool
     {

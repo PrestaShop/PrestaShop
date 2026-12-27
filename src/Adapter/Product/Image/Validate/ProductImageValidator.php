@@ -28,10 +28,6 @@ class ProductImageValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Image $image
-     * @param string $property
-     * @param int $errorCode
-     *
      * @throws CoreException
      * @throws ProductImageConstraintException
      */

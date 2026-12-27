@@ -36,9 +36,6 @@ final class IdentifiableObjectHookByFormTypeProvider implements HookByFormTypePr
      */
     private $formFactory;
 
-    /**
-     * @param FormFactoryInterface $formFactory
-     */
     public function __construct(FormFactoryInterface $formFactory)
     {
         $this->formFactory = $formFactory;

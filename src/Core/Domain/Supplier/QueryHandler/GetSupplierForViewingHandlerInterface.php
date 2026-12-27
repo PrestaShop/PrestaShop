@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Supplier\QueryResult\ViewableSupplier;
 interface GetSupplierForViewingHandlerInterface
 {
     /**
-     * @param GetSupplierForViewing $query
-     *
      * @return ViewableSupplier
      */
     public function handle(GetSupplierForViewing $query);

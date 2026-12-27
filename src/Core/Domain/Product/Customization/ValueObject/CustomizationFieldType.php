@@ -38,9 +38,6 @@ class CustomizationFieldType
      */
     private $value;
 
-    /**
-     * @param int $value
-     */
     public function __construct(int $value)
     {
         $this->assertAvailableType($value);
@@ -58,8 +55,6 @@ class CustomizationFieldType
     }
 
     /**
-     * @param int $value
-     *
      * @throws CustomizationFieldConstraintException
      */
     private function assertAvailableType(int $value): void

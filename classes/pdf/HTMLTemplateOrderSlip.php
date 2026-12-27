@@ -24,9 +24,6 @@ class HTMLTemplateOrderSlipCore extends HTMLTemplateInvoice
     public $id_cart;
 
     /**
-     * @param OrderSlip $order_slip
-     * @param Smarty $smarty
-     *
      * @throws PrestaShopException
      */
     public function __construct(OrderSlip $order_slip, Smarty $smarty)

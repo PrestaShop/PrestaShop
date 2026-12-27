@@ -15,10 +15,6 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Ca
 
 class CarriersCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedSingleShopCommands')]
     public function testBuildSingleShopCommands(array $formData, array $expectedCommands): void
     {
@@ -27,10 +23,6 @@ class CarriersCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
         $this->assertEquals($expectedCommands, $builtCommands);
     }
 
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedMultiShopCommands')]
     public function testBuildMultiShopCommands(array $formData, array $expectedCommands): void
     {

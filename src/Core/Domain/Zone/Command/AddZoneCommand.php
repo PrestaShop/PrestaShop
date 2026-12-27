@@ -28,11 +28,6 @@ class AddZoneCommand
      */
     private $shopAssociation;
 
-    /**
-     * @param string $name
-     * @param bool $enabled
-     * @param array $shopAssociation
-     */
     public function __construct(string $name, bool $enabled, array $shopAssociation)
     {
         $this->name = $name;

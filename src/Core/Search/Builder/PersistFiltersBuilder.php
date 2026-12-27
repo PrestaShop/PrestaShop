@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Search\Filters;
 final class PersistFiltersBuilder extends AbstractRepositoryFiltersBuilder
 {
     /**
-     * @param Filters|null $filters
-     *
      * @return Filters
      *
      * @throws \Doctrine\ORM\OptimisticLockException

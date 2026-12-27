@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\ImageSettings\QueryResult\EditableImageTyp
  */
 interface GetImageTypeForEditingHandlerInterface
 {
-    /**
-     * @param GetImageTypeForEditing $query
-     */
     public function handle(GetImageTypeForEditing $query): EditableImageType;
 }

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Command\SetPrivateNoteAboutCustom
  */
 interface SetPrivateNoteAboutCustomerHandlerInterface
 {
-    /**
-     * @param SetPrivateNoteAboutCustomerCommand $command
-     */
     public function handle(SetPrivateNoteAboutCustomerCommand $command);
 }

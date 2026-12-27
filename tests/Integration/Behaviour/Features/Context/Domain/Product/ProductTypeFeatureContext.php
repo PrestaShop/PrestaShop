@@ -15,9 +15,6 @@ class ProductTypeFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @When I update product :productReference type to :productType
-     *
-     * @param string $productReference
-     * @param string $productType
      */
     public function updateProductType(string $productReference, string $productType): void
     {
@@ -32,8 +29,6 @@ class ProductTypeFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then I should get error that this action is allowed for :productType product only
-     *
-     * @param string $productType
      */
     public function assertLastErrorInvalidProductType(string $productType): void
     {

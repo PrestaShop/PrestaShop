@@ -20,11 +20,6 @@ final class SearchEngineQueryBuilder extends AbstractDoctrineQueryBuilder
      */
     private $searchCriteriaApplicator;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -72,8 +67,6 @@ final class SearchEngineQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Gets query builder with the common sql used for displaying search engines list and applying filter actions.
-     *
-     * @param array $filters
      */
     private function getSearchEngineQueryBuilder(array $filters): QueryBuilder
     {
@@ -86,10 +79,6 @@ final class SearchEngineQueryBuilder extends AbstractDoctrineQueryBuilder
         return $qb;
     }
 
-    /**
-     * @param QueryBuilder $qb
-     * @param array $filters
-     */
     private function applyFilters(QueryBuilder $qb, array $filters): void
     {
         $allowedFilters = [

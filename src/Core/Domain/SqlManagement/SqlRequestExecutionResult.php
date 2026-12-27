@@ -21,10 +21,6 @@ class SqlRequestExecutionResult
      */
     private $rows;
 
-    /**
-     * @param array $columns
-     * @param array $rows
-     */
     public function __construct(array $columns, array $rows)
     {
         $this->columns = $columns;

@@ -14,11 +14,6 @@ use Product;
 
 class BasicInformationFillerTest extends ProductFillerTestCase
 {
-    /**
-     * @param UpdateProductCommand $command
-     * @param array $expectedUpdatableProperties
-     * @param Product $expectedProduct
-     */
     #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     public function testFillsUpdatableProperties(
         UpdateProductCommand $command,

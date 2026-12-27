@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Command\SetProductTagsCommand;
  */
 interface UpdateProductTagsHandlerInterface
 {
-    /**
-     * @param SetProductTagsCommand $command
-     */
     public function handle(SetProductTagsCommand $command): void;
 }

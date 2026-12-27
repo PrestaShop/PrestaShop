@@ -30,8 +30,6 @@ final class CountryRepository extends AbstractObjectModelRepository implements C
     }
 
     /**
-     * @param CountryId $countryId
-     *
      * @throws CountryNotFoundException
      */
     public function assertCountryExists(CountryId $countryId): void
@@ -44,8 +42,6 @@ final class CountryRepository extends AbstractObjectModelRepository implements C
     }
 
     /**
-     * @param CountryId $countryId
-     *
      * @throws CountryNotFoundException
      */
     public function get(CountryId $countryId): Country
@@ -61,8 +57,6 @@ final class CountryRepository extends AbstractObjectModelRepository implements C
     }
 
     /**
-     * @param Country $country
-     *
      * @throws CountryConstraintException
      * @throws DuplicateCountryIsoCodeException
      * @throws CoreException
@@ -77,8 +71,6 @@ final class CountryRepository extends AbstractObjectModelRepository implements C
     }
 
     /**
-     * @param Country $country
-     *
      * @throws CannotEditCountryException
      * @throws DuplicateCountryIsoCodeException
      * @throws CoreException

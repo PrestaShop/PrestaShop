@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\QueryResult\Breadcrumb;
 interface GetCmsPageCategoriesForBreadcrumbHandlerInterface
 {
     /**
-     * @param GetCmsPageCategoriesForBreadcrumb $query
-     *
      * @return Breadcrumb
      */
     public function handle(GetCmsPageCategoriesForBreadcrumb $query);

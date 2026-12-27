@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\QueryResult\OrderPreview;
  */
 interface GetOrderPreviewHandlerInterface
 {
-    /**
-     * @param GetOrderPreview $query
-     */
     public function handle(GetOrderPreview $query): OrderPreview;
 }

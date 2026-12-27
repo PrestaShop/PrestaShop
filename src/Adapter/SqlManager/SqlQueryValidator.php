@@ -88,8 +88,6 @@ class SqlQueryValidator
     /**
      * Get SQL error for "FROM" keyword validation.
      *
-     * @param array $legacyError
-     *
      * @return array
      */
     private function getFromKeywordError(array $legacyError)
@@ -126,8 +124,6 @@ class SqlQueryValidator
 
     /**
      * Get SQL error for "SELECT" keyword validation.
-     *
-     * @param array $legacyError
      *
      * @return array
      */
@@ -182,8 +178,6 @@ class SqlQueryValidator
     /**
      * Get SQL error for "WHERE" keyword validation.
      *
-     * @param array $legacyError
-     *
      * @return array
      */
     private function getWhereKeywordError(array $legacyError)
@@ -220,8 +214,6 @@ class SqlQueryValidator
 
     /**
      * Get SQL error for "HAVING" keyword validation.
-     *
-     * @param array $legacyError
      *
      * @return array
      */
@@ -260,8 +252,6 @@ class SqlQueryValidator
     /**
      * Get SQL error for "ORDER" keyword validation.
      *
-     * @param array $legacyError
-     *
      * @return array
      */
     private function getOrderKeywordError(array $legacyError)
@@ -288,8 +278,6 @@ class SqlQueryValidator
 
     /**
      * Get SQL error for "GROUP" keyword validation.
-     *
-     * @param array $legacyError
      *
      * @return array
      */

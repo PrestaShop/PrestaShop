@@ -16,9 +16,6 @@ interface BackupComparatorInterface
     /**
      * Compare 2 backups.
      *
-     * @param BackupInterface $backup1
-     * @param BackupInterface $backup2
-     *
      * @return int
      */
     public function compare(BackupInterface $backup1, BackupInterface $backup2);

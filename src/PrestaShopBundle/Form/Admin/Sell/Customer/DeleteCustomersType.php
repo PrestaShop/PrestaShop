@@ -23,9 +23,6 @@ class DeleteCustomersType extends AbstractType
      */
     private $customerDeleteMethodChoices;
 
-    /**
-     * @param array $customerDeleteMethodChoices
-     */
     public function __construct(array $customerDeleteMethodChoices)
     {
         $this->customerDeleteMethodChoices = $customerDeleteMethodChoices;

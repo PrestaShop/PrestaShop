@@ -20,9 +20,6 @@ class RequiredFieldsType extends AbstractType
      */
     private $customerRequiredFieldsChoices;
 
-    /**
-     * @param array $customerRequiredFieldsChoices
-     */
     public function __construct(array $customerRequiredFieldsChoices)
     {
         $this->customerRequiredFieldsChoices = $customerRequiredFieldsChoices;

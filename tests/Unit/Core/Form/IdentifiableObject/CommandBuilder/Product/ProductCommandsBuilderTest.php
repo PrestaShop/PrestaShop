@@ -16,11 +16,6 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Pr
 
 class ProductCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $commandBuilders
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     public function testBuildCommands(array $formData, array $commandBuilders, array $expectedCommands)
     {
@@ -104,7 +99,6 @@ class FakeProductCommand
     public $productId;
 
     /**
-     * @param ProductId $productId
      * @param mixed $value
      */
     public function __construct(ProductId $productId, $value)
@@ -127,7 +121,6 @@ class ConditionBuilder implements ProductCommandsBuilderInterface
     private $command;
 
     /**
-     * @param array $formCondition
      * @param mixed $command
      */
     public function __construct(array $formCondition, $command)
@@ -171,8 +164,6 @@ class MultiCommandsBuilder implements ProductCommandsBuilderInterface
 
     /**
      * MultiCommandsBuilder constructor.
-     *
-     * @param array $commandBuilders
      */
     public function __construct(array $commandBuilders)
     {

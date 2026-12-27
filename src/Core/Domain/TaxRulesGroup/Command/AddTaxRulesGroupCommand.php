@@ -30,10 +30,6 @@ class AddTaxRulesGroupCommand
      */
     protected $shopAssociation = [];
 
-    /**
-     * @param string $name
-     * @param bool $enabled
-     */
     public function __construct(string $name, bool $enabled)
     {
         $this->name = $name;
@@ -80,9 +76,6 @@ class AddTaxRulesGroupCommand
         return $this;
     }
 
-    /**
-     * @param array $values
-     */
     protected function assertArrayContainsOnlyIntegerValues(array $values): bool
     {
         $filterAllIntegers = function ($value) {

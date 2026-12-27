@@ -39,10 +39,6 @@ final class EmailLogsDefinitionFactory extends AbstractGridDefinitionFactory
      */
     private $languageChoiceProvider;
 
-    /**
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param ConfigurableFormChoiceProviderInterface $languageChoiceProvider
-     */
     public function __construct(
         HookDispatcherInterface $hookDispatcher,
         ConfigurableFormChoiceProviderInterface $languageChoiceProvider

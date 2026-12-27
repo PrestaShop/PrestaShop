@@ -28,10 +28,6 @@ final class GridFilterFormFactory implements GridFilterFormFactoryInterface
      */
     private $hookDispatcher;
 
-    /**
-     * @param FormFactoryInterface $formFactory
-     * @param HookDispatcherInterface $hookDispatcher
-     */
     public function __construct(
         FormFactoryInterface $formFactory,
         HookDispatcherInterface $hookDispatcher

@@ -29,10 +29,6 @@ class GetProductSupplierOptionsHandler extends AbstractProductSupplierHandler im
      */
     private $productRepository;
 
-    /**
-     * @param ProductSupplierRepository $productSupplierRepository
-     * @param ProductRepository $productRepository
-     */
     public function __construct(
         ProductSupplierRepository $productSupplierRepository,
         ProductRepository $productRepository
@@ -42,8 +38,6 @@ class GetProductSupplierOptionsHandler extends AbstractProductSupplierHandler im
     }
 
     /**
-     * @param GetProductSupplierOptions $query
-     *
      * @return ProductSupplierOptions
      */
     public function handle(GetProductSupplierOptions $query): ProductSupplierOptions

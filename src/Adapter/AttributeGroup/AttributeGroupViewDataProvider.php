@@ -31,7 +31,6 @@ final class AttributeGroupViewDataProvider implements AttributeGroupViewDataProv
 
     /**
      * @param int $contextLangId
-     * @param ConfigurationInterface $configuration
      */
     public function __construct($contextLangId, ConfigurationInterface $configuration)
     {

@@ -24,9 +24,6 @@ final class RemoveAllProductsFromPackHandler implements RemoveAllProductsFromPac
      */
     private $productPackUpdater;
 
-    /**
-     * @param ProductPackUpdater $productPackUpdater
-     */
     public function __construct(
         ProductPackUpdater $productPackUpdater
     ) {

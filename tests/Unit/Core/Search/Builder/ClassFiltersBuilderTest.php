@@ -67,9 +67,6 @@ class ClassFiltersBuilderTest extends TestCase
         $this->assertInstanceOf(SampleFilters::class, $builtFilters);
     }
 
-    /**
-     * @param $shopConstraint
-     */
     #[DataProvider('getShopConstraints')]
     public function testCreateWithShopConstraint($shopConstraint, $expectedShopConstraint): void
     {
@@ -84,9 +81,6 @@ class ClassFiltersBuilderTest extends TestCase
         $this->assertEquals($expectedShopConstraint, $builtFilters->getShopConstraint());
     }
 
-    /**
-     * @param $shopConstraint
-     */
     #[DataProvider('getShopConstraints')]
     public function testUpdateWithShopConstraint($shopConstraint, $expectedShopConstraint): void
     {

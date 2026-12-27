@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Language\Command\EditLanguageCommand;
  */
 interface EditLanguageHandlerInterface
 {
-    /**
-     * @param EditLanguageCommand $command
-     */
     public function handle(EditLanguageCommand $command);
 }

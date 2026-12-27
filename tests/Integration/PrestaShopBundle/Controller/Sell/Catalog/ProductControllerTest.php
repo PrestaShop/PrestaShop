@@ -48,9 +48,6 @@ class ProductControllerTest extends FormGridControllerTestCase
         return $products->count();
     }
 
-    /**
-     * @param int $initialEntityCount
-     */
     #[Depends('testIndex')]
     public function testCreate(int $initialEntityCount): int
     {
@@ -79,9 +76,6 @@ class ProductControllerTest extends FormGridControllerTestCase
         return $createdProductId;
     }
 
-    /**
-     * @param int $productId
-     */
     #[Depends('testCreate')]
     public function testEdit(int $productId): int
     {
@@ -201,9 +195,6 @@ class ProductControllerTest extends FormGridControllerTestCase
         return $productId;
     }
 
-    /**
-     * @param int $productId
-     */
     #[Depends('testEdit')]
     public function testFilters(int $productId): int
     {
@@ -239,9 +230,6 @@ class ProductControllerTest extends FormGridControllerTestCase
         return $productId;
     }
 
-    /**
-     * @param int $productId
-     */
     #[Depends('testFilters')]
     public function testDelete(int $productId): void
     {

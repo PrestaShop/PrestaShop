@@ -205,12 +205,6 @@ class ObjectModelTest extends TestCase
         $this->assertEquals($localizedNames[$this->secondLanguageId], $secondLangObject->name);
     }
 
-    /**
-     * @param array $initialProperties
-     * @param array $updatedProperties
-     * @param array $fieldsToUpdate
-     * @param array $expectedProperties
-     */
     #[DataProvider('getPartialUpdates')]
     #[Depends('testUpdate')]
     public function testPartialUpdate(array $initialProperties, array $updatedProperties, array $fieldsToUpdate, array $expectedProperties): void
@@ -361,12 +355,6 @@ class ObjectModelTest extends TestCase
         ];
     }
 
-    /**
-     * @param array $initialProperties
-     * @param array $initialShops
-     * @param array $multiShopValues
-     * @param array $expectedMultiShopValues
-     */
     #[DataProvider('getMultiShopValues')]
     #[Depends('testPartialUpdate')]
     public function testMultiShopUpdate(array $initialProperties, array $initialShops, array $multiShopValues, array $expectedMultiShopValues): void
@@ -476,13 +464,6 @@ class ObjectModelTest extends TestCase
         ];
     }
 
-    /**
-     * @param array $initialProperties
-     * @param array $initialShops
-     * @param array $multiShopValues
-     * @param array $multiShopFieldsToUpdate
-     * @param array $expectedMultiShopValues
-     */
     #[DataProvider('getPartialMultiShopValues')]
     #[Depends('testMultiShopUpdate')]
     public function testPartialMultiShopUpdate(
@@ -634,10 +615,6 @@ class ObjectModelTest extends TestCase
         ];
     }
 
-    /**
-     * @param TestableObjectModel $object
-     * @param array $expectedProperties
-     */
     private function checkObjectFields(TestableObjectModel $object, array $expectedProperties): void
     {
         foreach ($expectedProperties as $field => $expectedValue) {
@@ -648,10 +625,6 @@ class ObjectModelTest extends TestCase
         }
     }
 
-    /**
-     * @param TestableObjectModel $object
-     * @param array $updatedProperties
-     */
     private function applyModifications(TestableObjectModel $object, array $updatedProperties): void
     {
         foreach ($updatedProperties as $field => $value) {
@@ -659,9 +632,6 @@ class ObjectModelTest extends TestCase
         }
     }
 
-    /**
-     * @param array $value
-     */
     private function convertLocalizedValue(array $value): array
     {
         $localizedValue = [];

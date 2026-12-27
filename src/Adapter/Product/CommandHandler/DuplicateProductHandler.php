@@ -25,9 +25,6 @@ final class DuplicateProductHandler implements DuplicateProductHandlerInterface
      */
     private $productDuplicator;
 
-    /**
-     * @param ProductDuplicator $productDuplicator
-     */
     public function __construct(
         ProductDuplicator $productDuplicator
     ) {

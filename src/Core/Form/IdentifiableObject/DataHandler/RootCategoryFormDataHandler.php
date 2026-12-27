@@ -25,9 +25,6 @@ final class RootCategoryFormDataHandler implements FormDataHandlerInterface
      */
     private $commandBus;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     */
     public function __construct(
         CommandBusInterface $commandBus
     ) {
@@ -59,8 +56,6 @@ final class RootCategoryFormDataHandler implements FormDataHandlerInterface
 
     /**
      * Creates command with form data for adding new root category
-     *
-     * @param array $data
      *
      * @throws CategoryConstraintException
      */
@@ -94,9 +89,6 @@ final class RootCategoryFormDataHandler implements FormDataHandlerInterface
     }
 
     /**
-     * @param int $rootCategoryId
-     * @param array $data
-     *
      * @throws CategoryConstraintException
      */
     private function createEditRootCategoryCommand(int $rootCategoryId, array $data): EditRootCategoryCommand

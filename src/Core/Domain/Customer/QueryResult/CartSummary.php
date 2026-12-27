@@ -26,11 +26,6 @@ class CartSummary
      */
     private $totalPrice;
 
-    /**
-     * @param int $cartId
-     * @param string $creationDate
-     * @param string $totalPrice
-     */
     public function __construct(
         int $cartId,
         string $creationDate,

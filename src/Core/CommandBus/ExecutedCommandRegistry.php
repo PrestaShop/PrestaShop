@@ -30,9 +30,6 @@ final class ExecutedCommandRegistry
      */
     private $commandTypeParser;
 
-    /**
-     * @param CommandTypeParser $commandTypeParser
-     */
     public function __construct(CommandTypeParser $commandTypeParser)
     {
         $this->commandTypeParser = $commandTypeParser;

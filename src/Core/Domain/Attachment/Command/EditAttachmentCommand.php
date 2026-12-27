@@ -48,9 +48,6 @@ class EditAttachmentCommand
      */
     private $fileSize;
 
-    /**
-     * @param AttachmentId $attachmentId
-     */
     public function __construct(AttachmentId $attachmentId)
     {
         $this->attachmentId = $attachmentId;
@@ -69,12 +66,6 @@ class EditAttachmentCommand
         return $this->pathName;
     }
 
-    /**
-     * @param string $pathName
-     * @param string $mimeType
-     * @param string $originalFileName
-     * @param int $fileSize
-     */
     public function setFileInfo(
         string $pathName,
         string $mimeType,

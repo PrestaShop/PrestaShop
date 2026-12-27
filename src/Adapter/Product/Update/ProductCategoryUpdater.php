@@ -37,9 +37,6 @@ class ProductCategoryUpdater
      */
     private $categoryRepository;
 
-    /**
-     * @param ProductRepository $productRepository
-     */
     public function __construct(
         ProductRepository $productRepository,
         CategoryRepository $categoryRepository
@@ -49,9 +46,6 @@ class ProductCategoryUpdater
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopConstraint $shopConstraint
-     *
      * Warning: $categoryIds will replace current categories, erasing previous data
      *
      * @throws CannotUpdateProductException
@@ -68,9 +62,7 @@ class ProductCategoryUpdater
     }
 
     /**
-     * @param ProductId $productId
      * @param CategoryId[] $newCategoryIds
-     * @param CategoryId $defaultCategoryId
      * @param ShopConstraint $shopConstraint
      *
      * Warning: $categoryIds will replace current categories, erasing previous data, it will only impact the categories
@@ -94,9 +86,7 @@ class ProductCategoryUpdater
     }
 
     /**
-     * @param ProductId $productId
      * @param CategoryId[] $newCategories
-     * @param ShopConstraint $shopConstraint
      */
     private function deleteCategoriesAssociations(ProductId $productId, array $newCategories, ShopConstraint $shopConstraint): void
     {
@@ -117,11 +107,6 @@ class ProductCategoryUpdater
         }
     }
 
-    /**
-     * @param ProductId $productId
-     * @param CategoryId $defaultCategoryId
-     * @param ShopConstraint $shopConstraint
-     */
     private function updateDefaultCategory(ProductId $productId, CategoryId $defaultCategoryId, ShopConstraint $shopConstraint): void
     {
         $product = $this->productRepository->getByShopConstraint($productId, $shopConstraint);
@@ -179,7 +164,6 @@ class ProductCategoryUpdater
      * Make sure default category ID is in the list and each ID is unique.
      *
      * @param CategoryId[] $categoryIds
-     * @param CategoryId $defaultCategoryId
      *
      * @return CategoryId[]
      */

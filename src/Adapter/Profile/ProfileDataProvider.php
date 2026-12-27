@@ -25,7 +25,6 @@ class ProfileDataProvider
     private $superAdminProfileId;
 
     /**
-     * @param ContextEmployeeProviderInterface $contextEmployeeProvider
      * @param int $superAdminProfileId
      */
     public function __construct(

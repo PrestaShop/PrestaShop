@@ -41,9 +41,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
         }
     }
 
-    /**
-     * @param string $reference
-     */
     protected function referenceToId(string $reference): int
     {
         if (!$this->getSharedStorage()->exists($reference)) {
@@ -55,8 +52,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
 
     /**
      * Same as referenceToId for the identities that are not integers.
-     *
-     * @param string $reference
      */
     protected function referenceToUuid(string $reference): string
     {
@@ -68,8 +63,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
     }
 
     /**
-     * @param string $references
-     *
      * @return int[]
      */
     protected function referencesToIds(string $references): array
@@ -95,8 +88,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
     /**
      * Same as referencesToIds for the identities that are not integers.
      *
-     * @param string $references
-     *
      * @return string[]
      */
     protected function referencesToUuids(string $references): array
@@ -119,17 +110,11 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
         return $uuids;
     }
 
-    /**
-     * @param TableNode $tableNode
-     */
     protected function localizeByRows(TableNode $tableNode): array
     {
         return $this->parseLocalizedRow($tableNode->getRowsHash());
     }
 
-    /**
-     * @param TableNode $table
-     */
     protected function localizeByColumns(TableNode $table): array
     {
         $rows = [];
@@ -145,9 +130,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
         return $rows;
     }
 
-    /**
-     * @param array $row
-     */
     protected function parseLocalizedRow(array $row): array
     {
         $parsedRow = [];
@@ -174,9 +156,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
         return $parsedRow;
     }
 
-    /**
-     * @param string $localizedValue
-     */
     protected function localizeByCell(string $localizedValue): array
     {
         $localizedValues = [];

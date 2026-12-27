@@ -54,7 +54,6 @@ class ConfigYamlLoader extends FileLoader
     /**
      * Parses all imports.
      *
-     * @param array $content
      * @param string $file
      */
     private function parseImports(array $content, $file)

@@ -34,10 +34,6 @@ class UpdateOrderShippingDetailsCommand
     private $currentOrderCarrierId;
 
     /**
-     * @param int $orderId
-     * @param int $currentOrderCarrierId
-     * @param int $newCarrierId
-     * @param string|null $trackingNumber
      * @param bool $setShippedState whether to mark the order as shipped
      * @param bool $sendInTransitEmail whether to email the customer when the tracking number changes
      */

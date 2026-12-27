@@ -83,14 +83,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
      */
     private $categoryRepository;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param ProductValidator $productValidator
-     * @param TaxRulesGroupRepository $taxRulesGroupRepository
-     * @param ManufacturerRepository $manufacturerRepository
-     * @param CategoryRepository $categoryRepository
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -108,9 +100,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopId $shopId
-     *
      * @throws CoreException
      */
     public function get(ProductId $productId, ShopId $shopId): Product
@@ -119,8 +108,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @throws ProductNotFoundException
      */
     public function getProductDefaultShopId(ProductId $productId): ShopId
@@ -147,9 +134,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     /**
      * Returns the default shop of a product among a group, if the product's default shop is in the group it will
      * naturally be returned. In the other case the first shop associated to the product in the group is returned.
-     *
-     * @param ProductId $productId
-     * @param ShopGroupId $shopGroupId
      */
     public function getProductDefaultShopIdForGroup(ProductId $productId, ShopGroupId $shopGroupId): ShopId
     {
@@ -199,9 +183,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopConstraint $shopConstraint
-     *
      * @throws CoreException
      */
     public function getByShopConstraint(ProductId $productId, ShopConstraint $shopConstraint): Product
@@ -224,8 +205,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param array<int, string> $localizedNames
      * @param array<int, string> $localizedLinkRewrites
-     * @param string $productType
-     * @param ShopId $shopId
      *
      * @throws CoreException
      */
@@ -377,12 +356,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
         return array_map('intval', $qb->executeQuery()->fetchFirstColumn());
     }
 
-    /**
-     * @param Product $product
-     * @param array $propertiesToUpdate
-     * @param ShopConstraint $shopConstraint
-     * @param int $errorCode
-     */
     public function partialUpdate(Product $product, array $propertiesToUpdate, ShopConstraint $shopConstraint, int $errorCode): void
     {
         $this->validateProduct($product, $propertiesToUpdate);
@@ -398,9 +371,7 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
      * @param CarrierReferenceId[] $carrierReferenceIds
-     * @param ShopConstraint $shopConstraint
      *
      * @throws ProductNotFoundException
      */
@@ -451,11 +422,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
         $this->connection->executeStatement($stmt);
     }
 
-    /**
-     * @param Product $product
-     * @param ShopConstraint $shopConstraint
-     * @param int $errorCode
-     */
     public function update(Product $product, ShopConstraint $shopConstraint, int $errorCode): void
     {
         $this->validateProduct($product);
@@ -468,8 +434,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @return ShopId[]
      */
     public function getAssociatedShopIds(ProductId $productId): array
@@ -488,9 +452,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopGroupId $shopGroupId
-     *
      * @return ShopId[]
      */
     public function getAssociatedShopIdsFromGroup(ProductId $productId, ShopGroupId $shopGroupId): array
@@ -517,7 +478,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
      * @param ShopId[] $shopIds
      *
      * @throws CannotDeleteProductException
@@ -539,10 +499,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
         $this->deleteObjectModelFromShops($product, $shopIds, CannotDeleteProductException::class);
     }
 
-    /**
-     * @param ProductId $productId
-     * @param ShopConstraint $shopConstraint
-     */
     public function deleteByShopConstraint(ProductId $productId, ShopConstraint $shopConstraint): void
     {
         // We fetch the product from its default shop, the values don't matter anyway we just need a Product instance
@@ -551,9 +507,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
         $this->deleteObjectModelFromShops($product, $shopIds, CannotDeleteProductException::class);
     }
 
-    /**
-     * @param ProductId $productId
-     */
     public function hasCombinations(ProductId $productId): bool
     {
         $result = $this->connection->createQueryBuilder()
@@ -569,8 +522,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @return AttributeGroupId[]
      */
     public function getProductAttributesGroupIds(ProductId $productId, ShopConstraint $shopConstraint): array
@@ -609,8 +560,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @return AttributeId[]
      */
     public function getProductAttributesIds(ProductId $productId, ShopConstraint $shopConstraint): array
@@ -644,8 +593,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * Updates the Product's cache default attribute by selecting appropriate value from combination tables
-     *
-     * @param ProductId $productId
      */
     public function updateCachedDefaultCombination(ProductId $productId, ShopConstraint $shopConstraint): void
     {
@@ -712,8 +659,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @throws ProductNotFoundException
      */
     public function getProductType(ProductId $productId): ProductType
@@ -743,8 +688,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @throws ProductNotFoundException
      */
     public function getProductByDefaultShop(ProductId $productId): Product
@@ -755,9 +698,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopId $shopId
-     *
      * @throws ShopAssociationNotFound
      */
     public function assertProductIsAssociatedToShop(ProductId $productId, ShopId $shopId): void
@@ -771,9 +711,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * Gets position product position in category
-     *
-     * @param ProductId $productId
-     * @param CategoryId $categoryId
      */
     public function getPositionInCategory(ProductId $productId, CategoryId $categoryId): ?int
     {
@@ -796,9 +733,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param LanguageId $languageId
-     *
      * @return array<array<string, string>>
      *                                      e.g [
      *                                      ['id_product' => '1', 'name' => 'Product name', 'reference' => 'demo15'],
@@ -825,8 +759,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @throws ProductNotFoundException
      */
     public function assertProductExists(ProductId $productId): void
@@ -867,11 +799,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param string $searchPhrase
-     * @param LanguageId $languageId
-     * @param ShopId $shopId
-     * @param int|null $limit
-     *
      * @return array<int, array<string, int|string>>
      */
     public function searchProducts(string $searchPhrase, LanguageId $languageId, ShopId $shopId, ?int $limit = null): array
@@ -893,12 +820,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param string $searchPhrase
-     * @param LanguageId $languageId
-     * @param ShopId $shopId
-     * @param array $filters
-     * @param int|null $limit
-     *
      * @return array<int, array<string, int|string>>
      *
      * @throws Exception
@@ -944,11 +865,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param string $searchPhrase
-     * @param LanguageId $languageId
-     * @param ShopId $shopId
-     * @param int|null $limit
-     *
      * @return array<int, array<string, int|string>>
      */
     public function searchProductsForFreeGift(string $searchPhrase, LanguageId $languageId, ShopId $shopId, ?int $limit = null): array
@@ -989,13 +905,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
         return new TaxRulesGroupId((int) $result);
     }
 
-    /**
-     * @param string $searchPhrase
-     * @param LanguageId $languageId
-     * @param ShopId $shopId
-     * @param array $filters
-     * @param int|null $limit
-     */
     protected function getSearchQueryBuilder(
         string $searchPhrase,
         LanguageId $languageId,
@@ -1066,9 +975,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopId $shopId
-     *
      * @throws CoreException
      */
     private function getProductByShopId(ProductId $productId, ShopId $shopId): Product
@@ -1088,9 +994,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     /**
      * Returns a single shop ID when the constraint is a single shop, and the list of shops associated to the product
      * when the constraint is for all shops (shop group constraint is forbidden)
-     *
-     * @param ProductId $productId
-     * @param ShopConstraint $shopConstraint
      *
      * @return ShopId[]
      */
@@ -1114,8 +1017,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @todo: this should be removable soon once the deprecated stock properties have been removed see PR #26682
      *
-     * @param Product $product
-     *
      * @throws CoreException
      */
     private function loadProduct(Product $product): Product
@@ -1134,9 +1035,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param Product $product
-     * @param array $propertiesToUpdate
-     *
      * @throws CoreException
      * @throws ProductConstraintException
      * @throws ProductException

@@ -49,9 +49,6 @@ class CountryController extends PrestaShopAdminController
 {
     /**
      * Show countries listing page
-     *
-     * @param Request $request
-     * @param CountryFilters $filters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -106,8 +103,6 @@ class CountryController extends PrestaShopAdminController
 
     /**
      * Show "Add new" country form and handles its submit.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_countries_index', message: 'You need permission to create new country.')]
     public function createAction(
@@ -142,9 +137,6 @@ class CountryController extends PrestaShopAdminController
 
     /**
      * Displays country edit form and handles its submit.
-     *
-     * @param int $countryId
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_countries_index', message: 'You need permission to edit this.')]
     public function editAction(
@@ -188,8 +180,6 @@ class CountryController extends PrestaShopAdminController
 
     /**
      * Deletes country.
-     *
-     * @param int $countryId
      */
     #[DemoRestricted(redirectRoute: 'admin_countries_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_countries_index', message: 'You need permission to delete this.')]
@@ -288,8 +278,6 @@ class CountryController extends PrestaShopAdminController
 
     /**
      * Deletes countries in bulk action
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_countries_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_countries_index')]
@@ -330,8 +318,6 @@ class CountryController extends PrestaShopAdminController
 
     /**
      * Returns country error messages mapping.
-     *
-     * @param Exception $e
      */
     protected function getErrorMessages(Exception $e): array
     {

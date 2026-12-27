@@ -16,9 +16,6 @@ final class CacheClearerChain implements CacheClearerInterface
      */
     private $cacheClearers;
 
-    /**
-     * @param CacheClearerInterface ...$cacheClearers
-     */
     public function __construct(CacheClearerInterface ...$cacheClearers)
     {
         $this->cacheClearers = $cacheClearers;

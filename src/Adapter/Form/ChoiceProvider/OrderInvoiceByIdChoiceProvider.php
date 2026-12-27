@@ -19,9 +19,6 @@ final class OrderInvoiceByIdChoiceProvider implements ConfigurableFormChoiceProv
      */
     private $locale;
 
-    /**
-     * @param LocaleInterface $locale
-     */
     public function __construct(LocaleInterface $locale)
     {
         $this->locale = $locale;

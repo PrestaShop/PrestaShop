@@ -54,8 +54,6 @@ final class GetManufacturerForEditingHandler extends AbstractManufacturerHandler
     }
 
     /**
-     * @param ManufacturerId $manufacturerId
-     *
      * @return array|null
      */
     private function getLogoImage(ManufacturerId $manufacturerId)

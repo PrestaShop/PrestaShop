@@ -20,9 +20,6 @@ class GetAttributeGroupList
      */
     private $shopConstraint;
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     public function __construct(ShopConstraint $shopConstraint)
     {
         $this->shopConstraint = $shopConstraint;

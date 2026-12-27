@@ -32,7 +32,6 @@ class SupplierPresenter
 
     /**
      * @param array|Supplier $supplier Supplier object or an array
-     * @param Language $language
      *
      * @return SupplierLazyArray
      */

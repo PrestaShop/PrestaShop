@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Command\EditSearchEngineComma
  */
 interface EditSearchEngineHandlerInterface
 {
-    /**
-     * @param EditSearchEngineCommand $command
-     */
     public function handle(EditSearchEngineCommand $command): void;
 }

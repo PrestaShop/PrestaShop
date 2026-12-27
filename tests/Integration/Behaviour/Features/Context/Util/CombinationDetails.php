@@ -34,10 +34,7 @@ class CombinationDetails
     private $price;
 
     /**
-     * @param string $reference
-     * @param int $quantity
      * @param string[] $attributes
-     * @param float|null $price
      */
     public function __construct(string $reference, int $quantity, array $attributes, ?float $price = null)
     {

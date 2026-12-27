@@ -260,8 +260,6 @@ class ModuleParser
     }
 
     /**
-     * @param string $moduleClassPath
-     *
      * @return Node\Stmt[]
      *
      * @throws ModuleParserException
@@ -383,8 +381,6 @@ class ModuleParser
     /**
      * We only extract properties defined for this parser in $this->extractedModuleProperties,
      * unless it is empty then all properties are extracted
-     *
-     * @param string $propertyName
      */
     protected function shouldPropertyBeExtracted(string $propertyName): bool
     {

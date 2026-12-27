@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\Command\AddProductToCartCommand;
  */
 interface AddProductToCartHandlerInterface
 {
-    /**
-     * @param AddProductToCartCommand $command
-     */
     public function handle(AddProductToCartCommand $command): void;
 }

@@ -25,10 +25,6 @@ final class LanguagePackImporter implements LanguagePackImporterInterface
      */
     private $entireCacheClearer;
 
-    /**
-     * @param LanguagePackInstallerInterface $languagePack
-     * @param CacheClearerInterface $entireCacheClearer
-     */
     public function __construct(
         LanguagePackInstallerInterface $languagePack,
         CacheClearerInterface $entireCacheClearer

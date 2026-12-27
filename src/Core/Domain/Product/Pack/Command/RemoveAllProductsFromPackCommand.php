@@ -20,9 +20,6 @@ class RemoveAllProductsFromPackCommand
      */
     private $packId;
 
-    /**
-     * @param int $packId
-     */
     public function __construct(int $packId)
     {
         $this->packId = new PackId($packId);

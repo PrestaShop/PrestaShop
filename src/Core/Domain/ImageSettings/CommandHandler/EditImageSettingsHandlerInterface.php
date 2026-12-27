@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Command\EditImageSettingsCom
  */
 interface EditImageSettingsHandlerInterface
 {
-    /**
-     * @param EditImageSettingsCommand $command
-     */
     public function handle(EditImageSettingsCommand $command): void;
 }

@@ -198,8 +198,6 @@ class SearchEnginesController extends PrestaShopAdminController
     /**
      * Get search engine IDs from request for bulk actions.
      *
-     * @param Request $request
-     *
      * @return int[]
      */
     private function getBulkSearchEnginesFromRequest(Request $request): array

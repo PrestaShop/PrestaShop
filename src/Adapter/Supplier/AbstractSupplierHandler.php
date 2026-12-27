@@ -23,8 +23,6 @@ abstract class AbstractSupplierHandler extends AbstractObjectModelHandler
     /**
      * Gets legacy Supplier
      *
-     * @param SupplierId $supplierId
-     *
      * @return Supplier
      *
      * @throws SupplierException
@@ -45,8 +43,6 @@ abstract class AbstractSupplierHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param SupplierId $supplierId
-     *
      * @return Address
      *
      * @throws SupplierException
@@ -81,9 +77,6 @@ abstract class AbstractSupplierHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param Supplier $supplier
-     * @param Address $address
-     *
      * @throws PrestaShopException
      * @throws SupplierException
      */

@@ -27,10 +27,6 @@ class SearchProductCombinationsHandler implements SearchProductCombinationsHandl
      */
     private $combinationNameBuilder;
 
-    /**
-     * @param CombinationRepository $combinationRepository
-     * @param CombinationNameBuilderInterface $combinationNameBuilder
-     */
     public function __construct(
         CombinationRepository $combinationRepository,
         CombinationNameBuilderInterface $combinationNameBuilder

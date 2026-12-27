@@ -35,9 +35,6 @@ class CarrierReferenceId
         return $this->carrierReferenceId;
     }
 
-    /**
-     * @param int $carrierReferenceId
-     */
     private function assertIntegerIsGreaterThanZero(int $carrierReferenceId)
     {
         if (0 >= $carrierReferenceId) {

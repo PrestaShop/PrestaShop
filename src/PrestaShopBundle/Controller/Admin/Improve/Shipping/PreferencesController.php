@@ -21,8 +21,6 @@ class PreferencesController extends PrestaShopAdminController
 {
     /**
      * Show shipping preferences page.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -38,9 +36,6 @@ class PreferencesController extends PrestaShopAdminController
         return $this->doRenderForm($handlingForm, $carrierOptionsForm, $request);
     }
 
-    /**
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_shipping_preferences')]
     public function processCarrierOptionsFormAction(
         Request $request,
@@ -77,9 +72,6 @@ class PreferencesController extends PrestaShopAdminController
         return $this->doRenderForm($handlingFormHandler->getForm(), $form, $request);
     }
 
-    /**
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_shipping_preferences')]
     public function processHandlingFormAction(
         Request $request,

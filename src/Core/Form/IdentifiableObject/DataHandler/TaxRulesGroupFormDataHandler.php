@@ -32,8 +32,6 @@ class TaxRulesGroupFormDataHandler implements FormDataHandlerInterface
     /**
      * Create object from form data.
      *
-     * @param array $data
-     *
      * @return mixed
      *
      * @throws TaxRulesGroupConstraintException

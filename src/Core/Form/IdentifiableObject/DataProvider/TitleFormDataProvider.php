@@ -24,9 +24,6 @@ class TitleFormDataProvider implements FormDataProviderInterface
      */
     protected $queryBus;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     */
     public function __construct(CommandBusInterface $queryBus)
     {
         $this->queryBus = $queryBus;

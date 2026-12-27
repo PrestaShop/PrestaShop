@@ -22,11 +22,6 @@ class SuppliersType extends TranslatorAwareType
      */
     private $supplierNameByIdChoiceProvider;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param FormChoiceProviderInterface $supplierNameByIdChoiceProvider
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

@@ -378,10 +378,6 @@ class ToolsTest extends TestCase
         ];
     }
 
-    /**
-     * @param string $url
-     * @param string $expectedDomain
-     */
     #[DataProvider('providerExtractHost')]
     public function testExtractUrlDomain(string $url, string $expectedDomain): void
     {
@@ -483,7 +479,6 @@ class ToolsTest extends TestCase
     }
 
     /**
-     * @param string $expectedPassword
      * @param mixed $passwordGenerated
      */
     #[DataProvider('passwordGenProvider')]
@@ -522,10 +517,6 @@ class ToolsTest extends TestCase
         ];
     }
 
-    /**
-     * @param bool|null $useSsl
-     * @param string $expectedReturn
-     */
     #[DataProvider('providerGetProtocol')]
     public function testGetProtocol(?bool $useSsl, string $expectedReturn): void
     {
@@ -542,7 +533,6 @@ class ToolsTest extends TestCase
     }
 
     /**
-     * @param int $expectedReturn
      * @param array{"price_tmp": float} $a
      * @param array{"price_tmp": float} $b
      */
@@ -560,7 +550,6 @@ class ToolsTest extends TestCase
     }
 
     /**
-     * @param int $expectedReturn
      * @param array{"price_tmp": float} $a
      * @param array{"price_tmp": float} $b
      */
@@ -577,10 +566,6 @@ class ToolsTest extends TestCase
         yield [-1, ['price_tmp' => 0.001], ['price_tmp' => 0]];
     }
 
-    /**
-     * @param string $expected
-     * @param string $chars
-     */
     #[DataProvider('providerReplaceAccentedChars')]
     public function testReplaceAccentedChars(string $expected, string $chars): void
     {
@@ -703,8 +688,6 @@ class ToolsTest extends TestCase
     }
 
     /**
-     * @param array $expectedResult
-     * @param array $originalArray
      * @param string $insertedArrayKey Key of the inserted array
      * @param array $insertedArrayData Which data insert to new array?
      * @param string $key Where to insert the new array?

@@ -19,8 +19,6 @@ abstract class AbstractSearchEngineHandler
     /**
      * Gets legacy search engine.
      *
-     * @param SearchEngineId $searchEngineId
-     *
      * @throws SearchEngineException
      */
     protected function getSearchEngine(SearchEngineId $searchEngineId): SearchEngine

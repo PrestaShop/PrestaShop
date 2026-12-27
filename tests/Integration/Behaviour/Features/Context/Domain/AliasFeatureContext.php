@@ -37,8 +37,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I add a search term :searchTerm with following aliases:
-     *
-     * @param TableNode $table
      */
     public function addAlias(string $searchTerm, TableNode $table): void
     {
@@ -58,8 +56,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I update search term :searchTerm with following aliases:
-     *
-     * @param TableNode $table
      */
     public function updateSearchTermAliases(string $searchTerm, TableNode $table): void
     {
@@ -68,8 +64,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I update search term :oldSearchTerm by :newSearchTerm with following aliases:
-     *
-     * @param TableNode $table
      */
     public function updateWithNewSearchTermAliases(string $oldSearchTerm, string $newSearchTerm, TableNode $table): void
     {
@@ -78,8 +72,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then following aliases should exist:
-     *
-     * @param TableNode $table
      */
     public function assertAliasesList(TableNode $table): void
     {
@@ -104,8 +96,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then following aliases shouldn't exist:
-     *
-     * @param TableNode $table
      */
     public function assertAliasesNotInList(TableNode $table): void
     {
@@ -130,9 +120,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then I should have the following aliases for search term :searchTerm:
-     *
-     * @param string $searchTerm
-     * @param TableNode $table
      */
     public function assertOneSearchTermWithAliases(string $searchTerm, TableNode $table): void
     {
@@ -173,9 +160,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I search for alias search term matching :search I should get the following results:
-     *
-     * @param string $search
-     * @param TableNode $tableNode
      */
     public function assertSearchAliases(string $search, TableNode $tableNode): void
     {
@@ -274,7 +258,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param array<int, array<string, string>> $expectedData
      * @param array[] $aliases
-     * @param bool $exist
      */
     private function assertAliasProperties(array $expectedData, array $aliases, bool $exist = false)
     {
@@ -302,8 +285,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete search term :searchTerm
-     *
-     * @param string $searchTerm
      */
     public function deleteSearchTerm(string $searchTerm): void
     {
@@ -316,8 +297,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I bulk delete search terms :searchTerms
-     *
-     * @param string $searchTerms
      */
     public function bulkDeleteSearchTerm(string $searchTerms): void
     {

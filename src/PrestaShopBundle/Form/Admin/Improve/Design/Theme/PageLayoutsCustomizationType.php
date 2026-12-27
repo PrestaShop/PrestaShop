@@ -21,9 +21,6 @@ class PageLayoutsCustomizationType extends AbstractType
      */
     private $pageLayoutsChoices;
 
-    /**
-     * @param array $pageLayoutsChoices
-     */
     public function __construct(array $pageLayoutsChoices)
     {
         $this->pageLayoutsChoices = $pageLayoutsChoices;

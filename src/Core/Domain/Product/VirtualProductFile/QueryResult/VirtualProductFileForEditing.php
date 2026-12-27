@@ -53,15 +53,6 @@ class VirtualProductFileForEditing
      */
     private $productId;
 
-    /**
-     * @param int $id
-     * @param string $fileName
-     * @param string $displayName
-     * @param int $accessDays
-     * @param int $downloadTimesLimit
-     * @param DateTimeInterface|null $expirationDate
-     * @param int|null $productId
-     */
     public function __construct(
         int $id,
         string $fileName,

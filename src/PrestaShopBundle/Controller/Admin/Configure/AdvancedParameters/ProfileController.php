@@ -73,8 +73,6 @@ class ProfileController extends PrestaShopAdminController
 
     /**
      * Used for applying filtering actions.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function searchAction(
@@ -98,8 +96,6 @@ class ProfileController extends PrestaShopAdminController
 
     /**
      * Show profile's create page
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_profiles_index')]
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
@@ -141,9 +137,6 @@ class ProfileController extends PrestaShopAdminController
 
     /**
      * Shows profile edit form.
-     *
-     * @param int $profileId
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_profiles_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.')]
@@ -202,8 +195,6 @@ class ProfileController extends PrestaShopAdminController
 
     /**
      * Delete a profile.
-     *
-     * @param int $profileId
      */
     #[DemoRestricted(redirectRoute: 'admin_profiles_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.')]
@@ -224,8 +215,6 @@ class ProfileController extends PrestaShopAdminController
 
     /**
      * Bulk delete profiles.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_profiles_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.')]

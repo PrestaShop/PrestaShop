@@ -18,8 +18,6 @@ class OrderDetailsId
     private $orderDetailsId;
 
     /**
-     * @param array $orderDetailsId
-     *
      * @throws Exception
      */
     public function __construct(array $orderDetailsId)

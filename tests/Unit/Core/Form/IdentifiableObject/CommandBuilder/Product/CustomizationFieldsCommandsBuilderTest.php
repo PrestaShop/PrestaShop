@@ -26,10 +26,6 @@ class CustomizationFieldsCommandsBuilderTest extends AbstractProductCommandBuild
         $this->customizationFieldsCommandBuilder = new CustomizationFieldsCommandsBuilder();
     }
 
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     public function testBuildCommand(array $formData, array $expectedCommands): void
     {

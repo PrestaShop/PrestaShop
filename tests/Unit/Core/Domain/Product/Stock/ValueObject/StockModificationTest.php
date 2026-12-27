@@ -15,9 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Stock\ValueObject\StockModificatio
 
 class StockModificationTest extends TestCase
 {
-    /**
-     * @param int $deltaQuantity
-     */
     #[DataProvider('getValidDeltaQuantityValues')]
     public function testItIsSuccessfullyConstructedUsingDeltaQuantity(int $deltaQuantity): void
     {
@@ -27,9 +24,6 @@ class StockModificationTest extends TestCase
         Assert::assertNull($stockModification->getFixedQuantity());
     }
 
-    /**
-     * @param int $fixedQuantity
-     */
     #[DataProvider('getValidFixedQuantityValues')]
     public function testItIsSuccessfullyConstructedUsingFixedQuantity(int $fixedQuantity): void
     {
@@ -39,9 +33,6 @@ class StockModificationTest extends TestCase
         Assert::assertNull($stockModification->getDeltaQuantity());
     }
 
-    /**
-     * @param int $deltaQuantity
-     */
     #[DataProvider('getInvalidDeltaQuantityValues')]
     public function testItThrowsExceptionWhenInvalidDeltaQuantityIsProvided(int $deltaQuantity): void
     {

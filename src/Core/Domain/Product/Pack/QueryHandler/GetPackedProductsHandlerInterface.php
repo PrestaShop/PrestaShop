@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Pack\QueryResult\PackedProductDeta
 interface GetPackedProductsHandlerInterface
 {
     /**
-     * @param GetPackedProducts $query
-     *
      * @return PackedProductDetails[]
      */
     public function handle(GetPackedProducts $query): array;

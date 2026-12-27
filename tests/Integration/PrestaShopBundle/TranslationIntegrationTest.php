@@ -26,13 +26,6 @@ class TranslationIntegrationTest extends KernelTestCase
         $this->translator = self::$kernel->getContainer()->get('translator');
     }
 
-    /**
-     * @param string $expectedTranslatedMessage
-     * @param string $message
-     * @param string $domain
-     * @param array $parameters
-     * @param ?string $locale
-     */
     #[DataProvider('getExpectedTranslations')]
     public function testTranslator(string $expectedTranslatedMessage, string $message, string $domain, array $parameters, ?string $locale = null): void
     {
@@ -92,12 +85,6 @@ class TranslationIntegrationTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @param string $expectedTranslatedMessage
-     * @param string $message
-     * @param string $domain
-     * @param array $parameters
-     */
     #[DataProvider('getExpectedTransChoices')]
     public function testTranslatorChoice(string $expectedTranslatedMessage, string $message, int $number, string $domain, array $parameters): void
     {

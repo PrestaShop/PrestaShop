@@ -39,8 +39,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
     }
 
     /**
-     * @param string|null $key
-     *
      * @throws NotImplementedException
      */
     public function all(?string $key = null): array
@@ -206,11 +204,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
 
     /**
      * Same as 'has' method, but for multilang configuration keys
-     *
-     * @param string $key
-     * @param int|null $shopId
-     * @param int|null $shopGroupId
-     * @param bool $isStrict
      */
     private function hasMultilang(string $key, ?int $shopId, ?int $shopGroupId, bool $isStrict): bool
     {
@@ -309,8 +302,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
 
     /**
      * Restrict updates of a piece of configuration to a single shop.
-     *
-     * @param Shop $shop
      */
     public function restrictUpdatesTo(Shop $shop)
     {
@@ -321,9 +312,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
      * Get localized configuration in all languages
      *
      * @param string $key
-     * @param int|null $shopId
-     * @param int|null $shopGroupId
-     * @param bool $isStrict
      *
      * @return array Array of langId => localizedConfiguration
      */
@@ -344,9 +332,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
         return $configuration;
     }
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     private function getShopId(ShopConstraint $shopConstraint): ?int
     {
         return null !== $shopConstraint->getShopId()
@@ -355,9 +340,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
         ;
     }
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     private function getShopGroupId(ShopConstraint $shopConstraint): ?int
     {
         if (null !== $shopConstraint->getShopGroupId()) {
@@ -381,9 +363,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
     }
 
     /**
-     * @param string $key
-     * @param ShopConstraint $shopConstraint
-     *
      * @throws ShopException
      */
     public function deleteFromContext(string $key, ShopConstraint $shopConstraint): void
@@ -416,9 +395,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
     }
 
     /**
-     * @param string $key
-     * @param ShopConstraint $shopConstraint
-     *
      * @return mixed
      */
     private function getStrictValue(string $key, ShopConstraint $shopConstraint)

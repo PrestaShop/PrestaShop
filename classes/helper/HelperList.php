@@ -153,8 +153,6 @@ class HelperListCore extends Helper
      * in a legacy list (this requires to have correctly set the _legacy_link in the routing of course)
      *
      * exemple: $helper = new HelperList(['cart' => 'AdminCarts']);
-     *
-     * @param array $controllerMapping
      */
     public function __construct(array $controllerMapping = [])
     {

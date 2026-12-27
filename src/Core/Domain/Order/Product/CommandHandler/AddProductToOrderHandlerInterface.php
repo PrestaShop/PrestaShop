@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Product\Command\AddProductToOrderCom
  */
 interface AddProductToOrderHandlerInterface
 {
-    /**
-     * @param AddProductToOrderCommand $command
-     */
     public function handle(AddProductToOrderCommand $command);
 }

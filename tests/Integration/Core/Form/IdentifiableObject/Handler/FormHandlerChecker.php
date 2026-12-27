@@ -25,8 +25,6 @@ class FormHandlerChecker implements FormHandlerInterface
 
     /**
      * AddressFormDataHandlerChecker constructor.
-     *
-     * @param FormHandlerInterface $formHandler
      */
     public function __construct(FormHandlerInterface $formHandler)
     {

@@ -882,9 +882,6 @@ class CurrencyCore extends ObjectModel
     /**
      * Get Currency ISO Code by ID
      *
-     * @param int $id
-     * @param bool $forceRefreshCache
-     *
      * @return string
      */
     public static function getIsoCodeById(int $id, bool $forceRefreshCache = false)
@@ -1115,9 +1112,6 @@ class CurrencyCore extends ObjectModel
 
     /**
      * This method aims to update localized data in currency from CLDR reference.
-     *
-     * @param array $languages
-     * @param LocaleRepository $localeRepoCLDR
      *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException

@@ -32,8 +32,6 @@ class NotificationsResult
     /**
      * NotificationsResult constructor.
      *
-     * @param string $type
-     * @param int $total
      * @param NotificationResult[] $notifications
      *
      * @throws NotificationException

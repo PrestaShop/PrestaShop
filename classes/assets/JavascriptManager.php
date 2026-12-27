@@ -34,7 +34,6 @@ class JavascriptManagerCore extends AbstractAssetManager
      * @param bool $inline
      * @param string|null $attribute
      * @param string $server
-     * @param string|null $version
      */
     public function register(
         $id,
@@ -74,7 +73,6 @@ class JavascriptManagerCore extends AbstractAssetManager
      * @param bool $inline
      * @param string $attribute
      * @param string $server
-     * @param string|null $version
      */
     protected function add($id, $fullPath, $position, $priority, $inline, $attribute, $server, ?string $version)
     {

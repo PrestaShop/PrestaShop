@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Attachment\QueryResult\Attachment;
  */
 interface GetAttachmentHandlerInterface
 {
-    /**
-     * @param GetAttachment $query
-     */
     public function handle(GetAttachment $query): Attachment;
 }

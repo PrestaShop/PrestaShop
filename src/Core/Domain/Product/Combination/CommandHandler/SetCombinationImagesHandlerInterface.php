@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Command\SetCombination
  */
 interface SetCombinationImagesHandlerInterface
 {
-    /**
-     * @param SetCombinationImagesCommand $command
-     */
     public function handle(SetCombinationImagesCommand $command): void;
 }

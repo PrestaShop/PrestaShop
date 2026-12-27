@@ -39,9 +39,6 @@ class EntityTranslatorFactory
      */
     private $dbPrefix;
 
-    /**
-     * @param TranslatorInterface $translator
-     */
     public function __construct(TranslatorInterface $translator)
     {
         $this->db = Db::getInstance();

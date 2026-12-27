@@ -15,9 +15,6 @@ class GetEmployeeEmailById
      */
     private $employeeId;
 
-    /**
-     * @param int $employeeId
-     */
     public function __construct(int $employeeId)
     {
         $this->employeeId = new EmployeeId($employeeId);

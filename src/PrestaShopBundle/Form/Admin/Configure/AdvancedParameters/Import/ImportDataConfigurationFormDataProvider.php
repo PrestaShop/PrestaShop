@@ -43,13 +43,6 @@ final class ImportDataConfigurationFormDataProvider implements ImportFormDataPro
      */
     private $dataMatchSaver;
 
-    /**
-     * @param ImportDirectory $importDirectory
-     * @param DataRowCollectionFactoryInterface $dataRowCollectionFactory
-     * @param ImportMatchRepository $importMatchRepository
-     * @param DataMatchSaver $dataMatchSaver
-     * @param array $entityFieldChoices
-     */
     public function __construct(
         ImportDirectory $importDirectory,
         DataRowCollectionFactoryInterface $dataRowCollectionFactory,

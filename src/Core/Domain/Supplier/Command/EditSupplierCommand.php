@@ -95,8 +95,6 @@ class EditSupplierCommand
     private $dni;
 
     /**
-     * @param int $supplierId
-     *
      * @throws SupplierException
      */
     public function __construct(int $supplierId)
@@ -114,9 +112,6 @@ class EditSupplierCommand
         return $this->name;
     }
 
-    /**
-     * @param string $name
-     */
     public function setName(string $name): self
     {
         $this->name = $name;
@@ -147,9 +142,6 @@ class EditSupplierCommand
         return $this->address;
     }
 
-    /**
-     * @param string $address
-     */
     public function setAddress(string $address): self
     {
         $this->address = $address;
@@ -162,9 +154,6 @@ class EditSupplierCommand
         return $this->city;
     }
 
-    /**
-     * @param string $city
-     */
     public function setCity(string $city): self
     {
         $this->city = $city;
@@ -177,9 +166,6 @@ class EditSupplierCommand
         return $this->address2;
     }
 
-    /**
-     * @param string $address2
-     */
     public function setAddress2(string $address2): self
     {
         $this->address2 = $address2;
@@ -192,9 +178,6 @@ class EditSupplierCommand
         return $this->countryId;
     }
 
-    /**
-     * @param int $countryId
-     */
     public function setCountryId(int $countryId): self
     {
         $this->countryId = $countryId;
@@ -207,9 +190,6 @@ class EditSupplierCommand
         return $this->postCode;
     }
 
-    /**
-     * @param string $postCode
-     */
     public function setPostCode(string $postCode): self
     {
         $this->postCode = $postCode;
@@ -222,9 +202,6 @@ class EditSupplierCommand
         return $this->stateId;
     }
 
-    /**
-     * @param int $stateId
-     */
     public function setStateId(int $stateId): self
     {
         $this->stateId = $stateId;
@@ -237,9 +214,6 @@ class EditSupplierCommand
         return $this->phone;
     }
 
-    /**
-     * @param string $phone
-     */
     public function setPhone(string $phone): self
     {
         $this->phone = $phone;
@@ -252,9 +226,6 @@ class EditSupplierCommand
         return $this->mobilePhone;
     }
 
-    /**
-     * @param string $mobilePhone
-     */
     public function setMobilePhone(string $mobilePhone): self
     {
         $this->mobilePhone = $mobilePhone;
@@ -303,9 +274,6 @@ class EditSupplierCommand
         return $this->enabled;
     }
 
-    /**
-     * @param bool $enabled
-     */
     public function setEnabled(bool $enabled): self
     {
         $this->enabled = $enabled;
@@ -318,9 +286,6 @@ class EditSupplierCommand
         return $this->associatedShops;
     }
 
-    /**
-     * @param array $associatedShops
-     */
     public function setAssociatedShops(array $associatedShops): self
     {
         $this->associatedShops = $associatedShops;
@@ -333,9 +298,6 @@ class EditSupplierCommand
         return $this->dni;
     }
 
-    /**
-     * @param string $dni
-     */
     public function setDni(string $dni): self
     {
         $this->dni = $dni;

@@ -32,9 +32,6 @@ final class AttachmentGridDefinitionFactory extends AbstractFilterableGridDefini
 
     public const GRID_ID = 'attachment';
 
-    /**
-     * @param HookDispatcherInterface $hookDispatcher
-     */
     public function __construct(HookDispatcherInterface $hookDispatcher)
     {
         parent::__construct($hookDispatcher);

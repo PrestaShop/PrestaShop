@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Language\Command\BulkToggleLanguagesStatus
  */
 interface BulkToggleLanguagesStatusHandlerInterface
 {
-    /**
-     * @param BulkToggleLanguagesStatusCommand $command
-     */
     public function handle(BulkToggleLanguagesStatusCommand $command);
 }

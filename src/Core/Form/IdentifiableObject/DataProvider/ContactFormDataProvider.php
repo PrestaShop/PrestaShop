@@ -34,8 +34,6 @@ final class ContactFormDataProvider implements FormDataProviderInterface
     private $stringArrayToIntegerArrayDataTransformer;
 
     /**
-     * @param CommandBusInterface $queryBus
-     * @param DataTransformerInterface $stringArrayToIntegerArrayDataTransformer
      * @param int[] $contextShopIds
      */
     public function __construct(

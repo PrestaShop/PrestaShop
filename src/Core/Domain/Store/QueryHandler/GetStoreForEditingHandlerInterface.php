@@ -11,8 +11,5 @@ use PrestaShop\PrestaShop\Core\Domain\Store\QueryResult\StoreForEditing;
 
 interface GetStoreForEditingHandlerInterface
 {
-    /**
-     * @param GetStoreForEditing $query
-     */
     public function handle(GetStoreForEditing $query): StoreForEditing;
 }

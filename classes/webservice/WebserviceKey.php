@@ -141,8 +141,6 @@ class WebserviceKeyCore extends ObjectModel
     }
 
     /**
-     * @param string $auth_key
-     *
      * @return int
      */
     public static function getIdFromKey(string $auth_key)

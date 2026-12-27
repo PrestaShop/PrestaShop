@@ -465,8 +465,6 @@ class MultiShopProductControllerTest extends GridControllerTestCase
     /**
      * The shop context is defined via a token attribute, to dynamically change the shop context we login the
      * user by specifying the expected shop context identified by a ShopConstraint object.
-     *
-     * @param array $shopContext
      */
     protected function updateShopConstraintTokenAttribute(array $shopContext): void
     {

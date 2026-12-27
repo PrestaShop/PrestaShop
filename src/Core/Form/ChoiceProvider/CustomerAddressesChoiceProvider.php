@@ -25,10 +25,6 @@ final class CustomerAddressesChoiceProvider implements ConfigurableFormChoicePro
      */
     private $langId;
 
-    /**
-     * @param CustomerDataProvider $customerDataProvider
-     * @param int $langId
-     */
     public function __construct(CustomerDataProvider $customerDataProvider, int $langId)
     {
         $this->customerDataProvider = $customerDataProvider;

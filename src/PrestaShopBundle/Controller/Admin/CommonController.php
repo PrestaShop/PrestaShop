@@ -66,8 +66,6 @@ class CommonController extends PrestaShopAdminController
 
     /**
      * Update the last time a notification type has been seen.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('read', 'AdminOrders') || is_granted('read', 'AdminCustomers') || is_granted('read', 'AdminCustomerThreads')", message: 'You do not have permission to view this.')]
     public function notificationsAckAction(Request $request): JsonResponse
@@ -93,12 +91,7 @@ class CommonController extends PrestaShopAdminController
      * The shop context of shop-scoped properties is resolved from ShopContext (not from the
      * route): the writer receives the current ShopConstraint and toggles the matching row.
      *
-     * @param Request $request
-     * @param LegacyUrlConverter $legacyUrlConverter
-     * @param string $entityName
-     * @param int $entityId
      * @param string $moduleName normalized module name, can be "_core" for core properties
-     * @param string $propertyName
      */
     #[AdminSecurity("is_granted('ROLE_EMPLOYEE')")]
     public function toggleExtraPropertyAction(
@@ -210,7 +203,6 @@ class CommonController extends PrestaShopAdminController
      * {% render controller('PrestaShopBundle\\Controller\\Admin\\CommonController::paginationAction',
      *   {'limit': limit, 'offset': offset, 'total': product_count, 'caller_parameters': pagination_parameters}) %}
      *
-     * @param Request $request
      * @param int $limit
      * @param int $offset
      * @param int $total
@@ -308,11 +300,6 @@ class CommonController extends PrestaShopAdminController
 
     /**
      * Render a right sidebar with content from an URL, given in the "url" query parameter.
-     *
-     * @param Request $request
-     * @param Tools $tools
-     * @param string $title
-     * @param string $footer
      */
     public function renderSidebarAction(
         Request $request,
@@ -329,8 +316,6 @@ class CommonController extends PrestaShopAdminController
 
     /**
      * Renders a KPI row.
-     *
-     * @param KpiRowInterface $kpiRow
      */
     public function renderKpiRowAction(
         KpiRowInterface $kpiRow,
@@ -342,10 +327,6 @@ class CommonController extends PrestaShopAdminController
     }
 
     /**
-     * @param string $controller
-     * @param string $action
-     * @param string $filterId
-     *
      * @throws \Doctrine\ORM\OptimisticLockException
      */
     public function resetSearchAction(
@@ -377,11 +358,6 @@ class CommonController extends PrestaShopAdminController
 
     /**
      * Process Grid search.
-     *
-     * @param Request $request
-     * @param string $gridDefinitionFactoryServiceId
-     * @param string $redirectRoute
-     * @param array $redirectQueryParamsToKeep
      *
      * @return RedirectResponse
      */
@@ -430,9 +406,6 @@ class CommonController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function updatePositionAction(
         Request $request,

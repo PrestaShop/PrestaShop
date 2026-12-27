@@ -31,10 +31,6 @@ class AttachmentRepository extends AbstractObjectModelRepository
      */
     private $dbPrefix;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix
@@ -44,8 +40,6 @@ class AttachmentRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param AttachmentId $attachmentId
-     *
      * @throws CoreException
      * @throws AttachmentNotFoundException
      */
@@ -62,8 +56,6 @@ class AttachmentRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @return array<int, array<string, string|array<int, string>>>
      */
     public function getProductAttachments(ProductId $productId): array
@@ -91,8 +83,6 @@ class AttachmentRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param AttachmentId $attachmentId
-     *
      * @throws CoreException
      */
     public function assertAttachmentExists(AttachmentId $attachmentId): void
@@ -140,9 +130,6 @@ class AttachmentRepository extends AbstractObjectModelRepository
         return $this->addLocalizedValues($results);
     }
 
-    /**
-     * @param array $results
-     */
     private function addLocalizedValues(array $results): array
     {
         $attachmentIds = array_map(function (array $result) {

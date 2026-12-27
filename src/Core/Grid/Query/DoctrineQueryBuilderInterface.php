@@ -17,16 +17,12 @@ interface DoctrineQueryBuilderInterface
     /**
      * Get query that searches grid rows.
      *
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return QueryBuilder
      */
     public function getSearchQueryBuilder(SearchCriteriaInterface $searchCriteria);
 
     /**
      * Get query that counts grid rows.
-     *
-     * @param SearchCriteriaInterface $searchCriteria
      *
      * @return QueryBuilder
      */

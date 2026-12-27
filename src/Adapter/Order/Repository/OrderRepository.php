@@ -29,8 +29,6 @@ class OrderRepository extends AbstractObjectModelRepository
     /**
      * Gets legacy Order
      *
-     * @param OrderId $orderId
-     *
      * @throws OrderException
      * @throws CoreException
      */
@@ -60,8 +58,6 @@ class OrderRepository extends AbstractObjectModelRepository
 
     /**
      * Get Order by cartId
-     *
-     * @param CartId $cartId
      *
      * @throws CoreException
      * @throws OrderException

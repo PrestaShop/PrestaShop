@@ -23,9 +23,6 @@ class ReferenceTest extends TestCase
         Assert::assertSame('ref5-01', $reference->getValue());
     }
 
-    /**
-     * @param string $value
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(string $value): void
     {

@@ -20,8 +20,6 @@ class GetAttachmentForEditing
     private $attachmentId;
 
     /**
-     * @param int $attachmentIdValue
-     *
      * @throws AttachmentConstraintException
      */
     public function __construct(int $attachmentIdValue)

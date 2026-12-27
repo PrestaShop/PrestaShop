@@ -20,17 +20,11 @@ class FilterCategorySearchCriteriaListener
      */
     private $categorySearchCriteriaFactory;
 
-    /**
-     * @param DecoratedSearchCriteriaFactory $categorySearchCriteriaFactory
-     */
     public function __construct(DecoratedSearchCriteriaFactory $categorySearchCriteriaFactory)
     {
         $this->categorySearchCriteriaFactory = $categorySearchCriteriaFactory;
     }
 
-    /**
-     * @param FilterSearchCriteriaEvent $event
-     */
     public function onFilterSearchCriteria(FilterSearchCriteriaEvent $event)
     {
         if (!$event->getSearchCriteria() instanceof CategoryFilters) {

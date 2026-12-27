@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Command\DeleteCustomerCommand;
  */
 interface DeleteCustomerHandlerInterface
 {
-    /**
-     * @param DeleteCustomerCommand $command
-     */
     public function handle(DeleteCustomerCommand $command);
 }

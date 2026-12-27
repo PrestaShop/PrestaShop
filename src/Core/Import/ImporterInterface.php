@@ -19,10 +19,6 @@ interface ImporterInterface
 {
     /**
      * Process the import.
-     *
-     * @param ImportConfigInterface $importConfig
-     * @param ImportRuntimeConfigInterface $runtimeConfig
-     * @param ImportHandlerInterface $importHandler
      */
     public function import(
         ImportConfigInterface $importConfig,

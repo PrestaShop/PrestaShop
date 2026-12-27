@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductId;
  */
 interface AddProductHandlerInterface
 {
-    /**
-     * @param AddProductCommand $command
-     */
     public function handle(AddProductCommand $command): ProductId;
 }

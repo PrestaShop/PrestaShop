@@ -24,9 +24,6 @@ class EditFeatureValueHandler implements EditFeatureValueHandlerInterface
      */
     private $featureValueRepository;
 
-    /**
-     * @param FeatureValueRepository $featureValueRepository
-     */
     public function __construct(FeatureValueRepository $featureValueRepository)
     {
         $this->featureValueRepository = $featureValueRepository;

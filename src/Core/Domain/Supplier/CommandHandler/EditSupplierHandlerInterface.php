@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Supplier\Command\EditSupplierCommand;
  */
 interface EditSupplierHandlerInterface
 {
-    /**
-     * @param EditSupplierCommand $command
-     */
     public function handle(EditSupplierCommand $command);
 }

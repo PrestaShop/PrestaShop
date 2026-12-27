@@ -22,10 +22,6 @@ class GetCombinationSuppliersHandler extends AbstractProductSupplierHandler impl
      */
     private $combinationRepository;
 
-    /**
-     * @param ProductSupplierRepository $productSupplierRepository
-     * @param CombinationRepository $combinationRepository
-     */
     public function __construct(
         ProductSupplierRepository $productSupplierRepository,
         CombinationRepository $combinationRepository

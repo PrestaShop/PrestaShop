@@ -26,17 +26,12 @@ abstract class AbstractAttachmentHandler
      */
     private $validator;
 
-    /**
-     * @param ValidatorInterface $validator
-     */
     public function __construct(ValidatorInterface $validator)
     {
         $this->validator = $validator;
     }
 
     /**
-     * @param array $localizedTexts
-     *
      * @throws AttachmentConstraintException
      */
     protected function assertHasDefaultLanguage(array $localizedTexts)
@@ -49,8 +44,6 @@ abstract class AbstractAttachmentHandler
     }
 
     /**
-     * @param array $localizedDescription
-     *
      * @throws AttachmentConstraintException
      */
     protected function assertDescriptionContainsCleanHtml(array $localizedDescription)
@@ -72,8 +65,6 @@ abstract class AbstractAttachmentHandler
     }
 
     /**
-     * @param Attachment $attachment
-     *
      * @throws AttachmentConstraintException
      * @throws PrestaShopException
      */
@@ -85,8 +76,6 @@ abstract class AbstractAttachmentHandler
     }
 
     /**
-     * @param AttachmentId $attachmentId
-     *
      * @throws AttachmentNotFoundException
      */
     protected function getAttachment(AttachmentId $attachmentId): Attachment
@@ -107,8 +96,6 @@ abstract class AbstractAttachmentHandler
 
     /**
      * Deletes legacy Attachment
-     *
-     * @param Attachment $attachment
      *
      * @throws DeleteAttachmentException
      */

@@ -25,9 +25,6 @@ class UpdateProductFeatureValuesFeatureContext extends AbstractProductFeatureCon
 {
     /**
      * @When I set to product :productReference the following feature values:
-     *
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function setProductFeatureValues(string $productReference, TableNode $table): void
     {
@@ -63,8 +60,6 @@ class UpdateProductFeatureValuesFeatureContext extends AbstractProductFeatureCon
 
     /**
      * @When I remove all feature values from product :productReference
-     *
-     * @param string $productReference
      */
     public function removeAllFeatureValuesFromProduct(string $productReference): void
     {
@@ -73,7 +68,6 @@ class UpdateProductFeatureValuesFeatureContext extends AbstractProductFeatureCon
 
     /**
      * @param FeatureValueId[] $featureValueIds
-     * @param array $featureValuesData
      */
     private function storeCreatedFeatureValuesReferences(array $featureValueIds, array $featureValuesData): void
     {
@@ -103,9 +97,6 @@ class UpdateProductFeatureValuesFeatureContext extends AbstractProductFeatureCon
 
     /**
      * @Then product :productReference should have following feature values:
-     *
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function assertProductFeatureValues(string $productReference, TableNode $table): void
     {
@@ -172,8 +163,6 @@ class UpdateProductFeatureValuesFeatureContext extends AbstractProductFeatureCon
 
     /**
      * @Then product :productReference should have no feature values
-     *
-     * @param string $productReference
      */
     public function assertProductHasNoFeatureValues(string $productReference): void
     {

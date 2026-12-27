@@ -25,8 +25,6 @@ class Type
     private $type;
 
     /**
-     * @param string $type
-     *
      * @throws NotificationException
      */
     public function __construct(string $type)
@@ -42,8 +40,6 @@ class Type
     }
 
     /**
-     * @param string $type
-     *
      * @throws NotificationException
      */
     private function assertIsValidType(string $type)

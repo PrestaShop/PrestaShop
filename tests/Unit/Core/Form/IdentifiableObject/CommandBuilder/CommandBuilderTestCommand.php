@@ -54,9 +54,6 @@ class CommandBuilderTestCommand
      */
     private $shopConstraint;
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     public function __construct(ShopConstraint $shopConstraint)
     {
         $this->options = [];
@@ -69,8 +66,6 @@ class CommandBuilderTestCommand
     }
 
     /**
-     * @param string $name
-     *
      * @return static
      */
     public function setName(string $name): self
@@ -86,8 +81,6 @@ class CommandBuilderTestCommand
     }
 
     /**
-     * @param string $url
-     *
      * @return static
      */
     public function setUrl(string $url): self
@@ -103,8 +96,6 @@ class CommandBuilderTestCommand
     }
 
     /**
-     * @param bool $isValid
-     *
      * @return static
      */
     public function setIsValid(bool $isValid): self
@@ -120,8 +111,6 @@ class CommandBuilderTestCommand
     }
 
     /**
-     * @param int $count
-     *
      * @return static
      */
     public function setCount(int $count): self
@@ -137,8 +126,6 @@ class CommandBuilderTestCommand
     }
 
     /**
-     * @param array $children
-     *
      * @return static
      */
     public function setChildren(array $children): self
@@ -159,8 +146,6 @@ class CommandBuilderTestCommand
     }
 
     /**
-     * @param DateTimeImmutable $date
-     *
      * @return static
      */
     public function setDate(DateTimeImmutable $date): self
@@ -179,8 +164,6 @@ class CommandBuilderTestCommand
     }
 
     /**
-     * @param string $name
-     *
      * @return mixed
      */
     public function getOption(string $name)
@@ -192,7 +175,6 @@ class CommandBuilderTestCommand
     }
 
     /**
-     * @param string $name
      * @param mixed $value
      *
      * @return static

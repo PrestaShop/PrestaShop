@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\AttributeGroup\Attribute\QueryResult\Edita
  */
 interface GetAttributeForEditingHandlerInterface
 {
-    /**
-     * @param GetAttributeForEditing $query
-     */
     public function handle(GetAttributeForEditing $query): EditableAttribute;
 }

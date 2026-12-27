@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Command\DeleteOrderReturn
  */
 interface DeleteOrderReturnStateHandlerInterface
 {
-    /**
-     * @param DeleteOrderReturnStateCommand $command
-     */
     public function handle(DeleteOrderReturnStateCommand $command): void;
 }

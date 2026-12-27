@@ -94,7 +94,6 @@ class PersonalInformation
      * @param int $rankBySales
      * @param string $shopName
      * @param string $languageName
-     * @param Subscriptions $subscriptions
      * @param bool $isActive
      */
     public function __construct(

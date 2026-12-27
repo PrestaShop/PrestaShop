@@ -22,9 +22,6 @@ class MailThemeChoiceProvider implements FormChoiceProviderInterface
     /** @var ThemeCatalogInterface */
     private $themeCatalog;
 
-    /**
-     * @param ThemeCatalogInterface $themeCatalog
-     */
     public function __construct(ThemeCatalogInterface $themeCatalog)
     {
         $this->themeCatalog = $themeCatalog;

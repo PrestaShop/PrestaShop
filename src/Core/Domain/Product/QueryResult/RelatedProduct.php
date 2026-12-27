@@ -33,12 +33,6 @@ class RelatedProduct
      */
     private $imageUrl;
 
-    /**
-     * @param int $productId
-     * @param string $name
-     * @param string $reference
-     * @param string $imageUrl
-     */
     public function __construct(
         int $productId,
         string $name,

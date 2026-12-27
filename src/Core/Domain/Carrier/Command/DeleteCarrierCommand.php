@@ -22,8 +22,6 @@ class DeleteCarrierCommand
     private $carrierId;
 
     /**
-     * @param int $carrierId
-     *
      * @throws CarrierConstraintException
      */
     public function __construct(int $carrierId)

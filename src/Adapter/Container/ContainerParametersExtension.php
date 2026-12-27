@@ -33,9 +33,6 @@ class ContainerParametersExtension implements ContainerBuilderExtensionInterface
      */
     private $environment;
 
-    /**
-     * @param EnvironmentInterface $environment
-     */
     public function __construct(EnvironmentInterface $environment)
     {
         $this->environment = $environment;

@@ -24,9 +24,6 @@ final class GetAttachmentHandler extends AbstractAttachmentHandler implements Ge
      */
     private $downloadDirectory;
 
-    /**
-     * @param string $downloadDirectory
-     */
     public function __construct(string $downloadDirectory)
     {
         $this->downloadDirectory = $downloadDirectory;

@@ -52,16 +52,6 @@ class OrderStatusForViewing
 
     private ?string $apiClientId;
 
-    /**
-     * @param int $orderHistoryId
-     * @param int $orderStatusId
-     * @param string $name
-     * @param string $color
-     * @param DateTimeImmutable $createdAt
-     * @param bool $withEmail
-     * @param string|null $employeeFirstName
-     * @param string|null $employeeLastName
-     */
     public function __construct(
         int $orderHistoryId,
         int $orderStatusId,

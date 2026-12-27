@@ -21,10 +21,6 @@ class Attachment
      */
     private $name;
 
-    /**
-     * @param string $path
-     * @param string $name
-     */
     public function __construct(string $path, string $name)
     {
         $this->path = $path;

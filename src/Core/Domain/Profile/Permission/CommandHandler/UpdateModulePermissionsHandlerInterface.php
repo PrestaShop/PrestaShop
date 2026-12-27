@@ -10,8 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateModulePer
 
 interface UpdateModulePermissionsHandlerInterface
 {
-    /**
-     * @param UpdateModulePermissionsCommand $command
-     */
     public function handle(UpdateModulePermissionsCommand $command): void;
 }

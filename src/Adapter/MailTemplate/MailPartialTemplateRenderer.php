@@ -20,9 +20,6 @@ class MailPartialTemplateRenderer
     /** @var Smarty */
     private $smarty;
 
-    /**
-     * @param Smarty $smarty
-     */
     public function __construct(Smarty $smarty)
     {
         $this->smarty = $smarty;
@@ -55,7 +52,6 @@ class MailPartialTemplateRenderer
      * mails/current_iso_lang.
      *
      * @param string $partialTemplateName template name with extension
-     * @param LanguageInterface $language
      * @param array $variables sent to smarty as 'list'
      * @param bool $cleanComments
      *

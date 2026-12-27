@@ -39,12 +39,6 @@ class ProductFormDataHandler implements FormDataHandlerInterface
      */
     private $contextShopId;
 
-    /**
-     * @param CommandBusInterface $bus
-     * @param ProductCommandsBuilderInterface $commandsBuilder
-     * @param int $defaultShopId
-     * @param int|null $contextShopId
-     */
     public function __construct(
         CommandBusInterface $bus,
         ProductCommandsBuilderInterface $commandsBuilder,

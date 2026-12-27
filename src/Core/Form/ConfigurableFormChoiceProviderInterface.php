@@ -12,8 +12,6 @@ namespace PrestaShop\PrestaShop\Core\Form;
 interface ConfigurableFormChoiceProviderInterface
 {
     /**
-     * @param array $options
-     *
      * @return array
      */
     public function getChoices(array $options);

@@ -36,11 +36,6 @@ abstract class AbstractDeleteCategoryHandler
      */
     private $categoryRepository;
 
-    /**
-     * @param int $homeCategoryId
-     * @param ProductRepository $productRepository
-     * @param CategoryRepository $categoryRepository
-     */
     public function __construct(
         int $homeCategoryId,
         ProductRepository $productRepository,
@@ -53,7 +48,6 @@ abstract class AbstractDeleteCategoryHandler
 
     /**
      * @param array<int, int[]> $deletedCategoryIdsByParent
-     * @param CategoryDeleteMode $mode
      */
     protected function updateProductCategories(array $deletedCategoryIdsByParent, CategoryDeleteMode $mode): void
     {
@@ -62,7 +56,6 @@ abstract class AbstractDeleteCategoryHandler
     }
 
     /**
-     * @param int $categoryId
      * @param array<int, int[]> $deletedCategoryIdsByParent
      */
     private function findCategoryParentId(int $categoryId, array $deletedCategoryIdsByParent): ?int
@@ -90,8 +83,6 @@ abstract class AbstractDeleteCategoryHandler
     }
 
     /**
-     * @param Product $product
-     * @param int $categoryId
      * @param array<int, int[]> $deletedCategoryIdsByParent
      */
     private function addProductDefaultCategory(Product $product, int $categoryId, array $deletedCategoryIdsByParent): void
@@ -105,7 +96,6 @@ abstract class AbstractDeleteCategoryHandler
 
     /**
      * @param array<int, int[]> $deletedCategoryIdsByParent
-     * @param CategoryDeleteMode $mode
      */
     private function updateProductsWithoutCategories(array $deletedCategoryIdsByParent, CategoryDeleteMode $mode): void
     {

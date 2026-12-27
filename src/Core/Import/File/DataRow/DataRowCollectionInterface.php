@@ -20,8 +20,6 @@ interface DataRowCollectionInterface extends ArrayAccess, IteratorAggregate
     /**
      * Add a data row to this collection.
      *
-     * @param DataRowInterface $dataRow
-     *
      * @return self
      */
     public function addDataRow(DataRowInterface $dataRow);

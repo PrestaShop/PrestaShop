@@ -31,9 +31,6 @@ class FileTranslatedCatalogueFinder extends AbstractCatalogueFinder
     private $filenameFilters;
 
     /**
-     * @param string $translatedCatalogueDirectory
-     * @param array $filenameFilters
-     *
      * @throws TranslationFilesNotFoundException
      */
     public function __construct(string $translatedCatalogueDirectory, array $filenameFilters)
@@ -52,8 +49,6 @@ class FileTranslatedCatalogueFinder extends AbstractCatalogueFinder
 
     /**
      * Returns the translation catalogue for the provided locale
-     *
-     * @param string $locale
      *
      * @throws TranslationFilesNotFoundException
      */

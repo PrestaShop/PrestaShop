@@ -39,11 +39,7 @@ class CustomizationField
     private $addedByModule;
 
     /**
-     * @param int $customizationFieldId
-     * @param int $type
      * @param string[] $localizedNames
-     * @param bool $required
-     * @param bool $addedByModule
      */
     public function __construct(
         int $customizationFieldId,

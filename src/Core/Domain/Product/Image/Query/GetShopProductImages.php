@@ -20,9 +20,6 @@ class GetShopProductImages
      */
     private $productId;
 
-    /**
-     * @param int $productId
-     */
     public function __construct(
         int $productId
     ) {

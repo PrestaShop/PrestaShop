@@ -22,9 +22,6 @@ class BulkDeleteOrderReturnStateException extends OrderReturnStateException
 
     /**
      * @param int[] $orderReturnStatesId
-     * @param string $message
-     * @param int $code
-     * @param Exception|null $previous
      */
     public function __construct(array $orderReturnStatesId, string $message = '', int $code = 0, ?Exception $previous = null)
     {

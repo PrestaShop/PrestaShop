@@ -37,7 +37,6 @@ final class AddCustomerHandler extends AbstractCustomerHandler implements AddCus
     private $legacyCookieKey;
 
     /**
-     * @param Hashing $hashing
      * @param string $legacyCookieKey
      */
     public function __construct(Hashing $hashing, $legacyCookieKey)
@@ -87,8 +86,6 @@ final class AddCustomerHandler extends AbstractCustomerHandler implements AddCus
     /**
      * Checks if a registered customer (is_guest = false) doesn't already exist in the database.
      * In that case, we refuse the creation, we cannot have two registered customers with the same email.
-     *
-     * @param Email $email
      */
     private function assertCustomerWithGivenEmailDoesNotExist(Email $email)
     {
@@ -103,10 +100,6 @@ final class AddCustomerHandler extends AbstractCustomerHandler implements AddCus
         }
     }
 
-    /**
-     * @param Customer $customer
-     * @param AddCustomerCommand $command
-     */
     private function fillCustomerWithCommandData(Customer $customer, AddCustomerCommand $command)
     {
         $apeCode = null !== $command->getApeCode() ?
@@ -144,8 +137,6 @@ final class AddCustomerHandler extends AbstractCustomerHandler implements AddCus
 
     /**
      * Checks if the default group of the customer was provided in the group list
-     *
-     * @param AddCustomerCommand $command
      */
     private function assertCustomerCanAccessDefaultGroup(AddCustomerCommand $command)
     {

@@ -29,8 +29,6 @@ class CartRuleDisablerService
      * On customer deletion: disable cart rules that were restricted to this customer.
      * Resets the customer restriction so the discount is no longer tied to the deleted customer,
      * and disables it so the merchant can review and re-enable it manually.
-     *
-     * @param int $customerId
      */
     public function disableCartRulesThatHadCustomer(int $customerId): bool
     {
@@ -59,8 +57,6 @@ class CartRuleDisablerService
      * On group deletion: disable cart rules that had only this group as their restriction.
      * Clears the group restriction and disables the discount so the merchant can review it.
      * Must be called BEFORE the group rows are removed from the cart_rule_group table.
-     *
-     * @param int $groupId
      */
     public function disableCartRulesThatHadOnlyGroup(int $groupId): bool
     {

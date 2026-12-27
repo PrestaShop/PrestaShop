@@ -34,9 +34,6 @@ class EditCartAddressCommand extends AbstractEditAddressCommand
     private $addressType;
 
     /**
-     * @param int $cartId
-     * @param string $addressType
-     *
      * @throws InvalidAddressTypeException
      * @throws CartConstraintException
      */
@@ -59,8 +56,6 @@ class EditCartAddressCommand extends AbstractEditAddressCommand
     }
 
     /**
-     * @param string $addressType
-     *
      * @throws InvalidAddressTypeException
      */
     private function setAddressType(string $addressType): void

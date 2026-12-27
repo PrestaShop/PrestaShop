@@ -47,11 +47,6 @@ class CombinationDetails
 
     /**
      * @param string $gtin this is the new renamed ean13
-     * @param string $isbn
-     * @param string $mpn
-     * @param string $reference
-     * @param string $upc
-     * @param DecimalNumber $impactOnWeight
      */
     public function __construct(
         string $gtin,

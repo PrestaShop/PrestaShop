@@ -48,8 +48,6 @@ class QuickAccessGenerator
 
     /**
      * Clean the saved quick link from base domain, index.ph and token to return its minimal form.
-     *
-     * @param string $savedUrl
      */
     public function cleanQuickLink(string $savedUrl): string
     {

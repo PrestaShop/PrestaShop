@@ -42,13 +42,6 @@ class CombinationFormType extends TranslatorAwareType
      */
     private $featureFlagStateChecker;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param EventSubscriberInterface $combinationListener
-     * @param Configuration $configuration
-     * @param FeatureFlagStateCheckerInterface $featureFlagStateChecker
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,
@@ -62,10 +55,6 @@ class CombinationFormType extends TranslatorAwareType
         $this->featureFlagStateChecker = $featureFlagStateChecker;
     }
 
-    /**
-     * @param FormBuilderInterface $builder
-     * @param array $options
-     */
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder

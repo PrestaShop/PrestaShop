@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Title\QueryResult\EditableTitle;
  */
 interface GetTitleForEditingHandlerInterface
 {
-    /**
-     * @param GetTitleForEditing $query
-     */
     public function handle(GetTitleForEditing $query): EditableTitle;
 }

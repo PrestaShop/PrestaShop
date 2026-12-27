@@ -51,8 +51,6 @@ final class UpdateProductPriceInCartHandler extends AbstractCartHandler implemen
 
     /**
      * Deletes specific price for cart & product if it already exists.
-     *
-     * @param UpdateProductPriceInCartCommand $command
      */
     private function deleteSpecificPriceIfExists(UpdateProductPriceInCartCommand $command)
     {

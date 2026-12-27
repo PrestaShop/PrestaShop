@@ -24,10 +24,6 @@ final class PackStockTypeChoiceProvider implements FormChoiceProviderInterface
      */
     private $shopConfiguration;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param ShopConfigurationInterface $shopConfiguration
-     */
     public function __construct(
         TranslatorInterface $translator,
         ShopConfigurationInterface $shopConfiguration

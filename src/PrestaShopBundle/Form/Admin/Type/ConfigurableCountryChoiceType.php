@@ -24,9 +24,6 @@ class ConfigurableCountryChoiceType extends AbstractType
      */
     private $countriesChoiceProvider;
 
-    /**
-     * @param ConfigurableFormChoiceProviderInterface $countriesChoiceProvider
-     */
     public function __construct(ConfigurableFormChoiceProviderInterface $countriesChoiceProvider)
     {
         $this->countriesChoiceProvider = $countriesChoiceProvider;

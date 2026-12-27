@@ -31,12 +31,6 @@ final class UrlSchemaDataConfiguration extends AbstractMultistoreConfiguration
 
     /**
      * UrlSchemaDataConfiguration constructor.
-     *
-     * @param Configuration $configuration
-     * @param Context $shopContext
-     * @param FeatureInterface $multistoreFeature
-     * @param array $rules
-     * @param array $languages
      */
     public function __construct(Configuration $configuration, Context $shopContext, FeatureInterface $multistoreFeature, array $rules, array $languages)
     {

@@ -18,8 +18,6 @@ interface ImportRuntimeConfigFactoryInterface
     /**
      * Build runtime config object out of request.
      *
-     * @param Request $request
-     *
      * @return ImportRuntimeConfigInterface
      */
     public function buildFromRequest(Request $request);

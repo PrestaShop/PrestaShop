@@ -78,8 +78,6 @@ class EditCatalogPriceRuleCommand
     private $reduction;
 
     /**
-     * @param int $catalogPriceRuleId
-     *
      * @throws CatalogPriceRuleConstraintException
      */
     public function __construct(int $catalogPriceRuleId)
@@ -97,9 +95,6 @@ class EditCatalogPriceRuleCommand
         return $this->name;
     }
 
-    /**
-     * @param string $name
-     */
     public function setName(string $name)
     {
         $this->name = $name;
@@ -110,9 +105,6 @@ class EditCatalogPriceRuleCommand
         return $this->shopId;
     }
 
-    /**
-     * @param int $shopId
-     */
     public function setShopId(int $shopId)
     {
         $this->shopId = $shopId;
@@ -123,9 +115,6 @@ class EditCatalogPriceRuleCommand
         return $this->currencyId;
     }
 
-    /**
-     * @param int $currencyId
-     */
     public function setCurrencyId(int $currencyId)
     {
         $this->currencyId = $currencyId;
@@ -136,9 +125,6 @@ class EditCatalogPriceRuleCommand
         return $this->countryId;
     }
 
-    /**
-     * @param int $countryId
-     */
     public function setCountryId(int $countryId)
     {
         $this->countryId = $countryId;
@@ -149,9 +135,6 @@ class EditCatalogPriceRuleCommand
         return $this->groupId;
     }
 
-    /**
-     * @param int $groupId
-     */
     public function setGroupId(int $groupId)
     {
         $this->groupId = $groupId;
@@ -162,9 +145,6 @@ class EditCatalogPriceRuleCommand
         return $this->fromQuantity;
     }
 
-    /**
-     * @param int $fromQuantity
-     */
     public function setFromQuantity(int $fromQuantity)
     {
         $this->fromQuantity = $fromQuantity;
@@ -175,9 +155,6 @@ class EditCatalogPriceRuleCommand
         return $this->price;
     }
 
-    /**
-     * @param float $price
-     */
     public function setPrice(float $price)
     {
         $this->price = $price;
@@ -189,8 +166,6 @@ class EditCatalogPriceRuleCommand
     }
 
     /**
-     * @param string $dateTimeFrom
-     *
      * @throws CatalogPriceRuleConstraintException
      */
     public function setDateTimeFrom(string $dateTimeFrom)
@@ -204,8 +179,6 @@ class EditCatalogPriceRuleCommand
     }
 
     /**
-     * @param string $dateTimeTo
-     *
      * @throws CatalogPriceRuleConstraintException
      */
     public function setDateTimeTo(string $dateTimeTo)
@@ -218,9 +191,6 @@ class EditCatalogPriceRuleCommand
         return $this->includeTax;
     }
 
-    /**
-     * @param bool $includeTax
-     */
     public function setIncludeTax(bool $includeTax)
     {
         $this->includeTax = $includeTax;
@@ -231,18 +201,12 @@ class EditCatalogPriceRuleCommand
         return $this->reduction;
     }
 
-    /**
-     * @param string $type
-     * @param string $value
-     */
     public function setReduction(string $type, string $value)
     {
         $this->reduction = new Reduction($type, $value);
     }
 
     /**
-     * @param string $dateTime
-     *
      * @return DateTime
      */
     private function createDateTime(string $dateTime)

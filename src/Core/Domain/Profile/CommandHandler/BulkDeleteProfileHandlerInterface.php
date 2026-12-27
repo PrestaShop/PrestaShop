@@ -15,8 +15,6 @@ interface BulkDeleteProfileHandlerInterface
 {
     /**
      * Delete multiple profiles.
-     *
-     * @param BulkDeleteProfileCommand $command
      */
     public function handle(BulkDeleteProfileCommand $command);
 }

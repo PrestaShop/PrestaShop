@@ -31,10 +31,6 @@ class SqlRequestSettings
      */
     private string $fileSeparator;
 
-    /**
-     * @param string $fileEncoding
-     * @param string $fileSeparator
-     */
     public function __construct(string $fileEncoding, string $fileSeparator)
     {
         $this->fileEncoding = $fileEncoding;

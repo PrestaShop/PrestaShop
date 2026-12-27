@@ -22,9 +22,6 @@ class TestEntityDTOCollection extends AbstractTypedCollection
         return $this->totalCount;
     }
 
-    /**
-     * @param int $totalCount
-     */
     public function setTotalCount(int $totalCount): void
     {
         $this->totalCount = $totalCount;

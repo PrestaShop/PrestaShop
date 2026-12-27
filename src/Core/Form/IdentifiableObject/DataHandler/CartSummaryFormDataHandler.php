@@ -26,10 +26,6 @@ class CartSummaryFormDataHandler implements FormDataHandlerInterface
      */
     private $contextEmployeeId;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     * @param int $contextEmployeeId
-     */
     public function __construct(
         CommandBusInterface $commandBus,
         int $contextEmployeeId

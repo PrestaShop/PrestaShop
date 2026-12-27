@@ -243,8 +243,6 @@ class CQRSApiNormalizer extends ObjectNormalizer
      * Call all the method with multiple arguments and remove the data from the normalized data since it has already been denormalized into
      * the object.
      *
-     * @param array $data
-     * @param object $object
      * @param array<string, ReflectionMethod> $methodsWithMultipleArguments
      */
     protected function executeMethodsWithMultipleArguments(array &$data, object $object, array $methodsWithMultipleArguments, array $context, ?string $format = null): void
@@ -274,10 +272,6 @@ class CQRSApiNormalizer extends ObjectNormalizer
     }
 
     /**
-     * @param ReflectionClass $reflectionClass
-     * @param array $normalizedData
-     * @param array $context
-     *
      * @return array<string, ReflectionMethod>
      *
      * @throws ValidationException when a required parameter is missing in a sub object

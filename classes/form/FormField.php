@@ -196,9 +196,6 @@ class FormFieldCore
         return $this->constraints;
     }
 
-    /**
-     * @param string $autocomplete
-     */
     public function setAutocompleteAttribute(string $autocomplete): FormFieldCore
     {
         $this->autocomplete = $autocomplete;
@@ -211,9 +208,6 @@ class FormFieldCore
         return $this->autocomplete;
     }
 
-    /**
-     * @param array $attr
-     */
     public function setAttr(array $attr): FormFieldCore
     {
         $this->attr = $attr;

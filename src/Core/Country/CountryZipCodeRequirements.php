@@ -31,9 +31,6 @@ class CountryZipCodeRequirements
      */
     private $countryName;
 
-    /**
-     * @param bool $isRequired
-     */
     public function __construct(bool $isRequired)
     {
         $this->isRequired = $isRequired;
@@ -49,10 +46,6 @@ class CountryZipCodeRequirements
         return $this->pattern;
     }
 
-    /**
-     * @param string $pattern
-     * @param string $humanReadablePattern
-     */
     public function setPatterns(string $pattern, string $humanReadablePattern): CountryZipCodeRequirements
     {
         $this->pattern = $pattern;
@@ -71,9 +64,6 @@ class CountryZipCodeRequirements
         return $this->countryName;
     }
 
-    /**
-     * @param string $countryName
-     */
     public function setCountryName(string $countryName): CountryZipCodeRequirements
     {
         $this->countryName = $countryName;

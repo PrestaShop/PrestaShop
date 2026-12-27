@@ -25,7 +25,6 @@ class StockManagerCore implements StockManagerInterface
      *
      * @param int $id_product
      * @param int $id_product_attribute
-     * @param Warehouse $warehouse
      * @param int $quantity
      * @param int|null $id_stock_mvt_reason
      * @param float $price_te
@@ -183,7 +182,6 @@ class StockManagerCore implements StockManagerInterface
      *
      * @param int $id_product
      * @param int|null $id_product_attribute
-     * @param Warehouse $warehouse
      * @param int $quantity
      * @param int $id_stock_mvt_reason
      * @param bool $is_usable
@@ -743,7 +741,6 @@ class StockManagerCore implements StockManagerInterface
      * For a given stock, calculates its new WA(Weighted Average) price based on the new quantities and price
      * Formula : (physicalStock * lastCump + quantityToAdd * unitPrice) / (physicalStock + quantityToAdd).
      *
-     * @param Stock $stock
      * @param int $quantity
      * @param float $price_te
      *

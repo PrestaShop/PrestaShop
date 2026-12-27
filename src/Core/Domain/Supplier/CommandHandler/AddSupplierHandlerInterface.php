@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Supplier\ValueObject\SupplierId;
 interface AddSupplierHandlerInterface
 {
     /**
-     * @param AddSupplierCommand $command
-     *
      * @return SupplierId
      */
     public function handle(AddSupplierCommand $command);

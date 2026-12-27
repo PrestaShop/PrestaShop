@@ -85,12 +85,6 @@ abstract class ApiTestCase extends ApiPlatformTestCase
         self::$bearerTokens = null;
     }
 
-    /**
-     * @param string $method
-     * @param string $uri
-     * @param string $contentType
-     * @param bool $scopeNeeded
-     */
     #[DataProvider('getProtectedEndpoints')]
     public function testProtectedEndpoints(string $method, string $uri, string $contentType = 'application/json', bool $scopeNeeded = true): void
     {

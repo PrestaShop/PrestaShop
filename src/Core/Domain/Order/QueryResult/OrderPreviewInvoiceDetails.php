@@ -91,19 +91,7 @@ class OrderPreviewInvoiceDetails
     /**
      * InvoiceDetails constructor.
      *
-     * @param string $firstName
-     * @param string $lastName
      * @param string $company
-     * @param string|null $vatNumber
-     * @param string $address1
-     * @param string $address2
-     * @param string $city
-     * @param string $postalCode
-     * @param string|null $stateName
-     * @param string $country
-     * @param string|null $email
-     * @param string $phone
-     * @param string|null $dni
      */
     public function __construct(
         string $firstName,

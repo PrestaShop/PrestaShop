@@ -88,23 +88,6 @@ class SpecificPriceForListing
      */
     private $dateTimeTo;
 
-    /**
-     * @param int $specificPriceId
-     * @param string $reductionType
-     * @param DecimalNumber $reductionValue
-     * @param bool $includesTax
-     * @param FixedPriceInterface $fixedPrice
-     * @param int $fromQuantity
-     * @param DateTimeInterface $dateTimeFrom
-     * @param DateTimeInterface $dateTimeTo
-     * @param string|null $combinationName
-     * @param string|null $shop
-     * @param string|null $currencyName
-     * @param string|null $currencyISOCode
-     * @param string|null $country
-     * @param string|null $group
-     * @param string|null $customer
-     */
     public function __construct(
         int $specificPriceId,
         string $reductionType,

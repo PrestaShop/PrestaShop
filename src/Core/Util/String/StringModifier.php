@@ -92,8 +92,6 @@ final class StringModifier implements StringModifierInterface
     /**
      * Return a friendly url made from the provided string
      * If the mbstring library is available, the output is the same as the js function of the same name.
-     *
-     * @param string $string
      */
     public function str2url(string $string, bool $allow_accented_chars): string
     {
@@ -124,8 +122,6 @@ final class StringModifier implements StringModifierInterface
 
     /**
      * Replace all accented chars by their equivalent non-accented chars.
-     *
-     * @param string $string
      */
     public function replaceAccentedChars(string $string): string
     {

@@ -22,9 +22,6 @@ class BulkDeleteWebserviceKeyHandler extends AbstractWebserviceKeyHandler implem
 {
     private WebserviceKeyEraser $webserviceKeyEraser;
 
-    /**
-     * @param WebserviceKeyEraser $webserviceKeyEraser
-     */
     public function __construct(WebserviceKeyEraser $webserviceKeyEraser)
     {
         $this->webserviceKeyEraser = $webserviceKeyEraser;

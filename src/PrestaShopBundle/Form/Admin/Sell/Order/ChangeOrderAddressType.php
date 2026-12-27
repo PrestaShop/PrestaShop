@@ -24,9 +24,6 @@ class ChangeOrderAddressType extends AbstractType
      */
     private $customerAddressProvider;
 
-    /**
-     * @param ConfigurableFormChoiceProviderInterface $customerAddressProvider
-     */
     public function __construct(ConfigurableFormChoiceProviderInterface $customerAddressProvider)
     {
         $this->customerAddressProvider = $customerAddressProvider;

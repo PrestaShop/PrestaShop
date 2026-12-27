@@ -12,8 +12,5 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\QueryResult\EditableCustome
 
 interface GetCustomerGroupForEditingHandlerInterface
 {
-    /**
-     * @param GetCustomerGroupForEditing $customerForEditingQuery
-     */
     public function handle(GetCustomerGroupForEditing $customerForEditingQuery): EditableCustomerGroup;
 }

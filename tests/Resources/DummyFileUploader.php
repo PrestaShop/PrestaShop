@@ -23,8 +23,6 @@ class DummyFileUploader
     /**
      * Uploads dummy file to temporary dir to mimic http file upload
      *
-     * @param string $dummyFilename
-     *
      * @return string destination pathname
      */
     public static function upload(string $dummyFilename): string

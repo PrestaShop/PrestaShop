@@ -36,10 +36,7 @@ final class AddUnofficialCurrencyHandler extends AbstractCurrencyHandler impleme
     private $currencyDataProvider;
 
     /**
-     * @param LocaleRepository $localeRepoCLDR
      * @param LanguageInterface[] $languages
-     * @param CurrencyCommandValidator $validator
-     * @param CurrencyDataProviderInterface $currencyDataProvider
      */
     public function __construct(
         LocaleRepository $localeRepoCLDR,

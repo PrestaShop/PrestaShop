@@ -24,9 +24,6 @@ class DeleteSpecificPriceHandler implements DeleteSpecificPriceHandlerInterface
      */
     private $specificPriceRepository;
 
-    /**
-     * @param SpecificPriceRepository $specificPriceRepository
-     */
     public function __construct(SpecificPriceRepository $specificPriceRepository)
     {
         $this->specificPriceRepository = $specificPriceRepository;

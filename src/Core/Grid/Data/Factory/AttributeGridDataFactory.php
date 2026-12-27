@@ -16,9 +16,6 @@ use PrestaShop\PrestaShop\Core\Grid\Search\SearchCriteriaInterface;
  */
 final class AttributeGridDataFactory implements GridDataFactoryInterface
 {
-    /**
-     * @param GridDataFactoryInterface $attributeDataFactory
-     */
     public function __construct(
         private readonly GridDataFactoryInterface $attributeDataFactory,
         private readonly ImageFolderProvider $imageFolderProvider
@@ -40,9 +37,6 @@ final class AttributeGridDataFactory implements GridDataFactoryInterface
         );
     }
 
-    /**
-     * @param array $records
-     */
     private function modifyRecords(array $records): array
     {
         foreach ($records as &$record) {

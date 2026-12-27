@@ -30,11 +30,6 @@ class CLDRFeatureContext extends AbstractPrestaShopFeatureContext
         $this->createCurrencyWithIsoCode($reference, $isoCode, true);
     }
 
-    /**
-     * @param string $reference
-     * @param string $isoCode
-     * @param bool $unofficial
-     */
     private function createCurrencyWithIsoCode(string $reference, string $isoCode, bool $unofficial)
     {
         /*
@@ -87,9 +82,6 @@ class CLDRFeatureContext extends AbstractPrestaShopFeatureContext
         }
     }
 
-    /**
-     * @param string $reference
-     */
     private function getCurrency(string $reference): Currency
     {
         return new Currency(SharedStorage::getStorage()->get($reference));

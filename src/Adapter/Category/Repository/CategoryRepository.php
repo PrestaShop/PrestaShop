@@ -41,10 +41,6 @@ class CategoryRepository extends AbstractObjectModelRepository
      */
     private $dbPrefix;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix
@@ -54,8 +50,6 @@ class CategoryRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param CategoryId $categoryId
-     *
      * @throws CategoryNotFoundException
      */
     public function get(CategoryId $categoryId): Category
@@ -113,8 +107,6 @@ class CategoryRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param CategoryId $categoryId
-     *
      * @throws CategoryNotFoundException
      * @throws CoreException
      */
@@ -133,9 +125,6 @@ class CategoryRepository extends AbstractObjectModelRepository
 
     /**
      * Provides ids of categories which are not unique per shop and language.
-     *
-     * @param ShopId $shopId
-     * @param LanguageId $languageId
      *
      * @return CategoryId[]
      */
@@ -172,9 +161,6 @@ class CategoryRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param CategoryId $categoryId
-     * @param LanguageId $languageId
-     *
      * @return string[]
      */
     public function getBreadcrumbParts(CategoryId $categoryId, LanguageId $languageId): array
@@ -235,20 +221,12 @@ class CategoryRepository extends AbstractObjectModelRepository
         return $names;
     }
 
-    /**
-     * @param CategoryId $categoryId
-     * @param LanguageId $languageId
-     * @param string $separator
-     */
     public function getBreadcrumb(CategoryId $categoryId, LanguageId $languageId, string $separator = ' > '): string
     {
         return implode($separator, $this->getBreadcrumbParts($categoryId, $languageId));
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopConstraint $shopConstraint
-     *
      * @return CategoryId[]
      */
     public function getProductCategoryIds(ProductId $productId, ShopConstraint $shopConstraint): array
@@ -299,7 +277,6 @@ class CategoryRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
      * @param CategoryId[] $addedCategories
      */
     public function addProductAssociations(ProductId $productId, array $addedCategories): void
@@ -356,7 +333,6 @@ class CategoryRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
      * @param CategoryId[] $removedCategories
      */
     public function removeProductAssociations(ProductId $productId, array $removedCategories): void
@@ -422,9 +398,6 @@ class CategoryRepository extends AbstractObjectModelRepository
 
     /**
      * Returns defined product default category for the specified shop, but only if it is associated.
-     *
-     * @param ProductId $productId
-     * @param ShopId $shopId
      */
     public function getProductDefaultCategory(ProductId $productId, ShopId $shopId): ?CategoryId
     {
@@ -463,9 +436,6 @@ class CategoryRepository extends AbstractObjectModelRepository
      * e.g. if certain shop contains following categories in english language:
      *      Clothes -> Men, Bags -> Men, Clothes -> Woman, Bags -> Women,
      *      then method should return ["Men", "Women"]
-     *
-     * @param ShopId $shopId
-     * @param LanguageId $languageId
      *
      * @return string[]
      */

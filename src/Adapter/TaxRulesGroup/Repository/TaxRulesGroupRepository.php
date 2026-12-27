@@ -43,11 +43,6 @@ class TaxRulesGroupRepository extends AbstractMultiShopObjectModelRepository
      */
     private $taxRulesGroupValidator;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param TaxRulesGroupValidator $taxRulesGroupValidator
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -58,10 +53,6 @@ class TaxRulesGroupRepository extends AbstractMultiShopObjectModelRepository
         $this->taxRulesGroupValidator = $taxRulesGroupValidator;
     }
 
-    /**
-     * @param TaxRulesGroupId $taxRulesGroupId
-     * @param CountryId $countryId
-     */
     public function getTaxRulesGroupDefaultStateId(TaxRulesGroupId $taxRulesGroupId, CountryId $countryId): int
     {
         $qb = $this->connection->createQueryBuilder();
@@ -89,8 +80,6 @@ class TaxRulesGroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param TaxRulesGroupId $taxRulesGroupId
-     *
      * @throws CoreException
      * @throws TaxRulesGroupNotFoundException
      */
@@ -107,8 +96,6 @@ class TaxRulesGroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param TaxRulesGroupId $taxRulesGroupId
-     *
      * @throws CoreException
      * @throws TaxRulesGroupNotFoundException
      */
@@ -122,9 +109,7 @@ class TaxRulesGroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param TaxRulesGroup $taxRulesGroup
      * @param ShopId[] $shopIds
-     * @param int $errorCode
      */
     public function add(TaxRulesGroup $taxRulesGroup, array $shopIds, int $errorCode = 0): TaxRulesGroupId
     {
@@ -140,7 +125,6 @@ class TaxRulesGroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param TaxRulesGroup $taxRulesGroup
      * @param ShopId[] $shopIds
      */
     public function update(TaxRulesGroup $taxRulesGroup, array $shopIds): void
@@ -154,10 +138,7 @@ class TaxRulesGroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param TaxRulesGroup $taxRulesGroup
-     * @param array $propertiesToUpdate
      * @param ShopId[] $shopIds
-     * @param int $errorCode
      */
     public function partialUpdate(
         TaxRulesGroup $taxRulesGroup,
@@ -178,8 +159,6 @@ class TaxRulesGroupRepository extends AbstractMultiShopObjectModelRepository
      * Triggers historization if the group is used in orders.
      * When a group is used, it is duplicated: old group is soft-deleted,
      * rules are copied to the new group, and product/carrier references are updated.
-     *
-     * @param TaxRulesGroupId $taxRulesGroupId
      *
      * @return TaxRulesGroupId the (potentially new) group id
      */

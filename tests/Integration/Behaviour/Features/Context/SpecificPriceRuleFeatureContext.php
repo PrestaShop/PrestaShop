@@ -74,9 +74,6 @@ class SpecificPriceRuleFeatureContext extends AbstractPrestaShopFeatureContext
         $this->specificPriceRules[$priceRuleName]->apply();
     }
 
-    /**
-     * @param string $priceRuleName
-     */
     public function checkCartRuleWithNameExists(string $priceRuleName): void
     {
         $this->checkFixtureExists($this->specificPriceRules, 'Price rule', $priceRuleName);

@@ -29,7 +29,6 @@ class EditableOrderMessage
     private $localizedMessage;
 
     /**
-     * @param OrderMessageId $orderMessageId
      * @param string[] $localizedName
      * @param string[] $localizedMessage
      */

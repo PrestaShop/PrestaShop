@@ -33,11 +33,6 @@ class CategoryImageUploader
         $this->categoryThumbnailUploader = $categoryThumbnailUploader;
     }
 
-    /**
-     * @param CategoryId $categoryId
-     * @param UploadedFile|null $coverImage
-     * @param UploadedFile|null $thumbnailImage
-     */
     public function uploadImages(
         CategoryId $categoryId,
         ?UploadedFile $coverImage = null,

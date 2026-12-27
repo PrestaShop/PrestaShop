@@ -64,8 +64,6 @@ class CountryFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given country :reference does not exist
-     *
-     * @param string $reference
      */
     public function setNonExistingCountryReference(string $reference): void
     {
@@ -153,9 +151,6 @@ class CountryFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I add new country :countryReference with following properties:
-     *
-     * @param string $countryReference
-     * @param TableNode $table
      */
     public function createCountry(string $countryReference, TableNode $table): void
     {
@@ -185,9 +180,6 @@ class CountryFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit country :countryReference with following properties:
-     *
-     * @param string $countryReference
-     * @param TableNode $table
      */
     public function editCountry(string $countryReference, TableNode $table): void
     {
@@ -478,8 +470,6 @@ class CountryFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete country :countryReference
-     *
-     * @param string $countryReference
      */
     public function deleteCountry(string $countryReference): void
     {
@@ -494,8 +484,6 @@ class CountryFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then country :countryReference should be deleted
-     *
-     * @param string $countryReference
      */
     public function assertCountryIsDeleted(string $countryReference): void
     {

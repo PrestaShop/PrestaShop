@@ -19,10 +19,6 @@ use PrestaShopBundle\Form\Extension\DisablingSwitchExtension;
 
 class UpdateCombinationCommandsBuilderTest extends AbstractCombinationCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     #[DataProvider('getExpectedCommandsMultiShop')]
     public function testBuildCommands(array $formData, array $expectedCommands)

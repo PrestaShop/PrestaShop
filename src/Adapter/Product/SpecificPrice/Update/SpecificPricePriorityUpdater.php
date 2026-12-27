@@ -37,9 +37,6 @@ class SpecificPricePriorityUpdater
      */
     private $configuration;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -51,9 +48,6 @@ class SpecificPricePriorityUpdater
     }
 
     /**
-     * @param ProductId $productId
-     * @param PriorityList $priorityList
-     *
      * @throws CoreException
      */
     public function setPrioritiesForProduct(ProductId $productId, PriorityList $priorityList): void
@@ -73,9 +67,6 @@ class SpecificPricePriorityUpdater
         }
     }
 
-    /**
-     * @param PriorityList $priorityList
-     */
     public function updateDefaultPriorities(PriorityList $priorityList): void
     {
         try {
@@ -88,9 +79,6 @@ class SpecificPricePriorityUpdater
         }
     }
 
-    /**
-     * @param ProductId $productId
-     */
     public function removePrioritiesForProduct(ProductId $productId): void
     {
         try {

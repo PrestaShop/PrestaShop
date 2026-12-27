@@ -32,11 +32,6 @@ class TitleImageThumbnailProvider implements ImageProviderInterface
      */
     private $genderImageDirectoryName;
 
-    /**
-     * @param ImageTagSourceParserInterface $imageTagSourceParser
-     * @param ImageManager $imageManager
-     * @param string $genderImageDirectoryName
-     */
     public function __construct(
         ImageTagSourceParserInterface $imageTagSourceParser,
         ImageManager $imageManager,

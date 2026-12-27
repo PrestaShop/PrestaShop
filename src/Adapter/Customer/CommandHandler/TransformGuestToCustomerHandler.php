@@ -35,9 +35,6 @@ final class TransformGuestToCustomerHandler implements TransformGuestToCustomerH
         $this->contextLangId = $contextLangId;
     }
 
-    /**
-     * @param TransformGuestToCustomerCommand $command
-     */
     public function handle(TransformGuestToCustomerCommand $command)
     {
         $customerId = $command->getCustomerId();
@@ -52,9 +49,6 @@ final class TransformGuestToCustomerHandler implements TransformGuestToCustomerH
     }
 
     /**
-     * @param CustomerId $customerId
-     * @param Customer $customer
-     *
      * @throws CustomerNotFoundException
      */
     private function assertCustomerExists(CustomerId $customerId, Customer $customer)
@@ -66,8 +60,6 @@ final class TransformGuestToCustomerHandler implements TransformGuestToCustomerH
 
     /**
      * Checks if a customer with the same email already exists in database.
-     *
-     * @param Customer $customer
      *
      * @throws CustomerTransformationException
      */

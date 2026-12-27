@@ -20,9 +20,6 @@ final class GridPositionUpdater implements GridPositionUpdaterInterface
      */
     private $updateHandler;
 
-    /**
-     * @param PositionUpdateHandlerInterface $updateHandler
-     */
     public function __construct(PositionUpdateHandlerInterface $updateHandler)
     {
         $this->updateHandler = $updateHandler;
@@ -38,8 +35,6 @@ final class GridPositionUpdater implements GridPositionUpdaterInterface
     }
 
     /**
-     * @param PositionUpdateInterface $positionUpdate
-     *
      * @return array
      */
     private function getNewPositions(PositionUpdateInterface $positionUpdate)

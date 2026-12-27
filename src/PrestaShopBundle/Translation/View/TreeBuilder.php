@@ -32,7 +32,6 @@ class TreeBuilder
     }
 
     /**
-     * @param AbstractProvider $provider
      * @param string|array|null $search
      *
      * @return array|mixed
@@ -159,7 +158,6 @@ class TreeBuilder
      * Clean tree to use it with the new API system.
      *
      * @param array $tree
-     * @param Router $router
      * @param string|null $theme
      * @param null $search
      * @param string|null $module
@@ -269,7 +267,6 @@ class TreeBuilder
     }
 
     /**
-     * @param Router $router
      * @param array $tree
      * @param int $index
      * @param string $name

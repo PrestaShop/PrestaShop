@@ -14,10 +14,6 @@ class CheckoutSessionCore
     /** @var DeliveryOptionsInterface */
     protected $deliveryOptions;
 
-    /**
-     * @param Context $context
-     * @param DeliveryOptionsInterface $deliveryOptions
-     */
     public function __construct(Context $context, DeliveryOptionsInterface $deliveryOptions)
     {
         $this->context = $context;

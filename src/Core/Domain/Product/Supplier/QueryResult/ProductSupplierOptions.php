@@ -29,7 +29,6 @@ class ProductSupplierOptions
     private $productSuppliers;
 
     /**
-     * @param int $defaultSupplierId
      * @param ProductSupplierForEditing[] $productSuppliers
      */
     public function __construct(

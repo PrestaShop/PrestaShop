@@ -21,10 +21,6 @@ class CombinationStockProperties
      */
     private $location;
 
-    /**
-     * @param StockModification|null $stockModification
-     * @param string|null $location
-     */
     public function __construct(
         ?StockModification $stockModification = null,
         ?string $location = null

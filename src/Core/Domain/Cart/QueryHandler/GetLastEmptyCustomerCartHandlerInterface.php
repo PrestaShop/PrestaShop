@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\ValueObject\CartId;
  */
 interface GetLastEmptyCustomerCartHandlerInterface
 {
-    /**
-     * @param GetLastEmptyCustomerCart $query
-     */
     public function handle(GetLastEmptyCustomerCart $query): CartId;
 }

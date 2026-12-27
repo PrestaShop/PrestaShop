@@ -65,9 +65,6 @@ class ConfigurableFiltersBuilder extends AbstractFiltersBuilder
     /** @var array */
     private $managedParameters;
 
-    /**
-     * @param array $managedParameters
-     */
     public function __construct(array $managedParameters)
     {
         $this->managedParameters = $managedParameters;

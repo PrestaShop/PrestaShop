@@ -67,13 +67,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
      */
     private $productRepository;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param CombinationValidator $combinationValidator
-     * @param AttributeRepository $attributeRepository
-     * @param ProductRepository $productRepository
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -89,9 +82,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CombinationId $combinationId
-     * @param ShopId $shopId
-     *
      * @throws CoreException
      */
     public function get(CombinationId $combinationId, ShopId $shopId): Combination
@@ -109,7 +99,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
      * @param ShopId[] $shopIds
      *
      * @throws CannotAddCombinationException
@@ -129,7 +118,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
      * @param int[] $attributeIds
      *
      * @return CombinationId
@@ -164,7 +152,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CombinationId $combinationId
      * @param int[] $attributeIds
      */
     public function saveProductAttributeAssociation(CombinationId $combinationId, array $attributeIds): void
@@ -189,9 +176,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
         }
     }
 
-    /**
-     * @param CombinationId $combinationId
-     */
     public function getProductId(CombinationId $combinationId): ProductId
     {
         $qb = $this->connection->createQueryBuilder();
@@ -209,9 +193,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
         return new ProductId((int) $result['id_product']);
     }
 
-    /**
-     * @param CombinationId $combinationId
-     */
     private function getCombinationReference(CombinationId $combinationId): string
     {
         $qb = $this->connection->createQueryBuilder();
@@ -229,9 +210,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * Creates a new combination in product_attribute_shop assuming it already exists in product_attribute table
-     *
-     * @param CombinationId $combinationId
-     * @param ShopId $shopId
      */
     public function addToShop(CombinationId $combinationId, ShopId $shopId): void
     {
@@ -249,10 +227,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * Copy combination data from one shop to another.
-     *
-     * @param CombinationId $combinationId
-     * @param ShopId $sourceId
-     * @param ShopId $targetId
      */
     public function copyToShop(CombinationId $combinationId, ShopId $sourceId, ShopId $targetId): void
     {
@@ -261,9 +235,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CombinationId $combinationId
-     * @param ShopConstraint $shopConstraint
-     *
      * @throws InvalidShopConstraintException
      */
     public function getByShopConstraint(CombinationId $combinationId, ShopConstraint $shopConstraint): Combination
@@ -308,12 +279,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
         throw new InvalidShopConstraintException('Combination has no features related with shop group use single shop, shop collection and all shops constraints');
     }
 
-    /**
-     * @param Combination $combination
-     * @param array $updatableProperties
-     * @param ShopConstraint $shopConstraint
-     * @param int $errorCode
-     */
     public function partialUpdate(Combination $combination, array $updatableProperties, ShopConstraint $shopConstraint, int $errorCode): void
     {
         if ($shopConstraint->getShopGroupId()) {
@@ -333,8 +298,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CombinationId $combinationId
-     *
      * @throws ProductNotFoundException
      */
     public function getDefaultShopIdForCombination(CombinationId $combinationId): ShopId
@@ -367,9 +330,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CombinationId $combinationId
-     * @param int $errorCode
-     *
      * @throws CoreException
      */
     public function delete(CombinationId $combinationId, ShopConstraint $shopConstraint, int $errorCode = 0): void
@@ -390,7 +350,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param CombinationId[] $combinationIds
-     * @param ShopConstraint $shopConstraint
      *
      * @throws CannotBulkDeleteCombinationException
      */
@@ -413,10 +372,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
         throw $bulkDeleteException;
     }
 
-    /**
-     * @param ProductId $productId
-     * @param ShopConstraint $shopConstraint
-     */
     public function deleteByProductId(ProductId $productId, ShopConstraint $shopConstraint): void
     {
         $combinationIds = $this->getCombinationIds($productId, $shopConstraint);
@@ -425,9 +380,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopConstraint $shopConstraint
-     *
      * @return CombinationId[]
      */
     public function getCombinationIds(ProductId $productId, ShopConstraint $shopConstraint): array
@@ -457,10 +409,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
         );
     }
 
-    /**
-     * @param ProductId $productId
-     * @param ShopConstraint $shopConstraint
-     */
     public function findFirstCombinationId(ProductId $productId, ShopConstraint $shopConstraint): ?CombinationId
     {
         if ($shopConstraint->getShopGroupId()) {
@@ -496,9 +444,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * Check if combination is associated with certain shop
-     *
-     * @param CombinationId $combinationId
-     * @param ShopId $shopId
      */
     public function isAssociatedWithShop(CombinationId $combinationId, ShopId $shopId): bool
     {
@@ -518,9 +463,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * Returns default combination ID identified as such in DB by default_on property
-     *
-     * @param ProductId $productId
-     * @param ShopId $shopId
      */
     public function findDefaultCombinationIdForShop(ProductId $productId, ShopId $shopId): ?CombinationId
     {
@@ -545,8 +487,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CombinationId $combinationId
-     *
      * @return ShopId[]
      *
      * @throws Exception
@@ -571,9 +511,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CombinationId $combinationId
-     * @param ShopGroupId $shopGroupId
-     *
      * @return ShopId[]
      */
     public function getAssociatedShopIdsFromGroup(CombinationId $combinationId, ShopGroupId $shopGroupId): array
@@ -600,8 +537,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CombinationId $combinationId
-     *
      * @throws CoreException
      */
     public function assertCombinationExists(CombinationId $combinationId): void
@@ -614,10 +549,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param CombinationId $newDefaultCombinationId
-     * @param ShopConstraint $shopConstraint
-     *
      * @throws ProductNotFoundException
      */
     public function setDefaultCombination(
@@ -677,11 +608,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param LanguageId $languageId
-     * @param ShopConstraint $shopConstraint
-     * @param string $searchPhrase
-     *
      * @return array<int, CombinationAttributeInformation[]>
      *
      * @throws CombinationException
@@ -706,9 +632,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * Sets default_on property to a provided combination in product_attribute table
-     *
-     * @param ProductId $productId
-     * @param CombinationId $newDefaultCombinationId
      */
     private function setDefaultCombinationInCommonTable(ProductId $productId, CombinationId $newDefaultCombinationId): void
     {
@@ -732,8 +655,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     /**
      * Sets default_on property to a provided combination in product_attribute_shop table
      *
-     * @param ProductId $productId
-     * @param CombinationId $newDefaultCombinationId
      * @param ShopId[] $shopIds
      */
     private function setDefaultCombinationInShopTable(
@@ -769,9 +690,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CombinationId $combinationId
-     * @param ShopConstraint $shopConstraint
-     *
      * @return ShopId[]
      */
     private function getShopIdsByConstraint(CombinationId $combinationId, ShopConstraint $shopConstraint): array
@@ -792,11 +710,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param LanguageId $languageId
-     * @param ShopConstraint $shopConstraint
-     * @param string $searchPhrase
-     *
      * @return CombinationId[]
      */
     private function searchCombinationIdsByAttributes(
@@ -876,10 +789,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param LanguageId $languageId
-     * @param ShopConstraint $shopConstraint
-     * @param string $searchPhrase
-     *
      * @return int[]
      */
     private function searchAttributes(LanguageId $languageId, ShopConstraint $shopConstraint, string $searchPhrase): array

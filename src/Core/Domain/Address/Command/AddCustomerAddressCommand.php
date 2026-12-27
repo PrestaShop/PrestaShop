@@ -100,19 +100,10 @@ class AddCustomerAddressCommand
     private $other;
 
     /**
-     * @param int $customerId
-     * @param string $addressAlias
-     * @param string $firstName
-     * @param string $lastName
-     * @param string $address
-     * @param string $city
-     * @param int $countryId
-     * @param string $postcode
      * @param string $dni
      * @param string $company
      * @param string $vat_number
      * @param string $address2
-     * @param int $id_state
      * @param string $phone
      * @param string $phone_mobile
      * @param string $other

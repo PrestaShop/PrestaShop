@@ -18,9 +18,6 @@ final class Validator implements ValidatorInterface
      */
     private $validate;
 
-    /**
-     * @param Validate $validate
-     */
     public function __construct(Validate $validate)
     {
         $this->validate = $validate;

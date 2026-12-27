@@ -70,13 +70,6 @@ class AddPaymentCommand
     protected $employeeId;
 
     /**
-     * @param int $orderId
-     * @param string $paymentDate
-     * @param string $paymentMethod
-     * @param string $paymentAmount
-     * @param int $paymentCurrencyId
-     * @param int $employeeId
-     * @param int|null $orderInvoiceId
      * @param string|null $transactionId transaction ID, usually payment ID from payment gateway
      */
     public function __construct(
@@ -165,8 +158,6 @@ class AddPaymentCommand
     }
 
     /**
-     * @param string $paymentMethod
-     *
      * @throws OrderConstraintException
      */
     private function assertPaymentMethodIsGenericName(string $paymentMethod): void
@@ -180,8 +171,6 @@ class AddPaymentCommand
     }
 
     /**
-     * @param DecimalNumber $amount
-     *
      * @throws NegativePaymentAmountException
      */
     private function assertAmountIsPositive(DecimalNumber $amount): void

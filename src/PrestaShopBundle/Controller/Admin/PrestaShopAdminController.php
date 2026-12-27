@@ -260,8 +260,6 @@ class PrestaShopAdminController extends AbstractController
      *
      * Parse all errors mapped by id html field
      *
-     * @param FormInterface $form
-     *
      * @return array<array<string>> Errors
      *
      * @throws \Symfony\Component\Translation\Exception\InvalidArgumentException
@@ -333,9 +331,6 @@ class PrestaShopAdminController extends AbstractController
 
     /**
      * Updates the position of a grid based on the provided PositionDefinition and provided data.
-     *
-     * @param PositionDefinitionInterface $positionDefinition
-     * @param array $positionsData
      *
      * @throws ContainerExceptionInterface
      * @throws NotFoundExceptionInterface

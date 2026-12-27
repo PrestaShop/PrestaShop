@@ -21,8 +21,6 @@ class ShipmentId
     private $shipmentId;
 
     /**
-     * @param int $shipmentId
-     *
      * @throws ShipmentException
      */
     public function __construct(int $shipmentId)

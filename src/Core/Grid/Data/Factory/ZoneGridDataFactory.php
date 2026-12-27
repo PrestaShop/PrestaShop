@@ -19,9 +19,6 @@ final class ZoneGridDataFactory implements GridDataFactoryInterface
      */
     private $zoneDataFactory;
 
-    /**
-     * @param GridDataFactoryInterface $zoneDataFactory
-     */
     public function __construct(GridDataFactoryInterface $zoneDataFactory)
     {
         $this->zoneDataFactory = $zoneDataFactory;

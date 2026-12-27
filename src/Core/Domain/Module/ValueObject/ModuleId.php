@@ -17,9 +17,6 @@ class ModuleId
      */
     private $moduleId;
 
-    /**
-     * @param int $moduleId
-     */
     public function __construct(int $moduleId)
     {
         $this->moduleId = $moduleId;

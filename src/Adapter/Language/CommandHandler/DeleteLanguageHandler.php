@@ -33,9 +33,6 @@ final class DeleteLanguageHandler extends AbstractLanguageHandler implements Del
      */
     private $employeeLanguageUpdater;
 
-    /**
-     * @param RobotsTextFileGenerator $robotsTextFileGenerator
-     */
     public function __construct(RobotsTextFileGenerator $robotsTextFileGenerator, EmployeeLanguageUpdater $employeeLanguageUpdater)
     {
         $this->robotsTextFileGenerator = $robotsTextFileGenerator;

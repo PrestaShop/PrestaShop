@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\MailTemplate\Command\GenerateThemeMailTemp
  */
 interface GenerateThemeMailTemplatesHandlerInterface
 {
-    /**
-     * @param GenerateThemeMailTemplatesCommand $command
-     */
     public function handle(GenerateThemeMailTemplatesCommand $command);
 }

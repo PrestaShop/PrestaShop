@@ -70,14 +70,6 @@ final class EmployeeType extends AbstractType
      */
     private $configuration;
 
-    /**
-     * @param array $languagesChoices
-     * @param array $profilesChoices
-     * @param bool $isMultistoreFeatureActive
-     * @param ConfigurationInterface $configuration
-     * @param int $superAdminProfileId
-     * @param Router $router
-     */
     public function __construct(
         array $languagesChoices,
         array $profilesChoices,
@@ -262,10 +254,6 @@ final class EmployeeType extends AbstractType
         ;
     }
 
-    /**
-     * @param int $maxLength
-     * @param int|null $minLength
-     */
     private function getLengthConstraint(int $maxLength, ?int $minLength = null): Length
     {
         $options = [
@@ -289,9 +277,6 @@ final class EmployeeType extends AbstractType
         return new Length($options);
     }
 
-    /**
-     * @param int $minLength
-     */
     private function getMinLengthValidationMessage(int $minLength): string
     {
         return $this->trans(
@@ -301,9 +286,6 @@ final class EmployeeType extends AbstractType
         );
     }
 
-    /**
-     * @param int $maxLength
-     */
     private function getMaxLengthValidationMessage(int $maxLength): string
     {
         return $this->trans(

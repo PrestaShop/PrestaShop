@@ -18,9 +18,6 @@ class ExchangeRate
      */
     private $exchangeRate;
 
-    /**
-     * @param DecimalNumber $exchangeRate
-     */
     public function __construct(DecimalNumber $exchangeRate)
     {
         $this->exchangeRate = $exchangeRate;

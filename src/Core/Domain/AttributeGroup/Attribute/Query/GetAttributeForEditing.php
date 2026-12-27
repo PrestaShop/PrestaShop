@@ -20,9 +20,6 @@ class GetAttributeForEditing
      */
     private $attributeId;
 
-    /**
-     * @param int $attributeId
-     */
     public function __construct(int $attributeId)
     {
         $this->attributeId = new AttributeId($attributeId);

@@ -15,9 +15,6 @@ class ImagePathFactory
      */
     private $pathToBaseDir;
 
-    /**
-     * @param string $pathToBaseDir
-     */
     public function __construct(
         string $pathToBaseDir
     ) {

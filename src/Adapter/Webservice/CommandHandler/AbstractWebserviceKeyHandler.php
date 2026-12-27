@@ -17,10 +17,6 @@ use WebserviceKey;
  */
 abstract class AbstractWebserviceKeyHandler extends AbstractObjectModelHandler
 {
-    /**
-     * @param WebserviceKey $webserviceKey
-     * @param array $permissions
-     */
     protected function setPermissionsForWebserviceKey(WebserviceKey $webserviceKey, array $permissions)
     {
         Tools::generateHtaccess();

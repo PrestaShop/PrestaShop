@@ -40,11 +40,6 @@ class CustomerSessionRepository extends AbstractObjectModelRepository
      */
     private $cookieLifetime;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param int $cookieLifetime
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -55,9 +50,6 @@ class CustomerSessionRepository extends AbstractObjectModelRepository
         $this->cookieLifetime = $cookieLifetime;
     }
 
-    /**
-     * @param CustomerSessionId $sessionId
-     */
     public function get(CustomerSessionId $sessionId): CustomerSession
     {
         /** @var CustomerSession $session */
@@ -70,17 +62,12 @@ class CustomerSessionRepository extends AbstractObjectModelRepository
         return $session;
     }
 
-    /**
-     * @param CustomerSessionId $customerSessionId
-     */
     public function delete(CustomerSessionId $customerSessionId): void
     {
         $this->deleteObjectModel($this->get($customerSessionId), CannotDeleteCustomerSessionException::class);
     }
 
     /**
-     * @param array $customerSessionIds
-     *
      * @throws CannotBulkDeleteCustomerSessionException
      */
     public function bulkDelete(array $customerSessionIds): void

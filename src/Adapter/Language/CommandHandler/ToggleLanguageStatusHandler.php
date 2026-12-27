@@ -25,9 +25,6 @@ final class ToggleLanguageStatusHandler extends AbstractLanguageHandler implemen
      */
     private $robotsTextFileGenerator;
 
-    /**
-     * @param RobotsTextFileGenerator $robotsTextFileGenerator
-     */
     public function __construct(RobotsTextFileGenerator $robotsTextFileGenerator)
     {
         $this->robotsTextFileGenerator = $robotsTextFileGenerator;

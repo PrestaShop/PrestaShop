@@ -31,11 +31,6 @@ class AddProductCommand
      */
     private $shopId;
 
-    /**
-     * @param string $productType
-     * @param int $shopId
-     * @param array $localizedNames
-     */
     public function __construct(
         string $productType,
         int $shopId,

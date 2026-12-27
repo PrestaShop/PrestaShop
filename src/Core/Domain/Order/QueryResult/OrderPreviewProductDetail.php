@@ -51,16 +51,6 @@ class OrderPreviewProductDetail
      */
     private $id;
 
-    /**
-     * @param string $name
-     * @param string $reference
-     * @param string $location
-     * @param int $quantity
-     * @param string $unitPrice
-     * @param string $totalPrice
-     * @param string $totalTax
-     * @param int $id
-     */
     public function __construct(
         string $name,
         string $reference,

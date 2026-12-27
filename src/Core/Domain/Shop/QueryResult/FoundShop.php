@@ -45,12 +45,6 @@ class FoundShop
 
     /**
      * FoundShop constructor.
-     *
-     * @param int $id
-     * @param string $color
-     * @param string $name
-     * @param int $groupId
-     * @param string $groupName
      */
     public function __construct(
         int $id,

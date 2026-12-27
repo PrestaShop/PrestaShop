@@ -56,15 +56,8 @@ class OrderCarrierForViewing
     private $weight;
 
     /**
-     * @param int $orderCarrierId
-     * @param DateTimeImmutable $date
      * @param string $name Carrier name or null in case of virtual order
-     * @param string $weight
-     * @param int $carrierId
      * @param string $price Price or null in case of virtual order
-     * @param string|null $trackingUrl
-     * @param string|null $trackingNumber
-     * @param bool $canEdit
      */
     public function __construct(
         int $orderCarrierId,

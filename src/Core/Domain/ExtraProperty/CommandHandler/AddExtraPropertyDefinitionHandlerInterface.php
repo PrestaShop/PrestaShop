@@ -17,8 +17,5 @@ use PrestaShop\PrestaShop\Core\Domain\ExtraProperty\ValueObject\ExtraPropertyDef
  */
 interface AddExtraPropertyDefinitionHandlerInterface
 {
-    /**
-     * @param AddExtraPropertyDefinitionCommand $command
-     */
     public function handle(AddExtraPropertyDefinitionCommand $command): ExtraPropertyDefinitionId;
 }

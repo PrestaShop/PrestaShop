@@ -11,17 +11,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Cart\QueryResult\CartForOrderCreatio
  */
 class CartSummary
 {
-    /**
-     * @param string $totalProductsPrice
-     * @param string $totalDiscount
-     * @param string $totalShippingPrice
-     * @param string $totalShippingWithoutTaxes
-     * @param string $totalTaxes
-     * @param string $totalPriceWithTaxes
-     * @param string $totalPriceWithoutTaxes
-     * @param string $orderMessage
-     * @param string $processOrderLink
-     */
     public function __construct(
         private string $totalProductsPrice,
         private string $totalDiscount,

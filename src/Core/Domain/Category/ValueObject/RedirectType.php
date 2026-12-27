@@ -51,8 +51,6 @@ class RedirectType
     private $value;
 
     /**
-     * @param string $type
-     *
      * @throws CategoryConstraintException
      */
     public function __construct(string $type)
@@ -82,8 +80,6 @@ class RedirectType
     }
 
     /**
-     * @param string $type
-     *
      * @throws CategoryConstraintException
      */
     private function assertRedirectTypeIsAvailable(string $type): void

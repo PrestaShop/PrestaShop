@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\Command\EditUnofficialCurrencyCom
  */
 interface EditUnofficialCurrencyHandlerInterface
 {
-    /**
-     * @param EditUnofficialCurrencyCommand $command
-     */
     public function handle(EditUnofficialCurrencyCommand $command);
 }

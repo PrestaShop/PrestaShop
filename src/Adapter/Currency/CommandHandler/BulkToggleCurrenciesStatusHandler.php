@@ -38,8 +38,6 @@ final class BulkToggleCurrenciesStatusHandler extends AbstractCurrencyHandler im
     }
 
     /**
-     * @param BulkToggleCurrenciesStatusCommand $command
-     *
      * @throws BulkToggleCurrenciesException
      */
     public function handle(BulkToggleCurrenciesStatusCommand $command)

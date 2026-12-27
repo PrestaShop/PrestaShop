@@ -20,9 +20,6 @@ class CategoryChoiceTreeType extends AbstractType
      */
     private $categoryTreeChoices;
 
-    /**
-     * @param array $categoryTreeChoices
-     */
     public function __construct(array $categoryTreeChoices)
     {
         $this->categoryTreeChoices = $categoryTreeChoices;

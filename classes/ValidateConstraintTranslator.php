@@ -14,8 +14,6 @@ class ValidateConstraintTranslatorCore
 
     /**
      * ValidateConstraintTranslatorCore constructor.
-     *
-     * @param TranslatorInterface $translator
      */
     public function __construct(TranslatorInterface $translator)
     {

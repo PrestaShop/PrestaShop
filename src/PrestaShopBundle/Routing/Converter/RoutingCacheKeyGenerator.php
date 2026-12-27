@@ -37,8 +37,6 @@ class RoutingCacheKeyGenerator implements CacheKeyGeneratorInterface
     /**
      * RoutingCacheKeyGenerator constructor.
      *
-     * @param array $coreRoutingPaths
-     * @param array $activeModulesPaths
      * @param string $environment
      */
     public function __construct(

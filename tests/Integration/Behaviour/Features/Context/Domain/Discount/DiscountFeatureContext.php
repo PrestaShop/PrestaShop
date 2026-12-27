@@ -132,9 +132,6 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then discount :discountReference should have the following properties:
-     *
-     * @param string $discountReference
-     * @param TableNode $tableNode
      */
     public function assertDiscount(string $discountReference, TableNode $tableNode): void
     {
@@ -158,9 +155,6 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then discount :discountReference shouldn't have :codeNotExpected as code
-     *
-     * @param string $discountReference
-     * @param string $codeNotExpected
      */
     public function assertNotDiscountCode(string $discountReference, string $codeNotExpected): void
     {
@@ -178,9 +172,6 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I create a :discountType discount :discountReference with following properties:
-     *
-     * @param string $discountReference
-     * @param TableNode $node
      *
      * @throws DiscountConstraintException
      * @throws Exception
@@ -806,9 +797,6 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then cart :cartReference should have :count cart rules applied
-     *
-     * @param string $cartReference
-     * @param int $count
      */
     public function assertCartHasCartRulesCount(string $cartReference, int $count): void
     {
@@ -827,9 +815,6 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
      * @Given /^discount "(.*)" is (enabled|disabled)$/
      *
      * Status type "enabled|disabled" should be converted by transform context. @see StringToBoolTransformContext
-     *
-     * @param string $discountReference
-     * @param bool $expectedStatus
      */
     public function assertDiscountStatus(string $discountReference, bool $expectedStatus): void
     {
@@ -839,9 +824,6 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I bulk (enable|disable) discounts "(.*)"$/
-     *
-     * @param bool $enable
-     * @param string $discountReferences
      */
     public function bulkUpdateDiscountsStatus(bool $enable, string $discountReferences)
     {
@@ -884,8 +866,6 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I bulk delete discounts "(.*)"$/
-     *
-     * @param string $discountReferences
      */
     public function bulkDeleteDiscounts(string $discountReferences)
     {
@@ -896,9 +876,6 @@ class DiscountFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^discount "(.*)" (should|should not) exist$/
-     *
-     * @param string $discountReference
-     * @param bool $shouldExist
      */
     public function assertDiscountExistence(string $discountReference, bool $shouldExist)
     {

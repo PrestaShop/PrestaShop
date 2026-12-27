@@ -18,9 +18,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\RedirectTarget;
 class RedirectTargetTest extends TestCase
 {
     /**
-     * @param int $targetValue
-     * @param bool $isNoTarget
-     *
      * @throws ProductConstraintException
      */
     #[DataProvider('getValidDataForCreation')]
@@ -39,8 +36,6 @@ class RedirectTargetTest extends TestCase
     }
 
     /**
-     * @param int $targetValue
-     *
      * @throws ProductConstraintException
      */
     #[DataProvider('getInvalidDataForCreation')]

@@ -26,8 +26,6 @@ final class EditRootCategoryHandler extends AbstractEditCategoryHandler implemen
     /**
      * {@inheritdoc}
      *
-     * @param EditRootCategoryCommand $command
-     *
      * @throws CannotEditCategoryException
      * @throws CannotEditRootCategoryException
      * @throws CategoryException
@@ -55,9 +53,6 @@ final class EditRootCategoryHandler extends AbstractEditCategoryHandler implemen
     }
 
     /**
-     * @param Category $category
-     * @param EditRootCategoryCommand $command
-     *
      * @throws CannotEditCategoryException
      * @throws CategoryException
      * @throws PrestaShopDatabaseException

@@ -22,9 +22,6 @@ class DeleteStateCommand
      */
     private $stateId;
 
-    /**
-     * @param int $stateId
-     */
     public function __construct(int $stateId)
     {
         $this->stateId = $stateId !== NoStateId::NO_STATE_ID_VALUE ? new StateId($stateId) : new NoStateId();

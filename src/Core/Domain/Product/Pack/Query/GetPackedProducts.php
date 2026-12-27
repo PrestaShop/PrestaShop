@@ -56,9 +56,6 @@ class GetPackedProducts
         return $this->shopConstraint;
     }
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     private function assertShopConstraintIsSupported(ShopConstraint $shopConstraint): void
     {
         if ($shopConstraint->getShopId()) {

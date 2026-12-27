@@ -32,9 +32,6 @@ final class AddCartRuleToCartHandler extends AbstractCartHandler implements AddC
      */
     private $contextStateManager;
 
-    /**
-     * @param ContextStateManager $contextStateManager
-     */
     public function __construct(ContextStateManager $contextStateManager)
     {
         $this->contextStateManager = $contextStateManager;
@@ -87,8 +84,6 @@ final class AddCartRuleToCartHandler extends AbstractCartHandler implements AddC
      *
      * Returns null if cart rule is valid.
      * Returns translated error message if cart rule is not valid.
-     *
-     * @param CartRule $cartRule
      */
     private function validateCartRule(CartRule $cartRule, Cart $cart): ?string
     {

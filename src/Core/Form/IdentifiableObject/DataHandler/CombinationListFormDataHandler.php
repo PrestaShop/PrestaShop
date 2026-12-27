@@ -44,11 +44,6 @@ class CombinationListFormDataHandler implements FormDataHandlerInterface
      */
     private $defaultShopId;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     * @param CombinationListFormDataFormatter $combinationListFormDataFormatter
-     * @param CombinationCommandsBuilderInterface $commandsBuilder
-     */
     public function __construct(
         CommandBusInterface $commandBus,
         CombinationListFormDataFormatter $combinationListFormDataFormatter,

@@ -20,9 +20,6 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SystemInformationController extends PrestaShopAdminController
 {
-    /**
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'Access denied.')]
     public function indexAction(
         Request $request,

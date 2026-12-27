@@ -20,8 +20,6 @@ use PrestaShop\PrestaShop\Core\Domain\AttributeGroup\Attribute\Exception\DeleteA
 final class BulkDeleteAttributeHandler extends AbstractAttributeHandler implements BulkDeleteAttributeHandlerInterface
 {
     /**
-     * @param BulkDeleteAttributeCommand $command
-     *
      * @throws AttributeException
      */
     public function handle(BulkDeleteAttributeCommand $command)

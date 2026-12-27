@@ -91,9 +91,6 @@ class ModuleController extends ModuleAbstractController
         );
     }
 
-    /**
-     * @param string $module_name
-     */
     #[AdminSecurity("is_granted('read', 'ADMINMODULESSF_') || is_granted('create', 'ADMINMODULESSF_') || is_granted('update', 'ADMINMODULESSF_') || is_granted('delete', 'ADMINMODULESSF_')")]
     public function configureModuleAction(
         string $module_name,
@@ -299,8 +296,6 @@ class ModuleController extends ModuleAbstractController
 
     /**
      * Controller responsible for importing new module from DropFile zone in BO.
-     *
-     * @param Request $request
      */
     public function importModuleAction(
         Request $request,
@@ -489,9 +484,6 @@ class ModuleController extends ModuleAbstractController
         ));
     }
 
-    /**
-     * @param Request $request
-     */
     private function getDisabledFunctionalityResponse(Request $request): JsonResponse
     {
         $content = [

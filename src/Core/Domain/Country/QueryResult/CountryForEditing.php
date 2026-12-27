@@ -85,19 +85,7 @@ class CountryForEditing
     private $shopAssociation;
 
     /**
-     * @param CountryId $countryId
      * @param string[] $localisedNames
-     * @param string $isoCode
-     * @param int $callPrefix
-     * @param int $defaultCurrency
-     * @param int $zone
-     * @param bool $needZipCode
-     * @param ?string $zipCodeFormat
-     * @param string $addressFormat
-     * @param bool $enabled
-     * @param bool $containsStates
-     * @param bool $needIdNumber
-     * @param bool $displayTaxLabel
      * @param int[] $shopAssociation
      */
     public function __construct(

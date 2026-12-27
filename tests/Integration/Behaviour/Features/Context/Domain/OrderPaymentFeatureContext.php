@@ -23,9 +23,6 @@ class OrderPaymentFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @When I pay order :orderReference with the following details:
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function addPaymentToOrderWithTheFollowingDetails(string $orderReference, TableNode $table)
     {
@@ -49,9 +46,6 @@ class OrderPaymentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference has :numberOfPayments payments
-     *
-     * @param string $orderReference
-     * @param int $numberOfPayments
      */
     public function getOrderPayments(string $orderReference, int $numberOfPayments)
     {
@@ -72,8 +66,6 @@ class OrderPaymentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference payments should have invoice
-     *
-     * @param string $orderReference
      */
     public function queryOrderPaymentsToGetInvoice(string $orderReference)
     {
@@ -89,9 +81,6 @@ class OrderPaymentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference payment in :position position should have the following details:
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function checkOrderPayment(string $orderReference, string $position, TableNode $table): void
     {
@@ -132,9 +121,6 @@ class OrderPaymentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I pay order :orderReference with the invalid following details:
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function addPaymentToOrderWithTheInvalidFollowingProperties(string $orderReference, TableNode $table)
     {
@@ -182,8 +168,6 @@ class OrderPaymentFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param TableNode $table
-     *
      * @return array
      *
      * @throws RuntimeException
@@ -200,10 +184,6 @@ class OrderPaymentFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param int $orderId
-     * @param OrderForViewing $orderForViewing
-     * @param string $position
-     *
      * @throws RuntimeException
      */
     private function getPaymentForViewing(int $orderId, OrderForViewing $orderForViewing, string $position): OrderPaymentForViewing

@@ -29,9 +29,6 @@ final class AddOrderStateHandler extends AbstractOrderStateHandler implements Ad
      */
     protected $fileUploader;
 
-    /**
-     * @param OrderStateFileUploaderInterface $fileUploader
-     */
     public function __construct(
         OrderStateFileUploaderInterface $fileUploader,
         private readonly OrderStateValidator $orderStateValidator,

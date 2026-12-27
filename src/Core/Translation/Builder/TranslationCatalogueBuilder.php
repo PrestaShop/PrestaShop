@@ -48,9 +48,6 @@ class TranslationCatalogueBuilder
      * 'Normalization' will add extra data.
      *
      * @param ProviderDefinitionInterface $providerDefinition Translation storage provider configuration
-     * @param string $locale
-     * @param string $domain
-     * @param array $search
      *
      * @throws TranslationFilesNotFoundException
      * @throws UnexpectedTranslationTypeException
@@ -102,8 +99,6 @@ class TranslationCatalogueBuilder
      * Each domain will have counters (number of items and missing translations) as metadata.
      *
      * @param ProviderDefinitionInterface $providerDefinition Translation storage provider configuration
-     * @param string $locale
-     * @param array $search
      *
      * @throws TranslationFilesNotFoundException
      * @throws UnexpectedTranslationTypeException
@@ -128,9 +123,6 @@ class TranslationCatalogueBuilder
      * Each domain will have counters (number of items and missing translations) as metadata.
      *
      * @param ProviderDefinitionInterface $providerDefinition Translation storage provider configuration
-     * @param string $locale
-     * @param array $search
-     * @param string|null $domain
      *
      * @throws TranslationFilesNotFoundException
      * @throws UnexpectedTranslationTypeException
@@ -188,7 +180,6 @@ class TranslationCatalogueBuilder
 
     /**
      * @param ProviderDefinitionInterface $providerDefinition Translation storage provider configuration
-     * @param string|null $domain
      *
      * @throws UnexpectedTranslationTypeException
      */

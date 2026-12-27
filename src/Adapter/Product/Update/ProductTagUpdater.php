@@ -31,10 +31,6 @@ class ProductTagUpdater
      */
     private $productIndexationUpdater;
 
-    /**
-     * @param TagRepository $tagRepository
-     * @param ProductIndexationUpdater $productIndexationUpdater
-     */
     public function __construct(
         TagRepository $tagRepository,
         ProductIndexationUpdater $productIndexationUpdater
@@ -46,7 +42,6 @@ class ProductTagUpdater
     /**
      * Removes previous tags & sets new list of tags for a product.
      *
-     * @param Product $product
      * @param LocalizedTags[] $localizedTagsList
      *
      * @throws CannotUpdateProductException
@@ -87,7 +82,6 @@ class ProductTagUpdater
     }
 
     /**
-     * @param ProductId $productId
      * @param LocalizedTags[] $localizedTagsList
      */
     private function hasModification(ProductId $productId, array $localizedTagsList): bool

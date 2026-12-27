@@ -15,8 +15,6 @@ use PrestaShopBundle\Entity\ApiClient;
 class ApiClientRepository extends EntityRepository
 {
     /**
-     * @param int $apiClientId
-     *
      * @throws NoResultException
      */
     public function getById(int $apiClientId): ApiClient
@@ -31,9 +29,6 @@ class ApiClientRepository extends EntityRepository
     }
 
     /**
-     * @param string $clientId
-     * @param string|null $externalIssuer
-     *
      * @throws NoResultException
      */
     public function getByClientId(string $clientId, ?string $externalIssuer = null): ApiClient

@@ -15,10 +15,6 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Co
 
 class UpdateCombinationStockAvailableCommandsBuilderTest extends AbstractCombinationCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     #[DataProvider('getExpectedCommandsMultiShop')]
     public function testBuildCommands(array $formData, array $expectedCommands): void

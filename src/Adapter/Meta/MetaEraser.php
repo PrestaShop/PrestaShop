@@ -18,8 +18,6 @@ final class MetaEraser
     /**
      * Erases data from meta entity.
      *
-     * @param array $metaIds
-     *
      * @return array
      *
      * @throws PrestaShopException

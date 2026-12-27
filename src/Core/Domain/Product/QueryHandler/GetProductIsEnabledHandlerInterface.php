@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Query\GetProductIsEnabled;
 interface GetProductIsEnabledHandlerInterface
 {
     /**
-     * @param GetProductIsEnabled $query
-     *
      * @return bool
      */
     public function handle(GetProductIsEnabled $query);

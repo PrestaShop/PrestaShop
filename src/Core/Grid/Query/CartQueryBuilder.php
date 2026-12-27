@@ -24,12 +24,6 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
     /** @var int */
     private const CUSTOMER_ONLINE_TIME = 1800; // 30 min
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param MultistoreContextCheckerInterface $multistoreContextChecker
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -94,8 +88,6 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Gets query builder with the common sql used for displaying carts list and applying filter actions.
-     *
-     * @param SearchCriteriaInterface $searchCriteria
      *
      * @throws InvalidArgumentException
      */
@@ -169,7 +161,6 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * Apply filters to carts query builder
      *
-     * @param QueryBuilder $qb
      * @param array<string, mixed> $filters
      */
     private function applyFilters(QueryBuilder $qb, array $filters): void

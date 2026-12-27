@@ -15,9 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\CurrencyId;
 
 class CurrencyIdTest extends TestCase
 {
-    /**
-     * @param int $value
-     */
     #[DataProvider('getValidValues')]
     public function testCreateWithPositiveValue(int $value): void
     {
@@ -26,9 +23,6 @@ class CurrencyIdTest extends TestCase
         $this->assertEquals($value, $currencyId->getValue());
     }
 
-    /**
-     * @param int $value
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenProvidingInvalidValue(int $value): void
     {

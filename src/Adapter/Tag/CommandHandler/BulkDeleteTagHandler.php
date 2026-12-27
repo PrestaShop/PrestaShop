@@ -32,9 +32,6 @@ class BulkDeleteTagHandler implements BulkDeleteTagHandlerInterface
         }
     }
 
-    /**
-     * @param TagId $tagId
-     */
     protected function getLegacyTag(TagId $tagId): Tag
     {
         $tag = new Tag($tagId->getValue());

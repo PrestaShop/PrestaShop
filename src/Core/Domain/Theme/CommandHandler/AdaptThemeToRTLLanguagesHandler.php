@@ -23,9 +23,6 @@ final class AdaptThemeToRTLLanguagesHandler implements AdaptThemeToRTLLanguagesH
      */
     private $stylesheetProcessorFactory;
 
-    /**
-     * @param StyleSheetProcessorFactoryInterface $stylesheetProcessorFactory
-     */
     public function __construct(StyleSheetProcessorFactoryInterface $stylesheetProcessorFactory)
     {
         $this->stylesheetProcessorFactory = $stylesheetProcessorFactory;

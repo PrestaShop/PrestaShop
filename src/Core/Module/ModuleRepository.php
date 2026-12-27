@@ -136,8 +136,6 @@ class ModuleRepository implements ModuleRepositoryInterface
     }
 
     /**
-     * @param string $moduleName
-     *
      * @return Module
      */
     public function getModule(string $moduleName): ModuleInterface
@@ -217,7 +215,6 @@ class ModuleRepository implements ModuleRepositoryInterface
     }
 
     /**
-     * @param string $moduleName
      * @param int|null $shopId If this parameter is given, the key returned will be the one for the shop. Otherwise, it will be the cache key for the shop in the context.
      */
     protected function getCacheKey(string $moduleName, ?int $shopId = null): string
@@ -295,9 +292,6 @@ class ModuleRepository implements ModuleRepositoryInterface
         return $this->modulesFromHook;
     }
 
-    /**
-     * @param ModuleCollection $modules
-     */
     protected function addModulesFromHook(ModuleCollection $modules): ModuleCollection
     {
         try {
@@ -325,8 +319,6 @@ class ModuleRepository implements ModuleRepositoryInterface
     }
 
     /**
-     * @param Module $module
-     *
      * @return Module
      */
     protected function enrichModuleAttributesFromHook(Module $module): ModuleInterface

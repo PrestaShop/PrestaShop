@@ -27,10 +27,6 @@ final class ShopLogosFormDataProvider implements FormDataProviderInterface
      */
     private $themeMultiStoreSettingsFormDataProvider;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     * @param MultiStoreSettingsFormDataProviderInterface $themeMultiStoreSettingsFormDataProvider
-     */
     public function __construct(
         CommandBusInterface $commandBus,
         MultiStoreSettingsFormDataProviderInterface $themeMultiStoreSettingsFormDataProvider
@@ -48,8 +44,6 @@ final class ShopLogosFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param array $data
-     *
      * @return array
      */
     public function setData(array $data)

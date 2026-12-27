@@ -38,9 +38,6 @@ final class OrderGridDataFactory implements GridDataFactoryInterface
     private $configuration;
 
     /**
-     * @param GridDataFactoryInterface $dataFactory
-     * @param RepositoryInterface $localeRepository
-     * @param ConfigurationInterface $configuration
      * @param string $contextLocale
      */
     public function __construct(

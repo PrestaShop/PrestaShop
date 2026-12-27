@@ -332,9 +332,6 @@ class EditCategoryCommand
         return $this->coverImage;
     }
 
-    /**
-     * @param UploadedFile|null $coverImage
-     */
     public function setCoverImage(?UploadedFile $coverImage): void
     {
         $this->coverImage = $coverImage;
@@ -345,9 +342,6 @@ class EditCategoryCommand
         return $this->thumbnailImage;
     }
 
-    /**
-     * @param UploadedFile|null $thumbnailImage
-     */
     public function setThumbnailImage(?UploadedFile $thumbnailImage): void
     {
         $this->thumbnailImage = $thumbnailImage;

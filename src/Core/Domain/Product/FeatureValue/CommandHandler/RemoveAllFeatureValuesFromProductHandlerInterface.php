@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\FeatureValue\Command\RemoveAllFeat
  */
 interface RemoveAllFeatureValuesFromProductHandlerInterface
 {
-    /**
-     * @param RemoveAllFeatureValuesFromProductCommand $command
-     */
     public function handle(RemoveAllFeatureValuesFromProductCommand $command): void;
 }

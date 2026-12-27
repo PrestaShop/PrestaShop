@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\Command\BulkDeleteEmployeeCommand
  */
 interface BulkDeleteEmployeeHandlerInterface
 {
-    /**
-     * @param BulkDeleteEmployeeCommand $command
-     */
     public function handle(BulkDeleteEmployeeCommand $command);
 }

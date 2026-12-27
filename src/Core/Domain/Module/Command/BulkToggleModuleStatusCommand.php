@@ -25,7 +25,6 @@ class BulkToggleModuleStatusCommand
 
     /**
      * @param array<string> $modules Array of technical names for modules
-     * @param bool $expectedStatus
      */
     public function __construct(array $modules, bool $expectedStatus)
     {

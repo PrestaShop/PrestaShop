@@ -40,8 +40,6 @@ class ShopRepository extends AbstractObjectModelRepository implements ShopThemes
     }
 
     /**
-     * @param ShopId $shopId
-     *
      * @throws ShopNotFoundException
      */
     public function get(ShopId $shopId): Shop
@@ -77,8 +75,6 @@ class ShopRepository extends AbstractObjectModelRepository implements ShopThemes
     }
 
     /**
-     * @param ShopId $shopId
-     *
      * @throws ShopNotFoundException
      */
     public function assertShopExists(ShopId $shopId): void

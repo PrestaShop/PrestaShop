@@ -933,8 +933,6 @@ class FrontControllerCore extends Controller
 
     /**
      * Redirects to canonical URL.
-     *
-     * @param string $canonical_url
      */
     protected function canonicalRedirection(string $canonical_url = '')
     {
@@ -1687,8 +1685,6 @@ class FrontControllerCore extends Controller
 
     /**
      * Provides customer URLs with a validated back parameter so templates do not inject it themselves.
-     *
-     * @param string $pageName
      */
     protected function getPageLinkForTemplate(string $pageName): string
     {

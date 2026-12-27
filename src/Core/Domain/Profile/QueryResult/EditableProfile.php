@@ -29,9 +29,7 @@ class EditableProfile
     private $avatarUrl;
 
     /**
-     * @param ProfileId $profileId
      * @param string[] $localizedNames
-     * @param string|null $avatarUrl
      */
     public function __construct(
         ProfileId $profileId,

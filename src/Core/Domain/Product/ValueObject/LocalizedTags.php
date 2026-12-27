@@ -29,7 +29,6 @@ class LocalizedTags
     private $tags;
 
     /**
-     * @param int $langId
      * @param string[] $tags
      *
      * @throws ProductConstraintException
@@ -59,8 +58,6 @@ class LocalizedTags
     }
 
     /**
-     * @param array $tags
-     *
      * @throws ProductConstraintException
      */
     private function setTags(array $tags): void
@@ -79,8 +76,6 @@ class LocalizedTags
     }
 
     /**
-     * @param string $tag
-     *
      * @throws ProductConstraintException
      */
     private function assertTagIsValid(string $tag): void

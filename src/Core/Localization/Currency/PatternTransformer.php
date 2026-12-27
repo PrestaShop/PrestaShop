@@ -46,9 +46,6 @@ class PatternTransformer
     ];
 
     /**
-     * @param string $currencyPattern
-     * @param string $transformationType
-     *
      * @throws InvalidArgumentException
      */
     public function transform(string $currencyPattern, string $transformationType): string
@@ -67,8 +64,6 @@ class PatternTransformer
     }
 
     /**
-     * @param string $currencyPattern
-     *
      * @return string
      */
     public function getTransformationType(string $currencyPattern)
@@ -92,9 +87,6 @@ class PatternTransformer
     }
 
     /**
-     * @param string $basePattern
-     * @param string $transformationType
-     *
      * @return string
      */
     private function transformPattern(string $basePattern, string $transformationType)
@@ -113,9 +105,6 @@ class PatternTransformer
         );
     }
 
-    /**
-     * @param string $currencyPattern
-     */
     private function getRtlCharacter(string $currencyPattern): string
     {
         return (str_contains($currencyPattern, self::RTL_CHARACTER)) ? self::RTL_CHARACTER : '';

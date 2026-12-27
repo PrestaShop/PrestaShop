@@ -18,8 +18,6 @@ use Symfony\Component\Routing\Route;
 final class SecurityAttributeLinter implements RouteLinterInterface
 {
     /**
-     * @param Route $route
-     *
      * @return AdminSecurity[]
      *
      * @throws ReflectionException
@@ -56,8 +54,6 @@ final class SecurityAttributeLinter implements RouteLinterInterface
     }
 
     /**
-     * @param Route $route
-     *
      * @return array|null
      */
     private function extractControllerAndMethodNamesFromRoute(Route $route)

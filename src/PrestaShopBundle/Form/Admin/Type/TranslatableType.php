@@ -54,10 +54,6 @@ class TranslatableType extends TranslatorAwareType
     private $defaultShopLanguageId;
 
     /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param array $availableLocales
-     * @param UrlGeneratorInterface $urlGenerator
      * @param bool $saveFormLocaleChoice
      * @param int $defaultFormLanguageId
      * @param int $defaultShopLanguageId
@@ -185,9 +181,6 @@ class TranslatableType extends TranslatorAwareType
      * If there are more then one locale it gets nested errors and if found prepares the errors for usage in twig.
      * If there are only one error which is not assigned to the default language then the error is being localised.
      *
-     * @param FormInterface $form
-     * @param array $locales
-     *
      * @return array|null
      */
     private function getErrorsByLocale(FormInterface $form, array $locales)
@@ -224,8 +217,6 @@ class TranslatableType extends TranslatorAwareType
      * required.
      *
      * @param FormErrorIterator<FormError> $formErrors
-     * @param FormInterface $form
-     * @param array $locales
      *
      * @return array|null
      */
@@ -263,8 +254,6 @@ class TranslatableType extends TranslatorAwareType
      * Gets translatable errors ready for popover display and assigned to each language
      *
      * @param FormErrorIterator<FormError> $formErrors
-     * @param FormInterface $form
-     * @param array $locales
      *
      * @return array|null
      */
@@ -304,9 +293,6 @@ class TranslatableType extends TranslatorAwareType
     /**
      * Determines if the error form matches the given form. Used for mapping the locales for the form fields.
      *
-     * @param FormInterface $errorForm
-     * @param FormInterface $currentForm
-     *
      * @return bool
      */
     private function doesErrorFormAndCurrentFormMatches(FormInterface $errorForm, FormInterface $currentForm)
@@ -316,8 +302,6 @@ class TranslatableType extends TranslatorAwareType
 
     /**
      * Get default locale.
-     *
-     * @param array $locales
      *
      * @return array
      */
@@ -344,8 +328,6 @@ class TranslatableType extends TranslatorAwareType
 
     /**
      * Filters only enabled locales
-     *
-     * @param array $availableLocales
      *
      * @return array
      */

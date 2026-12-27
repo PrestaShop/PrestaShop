@@ -22,8 +22,6 @@ class GetNotificationLastElements
     /**
      * GetNotificationLastElements constructor.
      *
-     * @param int $employeeId
-     *
      * @throws InvalidEmployeeIdException
      */
     public function __construct(int $employeeId)

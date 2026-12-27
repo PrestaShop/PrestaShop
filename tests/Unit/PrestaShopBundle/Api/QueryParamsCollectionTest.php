@@ -31,10 +31,6 @@ class QueryParamsCollectionTest extends TestCase
         $this->queryParams = new QueryStockParamsCollection();
     }
 
-    /**
-     * @param int $pageIndex
-     * @param int $pageSize
-     */
     #[DataProvider('getInvalidPaginationParams')]
     public function testItShouldRaiseAnExceptionOnInvalidPaginationParams(int $pageIndex, int $pageSize): void
     {
@@ -71,10 +67,8 @@ class QueryParamsCollectionTest extends TestCase
     }
 
     /**
-     * @param string $order
      * @param int|string|null $pageIndex
      * @param int|string|null $pageSize
-     * @param array $expectedSqlClauses
      */
     #[DataProvider('getQueryParams')]
     public function testItShouldMakeQueryParamsFromARequest(
@@ -106,10 +100,8 @@ class QueryParamsCollectionTest extends TestCase
     }
 
     /**
-     * @param string $order
      * @param int|string|null $pageIndex
      * @param int|string|null $pageSize
-     * @param array $expectedSqlClauses
      */
     #[DataProvider('getQueryParams')]
     public function testItShouldMakeQueryParamsWithProductFilterFromARequest(
@@ -192,11 +184,6 @@ class QueryParamsCollectionTest extends TestCase
         ];
     }
 
-    /**
-     * @param array $params
-     * @param array $expectedSql
-     * @param string $message
-     */
     #[DataProvider('getFilterParams')]
     public function testItShouldMakeQueryParamsWithFilterFromARequest(
         array $params,
@@ -440,9 +427,6 @@ AND EXISTS(SELECT 1
         ];
     }
 
-    /**
-     * @param array $testedParams
-     */
     private function mockQuery(array $testedParams): InputBag
     {
         $params = [];
@@ -470,8 +454,6 @@ AND EXISTS(SELECT 1
     }
 
     /**
-     * @param array $attributes
-     *
      * @return InputBag
      */
     private function mockAttributes(array $attributes)
@@ -483,8 +465,6 @@ AND EXISTS(SELECT 1
     }
 
     /**
-     * @param array $params
-     *
      * @return Request
      */
     private function mockRequest(array $params)

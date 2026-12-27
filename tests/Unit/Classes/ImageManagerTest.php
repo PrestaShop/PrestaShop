@@ -14,11 +14,6 @@ use PHPUnit\Framework\TestCase;
 
 class ImageManagerTest extends TestCase
 {
-    /**
-     * @param string $filename
-     * @param array|null $authorizedExtensions
-     * @param bool $isCorrectImageFileExt
-     */
     #[DataProvider('dataProviderIsCorrectImageFileExt')]
     public function testIsCorrectImageFileExt(
         string $filename,
@@ -48,10 +43,6 @@ class ImageManagerTest extends TestCase
         ];
     }
 
-    /**
-     * @param string $filename
-     * @param string $getMimeTypeByExtension
-     */
     #[DataProvider('dataProviderGetMimeTypeByExtension')]
     public function testGetMimeTypeByExtension(
         string $filename,

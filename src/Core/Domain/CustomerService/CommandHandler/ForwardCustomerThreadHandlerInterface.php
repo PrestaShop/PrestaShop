@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CustomerService\Command\ForwardCustomerThr
  */
 interface ForwardCustomerThreadHandlerInterface
 {
-    /**
-     * @param ForwardCustomerThreadCommand $command
-     */
     public function handle(ForwardCustomerThreadCommand $command);
 }

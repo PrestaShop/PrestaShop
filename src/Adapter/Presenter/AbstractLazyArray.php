@@ -221,7 +221,6 @@ abstract class AbstractLazyArray implements Iterator, ArrayAccess, Countable, Js
 
     /**
      * @param mixed $key
-     * @param Closure $closure
      */
     public function appendClosure($key, Closure $closure)
     {

@@ -100,8 +100,6 @@ abstract class AbstractColumn implements ColumnInterface
 
     /**
      * Default column options configuration. You can override or extend it needed options.
-     *
-     * @param OptionsResolver $resolver
      */
     protected function configureOptions(OptionsResolver $resolver)
     {
@@ -122,8 +120,6 @@ abstract class AbstractColumn implements ColumnInterface
 
     /**
      * Resolve column options.
-     *
-     * @param array $options
      */
     private function resolveOptions(array $options = [])
     {

@@ -28,8 +28,6 @@ class GetProductAttributeGroups
     private $shopConstraint;
 
     /**
-     * @param int $productId
-     *
      * @throws ProductConstraintException
      */
     public function __construct(

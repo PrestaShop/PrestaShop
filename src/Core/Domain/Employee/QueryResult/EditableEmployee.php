@@ -72,17 +72,11 @@ class EditableEmployee
     private $hasEnabledGravatar;
 
     /**
-     * @param EmployeeId $employeeId
-     * @param FirstName $firstName
-     * @param LastName $lastName
-     * @param Email $email
      * @param string $avatarUrl
      * @param int $defaultPageId
      * @param int $languageId
      * @param bool $active
      * @param int $profileId
-     * @param array $shopAssociation
-     * @param bool $hasEnabledGravatar
      */
     public function __construct(
         EmployeeId $employeeId,

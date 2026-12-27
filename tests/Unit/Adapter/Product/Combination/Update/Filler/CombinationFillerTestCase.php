@@ -19,13 +19,6 @@ abstract class CombinationFillerTestCase extends TestCase
     protected const DEFAULT_SHOP_ID = 2;
     protected const COMBINATION_ID = 3;
 
-    /**
-     * @param CombinationFillerInterface $filler
-     * @param Combination $combination
-     * @param UpdateCombinationCommand $command
-     * @param array $expectedUpdatableProperties
-     * @param Combination $expectedCombination
-     */
     protected function fillUpdatableProperties(
         CombinationFillerInterface $filler,
         Combination $combination,

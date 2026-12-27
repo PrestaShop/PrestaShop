@@ -14,8 +14,6 @@ use Symfony\Component\HttpFoundation\Request;
 class BackUrlProvider
 {
     /**
-     * @param Request $request
-     *
      * @return string
      */
     public function getBackUrl(Request $request)

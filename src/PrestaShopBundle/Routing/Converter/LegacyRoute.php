@@ -35,8 +35,6 @@ class LegacyRoute
 
     /**
      * @param string $routeName
-     * @param array $legacyLinks
-     * @param array $routeParameters
      */
     public function __construct($routeName, array $legacyLinks, array $routeParameters)
     {
@@ -60,7 +58,6 @@ class LegacyRoute
 
     /**
      * @param string $routeName
-     * @param array $routeDefaults
      *
      * @return LegacyRoute
      */
@@ -112,8 +109,6 @@ class LegacyRoute
     }
 
     /**
-     * @param array $legacyLinks
-     *
      * @return array
      */
     private function buildLegacyLinks(array $legacyLinks)
@@ -133,7 +128,6 @@ class LegacyRoute
     }
 
     /**
-     * @param array $legacyLinks
      * @param string $routeName
      *
      * @return array

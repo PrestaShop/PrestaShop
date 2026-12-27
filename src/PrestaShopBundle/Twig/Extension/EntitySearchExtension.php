@@ -34,9 +34,6 @@ class EntitySearchExtension extends AbstractExtension
      * Besides when the value is not present (which happens when the prototype is rendered
      * it uses the prototype mapping defined so that appropriate placeholders are placed. If
      * it can't fond one then it is automatically generated based on the field name.
-     *
-     * @param FormView $form
-     * @param string $fieldName
      */
     public function getEntityField(FormView $form, string $fieldName): string
     {

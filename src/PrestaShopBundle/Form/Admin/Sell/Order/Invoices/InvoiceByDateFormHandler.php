@@ -31,13 +31,7 @@ final class InvoiceByDateFormHandler extends Handler
     private $pdfGenerator;
 
     /**
-     * @param FormFactoryInterface $formFactory
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param FormDataProviderInterface $formDataProvider
-     * @param string $form
      * @param string $hookName
-     * @param OrderInvoiceDataProviderInterface $orderInvoiceDataProvider
-     * @param PDFGeneratorInterface $pdfGenerator
      */
     public function __construct(
         FormFactoryInterface $formFactory,

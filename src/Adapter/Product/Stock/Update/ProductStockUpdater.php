@@ -81,10 +81,6 @@ class ProductStockUpdater
         $this->hookManager = $hookManager;
     }
 
-    /**
-     * @param ProductId $productId
-     * @param ProductStockProperties $properties
-     */
     public function update(ProductId $productId, ProductStockProperties $properties, ShopConstraint $shopConstraint): void
     {
         $product = $this->productRepository->getByShopConstraint($productId, $shopConstraint);
@@ -107,9 +103,6 @@ class ProductStockUpdater
     /**
      * Resets product stock to zero, both Product and associated StockAvailable are reset, and a stock movement linked to
      * the employee from context is generated.
-     *
-     * @param ProductId $productId
-     * @param ShopConstraint $shopConstraint
      *
      * @throws CoreException
      * @throws ProductStockException
@@ -168,9 +161,6 @@ class ProductStockUpdater
     }
 
     /**
-     * @param Product $product
-     * @param ProductStockProperties $properties
-     *
      * @return string[]|array<string, int[]>
      */
     private function fillUpdatableProperties(
@@ -268,12 +258,6 @@ class ProductStockUpdater
         }
     }
 
-    /**
-     * @param StockAvailable $stockAvailable
-     * @param StockModification $stockModification
-     * @param int $previousQuantity
-     * @param int $affectedShopId
-     */
     private function saveMovement(StockAvailable $stockAvailable, StockModification $stockModification, int $previousQuantity, int $affectedShopId): void
     {
         if ($stockModification->getDeltaQuantity()) {

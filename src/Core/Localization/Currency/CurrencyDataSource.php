@@ -29,9 +29,6 @@ class CurrencyDataSource implements DataSourceInterface
     /**
      * CurrencyDataSource constructor needs CurrencyDataLayer objects.
      * This top layer might be chained with lower layers and will be the entry point of this middleware stack.
-     *
-     * @param CurrencyDataLayerInterface $topLayer
-     * @param CurrencyInstalledDataLayer $installedDataLayer
      */
     public function __construct(CurrencyDataLayerInterface $topLayer, CurrencyInstalledDataLayer $installedDataLayer)
     {
@@ -77,7 +74,6 @@ class CurrencyDataSource implements DataSourceInterface
     }
 
     /**
-     * @param array $currencyCodes
      * @param string $localeCode
      *
      * @return array

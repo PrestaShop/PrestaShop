@@ -10,8 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\Attachment\Command\EditAttachmentCommand;
 
 interface EditAttachmentHandlerInterface
 {
-    /**
-     * @param EditAttachmentCommand $command
-     */
     public function handle(EditAttachmentCommand $command);
 }

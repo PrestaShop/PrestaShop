@@ -16,8 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Address\ValueObject\AddressId;
 interface EditOrderAddressHandlerInterface
 {
     /**
-     * @param EditOrderAddressCommand $command
-     *
      * @return AddressId The newly created address id
      */
     public function handle(EditOrderAddressCommand $command): AddressId;

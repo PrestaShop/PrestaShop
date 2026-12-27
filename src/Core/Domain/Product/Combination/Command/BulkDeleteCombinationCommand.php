@@ -32,9 +32,7 @@ class BulkDeleteCombinationCommand
     private $shopConstraint;
 
     /**
-     * @param int $productId
      * @param int[] $combinationIds
-     * @param ShopConstraint $shopConstraint
      */
     public function __construct(
         int $productId,

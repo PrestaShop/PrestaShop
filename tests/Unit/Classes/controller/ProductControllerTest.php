@@ -190,9 +190,6 @@ class TestProductController extends ProductControllerCore
 
     /**
      * Adds product features to structured data for testing.
-     *
-     * @param array $structuredProductData
-     * @param array $features
      */
     public function addProductFeaturesToStructuredData(array &$structuredProductData, array $features): void
     {

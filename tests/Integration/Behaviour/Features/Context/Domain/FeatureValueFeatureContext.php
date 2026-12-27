@@ -29,10 +29,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @When I create feature value :featureValueReference for feature :featureReference with following properties:
-     *
-     * @param string $featureValueReference
-     * @param string $featureReference
-     * @param TableNode $table
      */
     public function createFeatureValue(string $featureValueReference, string $featureReference, TableNode $table): void
     {
@@ -51,9 +47,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit feature value :featureValueReference with following properties:
-     *
-     * @param string $featureValueReference
-     * @param TableNode $table
      */
     public function editFeatureValue(string $featureValueReference, TableNode $table): void
     {
@@ -72,8 +65,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete feature value :featureValueReference
-     *
-     * @param string $featureValueReference
      */
     public function deleteFeatureValue(string $featureValueReference): void
     {
@@ -82,8 +73,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I bulk delete feature values :featureValueReferences
-     *
-     * @param string $featureValueReferences
      */
     public function bulkDeleteFeatureValues(string $featureValueReferences): void
     {
@@ -94,9 +83,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
      * @Then feature value :featureValueReference localized value should be:
      *
      * localizedValues transformation handled by @see LocalizedArrayTransformContext
-     *
-     * @param string $featureValueReference
-     * @param array $expectedLocalizedValues
      */
     public function assertFeatureValue(string $featureValueReference, array $expectedLocalizedValues): void
     {
@@ -131,9 +117,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I associate feature value :featureValueReference to feature :featureReference
-     *
-     * @param string $featureValueReference
-     * @param string $featureReference
      */
     public function associateFeatureValueToFeature(string $featureValueReference, string $featureReference): void
     {
@@ -152,9 +135,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then feature value :featureValueReference should be associated to feature :featureReference
-     *
-     * @param string $featureValueReference
-     * @param string $featureReference
      */
     public function assertFeatureValueAssociation(string $featureValueReference, string $featureReference): void
     {
@@ -186,8 +166,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then feature value :featureValueReference should not exist
-     *
-     * @param string $featureValueReference
      */
     public function assertFeatureValueDoesNotExist(string $featureValueReference): void
     {
@@ -209,8 +187,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then feature value :featureValueReference should have no translations
-     *
-     * @param string $featureValueReference
      */
     public function assertFeatureValueHasNoTranslations(string $featureValueReference): void
     {
@@ -228,8 +204,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then feature value :featureValueReference should exist
-     *
-     * @param string $featureValueReference
      */
     public function featureValueExists(string $featureValueReference): void
     {

@@ -28,9 +28,6 @@ class AddPaymentCommandTest extends TestCase
         new AddPaymentCommand(1, date('Y-m-d'), '', '0', 2, 3);
     }
 
-    /**
-     * @param string $invalidChar
-     */
     #[DataProvider('getInvalidChars')]
     public function testPaymentMethodWithInvalidCharacters(string $invalidChar): void
     {

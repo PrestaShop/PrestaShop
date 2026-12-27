@@ -76,20 +76,6 @@ class ProductPricesInformation
      */
     private $specificPricePriorities;
 
-    /**
-     * @param DecimalNumber $price
-     * @param DecimalNumber $priceTaxIncluded
-     * @param DecimalNumber $ecotax
-     * @param DecimalNumber $ecotaxTaxIncluded
-     * @param int $taxRulesGroupId
-     * @param bool $onSale
-     * @param DecimalNumber $wholesalePrice
-     * @param DecimalNumber $unitPrice
-     * @param DecimalNumber $unitPriceTaxIncluded
-     * @param string $unity
-     * @param DecimalNumber $unitPriceRatio
-     * @param PriorityList|null $specificPricePriorities
-     */
     public function __construct(
         DecimalNumber $price,
         DecimalNumber $priceTaxIncluded,

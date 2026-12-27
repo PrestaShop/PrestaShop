@@ -20,9 +20,6 @@ class ToggleStoreStatusCommand
      */
     private $storeId;
 
-    /**
-     * @param int $storeId
-     */
     public function __construct(int $storeId)
     {
         $this->storeId = new StoreId($storeId);

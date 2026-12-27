@@ -28,8 +28,6 @@ final class PositionUpdate implements PositionUpdateInterface
     private $parentId;
 
     /**
-     * @param PositionModificationCollectionInterface $positionModificationCollection
-     * @param PositionDefinitionInterface $positionDefinition
      * @param string|null $parentId
      */
     public function __construct(

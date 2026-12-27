@@ -39,12 +39,6 @@ class Password
      */
     private $maxLength;
 
-    /**
-     * @param string $password
-     * @param int $minLength
-     * @param int $maxLength
-     * @param int $minScore
-     */
     public function __construct(string $password, int $minLength, int $maxLength, int $minScore)
     {
         $this->password = $password;
@@ -65,8 +59,6 @@ class Password
     }
 
     /**
-     * @param string $password
-     *
      * @throws EmployeeConstraintException
      */
     private function assertPasswordIsWithinAllowedLength(string $password): void
@@ -86,8 +78,6 @@ class Password
     }
 
     /**
-     * @param string $password
-     *
      * @throws EmployeeConstraintException
      */
     private function assertPasswordScoreIsAllowed(string $password): void

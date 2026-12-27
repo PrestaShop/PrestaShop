@@ -22,8 +22,6 @@ class CurrencyId implements CurrencyIdInterface
     private $currencyId;
 
     /**
-     * @param int $currencyId
-     *
      * @throws CurrencyException
      */
     public function __construct(int $currencyId)

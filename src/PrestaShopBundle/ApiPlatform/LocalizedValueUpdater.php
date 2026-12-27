@@ -146,8 +146,6 @@ class LocalizedValueUpdater
     /**
      * Return the localized array with keys based on locale string value transformed into integer database IDs.
      *
-     * @param array $localizedValue
-     *
      * @throws LocaleNotFoundException
      */
     protected function updateLanguageLocalesWithIDs(array $localizedValue): array
@@ -169,8 +167,6 @@ class LocalizedValueUpdater
 
     /**
      * Return the localized array with keys based on integer database IDs transformed into locale string values.
-     *
-     * @param array $localizedValue
      *
      * @throws LocaleNotFoundException
      */

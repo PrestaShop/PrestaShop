@@ -73,8 +73,6 @@ class AmountImmutable
     /**
      * Sums another amount object.
      *
-     * @param AmountImmutable $amount
-     *
      * @return AmountImmutable
      */
     public function add(AmountImmutable $amount)
@@ -87,8 +85,6 @@ class AmountImmutable
 
     /**
      * Substract another amount object.
-     *
-     * @param AmountImmutable $amount
      *
      * @return AmountImmutable
      */

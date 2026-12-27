@@ -18,9 +18,6 @@ class GetCarrierRanges
 {
     private CarrierId $carrierId;
 
-    /**
-     * @param int $carrierId
-     */
     public function __construct(
         int $carrierId,
         private readonly ShopConstraint $shopConstraint

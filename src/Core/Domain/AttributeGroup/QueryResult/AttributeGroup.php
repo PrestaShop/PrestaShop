@@ -48,12 +48,8 @@ class AttributeGroup
     private $attributes;
 
     /**
-     * @param int $attributeGroupId
      * @param string[] $localizedNames
      * @param string[] $localizedPublicNames
-     * @param string $groupType
-     * @param bool $isColorGroup
-     * @param int $position
      * @param Attribute[]|null $attributes
      */
     public function __construct(

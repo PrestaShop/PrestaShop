@@ -20,9 +20,6 @@ class GetSpecificPriceForEditing
      */
     private $specificPriceId;
 
-    /**
-     * @param int $specificPriceId
-     */
     public function __construct(
         int $specificPriceId
     ) {

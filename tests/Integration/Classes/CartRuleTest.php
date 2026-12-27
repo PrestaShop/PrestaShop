@@ -393,11 +393,6 @@ class CartRuleTest extends TestCase
         );
     }
 
-    /**
-     * @param bool $active
-     * @param int $customerId
-     * @param bool $code
-     */
     public function createDummyCartRule(
         bool $active,
         int $customerId,

@@ -19,8 +19,6 @@ class AliasId
     private $aliasId;
 
     /**
-     * @param int $aliasId
-     *
      * @throws AliasConstraintException
      */
     public function __construct(int $aliasId)
@@ -36,8 +34,6 @@ class AliasId
     }
 
     /**
-     * @param int $aliasId
-     *
      * @throws AliasConstraintException
      */
     private function assertIntegerIsGreaterThanZero(int $aliasId)

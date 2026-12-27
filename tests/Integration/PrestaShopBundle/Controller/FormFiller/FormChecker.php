@@ -15,10 +15,6 @@ use Symfony\Component\DomCrawler\Form;
 
 class FormChecker
 {
-    /**
-     * @param Form $form
-     * @param array $expectedFormData
-     */
     public function checkForm(Form $form, array $expectedFormData): Form
     {
         foreach ($expectedFormData as $fieldName => $expectedFormDatum) {
@@ -37,7 +33,6 @@ class FormChecker
     /**
      * @param mixed $expectedValue
      * @param mixed $formValue
-     * @param string $fieldName
      */
     private function assertFormValue($expectedValue, $formValue, string $fieldName): void
     {

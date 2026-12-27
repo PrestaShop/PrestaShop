@@ -42,9 +42,6 @@ final class BackupGridDataFactory implements GridDataFactoryInterface
     private $backupByDateComparator;
 
     /**
-     * @param BackupRepositoryInterface $backupRepository
-     * @param BackupComparatorInterface $backupByDateComparator
-     * @param TranslatorInterface $translator
      * @param string $languageDateTimeFormat
      */
     public function __construct(
@@ -96,8 +93,6 @@ final class BackupGridDataFactory implements GridDataFactoryInterface
     /**
      * Get formatted age.
      *
-     * @param BackupInterface $backup
-     *
      * @return string
      */
     private function getFormattedAge(BackupInterface $backup)
@@ -125,8 +120,6 @@ final class BackupGridDataFactory implements GridDataFactoryInterface
 
     /**
      * Get formatted backup size.
-     *
-     * @param BackupInterface $backup
      *
      * @return string
      */

@@ -30,8 +30,6 @@ class OrderProductRemover
     private $cartProductComparator;
 
     /**
-     * @param Order $order
-     * @param OrderDetail $orderDetail
      * @param bool $updateCart Used when you don't want to update the cart (CartRule removal for example)
      */
     public function deleteProductFromOrder(
@@ -68,10 +66,6 @@ class OrderProductRemover
         return $this->cartProductComparator;
     }
 
-    /**
-     * @param Cart $cart
-     * @param OrderDetail $orderDetail
-     */
     private function updateCart(
         Cart $cart,
         OrderDetail $orderDetail
@@ -103,9 +97,6 @@ class OrderProductRemover
     }
 
     /**
-     * @param Order $order
-     * @param OrderDetail $orderDetail
-     *
      * @throws DeleteProductFromOrderException
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -121,10 +112,6 @@ class OrderProductRemover
         $order->update();
     }
 
-    /**
-     * @param Order $order
-     * @param OrderDetail $orderDetail
-     */
     private function deleteCustomization(Order $order, OrderDetail $orderDetail)
     {
         if (!(int) $order->getCurrentState()) {
@@ -139,10 +126,6 @@ class OrderProductRemover
      * The deleted OrderCartRule are ignored by CartRule:autoAdd and CartRule:autoRemove so it is not able to clean
      * them when the product is removed, hence the discount could never be re applied. So we manually check and remove
      * them.
-     *
-     * @param Order $order
-     * @param OrderDetail $orderDetail
-     * @param Cart $cart
      */
     private function deleteOrderCartRule(
         Order $order,
@@ -177,11 +160,6 @@ class OrderProductRemover
         }
     }
 
-    /**
-     * @param Order $order
-     * @param OrderDetail $orderDetail
-     * @param Cart $cart
-     */
     private function deleteSpecificPrice(
         Order $order,
         OrderDetail $orderDetail,
@@ -216,9 +194,6 @@ class OrderProductRemover
 
     /**
      * This method removes cart rules which was applied to specific product when that product is being deleted.
-     *
-     * @param Order $order
-     * @param OrderDetail $orderDetail
      */
     private function removeSpecificProductCartRules(
         Order $order,

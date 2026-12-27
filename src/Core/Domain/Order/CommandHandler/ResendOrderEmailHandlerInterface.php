@@ -10,8 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\ResendOrderEmailCommand;
 
 interface ResendOrderEmailHandlerInterface
 {
-    /**
-     * @param ResendOrderEmailCommand $command
-     */
     public function handle(ResendOrderEmailCommand $command): void;
 }

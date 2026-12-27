@@ -37,8 +37,6 @@ final class EnabledLanguagesKpi implements KpiInterface
     private $sourceLink;
 
     /**
-     * @param TranslatorInterface $translator
-     * @param ConfigurationInterface $configuration
      * @param string $clickLink a link for clicking on the KPI
      * @param string $sourceLink a link to refresh KPI
      */

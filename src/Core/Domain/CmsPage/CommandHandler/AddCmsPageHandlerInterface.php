@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPage\ValueObject\CmsPageId;
 interface AddCmsPageHandlerInterface
 {
     /**
-     * @param AddCmsPageCommand $command
-     *
      * @return CmsPageId
      */
     public function handle(AddCmsPageCommand $command);

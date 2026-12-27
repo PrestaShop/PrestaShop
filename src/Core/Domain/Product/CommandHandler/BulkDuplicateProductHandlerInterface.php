@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductId;
 interface BulkDuplicateProductHandlerInterface
 {
     /**
-     * @param BulkDuplicateProductCommand $command
-     *
      * @return array<ProductId>
      */
     public function handle(BulkDuplicateProductCommand $command): array;

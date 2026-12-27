@@ -23,16 +23,11 @@ interface StringModifierInterface
 
     /**
      * Cuts string end if it exceeds expected length
-     *
-     * @param string $string
-     * @param int $expectedLength
      */
     public function cutEnd(string $string, int $expectedLength): string;
 
     /**
      * Converts HTML content to readable plain text.
-     *
-     * @param string $html
      */
     public function htmlToText(string $html): string;
 }

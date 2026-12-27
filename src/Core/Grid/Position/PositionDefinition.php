@@ -42,7 +42,6 @@ final class PositionDefinition implements PositionDefinitionInterface
      * @param string $idField
      * @param string $positionField
      * @param string|null $parentIdField
-     * @param int $firstPosition
      */
     public function __construct(
         $table,

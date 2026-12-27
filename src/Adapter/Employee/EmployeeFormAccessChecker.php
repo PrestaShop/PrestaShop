@@ -25,10 +25,6 @@ final class EmployeeFormAccessChecker implements EmployeeFormAccessCheckerInterf
      */
     private $employeeDataProvider;
 
-    /**
-     * @param ContextEmployeeProviderInterface $contextEmployeeProvider
-     * @param EmployeeDataProviderInterface $employeeDataProvider
-     */
     public function __construct(
         ContextEmployeeProviderInterface $contextEmployeeProvider,
         EmployeeDataProviderInterface $employeeDataProvider

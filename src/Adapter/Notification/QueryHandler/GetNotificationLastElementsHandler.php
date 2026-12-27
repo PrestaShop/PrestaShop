@@ -23,8 +23,6 @@ use PrestaShop\PrestaShop\Core\Domain\Notification\QueryResult\NotificationsResu
 final class GetNotificationLastElementsHandler implements GetNotificationLastElementsHandlerInterface
 {
     /**
-     * @param GetNotificationLastElements $query
-     *
      * @return NotificationsResults
      *
      * {@inheritdoc}

@@ -21,9 +21,6 @@ final class GetCountryRequiredFieldsHandler implements GetCountryRequiredFieldsH
     /** @var CountryRequiredFieldsProviderInterface */
     private $requiredFieldsProvider;
 
-    /**
-     * @param CountryRequiredFieldsProviderInterface $requiredFieldsProvider
-     */
     public function __construct(CountryRequiredFieldsProviderInterface $requiredFieldsProvider)
     {
         $this->requiredFieldsProvider = $requiredFieldsProvider;

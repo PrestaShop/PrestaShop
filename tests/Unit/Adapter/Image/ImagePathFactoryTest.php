@@ -15,9 +15,6 @@ use PrestaShop\PrestaShop\Adapter\Image\ImagePathFactory;
 
 class ImagePathFactoryTest extends TestCase
 {
-    /**
-     * @param string $pathToBaseDir
-     */
     #[DataProvider('getArgumentsForSmokeTest')]
     public function testConstructImagePathFactory(string $pathToBaseDir): void
     {
@@ -32,11 +29,6 @@ class ImagePathFactoryTest extends TestCase
         yield ['/img'];
     }
 
-    /**
-     * @param string $pathToBaseDir
-     * @param int $entityId
-     * @param string $expected
-     */
     #[DataProvider('getDataForBaseImagePathBuilding')]
     public function testGetPath(string $pathToBaseDir, int $entityId, string $expected): void
     {

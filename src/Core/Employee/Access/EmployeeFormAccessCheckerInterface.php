@@ -17,15 +17,11 @@ interface EmployeeFormAccessCheckerInterface
      * Restricted access means that the employee is restricted from some of
      * the fields in the edit form, which would modify his account's accessibility.
      * E.g. active status, profile, shop association.
-     *
-     * @param int $employeeId
      */
     public function isRestrictedAccess(int $employeeId): bool;
 
     /**
      * Check if context employee can access edit form for given employee.
-     *
-     * @param int $employeeId
      */
     public function canAccessEditFormFor(int $employeeId): bool;
 }

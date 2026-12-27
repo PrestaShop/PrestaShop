@@ -51,14 +51,6 @@ class SEOType extends TranslatorAwareType
      */
     private $configuration;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param RouterInterface $router
-     * @param bool $friendlyUrlEnabled
-     * @param bool $forceFriendlyUrl
-     * @param LegacyContext $legacyContext
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

@@ -35,8 +35,6 @@ interface ExtraPropertyValidatorInterface
      * For lang/shop-scoped fields the value may be an array keyed by id_lang / id_shop; each sub-value is
      * validated individually and its violations carry a "[<key>]" property-path suffix. Returns an empty list
      * when the value is valid, or when the definition declares no constraints (validation is opt-in).
-     *
-     * @param mixed $value
      */
     public function validateValue(ExtraPropertyDefinition $definition, mixed $value): ConstraintViolationListInterface;
 

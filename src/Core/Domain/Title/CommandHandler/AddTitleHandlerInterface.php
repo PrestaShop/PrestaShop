@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Title\ValueObject\TitleId;
  */
 interface AddTitleHandlerInterface
 {
-    /**
-     * @param AddTitleCommand $command
-     */
     public function handle(AddTitleCommand $command): TitleId;
 }

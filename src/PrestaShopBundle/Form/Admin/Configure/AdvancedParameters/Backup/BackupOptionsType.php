@@ -24,10 +24,6 @@ class BackupOptionsType extends TranslatorAwareType
 
     /**
      * BackupOptionsType constructor.
-     *
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param Configuration $configuration
      */
     public function __construct(
         TranslatorInterface $translator,

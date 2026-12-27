@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Contact\QueryResult\EditableContact;
 interface GetContactForEditingHandlerInterface
 {
     /**
-     * @param GetContactForEditing $query
-     *
      * @return EditableContact
      */
     public function handle(GetContactForEditing $query);

@@ -20,8 +20,6 @@ trait DirtyTrait
 
     /**
      * Marks a specific property as dirty (modified).
-     *
-     * @param string $propertyName
      */
     public function markDirty(string $propertyName): void
     {
@@ -30,8 +28,6 @@ trait DirtyTrait
 
     /**
      * Checks if a specific property is dirty (modified).
-     *
-     * @param string $propertyName
      */
     public function isDirty(string $propertyName): bool
     {

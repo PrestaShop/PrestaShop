@@ -67,8 +67,6 @@ interface GridActionInterface
     /**
      * Set action options.
      *
-     * @param array $options
-     *
      * @return self
      */
     public function setOptions(array $options);

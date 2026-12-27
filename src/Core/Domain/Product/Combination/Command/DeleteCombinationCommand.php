@@ -23,10 +23,6 @@ class DeleteCombinationCommand
      */
     private $shopConstraint;
 
-    /**
-     * @param int $combinationId
-     * @param ShopConstraint $shopConstraint
-     */
     public function __construct(
         int $combinationId,
         ShopConstraint $shopConstraint

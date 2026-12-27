@@ -33,9 +33,6 @@ final class AddContactHandler extends AbstractObjectModelHandler implements AddC
      */
     private $validator;
 
-    /**
-     * @param ValidatorInterface $validator
-     */
     public function __construct(ValidatorInterface $validator)
     {
         $this->validator = $validator;
@@ -82,8 +79,6 @@ final class AddContactHandler extends AbstractObjectModelHandler implements AddC
     /**
      * Checks if the localised titles array contains value for the default language.
      *
-     * @param array $localisedTitle
-     *
      * @throws ContactConstraintException
      */
     private function assertLocalisedTitleContainsDefaultLanguage(array $localisedTitle)
@@ -97,8 +92,6 @@ final class AddContactHandler extends AbstractObjectModelHandler implements AddC
 
     /**
      * Assets that the value should not contain script tags or javascript events.
-     *
-     * @param array $localisedDescriptions
      *
      * @throws ContactConstraintException
      */

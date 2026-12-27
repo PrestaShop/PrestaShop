@@ -26,9 +26,6 @@ class RemoveCartRuleFromCartCommand
     private $cartRuleId;
 
     /**
-     * @param int $cartId
-     * @param int $cartRuleId
-     *
      * @throws CartConstraintException
      */
     public function __construct(int $cartId, int $cartRuleId)

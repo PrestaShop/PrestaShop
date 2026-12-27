@@ -33,9 +33,6 @@ class CountryQueryBuilder extends AbstractDoctrineQueryBuilder
     private $contextLangId;
 
     /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
      * @param int[] $contextShopIds
      */
     public function __construct(
@@ -75,9 +72,6 @@ class CountryQueryBuilder extends AbstractDoctrineQueryBuilder
         return $this->getQueryBuilder($searchCriteria)->select('COUNT(DISTINCT c.id_country)');
     }
 
-    /**
-     * @param SearchCriteriaInterface $searchCriteria
-     */
     protected function getQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder
     {
         $qb = $this->connection->createQueryBuilder()
@@ -109,10 +103,6 @@ class CountryQueryBuilder extends AbstractDoctrineQueryBuilder
         return $qb;
     }
 
-    /**
-     * @param QueryBuilder $builder
-     * @param SearchCriteriaInterface $criteria
-     */
     protected function applyFilters(QueryBuilder $builder, SearchCriteriaInterface $criteria): void
     {
         $allowedFilters = ['id_country', 'name', 'iso_code', 'call_prefix', 'zone_name', 'active'];

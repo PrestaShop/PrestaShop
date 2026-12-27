@@ -53,12 +53,6 @@ class ProductImageUpdater
      */
     private $productImageRepository;
 
-    /**
-     * @param ProductImageUploader $productImageUploader
-     * @param PositionUpdateFactoryInterface $positionUpdateFactory
-     * @param PositionDefinition $positionDefinition
-     * @param GridPositionUpdaterInterface $positionUpdater
-     */
     public function __construct(
         ProductImageUploader $productImageUploader,
         PositionUpdateFactoryInterface $positionUpdateFactory,
@@ -74,8 +68,6 @@ class ProductImageUpdater
     }
 
     /**
-     * @param ImageId $imageId
-     *
      * @throws CannotDeleteProductImageException
      * @throws CannotUnlinkImageException
      */
@@ -90,8 +82,6 @@ class ProductImageUpdater
     }
 
     /**
-     * @param Image $newCover
-     *
      * @throws CannotUpdateProductImageException
      */
     public function updateProductCover(Image $newCover, ShopConstraint $shopConstraint): void
@@ -124,9 +114,6 @@ class ProductImageUpdater
     }
 
     /**
-     * @param Image $image
-     * @param int $newPosition
-     *
      * @throws CannotUpdateProductImageException
      */
     public function updatePosition(Image $image, int $newPosition): void
@@ -156,9 +143,6 @@ class ProductImageUpdater
     }
 
     /**
-     * @param Image $image
-     * @param bool $isCover
-     *
      * @throws CannotUpdateProductImageException
      */
     private function updateCover(Image $image, bool $isCover, ShopId $shopId): void

@@ -18,9 +18,6 @@ use Tests\Resources\DummyFileUploader;
 
 class VirtualProductFileValidatorTest extends TestCase
 {
-    /**
-     * @param string $filePath
-     */
     #[DataProvider('getInvalidPaths')]
     public function testItThrowsExceptionWhenProvidedPathIsNotLeadingToAFile(string $filePath): void
     {

@@ -9,12 +9,8 @@ namespace PrestaShop\PrestaShop\Core\Domain\Discount\QueryResult;
 class DiscountType
 {
     /**
-     * @param int $discountTypeId
-     * @param string $type
      * @param array<int, string> $localizedNames indexed by language ID
      * @param array<int, string> $localizedDescriptions indexed by language ID
-     * @param bool $isCore
-     * @param bool $enabled
      */
     public function __construct(
         private readonly int $discountTypeId,

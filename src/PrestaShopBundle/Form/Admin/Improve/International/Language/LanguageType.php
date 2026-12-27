@@ -34,10 +34,6 @@ class LanguageType extends TranslatorAwareType
 
     /**
      * LanguageType constructor.
-     *
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param bool $isMultistoreFeatureActive
      */
     public function __construct(TranslatorInterface $translator, array $locales, bool $isMultistoreFeatureActive)
     {

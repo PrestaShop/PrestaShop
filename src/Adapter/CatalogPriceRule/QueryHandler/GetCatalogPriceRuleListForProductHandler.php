@@ -28,9 +28,6 @@ class GetCatalogPriceRuleListForProductHandler implements GetCatalogPriceRuleLis
      */
     private $catalogPriceRuleRepository;
 
-    /**
-     * @param CatalogPriceRuleRepository $catalogPriceRuleRepository
-     */
     public function __construct(
         CatalogPriceRuleRepository $catalogPriceRuleRepository
     ) {

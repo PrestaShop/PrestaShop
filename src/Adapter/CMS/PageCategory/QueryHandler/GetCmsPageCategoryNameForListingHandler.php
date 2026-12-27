@@ -31,7 +31,6 @@ final class GetCmsPageCategoryNameForListingHandler implements GetCmsPageCategor
 
     /**
      * @param int $contextLanguageId
-     * @param RequestStack $requestStack
      */
     public function __construct(
         $contextLanguageId,

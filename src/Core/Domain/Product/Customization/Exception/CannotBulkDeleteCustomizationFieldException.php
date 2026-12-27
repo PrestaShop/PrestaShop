@@ -22,10 +22,8 @@ class CannotBulkDeleteCustomizationFieldException extends ProductException
     private $customizationFieldIds;
 
     /**
-     * @param array $customizationFieldIds
      * @param string $message
      * @param int $code
-     * @param Throwable|null $previous
      */
     public function __construct(array $customizationFieldIds, $message = '', $code = 0, ?Throwable $previous = null)
     {

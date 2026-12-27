@@ -55,8 +55,6 @@ class MailThemeController extends PrestaShopAdminController
 
     /**
      * Show mail theme settings and generation page.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -83,8 +81,6 @@ class MailThemeController extends PrestaShopAdminController
 
     /**
      * Manage generation form post and generate mails.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function generateMailsAction(Request $request): Response
@@ -170,8 +166,6 @@ class MailThemeController extends PrestaShopAdminController
     /**
      * Save mail theme configuration
      *
-     * @param Request $request
-     *
      * @throws Exception
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_mail_theme_index')]
@@ -211,9 +205,6 @@ class MailThemeController extends PrestaShopAdminController
     /**
      * Preview the list of layouts for a defined theme
      *
-     * @param Request $request
-     * @param string $theme
-     *
      * @throws InvalidArgumentException
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
@@ -241,11 +232,6 @@ class MailThemeController extends PrestaShopAdminController
      *
      * These modifications will be performed in a future release so for now we can only send test emails
      * with the current email theme using generated static files.
-     *
-     * @param string $theme
-     * @param string $layout
-     * @param string $locale
-     * @param string $module
      *
      * @throws InvalidArgumentException
      */
@@ -325,9 +311,6 @@ class MailThemeController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_mail_theme_preview', ['theme' => $theme]);
     }
 
-    /**
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to update this.')]
     public function translateBodyAction(
         Request $request,
@@ -364,12 +347,6 @@ class MailThemeController extends PrestaShopAdminController
     /**
      * Preview a mail layout from a defined theme
      *
-     * @param string $theme
-     * @param string $layout
-     * @param string $type
-     * @param string $locale
-     * @param string $module
-     *
      * @throws FileNotFoundException
      * @throws InvalidArgumentException
      */
@@ -383,12 +360,6 @@ class MailThemeController extends PrestaShopAdminController
 
     /**
      * Display the raw source of a theme layout (mainly useful for developers/integrators)
-     *
-     * @param string $theme
-     * @param string $layout
-     * @param string $type
-     * @param string $locale
-     * @param string $module
      *
      * @throws FileNotFoundException
      * @throws InvalidArgumentException
@@ -408,12 +379,6 @@ class MailThemeController extends PrestaShopAdminController
     /**
      * Dynamically display an email template, this is usually used by the MailGenerator but this action
      * allows to display preview before generating the file (handy when you are developing an email theme)
-     *
-     * @param string $themeName
-     * @param string $layoutName
-     * @param string $type
-     * @param string $locale
-     * @param string $module
      *
      * @throws FileNotFoundException
      * @throws InvalidArgumentException
@@ -452,10 +417,6 @@ class MailThemeController extends PrestaShopAdminController
     }
 
     /**
-     * @param string $themeName
-     * @param string $layoutName
-     * @param string $module
-     *
      * @throws FileNotFoundException
      * @throws InvalidArgumentException
      */

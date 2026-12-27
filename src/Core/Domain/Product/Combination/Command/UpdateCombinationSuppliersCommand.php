@@ -32,7 +32,6 @@ class UpdateCombinationSuppliersCommand
     private $combinationSuppliers;
 
     /**
-     * @param int $combinationId
      * @param array<int, array<string, string|int|null>> $combinationSuppliers
      */
     public function __construct(

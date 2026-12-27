@@ -31,11 +31,6 @@ class LinkedOrderForViewing
      */
     private $amount;
 
-    /**
-     * @param int $orderId
-     * @param string $statusName
-     * @param string $amount
-     */
     public function __construct(int $orderId, string $statusName, string $amount)
     {
         $this->orderId = $orderId;

@@ -25,8 +25,6 @@ class AttributeGroupType
     private $type;
 
     /**
-     * @param string $type
-     *
      * @throws InvalidAttributeGroupTypeException
      */
     public function __construct(string $type)
@@ -42,8 +40,6 @@ class AttributeGroupType
     }
 
     /**
-     * @param string $type
-     *
      * @throws InvalidAttributeGroupTypeException
      */
     private function assertTypeExists(string $type): void

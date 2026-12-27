@@ -94,9 +94,6 @@ abstract class AbstractInstall
         return $this->logger;
     }
 
-    /**
-     * @param PrestaShopLoggerInterface $logger
-     */
     public function setLogger(PrestaShopLoggerInterface $logger): void
     {
         $this->logger = $logger;

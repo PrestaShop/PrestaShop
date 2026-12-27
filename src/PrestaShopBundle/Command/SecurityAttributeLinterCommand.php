@@ -165,10 +165,6 @@ final class SecurityAttributeLinterCommand extends Command
         return 0;
     }
 
-    /**
-     * @param InputInterface $input
-     * @param OutputInterface $output
-     */
     private function listAllRoutesAndRelatedPermissions(InputInterface $input, OutputInterface $output)
     {
         $listing = [];
@@ -202,10 +198,6 @@ final class SecurityAttributeLinterCommand extends Command
         $io->table($headers, $listing);
     }
 
-    /**
-     * @param InputInterface $input
-     * @param OutputInterface $output
-     */
     private function findRoutesWithMissingSecurityAttributes(InputInterface $input, OutputInterface $output): bool
     {
         $notConfiguredRoutes = [];

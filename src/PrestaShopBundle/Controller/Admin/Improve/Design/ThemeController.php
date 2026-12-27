@@ -59,8 +59,6 @@ class ThemeController extends PrestaShopAdminController
 {
     /**
      * Show main themes page.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.')]
     public function indexAction(
@@ -96,8 +94,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Upload shop logos.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index')]
@@ -157,8 +153,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Import new theme.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index', message: 'You do not have permission to add this.')]
@@ -219,8 +213,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Enable selected theme.
-     *
-     * @param string $themeName
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index', message: 'You do not have permission to edit this.')]
@@ -256,8 +248,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Delete selected theme.
-     *
-     * @param string $themeName
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index', message: 'You do not have permission to delete this.')]
@@ -281,8 +271,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Adapts selected theme to RTL languages.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index', message: 'You do not have permission to edit this.')]
@@ -317,8 +305,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Reset theme's page layouts.
-     *
-     * @param string $themeName
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index', message: 'You do not have permission to edit this.')]
@@ -339,8 +325,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Show Front Office theme's pages layout customization.
-     *
-     * @param Request $request
      */
     public function customizeLayoutsAction(
         Request $request,
@@ -383,9 +367,6 @@ class ThemeController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param Request $request
-     */
     protected function canCustomizePageLayouts(Request $request): bool
     {
         return !$this->isDemoModeEnabled()
@@ -397,9 +378,6 @@ class ThemeController extends PrestaShopAdminController
         return $this->createForm(AdaptThemeToRTLLanguagesType::class);
     }
 
-    /**
-     * @param Exception $e
-     */
     private function handleImportThemeException(Exception $e): array
     {
         return [
@@ -435,9 +413,6 @@ class ThemeController extends PrestaShopAdminController
         ];
     }
 
-    /**
-     * @param ThemeException $e
-     */
     private function handleEnableThemeException(ThemeException $e): array
     {
         return [
@@ -461,9 +436,6 @@ class ThemeController extends PrestaShopAdminController
         ];
     }
 
-    /**
-     * @param ThemeException $e
-     */
     private function handleDeleteThemeException(ThemeException $e): string
     {
         $errorMessages = [
@@ -477,9 +449,6 @@ class ThemeController extends PrestaShopAdminController
         return $this->getErrorMessageForException($e, $errorMessages);
     }
 
-    /**
-     * @param ThemeException $e
-     */
     private function handleAdaptThemeToRTLLanguagesException(ThemeException $e): string
     {
         $errorMessages = [

@@ -23,10 +23,6 @@ class SetProductDefaultSupplierCommand
      */
     private $defaultSupplierId;
 
-    /**
-     * @param int $productId
-     * @param int $defaultSupplierId
-     */
     public function __construct(int $productId, int $defaultSupplierId)
     {
         $this->productId = new ProductId($productId);

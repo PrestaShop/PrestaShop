@@ -63,15 +63,9 @@ class CartForOrderCreation
     private $summary;
 
     /**
-     * @param int $cartId
-     * @param array $products
-     * @param int $currencyId
-     * @param int $langId
      * @param CartRule[] $cartRules
      * @param CartAddress[] $addresses
-     * @param CartSummary $summary
      * @param CartShipping $shipping
-     * @param int $customerId
      */
     public function __construct(
         int $cartId,

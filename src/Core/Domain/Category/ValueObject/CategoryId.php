@@ -35,8 +35,6 @@ class CategoryId
     }
 
     /**
-     * @param CategoryId $categoryId
-     *
      * @return bool
      */
     public function isEqual(CategoryId $categoryId)

@@ -27,9 +27,6 @@ use PrestaShop\PrestaShop\Core\Domain\Order\ValueObject\OrderId;
 #[AsCommandHandler]
 final class BulkChangeOrderStatusHandler implements BulkChangeOrderStatusHandlerInterface
 {
-    /**
-     * @param BulkChangeOrderStatusCommand $command
-     */
     public function handle(BulkChangeOrderStatusCommand $command)
     {
         $orderState = new OrderState($command->getNewOrderStatusId());
@@ -88,8 +85,6 @@ final class BulkChangeOrderStatusHandler implements BulkChangeOrderStatusHandler
     }
 
     /**
-     * @param OrderId $orderId
-     *
      * @return Order
      */
     private function getOrderObject(OrderId $orderId)

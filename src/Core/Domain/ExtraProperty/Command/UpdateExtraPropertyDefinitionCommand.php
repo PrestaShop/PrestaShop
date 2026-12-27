@@ -126,9 +126,6 @@ class UpdateExtraPropertyDefinitionCommand
      */
     protected ?array $associatedShopIds = null;
 
-    /**
-     * @param int $id
-     */
     public function __construct(int $id)
     {
         $this->id = new ExtraPropertyDefinitionId($id);
@@ -144,9 +141,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this->displayFront;
     }
 
-    /**
-     * @param bool $displayFront
-     */
     public function setDisplayFront(bool $displayFront): self
     {
         $this->displayFront = $displayFront;
@@ -159,9 +153,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this->required;
     }
 
-    /**
-     * @param bool $required
-     */
     public function setRequired(bool $required): self
     {
         $this->required = $required;
@@ -174,9 +165,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this->nullable;
     }
 
-    /**
-     * @param bool $nullable
-     */
     public function setNullable(bool $nullable): self
     {
         $this->nullable = $nullable;
@@ -189,9 +177,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this->size;
     }
 
-    /**
-     * @param int $size
-     */
     public function setSize(int $size): self
     {
         $this->size = $size;
@@ -222,9 +207,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this->sqlIndex;
     }
 
-    /**
-     * @param ExtraPropertySqlIndex $sqlIndex
-     */
     public function setSqlIndex(ExtraPropertySqlIndex $sqlIndex): self
     {
         $this->sqlIndex = $sqlIndex;
@@ -237,9 +219,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this->labelWording;
     }
 
-    /**
-     * @param string|null $labelWording
-     */
     public function setLabelWording(?string $labelWording): self
     {
         $this->labelWording = $labelWording;
@@ -252,9 +231,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this->labelDomain;
     }
 
-    /**
-     * @param string|null $labelDomain
-     */
     public function setLabelDomain(?string $labelDomain): self
     {
         $this->labelDomain = $labelDomain;
@@ -267,9 +243,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this->descriptionWording;
     }
 
-    /**
-     * @param string|null $descriptionWording
-     */
     public function setDescriptionWording(?string $descriptionWording): self
     {
         $this->descriptionWording = $descriptionWording;
@@ -282,9 +255,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this->descriptionDomain;
     }
 
-    /**
-     * @param string|null $descriptionDomain
-     */
     public function setDescriptionDomain(?string $descriptionDomain): self
     {
         $this->descriptionDomain = $descriptionDomain;
@@ -327,9 +297,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this->formType;
     }
 
-    /**
-     * @param string|null $formType
-     */
     public function setFormType(?string $formType): self
     {
         $this->formType = $formType;

@@ -41,8 +41,6 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CarrierId $carrierId
-     *
      * @throws AttributeNotFoundException
      * @throws CoreException
      */
@@ -87,9 +85,6 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
      * Returns a single shop ID when the constraint is a single shop, and the list of shops associated to the carrier
      * when the constraint is for all shops
      *
-     * @param CarrierId $carrierId
-     * @param ShopConstraint $shopConstraint
-     *
      * @return ShopId[]
      */
     public function getShopIdsByConstraint(CarrierId $carrierId, ShopConstraint $shopConstraint): array
@@ -106,8 +101,6 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CarrierId $carrierId
-     *
      * @return ShopId[]
      */
     public function getAssociatedShopIds(CarrierId $carrierId): array
@@ -120,9 +113,6 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CarrierId $carrierId
-     * @param ShopGroupId $shopGroupId
-     *
      * @return ShopId[]
      */
     public function getAssociatedShopIdsFromGroup(CarrierId $carrierId, ShopGroupId $shopGroupId): array
@@ -150,8 +140,6 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * Create a new version of the carrier, or return the carrier as is if it don't have order linked.
-     *
-     * @param CarrierId $carrierId
      */
     public function getEditableOrNewVersion(CarrierId $carrierId): Carrier
     {
@@ -177,7 +165,6 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CarrierId $carrierId
      * @param int[] $shopIds
      */
     public function updateAssociatedShops(CarrierId $carrierId, array $shopIds): void
@@ -191,8 +178,6 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * Return all zones associated for the given carrier
-     *
-     * @param CarrierId $carrierId
      */
     public function getAssociatedZones(CarrierId $carrierId): array
     {
@@ -210,7 +195,6 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
     /**
      * We add the association between the carrier and the zone.
      *
-     * @param CarrierId $carrierId
      * @param int[] $zoneIds
      */
     public function updateAssociatedZones(CarrierId $carrierId, array $zoneIds): void
@@ -285,7 +269,6 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CarrierId $carrierId
      * @param int[] $shopIds
      */
     private function deleteTaxRulesGroup(CarrierId $carrierId, array $shopIds): void

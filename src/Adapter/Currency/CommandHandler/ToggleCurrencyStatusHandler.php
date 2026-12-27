@@ -68,8 +68,6 @@ final class ToggleCurrencyStatusHandler implements ToggleCurrencyStatusHandlerIn
     }
 
     /**
-     * @param Currency $currency
-     *
      * @throws CannotDisableDefaultCurrencyException
      */
     private function assertDefaultCurrencyIsNotBeingDisabled(Currency $currency)
@@ -80,8 +78,6 @@ final class ToggleCurrencyStatusHandler implements ToggleCurrencyStatusHandlerIn
     }
 
     /**
-     * @param Currency $currency
-     *
      * @throws DefaultCurrencyInMultiShopException
      */
     private function assertDefaultCurrencyIsNotBeingDisabledFromAnyShop(Currency $currency)

@@ -67,10 +67,6 @@ abstract class StockManagementRepository
     protected $productFeatures = [];
 
     /**
-     * @param ContainerInterface $container
-     * @param Connection $connection
-     * @param ContextAdapter $contextAdapter
-     * @param ImageManager $imageManager
      * @param string $tablePrefix
      *
      * @throws NotImplementedException
@@ -151,8 +147,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param array $rows
-     *
      * @return array
      */
     protected function addAdditionalData(array $rows)
@@ -165,8 +159,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param array $rows
-     *
      * @return array
      */
     protected function addProductLink(array $rows)
@@ -183,8 +175,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param array $rows
-     *
      * @return array
      */
     protected function addImageThumbnailPaths(array $rows)
@@ -210,8 +200,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param QueryParamsCollection $queryParams
-     *
      * @return mixed
      */
     public function getData(QueryParamsCollection $queryParams)
@@ -251,8 +239,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param QueryParamsCollection $queryParams
-     *
      * @return int
      */
     public function countPages(QueryParamsCollection $queryParams)
@@ -275,8 +261,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param QueryParamsCollection $queryParams
-     *
      * @return string
      */
     protected function andWhere(QueryParamsCollection $queryParams)
@@ -295,8 +279,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param QueryParamsCollection $queryParams
-     *
      * @return string
      */
     protected function having(QueryParamsCollection $queryParams)
@@ -324,8 +306,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param QueryParamsCollection $queryParams
-     *
      * @return string
      */
     protected function orderBy(QueryParamsCollection $queryParams)
@@ -367,11 +347,6 @@ abstract class StockManagementRepository
         );
     }
 
-    /**
-     * @param Statement $statement
-     * @param QueryParamsCollection|null $queryParams
-     * @param ProductIdentity|null $productIdentity
-     */
     protected function bindStockManagementValues(
         Statement $statement,
         ?QueryParamsCollection $queryParams = null,
@@ -408,10 +383,6 @@ abstract class StockManagementRepository
         }
     }
 
-    /**
-     * @param Statement $statement
-     * @param QueryParamsCollection $queryParams
-     */
     protected function bindValuesInStatement(Statement $statement, QueryParamsCollection $queryParams)
     {
         $sqlParams = $queryParams->getSqlParams();
@@ -425,10 +396,6 @@ abstract class StockManagementRepository
         }
     }
 
-    /**
-     * @param Statement $statement
-     * @param QueryParamsCollection $queryParams
-     */
     protected function bindMaxResultsValue(Statement $statement, QueryParamsCollection $queryParams)
     {
         $paginationParams = $queryParams->getSqlPaginationParams();
@@ -515,8 +482,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param array $row
-     *
      * @return string
      */
     protected function getProductFeatures(array $row)
@@ -551,8 +516,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param array $row
-     *
      * @return int
      */
     protected function getCombinationCoverId(array $row)
@@ -571,8 +534,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param array $row
-     *
      * @return string
      */
     protected function getProductAttributes(array $row)
@@ -599,8 +560,6 @@ abstract class StockManagementRepository
     }
 
     /**
-     * @param array $rows
-     *
      * @return array
      */
     protected function addCombinationsAndFeatures(array $rows)

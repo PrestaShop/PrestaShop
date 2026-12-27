@@ -844,10 +844,6 @@ class AdminCartRulesControllerCore extends AdminController
     /**
      * For the listing, Override the method displayDeleteLink for the HelperList
      * That allows to have links with all characters (like < & >)
-     *
-     * @param string $token
-     * @param string $id
-     * @param string|null $name
      */
     public function displayDeleteLink(string $token, string $id, ?string $name = null): string
     {

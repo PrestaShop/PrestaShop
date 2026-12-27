@@ -20,8 +20,6 @@ class RedirectTarget
     private int $value;
 
     /**
-     * @param int $value
-     *
      * @throws CategoryConstraintException
      */
     public function __construct(int $value)

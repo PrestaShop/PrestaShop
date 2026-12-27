@@ -44,12 +44,6 @@ final class SetUpUrlsDataConfiguration extends AbstractMultistoreConfiguration
 
     /**
      * SetUpUrlsDataConfiguration constructor.
-     *
-     * @param Configuration $configuration
-     * @param Context $shopContext
-     * @param FeatureInterface $multistoreFeature
-     * @param HtaccessFileGenerator $htaccessFileGenerator
-     * @param TranslatorInterface $translator
      */
     public function __construct(Configuration $configuration, Context $shopContext, FeatureInterface $multistoreFeature, HtaccessFileGenerator $htaccessFileGenerator, TranslatorInterface $translator)
     {

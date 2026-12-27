@@ -33,11 +33,6 @@ final class AttributeGroupChoiceProvider implements FormChoiceProviderInterface,
      */
     private $attributeGroupsChoicesAttributes;
 
-    /**
-     * @param AttributeGroupRepository $attributeGroupRepository
-     * @param LanguageContext $languageContext
-     * @param ShopContext $shopContext
-     */
     public function __construct(
         private readonly AttributeGroupRepository $attributeGroupRepository,
         private readonly LanguageContext $languageContext,

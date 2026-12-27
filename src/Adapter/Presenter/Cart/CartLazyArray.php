@@ -510,8 +510,6 @@ class CartLazyArray extends AbstractLazyArray
     }
 
     /**
-     * @param array $rawProduct
-     *
      * @return ProductLazyArray|ProductListingLazyArray
      */
     private function presentProduct(array $rawProduct)

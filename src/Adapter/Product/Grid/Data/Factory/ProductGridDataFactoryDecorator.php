@@ -159,9 +159,6 @@ class ProductGridDataFactoryDecorator implements GridDataFactoryInterface
 
     /**
      * Applies modifications for product grid.
-     *
-     * @param array $products
-     * @param ShopSearchCriteriaInterface $searchCriteria
      */
     private function applyModification(array $products, ShopSearchCriteriaInterface $searchCriteria): array
     {
@@ -271,7 +268,6 @@ class ProductGridDataFactoryDecorator implements GridDataFactoryInterface
 
     /**
      * @param ShopId[] $shopIds
-     * @param ShopSearchCriteriaInterface $searchCriteria
      */
     private function getShopsNames(array $shopIds, ShopSearchCriteriaInterface $searchCriteria): array
     {

@@ -30,10 +30,6 @@ class FoundShopGroup
 
     /**
      * FoundShopGroup constructor.
-     *
-     * @param int $id
-     * @param string $color
-     * @param string $name
      */
     public function __construct(int $id, string $color, string $name)
     {

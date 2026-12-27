@@ -16,9 +16,6 @@ class OrderMessageId
      */
     private $orderMessageId;
 
-    /**
-     * @param int $orderMessageId
-     */
     public function __construct(int $orderMessageId)
     {
         $this->orderMessageId = $orderMessageId;

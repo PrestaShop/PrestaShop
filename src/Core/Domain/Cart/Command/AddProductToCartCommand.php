@@ -42,12 +42,6 @@ class AddProductToCartCommand
     private $customizationsByFieldIds;
 
     /**
-     * @param int $cartId
-     * @param int $productId
-     * @param int $quantity
-     * @param int|null $combinationId
-     * @param array $customizationsByFieldIds
-     *
      * @throws CartConstraintException
      */
     public function __construct(
@@ -91,8 +85,6 @@ class AddProductToCartCommand
     }
 
     /**
-     * @param int $qty
-     *
      * @throws CartConstraintException
      */
     private function assertQtyIsPositive(int $qty)
@@ -102,9 +94,6 @@ class AddProductToCartCommand
         }
     }
 
-    /**
-     * @param int|null $combinationId
-     */
     private function setCombinationId(?int $combinationId)
     {
         if (null !== $combinationId) {

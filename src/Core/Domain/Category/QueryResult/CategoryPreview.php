@@ -33,12 +33,6 @@ class CategoryPreview
      */
     private $image;
 
-    /**
-     * @param int $categoryId
-     * @param string $name
-     * @param string $breadcrumb
-     * @param string $imageUrl
-     */
     public function __construct(
         int $categoryId,
         string $name,

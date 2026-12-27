@@ -19,9 +19,6 @@ class SaveSqlRequestSettingsCommand
     private string $fileSeparator;
 
     /**
-     * @param string $fileEncoding
-     * @param string $fileSeparator
-     *
      * @throws SqlRequestSettingsConstraintException
      */
     public function __construct(string $fileEncoding, string $fileSeparator)
@@ -41,8 +38,6 @@ class SaveSqlRequestSettingsCommand
     }
 
     /**
-     * @param string $fileEncoding
-     *
      * @throws SqlRequestSettingsConstraintException
      */
     private function setFileEncoding(string $fileEncoding): void
@@ -74,8 +69,6 @@ class SaveSqlRequestSettingsCommand
     }
 
     /**
-     * @param string $fileSeparator
-     *
      * @throws SqlRequestSettingsConstraintException
      */
     private function setFileSeparator(string $fileSeparator): void

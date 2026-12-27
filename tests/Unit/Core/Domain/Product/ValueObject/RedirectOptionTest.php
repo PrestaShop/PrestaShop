@@ -18,10 +18,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\RedirectTarget;
 
 class RedirectOptionTest extends TestCase
 {
-    /**
-     * @param string $redirectType
-     * @param int $redirectTarget
-     */
     #[DataProvider('getValidDataForCreation')]
     public function testItSuccessfullyCreatesRedirectOption(string $redirectType, int $redirectTarget): void
     {
@@ -48,10 +44,6 @@ class RedirectOptionTest extends TestCase
         yield ['302-product', 50];
     }
 
-    /**
-     * @param string $redirectType
-     * @param int $redirectTarget
-     */
     #[DataProvider('getInvalidDataForCreation')]
     public function testItThrowsExceptionWhenRedirectTargetIsInvalidForSpecifiedRedirectType(string $redirectType, int $redirectTarget): void
     {

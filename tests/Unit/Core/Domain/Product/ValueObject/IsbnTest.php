@@ -25,9 +25,6 @@ class IsbnTest extends TestCase
         Assert::assertSame('0-8044-2957-X', $isbn->getValue());
     }
 
-    /**
-     * @param string $value
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(string $value): void
     {

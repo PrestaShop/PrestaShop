@@ -24,9 +24,6 @@ abstract class AbstractProductSupplierHandler
      */
     protected $productSupplierRepository;
 
-    /**
-     * @param ProductSupplierRepository $productSupplierRepository
-     */
     public function __construct(
         ProductSupplierRepository $productSupplierRepository
     ) {
@@ -34,9 +31,6 @@ abstract class AbstractProductSupplierHandler
     }
 
     /**
-     * @param ProductId $productId
-     * @param CombinationId|null $combinationId
-     *
      * @return array<int, ProductSupplierForEditing>
      */
     protected function getProductSuppliersInfo(ProductId $productId, ?CombinationId $combinationId = null): array
@@ -69,8 +63,6 @@ abstract class AbstractProductSupplierHandler
 
     /**
      * Loads ProductSupplier object model with data from DTO.
-     *
-     * @param ProductSupplierUpdate $productSupplierUpdate
      */
     protected function loadEntityFromDTO(ProductSupplierUpdate $productSupplierUpdate): ProductSupplier
     {

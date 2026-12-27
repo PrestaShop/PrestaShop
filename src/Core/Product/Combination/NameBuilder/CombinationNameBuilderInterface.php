@@ -21,7 +21,6 @@ interface CombinationNameBuilderInterface
     /**
      * Build combination full name from related product and attributes and attribute group names
      *
-     * @param string $productName
      * @param CombinationAttributeInformation[] $attributesInfo
      */
     public function buildFullName(string $productName, array $attributesInfo): string;

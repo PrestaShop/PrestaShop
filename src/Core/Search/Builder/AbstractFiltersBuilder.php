@@ -42,8 +42,6 @@ abstract class AbstractFiltersBuilder implements FiltersBuilderInterface
     abstract public function buildFilters(?Filters $filters = null);
 
     /**
-     * @param Filters|null $filters
-     *
      * @return string
      */
     protected function getFilterId(?Filters $filters = null)

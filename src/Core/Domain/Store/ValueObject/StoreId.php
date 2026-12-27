@@ -20,9 +20,6 @@ class StoreId
      */
     private $storeId;
 
-    /**
-     * @param int $storeId
-     */
     public function __construct(int $storeId)
     {
         if (0 >= $storeId) {

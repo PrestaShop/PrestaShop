@@ -25,11 +25,6 @@ use PrestaShop\PrestaShop\Core\Repository\AbstractObjectModelRepository;
 
 class AliasRepository extends AbstractObjectModelRepository
 {
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param AliasValidator $aliasValidator
-     */
     public function __construct(
         protected Connection $connection,
         protected string $dbPrefix,
@@ -40,7 +35,6 @@ class AliasRepository extends AbstractObjectModelRepository
     /**
      * Creates new Alias entity and saves to the database
      *
-     * @param string $searchTerm
      * @param array{
      *   array{
      *     alias: string,
@@ -92,9 +86,6 @@ class AliasRepository extends AbstractObjectModelRepository
         return $aliasIds;
     }
 
-    /**
-     * @param AliasId $aliasId
-     */
     public function get(AliasId $aliasId): Alias
     {
         /** @var Alias $alias */
@@ -107,10 +98,6 @@ class AliasRepository extends AbstractObjectModelRepository
         return $alias;
     }
 
-    /**
-     * @param string $alias
-     * @param string $searchTerm
-     */
     public function getAliasIfExists(string $alias, string $searchTerm): ?Alias
     {
         $qb = $this->connection->createQueryBuilder()
@@ -131,8 +118,6 @@ class AliasRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param string $searchTerm
-     *
      * @return array{
      *   array{
      *     alias: string,
@@ -159,9 +144,7 @@ class AliasRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param Alias $alias
      * @param string[] $propertiesToUpdate
-     * @param string $exceptionClass
      */
     public function partialUpdate(Alias $alias, array $propertiesToUpdate, string $exceptionClass): void
     {
@@ -171,8 +154,6 @@ class AliasRepository extends AbstractObjectModelRepository
 
     /**
      * Deletes all related aliases
-     *
-     * @param SearchTerm $searchTerm
      */
     public function deleteAliasesBySearchTerm(SearchTerm $searchTerm): void
     {
@@ -209,9 +190,6 @@ class AliasRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param string $searchPhrase
-     * @param int|null $limit
-     *
      * @return array<int, array<string, string>>
      */
     public function searchSearchTerms(string $searchPhrase, ?int $limit = null): array
@@ -229,8 +207,6 @@ class AliasRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param array $searchTerms
-     *
      * @return array{
      *   array{
      *     id_alias: int,
@@ -255,7 +231,6 @@ class AliasRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param string $searchTerm
      * @param string[] $aliases
      *
      * @return string[]

@@ -104,8 +104,6 @@ class FeatureFlagManager implements FeatureFlagStateCheckerInterface, ResetInter
     /**
      * Cache each feature flag state to avoid useless multiple queries per request, maybe one day it would be worth
      * adding an actual cache layer over this, which would cache values in filesystem cache.
-     *
-     * @param string $featureFlagName
      */
     private function getFeatureFlagState(string $featureFlagName): bool
     {

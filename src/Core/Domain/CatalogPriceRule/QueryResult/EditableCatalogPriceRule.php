@@ -76,20 +76,6 @@ class EditableCatalogPriceRule
      */
     private $reduction;
 
-    /**
-     * @param CatalogPriceRuleId $catalogPriceRuleId
-     * @param string $name
-     * @param int $shopId
-     * @param int $currencyId
-     * @param int $countryId
-     * @param int $groupId
-     * @param int $fromQuantity
-     * @param DecimalNumber $price
-     * @param Reduction $reduction
-     * @param bool $includeTax
-     * @param DateTime|null $from
-     * @param DateTime|null $to
-     */
     public function __construct(
         CatalogPriceRuleId $catalogPriceRuleId,
         string $name,

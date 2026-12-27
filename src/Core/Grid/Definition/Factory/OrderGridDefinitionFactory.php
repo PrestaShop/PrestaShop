@@ -85,15 +85,7 @@ final class OrderGridDefinitionFactory extends AbstractFilterableGridDefinitionF
     private $printDeliverySlipAccessibilityChecker;
 
     /**
-     * @param HookDispatcherInterface $dispatcher
-     * @param ConfigurationInterface $configuration
-     * @param FormChoiceProviderInterface $orderCountriesChoiceProvider
-     * @param FormChoiceProviderInterface $orderStatusesChoiceProvider
      * @param string $contextDateFormat
-     * @param FeatureInterface $multistoreFeature
-     * @param AccessibilityCheckerInterface $printInvoiceAccessibilityChecker
-     * @param AccessibilityCheckerInterface $printDeliverySlipAccessibilityChecker
-     * @param FormChoiceProviderInterface $orderStatesChoiceProvider
      */
     public function __construct(
         HookDispatcherInterface $dispatcher,

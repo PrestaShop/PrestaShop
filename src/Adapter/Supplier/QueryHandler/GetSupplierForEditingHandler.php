@@ -59,9 +59,6 @@ final class GetSupplierForEditingHandler extends AbstractSupplierHandler impleme
         );
     }
 
-    /**
-     * @param int $imageId
-     */
     private function getLogoImage(int $imageId): ?array
     {
         $imagePath = _PS_SUPP_IMG_DIR_ . $imageId . '.jpg';

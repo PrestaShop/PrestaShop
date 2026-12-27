@@ -156,7 +156,6 @@ class PositionUpdateFactoryTest extends TestCase
     }
 
     /**
-     * @param array $data
      * @param string|null $expectedErrorKey
      * @param array|null $expectedErrorParameters
      * @param PositionDefinition|null $definition

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\Command\BulkDeleteOrderRe
  */
 interface BulkDeleteOrderReturnStateHandlerInterface
 {
-    /**
-     * @param BulkDeleteOrderReturnStateCommand $command
-     */
     public function handle(BulkDeleteOrderReturnStateCommand $command): void;
 }

@@ -78,20 +78,6 @@ class CartProduct
 
     /**
      * CartProduct constructor.
-     *
-     * @param int $productId
-     * @param int $attributeId
-     * @param string $name
-     * @param string $attribute
-     * @param string $reference
-     * @param string $unitPrice
-     * @param int $quantity
-     * @param string $price
-     * @param string $imageLink
-     * @param Customization|null $customization
-     * @param int $availableStock
-     * @param bool $availableOutOfStock
-     * @param bool $isGift
      */
     public function __construct(
         int $productId,

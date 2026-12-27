@@ -32,7 +32,6 @@ final class CustomerCartGridDefinitionFactory extends AbstractGridDefinitionFact
     private $contextDateFormat;
 
     /**
-     * @param HookDispatcherInterface $hookDispatcher
      * @param string $contextDateFormat
      */
     public function __construct(

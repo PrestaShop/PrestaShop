@@ -19,8 +19,6 @@ class CountryId implements CountryIdInterface
     private $id;
 
     /**
-     * @param int $id
-     *
      * @throws CountryConstraintException
      */
     public function __construct(int $id)
@@ -35,8 +33,6 @@ class CountryId implements CountryIdInterface
     }
 
     /**
-     * @param int $value
-     *
      * @throws CountryConstraintException
      */
     private function assertPositiveInt(int $value)

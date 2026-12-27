@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\Command\DeleteTaxRulesGroupC
  */
 interface DeleteTaxRulesGroupHandlerInterface
 {
-    /**
-     * @param DeleteTaxRulesGroupCommand $command
-     */
     public function handle(DeleteTaxRulesGroupCommand $command): void;
 }

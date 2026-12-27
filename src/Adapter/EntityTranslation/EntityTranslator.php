@@ -49,12 +49,6 @@ class EntityTranslator implements EntityTranslatorInterface
      */
     protected $dbPrefix;
 
-    /**
-     * @param Db $db
-     * @param string $dbPrefix
-     * @param TranslatorInterface $translator
-     * @param DataLangCore $dataLang
-     */
     public function __construct(
         Db $db,
         string $dbPrefix,
@@ -70,9 +64,6 @@ class EntityTranslator implements EntityTranslatorInterface
 
     /**
      * Translate the entity's data in database using reverse translation technique
-     *
-     * @param int $languageId
-     * @param int $shopId
      *
      * @throws LanguageNotFoundException
      * @throws PrestaShopDatabaseException
@@ -143,8 +134,6 @@ class EntityTranslator implements EntityTranslatorInterface
 
     /**
      * Returns true if an id_shop field exists in database
-     *
-     * @param string $tableNameSql
      *
      * @throws PrestaShopDatabaseException
      */

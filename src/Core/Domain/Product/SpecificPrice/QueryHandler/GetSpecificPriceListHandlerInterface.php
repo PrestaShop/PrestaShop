@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\QueryResult\Specific
 
 interface GetSpecificPriceListHandlerInterface
 {
-    /**
-     * @param GetSpecificPriceList $query
-     */
     public function handle(GetSpecificPriceList $query): SpecificPriceList;
 }

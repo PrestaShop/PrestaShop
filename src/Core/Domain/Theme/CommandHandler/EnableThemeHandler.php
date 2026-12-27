@@ -35,8 +35,6 @@ final class EnableThemeHandler implements EnableThemeHandlerInterface
     private $isSingleShopContext;
 
     /**
-     * @param ThemeManager $themeManager
-     * @param CacheClearerInterface $smartyCacheClearer
      * @param bool $isSingleShopContext
      */
     public function __construct(

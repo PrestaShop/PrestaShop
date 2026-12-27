@@ -36,9 +36,6 @@ class UrlGenerator implements UrlGeneratorInterface
 
     /**
      * Constructor.
-     *
-     * @param LegacyContext $legacyContext
-     * @param Router $router
      */
     public function __construct(LegacyContext $legacyContext, Router $router)
     {

@@ -25,12 +25,6 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class CustomMoneyTypeExtension extends AbstractTypeExtension
 {
-    /**
-     * @param Locale $locale
-     * @param int $defaultCurrencyId
-     * @param CurrencyRepository $currencyRepository
-     * @param LocaleNumberTransformer $localeNumberTransformer
-     */
     public function __construct(
         private Locale $locale,
         private int $defaultCurrencyId,

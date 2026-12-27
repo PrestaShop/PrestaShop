@@ -106,8 +106,6 @@ abstract class AbstractGridAction implements GridActionInterface
 
     /**
      * Default bulk action options configuration. You can override it if options are needed.
-     *
-     * @param OptionsResolver $resolver
      */
     protected function configureOptions(OptionsResolver $resolver)
     {
@@ -115,8 +113,6 @@ abstract class AbstractGridAction implements GridActionInterface
 
     /**
      * Resolve action options.
-     *
-     * @param array $options
      */
     private function resolveOptions(array $options = [])
     {

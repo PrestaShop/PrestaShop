@@ -57,16 +57,8 @@ class OrderMessageForViewing
     private $isCurrentEmployeesMessage;
 
     /**
-     * @param int $messageId
-     * @param string $message
-     * @param OrderMessageDateForViewing $messageDate
-     * @param int $employeeId
-     * @param bool $isCurrentEmployeesMessage
      * @param string $employeeFirstName
      * @param string $employeeLastName
-     * @param string $customerFirstName
-     * @param string $customerLastName
-     * @param bool $isPrivate
      */
     public function __construct(
         int $messageId,

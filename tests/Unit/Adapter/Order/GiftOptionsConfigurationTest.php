@@ -26,9 +26,6 @@ class GiftOptionsConfigurationTest extends AbstractConfigurationTestCase
         'offer_recyclable_pack' => true,
     ];
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     #[DataProvider('provideShopConstraints')]
     public function testGetConfiguration(ShopConstraint $shopConstraint): void
     {
@@ -57,10 +54,6 @@ class GiftOptionsConfigurationTest extends AbstractConfigurationTestCase
         $this->assertSame(self::VALID_CONFIGURATION, $result);
     }
 
-    /**
-     * @param string $exception
-     * @param array $values
-     */
     #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {

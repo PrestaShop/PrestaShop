@@ -30,10 +30,6 @@ class ShopCollection extends ShopConstraint
     }
 
     /**
-     * @param int|null $shopId
-     * @param int|null $shopGroupId
-     * @param bool $strict
-     *
      * @throws ShopException
      */
     protected function __construct(?int $shopId, ?int $shopGroupId, bool $strict = false, ?array $shopIds = null)
@@ -62,8 +58,6 @@ class ShopCollection extends ShopConstraint
 
     /**
      * Clone the constraint, you can specify a force $strict value, but it will always remain false.
-     *
-     * @param bool|null $strict
      *
      * @return static
      *

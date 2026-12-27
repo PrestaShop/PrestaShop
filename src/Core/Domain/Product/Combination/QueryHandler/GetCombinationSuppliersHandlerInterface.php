@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Supplier\QueryResult\ProductSuppli
 interface GetCombinationSuppliersHandlerInterface
 {
     /**
-     * @param GetCombinationSuppliers $query
-     *
      * @return ProductSupplierForEditing[]
      */
     public function handle(GetCombinationSuppliers $query): array;

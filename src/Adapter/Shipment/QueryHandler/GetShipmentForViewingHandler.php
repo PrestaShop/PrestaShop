@@ -42,8 +42,6 @@ class GetShipmentForViewingHandler implements GetShipmentForViewingHandlerInterf
     }
 
     /**
-     * @param GetShipmentForViewing $query
-     *
      * @return ShipmentForViewing
      */
     public function handle(GetShipmentForViewing $query)

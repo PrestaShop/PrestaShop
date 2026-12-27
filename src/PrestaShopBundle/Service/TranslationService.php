@@ -134,10 +134,6 @@ class TranslationService
      *          ]
      *   ]
      *
-     * @param ProviderDefinitionInterface $providerDefinition
-     * @param string $locale
-     * @param array $search
-     *
      * @throws Exception
      */
     public function getTranslationsTree(
@@ -163,11 +159,6 @@ class TranslationService
 
     /**
      * List translations for a specific domain.
-     *
-     * @param ProviderDefinitionInterface $providerDefinition
-     * @param string $locale
-     * @param string $domain
-     * @param array|null $search
      *
      * @throws Exception
      *

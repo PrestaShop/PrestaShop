@@ -87,20 +87,9 @@ class AddSupplierCommand
     private $dni;
 
     /**
-     * @param string $name
-     * @param string $address
-     * @param string $city
-     * @param int $countryId
-     * @param bool $enabled
      * @param string[] $localizedDescriptions
      * @param string[] $localizedMetaTitles
      * @param string[] $localizedMetaDescriptions
-     * @param array $shopAssociation
-     * @param string|null $address2
-     * @param string|null $postCode
-     * @param int|null $stateId
-     * @param string|null $phone
-     * @param string|null $mobilePhone
      * @param string $dni
      */
     public function __construct(

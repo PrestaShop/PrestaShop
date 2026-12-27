@@ -24,17 +24,12 @@ class ImageValidator
      */
     protected $maxUploadSize;
 
-    /**
-     * @param int $maxUploadSizeInBytes
-     */
     public function __construct(int $maxUploadSizeInBytes)
     {
         $this->maxUploadSize = $maxUploadSizeInBytes;
     }
 
     /**
-     * @param string $filePath
-     *
      * @throws UploadedImageConstraintException
      * @throws MemoryLimitException
      */
@@ -52,7 +47,6 @@ class ImageValidator
     }
 
     /**
-     * @param string $filePath
      * @param array $allowedMimeTypes
      *
      * @throws ImageFileNotFoundException

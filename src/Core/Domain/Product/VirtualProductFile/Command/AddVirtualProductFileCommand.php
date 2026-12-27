@@ -47,12 +47,7 @@ class AddVirtualProductFileCommand
     private $downloadTimesLimit;
 
     /**
-     * @param int $productId
-     * @param string $filePath
      * @param string $displayName display name of the file
-     * @param int|null $accessDays
-     * @param int|null $downloadTimesLimit
-     * @param DateTimeInterface|null $expirationDate
      */
     public function __construct(
         int $productId,

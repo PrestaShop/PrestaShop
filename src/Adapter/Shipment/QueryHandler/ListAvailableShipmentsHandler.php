@@ -28,8 +28,6 @@ class ListAvailableShipmentsHandler implements ListAvailableShipmentsHandlerInte
     }
 
     /**
-     * @param ListAvailableShipments $query
-     *
      * @return ShipmentsForMerge[]
      */
     public function handle(ListAvailableShipments $query)

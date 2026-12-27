@@ -45,10 +45,6 @@ abstract class ApiTestCase extends WebTestCase
         $this->router = self::getContainer()->get('router');
     }
 
-    /**
-     * @param string $route
-     * @param array $params
-     */
     protected function assertBadRequest(string $route, array $params): void
     {
         $route = $this->router->generate($route, $params);
@@ -58,10 +54,6 @@ abstract class ApiTestCase extends WebTestCase
         $this->assertEquals(400, $response->getStatusCode(), 'It should return a response with "Bad Request" Status.');
     }
 
-    /**
-     * @param string $route
-     * @param array $params
-     */
     protected function assertOkRequest(string $route, array $params): void
     {
         $route = $this->router->generate($route, $params);
@@ -71,9 +63,6 @@ abstract class ApiTestCase extends WebTestCase
         $this->assertEquals(200, $response->getStatusCode(), 'It should return a response with "OK" Status.');
     }
 
-    /**
-     * @param int $expectedStatusCode
-     */
     protected function assertResponseBodyValidJson(int $expectedStatusCode): array
     {
         $response = self::$client->getResponse();

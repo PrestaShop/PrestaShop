@@ -24,9 +24,6 @@ class SetProductDefaultSupplierHandler implements SetProductDefaultSupplierHandl
      */
     private $productSupplierUpdater;
 
-    /**
-     * @param ProductSupplierUpdater $productSupplierUpdater
-     */
     public function __construct(
         ProductSupplierUpdater $productSupplierUpdater
     ) {

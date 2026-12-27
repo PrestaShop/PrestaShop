@@ -42,10 +42,6 @@ class GetSpecificPriceList
     private $filters;
 
     /**
-     * @param int $productId
-     * @param int $languageId
-     * @param int|null $limit
-     * @param int|null $offset
      * @param array<string, mixed> $filters
      */
     public function __construct(

@@ -41,10 +41,6 @@ class ThemeTranslationsFactoryTest extends TestCase
         $this->factory->addProvider($this->mockThemeProvider());
     }
 
-    /**
-     * @param string $theme
-     * @param string $locale
-     */
     #[DataProvider('getThemeAndLocale')]
     public function testCreateCatalogue(string $theme, string $locale): void
     {
@@ -77,10 +73,6 @@ class ThemeTranslationsFactoryTest extends TestCase
         ];
     }
 
-    /**
-     * @param string $theme
-     * @param string $locale
-     */
     #[DataProvider('getThemeAndLocale')]
     public function testCreateTranslationsArray(string $theme, string $locale): void
     {
@@ -210,9 +202,6 @@ class ThemeTranslationsFactoryTest extends TestCase
         return $providerMock;
     }
 
-    /**
-     * @param string $locale
-     */
     protected function assertPropertiesTranslations(string $locale): void
     {
         $this->assertIsArray($this->translations);
@@ -224,9 +213,6 @@ class ThemeTranslationsFactoryTest extends TestCase
         $this->assertArrayHasKey('DefaultDomain', $this->translations);
     }
 
-    /**
-     * @param string $locale
-     */
     protected function assertTranslationsContainThemeMessages(string $locale): void
     {
         $this->assertSame(
@@ -248,9 +234,6 @@ class ThemeTranslationsFactoryTest extends TestCase
         );
     }
 
-    /**
-     * @param string $locale
-     */
     protected function assertTranslationsContainCatalogueMessages(string $locale): void
     {
         $this->assertSame(
@@ -272,9 +255,6 @@ class ThemeTranslationsFactoryTest extends TestCase
         );
     }
 
-    /**
-     * @param string $locale
-     */
     protected function assertTranslationsContainDefaultAndDatabaseMessages(string $locale): void
     {
         $this->assertSame(

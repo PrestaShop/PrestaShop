@@ -16,9 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Stock\ValueObject\MovementReasonId
 
 class MovementReasonIdTest extends TestCase
 {
-    /**
-     * @param int $value
-     */
     #[DataProvider('getValidValues')]
     public function testItIsSuccessfullyConstructed(int $value): void
     {
@@ -27,9 +24,6 @@ class MovementReasonIdTest extends TestCase
         Assert::assertSame($value, $specificPriceId->getValue());
     }
 
-    /**
-     * @param int $value
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(int $value): void
     {

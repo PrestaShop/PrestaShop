@@ -23,9 +23,6 @@ class DummyMultistoreConfiguration extends AbstractMultistoreConfiguration
         ];
     }
 
-    /**
-     * @param array $configurationInputValues
-     */
     public function updateConfiguration(array $configurationInputValues): array
     {
         if ($this->validateConfiguration($configurationInputValues)) {

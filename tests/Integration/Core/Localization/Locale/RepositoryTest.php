@@ -69,10 +69,6 @@ class RepositoryTest extends KernelTestCase
      * When asking this Locale object to format a number according to its specific formatting rules
      * Then the correct formatted number should be retrieved
      *
-     * @param string $localeCode
-     * @param float $rawNumber
-     * @param string $formattedNumber
-     *
      * @throws LocalizationException
      */
     #[DataProvider('provideLocalizedNumbers')]

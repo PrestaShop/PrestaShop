@@ -18,9 +18,6 @@ class EntityLinkBuilderFactory
      */
     private $builders;
 
-    /**
-     * @param array $builders
-     */
     public function __construct(array $builders)
     {
         $this->builders = $builders;

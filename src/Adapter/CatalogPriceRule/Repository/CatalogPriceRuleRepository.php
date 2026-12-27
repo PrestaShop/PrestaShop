@@ -25,10 +25,6 @@ class CatalogPriceRuleRepository
      */
     private $dbPrefix;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix
@@ -69,10 +65,6 @@ class CatalogPriceRuleRepository
         return $qb->executeQuery()->fetchAllAssociative();
     }
 
-    /**
-     * @param ProductId $productId
-     * @param LanguageId $langId
-     */
     public function countByProductId(ProductId $productId, LanguageId $langId): int
     {
         $qb = $this->getCatalogPriceRulesQueryBuilder($langId, $productId)
@@ -81,10 +73,6 @@ class CatalogPriceRuleRepository
         return (int) $qb->executeQuery()->fetchAssociative()['total_catalog_price_rules'];
     }
 
-    /**
-     * @param LanguageId $langId
-     * @param ProductId $productId
-     */
     private function getCatalogPriceRulesQueryBuilder(LanguageId $langId, ProductId $productId): QueryBuilder
     {
         return $this->connection->createQueryBuilder()

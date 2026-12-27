@@ -49,8 +49,6 @@ class EditStateCommand
     private $active;
 
     /**
-     * @param int $stateId
-     *
      * @throws StateConstraintException
      */
     public function __construct(int $stateId)
@@ -69,8 +67,6 @@ class EditStateCommand
     }
 
     /**
-     * @param int $countryId
-     *
      * @throws CountryConstraintException
      */
     public function setCountryId(int $countryId): EditStateCommand
@@ -86,8 +82,6 @@ class EditStateCommand
     }
 
     /**
-     * @param int $zoneId
-     *
      * @throws ZoneException
      */
     public function setZoneId(int $zoneId): EditStateCommand
@@ -102,9 +96,6 @@ class EditStateCommand
         return $this->name;
     }
 
-    /**
-     * @param string $name
-     */
     public function setName(string $name): EditStateCommand
     {
         $this->name = $name;
@@ -117,9 +108,6 @@ class EditStateCommand
         return $this->isoCode;
     }
 
-    /**
-     * @param string $isoCode
-     */
     public function setIsoCode(string $isoCode): EditStateCommand
     {
         $this->isoCode = $isoCode;
@@ -132,9 +120,6 @@ class EditStateCommand
         return $this->active;
     }
 
-    /**
-     * @param bool $active
-     */
     public function setActive(bool $active): EditStateCommand
     {
         $this->active = $active;

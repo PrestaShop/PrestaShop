@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Language\QueryResult\EditableLanguage;
 interface GetLanguageForEditingHandlerInterface
 {
     /**
-     * @param GetLanguageForEditing $query
-     *
      * @return EditableLanguage
      */
     public function handle(GetLanguageForEditing $query);

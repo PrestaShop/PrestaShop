@@ -53,7 +53,6 @@ class AddTaxRuleCommand
     private string $description = '';
 
     /**
-     * @param int $taxRulesGroupId
      * @param int $countryId 0 means all countries
      * @param int $taxId 0 means no tax
      */
@@ -103,8 +102,6 @@ class AddTaxRuleCommand
     }
 
     /**
-     * @param int $behavior
-     *
      * @throws TaxRuleConstraintException
      */
     public function setBehavior(int $behavior): self
@@ -126,9 +123,6 @@ class AddTaxRuleCommand
         return $this->zipCode;
     }
 
-    /**
-     * @param string $zipCode
-     */
     public function setZipCode(string $zipCode): self
     {
         $this->zipCode = $zipCode;
@@ -141,9 +135,6 @@ class AddTaxRuleCommand
         return $this->description;
     }
 
-    /**
-     * @param string $description
-     */
     public function setDescription(string $description): self
     {
         $this->description = $description;

@@ -28,10 +28,6 @@ class GetReferenceCurrencyHandler implements GetReferenceCurrencyHandlerInterfac
      */
     private $languages;
 
-    /**
-     * @param LocaleRepository $localeRepository
-     * @param array $languages
-     */
     public function __construct(
         LocaleRepository $localeRepository,
         array $languages

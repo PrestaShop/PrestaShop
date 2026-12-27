@@ -63,10 +63,6 @@ class OrderProductQuantityUpdater
     }
 
     /**
-     * @param Order $order
-     * @param OrderDetail $orderDetail
-     * @param int $newQuantity
-     * @param OrderInvoice|null $orderInvoice
      * @param bool $updateCart Used when you don't want to update the cart (CartRule removal for example)
      *
      * @throws OrderException
@@ -105,13 +101,6 @@ class OrderProductQuantityUpdater
     }
 
     /**
-     * @param Order $order
-     * @param Cart $cart
-     * @param OrderDetail $orderDetail
-     * @param int $newQuantity
-     * @param OrderInvoice|null $orderInvoice
-     * @param bool $updateCart
-     *
      * @throws OrderException
      * @throws ProductOutOfStockException
      * @throws PrestaShopDatabaseException
@@ -160,9 +149,6 @@ class OrderProductQuantityUpdater
     }
 
     /**
-     * @param Order $order
-     * @param Cart $cart
-     * @param OrderInvoice|null $orderInvoice
      * @param CartProductUpdate[] $updatedProducts
      */
     private function applyOtherProductUpdates(
@@ -202,12 +188,6 @@ class OrderProductQuantityUpdater
         }
     }
 
-    /**
-     * @param Order $order
-     * @param Cart $cart
-     * @param OrderInvoice|null $orderInvoice
-     * @param array $createdProducts
-     */
     private function applyOtherProductCreation(
         Order $order,
         Cart $cart,
@@ -239,12 +219,6 @@ class OrderProductQuantityUpdater
         }
     }
 
-    /**
-     * @param Cart $cart
-     * @param OrderDetail $orderDetail
-     * @param int $oldQuantity
-     * @param int $newQuantity
-     */
     private function updateProductQuantity(
         Cart $cart,
         OrderDetail $orderDetail,
@@ -309,11 +283,6 @@ class OrderProductQuantityUpdater
     }
 
     /**
-     * @param Cart $cart
-     * @param OrderDetail $orderDetail
-     * @param int $oldQuantity
-     * @param int $newQuantity
-     *
      * @throws OrderException
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -349,9 +318,6 @@ class OrderProductQuantityUpdater
     }
 
     /**
-     * @param OrderDetail $orderDetail
-     * @param int $oldQuantity
-     * @param int $newQuantity
      * @param bool $delete
      *
      * @throws OrderException
@@ -395,8 +361,6 @@ class OrderProductQuantityUpdater
     }
 
     /**
-     * @param int $id_customization
-     *
      * @throws OrderException
      */
     private function deleteProductCustomization(int $id_customization): void
@@ -409,9 +373,6 @@ class OrderProductQuantityUpdater
     }
 
     /**
-     * @param OrderDetail $orderDetail
-     * @param int $newQuantity
-     *
      * @throws ProductOutOfStockException
      */
     private function assertValidProductQuantity(OrderDetail $orderDetail, int $newQuantity)

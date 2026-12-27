@@ -15,9 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId;
 
 class CustomerIdTest extends TestCase
 {
-    /**
-     * @param int $value
-     */
     #[DataProvider('getValidValues')]
     public function testCreateWithPositiveValue(int $value): void
     {
@@ -26,9 +23,6 @@ class CustomerIdTest extends TestCase
         $this->assertEquals($value, $customerId->getValue());
     }
 
-    /**
-     * @param int $value
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenProvidingInvalidValue(int $value): void
     {

@@ -58,8 +58,6 @@ class PermissionController extends PrestaShopAdminController
 
     /**
      * Update tab permissions for profile
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))")]
     public function updateTabPermissionsAction(Request $request): JsonResponse
@@ -90,8 +88,6 @@ class PermissionController extends PrestaShopAdminController
 
     /**
      * Updates module permissions for profile
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))")]
     public function updateModulePermissionsAction(Request $request): JsonResponse

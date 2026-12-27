@@ -24,8 +24,6 @@ class InvoicesController extends PrestaShopAdminController
     /**
      * Show order preferences page.
      *
-     * @param Request $request
-     *
      * @return Response Template parameters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'Access denied.')]
@@ -50,8 +48,6 @@ class InvoicesController extends PrestaShopAdminController
     /**
      * Action that generates invoices PDF by date interval.
      *
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'Access denied.')]
@@ -67,8 +63,6 @@ class InvoicesController extends PrestaShopAdminController
     /**
      * Action that generates invoices PDF by order status.
      *
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'Access denied.')]
@@ -83,8 +77,6 @@ class InvoicesController extends PrestaShopAdminController
 
     /**
      * Process the Invoice Options configuration form.
-     *
-     * @param Request $request
      *
      * @return RedirectResponse
      */
@@ -102,9 +94,6 @@ class InvoicesController extends PrestaShopAdminController
 
     /**
      * Processes the form in a generic way.
-     *
-     * @param FormHandlerInterface $formHandler
-     * @param Request $request
      *
      * @return bool false if an error occurred, true otherwise
      */
@@ -126,8 +115,6 @@ class InvoicesController extends PrestaShopAdminController
 
     /**
      * Generates PDF of given invoice ID.
-     *
-     * @param int $invoiceId
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'Access denied.')]
     public function generatePdfByIdAction(

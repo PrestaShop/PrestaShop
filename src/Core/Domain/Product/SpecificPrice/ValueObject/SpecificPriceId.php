@@ -17,8 +17,6 @@ class SpecificPriceId
     private $specificPriceId;
 
     /**
-     * @param int $specificPriceId
-     *
      * @throws SpecificPriceConstraintException
      */
     public function __construct(int $specificPriceId)
@@ -34,8 +32,6 @@ class SpecificPriceId
 
     /**
      * Validates that the value is greater than zero
-     *
-     * @param int $value
      *
      * @throws SpecificPriceConstraintException
      */

@@ -24,7 +24,6 @@ class RequestSqlRepository implements RepositoryInterface
     private $requestSqlTable;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
      */
     public function __construct(Connection $connection, $dbPrefix)

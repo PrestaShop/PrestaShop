@@ -27,11 +27,6 @@ class ProductStockProperties
      */
     private $location;
 
-    /**
-     * @param StockModification|null $stockModification
-     * @param OutOfStockType|null $outOfStockType
-     * @param string|null $location
-     */
     public function __construct(
         ?StockModification $stockModification = null,
         ?OutOfStockType $outOfStockType = null,

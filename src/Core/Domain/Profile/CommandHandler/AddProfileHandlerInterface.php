@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Profile\ValueObject\ProfileId;
 interface AddProfileHandlerInterface
 {
     /**
-     * @param AddProfileCommand $command
-     *
      * @return ProfileId
      */
     public function handle(AddProfileCommand $command);

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Command\AddRootCategoryCommand;
  */
 interface AddRootCategoryHandlerInterface
 {
-    /**
-     * @param AddRootCategoryCommand $command
-     */
     public function handle(AddRootCategoryCommand $command);
 }

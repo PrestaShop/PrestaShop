@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\State\QueryResult\EditableState;
  */
 interface GetStateForEditingHandlerInterface
 {
-    /**
-     * @param GetStateForEditing $query
-     */
     public function handle(GetStateForEditing $query): EditableState;
 }

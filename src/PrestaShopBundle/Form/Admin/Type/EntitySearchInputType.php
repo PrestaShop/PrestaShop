@@ -39,9 +39,6 @@ class EntitySearchInputType extends CollectionType
      */
     private $translator;
 
-    /**
-     * @param TranslatorInterface $translator
-     */
     public function __construct(TranslatorInterface $translator)
     {
         $this->translator = $translator;
@@ -180,11 +177,6 @@ class EntitySearchInputType extends CollectionType
         return 'entity_search_input';
     }
 
-    /**
-     * @param string $key
-     * @param string $domain
-     * @param array $parameters
-     */
     protected function trans(string $key, string $domain, array $parameters = []): string
     {
         return $this->translator->trans($key, $parameters, $domain);

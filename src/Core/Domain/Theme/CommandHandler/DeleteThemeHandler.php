@@ -28,19 +28,12 @@ final class DeleteThemeHandler implements DeleteThemeHandlerInterface
      */
     private $themeProvider;
 
-    /**
-     * @param ThemeManager $themeManager
-     * @param ThemeProviderInterface $themeProvider
-     */
     public function __construct(ThemeManager $themeManager, ThemeProviderInterface $themeProvider)
     {
         $this->themeManager = $themeManager;
         $this->themeProvider = $themeProvider;
     }
 
-    /**
-     * @param DeleteThemeCommand $command
-     */
     public function handle(DeleteThemeCommand $command)
     {
         $plainThemeName = $command->getThemeName()->getValue();

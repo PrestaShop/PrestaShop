@@ -32,8 +32,6 @@ class EditableFeatureValue
     private $localizedValues;
 
     /**
-     * @param FeatureValueId $featureValueId
-     * @param FeatureId $featureId
      * @param string[] $localizedValues
      */
     public function __construct(

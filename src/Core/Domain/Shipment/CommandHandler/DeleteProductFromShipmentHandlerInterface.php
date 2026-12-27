@@ -12,8 +12,5 @@ use PrestaShop\PrestaShop\Core\Domain\Shipment\Command\DeleteProductFromShipment
 
 interface DeleteProductFromShipmentHandlerInterface
 {
-    /**
-     * @param DeleteProductFromShipment $command
-     */
     public function handle(DeleteProductFromShipment $command): void;
 }

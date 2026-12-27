@@ -22,9 +22,6 @@ final class LanguageFormDataHandler implements FormDataHandlerInterface
      */
     private $bus;
 
-    /**
-     * @param CommandBusInterface $bus
-     */
     public function __construct(CommandBusInterface $bus)
     {
         $this->bus = $bus;

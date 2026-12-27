@@ -39,8 +39,6 @@ abstract class ApiController
     }
 
     /**
-     * @param HttpException $exception
-     *
      * @return JsonResponse
      */
     protected function handleException(HttpException $exception)
@@ -85,8 +83,6 @@ abstract class ApiController
     /**
      * Add additional info to JSON return.
      *
-     * @param Request $request
-     * @param QueryParamsCollection|null $queryParams
      * @param array $headers
      *
      * @return array
@@ -146,8 +142,6 @@ abstract class ApiController
 
     /**
      * @param array $data
-     * @param Request $request
-     * @param QueryParamsCollection|null $queryParams
      * @param int $status
      * @param array $headers
      *

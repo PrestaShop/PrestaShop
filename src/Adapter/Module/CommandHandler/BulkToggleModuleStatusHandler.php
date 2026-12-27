@@ -23,10 +23,6 @@ use Psr\Log\LoggerInterface;
 #[AsCommandHandler]
 class BulkToggleModuleStatusHandler implements BulkToggleModuleStatusHandlerInterface
 {
-    /**
-     * @param ModuleManager $moduleManager
-     * @param LoggerInterface $logger
-     */
     public function __construct(
         private readonly ModuleManager $moduleManager,
         private readonly ModuleRepository $moduleRepository,

@@ -20,9 +20,6 @@ class ImageId
      */
     private $value;
 
-    /**
-     * @param int $value
-     */
     public function __construct(int $value)
     {
         $this->assertIntegerIsGreaterThanZero($value);
@@ -35,8 +32,6 @@ class ImageId
     }
 
     /**
-     * @param int $value
-     *
      * @throws ProductImageConstraintException
      */
     private function assertIntegerIsGreaterThanZero(int $value): void

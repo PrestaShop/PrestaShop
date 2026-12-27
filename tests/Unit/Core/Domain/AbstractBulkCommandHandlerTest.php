@@ -144,7 +144,6 @@ class TestAbstractBulkCommandHandler extends AbstractBulkCommandHandler
 
     /**
      * @param IdInterface[] $ids
-     * @param string $exceptionToCatch
      */
     public function handle(array $ids, string $exceptionToCatch, mixed $command = null): void
     {
@@ -156,9 +155,6 @@ class TestAbstractBulkCommandHandler extends AbstractBulkCommandHandler
         return new BulkFeatureException($caughtExceptions, 'test bulk action failed');
     }
 
-    /**
-     * @param mixed $id
-     */
     protected function handleSingleAction(mixed $id, $command): void
     {
         foreach ($this->failingIdsMock as $failingId) {

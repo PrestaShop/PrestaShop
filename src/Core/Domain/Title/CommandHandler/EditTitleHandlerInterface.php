@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Title\Command\EditTitleCommand;
  */
 interface EditTitleHandlerInterface
 {
-    /**
-     * @param EditTitleCommand $command
-     */
     public function handle(EditTitleCommand $command): void;
 }

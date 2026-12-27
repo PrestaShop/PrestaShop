@@ -52,15 +52,6 @@ class SpecificPriceFormatterTest extends KernelTestCase
         }
     }
 
-    /**
-     * @param float $price
-     * @param float $taxRate
-     * @param float $ecotaxAmount
-     * @param array $currencyData
-     * @param array $specificPrices
-     * @param bool $isTaxIncluded
-     * @param array $expected
-     */
     #[DataProvider('dataProviderSpecificPriceFormatter')]
     public function testSpecificPriceFormatter(
         float $price,

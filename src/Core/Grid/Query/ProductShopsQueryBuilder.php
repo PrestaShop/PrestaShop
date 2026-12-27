@@ -50,11 +50,6 @@ class ProductShopsQueryBuilder extends ProductQueryBuilder
 
     /**
      * We perform no filtering on the shops since the purpose is to get all the details.
-     *
-     * @param string $sql
-     * @param string $tableAlias
-     * @param int|null $shopId
-     * @param int|null $filteredShopGroupId
      */
     protected function addShopCondition(string $sql, string $tableAlias, ?int $shopId, ?int $filteredShopGroupId): string
     {
@@ -63,10 +58,6 @@ class ProductShopsQueryBuilder extends ProductQueryBuilder
 
     /**
      * We perform no filtering on the stock, but we need to handle the stock shared by group.
-     *
-     * @param int|null $sharedStockGroupId
-     * @param int|null $shopId
-     * @param int|null $filteredShopGroupId
      */
     protected function getStockOnCondition(?int $sharedStockGroupId, ?int $shopId, ?int $filteredShopGroupId): string
     {

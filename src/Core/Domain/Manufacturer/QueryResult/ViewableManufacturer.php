@@ -28,8 +28,6 @@ class ViewableManufacturer
 
     /**
      * @param string $name
-     * @param array $manufacturerAddresses
-     * @param array $manufacturerProducts
      */
     public function __construct($name, array $manufacturerAddresses, array $manufacturerProducts)
     {

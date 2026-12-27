@@ -39,9 +39,6 @@ class ImageRetriever
     }
 
     /**
-     * @param array $product
-     * @param Language $language
-     *
      * @return array
      */
     public function getAllProductImages(array $product, Language $language)
@@ -104,9 +101,6 @@ class ImageRetriever
     }
 
     /**
-     * @param array $product
-     * @param Language $language
-     *
      * @return array
      */
     public function getProductImages(array $product, Language $language)
@@ -269,11 +263,6 @@ class ImageRetriever
     }
 
     /**
-     * @param string $originalImagePath
-     * @param string $imageFolderPath
-     * @param int|string $idImage
-     * @param array $imageTypeData
-     * @param string $imageFormat
      * @param array<string, array|false> $sourceImageSizes Source information cached for the current retrieval
      *
      * @return array{path: string, width: int, height: int}
@@ -379,8 +368,6 @@ class ImageRetriever
     }
 
     /**
-     * @param Language $language
-     *
      * @return array
      *
      * @throws PrestaShopDatabaseException

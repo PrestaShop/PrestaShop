@@ -33,12 +33,6 @@ class CombinationAttributeInformation
      */
     private $attributeName;
 
-    /**
-     * @param int $attributeGroupId
-     * @param string $attributeGroupName
-     * @param int $attributeId
-     * @param string $attributeName
-     */
     public function __construct(
         int $attributeGroupId,
         string $attributeGroupName,

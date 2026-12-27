@@ -23,9 +23,6 @@ class CustomerAddressFormOptionsProvider implements FormOptionsProviderInterface
      */
     private $queryBus;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     */
     public function __construct(CommandBusInterface $queryBus)
     {
         $this->queryBus = $queryBus;

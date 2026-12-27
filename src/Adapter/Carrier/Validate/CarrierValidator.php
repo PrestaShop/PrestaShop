@@ -45,8 +45,6 @@ class CarrierValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Carrier $carrier
-     *
      * @throws CoreException
      */
     public function validate(Carrier $carrier): void

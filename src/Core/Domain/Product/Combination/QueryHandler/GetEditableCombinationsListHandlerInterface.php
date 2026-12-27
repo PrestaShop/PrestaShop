@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\QueryResult\Combinatio
  */
 interface GetEditableCombinationsListHandlerInterface
 {
-    /**
-     * @param GetEditableCombinationsList $query
-     */
     public function handle(GetEditableCombinationsList $query): CombinationListForEditing;
 }

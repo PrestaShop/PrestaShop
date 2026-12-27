@@ -28,12 +28,6 @@ use Tools;
 class OrderRefundCalculator
 {
     /**
-     * @param Order $order
-     * @param array $orderDetailRefunds
-     * @param DecimalNumber $shippingRefund
-     * @param int $voucherRefundType
-     * @param DecimalNumber|null $chosenVoucherAmount
-     *
      * @throws InvalidCancelProductException
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -111,8 +105,6 @@ class OrderRefundCalculator
     }
 
     /**
-     * @param array $orderDetailRefunds
-     *
      * @return OrderDetail[]
      *
      * @throws PrestaShopDatabaseException
@@ -130,11 +122,6 @@ class OrderRefundCalculator
     }
 
     /**
-     * @param array $orderDetailRefunds
-     * @param bool $isTaxIncluded
-     * @param array $orderDetails
-     * @param int $precision
-     *
      * @return array
      *
      * @throws InvalidCancelProductException
@@ -206,9 +193,6 @@ class OrderRefundCalculator
         return $productRefunds;
     }
 
-    /**
-     * @param Order $order
-     */
     private function isTaxIncludedInOrder(Order $order): bool
     {
         $customer = new Customer($order->id_customer);
@@ -218,9 +202,6 @@ class OrderRefundCalculator
         return $taxCalculationMethod === PS_TAX_INC;
     }
 
-    /**
-     * @param Order $order
-     */
     private function getPrecision(Order $order): int
     {
         $currency = new Currency($order->id_currency);

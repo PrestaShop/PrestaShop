@@ -27,10 +27,6 @@ class ManufacturerType extends AbstractType
      */
     private $manufacturerChoiceProvider;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param FormChoiceProviderInterface $manufacturerChoiceProvider
-     */
     public function __construct(
         TranslatorInterface $translator,
         FormChoiceProviderInterface $manufacturerChoiceProvider
@@ -65,11 +61,6 @@ class ManufacturerType extends AbstractType
         ]);
     }
 
-    /**
-     * @param string $key
-     * @param string $domain
-     * @param array $parameters
-     */
     protected function trans(string $key, string $domain, array $parameters = []): string
     {
         return $this->translator->trans($key, $parameters, $domain);

@@ -197,8 +197,6 @@ class Context implements MultistoreContextCheckerInterface, ShopContextInterface
     }
 
     /**
-     * @param bool $strict
-     *
      * @return ShopConstraint
      */
     public function getShopConstraint(bool $strict = false): ShopConstraint

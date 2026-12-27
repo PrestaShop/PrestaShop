@@ -35,9 +35,6 @@ class ProductListingLazyArray extends ProductLazyArray
     }
 
     /**
-     * @param array $product
-     * @param ProductPresentationSettings $settings
-     *
      * @return bool
      */
     protected function shouldEnableAddToCartButton(array $product, ProductPresentationSettings $settings)

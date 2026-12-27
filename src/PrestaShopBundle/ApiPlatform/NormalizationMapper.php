@@ -36,7 +36,6 @@ class NormalizationMapper
      * path is not modified.
      *
      * @param mixed|null $normalizedData
-     * @param array $context
      */
     public function mapNormalizedData(mixed &$normalizedData, array &$context): void
     {

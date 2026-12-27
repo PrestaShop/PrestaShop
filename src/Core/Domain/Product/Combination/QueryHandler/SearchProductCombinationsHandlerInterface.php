@@ -11,8 +11,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\QueryResult\ProductCom
 
 interface SearchProductCombinationsHandlerInterface
 {
-    /**
-     * @param SearchProductCombinations $query
-     */
     public function handle(SearchProductCombinations $query): ProductCombinationsCollection;
 }

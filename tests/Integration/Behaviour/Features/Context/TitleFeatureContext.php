@@ -12,8 +12,6 @@ class TitleFeatureContext extends AbstractPrestaShopFeatureContext
 {
     /**
      * @When I define an uncreated title :titleReference
-     *
-     * @param string $titleReference
      */
     public function defineUnCreatedTitle(string $titleReference): void
     {

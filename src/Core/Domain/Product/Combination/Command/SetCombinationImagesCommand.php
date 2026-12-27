@@ -23,10 +23,6 @@ class SetCombinationImagesCommand
      */
     private $imageIds;
 
-    /**
-     * @param int $combinationId
-     * @param array $imageIds
-     */
     public function __construct(int $combinationId, array $imageIds)
     {
         $this->combinationId = new CombinationId($combinationId);

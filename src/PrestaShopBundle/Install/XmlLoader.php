@@ -456,7 +456,6 @@ class XmlLoader
      * Check fields related to an other entity, and replace their values by the ID created by the other entity.
      *
      * @param string $entity
-     * @param array $data
      */
     protected function rewriteRelationedData($entity, array $data)
     {
@@ -496,8 +495,6 @@ class XmlLoader
      * @param string $entity
      * @param string $identifier
      * @param string $classname
-     * @param array $data
-     * @param array $data_lang
      */
     public function createEntity($entity, $identifier, $classname, array $data, array $data_lang = [])
     {
@@ -602,8 +599,6 @@ class XmlLoader
 
     /**
      * @param string $identifier
-     * @param array $data
-     * @param array $data_lang
      *
      * @return $this
      *
@@ -626,8 +621,6 @@ class XmlLoader
 
     /**
      * @param string $identifier
-     * @param array $data
-     * @param array $data_lang
      *
      * @return $this
      *

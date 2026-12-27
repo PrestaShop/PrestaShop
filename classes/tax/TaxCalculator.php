@@ -37,7 +37,6 @@ class TaxCalculatorCore
     public $computation_method;
 
     /**
-     * @param array $taxes
      * @param int $computation_method (COMBINE_METHOD | ONE_AFTER_ANOTHER_METHOD)
      */
     public function __construct(array $taxes = [], $computation_method = TaxCalculator::COMBINE_METHOD)

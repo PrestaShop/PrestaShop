@@ -52,14 +52,6 @@ class CombinationStock
      */
     private $localizedAvailableLaterLabels;
 
-    /**
-     * @param int $quantity
-     * @param int $minimalQuantity
-     * @param int $lowStockThreshold
-     * @param bool $lowStockAlertEnabled
-     * @param string $location
-     * @param DateTimeInterface|null $availableDate
-     */
     public function __construct(
         int $quantity,
         int $minimalQuantity,

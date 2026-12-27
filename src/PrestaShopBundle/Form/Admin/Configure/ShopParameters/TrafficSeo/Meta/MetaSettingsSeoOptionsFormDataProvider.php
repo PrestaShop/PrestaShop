@@ -23,8 +23,6 @@ final class MetaSettingsSeoOptionsFormDataProvider implements FormDataProviderIn
 
     /**
      * MetaFormDataProvider constructor.
-     *
-     * @param DataConfigurationInterface $seoOptionsDataConfiguration
      */
     public function __construct(
         DataConfigurationInterface $seoOptionsDataConfiguration

@@ -40,8 +40,6 @@ interface ExtraPropertyDefinitionWriterInterface
 
     /**
      * Deletes one definition row by primary key.
-     *
-     * @param int $id
      */
     public function delete(int $id): bool;
 
@@ -50,8 +48,6 @@ interface ExtraPropertyDefinitionWriterInterface
      *
      * The repository resolves the primary key internally from the definition's
      * (entity_name, module_name, property_name) combination — unique across scopes.
-     *
-     * @param ExtraPropertyDefinition $definition
      *
      * @return bool True on success — including when no matching row exists (already deleted);
      *              false only when the delete statement itself fails

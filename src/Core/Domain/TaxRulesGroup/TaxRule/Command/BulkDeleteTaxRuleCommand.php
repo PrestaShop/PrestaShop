@@ -27,7 +27,6 @@ class BulkDeleteTaxRuleCommand
     private array $taxRuleIds;
 
     /**
-     * @param int $taxRulesGroupId
      * @param int[] $taxRuleIds
      */
     public function __construct(int $taxRulesGroupId, array $taxRuleIds)

@@ -15,8 +15,6 @@ class Combination
 {
     /**
      * Check if a combination exists in database.
-     *
-     * @param int $combinationId
      */
     public function existsInDatabase(int $combinationId): bool
     {

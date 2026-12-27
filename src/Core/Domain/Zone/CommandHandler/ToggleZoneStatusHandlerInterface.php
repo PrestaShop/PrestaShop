@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Zone\Command\ToggleZoneStatusCommand;
  */
 interface ToggleZoneStatusHandlerInterface
 {
-    /**
-     * @param ToggleZoneStatusCommand $command
-     */
     public function handle(ToggleZoneStatusCommand $command): void;
 }

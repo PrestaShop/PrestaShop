@@ -40,11 +40,6 @@ class SpecificPriceFormatterCore
 
     /**
      * SpecificPriceFormatter constructor.
-     *
-     * @param array $specificPrice
-     * @param bool $isTaxIncluded
-     * @param Currency $currency
-     * @param bool $displayDiscountPrice
      */
     public function __construct(array $specificPrice, bool $isTaxIncluded, Currency $currency, bool $displayDiscountPrice)
     {

@@ -23,9 +23,6 @@ class CountryFormDataHandler implements FormDataHandlerInterface
      */
     protected $commandBus;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     */
     public function __construct(CommandBusInterface $commandBus)
     {
         $this->commandBus = $commandBus;
@@ -33,8 +30,6 @@ class CountryFormDataHandler implements FormDataHandlerInterface
 
     /**
      * Create object from form data.
-     *
-     * @param array $data
      */
     public function create(array $data): int
     {

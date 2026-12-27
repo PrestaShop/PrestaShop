@@ -16,9 +16,6 @@ class SearchCartRules
      */
     private $searchPhrase;
 
-    /**
-     * @param string $searchPhrase
-     */
     public function __construct(string $searchPhrase)
     {
         $this->searchPhrase = $searchPhrase;

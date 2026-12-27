@@ -59,8 +59,6 @@ class LegacyController extends PrestaShopAdminController
     /**
      * This mimics/adapts the Dispatcher::dispatch method, detect the controller, initialize it and display it
      *
-     * @param Request $request
-     *
      * @throws CoreException
      */
     public function legacyPageAction(Request $request): Response
@@ -126,8 +124,6 @@ class LegacyController extends PrestaShopAdminController
      * This mimics/adapts the AdminController:display method, stripped from the part that are already handled by the
      * symfony layout and without direct echoes from smarty
      *
-     * @param AdminController $adminController
-     *
      * @throws SmartyException
      */
     protected function renderPageContent(AdminController $adminController): Response
@@ -175,9 +171,6 @@ class LegacyController extends PrestaShopAdminController
      *
      * Many ajax controllers directly echo their content so in this case we prefer catching the output of the legacy controller,
      * it is then returned as a proper Symfony response.
-     *
-     * @param AdminController $adminController
-     * @param string $action
      */
     protected function renderAjaxController(AdminController $adminController, string $action): Response
     {
@@ -198,9 +191,6 @@ class LegacyController extends PrestaShopAdminController
      * it was stripped from the part already handled by the Symfony layout
      *
      * Note: some legacy controllers may already use die at this point (to echo content and finish the process) when postProcess is called.
-     *
-     * @param Request $request
-     * @param array $dispatcherHookParameters
      */
     protected function initController(Request $request, array $dispatcherHookParameters): AdminController
     {

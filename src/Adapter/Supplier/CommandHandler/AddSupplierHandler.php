@@ -59,9 +59,6 @@ final class AddSupplierHandler extends AbstractSupplierHandler implements AddSup
     /**
      * Add supplier and shop association
      *
-     * @param Supplier $supplier
-     * @param AddSupplierCommand $command
-     *
      * @throws PrestaShopDatabaseException
      */
     private function addShopAssociation(Supplier $supplier, AddSupplierCommand $command)
@@ -72,10 +69,6 @@ final class AddSupplierHandler extends AbstractSupplierHandler implements AddSup
         );
     }
 
-    /**
-     * @param Supplier $supplier
-     * @param AddSupplierCommand $command
-     */
     private function fillSupplierWithData(Supplier $supplier, AddSupplierCommand $command)
     {
         $currentDateTime = date('Y-m-d H:i:s');
@@ -91,8 +84,6 @@ final class AddSupplierHandler extends AbstractSupplierHandler implements AddSup
 
     /**
      * Creates legacy address from given command data
-     *
-     * @param AddSupplierCommand $command
      *
      * @return Address
      */

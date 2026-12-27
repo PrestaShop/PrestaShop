@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\Command\DeleteEmployeeCommand;
  */
 interface DeleteEmployeeHandlerInterface
 {
-    /**
-     * @param DeleteEmployeeCommand $command
-     */
     public function handle(DeleteEmployeeCommand $command);
 }

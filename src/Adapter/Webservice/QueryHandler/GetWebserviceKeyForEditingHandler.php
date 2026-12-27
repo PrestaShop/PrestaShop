@@ -40,8 +40,6 @@ final class GetWebserviceKeyForEditingHandler implements GetWebserviceKeyForEdit
     }
 
     /**
-     * @param WebserviceKeyId $webserviceKeyId
-     *
      * @return WebserviceKey
      */
     private function getLegacyWebserviceKeyObject(WebserviceKeyId $webserviceKeyId)

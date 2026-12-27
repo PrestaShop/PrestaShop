@@ -16,8 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\QueryResult\ProductForAssociation;
 interface SearchProductsForAssociationHandlerInterface
 {
     /**
-     * @param SearchProductsForAssociation $query
-     *
      * @return ProductForAssociation[]
      */
     public function handle(SearchProductsForAssociation $query): array;

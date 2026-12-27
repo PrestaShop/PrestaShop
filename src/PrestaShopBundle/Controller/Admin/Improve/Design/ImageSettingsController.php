@@ -39,9 +39,6 @@ class ImageSettingsController extends PrestaShopAdminController
 {
     /**
      * Displays image settings listing page.
-     *
-     * @param Request $request
-     * @param ImageTypeFilters $filters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -109,8 +106,6 @@ class ImageSettingsController extends PrestaShopAdminController
 
     /**
      * Show "Add new" image type form and handles its submit.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_image_settings_index')]
     public function createAction(
@@ -145,9 +140,6 @@ class ImageSettingsController extends PrestaShopAdminController
 
     /**
      * Displays image type for edit and handles its submit.
-     *
-     * @param int $imageTypeId
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_image_settings_index')]
     public function editAction(
@@ -196,8 +188,6 @@ class ImageSettingsController extends PrestaShopAdminController
 
     /**
      * Delete image type.
-     *
-     * @param int $imageTypeId
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_image_settings_index')]
     public function deleteAction(Request $request, int $imageTypeId): RedirectResponse
@@ -223,8 +213,6 @@ class ImageSettingsController extends PrestaShopAdminController
 
     /**
      * Deletes image type in bulk action
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_image_settings_index')]
     public function bulkDeleteAction(Request $request): RedirectResponse
@@ -247,8 +235,6 @@ class ImageSettingsController extends PrestaShopAdminController
 
     /**
      * Collects IDs from request.
-     *
-     * @param Request $request
      */
     private function getBulkIdsFromRequest(Request $request): array
     {
@@ -259,8 +245,6 @@ class ImageSettingsController extends PrestaShopAdminController
 
     /**
      * Regenerate thumbnails.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_image_settings_index')]
     public function regenerateThumbnailsAction(Request $request): RedirectResponse

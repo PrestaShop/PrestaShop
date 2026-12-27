@@ -20,8 +20,6 @@ class DeleteTaxRulesGroupCommand
     private $taxRulesGroupId;
 
     /**
-     * @param int $taxRulesGroupId
-     *
      * @throws TaxRulesGroupConstraintException
      */
     public function __construct(int $taxRulesGroupId)

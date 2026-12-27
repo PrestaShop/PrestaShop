@@ -112,15 +112,6 @@ class AddSpecificPriceCommand
     private $dateTimeTo;
 
     /**
-     * @param int $productId
-     * @param string $reductionType
-     * @param string $reductionValue
-     * @param bool $includeTax
-     * @param string $fixedPrice
-     * @param int $fromQuantity
-     * @param DateTimeInterface $dateTimeFrom
-     * @param DateTimeInterface $dateTimeTo
-     *
      * @throws DomainConstraintException
      * @throws ProductConstraintException
      */
@@ -179,8 +170,6 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param DateTimeInterface $dateTimeFrom
-     *
      * @see DateTime
      * @see NullDateTime
      */
@@ -200,8 +189,6 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param DateTimeInterface $dateTimeTo
-     *
      * @see DateTime
      * @see NullDateTime
      */
@@ -218,8 +205,6 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $shopId
-     *
      * @return $this
      */
     public function setShopId(int $shopId): self
@@ -239,8 +224,6 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $combinationId
-     *
      * @return $this
      */
     public function setCombinationId(int $combinationId): self
@@ -260,8 +243,6 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $currencyId
-     *
      * @return $this
      */
     public function setCurrencyId(int $currencyId): self
@@ -281,8 +262,6 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $countryId
-     *
      * @return $this
      *
      * @throws CountryConstraintException
@@ -304,8 +283,6 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $groupId
-     *
      * @return $this
      */
     public function setGroupId(int $groupId): self
@@ -325,8 +302,6 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param int $customerId
-     *
      * @return $this
      */
     public function setCustomerId(int $customerId): self
@@ -336,9 +311,6 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @param string $value
-     */
     private function setFixedPrice(string $value): void
     {
         if (InitialPrice::isInitialPriceValue($value)) {

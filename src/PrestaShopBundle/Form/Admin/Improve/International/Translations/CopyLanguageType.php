@@ -23,11 +23,6 @@ class CopyLanguageType extends TranslatorAwareType
      */
     private $themeChoices;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param array $themeChoices
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

@@ -29,8 +29,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 {
     /**
      * @Then combination(s) :combinationReferences should not exist anymore
-     *
-     * @param string $combinationReferences
      */
     public function checkCombinationsNotFound(string $combinationReferences): void
     {
@@ -48,9 +46,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 
     /**
      * @Then combination :combinationReference should have following details:
-     *
-     * @param string $combinationReference
-     * @param CombinationDetails $expectedDetails
      */
     public function assertDetailsForDefaultShop(string $combinationReference, CombinationDetails $expectedDetails): void
     {
@@ -59,9 +54,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 
     /**
      * @Then combination ":combinationReference" should have following details for shops ":shopReferences":
-     *
-     * @param string $combinationReference
-     * @param CombinationDetails $expectedDetails
      */
     public function assertDetailsForShops(string $combinationReference, CombinationDetails $expectedDetails, string $shopReferences): void
     {
@@ -70,8 +62,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 
     /**
      * @Transform table:combination detail,value
-     *
-     * @param TableNode $tableNode
      */
     public function transformDetails(TableNode $tableNode): CombinationDetails
     {
@@ -89,9 +79,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 
     /**
      * @Then combination :combinationReference should have following prices:
-     *
-     * @param string $combinationReference
-     * @param CombinationPrices $expectedPrices
      */
     public function assertPricesForDefaultShop(string $combinationReference, CombinationPrices $expectedPrices): void
     {
@@ -100,9 +87,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 
     /**
      * @Then combination ":combinationReference" should have following prices for shops ":shopReferences":
-     *
-     * @param string $combinationReference
-     * @param CombinationPrices $expectedPrices
      */
     public function assertPricesForShops(string $combinationReference, CombinationPrices $expectedPrices, string $shopReferences): void
     {
@@ -111,8 +95,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 
     /**
      * @Transform table:combination price detail,value
-     *
-     * @param TableNode $tableNode
      */
     public function transformCombinationPrices(TableNode $tableNode): CombinationPrices
     {
@@ -134,9 +116,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 
     /**
      * @Then combination :combinationReference should have :availableQuantity available items
-     *
-     * @param string $combinationReference
-     * @param int $availableQuantity
      */
     public function assertCombinationAvailableQuantity(string $combinationReference, int $availableQuantity): void
     {
@@ -172,9 +151,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 
     /**
      * @Then combination ":combinationReference" should have following stock details:
-     *
-     * @param string $combinationReference
-     * @param CombinationStock $expectedStock
      */
     public function assertStockForDefaultShop(string $combinationReference, CombinationStock $expectedStock): void
     {
@@ -183,9 +159,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 
     /**
      * @Then combination :combinationReference should have following stock details for shop(s) :shopReferences:
-     *
-     * @param string $combinationReference
-     * @param CombinationStock $expectedStock
      */
     public function assertStockForShops(string $combinationReference, CombinationStock $expectedStock, string $shopReferences): void
     {
@@ -194,8 +167,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 
     /**
      * @Transform table:combination stock detail,value
-     *
-     * @param TableNode $tableNode
      */
     public function transformCombinationStock(TableNode $tableNode): CombinationStock
     {
@@ -416,8 +387,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
     }
 
     /**
-     * @param string $combinationReference
-     * @param CombinationStock $expectedStock
      * @param int[] $shopIds
      */
     private function assertStockDetails(string $combinationReference, CombinationStock $expectedStock, array $shopIds): void

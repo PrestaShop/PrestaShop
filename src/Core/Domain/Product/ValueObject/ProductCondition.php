@@ -39,9 +39,6 @@ class ProductCondition
      */
     private $value;
 
-    /**
-     * @param string $value
-     */
     public function __construct(string $value)
     {
         $this->assertValueIsAllowed($value);
@@ -54,8 +51,6 @@ class ProductCondition
     }
 
     /**
-     * @param string $value
-     *
      * @throws ProductConstraintException
      */
     private function assertValueIsAllowed(string $value): void

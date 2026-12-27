@@ -39,12 +39,6 @@ class SearchProductsForAssociation
      */
     private $limit;
 
-    /**
-     * @param string $phrase
-     * @param int $languageId
-     * @param int $shopId
-     * @param int|null $limit
-     */
     public function __construct(string $phrase, int $languageId, int $shopId, ?int $limit = null)
     {
         if (null !== $limit && $limit <= 0) {

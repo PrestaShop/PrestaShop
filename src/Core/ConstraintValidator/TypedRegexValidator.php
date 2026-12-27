@@ -39,9 +39,6 @@ class TypedRegexValidator extends ConstraintValidator
      */
     private $configuration;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(
         ConfigurationInterface $configuration
     ) {
@@ -208,9 +205,6 @@ class TypedRegexValidator extends ConstraintValidator
 
     /**
      * Custom method for HTML validation as it is a bit more complicated
-     *
-     * @param string $value
-     * @param bool $allowIframe
      */
     private function validateCleanHTML(string $value, bool $allowIframe): bool
     {

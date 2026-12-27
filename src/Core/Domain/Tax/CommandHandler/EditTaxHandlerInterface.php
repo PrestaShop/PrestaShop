@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Tax\Command\EditTaxCommand;
  */
 interface EditTaxHandlerInterface
 {
-    /**
-     * @param EditTaxCommand $command
-     */
     public function handle(EditTaxCommand $command);
 }

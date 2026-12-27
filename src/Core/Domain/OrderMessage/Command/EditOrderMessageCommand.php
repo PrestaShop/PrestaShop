@@ -29,7 +29,6 @@ class EditOrderMessageCommand
     private $localizedMessage;
 
     /**
-     * @param int $orderMessageId
      * @param string[]|null $localizedName Array of localized name or null if name should not be edited
      * @param string[]|null $localizedMessage Array of localized message or null if message should not be edited
      */

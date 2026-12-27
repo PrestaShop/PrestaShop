@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\QueryResult\ReferenceCurrency;
  */
 interface GetReferenceCurrencyHandlerInterface
 {
-    /**
-     * @param GetReferenceCurrency $query
-     */
     public function handle(GetReferenceCurrency $query): ReferenceCurrency;
 }

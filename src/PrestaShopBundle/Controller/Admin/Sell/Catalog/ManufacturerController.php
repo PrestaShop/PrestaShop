@@ -151,8 +151,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * View single manufacturer details
-     *
-     * @param int $manufacturerId
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function viewAction(
@@ -190,8 +188,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Show & process manufacturer editing.
-     *
-     * @param int $manufacturerId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_manufacturers_index')]
     public function editAction(
@@ -414,9 +410,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Deletes manufacturer logo image.
-     *
-     * @param Request $request
-     * @param int $manufacturerId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectQueryParamsToKeep: ['manufacturerId'], redirectRoute: 'admin_manufacturers_edit')]
     public function deleteLogoImageAction(Request $request, int $manufacturerId): RedirectResponse
@@ -438,8 +431,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Deletes address
-     *
-     * @param int $addressId
      *
      * @return RedirectResponse
      */
@@ -574,8 +565,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Show & process address editing.
-     *
-     * @param int $addressId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_manufacturers_index')]
     public function editAddressAction(
@@ -784,9 +773,6 @@ class ManufacturerController extends PrestaShopAdminController
         return $toolbarButtons;
     }
 
-    /**
-     * @param int $manufacturerId
-     */
     private function getManufacturerViewToolbarButtons(int $manufacturerId): array
     {
         $toolbarButtons = [];

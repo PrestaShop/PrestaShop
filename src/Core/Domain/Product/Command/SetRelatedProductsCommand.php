@@ -27,7 +27,6 @@ class SetRelatedProductsCommand
     private $relatedProductIds;
 
     /**
-     * @param int $productId
      * @param int[] $relatedProductIds
      */
     public function __construct(

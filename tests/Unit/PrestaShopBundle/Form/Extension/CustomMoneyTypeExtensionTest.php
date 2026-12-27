@@ -21,12 +21,6 @@ class CustomMoneyTypeExtensionTest extends TestCase
 {
     private const DEFAULT_CURRENCY_ID = 1;
 
-    /**
-     * @param string $currencyIso
-     * @param string $symbol
-     * @param string $cldrPattern
-     * @param string $expectedPattern
-     */
     #[DataProvider('getDataForTestBuildViewAssignsCorrectMoneyPatternVariable')]
     public function testBuildViewAssignsCorrectMoneyPatternVariable(
         string $currencyIso,
@@ -64,10 +58,6 @@ class CustomMoneyTypeExtensionTest extends TestCase
         return $this->getMockBuilder(FormInterface::class)->getMock();
     }
 
-    /**
-     * @param string $pattern
-     * @param string $symbol
-     */
     private function mockLocale(string $pattern, string $symbol): Locale
     {
         $locale = $this->getMockBuilder(Locale::class)
@@ -81,10 +71,6 @@ class CustomMoneyTypeExtensionTest extends TestCase
         return $locale;
     }
 
-    /**
-     * @param string $pattern
-     * @param string $symbol
-     */
     private function mockPriceSpecification(string $pattern, string $symbol): Price
     {
         $price = $this->getMockBuilder(Price::class)

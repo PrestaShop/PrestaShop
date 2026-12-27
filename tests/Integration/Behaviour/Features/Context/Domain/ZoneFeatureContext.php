@@ -26,9 +26,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @When I add new zone :zoneReference with following properties:
-     *
-     * @param string $zoneReference
-     * @param TableNode $table
      */
     public function createZone(string $zoneReference, TableNode $table): void
     {
@@ -48,9 +45,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit zone :zoneReference with following properties:
-     *
-     * @param string $zoneReference
-     * @param TableNode $table
      */
     public function editZone(string $zoneReference, TableNode $table): void
     {
@@ -77,8 +71,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete zone :zoneReference
-     *
-     * @param string $zoneReference
      */
     public function deleteZone(string $zoneReference): void
     {
@@ -90,8 +82,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete zones: :zoneReferences using bulk action
-     *
-     * @param string $zoneReferences
      */
     public function bulkDeleteZones(string $zoneReferences): void
     {
@@ -105,8 +95,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I toggle status of zone :zoneReference
-     *
-     * @param string $zoneReference
      */
     public function toggleStatus(string $zoneReference): void
     {
@@ -120,9 +108,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I (enable|disable) multiple zones: "(.+)" using bulk action$/
-     *
-     * @param string $action
-     * @param string $zoneReferences
      */
     public function bulkToggleStatus(string $action, string $zoneReferences): void
     {
@@ -143,9 +128,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then zone :reference name should be :name
-     *
-     * @param string $zoneReference
-     * @param string $name
      */
     public function assertZoneName(string $zoneReference, string $name): void
     {
@@ -158,9 +140,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given there is a zone :reference named :name
-     *
-     * @param string $zoneReference
-     * @param string $name
      */
     public function assignZoneReference(string $zoneReference, string $name): void
     {
@@ -176,9 +155,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
      * @Given /^zone "(.*)" is (enabled|disabled)?$/
      *
      * @Then /^zone "(.*)" should be (enabled|disabled)?$/
-     *
-     * @param string $zoneReference
-     * @param string $expectedStatus
      */
     public function assertStatus(string $zoneReference, string $expectedStatus): void
     {
@@ -195,9 +171,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^zones: "(.+)" should be (enabled|disabled)$/
-     *
-     * @param string $zoneReferences
-     * @param string $expectedStatus
      */
     public function assertMultipleZonesStatus(string $zoneReferences, string $expectedStatus): void
     {
@@ -208,8 +181,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then zone :zoneReference should be deleted
-     *
-     * @param string $zoneReference
      */
     public function assertZoneIsDeleted(string $zoneReference): void
     {
@@ -228,8 +199,6 @@ class ZoneFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then zones: :zoneReferences should be deleted
-     *
-     * @param string $zoneReferences
      */
     public function assertZonesAreDeleted(string $zoneReferences): void
     {

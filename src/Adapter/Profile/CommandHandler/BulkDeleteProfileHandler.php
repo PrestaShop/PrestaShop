@@ -37,7 +37,6 @@ final class BulkDeleteProfileHandler extends AbstractProfileHandler implements B
 
     /**
      * @param int $superAdminProfileId
-     * @param ContextEmployeeProviderInterface $contextEmployeeProvider
      */
     public function __construct($superAdminProfileId, ContextEmployeeProviderInterface $contextEmployeeProvider)
     {

@@ -20,9 +20,6 @@ class GetCountryForEditing
      */
     private $countryId;
 
-    /**
-     * @param int $countryId
-     */
     public function __construct(int $countryId)
     {
         $this->countryId = new CountryId($countryId);

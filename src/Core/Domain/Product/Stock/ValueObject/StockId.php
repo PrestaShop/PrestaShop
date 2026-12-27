@@ -21,8 +21,6 @@ class StockId
     private $stockId;
 
     /**
-     * @param int $stockId
-     *
      * @throws ProductStockConstraintException
      */
     public function __construct(int $stockId)
@@ -37,9 +35,6 @@ class StockId
         return $this->stockId;
     }
 
-    /**
-     * @param int $stockId
-     */
     private function assertIsGreaterThanZero(int $stockId): void
     {
         if (0 > $stockId) {

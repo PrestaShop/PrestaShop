@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\State\Command\BulkToggleStateStatusCommand
  */
 interface BulkToggleStateStatusHandlerInterface
 {
-    /**
-     * @param BulkToggleStateStatusCommand $command
-     */
     public function handle(BulkToggleStateStatusCommand $command): void;
 }

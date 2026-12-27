@@ -23,9 +23,6 @@ final class FormLanguageChanger implements FormLanguageChangerInterface
      */
     private $legacyContext;
 
-    /**
-     * @param LegacyContext $legacyContext
-     */
     public function __construct(LegacyContext $legacyContext)
     {
         $this->legacyContext = $legacyContext;

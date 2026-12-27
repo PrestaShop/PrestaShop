@@ -21,7 +21,6 @@ class EditHookedModuleCommand
     private array $exceptions;
 
     /**
-     * @param int $moduleId
      * @param int $hookId Current hook the module is registered on
      * @param int $newHookId Target hook (may be the same as $hookId to update exceptions only)
      * @param array $exceptions Filenames of pages where the module must NOT be displayed

@@ -42,9 +42,6 @@ class AddTagHandler implements AddTagCommandHandlerInterface
         }
     }
 
-    /**
-     * @param AddTagCommand $command
-     */
     protected function createLegacyTagFromCommand(AddTagCommand $command): Tag
     {
         $tag = new Tag();

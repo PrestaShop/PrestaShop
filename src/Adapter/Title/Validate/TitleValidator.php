@@ -19,8 +19,6 @@ use PrestaShop\PrestaShop\Core\Exception\CoreException;
 class TitleValidator extends AbstractObjectModelValidator
 {
     /**
-     * @param Gender $title
-     *
      * @throws TitleConstraintException
      * @throws CoreException
      */
@@ -40,10 +38,6 @@ class TitleValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param Gender $title
-     * @param string $propertyName
-     * @param int $errorCode
-     *
      * @throws TitleConstraintException
      * @throws CoreException
      */

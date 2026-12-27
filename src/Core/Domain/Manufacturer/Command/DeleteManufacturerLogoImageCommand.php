@@ -22,8 +22,6 @@ class DeleteManufacturerLogoImageCommand
     private $manufacturerId;
 
     /**
-     * @param int $manufacturerId
-     *
      * @throws ManufacturerConstraintException
      */
     public function __construct(int $manufacturerId)

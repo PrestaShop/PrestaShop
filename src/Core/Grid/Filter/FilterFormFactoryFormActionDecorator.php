@@ -32,8 +32,6 @@ final class FilterFormFactoryFormActionDecorator implements GridFilterFormFactor
     private $formActionRoute;
 
     /**
-     * @param GridFilterFormFactoryInterface $delegate
-     * @param UrlGeneratorInterface $urlGenerator
      * @param string $formActionRoute will change the form action of filters form to this
      */
     public function __construct(

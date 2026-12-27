@@ -29,7 +29,6 @@ interface PositionUpdateHandlerInterface
      *      3 => 3
      * ];
      *
-     * @param PositionDefinitionInterface $positionDefinition
      * @param string|int $parentId
      *
      * @return array
@@ -50,8 +49,6 @@ interface PositionUpdateHandlerInterface
      *
      * Throws a PositionUpdateException if something went wrong.
      *
-     * @param PositionDefinitionInterface $positionDefinition
-     * @param array $newPositions
      * @param string|int $parentId
      *
      * @throws PositionUpdateException

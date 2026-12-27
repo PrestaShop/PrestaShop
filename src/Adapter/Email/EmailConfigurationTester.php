@@ -30,10 +30,6 @@ final class EmailConfigurationTester implements EmailConfigurationTesterInterfac
      */
     private $translator;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         ConfigurationInterface $configuration,
         TranslatorInterface $translator
@@ -43,8 +39,6 @@ final class EmailConfigurationTester implements EmailConfigurationTesterInterfac
     }
 
     /**
-     * @param array $config
-     *
      * @return array<int, string>
      */
     public function testConfiguration(array $config)

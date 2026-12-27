@@ -24,7 +24,6 @@ abstract class ShopFilters extends Filters implements ShopSearchCriteriaInterfac
     private $shopConstraint;
 
     /**
-     * @param ShopConstraint $shopConstraint
      * @param array<string, mixed> $filters
      * @param string $filterId
      */

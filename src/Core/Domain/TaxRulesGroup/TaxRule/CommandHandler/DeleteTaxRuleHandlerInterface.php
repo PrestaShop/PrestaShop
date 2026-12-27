@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\TaxRule\Command\DeleteTaxRul
  */
 interface DeleteTaxRuleHandlerInterface
 {
-    /**
-     * @param DeleteTaxRuleCommand $command
-     */
     public function handle(DeleteTaxRuleCommand $command): void;
 }

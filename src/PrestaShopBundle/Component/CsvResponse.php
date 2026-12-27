@@ -94,8 +94,6 @@ class CsvResponse extends StreamedResponse
     }
 
     /**
-     * @param array $headersData
-     *
      * @return $this
      */
     public function setHeadersData(array $headersData)
@@ -162,8 +160,6 @@ class CsvResponse extends StreamedResponse
     }
 
     /**
-     * @param bool $includeHeaderRow
-     *
      * @return $this
      */
     public function setIncludeHeaderRow(bool $includeHeaderRow): self
@@ -200,8 +196,6 @@ class CsvResponse extends StreamedResponse
     /**
      * Sanitizes a row of data to prevent CSV formula injection (OWASP).
      * Values starting with =, +, -, @, tab or carriage return are prefixed with a single quote.
-     *
-     * @param array $row
      */
     private function sanitizeRow(array $row): array
     {

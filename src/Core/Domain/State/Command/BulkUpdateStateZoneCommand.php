@@ -25,7 +25,6 @@ class BulkUpdateStateZoneCommand
 
     /**
      * @param int[] $stateIds
-     * @param int $newZoneId
      */
     public function __construct(array $stateIds, int $newZoneId)
     {

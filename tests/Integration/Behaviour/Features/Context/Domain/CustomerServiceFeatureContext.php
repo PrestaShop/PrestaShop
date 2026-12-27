@@ -33,9 +33,6 @@ class CustomerServiceFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I add new customer thread :threadReference with following properties:
-     *
-     * @param string $threadReference
-     * @param TableNode $table
      */
     public function createCustomerThread(string $threadReference, TableNode $table): void
     {
@@ -68,9 +65,6 @@ class CustomerServiceFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I respond to customer thread :threadReference with following properties:
-     *
-     * @param string $threadReference
-     * @param TableNode $table
      */
     public function respondToCustomerThread(string $threadReference, TableNode $table): void
     {
@@ -184,9 +178,6 @@ class CustomerServiceFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then customer thread :threadReference should have the latest message :message
-     *
-     * @param string $threadReference
-     * @param string $message
      */
     public function assertThreadLatestMessage(string $threadReference, string $message): void
     {
@@ -213,8 +204,6 @@ class CustomerServiceFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I update thread :threadReference status to open
-     *
-     * @param string $threadReference
      */
     public function updateThreadStatus(string $threadReference): void
     {
@@ -231,8 +220,6 @@ class CustomerServiceFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^customer thread "(.+)" should be (open|closed|pending1|pending2)$/
-     *
-     * @param string $threadReference
      */
     public function assertThreadStatus(string $threadReference, string $expectedStatus): void
     {
@@ -256,8 +243,6 @@ class CustomerServiceFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete thread :threadReference
-     *
-     * @param string $threadReference
      */
     public function deleteThread(string $threadReference): void
     {
@@ -269,8 +254,6 @@ class CustomerServiceFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then thread :threadReference should be deleted
-     *
-     * @param string $threadReference
      */
     public function assertThreadIsDeleted(string $threadReference): void
     {

@@ -20,9 +20,6 @@ class CarrierId
      */
     private $carrierId;
 
-    /**
-     * @param int $carrierId
-     */
     public function __construct(int $carrierId)
     {
         if (0 >= $carrierId) {

@@ -19,9 +19,6 @@ final class InvoiceModelByNameChoiceProvider implements FormChoiceProviderInterf
      */
     private $invoiceModelFinder;
 
-    /**
-     * @param FileFinderInterface $invoiceModelFinder
-     */
     public function __construct(FileFinderInterface $invoiceModelFinder)
     {
         $this->invoiceModelFinder = $invoiceModelFinder;

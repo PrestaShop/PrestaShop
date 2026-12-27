@@ -40,12 +40,6 @@ class FeatureValueGridFactory extends GridFactory
     use BulkDeleteActionTrait;
 
     /**
-     * @param GridDefinitionFactoryInterface $definitionFactory
-     * @param GridDataFactoryInterface $dataFactory
-     * @param GridFilterFormFactoryInterface $filterFormFactory
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param FeatureRepository $featureRepository
-     *
      * @todo: after following ADR https://github.com/PrestaShop/ADR/pull/33,
      *        the Addapter/FeatureRepository usage should be replaced by interface
      *        and FeatureValueGridFactory should be removed from phpstan-disallowed-calls.neon "allowIn" section
@@ -96,9 +90,6 @@ class FeatureValueGridFactory extends GridFactory
 
     /**
      * Some modifications are needed in order to fill some required dynamic values coming from request (which are in filters like the $featureId)
-     *
-     * @param GridDefinition $definition
-     * @param FeatureValueFilters $featureValueFilters
      */
     protected function modifyDefinition(GridDefinition $definition, FeatureValueFilters $featureValueFilters): void
     {
@@ -114,9 +105,6 @@ class FeatureValueGridFactory extends GridFactory
 
     /**
      * Add filter rows which requires dynamic values from request such as $featureId.
-     *
-     * @param GridDefinition $definition
-     * @param FeatureValueFilters $featureValueFilters
      */
     protected function addFilters(GridDefinition $definition, FeatureValueFilters $featureValueFilters): void
     {
@@ -139,9 +127,6 @@ class FeatureValueGridFactory extends GridFactory
     /**
      * Most of these actions could have been added statically in definition factory, but the export action requires
      * $featureId which comes from filters, therefore to maintain actions order and avoid complication we fill all of those actions here.
-     *
-     * @param GridDefinition $definition
-     * @param FeatureValueFilters $featureValueFilters
      */
     protected function addGridActions(GridDefinition $definition, FeatureValueFilters $featureValueFilters): void
     {
@@ -182,9 +167,6 @@ class FeatureValueGridFactory extends GridFactory
 
     /**
      * Adds bulk actions which requires featureId value from filters
-     *
-     * @param GridDefinition $definition
-     * @param FeatureValueFilters $featureValueFilters
      */
     protected function addBulkActions(GridDefinition $definition, FeatureValueFilters $featureValueFilters): void
     {

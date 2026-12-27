@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Command\BulkToggleManufacture
  */
 interface BulkToggleManufacturerStatusHandlerInterface
 {
-    /**
-     * @param BulkToggleManufacturerStatusCommand $command
-     */
     public function handle(BulkToggleManufacturerStatusCommand $command);
 }

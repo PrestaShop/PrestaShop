@@ -28,10 +28,6 @@ class CategoryDisplayNameBuilder
      */
     private $breadcrumbSeparator;
 
-    /**
-     * @param CategoryRepository $categoryRepository
-     * @param string $breadcrumbSeparator
-     */
     public function __construct(
         CategoryRepository $categoryRepository,
         string $breadcrumbSeparator
@@ -45,12 +41,6 @@ class CategoryDisplayNameBuilder
      * so we build a display name which may include some (or all) parent category names.
      *
      * @see buildBreadcrumb for more details
-     *
-     * @param string $categoryName
-     * @param ShopId $shopId
-     * @param LanguageId $languageId
-     * @param CategoryId $categoryId
-     * @param bool $useCache
      */
     public function build(
         string $categoryName,
@@ -76,10 +66,6 @@ class CategoryDisplayNameBuilder
     }
 
     /**
-     * @param ShopId $shopId
-     * @param LanguageId $languageId
-     * @param bool $useCache
-     *
      * @return CategoryId[]
      */
     private function getDuplicateNameIds(ShopId $shopId, LanguageId $languageId, bool $useCache): array
@@ -103,9 +89,6 @@ class CategoryDisplayNameBuilder
 
     /**
      * @param CategoryId[] $categoryIds
-     * @param ShopId $shopId
-     * @param LanguageId $languageId
-     * @param bool $useCache
      *
      * @return array<int, string[]>
      */
@@ -129,7 +112,6 @@ class CategoryDisplayNameBuilder
 
     /**
      * @param CategoryId[] $categoryIds
-     * @param LanguageId $languageId
      *
      * @return array<int, string[]>
      */
@@ -157,7 +139,6 @@ class CategoryDisplayNameBuilder
      *      For: Home > Clothes, Home > Clothes > Clothes:
      *          breadcrumbs would be: Home > Clothes, Clothes > Clothes
      *
-     * @param CategoryId $categoryId
      * @param array<int, string[]> $duplicateCategoriesBreadcrumbs
      */
     private function buildBreadcrumb(CategoryId $categoryId, array $duplicateCategoriesBreadcrumbs): string
@@ -199,17 +180,12 @@ class CategoryDisplayNameBuilder
 
     /**
      * @param string[] $parts
-     * @param int $step
      */
     private function extractBreadcrumbFromParts(array $parts, int $step): string
     {
         return implode($this->breadcrumbSeparator, array_slice($parts, -$step, $step));
     }
 
-    /**
-     * @param ShopId $shopId
-     * @param LanguageId $langId
-     */
     private function buildCacheKeyForNameIds(ShopId $shopId, LanguageId $langId): string
     {
         return sprintf(
@@ -219,10 +195,6 @@ class CategoryDisplayNameBuilder
         );
     }
 
-    /**
-     * @param ShopId $shopId
-     * @param LanguageId $langId
-     */
     private function buildCacheKeyForBreadcrumbs(ShopId $shopId, LanguageId $langId): string
     {
         return sprintf(

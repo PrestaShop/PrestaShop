@@ -11,8 +11,6 @@ use PrestaShop\PrestaShop\Core\Domain\Address\Query\GetRequiredFieldsForAddress;
 interface GetRequiredFieldsForAddressHandlerInterface
 {
     /**
-     * @param GetRequiredFieldsForAddress $query
-     *
      * @return string[]
      */
     public function handle(GetRequiredFieldsForAddress $query): array;

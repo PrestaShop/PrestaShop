@@ -56,7 +56,6 @@ final class CategoryThumbnailImageUploader extends AbstractImageUploader impleme
 
     /**
      * @param int $id
-     * @param UploadedFile $image
      *
      * @throws ImageOptimizationException
      * @throws ImageUploadException

@@ -69,17 +69,6 @@ class AddProductToOrderCommand
     /**
      * Add product to an order with new invoice. It applies to orders that were already paid and waiting for payment.
      *
-     * @param int $orderId
-     * @param int $productId
-     * @param int $combinationId
-     * @param string $productPriceTaxIncluded
-     * @param string $productPriceTaxExcluded
-     * @param int $productQuantity
-     * @param bool|null $hasFreeShipping
-     * @param int|null $shipmentId
-     * @param int|null $carrierId
-     * @param bool|null $isVirtual
-     *
      * @return self
      *
      * @throws InvalidProductQuantityException
@@ -118,17 +107,6 @@ class AddProductToOrderCommand
     /**
      * Add product to an order using existing invoice. It applies only for orders that were not yet paid.
      *
-     * @param int $orderId
-     * @param int $orderInvoiceId
-     * @param int $productId
-     * @param int $combinationId
-     * @param string $productPriceTaxIncluded
-     * @param string $productPriceTaxExcluded
-     * @param int $productQuantity
-     * @param int|null $shipmentId
-     * @param int|null $carrierId
-     * @param bool|null $isVirtual
-     *
      * @return self
      *
      * @throws InvalidProductQuantityException
@@ -165,13 +143,6 @@ class AddProductToOrderCommand
     }
 
     /**
-     * @param int $orderId
-     * @param int $productId
-     * @param int $combinationId
-     * @param string $productPriceTaxIncluded
-     * @param string $productPriceTaxExcluded
-     * @param int $productQuantity
-     *
      * @throws InvalidProductQuantityException
      * @throws InvalidAmountException
      * @throws OrderException
@@ -252,8 +223,6 @@ class AddProductToOrderCommand
     }
 
     /**
-     * @param int $productQuantity
-     *
      * @throws InvalidProductQuantityException
      */
     private function setProductQuantity(int $productQuantity): void

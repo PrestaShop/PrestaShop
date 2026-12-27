@@ -38,9 +38,6 @@ class TranslationFinder
         return $this->buildCatalogueFromFiles($translationFiles, $locale);
     }
 
-    /**
-     * @param MessageCatalogueInterface $catalogue
-     */
     private function removeTrailingLocaleFromDomains(MessageCatalogueInterface $catalogue): MessageCatalogue
     {
         $messages = $catalogue->all();
@@ -61,7 +58,6 @@ class TranslationFinder
 
     /**
      * @param string[] $paths
-     * @param string|null $pattern
      *
      * @throws FileNotFoundException
      */
@@ -86,10 +82,6 @@ class TranslationFinder
         return $translationFiles;
     }
 
-    /**
-     * @param Finder $translationFiles
-     * @param string $locale
-     */
     private function buildCatalogueFromFiles(Finder $translationFiles, string $locale): MessageCatalogue
     {
         $messageCatalogue = new MessageCatalogue($locale);
@@ -110,10 +102,6 @@ class TranslationFinder
         return $messageCatalogue;
     }
 
-    /**
-     * @param SplFileInfo $file
-     * @param string $locale
-     */
     private function getDomainFromFile(SplFileInfo $file, string $locale): string
     {
         $basename = $file->getBasename('.xlf');

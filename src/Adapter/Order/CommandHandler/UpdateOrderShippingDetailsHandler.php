@@ -39,9 +39,6 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
      */
     private $contextStateManager;
 
-    /**
-     * @param OrderAmountUpdater $orderAmountUpdater
-     */
     public function __construct(
         OrderAmountUpdater $orderAmountUpdater,
         ContextStateManager $contextStateManager,

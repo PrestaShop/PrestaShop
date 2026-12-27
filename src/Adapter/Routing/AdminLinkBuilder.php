@@ -64,7 +64,6 @@ class AdminLinkBuilder implements EntityLinkBuilderInterface
     /**
      * @param string $action
      * @param string $entity
-     * @param array $parameters
      *
      * @return array
      */

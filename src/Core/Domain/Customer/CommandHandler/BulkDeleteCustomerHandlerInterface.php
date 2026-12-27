@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Command\BulkDeleteCustomerCommand
  */
 interface BulkDeleteCustomerHandlerInterface
 {
-    /**
-     * @param BulkDeleteCustomerCommand $command
-     */
     public function handle(BulkDeleteCustomerCommand $command);
 }

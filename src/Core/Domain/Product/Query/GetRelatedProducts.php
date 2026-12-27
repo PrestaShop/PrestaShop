@@ -26,10 +26,6 @@ class GetRelatedProducts
      */
     private $languageId;
 
-    /**
-     * @param int $productId
-     * @param int $languageId
-     */
     public function __construct(
         int $productId,
         int $languageId

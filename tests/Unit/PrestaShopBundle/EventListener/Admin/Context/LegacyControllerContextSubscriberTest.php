@@ -23,10 +23,6 @@ use Twig\Environment;
 
 class LegacyControllerContextSubscriberTest extends ContextEventListenerTestCase
 {
-    /**
-     * @param Request $request
-     * @param string $expectedControllerName
-     */
     #[DataProvider('getControllerNameValues')]
     public function testControllerName(Request $request, string $expectedControllerName): void
     {

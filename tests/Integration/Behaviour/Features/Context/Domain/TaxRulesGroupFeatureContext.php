@@ -27,9 +27,6 @@ use Tests\Integration\Behaviour\Features\Context\Util\PrimitiveUtils;
 
 class TaxRulesGroupFeatureContext extends AbstractDomainFeatureContext
 {
-    /**
-     * @param string $name
-     */
     public static function getTaxRulesGroupByName(string $name): TaxRulesGroup
     {
         $taxRulesGroupId = (int) TaxRulesGroup::getIdByName($name);
@@ -44,8 +41,6 @@ class TaxRulesGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given tax rules group named :name exists
-     *
-     * @param string $name
      */
     public function assertTaxRuleGroupExists(string $name): void
     {
@@ -54,8 +49,6 @@ class TaxRulesGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given I identify tax rules group named :name as :taxRuleGroupReference
-     *
-     * @param string $name
      */
     public function identifyTaxRulesGroup(string $name, string $taxRuleGroupReference): void
     {

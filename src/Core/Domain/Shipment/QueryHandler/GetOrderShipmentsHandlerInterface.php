@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shipment\QueryResult\OrderShipment;
 interface GetOrderShipmentsHandlerInterface
 {
     /**
-     * @param GetOrderShipments $query
-     *
      * @return OrderShipment[]
      */
     public function handle(GetOrderShipments $query);

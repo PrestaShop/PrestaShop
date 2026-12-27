@@ -28,8 +28,6 @@ interface FilterInterface
     /**
      * Set filter type options.
      *
-     * @param array $filterTypeOptions
-     *
      * @return self
      */
     public function setTypeOptions(array $filterTypeOptions);

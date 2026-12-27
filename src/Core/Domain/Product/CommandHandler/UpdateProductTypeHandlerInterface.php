@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Command\UpdateProductTypeCommand;
  */
 interface UpdateProductTypeHandlerInterface
 {
-    /**
-     * @param UpdateProductTypeCommand $command
-     */
     public function handle(UpdateProductTypeCommand $command): void;
 }

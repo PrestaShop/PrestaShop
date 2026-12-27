@@ -21,9 +21,6 @@ final class SqlRequestFormDataHandler implements FormDataHandlerInterface
      */
     private $commandBus;
 
-    /**
-     * @param CommandBusInterface $bus
-     */
     public function __construct(CommandBusInterface $bus)
     {
         $this->commandBus = $bus;

@@ -29,9 +29,6 @@ class Upc
      */
     private $value;
 
-    /**
-     * @param string $value
-     */
     public function __construct(string $value)
     {
         $this->assertUpcIsValid($value);
@@ -44,8 +41,6 @@ class Upc
     }
 
     /**
-     * @param string $value
-     *
      * @throws ProductConstraintException
      */
     private function assertUpcIsValid(string $value): void

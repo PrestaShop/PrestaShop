@@ -20,10 +20,6 @@ use Symfony\Component\Form\FormInterface;
  */
 class FormCloner
 {
-    /**
-     * @param FormInterface $form
-     * @param array $options
-     */
     public function cloneForm(FormInterface $form, array $options = []): FormInterface
     {
         $formBuilder = $this->cloneFormBuilder($form, $options);
@@ -31,10 +27,6 @@ class FormCloner
         return $formBuilder->getForm();
     }
 
-    /**
-     * @param FormInterface $form
-     * @param array $options
-     */
     private function cloneFormBuilder(FormInterface $form, array $options = []): FormBuilderInterface
     {
         $formBuilder = $this->createFormBuilder($form, $options);
@@ -60,9 +52,6 @@ class FormCloner
      * check if they need to be copied.
      *
      * Maybe this test of class is too simple and will have to be improved someday.
-     *
-     * @param DataTransformerInterface $initialTransformer
-     * @param array $clonedTransformers
      */
     private function hasSimilarTransformer(DataTransformerInterface $initialTransformer, array $clonedTransformers): bool
     {
@@ -75,10 +64,6 @@ class FormCloner
         return false;
     }
 
-    /**
-     * @param FormInterface $form
-     * @param array $options
-     */
     private function createFormBuilder(FormInterface $form, array $options = []): FormBuilderInterface
     {
         $factory = $form->getConfig()->getFormFactory();

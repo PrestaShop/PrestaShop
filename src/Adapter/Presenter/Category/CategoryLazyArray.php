@@ -122,8 +122,6 @@ class CategoryLazyArray extends AbstractLazyArray
 
     /**
      * Checks if an image exists for our category.
-     *
-     * @param int|string $idImage
      */
     private function doesCategoryImageExist(int|string $idImage): bool
     {

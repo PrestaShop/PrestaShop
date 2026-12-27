@@ -20,9 +20,6 @@ class DeleteWebserviceKeyCommand
      */
     private $webserviceKeyId;
 
-    /**
-     * @param int $webserviceKeyId
-     */
     public function __construct(int $webserviceKeyId)
     {
         $this->webserviceKeyId = new WebserviceKeyId($webserviceKeyId);

@@ -88,17 +88,6 @@ class SpecificPriceValidator extends AbstractObjectModelValidator
      */
     private $numberExtractor;
 
-    /**
-     * @param ShopGroupRepository $shopGroupRepository
-     * @param ShopRepository $shopRepository
-     * @param CombinationRepository $combinationRepository
-     * @param CurrencyRepository $currencyRepository
-     * @param CountryRepository $countryRepository
-     * @param GroupRepository $groupRepository
-     * @param CustomerRepository $customerRepository
-     * @param ProductRepository $productRepository
-     * @param NumberExtractor $numberExtractor
-     */
     public function __construct(
         ShopGroupRepository $shopGroupRepository,
         ShopRepository $shopRepository,
@@ -122,8 +111,6 @@ class SpecificPriceValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param SpecificPrice $specificPrice
-     *
      * @throws CoreException
      * @throws SpecificPriceConstraintException
      */
@@ -153,10 +140,6 @@ class SpecificPriceValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param SpecificPrice $specificPrice
-     * @param string $property
-     * @param int $errorCode
-     *
      * @throws CoreException
      * @throws SpecificPriceConstraintException
      */
@@ -167,8 +150,6 @@ class SpecificPriceValidator extends AbstractObjectModelValidator
 
     /**
      * Checks if date range values are not inverse. (range from not bigger than range to)
-     *
-     * @param SpecificPrice $specificPrice
      *
      * @throws SpecificPriceConstraintException
      */
@@ -190,8 +171,6 @@ class SpecificPriceValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param SpecificPrice $specificPrice
-     *
      * @throws SpecificPriceConstraintException
      */
     private function assertReductionOrFixedPriceIsProvided(SpecificPrice $specificPrice): void
@@ -214,9 +193,6 @@ class SpecificPriceValidator extends AbstractObjectModelValidator
         }
     }
 
-    /**
-     * @param SpecificPrice $specificPrice
-     */
     private function assertRelatedEntitiesExist(SpecificPrice $specificPrice): void
     {
         $productId = (int) $specificPrice->id_product;

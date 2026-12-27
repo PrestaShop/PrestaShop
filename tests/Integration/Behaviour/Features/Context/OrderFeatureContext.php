@@ -238,9 +238,6 @@ class OrderFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Then order :reference should have :carrierReference as a carrier
-     *
-     * @param string $orderReference
-     * @param string $carrierReference
      */
     public function checkOrderCarrier(string $orderReference, string $carrierReference)
     {
@@ -289,9 +286,6 @@ class OrderFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Then I reference order :orderReference delivery address as :addressReference
-     *
-     * @param string $orderReference
-     * @param string $addressReference
      */
     public function saveAddressIdFromOrder(string $orderReference, string $addressReference)
     {
@@ -303,9 +297,6 @@ class OrderFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Then order :reference should have :paymentModuleName payment method
-     *
-     * @param string $reference
-     * @param string $paymentModuleName
      */
     public function createdOrderShouldHavePaymentMethod(string $reference, string $paymentModuleName)
     {

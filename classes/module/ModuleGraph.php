@@ -361,8 +361,6 @@ abstract class ModuleGraphCore extends Module
      * If the content begins with =+-@ a quote is added at the beginning of
      * the string.
      * In all situation, add double quote to encapsulate the content.
-     *
-     * @param string $content
      */
     public function escapeCell(string $content): string
     {

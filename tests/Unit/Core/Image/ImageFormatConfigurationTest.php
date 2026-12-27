@@ -18,9 +18,6 @@ class ImageFormatConfigurationTest extends TestCase
 {
     /**
      * Checks if format list given from configuration will be properly processed
-     *
-     * @param string $confData
-     * @param array $expectedResult
      */
     #[DataProvider('dataProviderGetGenerationFormats')]
     public function testGetGenerationFormats(string $confData, array $expectedResult): void
@@ -54,8 +51,6 @@ class ImageFormatConfigurationTest extends TestCase
 
     /**
      * Checks that wrong format throw right exception in setListOfGenerationFormats method
-     *
-     * @param array $formatList
      */
     #[DataProvider('setListOfGenerationFormatsProvider')]
     public function testSetListOfGenerationFormats(array $formatList): void
@@ -71,10 +66,6 @@ class ImageFormatConfigurationTest extends TestCase
 
     /**
      * Checks if single provided format will be in the final list of formats returned.
-     *
-     * @param string $input
-     * @param string $confData
-     * @param bool $expectedResult
      */
     #[DataProvider('isGenerationFormatSetProvider')]
     public function testIsGenerationFormatSet(string $input, string $confData, bool $expectedResult): void

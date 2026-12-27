@@ -29,8 +29,6 @@ class NumberExtractorTest extends TestCase
 
     /**
      * @param array|FakeClass $resource
-     * @param string $path
-     * @param DecimalNumber $expectedResult
      */
     #[DataProvider('getValidData')]
     public function testItExtractsNumberFromArrayOrObject($resource, string $path, DecimalNumber $expectedResult)
@@ -42,7 +40,6 @@ class NumberExtractorTest extends TestCase
 
     /**
      * @param array|FakeClass3 $resource
-     * @param string $path
      */
     #[DataProvider('getDataWithInvalidResourcePropertyType')]
     public function testItThrowsExceptionWhenNonNumericValueIsProvidedInAccessedProperty($resource, string $path)

@@ -22,9 +22,6 @@ final class ExistingCustomerEmailValidator extends ConstraintValidator
      */
     private $customerDataSource;
 
-    /**
-     * @param CustomerDataSourceInterface $customerDataSource
-     */
     public function __construct(CustomerDataSourceInterface $customerDataSource)
     {
         $this->customerDataSource = $customerDataSource;

@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\QueryResult\CarrierRangesCollectio
  */
 interface GetCarrierRangesHandlerInterface
 {
-    /**
-     * @param GetCarrierRanges $query
-     */
     public function handle(GetCarrierRanges $query): CarrierRangesCollection;
 }

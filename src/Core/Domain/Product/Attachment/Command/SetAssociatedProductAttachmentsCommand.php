@@ -28,7 +28,6 @@ class SetAssociatedProductAttachmentsCommand
     private $attachmentIds;
 
     /**
-     * @param int $productId
      * @param int[] $attachmentIds
      */
     public function __construct(int $productId, array $attachmentIds)

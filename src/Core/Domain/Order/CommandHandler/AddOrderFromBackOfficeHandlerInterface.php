@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Order\ValueObject\OrderId;
 interface AddOrderFromBackOfficeHandlerInterface
 {
     /**
-     * @param AddOrderFromBackOfficeCommand $command
-     *
      * @return OrderId
      */
     public function handle(AddOrderFromBackOfficeCommand $command);

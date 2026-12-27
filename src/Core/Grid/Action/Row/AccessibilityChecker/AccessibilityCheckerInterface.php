@@ -14,8 +14,6 @@ interface AccessibilityCheckerInterface
     /**
      * Check if record is applicable for row action.
      *
-     * @param array $record
-     *
      * @return bool
      */
     public function isGranted(array $record);

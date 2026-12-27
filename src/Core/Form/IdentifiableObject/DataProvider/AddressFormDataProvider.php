@@ -26,10 +26,6 @@ final class AddressFormDataProvider implements FormDataProviderInterface
      */
     private $defaultCountryId;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     * @param int $defaultCountryId
-     */
     public function __construct(CommandBusInterface $queryBus, int $defaultCountryId)
     {
         $this->queryBus = $queryBus;

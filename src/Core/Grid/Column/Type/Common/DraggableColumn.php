@@ -23,9 +23,6 @@ final class DraggableColumn extends AbstractColumn
         return 'draggable';
     }
 
-    /**
-     * @param OptionsResolver $resolver
-     */
     protected function configureOptions(OptionsResolver $resolver)
     {
     }

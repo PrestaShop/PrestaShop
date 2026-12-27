@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Manufacturer\ValueObject\ManufacturerId;
 interface AddManufacturerHandlerInterface
 {
     /**
-     * @param AddManufacturerCommand $command
-     *
      * @return ManufacturerId
      */
     public function handle(AddManufacturerCommand $command);

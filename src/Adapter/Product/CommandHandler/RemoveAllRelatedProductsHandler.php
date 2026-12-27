@@ -24,9 +24,6 @@ final class RemoveAllRelatedProductsHandler implements RemoveAllRelatedProductsH
      */
     private $relatedProductsUpdater;
 
-    /**
-     * @param RelatedProductsUpdater $relatedProductsUpdater
-     */
     public function __construct(
         RelatedProductsUpdater $relatedProductsUpdater
     ) {

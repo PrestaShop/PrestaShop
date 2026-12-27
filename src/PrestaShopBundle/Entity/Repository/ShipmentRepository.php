@@ -25,8 +25,6 @@ class ShipmentRepository extends EntityRepository
     }
 
     /**
-     * @param int $orderId
-     *
      * @return Shipment[]
      */
     public function findByOrderId(int $orderId)
@@ -35,8 +33,6 @@ class ShipmentRepository extends EntityRepository
     }
 
     /**
-     * @param int $orderId
-     *
      * @return Shipment[]
      */
     public function getAllShipmentsByOrderId(int $orderId)

@@ -58,8 +58,6 @@ final class GetAttributeForEditingHandler implements GetAttributeForEditingHandl
     }
 
     /**
-     * @param AttributeId $attributeId
-     *
      * @return array|null
      */
     private function getTextureImage(AttributeId $attributeId)

@@ -340,7 +340,6 @@ class ManufacturerCore extends ObjectModel
      * @param bool $getTotal
      * @param bool $active
      * @param bool $activeCategory
-     * @param Context|null $context
      *
      * @return array|bool|int
      */

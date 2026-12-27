@@ -27,9 +27,6 @@ class ModulePermission implements PermissionInterface
      */
     private $permission;
 
-    /**
-     * @param string $permission
-     */
     public function __construct(string $permission)
     {
         $this->assertPermissionIsSupported($permission);

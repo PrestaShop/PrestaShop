@@ -49,9 +49,6 @@ class Isbn
      */
     private $value;
 
-    /**
-     * @param string $value
-     */
     public function __construct(string $value)
     {
         $this->assertIsbnIsValid($value);
@@ -64,8 +61,6 @@ class Isbn
     }
 
     /**
-     * @param string $value
-     *
      * @throws ProductConstraintException
      */
     private function assertIsbnIsValid(string $value): void

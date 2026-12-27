@@ -18,8 +18,6 @@ class I18nController extends ApiController
      *
      * No access restrictions because it is required for VueJs translations
      *
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     public function listTranslationAction(Request $request)

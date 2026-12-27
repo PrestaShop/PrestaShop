@@ -124,8 +124,6 @@ class ProductQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Gets query builder.
-     *
-     * @param SearchCriteriaInterface $searchCriteria
      */
     private function getQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder
     {

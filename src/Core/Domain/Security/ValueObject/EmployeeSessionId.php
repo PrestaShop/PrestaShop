@@ -21,8 +21,6 @@ class EmployeeSessionId
     private $sessionId;
 
     /**
-     * @param int $sessionId
-     *
      * @throws SessionException
      */
     public function __construct(int $sessionId)

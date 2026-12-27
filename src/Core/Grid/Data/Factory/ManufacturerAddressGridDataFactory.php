@@ -20,9 +20,6 @@ class ManufacturerAddressGridDataFactory implements GridDataFactoryInterface
      */
     private $manufacturerAddressDataFactory;
 
-    /**
-     * @param GridDataFactoryInterface $manufacturerAddressDataFactory
-     */
     public function __construct(GridDataFactoryInterface $manufacturerAddressDataFactory)
     {
         $this->manufacturerAddressDataFactory = $manufacturerAddressDataFactory;
@@ -47,8 +44,6 @@ class ManufacturerAddressGridDataFactory implements GridDataFactoryInterface
     }
 
     /**
-     * @param array $addresses
-     *
      * @return array
      */
     private function applyModification(array $addresses)

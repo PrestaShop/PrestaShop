@@ -24,9 +24,6 @@ class DeleteCombinationHandler implements DeleteCombinationHandlerInterface
      */
     private $combinationDeleter;
 
-    /**
-     * @param CombinationDeleter $combinationDeleter
-     */
     public function __construct(CombinationDeleter $combinationDeleter)
     {
         $this->combinationDeleter = $combinationDeleter;

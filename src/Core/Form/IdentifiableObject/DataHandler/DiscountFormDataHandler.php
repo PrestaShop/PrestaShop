@@ -83,9 +83,6 @@ class DiscountFormDataHandler implements FormDataHandlerInterface
     /**
      * Fill command properties from form data (common to create and update).
      *
-     * @param AddDiscountCommand|UpdateDiscountCommand $command
-     * @param array $data
-     *
      * @throws CurrencyException
      * @throws DiscountConstraintException
      * @throws DomainConstraintException
@@ -163,9 +160,6 @@ class DiscountFormDataHandler implements FormDataHandlerInterface
 
     /**
      * Set the discount value (amount or percent) on the command.
-     *
-     * @param AddDiscountCommand|UpdateDiscountCommand $command
-     * @param array $data
      */
     private function setDiscountValue(AddDiscountCommand|UpdateDiscountCommand $command, array $data): void
     {
@@ -329,7 +323,6 @@ class DiscountFormDataHandler implements FormDataHandlerInterface
      * Handle customer eligibility and set customer ID on the command if needed.
      *
      * @param AddDiscountCommand|UpdateDiscountCommand $command
-     * @param array $data
      */
     private function handleCustomerEligibility(mixed $command, array $data): void
     {
@@ -359,8 +352,6 @@ class DiscountFormDataHandler implements FormDataHandlerInterface
     /**
      * Extract customer group IDs from the form data.
      * MaterialChoiceTableType returns a flat array of selected group IDs.
-     *
-     * @param array $groupData
      *
      * @return int[]
      */

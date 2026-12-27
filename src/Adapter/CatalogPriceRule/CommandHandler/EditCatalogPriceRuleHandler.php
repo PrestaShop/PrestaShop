@@ -49,8 +49,6 @@ final class EditCatalogPriceRuleHandler extends AbstractCatalogPriceRuleHandler 
     /**
      * Creates SpecificPriceRule object from given command
      *
-     * @param EditCatalogPriceRuleCommand $command
-     *
      * @throws PrestaShopException
      */
     private function fetchSpecificPriceRuleFromCommand(EditCatalogPriceRuleCommand $command): SpecificPriceRule
@@ -93,9 +91,6 @@ final class EditCatalogPriceRuleHandler extends AbstractCatalogPriceRuleHandler 
 
     /**
      * Fetches date range from command to object model also asserting that the range is not inverse
-     *
-     * @param EditCatalogPriceRuleCommand $command
-     * @param SpecificPriceRule $specificPriceRule
      *
      * @throws CatalogPriceRuleConstraintException
      */

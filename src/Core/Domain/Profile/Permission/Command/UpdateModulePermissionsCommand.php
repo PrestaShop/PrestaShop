@@ -37,12 +37,6 @@ class UpdateModulePermissionsCommand
      */
     private $isActive;
 
-    /**
-     * @param int $profileId
-     * @param int $moduleId
-     * @param string $permission
-     * @param bool $isActive
-     */
     public function __construct(int $profileId, int $moduleId, string $permission, bool $isActive)
     {
         $this->profileId = new ProfileId($profileId);

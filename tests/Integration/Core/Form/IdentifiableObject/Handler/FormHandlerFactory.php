@@ -37,10 +37,7 @@ class FormHandlerFactory implements FormHandlerFactoryInterface
     private $extraPropertiesFormDataPersister;
 
     /**
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param TranslatorInterface $translator
      * @param bool $isDemoModeEnabled
-     * @param ExtraPropertiesFormDataPersister $extraPropertiesFormDataPersister
      */
     public function __construct(
         HookDispatcherInterface $hookDispatcher,

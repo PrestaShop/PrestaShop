@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\AttributeGroup\Command\BulkDeleteAttribute
  */
 interface BulkDeleteAttributeGroupHandlerInterface
 {
-    /**
-     * @param BulkDeleteAttributeGroupCommand $command
-     */
     public function handle(BulkDeleteAttributeGroupCommand $command);
 }

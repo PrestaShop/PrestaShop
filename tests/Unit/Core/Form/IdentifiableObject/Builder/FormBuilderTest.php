@@ -134,9 +134,6 @@ class FormBuilderTest extends TestCase
         return $mockFormRegistryInterface;
     }
 
-    /**
-     * @param SymfonyFormBuilderInterface $formBuilder
-     */
     private function createFormFactoryMock(SymfonyFormBuilderInterface $formBuilder): FormFactoryInterface
     {
         $formFactoryMock = $this->createMock(FormFactoryInterface::class);
@@ -148,9 +145,6 @@ class FormBuilderTest extends TestCase
         return $formFactoryMock;
     }
 
-    /**
-     * @param FormInterface $form
-     */
     private function createSymfonyFormBuilderMock(FormInterface $form, string $formName): SymfonyFormBuilderInterface
     {
         $formBuilderMock = $this->createMock(SymfonyFormBuilderInterface::class);
@@ -164,12 +158,6 @@ class FormBuilderTest extends TestCase
         return $formBuilderMock;
     }
 
-    /**
-     * @param SymfonyFormBuilderInterface $formBuilder
-     * @param string $formName
-     * @param int|null $expectedId
-     * @param array $expectedOptions
-     */
     private function createHookDispatcherMock(
         SymfonyFormBuilderInterface $formBuilder,
         string $formName,
@@ -246,9 +234,6 @@ class FormBuilderTest extends TestCase
         return $dataProviderMock;
     }
 
-    /**
-     * @param array $options
-     */
     private function createDefaultOptionProviderMock(array $options): FormOptionsProviderInterface
     {
         $optionProviderMock = $this->createMock(FormOptionsProviderInterface::class);
@@ -264,9 +249,6 @@ class FormBuilderTest extends TestCase
         return $optionProviderMock;
     }
 
-    /**
-     * @param array $options
-     */
     private function createOptionProviderMock(array $options): FormOptionsProviderInterface
     {
         $optionProviderMock = $this->createMock(FormOptionsProviderInterface::class);

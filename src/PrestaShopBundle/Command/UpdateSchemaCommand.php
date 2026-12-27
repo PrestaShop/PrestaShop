@@ -51,10 +51,6 @@ class UpdateSchemaCommand extends Command
             ->setDescription('Update the database');
     }
 
-    /**
-     * @param InputInterface $input
-     * @param OutputInterface $output
-     */
     public function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->dumpSql = $input->getOption('dump-sql') === true;

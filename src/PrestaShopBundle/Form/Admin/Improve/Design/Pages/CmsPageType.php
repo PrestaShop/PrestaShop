@@ -46,9 +46,6 @@ class CmsPageType extends TranslatorAwareType
     private $isMultiShopEnabled;
 
     /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param array $allCmsCategories
      * @param bool $isMultiShopEnabled
      */
     public function __construct(

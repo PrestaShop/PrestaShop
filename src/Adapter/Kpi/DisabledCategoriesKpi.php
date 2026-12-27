@@ -34,8 +34,6 @@ final class DisabledCategoriesKpi implements KpiInterface
     private $sourceUrl;
 
     /**
-     * @param TranslatorInterface $translator
-     * @param ConfigurationInterface $kpiConfiguration
      * @param string $sourceUrl
      */
     public function __construct(

@@ -41,10 +41,8 @@ final class CustomerFormDataHandler implements FormDataHandlerInterface
     private $defaultGroupsProvider;
 
     /**
-     * @param CommandBusInterface $bus
      * @param int $contextShopId
      * @param bool $isB2bFeatureEnabled
-     * @param DefaultGroupsProviderInterface $defaultGroupsProvider
      */
     public function __construct(
         CommandBusInterface $bus,
@@ -82,8 +80,6 @@ final class CustomerFormDataHandler implements FormDataHandlerInterface
     }
 
     /**
-     * @param array $data
-     *
      * @return AddCustomerCommand
      */
     private function buildCustomerAddCommandFromFormData(array $data)
@@ -147,7 +143,6 @@ final class CustomerFormDataHandler implements FormDataHandlerInterface
 
     /**
      * @param int $customerId
-     * @param array $data
      *
      * @return EditCustomerCommand
      */

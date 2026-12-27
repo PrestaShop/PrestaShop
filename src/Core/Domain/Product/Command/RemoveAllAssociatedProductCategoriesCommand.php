@@ -26,9 +26,6 @@ class RemoveAllAssociatedProductCategoriesCommand
      */
     private $shopConstraint;
 
-    /**
-     * @param int $productId
-     */
     public function __construct(
         int $productId,
         ShopConstraint $shopConstraint

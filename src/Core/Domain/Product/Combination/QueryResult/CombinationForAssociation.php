@@ -35,13 +35,6 @@ class CombinationForAssociation
      */
     private $imageUrl;
 
-    /**
-     * @param int $productId
-     * @param int $combinationId
-     * @param string $name
-     * @param string $reference
-     * @param string $imageUrl
-     */
     public function __construct(int $productId, int $combinationId, string $name, string $reference, string $imageUrl)
     {
         $this->productId = $productId;

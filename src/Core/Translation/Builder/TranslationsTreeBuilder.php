@@ -32,10 +32,6 @@ class TranslationsTreeBuilder
      */
     private $translationCatalogueBuilder;
 
-    /**
-     * @param Router $router
-     * @param TranslationCatalogueBuilder $translationCatalogueBuilder
-     */
     public function __construct(Router $router, TranslationCatalogueBuilder $translationCatalogueBuilder)
     {
         $this->router = $router;
@@ -43,10 +39,6 @@ class TranslationsTreeBuilder
     }
 
     /**
-     * @param ProviderDefinitionInterface $providerDefinition
-     * @param string $locale
-     * @param array $search
-     *
      * @throws TranslationFilesNotFoundException
      * @throws UnexpectedTranslationTypeException
      */
@@ -76,7 +68,6 @@ class TranslationsTreeBuilder
     /**
      * Builds the API tree recursively by transforming the metadata subtree
      *
-     * @param array $routeParams
      * @param array $metadataSubtree A branch from the metadata tree
      * @param string|null $subtreeName Subtree name (eg. "Bar")
      * @param string|null $fullSubtreeName Full subtree name  (eg. "AdminFooBar")
@@ -124,7 +115,6 @@ class TranslationsTreeBuilder
      * Returns the URL path to the translations from the given domain in the current context
      *
      * @param string $fullName Domain name
-     * @param array $routeParams
      *
      * @return string URL path
      */

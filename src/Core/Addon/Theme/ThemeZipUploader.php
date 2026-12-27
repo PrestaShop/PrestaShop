@@ -26,10 +26,6 @@ final class ThemeZipUploader implements ThemeUploaderInterface
      */
     private $zipArchiveDetector;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     * @param ZipArchiveDetector|null $zipArchiveDetector
-     */
     public function __construct(ConfigurationInterface $configuration, ?ZipArchiveDetector $zipArchiveDetector = null)
     {
         $this->configuration = $configuration;
@@ -60,8 +56,6 @@ final class ThemeZipUploader implements ThemeUploaderInterface
     }
 
     /**
-     * @param UploadedFile $uploadedTheme
-     *
      * @throws ThemeUploadException
      */
     private function assertThemeWasUploadedWithoutErrors(UploadedFile $uploadedTheme)
@@ -78,8 +72,6 @@ final class ThemeZipUploader implements ThemeUploaderInterface
     }
 
     /**
-     * @param UploadedFile $uploadedTheme
-     *
      * @throws ThemeUploadException
      */
     private function assertUploadedFileIsZip(UploadedFile $uploadedTheme)

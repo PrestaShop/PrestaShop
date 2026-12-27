@@ -49,12 +49,6 @@ class ProductImage
     private $shopIds;
 
     /**
-     * @param int $imageId
-     * @param bool $cover
-     * @param int $position
-     * @param array $localizedLegends
-     * @param string $imageUrl
-     * @param string $thumbnailUrl
      * @param int[] $shopIds
      */
     public function __construct(

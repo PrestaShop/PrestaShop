@@ -37,8 +37,6 @@ final class MostCommonCustomersGenderKpi implements KpiInterface
     private $employeeIdLang;
 
     /**
-     * @param TranslatorInterface $translator
-     * @param ConfigurationInterface $kpiConfiguration
      * @param string $sourceUrl
      */
     public function __construct(

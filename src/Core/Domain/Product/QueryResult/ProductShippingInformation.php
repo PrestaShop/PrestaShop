@@ -61,13 +61,7 @@ class ProductShippingInformation
     private $localizedDeliveryTimeOutOfStockNotes;
 
     /**
-     * @param DecimalNumber $width
-     * @param DecimalNumber $height
-     * @param DecimalNumber $depth
-     * @param DecimalNumber $weight
-     * @param DecimalNumber $additionalShippingCost
      * @param int[] $carrierReferences
-     * @param int $deliveryTimeNotesType
      * @param string[] $localizedDeliveryTimeInStockNotes
      * @param string[] $localizedDeliveryTimeOutOfStockNotes
      */

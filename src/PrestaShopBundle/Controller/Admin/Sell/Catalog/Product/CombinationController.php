@@ -56,10 +56,6 @@ class CombinationController extends PrestaShopAdminController
         ];
     }
 
-    /**
-     * @param Request $request
-     * @param int $combinationId
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function editAction(
         Request $request,
@@ -103,10 +99,6 @@ class CombinationController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param Request $request
-     * @param string $languageCode
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function searchCombinationsForAssociationAction(
         Request $request,
@@ -150,12 +142,6 @@ class CombinationController extends PrestaShopAdminController
         return $this->json($this->formatCombinationProductsForAssociation($combinationProducts));
     }
 
-    /**
-     * @param Request $request
-     * @param int $productId
-     * @param int|null $shopId
-     * @param int|null $languageId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function searchProductCombinationsAction(
         Request $request,
@@ -201,9 +187,6 @@ class CombinationController extends PrestaShopAdminController
         return $productsData;
     }
 
-    /**
-     * @param int $productId
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function bulkEditFormAction(
         Request $request,
@@ -225,10 +208,6 @@ class CombinationController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param Request $request
-     * @param int $productId
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function bulkEditAction(
         Request $request,
@@ -298,8 +277,6 @@ class CombinationController extends PrestaShopAdminController
      * It can only be embedded into another view (does not have a route), it is included in this template:
      *
      * src/PrestaShopBundle/Resources/views/Admin/Sell/Catalog/Product/FormTheme/combination.html.twig
-     *
-     * @param int $productId
      */
     #[AdminSecurity("is_granted('read', 'AdminProducts')")]
     public function paginatedListAction(
@@ -320,10 +297,6 @@ class CombinationController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $productId
-     * @param int|null $shopId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function getAttributeGroupsAction(int $productId, ?int $shopId): JsonResponse
     {
@@ -336,9 +309,6 @@ class CombinationController extends PrestaShopAdminController
         return $this->json($this->formatAttributeGroupsForPresentation($attributeGroups));
     }
 
-    /**
-     * @param int|null $shopId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function getAllAttributeGroupsAction(?int $shopId): JsonResponse
     {
@@ -350,10 +320,6 @@ class CombinationController extends PrestaShopAdminController
         return $this->json($this->formatAttributeGroupsForPresentation($attributeGroups));
     }
 
-    /**
-     * @param int $productId
-     * @param ProductCombinationFilters $combinationFilters
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function getListAction(int $productId, ProductCombinationFilters $combinationFilters): JsonResponse
     {
@@ -371,10 +337,6 @@ class CombinationController extends PrestaShopAdminController
         return $this->json($this->formatListForPresentation($combinationsList));
     }
 
-    /**
-     * @param int $productId
-     * @param ProductCombinationFilters $filters
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function getCombinationIdsAction(int $productId, ProductCombinationFilters $filters): JsonResponse
     {
@@ -393,10 +355,6 @@ class CombinationController extends PrestaShopAdminController
         }, $combinationIds));
     }
 
-    /**
-     * @param int $combinationId
-     * @param int|null $shopId
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function deleteAction(int $combinationId, ?int $shopId): JsonResponse
     {
@@ -416,11 +374,6 @@ class CombinationController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param Request $request
-     * @param int $productId
-     * @param int|null $shopId
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function bulkDeleteAction(Request $request, int $productId, ?int $shopId): JsonResponse
     {
@@ -452,8 +405,6 @@ class CombinationController extends PrestaShopAdminController
 
     /**
      * Format the bulk exception into an array of errors returned in a JsonResponse.
-     *
-     * @param BulkCombinationException $bulkCombinationException
      */
     private function jsonBulkErrors(BulkCombinationException $bulkCombinationException): JsonResponse
     {
@@ -472,10 +423,6 @@ class CombinationController extends PrestaShopAdminController
         return $this->json(['errors' => $errors], Response::HTTP_BAD_REQUEST);
     }
 
-    /**
-     * @param int $productId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function updateCombinationFromListingAction(
         int $productId,
@@ -515,11 +462,6 @@ class CombinationController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $productId
-     * @param int|null $shopId
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller'))")]
     public function generateCombinationsAction(int $productId, ?int $shopId, Request $request): JsonResponse
     {
@@ -592,8 +534,6 @@ class CombinationController extends PrestaShopAdminController
     }
 
     /**
-     * @param CombinationListForEditing $combinationListForEditing
-     *
      * @return array<string, array<int, array<string,bool|int|string|float>>|int>
      */
     private function formatListForPresentation(CombinationListForEditing $combinationListForEditing): array

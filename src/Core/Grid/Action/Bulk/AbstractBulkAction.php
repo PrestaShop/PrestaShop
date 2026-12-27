@@ -92,8 +92,6 @@ abstract class AbstractBulkAction implements BulkActionInterface
     }
 
     /**
-     * @param string $icon
-     *
      * @return static
      */
     public function setIcon(string $icon): self
@@ -105,8 +103,6 @@ abstract class AbstractBulkAction implements BulkActionInterface
 
     /**
      * Default bulk action options configuration. You can override it if options are needed.
-     *
-     * @param OptionsResolver $resolver
      */
     protected function configureOptions(OptionsResolver $resolver)
     {
@@ -114,8 +110,6 @@ abstract class AbstractBulkAction implements BulkActionInterface
 
     /**
      * Resolve bulk action options.
-     *
-     * @param array $options
      */
     private function resolveOptions(array $options = [])
     {

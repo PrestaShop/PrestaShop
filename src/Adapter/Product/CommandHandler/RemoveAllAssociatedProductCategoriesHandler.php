@@ -24,9 +24,6 @@ final class RemoveAllAssociatedProductCategoriesHandler implements RemoveAllAsso
      */
     private $productCategoryUpdater;
 
-    /**
-     * @param ProductCategoryUpdater $productCategoryUpdater
-     */
     public function __construct(
         ProductCategoryUpdater $productCategoryUpdater
     ) {

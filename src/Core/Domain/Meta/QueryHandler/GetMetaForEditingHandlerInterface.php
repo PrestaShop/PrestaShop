@@ -17,8 +17,6 @@ interface GetMetaForEditingHandlerInterface
     /**
      * Gets data related with meta entity.
      *
-     * @param GetMetaForEditing $query
-     *
      * @return EditableMeta
      */
     public function handle(GetMetaForEditing $query);

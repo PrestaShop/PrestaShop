@@ -17,12 +17,6 @@ use PrestaShop\PrestaShop\Adapter\Cart\Comparator\CartProductUpdate;
 
 class CartProductsComparatorTest extends TestCase
 {
-    /**
-     * @param array $initialProducts
-     * @param array $newProducts
-     * @param array $knownUpdatedProducts
-     * @param array $expectedModifiedProducts
-     */
     #[DataProvider('getExpectedModifiedProducts')]
     public function testGetModifiedProducts(
         array $initialProducts,
@@ -230,12 +224,6 @@ class CartProductsComparatorTest extends TestCase
         ];
     }
 
-    /**
-     * @param array $initialProducts
-     * @param array $newProducts
-     * @param array $knownUpdatedProducts
-     * @param array $expectedModifiedProducts
-     */
     #[DataProvider('getExpectedAdditionalProducts')]
     public function testGetAdditionalProducts(
         array $initialProducts,
@@ -271,12 +259,6 @@ class CartProductsComparatorTest extends TestCase
         }
     }
 
-    /**
-     * @param array $initialProducts
-     * @param array $newProducts
-     * @param array $knownUpdatedProducts
-     * @param array $expectedModifiedProducts
-     */
     #[DataProvider('getExpectedUpdatedProducts')]
     public function testGetUpdatedProducts(
         array $initialProducts,
@@ -313,9 +295,6 @@ class CartProductsComparatorTest extends TestCase
     }
 
     /**
-     * @param array $initialProducts
-     * @param array $newProducts
-     *
      * @return \PHPUnit\Framework\MockObject\MockObject|Cart
      */
     private function mockCart(array $initialProducts, array $newProducts)

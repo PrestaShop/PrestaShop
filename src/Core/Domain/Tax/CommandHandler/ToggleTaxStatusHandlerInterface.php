@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Tax\Command\ToggleTaxStatusCommand;
  */
 interface ToggleTaxStatusHandlerInterface
 {
-    /**
-     * @param ToggleTaxStatusCommand $command
-     */
     public function handle(ToggleTaxStatusCommand $command);
 }

@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\QueryResult\CatalogPriceR
  */
 interface GetCatalogPriceRuleListForProductHandlerInterface
 {
-    /**
-     * @param GetCatalogPriceRuleListForProduct $query
-     */
     public function handle(GetCatalogPriceRuleListForProduct $query): CatalogPriceRuleList;
 }

@@ -94,22 +94,18 @@ class EditableCategory
     private $additionalDescription;
 
     /**
-     * @param CategoryId $id
      * @param string[] $name
      * @param bool $isActive
      * @param string[] $description
      * @param int $parentId
      * @param string[] $metaTitle
      * @param string[] $metaDescription
-     * @param string $redirectType
-     * @param ?RedirectTargetInformation $categoryRedirectTarget
      * @param string[] $linkRewrite
      * @param int[] $groupAssociationIds
      * @param int[] $shopAssociationIds
      * @param bool $isRootCategory
      * @param mixed $coverImage
      * @param mixed $thumbnailImage
-     * @param array $subCategories
      * @param string[] $additionalDescription
      */
     public function __construct(

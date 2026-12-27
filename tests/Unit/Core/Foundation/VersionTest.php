@@ -79,10 +79,6 @@ class VersionTest extends TestCase
         $this->assertSame(self::RELEASE_VERSION, $this->version->getPatchVersion());
     }
 
-    /**
-     * @param string $string
-     * @param array $expected
-     */
     #[DataProvider('provideVersions')]
     public function testBuildFromString(string $string, array $expected): void
     {
@@ -626,9 +622,6 @@ class VersionTest extends TestCase
         ];
     }
 
-    /**
-     * @param bool $result
-     */
     private function getVerb(bool $result): string
     {
         return $result ? 'is' : 'is NOT';

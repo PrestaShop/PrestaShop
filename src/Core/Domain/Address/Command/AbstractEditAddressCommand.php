@@ -96,9 +96,6 @@ class AbstractEditAddressCommand
         return $this->addressAlias;
     }
 
-    /**
-     * @param string $addressAlias
-     */
     public function setAddressAlias(string $addressAlias): self
     {
         $this->addressAlias = $addressAlias;
@@ -111,9 +108,6 @@ class AbstractEditAddressCommand
         return $this->firstName;
     }
 
-    /**
-     * @param string $firstName
-     */
     public function setFirstName(string $firstName): self
     {
         $this->firstName = $firstName;
@@ -126,9 +120,6 @@ class AbstractEditAddressCommand
         return $this->lastName;
     }
 
-    /**
-     * @param string $lastName
-     */
     public function setLastName(string $lastName): self
     {
         $this->lastName = $lastName;
@@ -141,9 +132,6 @@ class AbstractEditAddressCommand
         return $this->address;
     }
 
-    /**
-     * @param string $address
-     */
     public function setAddress(string $address): self
     {
         $this->address = $address;
@@ -156,9 +144,6 @@ class AbstractEditAddressCommand
         return $this->city;
     }
 
-    /**
-     * @param string $city
-     */
     public function setCity(string $city): self
     {
         $this->city = $city;
@@ -171,9 +156,6 @@ class AbstractEditAddressCommand
         return $this->postCode;
     }
 
-    /**
-     * @param string $postCode
-     */
     public function setPostCode(string $postCode): self
     {
         $this->postCode = $postCode;
@@ -187,8 +169,6 @@ class AbstractEditAddressCommand
     }
 
     /**
-     * @param int $countryId
-     *
      * @throws CountryConstraintException
      */
     public function setCountryId(int $countryId): self
@@ -203,9 +183,6 @@ class AbstractEditAddressCommand
         return $this->dni;
     }
 
-    /**
-     * @param string $dni
-     */
     public function setDni(string $dni): self
     {
         $this->dni = $dni;
@@ -218,9 +195,6 @@ class AbstractEditAddressCommand
         return $this->company;
     }
 
-    /**
-     * @param string $company
-     */
     public function setCompany(string $company): self
     {
         $this->company = $company;
@@ -233,9 +207,6 @@ class AbstractEditAddressCommand
         return $this->vatNumber;
     }
 
-    /**
-     * @param string $vatNumber
-     */
     public function setVatNumber(string $vatNumber): self
     {
         $this->vatNumber = $vatNumber;
@@ -248,9 +219,6 @@ class AbstractEditAddressCommand
         return $this->address2;
     }
 
-    /**
-     * @param string $address2
-     */
     public function setAddress2(string $address2): self
     {
         $this->address2 = $address2;
@@ -264,8 +232,6 @@ class AbstractEditAddressCommand
     }
 
     /**
-     * @param int $stateId
-     *
      * @throws StateConstraintException
      */
     public function setStateId(int $stateId): self
@@ -280,9 +246,6 @@ class AbstractEditAddressCommand
         return $this->homePhone;
     }
 
-    /**
-     * @param string $homePhone
-     */
     public function setHomePhone(string $homePhone): self
     {
         $this->homePhone = $homePhone;
@@ -295,9 +258,6 @@ class AbstractEditAddressCommand
         return $this->mobilePhone;
     }
 
-    /**
-     * @param string $mobilePhone
-     */
     public function setMobilePhone(string $mobilePhone): self
     {
         $this->mobilePhone = $mobilePhone;
@@ -310,9 +270,6 @@ class AbstractEditAddressCommand
         return $this->other;
     }
 
-    /**
-     * @param string $other
-     */
     public function setOther(string $other): self
     {
         $this->other = $other;

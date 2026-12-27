@@ -62,15 +62,7 @@ class EditableCombinationForListing
     private $ecoTax;
 
     /**
-     * @param int $combinationId
-     * @param string $combinationName
-     * @param string $reference
      * @param CombinationAttributeInformation[] $attributesInformation
-     * @param bool $default
-     * @param DecimalNumber $impactOnPrice
-     * @param int $quantity
-     * @param string $imageUrl
-     * @param DecimalNumber $ecoTax
      */
     public function __construct(
         int $combinationId,

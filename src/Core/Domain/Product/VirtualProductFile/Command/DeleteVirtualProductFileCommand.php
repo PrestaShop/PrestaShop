@@ -16,9 +16,6 @@ class DeleteVirtualProductFileCommand
      */
     private $virtualProductFileId;
 
-    /**
-     * @param int $virtualProductFileId
-     */
     public function __construct(
         int $virtualProductFileId
     ) {

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Supplier\Command\SetProductDefault
  */
 interface SetProductDefaultSupplierHandlerInterface
 {
-    /**
-     * @param SetProductDefaultSupplierCommand $command
-     */
     public function handle(SetProductDefaultSupplierCommand $command): void;
 }

@@ -184,17 +184,11 @@ class CustomerFeatureContext extends AbstractPrestaShopFeatureContext
         }
     }
 
-    /**
-     * @param string $customerName
-     */
     public function checkCustomerWithNameExists(string $customerName): void
     {
         $this->checkFixtureExists($this->customers, 'Customer', $customerName);
     }
 
-    /**
-     * @param string $customerName
-     */
     public function getCustomerWithName(string $customerName): Customer
     {
         return $this->customers[$customerName];
@@ -211,9 +205,6 @@ class CustomerFeatureContext extends AbstractPrestaShopFeatureContext
         $this->customers = [];
     }
 
-    /**
-     * @param string $customerReference
-     */
     private function getCustomerByReference(string $customerReference): Customer
     {
         $customerId = SharedStorage::getStorage()->get($customerReference);

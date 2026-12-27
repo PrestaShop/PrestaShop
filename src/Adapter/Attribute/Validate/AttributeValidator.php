@@ -26,8 +26,6 @@ class AttributeValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param ProductAttribute $attribute
-     *
      * @throws CoreException
      */
     public function validate(ProductAttribute $attribute): void

@@ -24,9 +24,6 @@ class SetSpecificPricePriorityForProductHandler implements SetSpecificPricePrior
      */
     private $specificPricePriorityUpdater;
 
-    /**
-     * @param SpecificPricePriorityUpdater $specificPricePriorityUpdater
-     */
     public function __construct(
         SpecificPricePriorityUpdater $specificPricePriorityUpdater
     ) {

@@ -15,8 +15,6 @@ interface GridFactoryInterface
 {
     /**
      * Create grid with filtered data.
-     *
-     * @param SearchCriteriaInterface $searchCriteria
      */
     public function getGrid(SearchCriteriaInterface $searchCriteria): GridInterface;
 }

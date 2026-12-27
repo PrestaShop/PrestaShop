@@ -219,8 +219,6 @@ class ColumnCollectionTest extends TestCase
     }
 
     /**
-     * @param ColumnCollection $columns
-     *
      * @return string[]
      */
     private function getColumnPositions(ColumnCollection $columns): array
@@ -236,9 +234,6 @@ class ColumnCollectionTest extends TestCase
 
     /**
      * Helper assertion.
-     *
-     * @param ColumnCollection $columnCollection
-     * @param string $columnId
      */
     private function assertValidColumnWithId(ColumnCollection $columnCollection, string $columnId): void
     {

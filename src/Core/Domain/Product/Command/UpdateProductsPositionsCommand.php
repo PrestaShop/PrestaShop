@@ -47,9 +47,6 @@ class UpdateProductsPositionsCommand
 
     /**
      * UpdateProductPositionCommand constructor.
-     *
-     * @param array $positions
-     * @param int $categoryId
      */
     public function __construct(array $positions, int $categoryId)
     {

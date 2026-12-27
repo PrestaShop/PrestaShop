@@ -27,10 +27,6 @@ final class CancelProductFormDataProvider implements FormDataProviderInterface
      */
     private $currencyDataProvider;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     * @param CurrencyDataProviderInterface $currencyDataProvider
-     */
     public function __construct(
         CommandBusInterface $queryBus,
         CurrencyDataProviderInterface $currencyDataProvider

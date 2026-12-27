@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Tax\QueryResult\EditableTax;
 interface GetTaxForEditingHandlerInterface
 {
     /**
-     * @param GetTaxForEditing $query
-     *
      * @return EditableTax
      */
     public function handle(GetTaxForEditing $query);

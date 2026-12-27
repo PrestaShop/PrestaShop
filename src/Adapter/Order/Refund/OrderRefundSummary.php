@@ -53,16 +53,6 @@ class OrderRefundSummary
      */
     private $precision;
 
-    /**
-     * @param array $orderDetails
-     * @param array $productRefunds
-     * @param float $refundedAmount
-     * @param float $refundedShipping
-     * @param float $voucherAmount
-     * @param bool $voucherChosen
-     * @param bool $isTaxIncluded
-     * @param int $precision
-     */
     public function __construct(
         array $orderDetails,
         array $productRefunds,
@@ -126,9 +116,6 @@ class OrderRefundSummary
         return $this->precision;
     }
 
-    /**
-     * @param int $orderDetailId
-     */
     public function getOrderDetailById(int $orderDetailId): ?OrderDetail
     {
         return isset($this->orderDetails[$orderDetailId]) ? $this->orderDetails[$orderDetailId] : null;

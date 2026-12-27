@@ -16,12 +16,6 @@ use Product;
 
 class OptionsFillerTest extends ProductFillerTestCase
 {
-    /**
-     * @param Product $product
-     * @param UpdateProductCommand $command
-     * @param array $expectedUpdatableProperties
-     * @param Product $expectedProduct
-     */
     #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     #[DataProvider('getDataToTestShowPriceAndAvailableForOrderPropertiesFilling')]
     public function testFillsUpdatableProperties(

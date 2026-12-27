@@ -45,9 +45,6 @@ class DiscountController extends PrestaShopAdminController
 
     /**
      * Displays discount listing page.
-     *
-     * @param Request $request
-     * @param DiscountFilters $discountFilters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -223,8 +220,6 @@ class DiscountController extends PrestaShopAdminController
 
     /**
      * Toggles discount status
-     *
-     * @param int $discountId
      */
     #[DemoRestricted(redirectRoute: 'admin_discounts_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_discounts_index')]
@@ -250,8 +245,6 @@ class DiscountController extends PrestaShopAdminController
 
     /**
      * Deletes discount
-     *
-     * @param int $discountId
      */
     #[DemoRestricted(redirectRoute: 'admin_discounts_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_discounts_index')]
@@ -272,8 +265,6 @@ class DiscountController extends PrestaShopAdminController
 
     /**
      * Duplicates discount
-     *
-     * @param int $discountId
      */
     #[DemoRestricted(redirectRoute: 'admin_discounts_index')]
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_discounts_index')]
@@ -376,8 +367,6 @@ class DiscountController extends PrestaShopAdminController
     }
 
     /**
-     * @param Request $request
-     *
      * @return int[]
      */
     private function getBulkDiscountsFromRequest(Request $request): array
@@ -387,8 +376,6 @@ class DiscountController extends PrestaShopAdminController
 
     /**
      * Process bulk action for discount status enabling.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_discounts_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_discounts_index', message: 'You do not have permission to update this.')]
@@ -399,8 +386,6 @@ class DiscountController extends PrestaShopAdminController
 
     /**
      * Process bulk action for discount status disabling.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_discounts_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_discounts_index', message: 'You do not have permission to update this.')]
@@ -411,9 +396,6 @@ class DiscountController extends PrestaShopAdminController
 
     /**
      * Process bulk action for discount status enabling/disabling.
-     *
-     * @param Request $request
-     * @param bool $enable
      */
     protected function bulkUpdateStatus(Request $request, bool $enable): RedirectResponse
     {
@@ -437,8 +419,6 @@ class DiscountController extends PrestaShopAdminController
 
     /**
      * Processes bulk discounts deleting.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_discounts_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_discounts_index', message: 'You do not have permission to delete this.')]
@@ -465,8 +445,6 @@ class DiscountController extends PrestaShopAdminController
     /**
      * Returns the query parameters that must be kept across the creation funnel when the page
      * is displayed in an iframe modal (e.g. opened from the order creation page).
-     *
-     * @param Request $request
      *
      * @return array<string, mixed>
      */

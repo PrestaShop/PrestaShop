@@ -154,8 +154,6 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param CustomerGroup $customerGroup
-     *
      * @throws GroupConstraintException
      */
     public function validate(CustomerGroup $customerGroup): void
@@ -167,8 +165,6 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param array $shopIds
-     *
      * @throws GroupConstraintException
      */
     private function validateThereIsAtLeastOneShop(array $shopIds): void
@@ -181,9 +177,6 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
         }
     }
 
-    /**
-     * @param array $shopIds
-     */
     private function validateShopsExists(array $shopIds): void
     {
         foreach ($shopIds as $shopId) {
@@ -192,8 +185,6 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param int $priceDisplayMethod
-     *
      * @throws GroupConstraintException
      */
     private function validatePriceDisplayMethod(int $priceDisplayMethod): void
@@ -229,8 +220,6 @@ class CustomerGroupValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param string $name
-     *
      * @throws GroupConstraintException
      */
     private function validateGroupName(string $name): void

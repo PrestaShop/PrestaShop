@@ -32,11 +32,6 @@ final class CatalogPriceRuleFormDataHandler implements FormDataHandlerInterface
      */
     private $contextShopId;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     * @param bool $isMultishopEnabled
-     * @param int $contextShopId
-     */
     public function __construct(
         CommandBusInterface $commandBus,
         bool $isMultishopEnabled,
@@ -101,9 +96,6 @@ final class CatalogPriceRuleFormDataHandler implements FormDataHandlerInterface
     }
 
     /**
-     * @param EditCatalogPriceRuleCommand $command
-     * @param array $data
-     *
      * @throws CatalogPriceRuleException
      */
     private function fillCommandWithData(EditCatalogPriceRuleCommand $command, array $data)

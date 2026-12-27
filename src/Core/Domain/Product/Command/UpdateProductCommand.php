@@ -253,10 +253,6 @@ class UpdateProductCommand
      */
     private $active;
 
-    /**
-     * @param int $productId
-     * @param ShopConstraint $shopConstraint
-     */
     public function __construct(int $productId, ShopConstraint $shopConstraint)
     {
         $this->productId = new ProductId($productId);
@@ -332,10 +328,6 @@ class UpdateProductCommand
         return $this->redirectOption;
     }
 
-    /**
-     * @param string $redirectType
-     * @param int $redirectTarget
-     */
     public function setRedirectOption(string $redirectType, int $redirectTarget): self
     {
         $this->redirectOption = new RedirectOption($redirectType, $redirectTarget);
@@ -348,9 +340,6 @@ class UpdateProductCommand
         return $this->price;
     }
 
-    /**
-     * @param string $price
-     */
     public function setPrice(string $price): self
     {
         $this->price = new DecimalNumber($price);
@@ -363,9 +352,6 @@ class UpdateProductCommand
         return $this->ecotax;
     }
 
-    /**
-     * @param string $ecotax
-     */
     public function setEcotax(string $ecotax): self
     {
         $this->ecotax = new DecimalNumber($ecotax);
@@ -378,9 +364,6 @@ class UpdateProductCommand
         return $this->taxRulesGroupId;
     }
 
-    /**
-     * @param int $taxRulesGroupId
-     */
     public function setTaxRulesGroupId(int $taxRulesGroupId): self
     {
         $this->taxRulesGroupId = $taxRulesGroupId;
@@ -393,9 +376,6 @@ class UpdateProductCommand
         return $this->onSale;
     }
 
-    /**
-     * @param bool $onSale
-     */
     public function setOnSale(bool $onSale): self
     {
         $this->onSale = $onSale;
@@ -408,9 +388,6 @@ class UpdateProductCommand
         return $this->wholesalePrice;
     }
 
-    /**
-     * @param string $wholesalePrice
-     */
     public function setWholesalePrice(string $wholesalePrice): self
     {
         $this->wholesalePrice = new DecimalNumber($wholesalePrice);
@@ -423,9 +400,6 @@ class UpdateProductCommand
         return $this->unitPrice;
     }
 
-    /**
-     * @param string $unitPrice
-     */
     public function setUnitPrice(string $unitPrice): self
     {
         $this->unitPrice = new DecimalNumber($unitPrice);
@@ -438,9 +412,6 @@ class UpdateProductCommand
         return $this->unity;
     }
 
-    /**
-     * @param string $unity
-     */
     public function setUnity(string $unity): self
     {
         $this->unity = $unity;
@@ -512,9 +483,6 @@ class UpdateProductCommand
         return $this->availableForOrder;
     }
 
-    /**
-     * @param string $visibility
-     */
     public function setVisibility(string $visibility): self
     {
         $this->visibility = new ProductVisibility($visibility);
@@ -522,9 +490,6 @@ class UpdateProductCommand
         return $this;
     }
 
-    /**
-     * @param bool $availableForOrder
-     */
     public function setAvailableForOrder(bool $availableForOrder): self
     {
         $this->availableForOrder = $availableForOrder;
@@ -537,9 +502,6 @@ class UpdateProductCommand
         return $this->onlineOnly;
     }
 
-    /**
-     * @param bool $onlineOnly
-     */
     public function setOnlineOnly(bool $onlineOnly): self
     {
         $this->onlineOnly = $onlineOnly;
@@ -552,9 +514,6 @@ class UpdateProductCommand
         return $this->showPrice;
     }
 
-    /**
-     * @param bool $showPrice
-     */
     public function setShowPrice(bool $showPrice): self
     {
         $this->showPrice = $showPrice;
@@ -567,9 +526,6 @@ class UpdateProductCommand
         return $this->condition;
     }
 
-    /**
-     * @param string $condition
-     */
     public function setCondition(string $condition): self
     {
         $this->condition = new ProductCondition($condition);
@@ -577,9 +533,6 @@ class UpdateProductCommand
         return $this;
     }
 
-    /**
-     * @param bool $showCondition
-     */
     public function setShowCondition(bool $showCondition): self
     {
         $this->showCondition = $showCondition;
@@ -598,8 +551,6 @@ class UpdateProductCommand
     }
 
     /**
-     * @param int $manufacturerId
-     *
      * @throws ManufacturerConstraintException
      */
     public function setManufacturerId(int $manufacturerId): self
@@ -617,9 +568,6 @@ class UpdateProductCommand
         return $this->isbn;
     }
 
-    /**
-     * @param string $isbn
-     */
     public function setIsbn(string $isbn): self
     {
         $this->isbn = new Isbn($isbn);
@@ -632,9 +580,6 @@ class UpdateProductCommand
         return $this->upc;
     }
 
-    /**
-     * @param string $upc
-     */
     public function setUpc(string $upc): self
     {
         $this->upc = new Upc($upc);
@@ -652,8 +597,6 @@ class UpdateProductCommand
 
     /**
      * @deprecated since 9.0 will be removed in 10.0
-     *
-     * @param string $gtin
      */
     public function setEan13(string $gtin): self
     {
@@ -677,9 +620,6 @@ class UpdateProductCommand
         return $this->mpn;
     }
 
-    /**
-     * @param string $mpn
-     */
     public function setMpn(string $mpn): self
     {
         $this->mpn = $mpn;
@@ -692,9 +632,6 @@ class UpdateProductCommand
         return $this->reference;
     }
 
-    /**
-     * @param string $reference
-     */
     public function setReference(string $reference): self
     {
         $this->reference = new Reference($reference);
@@ -707,9 +644,6 @@ class UpdateProductCommand
         return $this->width;
     }
 
-    /**
-     * @param string $width
-     */
     public function setWidth(string $width): self
     {
         $this->setDimension($width, 'width');
@@ -722,9 +656,6 @@ class UpdateProductCommand
         return $this->height;
     }
 
-    /**
-     * @param string $height
-     */
     public function setHeight(string $height): self
     {
         $this->setDimension($height, 'height');
@@ -737,9 +668,6 @@ class UpdateProductCommand
         return $this->depth;
     }
 
-    /**
-     * @param string $depth
-     */
     public function setDepth(string $depth): self
     {
         $this->setDimension($depth, 'depth');
@@ -752,9 +680,6 @@ class UpdateProductCommand
         return $this->weight;
     }
 
-    /**
-     * @param string $weight
-     */
     public function setWeight(string $weight): self
     {
         $this->setDimension($weight, 'weight');
@@ -767,9 +692,6 @@ class UpdateProductCommand
         return $this->additionalShippingCost;
     }
 
-    /**
-     * @param string $additionalShippingCost
-     */
     public function setAdditionalShippingCost(string $additionalShippingCost): self
     {
         $this->additionalShippingCost = new DecimalNumber($additionalShippingCost);
@@ -782,9 +704,6 @@ class UpdateProductCommand
         return $this->deliveryTimeNoteType;
     }
 
-    /**
-     * @param int $type
-     */
     public function setDeliveryTimeNoteType(int $type): self
     {
         $this->deliveryTimeNoteType = new DeliveryTimeNoteType($type);
@@ -834,8 +753,6 @@ class UpdateProductCommand
     }
 
     /**
-     * @param int $packStockType
-     *
      * @throws ProductPackConstraintException
      */
     public function setPackStockType(int $packStockType): self
@@ -850,9 +767,6 @@ class UpdateProductCommand
         return $this->minimalQuantity;
     }
 
-    /**
-     * @param int $minimalQuantity
-     */
     public function setMinimalQuantity(int $minimalQuantity): self
     {
         $this->minimalQuantity = $minimalQuantity;
@@ -865,9 +779,6 @@ class UpdateProductCommand
         return $this->lowStockThreshold;
     }
 
-    /**
-     * @param int $lowStockThreshold
-     */
     public function setLowStockThreshold(int $lowStockThreshold): self
     {
         $this->lowStockThreshold = new LowStockThreshold($lowStockThreshold);
@@ -916,9 +827,6 @@ class UpdateProductCommand
         return $this->availableDate;
     }
 
-    /**
-     * @param DateTimeInterface $availableDate
-     */
     public function setAvailableDate(DateTimeInterface $availableDate): self
     {
         $this->availableDate = $availableDate;
@@ -931,9 +839,6 @@ class UpdateProductCommand
         return $this->active;
     }
 
-    /**
-     * @param bool $active
-     */
     public function setActive(bool $active): self
     {
         $this->active = $active;
@@ -941,10 +846,6 @@ class UpdateProductCommand
         return $this;
     }
 
-    /**
-     * @param string $value
-     * @param string $propertyName
-     */
     private function setDimension(string $value, string $propertyName): void
     {
         $codeByDimension = [

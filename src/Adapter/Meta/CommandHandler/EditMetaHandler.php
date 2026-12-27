@@ -38,10 +38,6 @@ final class EditMetaHandler implements EditMetaHandlerInterface
      */
     private $metaDataProvider;
 
-    /**
-     * @param ValidatorInterface $validator
-     * @param MetaDataProvider $metaDataProvider
-     */
     public function __construct(
         ValidatorInterface $validator,
         MetaDataProvider $metaDataProvider
@@ -93,8 +89,6 @@ final class EditMetaHandler implements EditMetaHandlerInterface
     }
 
     /**
-     * @param Meta $entity
-     *
      * @throws MetaConstraintException
      */
     private function assertUrlRewriteHasDefaultLanguage(Meta $entity)
@@ -110,8 +104,6 @@ final class EditMetaHandler implements EditMetaHandlerInterface
     }
 
     /**
-     * @param Meta $entity
-     *
      * @throws MetaConstraintException
      */
     private function assertIsUrlRewriteValid(Meta $entity)
@@ -127,7 +119,6 @@ final class EditMetaHandler implements EditMetaHandlerInterface
 
     /**
      * @param string $alreadyExistingPage
-     * @param EditMetaCommand $command
      *
      * @throws MetaConstraintException
      */

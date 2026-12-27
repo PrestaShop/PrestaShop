@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Address\QueryResult\EditableCustomerAddres
  */
 interface GetCustomerAddressForEditingHandlerInterface
 {
-    /**
-     * @param GetCustomerAddressForEditing $query
-     */
     public function handle(GetCustomerAddressForEditing $query): EditableCustomerAddress;
 }

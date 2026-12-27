@@ -115,8 +115,6 @@ class SearchProvider extends AbstractProvider implements UseDefaultCatalogueInte
     /**
      * Filters the catalogue so that only domains matching the filters are kept
      *
-     * @param MessageCatalogueInterface $defaultCatalogue
-     *
      * @return MessageCatalogueInterface
      */
     private function filterCatalogue(MessageCatalogueInterface $defaultCatalogue)

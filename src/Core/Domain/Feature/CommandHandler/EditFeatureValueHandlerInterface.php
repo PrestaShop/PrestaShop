@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Feature\Command\EditFeatureValueCommand;
  */
 interface EditFeatureValueHandlerInterface
 {
-    /**
-     * @param EditFeatureValueCommand $command
-     */
     public function handle(EditFeatureValueCommand $command): void;
 }

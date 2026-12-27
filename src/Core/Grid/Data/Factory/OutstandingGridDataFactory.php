@@ -32,11 +32,6 @@ final class OutstandingGridDataFactory implements GridDataFactoryInterface
      */
     private $contextLocale;
 
-    /**
-     * @param GridDataFactoryInterface $outstandingDataFactory
-     * @param RepositoryInterface $repositoryLocale
-     * @param string $contextLocale
-     */
     public function __construct(
         GridDataFactoryInterface $outstandingDataFactory,
         RepositoryInterface $repositoryLocale,

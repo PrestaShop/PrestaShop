@@ -101,10 +101,6 @@ class PersistFiltersBuilderTest extends TestCase
         $this->assertEquals('language', $filters->getFilterId());
     }
 
-    /**
-     * @param array $filters
-     * @param string $filterId
-     */
     private function buildRepositoryByFilterIdMock(array $filters, string $filterId): AdminFilterRepository
     {
         $repositoryMock = $this->getMockBuilder(AdminFilterRepository::class)
@@ -131,11 +127,6 @@ class PersistFiltersBuilderTest extends TestCase
         return $repositoryMock;
     }
 
-    /**
-     * @param array $filters
-     * @param string $controller
-     * @param string $action
-     */
     private function buildRepositoryByRouteMock(array $filters, string $controller, string $action): AdminFilterRepository
     {
         $repositoryMock = $this->getMockBuilder(AdminFilterRepository::class)
@@ -214,9 +205,6 @@ class PersistFiltersBuilderTest extends TestCase
         return $employeeProviderMock;
     }
 
-    /**
-     * @param string $controller
-     */
     private function buildRequestMock(string $controller): Request
     {
         $requestMock = $this->getMockBuilder(Request::class)

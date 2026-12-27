@@ -38,9 +38,6 @@ class AssignProductToCategoryCommand
         $this->setProductId($productId);
     }
 
-    /**
-     * @param int $categoryId
-     */
     public function setCategoryId(int $categoryId): AssignProductToCategoryCommand
     {
         $this->categoryId = new CategoryId($categoryId);
@@ -53,9 +50,6 @@ class AssignProductToCategoryCommand
         return $this->categoryId;
     }
 
-    /**
-     * @param int $productId
-     */
     public function setProductId(int $productId): AssignProductToCategoryCommand
     {
         $this->productId = new ProductId($productId);

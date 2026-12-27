@@ -658,8 +658,6 @@ class CategoryCore extends ObjectModel
     }
 
     /**
-     * @param int $categoryId
-     *
      * @throws PrestaShopDatabaseException
      */
     public static function getParentId(int $categoryId): int
@@ -2405,8 +2403,6 @@ class CategoryCore extends ObjectModel
 
     /**
      * Add some categories to a shop.
-     *
-     * @param array $categories
      *
      * @return bool Indicates whether the Categories were successfully added to the given Shop
      */

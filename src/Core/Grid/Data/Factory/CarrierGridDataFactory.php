@@ -34,11 +34,6 @@ class CarrierGridDataFactory implements GridDataFactoryInterface
      */
     private $configuration;
 
-    /**
-     * @param GridDataFactoryInterface $carrierDataFactory
-     * @param ImageProviderInterface $carrierLogoProvider
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(
         GridDataFactoryInterface $carrierDataFactory,
         ImageProviderInterface $carrierLogoProvider,
@@ -66,8 +61,6 @@ class CarrierGridDataFactory implements GridDataFactoryInterface
 
     /**
      * Add logo column to grid.
-     *
-     * @param array $carriers
      */
     private function applyModifications(array $carriers): array
     {

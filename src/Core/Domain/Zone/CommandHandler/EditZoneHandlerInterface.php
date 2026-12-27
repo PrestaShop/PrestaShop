@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Zone\Command\EditZoneCommand;
  */
 interface EditZoneHandlerInterface
 {
-    /**
-     * @param EditZoneCommand $command
-     */
     public function handle(EditZoneCommand $command): void;
 }

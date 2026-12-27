@@ -24,9 +24,6 @@ class EditContactCommandTest extends TestCase
         $command = new EditContactCommand('1');
     }
 
-    /**
-     * @param array $incorrectTitle
-     */
     #[DataProvider('getIncorrectTitles')]
     public function testItThrowsAnExceptionOnIncorrectTitle(array $incorrectTitle): void
     {

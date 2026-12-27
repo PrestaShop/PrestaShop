@@ -24,9 +24,6 @@ class UpdateHookStatusCommand
 
     /**
      * UpdateHookStatusCommand constructor.
-     *
-     * @param int $id
-     * @param bool $active
      */
     public function __construct(int $id, bool $active)
     {

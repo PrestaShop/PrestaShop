@@ -10,13 +10,7 @@ use PrestaShop\PrestaShop\Core\Domain\Country\ValueObject\CountryId;
 
 interface CountryRequiredFieldsProviderInterface
 {
-    /**
-     * @param CountryId $countryId
-     */
     public function isStatesRequired(CountryId $countryId): bool;
 
-    /**
-     * @param CountryId $countryId
-     */
     public function isDniRequired(CountryId $countryId): bool;
 }

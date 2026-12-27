@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Security\Command\BulkDeleteCustomerSession
  */
 interface BulkDeleteCustomerSessionsHandlerInterface
 {
-    /**
-     * @param BulkDeleteCustomerSessionsCommand $command
-     */
     public function handle(BulkDeleteCustomerSessionsCommand $command): void;
 }

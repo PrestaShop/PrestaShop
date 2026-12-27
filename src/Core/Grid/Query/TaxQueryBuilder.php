@@ -22,10 +22,7 @@ final class TaxQueryBuilder extends AbstractDoctrineQueryBuilder
     private $searchCriteriaApplicator;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param LanguageContext $languageContext
      */
     public function __construct(
         Connection $connection,
@@ -71,8 +68,6 @@ final class TaxQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Gets query builder with the common sql used for displaying webservice list and applying filter actions.
-     *
-     * @param array $filters
      *
      * @return QueryBuilder
      */

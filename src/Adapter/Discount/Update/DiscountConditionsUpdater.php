@@ -32,7 +32,6 @@ class DiscountConditionsUpdater
      * (partial update), for the list of IDs if an empty array is provided the existing associations are removed
      * and no new association is created, so empty array is used to remove all existing associations.
      *
-     * @param DiscountId $discountId
      * @param ProductRuleGroup[]|null $productConditions
      * @param int[]|null $carrierIds
      * @param int[]|null $countryIds
@@ -76,7 +75,6 @@ class DiscountConditionsUpdater
     }
 
     /**
-     * @param CartRule $discount
      * @param ProductRuleGroup[] $productRuleGroups
      */
     private function applyProductConditions(
@@ -271,7 +269,6 @@ class DiscountConditionsUpdater
     /**
      * Update customer group restrictions for a discount.
      *
-     * @param CartRule $discount
      * @param int[] $customerGroupIds
      *
      * @return array List of updated properties

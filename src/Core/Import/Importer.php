@@ -49,13 +49,6 @@ final class Importer implements ImporterInterface
      */
     private $iniConfiguration;
 
-    /**
-     * @param ImportAccessCheckerInterface $accessChecker
-     * @param ImportEntityDeleterInterface $entityDeleter
-     * @param FileReaderInterface $fileReader
-     * @param ImportDirectory $importDir
-     * @param IniConfiguration $iniConfiguration
-     */
     public function __construct(
         ImportAccessCheckerInterface $accessChecker,
         ImportEntityDeleterInterface $entityDeleter,
@@ -147,9 +140,6 @@ final class Importer implements ImporterInterface
      * Data should be truncated only when it's not validation step
      * and it's the first batch of the first process of the import.
      *
-     * @param ImportConfigInterface $importConfig
-     * @param ImportRuntimeConfigInterface $runtimeConfig
-     *
      * @return bool
      */
     public function shouldTruncateData(
@@ -166,8 +156,6 @@ final class Importer implements ImporterInterface
     /**
      * Checks if current import iteration is the first.
      *
-     * @param ImportRuntimeConfigInterface $runtimeConfig
-     *
      * @return bool
      */
     private function isFirstIteration(ImportRuntimeConfigInterface $runtimeConfig)
@@ -177,10 +165,6 @@ final class Importer implements ImporterInterface
 
     /**
      * Set the import process up.
-     *
-     * @param ImportHandlerInterface $importHandler
-     * @param ImportConfigInterface $importConfig
-     * @param ImportRuntimeConfigInterface $runtimeConfig
      */
     private function setUp(
         ImportHandlerInterface $importHandler,
@@ -196,10 +180,6 @@ final class Importer implements ImporterInterface
 
     /**
      * Tear the import process down.
-     *
-     * @param ImportHandlerInterface $importHandler
-     * @param ImportConfigInterface $importConfig
-     * @param ImportRuntimeConfigInterface $runtimeConfig
      */
     private function tearDown(
         ImportHandlerInterface $importHandler,

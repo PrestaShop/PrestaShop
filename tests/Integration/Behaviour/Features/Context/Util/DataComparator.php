@@ -11,9 +11,6 @@ use Exception;
 class DataComparator
 {
     /**
-     * @param array $expectedData
-     * @param array $realData
-     *
      * @throws Exception
      */
     public static function assertDataSetsAreIdentical(array $expectedData, array $realData)

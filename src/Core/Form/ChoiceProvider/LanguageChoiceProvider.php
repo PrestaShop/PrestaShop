@@ -23,9 +23,6 @@ final class LanguageChoiceProvider implements FormChoiceProviderInterface
      */
     private $languages;
 
-    /**
-     * @param array $languages
-     */
     public function __construct(array $languages)
     {
         $this->languages = $languages;

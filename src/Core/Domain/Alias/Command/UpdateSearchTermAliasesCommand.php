@@ -20,8 +20,6 @@ class UpdateSearchTermAliasesCommand
     private SearchTerm $newSearchTerm;
 
     /**
-     * @param string $oldSearchTerm
-     * @param string|null $newSearchTerm
      * @param array{
      *   array{
      *     alias: string,
@@ -82,8 +80,6 @@ class UpdateSearchTermAliasesCommand
     }
 
     /**
-     * @param string $string
-     *
      * @throws AliasConstraintException
      */
     private function assertStringNotEmpty(string $string): void

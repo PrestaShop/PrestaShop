@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Command\SetRelatedProductsCommand;
  */
 interface SetRelatedProductsHandlerInterface
 {
-    /**
-     * @param SetRelatedProductsCommand $command
-     */
     public function handle(SetRelatedProductsCommand $command): void;
 }

@@ -34,9 +34,6 @@ class BulkDeleteAttachmentsCommand
         return $this->attachmentIds;
     }
 
-    /**
-     * @param array $attachmentIds
-     */
     private function setAttachmentIds(array $attachmentIds)
     {
         foreach ($attachmentIds as $attachmentId) {

@@ -29,17 +29,12 @@ final class BulkDeleteCurrenciesHandler extends AbstractCurrencyHandler implemen
      */
     private $defaultCurrencyId;
 
-    /**
-     * @param int $defaultCurrencyId
-     */
     public function __construct(int $defaultCurrencyId)
     {
         $this->defaultCurrencyId = (int) $defaultCurrencyId;
     }
 
     /**
-     * @param BulkDeleteCurrenciesCommand $command
-     *
      * @throws BulkDeleteCurrenciesException
      */
     public function handle(BulkDeleteCurrenciesCommand $command)

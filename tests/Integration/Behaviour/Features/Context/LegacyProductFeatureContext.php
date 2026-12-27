@@ -73,9 +73,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /* PRODUCTS */
 
-    /**
-     * @param string $productName
-     */
     public function getProductWithName(string $productName): Product
     {
         $idShop = (int) Context::getContext()->shop->id !== (int) Configuration::get('PS_SHOP_DEFAULT') ?
@@ -84,9 +81,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
         return $this->products[$productName . $idShop];
     }
 
-    /**
-     * @param Product $product
-     */
     private function addProduct(Product $product): void
     {
         $idShop = (int) Context::getContext()->shop->id !== (int) Configuration::get('PS_SHOP_DEFAULT') ?
@@ -94,9 +88,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
         $this->products[$product->name . $idShop] = $product;
     }
 
-    /**
-     * @param string $productName
-     */
     private function hasProduct(string $productName): bool
     {
         $idShop = (int) Context::getContext()->shop->id !== (int) Configuration::get('PS_SHOP_DEFAULT') ?
@@ -110,8 +101,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
      * the cached instance. Updating the cached instance makes it up to date with the DB, thus if it is used to update
      * some other data relying on the cached instance the cached data won't be forced into the DB and won't erase
      * intermediate changes.
-     *
-     * @param string $productName
      */
     private function updateCachedProduct(string $productName): void
     {
@@ -126,9 +115,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * Same as previous one but for cached combinations.
-     *
-     * @param string $productName
-     * @param string $combinationName
      */
     private function updateCachedCombination(string $productName, string $combinationName): void
     {
@@ -141,10 +127,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
         }
     }
 
-    /**
-     * @param string $productName
-     * @param string $combinationName
-     */
     public function getCombinationWithName(string $productName, string $combinationName): Combination
     {
         return $this->combinations[$productName][$combinationName];
@@ -321,8 +303,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^product "(.+)" is out of stock$/
-     *
-     * @param string $productName
      */
     public function productWithNameIsOutOfStock(string $productName): void
     {
@@ -359,9 +339,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^the product "(.+)" (allows|denies) order if out of stock/
-     *
-     * @param string $productName
-     * @param string $status
      */
     public function productWithNameSetStatusOutOfStockOrders(string $productName, string $status): void
     {
@@ -379,9 +356,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^the pack "(.+)" decrements (pack only|products in pack only|both packs and products)$/
-     *
-     * @param string $productName
-     * @param string $mode
      */
     public function setProductPackDecrementMode(string $productName, string $mode): void
     {
@@ -403,9 +377,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^product "(.+)" weight is (\d+\.\d+) kg$/
-     *
-     * @param string $productName
-     * @param float $weight
      */
     public function setProductWeight(string $productName, float $weight)
     {
@@ -417,9 +388,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^product "(.+)" price is (\d+\.\d+)$/
-     *
-     * @param string $productName
-     * @param float $price
      */
     public function setProductPrice(string $productName, float $price)
     {
@@ -435,9 +403,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^the product "(.+)" ecotax is (\d+\.\d+)$/
-     *
-     * @param string $productName
-     * @param float $ecotax
      */
     public function setProductEcotax(string $productName, float $ecotax): void
     {
@@ -452,10 +417,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^the ecotax for combination "(.+)" of the product "(.+)" is (\d+\.\d+)$/
-     *
-     * @param string $combinationName
-     * @param string $productName
-     * @param float $ecotax
      */
     public function setProductCombinationEcotax(string $combinationName, string $productName, float $ecotax): void
     {
@@ -471,10 +432,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^the price for combination "(.+)" of the product "(.+)" is (\d+\.\d+)$/
-     *
-     * @param string $combinationName
-     * @param string $productName
-     * @param float $price
      */
     public function setProductCombinationPrice(string $combinationName, string $productName, float $price): void
     {
@@ -491,9 +448,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Then /^the ecotax of the product "(.+)" should be (\d+\.\d+)$/
-     *
-     * @param string $productName
-     * @param float $ecotax
      */
     public function productCheckEcotax(string $productName, float $ecotax): void
     {
@@ -505,10 +459,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Then /^the ecotax for combination "(.+)" of the product "(.+)" should be (\d+\.\d+)$/
-     *
-     * @param string $combinationName
-     * @param string $productName
-     * @param float $ecotax
      */
     public function productCombinationCheckEcotax(string $combinationName, string $productName, float $ecotax): void
     {
@@ -522,9 +472,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^the product "(.+)" minimal quantity is (\d+)$/
-     *
-     * @param string $productName
-     * @param int $minimalQty
      */
     public function setProductMinimalQuantity(string $productName, int $minimalQty)
     {
@@ -536,8 +483,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^product "(.+)" can be ordered out of stock$/
-     *
-     * @param string $productName
      */
     public function productWithNameCanBeOrderedOutOfStock(string $productName): void
     {
@@ -547,8 +492,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^product "(.+)" cannot be ordered out of stock$/
-     *
-     * @param string $productName
      */
     public function productWithNameCannotBeOrderedOutOfStock(string $productName): void
     {
@@ -558,9 +501,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
         StockAvailable::setProductOutOfStock($this->getProductWithName($productName)->id, 0);
     }
 
-    /**
-     * @param string $productName
-     */
     public function checkProductWithNameExists(string $productName): void
     {
         $this->checkFixtureExists($this->products, 'Product', $productName);
@@ -665,10 +605,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
         $this->specificPrices = [];
     }
 
-    /**
-     * @param string $productName
-     * @param string $specificPriceName
-     */
     public function checkSpecificPriceWithNameExists(string $productName, string $specificPriceName): void
     {
         $this->checkFixtureExists($this->specificPrices[$productName], 'SpecificPrice', $specificPriceName);
@@ -707,10 +643,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given /^the combination "(.+)" of the product "(.+)" has a minimal quantity of (\d+)$/
-     *
-     * @param string $combinationName
-     * @param string $productName
-     * @param int $minimalQty
      */
     public function setProductCombinationMinimalQuantity(string $combinationName, string $productName, int $minimalQty)
     {
@@ -818,10 +750,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
         $this->combinations = [];
     }
 
-    /**
-     * @param string $productName
-     * @param string $combinationName
-     */
     public function checkCombinationWithNameExists(string $productName, string $combinationName): void
     {
         $this->checkFixtureExists($this->combinations[$productName], 'Combination', $combinationName);
@@ -943,18 +871,11 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
         $this->customizationsInCart = [];
     }
 
-    /**
-     * @param string $productName
-     * @param string $customizationFieldName
-     */
     public function checkCustomizationWithNameExists(string $productName, string $customizationFieldName): void
     {
         $this->checkFixtureExists($this->customizationFields[$productName], 'Customization field', $customizationFieldName);
     }
 
-    /**
-     * @param string $productName
-     */
     public function checkCustomizationIsInCart(string $productName): void
     {
         $this->checkFixtureExists($this->customizationsInCart, 'Customization for product named ' . $productName, $productName);

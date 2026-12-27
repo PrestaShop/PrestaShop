@@ -33,10 +33,6 @@ class SetSuppliersCommand
      */
     private $supplierIds;
 
-    /**
-     * @param int $productId
-     * @param array $supplierIds
-     */
     public function __construct(int $productId, array $supplierIds)
     {
         $this->productId = new ProductId($productId);

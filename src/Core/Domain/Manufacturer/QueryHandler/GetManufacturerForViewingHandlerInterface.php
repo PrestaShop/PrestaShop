@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Manufacturer\QueryResult\ViewableManufactu
 interface GetManufacturerForViewingHandlerInterface
 {
     /**
-     * @param GetManufacturerForViewing $query
-     *
      * @return ViewableManufacturer
      */
     public function handle(GetManufacturerForViewing $query);

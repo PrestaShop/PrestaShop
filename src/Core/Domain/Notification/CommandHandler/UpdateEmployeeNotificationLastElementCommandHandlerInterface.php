@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Notification\Command\UpdateEmployeeNotific
  */
 interface UpdateEmployeeNotificationLastElementCommandHandlerInterface
 {
-    /**
-     * @param UpdateEmployeeNotificationLastElementCommand $command
-     */
     public function handle(UpdateEmployeeNotificationLastElementCommand $command);
 }

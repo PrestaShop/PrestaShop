@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Store\Command\ToggleStoreStatusCommand;
  */
 interface ToggleStoreStatusHandlerInterface
 {
-    /**
-     * @param ToggleStoreStatusCommand $command
-     */
     public function handle(ToggleStoreStatusCommand $command): void;
 }

@@ -240,9 +240,6 @@ class AttachmentCore extends ObjectModel
     }
 
     /**
-     * @param int $productId
-     * @param int $attachmentId
-     *
      * @return bool true if success
      */
     public static function associateProductAttachment(int $productId, int $attachmentId): bool

@@ -21,10 +21,8 @@ class DuplicateProductInOrderInvoiceException extends DuplicateProductInOrderExc
     private $orderInvoiceNumber;
 
     /**
-     * @param string $orderInvoiceId
      * @param string $message
      * @param int $code
-     * @param Throwable|null $previous
      */
     public function __construct(string $orderInvoiceId, $message = '', $code = 0, ?Throwable $previous = null)
     {

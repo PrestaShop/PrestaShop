@@ -145,9 +145,6 @@ class MailsCatalogueLayersProviderTestCase extends AbstractCatalogueLayersProvid
         $this->assertResultIsAsExpected($expected, $catalogue);
     }
 
-    /**
-     * @param array $databaseContent
-     */
     protected function getProvider(array $databaseContent = []): CoreCatalogueLayersProvider
     {
         $providerDefinition = new MailsProviderDefinition();

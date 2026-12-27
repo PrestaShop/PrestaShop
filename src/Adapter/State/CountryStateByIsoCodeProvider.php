@@ -12,10 +12,6 @@ use State;
 
 class CountryStateByIsoCodeProvider
 {
-    /**
-     * @param string $isoCode
-     * @param int|null $countryId
-     */
     public function getStateIdByIsoCode(string $isoCode, ?int $countryId = null): int
     {
         return (int) State::getIdByIso($isoCode, $countryId);

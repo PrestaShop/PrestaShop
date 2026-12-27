@@ -21,11 +21,6 @@ class HashMapWhitelistFilterTest extends TestCase
         TestLazyArray::$countedPropertyCalls = 0;
     }
 
-    /**
-     * @param array $subject
-     * @param array $whitelist
-     * @param array $expectedResult
-     */
     #[DataProvider('provideTestCases')]
     public function testItOnlyKeepsWhitelistedKeysWithoutLosingValues(array $subject, array $whitelist, array $expectedResult): void
     {

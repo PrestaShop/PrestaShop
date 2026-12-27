@@ -24,10 +24,6 @@ final class RemoteLocalizationPackLoader extends AbstractLocalizationPackLoader
      */
     private $version;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     * @param Version $version
-     */
     public function __construct(ConfigurationInterface $configuration, Version $version)
     {
         $this->configuration = $configuration;

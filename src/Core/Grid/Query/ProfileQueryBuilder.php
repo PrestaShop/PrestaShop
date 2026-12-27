@@ -26,9 +26,7 @@ final class ProfileQueryBuilder extends AbstractDoctrineQueryBuilder
     private $languageId;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
      * @param int $contextLanguageId
      */
     public function __construct(
@@ -73,8 +71,6 @@ final class ProfileQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Get generic query builder.
-     *
-     * @param array $filters
      *
      * @return QueryBuilder
      */

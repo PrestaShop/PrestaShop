@@ -602,7 +602,6 @@ class Reader implements ReaderInterface
     /**
      * check if currency is still in use in some territory
      *
-     * @param array $currencyDates
      * @param int $currencyActiveDateThreshold timestamp after which currency should be used
      *
      * @return bool

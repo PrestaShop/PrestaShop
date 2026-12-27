@@ -34,12 +34,6 @@ class EditableZone
      */
     private $associatedShops;
 
-    /**
-     * @param ZoneId $zoneId
-     * @param string $name
-     * @param bool $enabled
-     * @param array $associatedShops
-     */
     public function __construct(ZoneId $zoneId, string $name, bool $enabled, array $associatedShops)
     {
         $this->zoneId = $zoneId;

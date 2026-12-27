@@ -27,9 +27,6 @@ class GetOrderForViewing
     private $productsSorting;
 
     /**
-     * @param int $orderId
-     * @param string $productsSorting
-     *
      * @throws OrderException
      * @throws InvalidSortingException
      */

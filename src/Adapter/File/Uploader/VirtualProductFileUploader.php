@@ -30,10 +30,6 @@ class VirtualProductFileUploader
      */
     private $virtualProductFileDir;
 
-    /**
-     * @param VirtualProductFileValidator $virtualProductFileValidator
-     * @param string $downloadDir
-     */
     public function __construct(
         VirtualProductFileValidator $virtualProductFileValidator,
         string $downloadDir
@@ -58,18 +54,11 @@ class VirtualProductFileUploader
         return $destination;
     }
 
-    /**
-     * @param string $filename
-     */
     public function remove(string $filename): void
     {
         $this->removeFile($this->virtualProductFileDir . $filename);
     }
 
-    /**
-     * @param string $newFilepath
-     * @param string|null $oldFilename
-     */
     public function replace(string $newFilepath, ?string $oldFilename): string
     {
         if ($oldFilename) {
@@ -80,9 +69,6 @@ class VirtualProductFileUploader
     }
 
     /**
-     * @param string $filePath
-     * @param string $destination
-     *
      * @throws FileUploadException
      */
     private function copyFile(string $filePath, string $destination): void
@@ -95,8 +81,6 @@ class VirtualProductFileUploader
     }
 
     /**
-     * @param string $filePath
-     *
      * @throws CannotUnlinkFileException
      */
     private function removeFile(string $filePath): void

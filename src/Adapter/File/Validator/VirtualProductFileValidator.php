@@ -28,9 +28,6 @@ class VirtualProductFileValidator
      */
     private $maxFileSizeInMegabytes;
 
-    /**
-     * @param string $maxFileSizeInMegabytes
-     */
     public function __construct(
         string $maxFileSizeInMegabytes
     ) {
@@ -38,8 +35,6 @@ class VirtualProductFileValidator
     }
 
     /**
-     * @param string $filePath
-     *
      * @throws InvalidFileException
      */
     public function validate(string $filePath): void
@@ -63,8 +58,6 @@ class VirtualProductFileValidator
     }
 
     /**
-     * @param string $filePath
-     *
      * @throws InvalidFileException
      */
     private function assertIsFile(string $filePath): void

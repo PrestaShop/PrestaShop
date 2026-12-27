@@ -68,8 +68,6 @@ class Repository implements CurrencyRepositoryInterface
     }
 
     /**
-     * @param array $currenciesData
-     *
      * @return CurrencyCollection
      */
     private function createCurrenciesFromData(array $currenciesData)
@@ -84,8 +82,6 @@ class Repository implements CurrencyRepositoryInterface
     }
 
     /**
-     * @param CurrencyData $currencyData
-     *
      * @return Currency
      */
     private function createCurrencyFromData(CurrencyData $currencyData)

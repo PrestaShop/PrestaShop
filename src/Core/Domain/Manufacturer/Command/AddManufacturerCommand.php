@@ -47,13 +47,10 @@ class AddManufacturerCommand
     private $shopAssociation;
 
     /**
-     * @param string $name
-     * @param bool $enabled
      * @param string[] $localizedShortDescriptions
      * @param string[] $localizedDescriptions
      * @param string[] $localizedMetaTitles
      * @param string[] $localizedMetaDescriptions
-     * @param array $shopAssociation
      */
     public function __construct(
         string $name,

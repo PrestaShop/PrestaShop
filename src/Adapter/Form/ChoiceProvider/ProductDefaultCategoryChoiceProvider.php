@@ -43,13 +43,6 @@ class ProductDefaultCategoryChoiceProvider implements ConfigurableFormChoiceProv
      */
     private $languageId;
 
-    /**
-     * @param int $homeCategoryId
-     * @param CategoryRepository $categoryRepository
-     * @param CategoryDisplayNameBuilder $categoryDisplayNameBuilder
-     * @param int $shopId
-     * @param int $languageId
-     */
     public function __construct(
         int $homeCategoryId,
         CategoryRepository $categoryRepository,
@@ -86,8 +79,6 @@ class ProductDefaultCategoryChoiceProvider implements ConfigurableFormChoiceProv
     }
 
     /**
-     * @param int $productId
-     *
      * @return array<string, int>
      */
     private function getChoicesForExistingProduct(int $productId): array
@@ -104,10 +95,6 @@ class ProductDefaultCategoryChoiceProvider implements ConfigurableFormChoiceProv
         return $choices;
     }
 
-    /**
-     * @param CategoryId $categoryId
-     * @param string $categoryName
-     */
     private function getDisplayName(CategoryId $categoryId, string $categoryName): string
     {
         return $this->categoryDisplayNameBuilder->build(

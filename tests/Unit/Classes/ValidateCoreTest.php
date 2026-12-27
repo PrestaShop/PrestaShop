@@ -88,7 +88,6 @@ class ValidateCoreTest extends TestCase
     }
 
     /**
-     * @param bool $expected
      * @param string|int|array<string|int|bool|array> $input
      */
     #[DataProvider('isArrayWithIdsDataProvider')]
@@ -97,10 +96,6 @@ class ValidateCoreTest extends TestCase
         $this->assertSame($expected, Validate::isArrayWithIds($input));
     }
 
-    /**
-     * @param bool $expected
-     * @param string $url
-     */
     #[DataProvider('isUrlDataProvider')]
     public function testIsUrl(bool $expected, string $url): void
     {

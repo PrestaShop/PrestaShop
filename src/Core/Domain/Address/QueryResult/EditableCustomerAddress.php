@@ -113,24 +113,6 @@ class EditableCustomerAddress
     private $requiredFields;
 
     /**
-     * @param AddressId $addressId
-     * @param CustomerId $customerId
-     * @param string $customerEmail
-     * @param string $addressAlias
-     * @param string $firstName
-     * @param string $lastName
-     * @param string $address
-     * @param string $city
-     * @param CountryId $countryId
-     * @param string $postCode
-     * @param string $dni
-     * @param string $company
-     * @param string $vatNumber
-     * @param string $address2
-     * @param StateIdInterface $stateId
-     * @param string $homePhone
-     * @param string $mobilePhone
-     * @param string $other
      * @param string[] $requiredFields
      */
     public function __construct(

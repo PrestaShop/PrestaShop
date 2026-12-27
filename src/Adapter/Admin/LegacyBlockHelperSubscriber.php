@@ -30,8 +30,6 @@ class LegacyBlockHelperSubscriber implements EventSubscriberInterface
     /**
      * Renders a Kpi block for a given legacy controller name.
      *
-     * @param RenderingHookEvent $event
-     *
      * @throws Exception
      */
     public function renderKpi(RenderingHookEvent $event)

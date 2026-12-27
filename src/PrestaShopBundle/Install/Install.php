@@ -964,8 +964,6 @@ class Install extends AbstractInstall
 
     /**
      * Sort addons categories by order field.
-     *
-     * @param array $themes
      */
     private function sortThemesByDisplayName(array $themes): array
     {

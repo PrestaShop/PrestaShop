@@ -18,12 +18,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\RedirectType;
 class RedirectTypeTest extends TestCase
 {
     /**
-     * @param string $type
-     * @param bool $isProductType
-     * @param bool $isCategoryType
-     * @param bool $isTypeNotFound
-     * @param bool $isTypeGone
-     *
      * @throws ProductConstraintException
      */
     #[DataProvider('getValidDataForCreation')]
@@ -54,8 +48,6 @@ class RedirectTypeTest extends TestCase
     }
 
     /**
-     * @param string $type
-     *
      * @throws ProductConstraintException
      */
     #[DataProvider('getInvalidDataForCreation')]

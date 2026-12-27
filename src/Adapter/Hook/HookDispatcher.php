@@ -51,9 +51,7 @@ class HookDispatcher extends EventDispatcher implements HookDispatcherInterface
 
     /**
      * @param RequestStack|null $requestStack (nullable to preserve backward compatibility)
-     * @param iterable|null $hookSubscribers
      * @param HookRegistry|null $hookRegistry (nullable to preserve backward compatibility)
-     * @param bool $isDebug
      */
     public function __construct(
         ?RequestStack $requestStack = null,
@@ -72,9 +70,6 @@ class HookDispatcher extends EventDispatcher implements HookDispatcherInterface
 
     /**
      * This override will check if $event is an instance of HookEvent.
-     *
-     * @param object $event
-     * @param string|null $eventName
      *
      * @return Event|HookEvent
      *

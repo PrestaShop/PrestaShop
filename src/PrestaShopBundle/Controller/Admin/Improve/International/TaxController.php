@@ -37,9 +37,6 @@ class TaxController extends PrestaShopAdminController
 {
     /**
      * Show taxes page.
-     *
-     * @param Request $request
-     * @param TaxFilters $filters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -65,8 +62,6 @@ class TaxController extends PrestaShopAdminController
 
     /**
      * Process tax options configuration form.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_taxes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_taxes_index')]
@@ -93,9 +88,6 @@ class TaxController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_taxes_index');
     }
 
-    /**
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_taxes_index')]
     public function createAction(
         Request $request,
@@ -146,9 +138,6 @@ class TaxController extends PrestaShopAdminController
 
     /**
      * Handles tax edit
-     *
-     * @param Request $request
-     * @param int $taxId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_taxes_index')]
     public function editAction(
@@ -207,8 +196,6 @@ class TaxController extends PrestaShopAdminController
 
     /**
      * Deletes tax.
-     *
-     * @param int $taxId
      */
     #[DemoRestricted(redirectRoute: 'admin_taxes_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_taxes_index')]
@@ -228,8 +215,6 @@ class TaxController extends PrestaShopAdminController
 
     /**
      * Toggles status.
-     *
-     * @param int $taxId
      */
     #[DemoRestricted(redirectRoute: 'admin_taxes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_taxes_index')]
@@ -252,8 +237,6 @@ class TaxController extends PrestaShopAdminController
 
     /**
      * Enables taxes status on bulk action.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_taxes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_taxes_index')]
@@ -275,8 +258,6 @@ class TaxController extends PrestaShopAdminController
 
     /**
      * Disables taxes status on bulk action.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_taxes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_taxes_index')]
@@ -298,8 +279,6 @@ class TaxController extends PrestaShopAdminController
 
     /**
      * Delete taxes on bulk action.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_taxes_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_taxes_index')]

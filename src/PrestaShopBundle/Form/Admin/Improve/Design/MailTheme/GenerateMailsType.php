@@ -30,13 +30,6 @@ class GenerateMailsType extends TranslatorAwareType
      */
     private $configuration;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param ConfigurationInterface $configuration
-     * @param array $mailThemes
-     * @param array $themes
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

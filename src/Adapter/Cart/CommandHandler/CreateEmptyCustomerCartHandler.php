@@ -46,8 +46,6 @@ final class CreateEmptyCustomerCartHandler implements CreateEmptyCustomerCartHan
     }
 
     /**
-     * @param Customer $customer
-     *
      * @throws PrestaShopException
      */
     private function createEmptyCustomerCart(Customer $customer): Cart

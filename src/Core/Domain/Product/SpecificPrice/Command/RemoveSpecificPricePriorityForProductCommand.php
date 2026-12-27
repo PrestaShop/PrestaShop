@@ -16,9 +16,6 @@ class RemoveSpecificPricePriorityForProductCommand
      */
     private $productId;
 
-    /**
-     * @param int $productId
-     */
     public function __construct(
         int $productId
     ) {

@@ -11,8 +11,5 @@ use PrestaShop\PrestaShop\Core\Domain\Attachment\ValueObject\AttachmentId;
 
 interface AddAttachmentHandlerInterface
 {
-    /**
-     * @param AddAttachmentCommand $command
-     */
     public function handle(AddAttachmentCommand $command): AttachmentId;
 }

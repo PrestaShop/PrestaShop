@@ -20,9 +20,6 @@ class DeleteTitleCommand
      */
     private $titleId;
 
-    /**
-     * @param int $titleId
-     */
     public function __construct(int $titleId)
     {
         $this->titleId = new TitleId($titleId);

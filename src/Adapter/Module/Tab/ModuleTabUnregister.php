@@ -66,9 +66,6 @@ class ModuleTabUnregister
         }
     }
 
-    /**
-     * @param ModuleInterface $module
-     */
     public function disableTabs(ModuleInterface $module)
     {
         $this->tabRepository->changeEnabledByModuleName($module->get('name'), false);
@@ -100,8 +97,6 @@ class ModuleTabUnregister
     /**
      * When we add a level of children in the menu tabs, we created a dummy parent.
      * We must delete it when it has no more children than the original tab.
-     *
-     * @param Tab $tab
      */
     private function removeDuplicatedParent(Tab $tab)
     {

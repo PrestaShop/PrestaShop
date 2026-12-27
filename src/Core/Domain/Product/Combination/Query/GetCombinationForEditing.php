@@ -26,9 +26,6 @@ class GetCombinationForEditing
      */
     private $shopConstraint;
 
-    /**
-     * @param int $combinationId
-     */
     public function __construct(
         int $combinationId,
         ShopConstraint $shopConstraint

@@ -35,9 +35,7 @@ class GenerateProductCombinationsCommand
     private $shopConstraint;
 
     /**
-     * @param int $productId
      * @param array<int, array<int>> $groupedAttributeIds key-value pairs where key is the attribute group id and value is the list of that group attribute ids
-     * @param ShopConstraint $shopConstraint
      */
     public function __construct(
         int $productId,
@@ -65,8 +63,6 @@ class GenerateProductCombinationsCommand
     }
 
     /**
-     * @param array $groupedAttributeIds
-     *
      * @throws AttributeConstraintException
      * @throws AttributeGroupConstraintException
      */

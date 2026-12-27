@@ -38,11 +38,6 @@ class SearchProducts
     private $orderId;
 
     /**
-     * @param string $phrase
-     * @param int $resultsLimit
-     * @param string $isoCode
-     * @param int|null $orderId
-     *
      * @throws ProductSearchEmptyPhraseException
      * @throws CurrencyConstraintException
      */
@@ -85,8 +80,6 @@ class SearchProducts
     }
 
     /**
-     * @param int $orderId
-     *
      * @throws OrderException
      */
     private function setOrderId(int $orderId): void
@@ -95,8 +88,6 @@ class SearchProducts
     }
 
     /**
-     * @param string $phrase
-     *
      * @throws ProductSearchEmptyPhraseException
      */
     private function assertIsNotEmptyString(string $phrase): void

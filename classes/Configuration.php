@@ -99,10 +99,6 @@ class ConfigurationCore extends ObjectModel
     }
 
     /**
-     * @param string $key
-     * @param int|null $idShopGroup
-     * @param int|null $idShop
-     *
      * @return int Configuration key ID
      */
     public static function getIdByNameFromGivenContext(string $key, ?int $idShopGroup, ?int $idShop): int
@@ -603,11 +599,6 @@ class ConfigurationCore extends ObjectModel
         self::deleteById($configurationId);
     }
 
-    /**
-     * @param string $key
-     * @param int|null $idShopGroup
-     * @param int|null $idShop
-     */
     public static function deleteFromGivenContext(string $key, ?int $idShopGroup, ?int $idShop): void
     {
         $configurationId = Configuration::getIdByNameFromGivenContext($key, $idShopGroup, $idShop);

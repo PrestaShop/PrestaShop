@@ -247,7 +247,6 @@ class CategoryDataProvider
 
     /**
      * @param int|null $idLang
-     * @param Shop|null $shop
      *
      * @return Category
      */

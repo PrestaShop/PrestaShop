@@ -91,9 +91,6 @@ class DataFormatterExtension extends AbstractExtension
      *  arrayPluck(['first_name' => 'John', 'last_name' => 'Doe'], ['first_name']) => ['first_name' => 'John']
      *  arrayPluck(['first_name' => 'John', 'last_name' => 'Doe'], ['first_name' => 'name']) => ['name' => 'John']
      *
-     * @param array $array
-     * @param array $extractedKeys
-     *
      * @return array
      */
     public function arrayPluck(array $array, array $extractedKeys)

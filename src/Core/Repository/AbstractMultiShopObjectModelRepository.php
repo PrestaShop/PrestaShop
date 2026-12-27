@@ -32,12 +32,6 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
     use ShopConstraintTrait;
 
     /**
-     * @param int $id
-     * @param string $objectModelClass
-     * @param string $exceptionClass
-     * @param ShopId $shopId
-     * @param string $shopAssociationClass
-     *
      * @throws CoreException
      * @throws ShopAssociationNotFound
      */
@@ -55,10 +49,7 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
     }
 
     /**
-     * @param ObjectModel $objectModel
      * @param ShopId[] $shopIds
-     * @param string $exceptionClass
-     * @param int $errorCode
      */
     protected function addObjectModelToShops(ObjectModel $objectModel, array $shopIds, string $exceptionClass, int $errorCode = 0): int
     {
@@ -70,10 +61,7 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
     }
 
     /**
-     * @param ObjectModel $objectModel
      * @param ShopId[] $shopIds
-     * @param string $exceptionClass
-     * @param int $errorCode
      *
      * @throws CoreException
      */
@@ -93,11 +81,8 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
     }
 
     /**
-     * @param ObjectModel $objectModel
      * @param array<int|string, string|int[]> $propertiesToUpdate
      * @param ShopId[] $shopIds
-     * @param string $exceptionClass
-     * @param int $errorCode
      *
      * @throws CoreException
      */
@@ -112,11 +97,6 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
         $this->updateObjectModelForShops($objectModel, $shopIds, $exceptionClass, $errorCode);
     }
 
-    /**
-     * @param int $id
-     * @param string $objectModelClassName
-     * @param ShopId $shopId
-     */
     protected function hasShopAssociation(int $id, string $objectModelClassName, ShopId $shopId): bool
     {
         $modelDefinition = $objectModelClassName::$definition;
@@ -155,11 +135,6 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
     }
 
     /**
-     * @param int $id
-     * @param string $objectModelClassName
-     * @param ShopId $shopId
-     * @param string $shopAssociationExceptionClass
-     *
      * @throws ShopAssociationNotFound
      */
     protected function checkShopAssociation(
@@ -179,10 +154,7 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
     }
 
     /**
-     * @param ObjectModel $objectModel
      * @param ShopId[] $shopIds
-     * @param string $exceptionClass
-     * @param int $errorCode
      *
      * @throws CoreException
      */
@@ -219,9 +191,6 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
     }
 
     /**
-     * @param int $id
-     * @param string $objectModelClassName
-     *
      * @return int[]
      *
      * @throws ShopDefinitionNotFound

@@ -12,10 +12,6 @@ use PrestaShop\PrestaShop\Core\Localization\Currency\PatternTransformer;
 
 class PatternTransformerTest extends TestCase
 {
-    /**
-     * @param string $basePattern
-     * @param array $transformations
-     */
     #[DataProvider('getDataForTestTransform')]
     public function testTransform(string $basePattern, array $transformations)
     {
@@ -108,10 +104,6 @@ class PatternTransformerTest extends TestCase
         ];
     }
 
-    /**
-     * @param string $expectedTransformationType
-     * @param array $patterns
-     */
     #[DataProvider('getDataForTestGetTransformationType')]
     public function testGetTransformationType(string $expectedTransformationType, array $patterns)
     {

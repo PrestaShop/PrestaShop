@@ -45,11 +45,6 @@ class LocalizationExtension extends AbstractExtension
         ];
     }
 
-    /**
-     * @param float $price
-     * @param string|null $currencyCode
-     * @param string|null $locale
-     */
     public function priceFormat(float $price, ?string $currencyCode = null, ?string $locale = null): string
     {
         if (null !== $locale) {

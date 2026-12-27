@@ -44,12 +44,6 @@ class SearchCombinationsForAssociationHandler implements SearchCombinationsForAs
      */
     protected $combinationNameBuilder;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param AttributeRepository $attributeRepository
-     * @param ProductImagePathFactory $productImagePathFactory
-     * @param CombinationNameBuilderInterface $combinationNameBuilder
-     */
     public function __construct(
         ProductRepository $productRepository,
         AttributeRepository $attributeRepository,
@@ -83,9 +77,6 @@ class SearchCombinationsForAssociationHandler implements SearchCombinationsForAs
         return $productsForAssociation;
     }
 
-    /**
-     * @param array $foundCombination
-     */
     protected function createResult(array $foundCombination, LanguageId $languageId): CombinationForAssociation
     {
         if (!empty($foundCombination['combination_image_id'])) {

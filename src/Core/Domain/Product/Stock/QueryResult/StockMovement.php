@@ -67,14 +67,11 @@ class StockMovement
     protected $deltaQuantity;
 
     /**
-     * @param string $type
      * @param string[] $dates
      * @param int[] $stockMovementIds
      * @param int[] $stockIds
      * @param int[] $orderIds
      * @param int[] $employeeIds
-     * @param string|null $employeeName
-     * @param int $deltaQuantity
      * @param int[] $apiClientIds
      * @param string[] $apiClientNames
      */
@@ -165,13 +162,10 @@ class StockMovement
     }
 
     /**
-     * @param string $fromDate
-     * @param string $toDate
      * @param string[]|int[] $stockMovementIds
      * @param string[]|int[] $stockIds
      * @param string[]|int[] $orderIds
      * @param string[]|int[] $employeeIds
-     * @param int $deltaQuantity
      * @param int[] $apiClientIds
      * @param string[] $apiClientNames
      */

@@ -73,11 +73,8 @@ class CoreCatalogueLayersProvider implements CatalogueLayersProviderInterface
     private $extraPropertyTranslationExtractor;
 
     /**
-     * @param DatabaseTranslationLoader $databaseTranslationLoader
-     * @param string $resourceDirectory
      * @param array<int, string> $filenameFilters
      * @param array<int, string> $translationDomains
-     * @param ExtraPropertyTranslationExtractor $extraPropertyTranslationExtractor
      */
     public function __construct(
         DatabaseTranslationLoader $databaseTranslationLoader,

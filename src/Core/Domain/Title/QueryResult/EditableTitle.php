@@ -32,9 +32,7 @@ class EditableTitle
     protected int $height;
 
     /**
-     * @param int $titleId
      * @param array<string> $localizedNames
-     * @param int $gender
      */
     public function __construct(
         int $titleId,

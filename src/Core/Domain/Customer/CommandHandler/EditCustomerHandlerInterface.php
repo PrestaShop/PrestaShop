@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Command\EditCustomerCommand;
  */
 interface EditCustomerHandlerInterface
 {
-    /**
-     * @param EditCustomerCommand $command
-     */
     public function handle(EditCustomerCommand $command);
 }

@@ -767,8 +767,6 @@ class LanguageCore extends ObjectModel implements LanguageInterface
 
     /**
      * Provides locale by language id (e.g. en-US, fr-FR, ru-RU)
-     *
-     * @param int $langId
      */
     public static function getLocaleById(int $langId): ?string
     {
@@ -1403,7 +1401,6 @@ class LanguageCore extends ObjectModel implements LanguageInterface
      *
      * @param string $iso Language ISO code
      * @param array $params Optional parameters for self::checkAndAddLanguage
-     * @param array $errors
      *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -1628,10 +1625,6 @@ class LanguageCore extends ObjectModel implements LanguageInterface
     /**
      * untranslate then re-translate duplicated rows in tables with pattern xxx_lang.
      *
-     * @param DataLangCore $classObject
-     * @param LanguageCore $lang
-     * @param Shop $shop
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -1783,8 +1776,6 @@ class LanguageCore extends ObjectModel implements LanguageInterface
     }
 
     /**
-     * @param string $locale
-     *
      * @return array<string, string>
      */
     private function getCountries(string $locale): array

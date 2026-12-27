@@ -39,9 +39,6 @@ class CustomerThreadController extends PrestaShopAdminController
 {
     /**
      * Show list of customer threads
-     *
-     * @param Request $request
-     * @param CustomerThreadFilter $filters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -62,9 +59,6 @@ class CustomerThreadController extends PrestaShopAdminController
 
     /**
      * View customer thread
-     *
-     * @param Request $request
-     * @param int $customerThreadId
      *
      * @return Response
      */
@@ -105,7 +99,6 @@ class CustomerThreadController extends PrestaShopAdminController
     /**
      * Reply to customer thread
      *
-     * @param Request $request
      * @param int $customerThreadId
      *
      * @return RedirectResponse
@@ -161,9 +154,6 @@ class CustomerThreadController extends PrestaShopAdminController
     /**
      * Update customer thread status
      *
-     * @param int $customerThreadId
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_customer_threads_index')]
@@ -178,9 +168,6 @@ class CustomerThreadController extends PrestaShopAdminController
 
     /**
      * Updates customer thread status directly from list page.
-     *
-     * @param int $customerThreadId
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_customer_threads')]
     public function updateStatusFromListAction(int $customerThreadId, Request $request): RedirectResponse
@@ -193,7 +180,6 @@ class CustomerThreadController extends PrestaShopAdminController
     /**
      * Forward customer thread to another employee
      *
-     * @param Request $request
      * @param int $customerThreadId
      *
      * @return RedirectResponse
@@ -270,8 +256,6 @@ class CustomerThreadController extends PrestaShopAdminController
 
     /**
      * Delete customer thread
-     *
-     * @param int $customerThreadId
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_customer_threads')]
     public function deleteAction(int $customerThreadId): RedirectResponse
@@ -290,8 +274,6 @@ class CustomerThreadController extends PrestaShopAdminController
 
     /**
      * Bulk delete customer thread
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_customer_threads')]
     public function bulkDeleteAction(Request $request): RedirectResponse
@@ -350,8 +332,6 @@ class CustomerThreadController extends PrestaShopAdminController
 
     /**
      * Collects customer thread IDs from request.
-     *
-     * @param Request $request
      */
     private function getBulkCustomerThreadsFromRequest(Request $request): array
     {

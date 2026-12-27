@@ -27,10 +27,6 @@ final class CatalogPriceRuleGridDataFactory implements GridDataFactoryInterface
      */
     private $translator;
 
-    /**
-     * @param GridDataFactoryInterface $priceRuleDataFactory
-     * @param TranslatorInterface $translator
-     */
     public function __construct(GridDataFactoryInterface $priceRuleDataFactory, TranslatorInterface $translator)
     {
         $this->priceRuleDataFactory = $priceRuleDataFactory;
@@ -56,8 +52,6 @@ final class CatalogPriceRuleGridDataFactory implements GridDataFactoryInterface
     }
 
     /**
-     * @param array $priceRules
-     *
      * @return array
      */
     private function applyModification(array $priceRules)

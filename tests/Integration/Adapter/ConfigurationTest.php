@@ -55,33 +55,18 @@ class ConfigurationTest extends KernelTestCase
         $this->configuration = $container->get('prestashop.adapter.legacy.configuration');
     }
 
-    /**
-     * @param array $setParams
-     * @param array $getParams
-     * @param string $expectedResult
-     */
     #[DataProvider('getProvider')]
     public function testGet(array $setParams, array $getParams, string $expectedResult): void
     {
         $this->setAndGetValuesForTesting($setParams, $getParams, $expectedResult);
     }
 
-    /**
-     * @param array $setParams
-     * @param array $getParams
-     * @param string|null $expectedResult
-     */
     #[DataProvider('getWithStrictParameterProvider')]
     public function testGetWithSrictParameter(array $setParams, array $getParams, ?string $expectedResult): void
     {
         $this->setAndGetValuesForTesting($setParams, $getParams, $expectedResult);
     }
 
-    /**
-     * @param array $setParams
-     * @param array $getParams
-     * @param bool $expectedResult
-     */
     #[DataProvider('hasProvider')]
     public function testHas(array $setParams, array $getParams, bool $expectedResult): void
     {
@@ -569,11 +554,6 @@ class ConfigurationTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @param array $setParams
-     * @param array $getParams
-     * @param string|null $expectedResult
-     */
     private function setAndGetValuesForTesting(array $setParams, array $getParams, ?string $expectedResult): void
     {
         if (!empty($setParams) && isset($setParams['key'])) {

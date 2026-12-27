@@ -28,9 +28,6 @@ class DeleteCustomerThreadHandler implements DeleteCustomerThreadHandlerInterfac
         $this->customerThreadRepository = $customerThreadRepository;
     }
 
-    /**
-     * @param DeleteCustomerThreadCommand $command
-     */
     public function handle(DeleteCustomerThreadCommand $command): void
     {
         $this->customerThreadRepository->delete($command->getCustomerThreadId());

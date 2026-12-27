@@ -24,9 +24,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @When /^I bulk change status to be (enabled|disabled) for following products:$/
-     *
-     * @param bool $status
-     * @param TableNode $productsList
      */
     public function bulkUpdateStatusForDefaultShop(bool $status, TableNode $productsList): void
     {
@@ -35,10 +32,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When /^I bulk change status to be (enabled|disabled) for following products for shop "([^"]+)":$/
-     *
-     * @param bool $status
-     * @param string $shopReference
-     * @param TableNode $productsList
      */
     public function bulkUpdateStatusForSpecificShop(bool $status, string $shopReference, TableNode $productsList): void
     {
@@ -47,10 +40,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When /^I bulk change status to be (enabled|disabled) for following products for shops "([^"]+)":$/
-     *
-     * @param bool $status
-     * @param string $shopReferences
-     * @param TableNode $productsList
      */
     public function bulkUpdateStatusForSpecificShopCollection(bool $status, string $shopReferences, TableNode $productsList): void
     {
@@ -59,10 +48,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When /^I bulk change status to be (enabled|disabled) for following products for shop group "([^"]+)":$/
-     *
-     * @param bool $status
-     * @param string $shopGroupReference
-     * @param TableNode $productsList
      */
     public function bulkUpdateStatusForShopGroup(bool $status, string $shopGroupReference, TableNode $productsList): void
     {
@@ -71,9 +56,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When /^I bulk change status to be (enabled|disabled) for following products for all shops:$/
-     *
-     * @param bool $status
-     * @param TableNode $productsList
      */
     public function bulkUpdateStatusForAllShops(bool $status, TableNode $productsList): void
     {
@@ -84,9 +66,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
      * @When /^I (enable|disable) product "([^"]+)"$/
      *
      * status transformation handled by @see StringToBoolTransformContext
-     *
-     * @param bool $status
-     * @param string $productReference
      */
     public function updateStatusForDefaultShop(bool $status, string $productReference): void
     {
@@ -97,10 +76,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
      * @When /^I (enable|disable) product "([^"]+)" for shop "([^"]+)"$/
      *
      * status transformation handled by @see StringToBoolTransformContext
-     *
-     * @param bool $status
-     * @param string $productReference
-     * @param string $shopReference
      */
     public function updateStatusForSpecificShop(bool $status, string $productReference, string $shopReference): void
     {
@@ -111,9 +86,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
      * @When /^I (enable|disable) product "([^"]+)" for all shops$/
      *
      * status transformation handled by @see StringToBoolTransformContext
-     *
-     * @param bool $status
-     * @param string $productReference
      */
     public function updateStatusForAllShops(bool $status, string $productReference): void
     {
@@ -124,10 +96,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
      * @When /^I (enable|disable) product "([^"]+)" for shop group "([^"]+)"$/
      *
      * status transformation handled by @see StringToBoolTransformContext
-     *
-     * @param bool $status
-     * @param string $productReference
-     * @param string $shopGroupReference
      */
     public function updateStatusForShopGroup(bool $status, string $productReference, string $shopGroupReference): void
     {
@@ -138,9 +106,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
      * @Then /^product "(.*)" should be (enabled|disabled)$/
      *
      * status transformation handled by @see StringToBoolTransformContext
-     *
-     * @param string $productReference
-     * @param bool $expectedStatus
      */
     public function assertStatus(string $productReference, bool $expectedStatus): void
     {
@@ -152,10 +117,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
      * @Then /^product "(.*)" should be (enabled|disabled) for shops "(.*)"$/
      *
      * Status transformation handled by @see StringToBoolTransformContext
-     *
-     * @param string $productReference
-     * @param bool $expectedStatus
-     * @param string $shopReferences
      */
     public function assertStatusForShops(string $productReference, bool $expectedStatus, string $shopReferences): void
     {
@@ -177,8 +138,6 @@ class UpdateStatusFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then I should get an error that online data are invalid for products:
-     *
-     * @param TableNode $productsList
      */
     public function assertExceptionRoseForProducts(TableNode $productsList): void
     {

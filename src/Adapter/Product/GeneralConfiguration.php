@@ -39,10 +39,6 @@ class GeneralConfiguration extends AbstractMultistoreConfiguration
      */
     private $specificPricePriorityUpdater;
 
-    /**
-     * @param Configuration $configuration
-     * @param SpecificPricePriorityUpdater $specificPricePriorityUpdater
-     */
     public function __construct(
         Configuration $configuration,
         Context $shopContext,

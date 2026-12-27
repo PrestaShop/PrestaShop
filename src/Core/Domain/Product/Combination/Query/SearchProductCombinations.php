@@ -40,12 +40,6 @@ class SearchProductCombinations
      */
     private $limit;
 
-    /**
-     * @param int $productId
-     * @param int $languageId
-     * @param ShopConstraint $shopConstraint
-     * @param string $searchPhrase
-     */
     public function __construct(
         int $productId,
         int $languageId,

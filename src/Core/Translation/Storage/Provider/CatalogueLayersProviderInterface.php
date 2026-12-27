@@ -40,8 +40,6 @@ interface CatalogueLayersProviderInterface
      * Gets the file translated catalogue : it's the translations in a specific language.
      * It's stored in filesystem and given by language pack or a module developer.
      *
-     * @param string $locale
-     *
      * @throws TranslationFilesNotFoundException
      */
     public function getFileTranslatedCatalogue(string $locale): MessageCatalogue;
@@ -49,8 +47,6 @@ interface CatalogueLayersProviderInterface
     /**
      * Gets the User modified catalogue : It's the translations made by the user himself.
      * It's done from the Admin and stored in DB.
-     *
-     * @param string $locale
      */
     public function getUserTranslatedCatalogue(string $locale): MessageCatalogue;
 }

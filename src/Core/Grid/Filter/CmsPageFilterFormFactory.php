@@ -32,11 +32,6 @@ final class CmsPageFilterFormFactory implements GridFilterFormFactoryInterface
      */
     private $requestStack;
 
-    /**
-     * @param GridFilterFormFactoryInterface $formFactory
-     * @param UrlGeneratorInterface $urlGenerator
-     * @param RequestStack $requestStack
-     */
     public function __construct(
         GridFilterFormFactoryInterface $formFactory,
         UrlGeneratorInterface $urlGenerator,

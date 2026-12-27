@@ -25,7 +25,6 @@ final class ImportDirectory
     private $adminDir;
 
     /**
-     * @param ConfigurationInterface $configuration
      * @param string|null $adminDir the container knows the admin folder even when _PS_ADMIN_DIR_ is
      *                              undefined, which is the case under bin/console
      */

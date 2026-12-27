@@ -42,8 +42,6 @@ class ConfigurationMap
     /**
      * Returns the ps_configuration configuration name for "closed status" of the provided card
      *
-     * @param ShowcaseCard $cardName
-     *
      * @return string
      *
      * @throws ShowcaseCardException If there's no configuration for that showcase card

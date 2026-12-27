@@ -27,11 +27,6 @@ class CategoryInformation
      */
     private $displayName;
 
-    /**
-     * @param int $id
-     * @param string $name
-     * @param string $displayName
-     */
     public function __construct(
         int $id,
         string $name,

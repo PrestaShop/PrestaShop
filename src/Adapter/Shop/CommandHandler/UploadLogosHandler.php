@@ -39,11 +39,6 @@ final class UploadLogosHandler implements UploadLogosHandlerInterface
      */
     private $hookDispatcher;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     * @param LogoUploader $logoUploader
-     * @param HookDispatcherInterface $hookDispatcher
-     */
     public function __construct(
         ConfigurationInterface $configuration,
         LogoUploader $logoUploader,
@@ -87,9 +82,6 @@ final class UploadLogosHandler implements UploadLogosHandlerInterface
         $this->hookDispatcher->dispatchWithParameters('actionAdminThemesControllerUpdate_optionsAfter');
     }
 
-    /**
-     * @param UploadedFile $uploadedFile
-     */
     private function uploadHeaderLogo(UploadedFile $uploadedFile)
     {
         $this->setUploadedFileToBeCompatibleWithLegacyUploader(ShopLogoSettings::HEADER_LOGO_FILE_NAME, $uploadedFile);
@@ -97,9 +89,6 @@ final class UploadLogosHandler implements UploadLogosHandlerInterface
         $this->logoUploader->updateHeader();
     }
 
-    /**
-     * @param UploadedFile $uploadedFile
-     */
     private function uploadMailLogo(UploadedFile $uploadedFile)
     {
         $this->setUploadedFileToBeCompatibleWithLegacyUploader(ShopLogoSettings::MAIL_LOGO_FILE_NAME, $uploadedFile);
@@ -107,9 +96,6 @@ final class UploadLogosHandler implements UploadLogosHandlerInterface
         $this->logoUploader->updateMail();
     }
 
-    /**
-     * @param UploadedFile $uploadedHeaderLogo
-     */
     private function uploadInvoiceLogo(UploadedFile $uploadedHeaderLogo)
     {
         $this->setUploadedFileToBeCompatibleWithLegacyUploader(ShopLogoSettings::INVOICE_LOGO_FILE_NAME, $uploadedHeaderLogo);
@@ -117,9 +103,6 @@ final class UploadLogosHandler implements UploadLogosHandlerInterface
         $this->logoUploader->updateInvoice();
     }
 
-    /**
-     * @param UploadedFile $uploadedHeaderLogo
-     */
     private function uploadFavicon(UploadedFile $uploadedHeaderLogo)
     {
         $this->setUploadedFileToBeCompatibleWithLegacyUploader(ShopLogoSettings::FAVICON_FILE_NAME, $uploadedHeaderLogo);
@@ -129,7 +112,6 @@ final class UploadLogosHandler implements UploadLogosHandlerInterface
 
     /**
      * @param string $legacyFileName
-     * @param UploadedFile $uploadedFile
      *
      * @return array
      */

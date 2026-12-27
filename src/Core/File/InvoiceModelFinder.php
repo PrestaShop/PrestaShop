@@ -19,9 +19,6 @@ final class InvoiceModelFinder implements FileFinderInterface
      */
     private $invoiceModelDirectories;
 
-    /**
-     * @param array $invoiceModelDirectories
-     */
     public function __construct(array $invoiceModelDirectories)
     {
         $this->invoiceModelDirectories = $invoiceModelDirectories;

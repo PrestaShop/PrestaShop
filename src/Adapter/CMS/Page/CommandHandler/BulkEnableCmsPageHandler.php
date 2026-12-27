@@ -36,8 +36,6 @@ final class BulkEnableCmsPageHandler extends AbstractCmsPageHandler implements B
     }
 
     /**
-     * @param BulkEnableCmsPageCommand $command
-     *
      * @throws CannotEnableCmsPageException
      * @throws CmsPageException
      * @throws PrestaShopException

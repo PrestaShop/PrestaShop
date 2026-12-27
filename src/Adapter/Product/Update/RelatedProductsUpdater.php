@@ -25,9 +25,6 @@ class RelatedProductsUpdater
      */
     private $productRepository;
 
-    /**
-     * @param ProductRepository $productRepository
-     */
     public function __construct(
         ProductRepository $productRepository
     ) {
@@ -35,7 +32,6 @@ class RelatedProductsUpdater
     }
 
     /**
-     * @param ProductId $productId
      * @param ProductId[] $relatedProductIds
      */
     public function setRelatedProducts(ProductId $productId, array $relatedProductIds): void
@@ -55,9 +51,6 @@ class RelatedProductsUpdater
     }
 
     /**
-     * @param Product $product
-     * @param array $relatedProductIds
-     *
      * @throws CoreException
      */
     private function insertRelatedProducts(Product $product, array $relatedProductIds): void
@@ -77,8 +70,6 @@ class RelatedProductsUpdater
     }
 
     /**
-     * @param Product $product
-     *
      * @throws CannotUpdateProductException
      * @throws CoreException
      */

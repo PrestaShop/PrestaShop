@@ -41,8 +41,6 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param GroupId $customerGroupId
-     *
      * @throws CoreException
      * @throws GroupNotFoundException
      */
@@ -59,8 +57,6 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param GroupId $groupId
-     *
      * @throws GroupNotFoundException
      */
     public function assertGroupExists(GroupId $groupId): void
@@ -73,8 +69,6 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param CustomerGroup $customerGroup
-     *
      * @throws CoreException
      */
     public function create(CustomerGroup $customerGroup): GroupId
@@ -89,8 +83,6 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $customerGroupId
-     *
      * @return int[]
      */
     public function getAssociatedShopIds(int $customerGroupId): array
@@ -297,9 +289,6 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
         }
     }
 
-    /**
-     * @param CustomerGroup $customerGroup
-     */
     public function partialUpdate(CustomerGroup $customerGroup, array $propertiesToUpdate): void
     {
         $this->partiallyUpdateObjectModel($customerGroup, $propertiesToUpdate, CannotUpdateGroupException::class);

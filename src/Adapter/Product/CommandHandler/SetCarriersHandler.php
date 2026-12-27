@@ -24,9 +24,6 @@ class SetCarriersHandler implements SetCarriersHandlerInterface
      */
     private $productRepository;
 
-    /**
-     * @param ProductRepository $productRepository
-     */
     public function __construct(
         ProductRepository $productRepository
     ) {

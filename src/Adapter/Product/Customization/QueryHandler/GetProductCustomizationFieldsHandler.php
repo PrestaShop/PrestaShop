@@ -27,9 +27,6 @@ final class GetProductCustomizationFieldsHandler implements GetProductCustomizat
      */
     private $customizationFieldRepository;
 
-    /**
-     * @param CustomizationFieldRepository $customizationFieldRepository
-     */
     public function __construct(
         CustomizationFieldRepository $customizationFieldRepository
     ) {
@@ -51,10 +48,6 @@ final class GetProductCustomizationFieldsHandler implements GetProductCustomizat
         return $customizationFields;
     }
 
-    /**
-     * @param CustomizationFieldId $fieldId
-     * @param ShopId $shopId
-     */
     private function buildCustomizationField(CustomizationFieldId $fieldId, ShopId $shopId): CustomizationField
     {
         $fieldEntity = $this->customizationFieldRepository->getForShop($fieldId, $shopId);

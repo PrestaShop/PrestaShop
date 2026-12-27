@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Command\DeleteManufacturerCom
  */
 interface DeleteManufacturerHandlerInterface
 {
-    /**
-     * @param DeleteManufacturerCommand $command
-     */
     public function handle(DeleteManufacturerCommand $command);
 }

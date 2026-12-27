@@ -26,10 +26,6 @@ final class UpdateProductSuppliersHandler extends AbstractProductSupplierHandler
      */
     private $productSupplierUpdater;
 
-    /**
-     * @param ProductSupplierUpdater $productSupplierUpdater
-     * @param ProductSupplierRepository $productSupplierRepository
-     */
     public function __construct(
         ProductSupplierUpdater $productSupplierUpdater,
         ProductSupplierRepository $productSupplierRepository

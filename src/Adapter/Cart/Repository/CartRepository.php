@@ -21,8 +21,6 @@ class CartRepository extends AbstractObjectModelRepository
     /**
      * Retrieve Cart by CartId.
      *
-     * @param CartId $cartId
-     *
      * @throws CartException
      * @throws CoreException
      */
@@ -40,8 +38,6 @@ class CartRepository extends AbstractObjectModelRepository
 
     /**
      * Delete Cart by CartId.
-     *
-     * @param CartId $cartId
      *
      * @throws CartException
      * @throws CoreException

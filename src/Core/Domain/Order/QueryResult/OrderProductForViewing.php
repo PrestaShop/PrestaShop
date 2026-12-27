@@ -156,33 +156,7 @@ class OrderProductForViewing implements JsonSerializable
 
     /**
      * @param int $orderDetailId
-     * @param int $id
-     * @param int $combinationId
-     * @param string $name
-     * @param string $reference
-     * @param string $supplierReference
-     * @param int $quantity
-     * @param string $unitPrice
-     * @param string $totalPrice
-     * @param int $availableQuantity
-     * @param string|null $imagePath
-     * @param string $unitPriceTaxExclRaw
-     * @param string $unitPriceTaxInclRaw
-     * @param string $taxRate
-     * @param string $amountRefunded
-     * @param int $quantityRefunded
-     * @param string $amountRefundable
-     * @param string $amountRefundableRaw
-     * @param string $location
-     * @param int|null $orderInvoiceId
-     * @param string $orderInvoiceNumber
-     * @param string $type
-     * @param bool $availableOutOfStock
-     * @param array $packItems
-     * @param OrderProductCustomizationsForViewing|null $customizations
-     * @param string $mpn
      * @param int[] $shipmentIds
-     * @param int|null $quantityInStockAtOrder
      */
     public function __construct(
         ?int $orderDetailId,

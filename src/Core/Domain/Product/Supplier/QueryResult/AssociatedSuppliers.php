@@ -24,7 +24,6 @@ class AssociatedSuppliers
     private $supplierIds;
 
     /**
-     * @param int $defaultSupplierId
      * @param int[] $supplierIds
      */
     public function __construct(int $defaultSupplierId, array $supplierIds)

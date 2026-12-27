@@ -75,11 +75,6 @@ class AddEmployeeCommand
      * @param int $languageId
      * @param bool $active
      * @param int $profileId
-     * @param array $shopAssociation
-     * @param bool $hasEnabledGravatar
-     * @param int $minLength
-     * @param int $maxLength
-     * @param int $minScore
      */
     public function __construct(
         $firstName,

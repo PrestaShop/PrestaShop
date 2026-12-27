@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\QueryResult\EditableCmsPag
 interface GetCmsPageCategoryForEditingHandlerInterface
 {
     /**
-     * @param GetCmsPageCategoryForEditing $query
-     *
      * @return EditableCmsPageCategory
      */
     public function handle(GetCmsPageCategoryForEditing $query);

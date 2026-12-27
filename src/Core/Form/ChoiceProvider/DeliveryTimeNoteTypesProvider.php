@@ -39,12 +39,6 @@ final class DeliveryTimeNoteTypesProvider implements FormChoiceProviderInterface
      */
     private $langId;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param RouterInterface $router
-     * @param ConfigurationInterface $configuration
-     * @param int $langId
-     */
     public function __construct(
         TranslatorInterface $translator,
         RouterInterface $router,

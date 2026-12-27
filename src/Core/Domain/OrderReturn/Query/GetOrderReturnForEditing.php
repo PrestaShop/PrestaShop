@@ -22,8 +22,6 @@ class GetOrderReturnForEditing
     private $orderReturnId;
 
     /**
-     * @param int $orderReturnId
-     *
      * @throws OrderReturnConstraintException
      */
     public function __construct(int $orderReturnId)

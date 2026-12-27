@@ -123,17 +123,11 @@ class TaxFeatureContext extends AbstractPrestaShopFeatureContext
         $this->taxRules[$taxRuleName] = $taxRule;
     }
 
-    /**
-     * @param string $name
-     */
     public function checkTaxWithNameExists(string $name): void
     {
         $this->checkFixtureExists($this->taxes, 'Tax', $name);
     }
 
-    /**
-     * @param string $name
-     */
     public function checkTaxRuleWithNameExists(string $name): void
     {
         $this->checkFixtureExists($this->taxRules, 'Tax rule', $name);

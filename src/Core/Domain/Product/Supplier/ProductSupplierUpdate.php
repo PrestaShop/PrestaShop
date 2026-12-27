@@ -37,12 +37,6 @@ class ProductSupplierUpdate
      */
     private $priceTaxExcluded;
 
-    /**
-     * @param SupplierAssociationInterface $association
-     * @param int $currencyId
-     * @param string $reference
-     * @param string $priceTaxExcluded
-     */
     public function __construct(
         SupplierAssociationInterface $association,
         int $currencyId,

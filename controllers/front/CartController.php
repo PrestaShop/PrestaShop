@@ -32,8 +32,6 @@ class CartControllerCore extends FrontController
 
     /**
      * This is not a public page, so the canonical redirection is disabled.
-     *
-     * @param string $canonicalURL
      */
     public function canonicalRedirection(string $canonicalURL = ''): void
     {
@@ -569,8 +567,6 @@ class CartControllerCore extends FrontController
     }
 
     /**
-     * @param array $productInCart
-     *
      * @return bool
      */
     public function productInCartMatchesCriteria(array $productInCart)
@@ -607,9 +603,6 @@ class CartControllerCore extends FrontController
      * If there is no items available (no stock), answer is yes.
      * If there is items available, but the Cart already contains more than the quantity,
      * answer is yes.
-     *
-     * @param Product $product
-     * @param int $qtyToCheck
      *
      * @return bool
      */

@@ -57,8 +57,6 @@ class ExchangeRateProvider
     /**
      * @param string $currencyFeedUrl
      * @param string $defaultCurrencyIsoCode
-     * @param CircuitBreakerInterface $remoteServiceProvider
-     * @param CacheInterface $cache
      */
     public function __construct(
         $currencyFeedUrl,
@@ -104,8 +102,6 @@ class ExchangeRateProvider
     }
 
     /**
-     * @param string $currencyIsoCode
-     *
      * @return DecimalNumber
      *
      * @throws CurrencyFeedException
@@ -202,9 +198,6 @@ class ExchangeRateProvider
         return !empty($feedContent) ? $feedContent : '';
     }
 
-    /**
-     * @param SimpleXMLElement $xmlFeed
-     */
     private function isValidXMLFeed(SimpleXMLElement $xmlFeed): bool
     {
         return (bool) count($xmlFeed->list->currency);

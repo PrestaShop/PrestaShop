@@ -54,14 +54,6 @@ abstract class AbstractRefundCommand
     protected $voucherRefundAmount;
 
     /**
-     * @param int $orderId
-     * @param array $orderDetailRefunds
-     * @param bool $restockRefundedProducts
-     * @param bool $generateVoucher
-     * @param bool $generateCreditSlip
-     * @param int $voucherRefundType
-     * @param string|null $voucherRefundAmount
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      */
@@ -128,8 +120,6 @@ abstract class AbstractRefundCommand
     }
 
     /**
-     * @param array $orderDetailRefunds
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      */

@@ -18,8 +18,6 @@ use PrestaShop\PrestaShop\Core\Repository\AbstractObjectModelRepository;
 class CustomerRepository extends AbstractObjectModelRepository
 {
     /**
-     * @param CustomerId $customerId
-     *
      * @throws CustomerNotFoundException
      */
     public function get(CustomerId $customerId): Customer
@@ -35,8 +33,6 @@ class CustomerRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param CustomerId $customerId
-     *
      * @throws CustomerNotFoundException
      */
     public function assertCustomerExists(CustomerId $customerId): void

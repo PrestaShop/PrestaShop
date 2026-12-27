@@ -33,10 +33,6 @@ class OrderDetailRefund
     private $refundedAmount;
 
     /**
-     * @param int $orderDetailId
-     * @param int $productQuantity
-     * @param string $refundedAmount
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      */
@@ -58,9 +54,6 @@ class OrderDetailRefund
     }
 
     /**
-     * @param int $orderDetailId
-     * @param int $productQuantity
-     *
      * @throws OrderException
      */
     public static function createStandardRefund(int $orderDetailId, int $productQuantity): self
@@ -69,10 +62,6 @@ class OrderDetailRefund
     }
 
     /**
-     * @param int $orderDetailId
-     * @param int $productQuantity
-     * @param DecimalNumber|null $refundedAmount
-     *
      * @throws OrderException
      */
     private function __construct(int $orderDetailId, int $productQuantity, ?DecimalNumber $refundedAmount)
@@ -102,8 +91,6 @@ class OrderDetailRefund
     }
 
     /**
-     * @param int $orderDetailId
-     *
      * @throws OrderException
      */
     private function assertOrderDetailIdIsGreaterThanZero(int $orderDetailId)

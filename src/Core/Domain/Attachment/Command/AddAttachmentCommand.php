@@ -41,10 +41,6 @@ class AddAttachmentCommand
      */
     private $originalName;
 
-    /**
-     * @param array $localizedNames
-     * @param array $localizedDescriptions
-     */
     public function __construct(
         array $localizedNames,
         array $localizedDescriptions
@@ -53,12 +49,6 @@ class AddAttachmentCommand
         $this->localizedDescriptions = $localizedDescriptions;
     }
 
-    /**
-     * @param string $pathName
-     * @param int $fileSize
-     * @param string $mimeType
-     * @param string $originalName
-     */
     public function setFileInformation(
         string $pathName,
         int $fileSize,

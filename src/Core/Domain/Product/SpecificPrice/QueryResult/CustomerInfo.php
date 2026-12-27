@@ -29,12 +29,6 @@ class CustomerInfo
      */
     private $email;
 
-    /**
-     * @param int $id
-     * @param string $firstname
-     * @param string $lastname
-     * @param string $email
-     */
     public function __construct(
         int $id,
         string $firstname,

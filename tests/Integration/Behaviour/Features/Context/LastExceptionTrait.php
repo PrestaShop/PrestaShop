@@ -34,9 +34,6 @@ trait LastExceptionTrait
      * Assert the last caught exception matches the expected class and error code, then the saved
      * exception is cleaned, so you can only assert it once.
      *
-     * @param string $expectedError
-     * @param int|null $errorCode
-     *
      * @return Exception Returns the exception in case additional assertions are needed
      */
     protected function assertLastErrorIs(string $expectedError, ?int $errorCode = null): Exception

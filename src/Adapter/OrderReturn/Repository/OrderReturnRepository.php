@@ -35,8 +35,6 @@ class OrderReturnRepository extends AbstractObjectModelRepository
     /**
      * Gets legacy OrderReturn
      *
-     * @param OrderReturnId $orderReturnId
-     *
      * @throws OrderReturnException
      * @throws CoreException
      */
@@ -53,8 +51,6 @@ class OrderReturnRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param OrderReturn $orderReturn
-     *
      * @throws CoreException
      */
     public function update(OrderReturn $orderReturn): void

@@ -26,17 +26,12 @@ class SearchAttachmentHandler implements SearchAttachmentHandlerInterface
      */
     private $repository;
 
-    /**
-     * @param AttachmentRepository $repository
-     */
     public function __construct(AttachmentRepository $repository)
     {
         $this->repository = $repository;
     }
 
     /**
-     * @param SearchAttachment $query
-     *
      * @return array
      *
      * @throws EmptySearchException

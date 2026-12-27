@@ -48,7 +48,6 @@ class InvalidProductTypeException extends ProductException
     /**
      * @param int $code
      * @param string $message
-     * @param Throwable|null $previous
      */
     public function __construct($code, $message = '', ?Throwable $previous = null)
     {

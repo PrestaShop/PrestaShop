@@ -66,15 +66,6 @@ class ModuleTabRegister
      */
     private $routingConfigLoader;
 
-    /**
-     * @param TabRepository $tabRepository
-     * @param LangRepository $langRepository
-     * @param LoggerInterface $logger
-     * @param TranslatorInterface $translator
-     * @param Filesystem $filesystem
-     * @param array $languages
-     * @param Loader $routingConfigLoader
-     */
     public function __construct(
         TabRepository $tabRepository,
         LangRepository $langRepository,
@@ -97,8 +88,6 @@ class ModuleTabRegister
      * Fetch module-defined tabs and find undeclared ModuleAdminControllers.
      *
      * This is done automatically as part of the module installation.
-     *
-     * @param ModuleInterface $module
      */
     public function registerTabs(ModuleInterface $module)
     {
@@ -116,9 +105,6 @@ class ModuleTabRegister
         }
     }
 
-    /**
-     * @param ModuleInterface $module
-     */
     public function enableTabs(ModuleInterface $module)
     {
         $this->tabRepository->changeEnabledByModuleName($module->get('name'), true);
@@ -129,7 +115,6 @@ class ModuleTabRegister
      * add them to the list to register.
      *
      * @param string $moduleName
-     * @param array $tabs
      *
      * @return array
      */
@@ -165,8 +150,6 @@ class ModuleTabRegister
      * Returns a list of all detected controllers, either from admin/controllers folder
      * or from the routing file.
      *
-     * @param string $moduleName
-     *
      * @throws Exception
      */
     protected function getDetectedModuleControllers(string $moduleName): array
@@ -185,7 +168,6 @@ class ModuleTabRegister
      * Check mandatory data for tab registration, such as class name and class exists.
      *
      * @param string $moduleName
-     * @param ParameterBag $data
      *
      * @return bool (= true) when no issue detected
      *
@@ -246,8 +228,6 @@ class ModuleTabRegister
     /**
      * Parses the routes file from the module and return the list of associated controller
      * via the _legacy_controller routing option.
-     *
-     * @param string $moduleName
      *
      * @return string[]
      *
@@ -319,7 +299,6 @@ class ModuleTabRegister
     /**
      * Install a tab according to its defined structure.
      *
-     * @param ModuleInterface $module
      * @param ParameterBag $tabDetails the structure of the tab
      *
      * @throws Exception in case of error from validation or save

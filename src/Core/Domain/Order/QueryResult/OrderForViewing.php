@@ -197,45 +197,6 @@ class OrderForViewing
      */
     private $paymentModule;
 
-    /**
-     * @param int $orderId
-     * @param int $currencyId
-     * @param int $carrierId
-     * @param string $carrierName
-     * @param int $shopId
-     * @param string $reference
-     * @param bool $isVirtual
-     * @param string $taxMethod
-     * @param bool $isTaxIncluded
-     * @param bool $isValid
-     * @param bool $hasBeenPaid
-     * @param bool $hasInvoice
-     * @param bool $isDelivered
-     * @param bool $isShipped
-     * @param bool $invoiceManagementIsEnabled
-     * @param DateTimeImmutable $createdAt
-     * @param OrderCustomerForViewing|null $customer
-     * @param OrderShippingAddressForViewing $shippingAddress
-     * @param OrderInvoiceAddressForViewing $invoiceAddress
-     * @param OrderProductsForViewing $products
-     * @param OrderHistoryForViewing $history
-     * @param OrderDocumentsForViewing $documents
-     * @param OrderShippingForViewing $shipping
-     * @param OrderReturnsForViewing $returns
-     * @param OrderPaymentsForViewing $payments
-     * @param OrderMessagesForViewing $messages
-     * @param OrderPricesForViewing $prices
-     * @param OrderDiscountsForViewing $discounts
-     * @param OrderSourcesForViewing $sources
-     * @param LinkedOrdersForViewing $linkedOrders
-     * @param OrderShipmentsForViewing $shipments
-     * @param string $shippingAddressFormatted
-     * @param string $invoiceAddressFormatted
-     * @param string $note
-     * @param string $paymentName
-     * @param string $paymentModule
-     * @param int $cartId
-     */
     public function __construct(
         int $orderId,
         int $currencyId,

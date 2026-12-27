@@ -23,8 +23,6 @@ class ShopController extends PrestaShopAdminController
 {
     /**
      * Search for shops by query.
-     *
-     * @param string $searchTerm
      */
     public function searchAction(string $searchTerm): JsonResponse
     {

@@ -32,12 +32,6 @@ class OrderSourceForViewing
      */
     private $keywords;
 
-    /**
-     * @param string $httpReferer
-     * @param string $requestUri
-     * @param DateTimeImmutable $addedAt
-     * @param string $keywords
-     */
     public function __construct(string $httpReferer, string $requestUri, DateTimeImmutable $addedAt, string $keywords)
     {
         $this->httpReferer = $httpReferer;

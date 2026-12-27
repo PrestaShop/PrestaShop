@@ -42,8 +42,6 @@ class ModulesDoctrineCompilerPass implements CompilerPassInterface
     /**
      * Returns a list of CompilerPassInterface indexed with their associated resource.
      *
-     * @param array $activeModules
-     *
      * @return array
      */
     private function getCompilerPassList(array $activeModules)
@@ -94,8 +92,6 @@ class ModulesDoctrineCompilerPass implements CompilerPassInterface
     }
 
     /**
-     * @param string $moduleEntityDirectory
-     *
      * @return string
      */
     private function getModuleNamespace(string $moduleEntityDirectory)

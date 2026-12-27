@@ -118,9 +118,6 @@ class GenerateMailTemplatesCommandTest extends KernelTestCase
         $this->assertFilesExist($expectedFiles);
     }
 
-    /**
-     * @param array $files
-     */
     private function assertFilesExist(array $files)
     {
         foreach ($files as $file) {

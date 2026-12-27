@@ -21,8 +21,6 @@ interface FileReaderInterface
     /**
      * Read the file.
      *
-     * @param SplFileInfo $file
-     *
      * @return Generator
      *
      * @throws UnreadableFileException

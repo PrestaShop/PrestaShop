@@ -42,9 +42,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
 {
     /**
      * @When I add catalog price rule :catalogPriceRuleReference with following details:
-     *
-     * @param string $catalogPriceRuleReference
-     * @param TableNode $tableNode
      */
     public function addCatalogPriceRule(string $catalogPriceRuleReference, TableNode $tableNode): void
     {
@@ -62,9 +59,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit catalog price rule :catalogPriceRuleReference with following details:
-     *
-     * @param string $catalogPriceRuleReference
-     * @param TableNode $tableNode
      */
     public function editCatalogPriceRule(string $catalogPriceRuleReference, TableNode $tableNode): void
     {
@@ -101,9 +95,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
 
     /**
      * @Then catalog price rule :catalogPriceRuleReference should have following details:
-     *
-     * @param string $catalogPriceRuleReference
-     * @param EditableCatalogPriceRule $expectedItem
      *
      * @see transformCatalogPriceRule
      */
@@ -161,13 +152,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
 
     /**
      * @Then I should be able to see following list of catalog price rules with language :langIso with limit :limit offset :offset and total :total and product :productReference:
-     *
-     * @param string $productReference
-     * @param string $langIso
-     * @param int $limit
-     * @param int $offset
-     * @param int $total
-     * @param TableNode $expectedList
      *
      * @throws PrestaShopException
      * @throws ProductConstraintException
@@ -244,9 +228,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
     /**
      * @Then :productReference should have no catalog price rules with language :langIso
      *
-     * @param string $productReference
-     * @param string $langIso
-     *
      * @throws PrestaShopException
      * @throws ProductConstraintException
      */
@@ -275,9 +256,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
         );
     }
 
-    /**
-     * @param TableNode $tableNode
-     */
     private function createAddCatalogPriceRuleCommand(TableNode $tableNode): AddCatalogPriceRuleCommand
     {
         $dataRows = $tableNode->getRowsHash();
@@ -303,10 +281,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
         return $addCommand;
     }
 
-    /**
-     * @param array $dataRows
-     * @param string $fieldId
-     */
     private function getStoredId(array $dataRows, string $fieldId): ?int
     {
         if (empty($dataRows[$fieldId])) {
@@ -326,8 +300,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
 
     /**
      * @Transform table:catalog price rule detail,value
-     *
-     * @param TableNode $tableNode
      */
     public function transformCatalogPriceRule(TableNode $tableNode): EditableCatalogPriceRule
     {
@@ -349,9 +321,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
         );
     }
 
-    /**
-     * @param TableNode $tableNode
-     */
     public function transformCatalogPriceRuleList(TableNode $tableNode, int $languageId): CatalogPriceRuleList
     {
         $dataRows = $tableNode->getColumnsHash();
@@ -385,9 +354,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
      * @todo This uses legacy code, should be refactored once we have a CQRS command to get SpecificPriceRule
      *
      * @When I add following conditions to catalog price rule :catalogPriceRuleName:
-     *
-     * @param string $catalogPriceRuleReference
-     * @param TableNode $tableNode
      */
     public function addCatalogPriceRuleConditionGroup(string $catalogPriceRuleReference, TableNode $tableNode): void
     {

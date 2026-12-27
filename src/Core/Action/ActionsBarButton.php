@@ -25,9 +25,7 @@ class ActionsBarButton implements ActionsBarButtonInterface
     protected $content;
 
     /**
-     * @param string $class
      * @param array<string, scalar> $properties
-     * @param string $content
      */
     public function __construct(string $class = '', array $properties = [], string $content = '')
     {

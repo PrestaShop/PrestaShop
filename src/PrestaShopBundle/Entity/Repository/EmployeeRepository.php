@@ -22,7 +22,6 @@ class EmployeeRepository extends EntityRepository
      * Doctrine fetch this part lazily itself (it's a few ms versus 500ms with the full
      * join and heady hydration).
      *
-     * @param string $userIdentifier
      * @param bool $refresh Force return a fresh entity
      *
      * @throws \Doctrine\ORM\NonUniqueResultException

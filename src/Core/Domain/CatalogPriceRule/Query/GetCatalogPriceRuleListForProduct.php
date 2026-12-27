@@ -37,11 +37,6 @@ class GetCatalogPriceRuleListForProduct
     /**
      * GetCatalogPriceRuleListForProduct constructor.
      *
-     * @param int $productId
-     * @param int $langId
-     * @param int|null $limit
-     * @param int|null $offset
-     *
      * @throws ProductConstraintException
      */
     public function __construct(int $productId, int $langId, ?int $limit = null, ?int $offset = null)

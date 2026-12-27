@@ -22,9 +22,6 @@ class DeleteWebserviceKeyHandler extends AbstractWebserviceKeyHandler implements
 {
     private WebserviceKeyEraser $webserviceKeyEraser;
 
-    /**
-     * @param WebserviceKeyEraser $webserviceKeyEraser
-     */
     public function __construct(WebserviceKeyEraser $webserviceKeyEraser)
     {
         $this->webserviceKeyEraser = $webserviceKeyEraser;

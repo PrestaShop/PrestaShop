@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Query\GetDatabaseTableFields
 interface GetDatabaseTableFieldsListHandlerInterface
 {
     /**
-     * @param GetDatabaseTableFieldsList $query
-     *
      * @return DatabaseTableFields
      */
     public function handle(GetDatabaseTableFieldsList $query);

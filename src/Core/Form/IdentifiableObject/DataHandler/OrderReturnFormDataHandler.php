@@ -24,9 +24,6 @@ class OrderReturnFormDataHandler implements FormDataHandlerInterface
      */
     private $commandBus;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     */
     public function __construct(CommandBusInterface $commandBus)
     {
         $this->commandBus = $commandBus;
@@ -51,8 +48,6 @@ class OrderReturnFormDataHandler implements FormDataHandlerInterface
 
     /**
      * Order Return doesn't have a create option
-     *
-     * @param array $data
      *
      * @throws NotImplementedException
      */

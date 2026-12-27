@@ -20,7 +20,6 @@ class CategoryNotFoundException extends CategoryException
     private $categoryId;
 
     /**
-     * @param CategoryId $categoryId
      * @param string $message
      * @param int $code
      * @param Exception $previous

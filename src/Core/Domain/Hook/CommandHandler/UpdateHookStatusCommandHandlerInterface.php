@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Hook\Command\UpdateHookStatusCommand;
  */
 interface UpdateHookStatusCommandHandlerInterface
 {
-    /**
-     * @param UpdateHookStatusCommand $command
-     */
     public function handle(UpdateHookStatusCommand $command);
 }

@@ -14,10 +14,6 @@ use PrestaShop\PrestaShop\Adapter\SqlManager\SqlQueryValidator;
 
 class SqlQueryValidatorTest extends TestCase
 {
-    /**
-     * @param string $sql
-     * @param array $errors
-     */
     #[DataProvider('dataProviderValidate')]
     public function testValidate(string $sql, array $errors): void
     {

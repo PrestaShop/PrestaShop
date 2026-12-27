@@ -29,7 +29,6 @@ class DuplicateCustomerEmailException extends CustomerException
     private $email;
 
     /**
-     * @param Email $email
      * @param string $message
      * @param int $code
      * @param null $previous

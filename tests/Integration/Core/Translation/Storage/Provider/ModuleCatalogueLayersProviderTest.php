@@ -432,10 +432,6 @@ class ModuleCatalogueLayersProviderTest extends KernelTestCase
         $this->assertResultIsAsExpected($expected, $catalogue);
     }
 
-    /**
-     * @param string $moduleName
-     * @param array $databaseContent
-     */
     private function getProvider(string $moduleName, array $databaseContent = []): ModuleCatalogueLayersProvider
     {
         $providerDefinition = new ModuleProviderDefinition($moduleName);
@@ -457,10 +453,6 @@ class ModuleCatalogueLayersProviderTest extends KernelTestCase
         );
     }
 
-    /**
-     * @param array $expected
-     * @param MessageCatalogue $catalogue
-     */
     private function assertResultIsAsExpected(array $expected, MessageCatalogue $catalogue): void
     {
         $this->assertInstanceOf(MessageCatalogue::class, $catalogue);

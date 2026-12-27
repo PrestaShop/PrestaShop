@@ -122,10 +122,6 @@ class ProductFormDataProviderTest extends TestCase
         $this->assertSame(self::PRODUCT_ID, $formData['id']);
     }
 
-    /**
-     * @param array $productData
-     * @param array $expectedData
-     */
     #[DataProvider('getExpectedData')]
     public function testGetData(array $productData, array $expectedData)
     {
@@ -1078,9 +1074,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @param array $product
-     */
     private function createProductForEditing(array $product): ProductForEditing
     {
         return new ProductForEditing(
@@ -1103,9 +1096,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $productData
-     */
     private function createProductSupplierOptions(array $productData): ProductSupplierOptions
     {
         if (empty($productData['suppliers'])) {
@@ -1136,8 +1126,6 @@ class ProductFormDataProviderTest extends TestCase
     }
 
     /**
-     * @param array $productData
-     *
      * @return ProductFeatureValue[]
      */
     private function createProductFeatureValueOptions(array $productData): array
@@ -1160,8 +1148,6 @@ class ProductFormDataProviderTest extends TestCase
     }
 
     /**
-     * @param array $productData
-     *
      * @return PackedProductDetails[]
      */
     private function createPackedProductsDetails(array $productData): array
@@ -1186,8 +1172,6 @@ class ProductFormDataProviderTest extends TestCase
     }
 
     /**
-     * @param array $productData
-     *
      * @return RelatedProduct[]
      */
     private function createRelatedProducts(array $productData): array
@@ -1210,8 +1194,6 @@ class ProductFormDataProviderTest extends TestCase
     }
 
     /**
-     * @param array $productData
-     *
      * @return CustomizationField[]
      */
     private function createProductCustomizationFields(array $productData): array
@@ -1235,8 +1217,6 @@ class ProductFormDataProviderTest extends TestCase
     }
 
     /**
-     * @param array $productData
-     *
      * @return StockMovement[]
      */
     private function createStockMovementHistories(array $productData): array
@@ -1273,9 +1253,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $product
-     */
     private function createVirtualProductFile(array $product): ?VirtualProductFileForEditing
     {
         if (!isset($product['virtual_product_file'])) {
@@ -1292,9 +1269,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $product
-     */
     private function createProductStockInformation(array $product): ProductStockInformation
     {
         return new ProductStockInformation(
@@ -1311,9 +1285,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $product
-     */
     private function createSeoOptions(array $product): ProductSeoOptions
     {
         return new ProductSeoOptions(
@@ -1325,9 +1296,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $product
-     */
     private function createShippingInformation(array $product): ProductShippingInformation
     {
         return new ProductShippingInformation(
@@ -1343,9 +1311,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $product
-     */
     private function createDetails(array $product): ProductDetails
     {
         return new ProductDetails(
@@ -1357,9 +1322,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $product
-     */
     private function createOptions(array $product): ProductOptions
     {
         return new ProductOptions(
@@ -1373,9 +1335,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $product
-     */
     private function createPricesInformation(array $product): ProductPricesInformation
     {
         return new ProductPricesInformation(
@@ -1394,9 +1353,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $product
-     */
     private function createCategories(array $product): CategoriesInformation
     {
         $categoriesInfo = [];
@@ -1412,9 +1368,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $product
-     */
     private function createBasic(array $product): ProductBasicInformation
     {
         return new ProductBasicInformation(
@@ -1425,9 +1378,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param int $expectedShopId
-     */
     private function createQueryBusCheckingShopMock(int $expectedShopId): CommandBusInterface
     {
         $queryBusMock = $this->createMock(CommandBusInterface::class);
@@ -1447,9 +1397,6 @@ class ProductFormDataProviderTest extends TestCase
         return $queryBusMock;
     }
 
-    /**
-     * @param array $productData
-     */
     private function createQueryBusMock(array $productData): CommandBusInterface
     {
         $queryBusMock = $this->createMock(CommandBusInterface::class);
@@ -1480,7 +1427,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param mixed $query
-     * @param array $productData
      *
      * @return ProductForEditing|ProductSupplierOptions|ProductFeatureValue[]|CustomizationField[]|StockMovement[]|RelatedProduct[]|PackedProductDetails[]
      */
@@ -1630,9 +1576,6 @@ class ProductFormDataProviderTest extends TestCase
         ];
     }
 
-    /**
-     * @param CommandBusInterface $queryBusMock
-     */
     private function buildProvider(CommandBusInterface $queryBusMock): ProductFormDataProvider
     {
         return new ProductFormDataProvider(

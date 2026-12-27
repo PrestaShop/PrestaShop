@@ -16,10 +16,6 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  */
 class DiscountType extends TranslatorAwareType
 {
-    /**
-     * @param FormBuilderInterface $builder
-     * @param array $options
-     */
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         parent::buildForm($builder, $options);

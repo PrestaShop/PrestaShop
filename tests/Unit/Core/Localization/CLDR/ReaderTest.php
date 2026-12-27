@@ -32,9 +32,6 @@ class ReaderTest extends TestCase
     }
 
     /**
-     * @param string $localeCode
-     * @param array $expectedData
-     *
      * @throws LocalizationException
      */
     #[DataProvider('provideLocaleData')]

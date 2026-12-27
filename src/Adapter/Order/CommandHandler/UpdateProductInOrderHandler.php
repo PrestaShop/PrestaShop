@@ -119,11 +119,6 @@ final class UpdateProductInOrderHandler extends AbstractOrderCommandHandler impl
     }
 
     /**
-     * @param UpdateProductInOrderCommand $command
-     * @param OrderDetail $orderDetail
-     * @param Order $order
-     * @param OrderInvoice|null $orderInvoice
-     *
      * @throws OrderException
      */
     private function assertProductCanBeUpdated(
@@ -187,10 +182,6 @@ final class UpdateProductInOrderHandler extends AbstractOrderCommandHandler impl
     }
 
     /**
-     * @param Order $order
-     * @param OrderDetail $orderDetail
-     * @param OrderInvoice|null $orderInvoice
-     *
      * @throws DuplicateProductInOrderInvoiceException
      */
     private function assertProductNotDuplicate(Order $order, OrderDetail $orderDetail, ?OrderInvoice $orderInvoice = null): void

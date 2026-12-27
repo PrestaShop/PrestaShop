@@ -20,7 +20,6 @@ class ImportedThemeAlreadyExistsException extends ThemeException
     private $themeName;
 
     /**
-     * @param ThemeName $themeName
      * @param string $message
      * @param int $code
      * @param Throwable|null $previous

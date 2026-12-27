@@ -19,8 +19,6 @@ class TaxRulesGroupId
     private $id;
 
     /**
-     * @param int $id
-     *
      * @throws TaxRulesGroupConstraintException
      */
     public function __construct(int $id)
@@ -35,8 +33,6 @@ class TaxRulesGroupId
     }
 
     /**
-     * @param int $value
-     *
      * @throws TaxRulesGroupConstraintException
      */
     private function assertPositiveInt(int $value): void

@@ -12,8 +12,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shipment\QueryResult\ShipmentsForMerge;
 interface ListAvailableShipmentsHandlerInterface
 {
     /**
-     * @param ListAvailableShipments $query
-     *
      * @return ShipmentsForMerge[]
      */
     public function handle(ListAvailableShipments $query);

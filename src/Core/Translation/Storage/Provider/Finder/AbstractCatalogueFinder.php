@@ -11,8 +11,6 @@ class AbstractCatalogueFinder
 {
     /**
      * Validate if an array only have strings in it.
-     *
-     * @param array $array
      */
     protected function assertIsArrayOfString(array $array): bool
     {

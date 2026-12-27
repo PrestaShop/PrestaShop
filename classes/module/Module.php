@@ -278,7 +278,6 @@ abstract class ModuleCore implements ModuleInterface
      * Constructor.
      *
      * @param string|null $name (Deprecated parameter)
-     * @param Context|null $context
      */
     public function __construct($name = null, ?Context $context = null)
     {
@@ -3493,9 +3492,6 @@ abstract class ModuleCore implements ModuleInterface
 
     /**
      * Remove override directory tree if the tree is empty
-     *
-     * @param string $directoryOverride
-     * @param string $directoryPath
      */
     private function removeOverrideDirectory(string $directoryOverride, string $directoryPath): void
     {
@@ -3658,8 +3654,6 @@ abstract class ModuleCore implements ModuleInterface
      * Access a service from the container (found from the controller or the context
      * depending on cases). It uses ContainerFinder to find the appropriate container.
      *
-     * @param string $serviceName
-     *
      * @return object|null If a container is not available it returns false
      *
      * @throws ServiceCircularReferenceException When a circular reference is detected
@@ -3686,8 +3680,6 @@ abstract class ModuleCore implements ModuleInterface
     /**
      * Check if the container has the requested service, it prevents throwing an ecception when
      * trying to get a service not defined.
-     *
-     * @param string $serviceName
      */
     public function has(string $serviceName): bool
     {
@@ -3738,8 +3730,6 @@ abstract class ModuleCore implements ModuleInterface
     /**
      * Save dashboard configuration
      *
-     * @param array $config
-     *
      * @return array Array of errors
      */
     public function validateDashConfig(array $config)
@@ -3749,8 +3739,6 @@ abstract class ModuleCore implements ModuleInterface
 
     /**
      * Save dashboard configuration
-     *
-     * @param array $config
      *
      * @return bool Determines if the save returns an error
      */

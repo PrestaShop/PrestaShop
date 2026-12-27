@@ -27,8 +27,6 @@ class AddressRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param AddressId $addressId
-     *
      * @throws CoreException
      */
     public function get(AddressId $addressId): Address

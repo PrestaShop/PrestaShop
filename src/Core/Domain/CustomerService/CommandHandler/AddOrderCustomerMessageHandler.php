@@ -54,13 +54,6 @@ class AddOrderCustomerMessageHandler implements AddOrderCustomerMessageHandlerIn
      */
     private $validator;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param ValidatorInterface $validator
-     * @param int $contextShopId
-     * @param int $contextLanguageId
-     * @param int $contextEmployeeId
-     */
     public function __construct(
         TranslatorInterface $translator,
         ValidatorInterface $validator,
@@ -130,8 +123,6 @@ class AddOrderCustomerMessageHandler implements AddOrderCustomerMessageHandlerIn
     }
 
     /**
-     * @param string $message
-     *
      * @throws CustomerMessageConstraintException
      */
     private function assertIsValidMessage(string $message): void
@@ -145,8 +136,6 @@ class AddOrderCustomerMessageHandler implements AddOrderCustomerMessageHandlerIn
 
     /**
      * Creates customer message thread which groups customer message in an order group.
-     *
-     * @param Order $order
      *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -172,9 +161,6 @@ class AddOrderCustomerMessageHandler implements AddOrderCustomerMessageHandlerIn
     /**
      * Creates actual message.
      *
-     * @param int $customerServiceThreadId
-     * @param AddOrderCustomerMessageCommand $command
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -190,10 +176,6 @@ class AddOrderCustomerMessageHandler implements AddOrderCustomerMessageHandlerIn
 
     /**
      * Sends email to customer
-     *
-     * @param Customer $customer
-     * @param Order $order
-     * @param AddOrderCustomerMessageCommand $command
      *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException

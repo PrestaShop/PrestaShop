@@ -29,9 +29,6 @@ class LinkedOrdersForViewing
         return $this->linkedOrders;
     }
 
-    /**
-     * @param LinkedOrderForViewing $order
-     */
     private function addLinkedOrder(LinkedOrderForViewing $order): void
     {
         $this->linkedOrders[] = $order;

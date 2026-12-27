@@ -29,11 +29,6 @@ class UnitPriceType extends TranslatorAwareType
      */
     private $defaultCurrencyIsoCode;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param string $defaultCurrencyIsoCode
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,
@@ -117,9 +112,6 @@ class UnitPriceType extends TranslatorAwareType
 
     /**
      * Check based on form data and submitted data is the form should be disabled.
-     *
-     * @param array|null $data
-     * @param FormInterface $form
      */
     private function shouldBeDisabled(?array $data, FormInterface $form): bool
     {

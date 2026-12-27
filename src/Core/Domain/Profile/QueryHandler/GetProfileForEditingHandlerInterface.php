@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Profile\QueryResult\EditableProfile;
  */
 interface GetProfileForEditingHandlerInterface
 {
-    /**
-     * @param GetProfileForEditing $query
-     */
     public function handle(GetProfileForEditing $query): EditableProfile;
 }

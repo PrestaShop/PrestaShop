@@ -26,10 +26,6 @@ final class SupplierGridDataFactory implements GridDataFactoryInterface
      */
     private $supplierLogoImageProvider;
 
-    /**
-     * @param GridDataFactoryInterface $supplierDataFactory
-     * @param ImageProviderInterface $supplierLogoImageProvider
-     */
     public function __construct(
         GridDataFactoryInterface $supplierDataFactory,
         ImageProviderInterface $supplierLogoImageProvider
@@ -57,8 +53,6 @@ final class SupplierGridDataFactory implements GridDataFactoryInterface
     }
 
     /**
-     * @param array $suppliers
-     *
      * @return array
      */
     private function applyModification(array $suppliers)

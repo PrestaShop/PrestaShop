@@ -29,10 +29,6 @@ class MultistoreCheckboxEnablerTest extends TypeTestCase
         parent::setUp();
     }
 
-    /**
-     * @param bool $isMultistoreUsed
-     * @param bool $isAllShopContext
-     */
     #[DataProvider('provideShouldAddMultistoreElements')]
     public function testShouldAddMultistoreElements(bool $isMultistoreUsed, bool $isAllShopContext, bool $expectedValue): void
     {

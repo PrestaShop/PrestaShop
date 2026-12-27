@@ -65,12 +65,6 @@ class Calculator
      */
     protected $computePrecision;
 
-    /**
-     * @param CartCore $cart
-     * @param int|null $carrierId
-     * @param int|null $computePrecision
-     * @param int|null $orderId
-     */
     public function __construct(CartCore $cart, ?int $carrierId = null, ?int $computePrecision = null, ?int $orderId = null, ?FeatureFlagStateCheckerInterface $featureFlagManager = null)
     {
         $this->setCart($cart);
@@ -107,8 +101,6 @@ class Calculator
 
     /**
      * insert a new cart rule in the calculator.
-     *
-     * @param CartRuleData $cartRule
      *
      * @return $this
      */
@@ -317,8 +309,6 @@ class Calculator
 
     /**
      * Calculate row total.
-     *
-     * @param CartRow $cartRow
      */
     protected function calculateRowTotal(CartRow $cartRow)
     {
@@ -380,9 +370,6 @@ class Calculator
      * Rounds both values in the amount by given precision. Useful for total sums,
      * where no additional precision is required and we want the final price.
      *
-     * @param AmountImmutable $amount
-     * @param int $computePrecision
-     *
      * @return AmountImmutable
      */
     private function rounded(AmountImmutable $amount, int $computePrecision)
@@ -397,9 +384,6 @@ class Calculator
      * Rounds only tax included price by given precision and leaves the tax
      * excluded price with original precision. Useful for inter-calculations
      * when we have one primary price to use.
-     *
-     * @param AmountImmutable $amount
-     * @param int $computePrecision
      */
     private function roundedTaxIncluded(AmountImmutable $amount, int $computePrecision): AmountImmutable
     {

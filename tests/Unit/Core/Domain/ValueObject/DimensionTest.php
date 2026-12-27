@@ -16,9 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\Dimension;
 
 class DimensionTest extends TestCase
 {
-    /**
-     * @param string $rawValue
-     */
     #[DataProvider('getDataForTestingItIsConstructedCorrectly')]
     public function testItIsConstructedCorrectly(string $rawValue): void
     {

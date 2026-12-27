@@ -18,9 +18,6 @@ class CustomizationId
      */
     private $customizationId;
 
-    /**
-     * @param int $customizationId
-     */
     public function __construct(int $customizationId)
     {
         $this->assertValueIsPositive($customizationId);

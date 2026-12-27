@@ -16,8 +16,6 @@ interface GridActionCollectionInterface extends Iterator
     /**
      * Add grid action to collection.
      *
-     * @param GridActionInterface $action
-     *
      * @return self
      */
     public function add(GridActionInterface $action);

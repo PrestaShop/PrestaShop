@@ -15,8 +15,6 @@ interface ModuleInterface
     public function hasValidInstance(): bool;
 
     /**
-     * @param string $name
-     *
      * @return mixed
      */
     public function get(string $name);

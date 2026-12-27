@@ -27,12 +27,6 @@ class ProductSpecificPricePriorityType extends TranslatorAwareType
      */
     private $specificPriceRepository;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param RouterInterface $router
-     * @param SpecificPriceRepository $specificPriceRepository
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,
@@ -45,7 +39,6 @@ class ProductSpecificPricePriorityType extends TranslatorAwareType
     }
 
     /**
-     * @param FormBuilderInterface $builder
      * @param array<string, mixed> $options
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void

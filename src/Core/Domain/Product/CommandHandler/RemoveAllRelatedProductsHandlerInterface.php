@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Command\RemoveAllRelatedProductsCo
  */
 interface RemoveAllRelatedProductsHandlerInterface
 {
-    /**
-     * @param RemoveAllRelatedProductsCommand $command
-     */
     public function handle(RemoveAllRelatedProductsCommand $command): void;
 }

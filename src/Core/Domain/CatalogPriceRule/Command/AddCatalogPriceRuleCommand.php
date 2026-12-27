@@ -74,17 +74,6 @@ class AddCatalogPriceRuleCommand
     private $dateTimeTo;
 
     /**
-     * @param string $name
-     * @param int $currencyId
-     * @param int $countryId
-     * @param int $groupId
-     * @param int $fromQuantity
-     * @param string $reductionType
-     * @param string $reductionValue
-     * @param int $shopId
-     * @param bool $includeTax
-     * @param float $price
-     *
      * @throws DomainConstraintException
      */
     public function __construct(
@@ -166,8 +155,6 @@ class AddCatalogPriceRuleCommand
     }
 
     /**
-     * @param string $dateTimeFrom
-     *
      * @throws CatalogPriceRuleConstraintException
      */
     public function setDateTimeFrom(string $dateTimeFrom)
@@ -176,8 +163,6 @@ class AddCatalogPriceRuleCommand
     }
 
     /**
-     * @param string $dateTimeTo
-     *
      * @throws CatalogPriceRuleConstraintException
      */
     public function setDateTimeTo(string $dateTimeTo)
@@ -186,8 +171,6 @@ class AddCatalogPriceRuleCommand
     }
 
     /**
-     * @param string $dateTime
-     *
      * @throws CatalogPriceRuleConstraintException
      */
     private function createDateTime(string $dateTime): DateTime

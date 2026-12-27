@@ -19,8 +19,6 @@ class CategoryTreeIterator
 
     /**
      * CategoryTreeIterator constructor.
-     *
-     * @param CategoryTreeChoiceProvider $categoryTreeChoiceProvider
      */
     public function __construct(CategoryTreeChoiceProvider $categoryTreeChoiceProvider)
     {
@@ -35,9 +33,6 @@ class CategoryTreeIterator
     }
 
     /**
-     * @param string $categoryName
-     * @param array $nodes
-     *
      * @return int|void|null
      */
     private function getCategoryNodeId(string $categoryName, array $nodes)

@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\OrderMessage\ValueObject\OrderMessageId;
  */
 interface AddOrderMessageHandlerInterface
 {
-    /**
-     * @param AddOrderMessageCommand $command
-     */
     public function handle(AddOrderMessageCommand $command): OrderMessageId;
 }

@@ -25,9 +25,6 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @When I add new attachment :reference with following properties:
-     *
-     * @param string $reference
-     * @param TableNode $tableNode
      */
     public function addAttachment(string $reference, TableNode $tableNode): void
     {
@@ -52,9 +49,6 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then attachment :reference should have following properties:
-     *
-     * @param string $reference
-     * @param TableNode $tableNode
      */
     public function assertAttachmentProperties(string $reference, TableNode $tableNode): void
     {
@@ -70,8 +64,6 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I search for attachment matching :searchPhrase I get following results:
-     *
-     * @param string $searchPhrase
      */
     public function searchAttachment(string $searchPhrase, TableNode $tableNode): void
     {
@@ -112,8 +104,6 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete attachment :attachmentReference
-     *
-     * @param string $attachmentReference
      */
     public function deleteAttachment(string $attachmentReference): void
     {
@@ -124,8 +114,6 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I search for attachment matching :searchPhrase I get no results
-     *
-     * @param string $searchPhrase
      */
     public function searchAttachmentFails(string $searchPhrase): void
     {
@@ -138,9 +126,6 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
         Assert::assertNotNull($caughtException, 'Expected to get no results for this search');
     }
 
-    /**
-     * @param string $reference
-     */
     private function getAttachment(string $reference): AttachmentInformation
     {
         $id = $this->getSharedStorage()->get($reference);
@@ -149,8 +134,6 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param string $fileName
-     *
      * @return string uploaded file destination path including the file name
      */
     private function uploadDummyFile(string $fileName): string

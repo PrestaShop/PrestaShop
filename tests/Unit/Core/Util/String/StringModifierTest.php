@@ -78,11 +78,6 @@ class StringModifierTest extends TestCase
         }
     }
 
-    /**
-     * @param string $string
-     * @param int $length
-     * @param string $expectedOutput
-     */
     #[DataProvider('getTooLongStringsForEndCutting')]
     public function testItCutsStringEndIfItIsTooLong(string $string, int $length, string $expectedOutput): void
     {
@@ -90,10 +85,6 @@ class StringModifierTest extends TestCase
         $this->assertEquals($expectedOutput, $output);
     }
 
-    /**
-     * @param string $string
-     * @param int $length
-     */
     #[DataProvider('getNotTooLongStringsForEndCutting')]
     public function testItDoesNotCutStringEndIfItsNotTooLong(string $string, int $length): void
     {

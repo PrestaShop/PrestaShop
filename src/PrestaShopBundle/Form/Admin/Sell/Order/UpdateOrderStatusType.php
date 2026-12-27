@@ -23,10 +23,6 @@ class UpdateOrderStatusType extends AbstractType
      */
     private $statusChoiceAttributes;
 
-    /**
-     * @param ConfigurableFormChoiceProviderInterface $statusChoiceProvider
-     * @param array $statusChoiceAttributes
-     */
     public function __construct(
         ConfigurableFormChoiceProviderInterface $statusChoiceProvider,
         array $statusChoiceAttributes

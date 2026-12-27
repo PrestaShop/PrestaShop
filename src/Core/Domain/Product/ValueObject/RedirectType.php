@@ -87,8 +87,6 @@ class RedirectType
     private $value;
 
     /**
-     * @param string $type
-     *
      * @throws ProductConstraintException
      */
     public function __construct(string $type)
@@ -123,8 +121,6 @@ class RedirectType
     }
 
     /**
-     * @param string $type
-     *
      * @throws ProductConstraintException
      */
     private function assertRedirectTypeIsAvailable(string $type): void

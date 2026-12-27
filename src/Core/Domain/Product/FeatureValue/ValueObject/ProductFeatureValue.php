@@ -31,11 +31,6 @@ class ProductFeatureValue
      */
     private $localizedCustomValues;
 
-    /**
-     * @param int $featureId
-     * @param int|null $featureValueId
-     * @param array|null $localizedCustomValues
-     */
     public function __construct(int $featureId, ?int $featureValueId = null, ?array $localizedCustomValues = null)
     {
         $this->featureId = new FeatureId($featureId);
@@ -53,9 +48,6 @@ class ProductFeatureValue
         return $this->featureValueId;
     }
 
-    /**
-     * @param FeatureValueId $featureValueId
-     */
     public function setFeatureValueId(FeatureValueId $featureValueId): void
     {
         $this->featureValueId = $featureValueId;

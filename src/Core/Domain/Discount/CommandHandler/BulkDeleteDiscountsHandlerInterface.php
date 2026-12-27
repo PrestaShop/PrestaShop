@@ -10,8 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\Discount\Command\BulkDeleteDiscountsComman
 
 interface BulkDeleteDiscountsHandlerInterface
 {
-    /**
-     * @param BulkDeleteDiscountsCommand $command
-     */
     public function handle(BulkDeleteDiscountsCommand $command): void;
 }

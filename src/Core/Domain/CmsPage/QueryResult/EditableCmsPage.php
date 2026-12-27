@@ -83,7 +83,6 @@ class EditableCmsPage
      * @param string[] $localizedContent
      * @param bool $indexedForSearch
      * @param bool $displayed
-     * @param array $shopAssociation
      * @param string $previewUrl
      *
      * @throws CmsPageCategoryException

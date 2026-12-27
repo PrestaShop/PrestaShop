@@ -40,11 +40,6 @@ class GetOrderProductsForViewing
     /**
      * Builds query for paginated results
      *
-     * @param int $orderId
-     * @param int $offset
-     * @param int $limit
-     * @param string $productsSorting
-     *
      * @return GetOrderProductsForViewing
      *
      * @throws OrderException
@@ -68,9 +63,6 @@ class GetOrderProductsForViewing
 
     /**
      * Builds query for getting all results
-     *
-     * @param int $orderId
-     * @param string $productsSorting
      *
      * @return GetOrderProductsForViewing
      *

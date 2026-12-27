@@ -12,8 +12,5 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 
 interface AddCustomerGroupHandlerInterface
 {
-    /**
-     * @param AddCustomerGroupCommand $command
-     */
     public function handle(AddCustomerGroupCommand $command): GroupId;
 }

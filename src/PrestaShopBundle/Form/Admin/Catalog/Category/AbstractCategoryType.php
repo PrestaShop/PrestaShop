@@ -50,13 +50,6 @@ abstract class AbstractCategoryType extends TranslatorAwareType
      */
     protected $configuration;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param array $customerGroupChoices
-     * @param FeatureInterface $multiStoreFeature
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

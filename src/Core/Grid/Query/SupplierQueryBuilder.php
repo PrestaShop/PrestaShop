@@ -31,11 +31,8 @@ final class SupplierQueryBuilder extends AbstractDoctrineQueryBuilder
     private $searchCriteriaApplicator;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
      * @param int $contextLangId
-     * @param array $contextShopIds
      */
     public function __construct(
         Connection $connection,
@@ -146,8 +143,6 @@ final class SupplierQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * Gets query builder by product count which uses the main query as the sub-query in FROM condition.
      *
-     * @param array $filters
-     *
      * @return QueryBuilder
      */
     private function getQueryBuilderByProductsCount(array $filters)
@@ -173,8 +168,6 @@ final class SupplierQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Adds select and group by statements.
-     *
-     * @param QueryBuilder $qb
      */
     private function applyListQuerySelection(QueryBuilder $qb)
     {
@@ -187,8 +180,6 @@ final class SupplierQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Sets the parameters which are used in the queries.
-     *
-     * @param QueryBuilder $qb
      */
     private function applyListQueryParameters(QueryBuilder $qb)
     {
@@ -201,8 +192,6 @@ final class SupplierQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * Adds filter restrictions.
      *
-     * @param QueryBuilder $qb
-     * @param array $filters
      * @param string $alias
      */
     private function applyFilters(QueryBuilder $qb, array $filters, $alias)

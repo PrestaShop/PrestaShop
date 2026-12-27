@@ -37,9 +37,6 @@ class DateRangeType extends AbstractType
      */
     protected $formCloner;
 
-    /**
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         TranslatorInterface $translator,
         FormCloner $formCloner

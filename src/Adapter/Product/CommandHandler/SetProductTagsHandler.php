@@ -30,10 +30,6 @@ final class SetProductTagsHandler implements UpdateProductTagsHandlerInterface
      */
     private $productTagUpdater;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param ProductTagUpdater $productTagUpdater
-     */
     public function __construct(
         ProductRepository $productRepository,
         ProductTagUpdater $productTagUpdater

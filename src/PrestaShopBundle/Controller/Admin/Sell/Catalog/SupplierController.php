@@ -48,9 +48,6 @@ class SupplierController extends PrestaShopAdminController
 {
     /**
      * Show suppliers listing.
-     *
-     * @param Request $request
-     * @param SupplierFilters $filters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -75,8 +72,6 @@ class SupplierController extends PrestaShopAdminController
 
     /**
      * Displays supplier creation form and handles form submit which creates new supplier.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to add this.')]
     public function createAction(
@@ -139,8 +134,6 @@ class SupplierController extends PrestaShopAdminController
 
     /**
      * Bulk deletion of suppliers.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_suppliers_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to delete this.')]
@@ -170,8 +163,6 @@ class SupplierController extends PrestaShopAdminController
 
     /**
      * Bulk disables supplier statuses.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_suppliers_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to edit this.')]
@@ -200,8 +191,6 @@ class SupplierController extends PrestaShopAdminController
 
     /**
      * Bulk enables supplier statuses.
-     *
-     * @param Request $request
      */
     #[DemoRestricted(redirectRoute: 'admin_suppliers_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to edit this.')]
@@ -230,9 +219,6 @@ class SupplierController extends PrestaShopAdminController
 
     /**
      * Displays edit supplier form and submits form.
-     *
-     * @param Request $request
-     * @param int $supplierId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to edit this.')]
     public function editAction(
@@ -289,8 +275,6 @@ class SupplierController extends PrestaShopAdminController
 
     /**
      * Toggles supplier active status.
-     *
-     * @param int $supplierId
      */
     #[DemoRestricted(redirectRoute: 'admin_suppliers_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to edit this.')]
@@ -312,9 +296,6 @@ class SupplierController extends PrestaShopAdminController
 
     /**
      * Views supplier products information.
-     *
-     * @param Request $request
-     * @param int $supplierId
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function viewAction(
@@ -352,8 +333,6 @@ class SupplierController extends PrestaShopAdminController
 
     /**
      * Exports to csv visible suppliers list data.
-     *
-     * @param SupplierFilters $filters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function exportAction(
@@ -391,9 +370,6 @@ class SupplierController extends PrestaShopAdminController
 
     /**
      * Deletes supplier logo image.
-     *
-     * @param Request $request
-     * @param int $supplierId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_suppliers_edit', redirectQueryParamsToKeep: ['supplierId'])]
     public function deleteLogoImageAction(Request $request, int $supplierId): RedirectResponse
@@ -525,9 +501,6 @@ class SupplierController extends PrestaShopAdminController
         return $toolbarButtons;
     }
 
-    /**
-     * @param int $supplierId
-     */
     private function getSupplierViewToolbarButtons(int $supplierId): array
     {
         $toolbarButtons = [];

@@ -45,8 +45,6 @@ final class UpdateCartLanguageHandler extends AbstractCartHandler implements Upd
     }
 
     /**
-     * @param LanguageId $languageId
-     *
      * @throws LanguageException
      * @throws LanguageNotFoundException
      */
@@ -69,8 +67,6 @@ final class UpdateCartLanguageHandler extends AbstractCartHandler implements Upd
     }
 
     /**
-     * @param Language $lang
-     *
      * @throws LanguageException
      */
     private function assertLanguageIsActive(Language $lang): void

@@ -27,9 +27,6 @@ final class BulkDeleteLanguagesHandler extends AbstractLanguageHandler implement
      */
     private $robotsTextFileGenerator;
 
-    /**
-     * @param RobotsTextFileGenerator $robotsTextFileGenerator
-     */
     public function __construct(RobotsTextFileGenerator $robotsTextFileGenerator)
     {
         $this->robotsTextFileGenerator = $robotsTextFileGenerator;

@@ -14,8 +14,6 @@ interface LanguageCopierInterface
     /**
      * Copies a language with given config.
      *
-     * @param LanguageCopierConfigInterface $config
-     *
      * @return array of errors if any occurred, empty array otherwise
      */
     public function copy(LanguageCopierConfigInterface $config);

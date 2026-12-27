@@ -25,10 +25,6 @@ final class PaymentModulePreferencesConfiguration implements DataConfigurationIn
      */
     private $paymentRestrictionsConfigurator;
 
-    /**
-     * @param PaymentModuleListProviderInterface $paymentModuleProvider
-     * @param PaymentRestrictionsConfiguratorInterface $paymentRestrictionsConfigurator
-     */
     public function __construct(
         PaymentModuleListProviderInterface $paymentModuleProvider,
         PaymentRestrictionsConfiguratorInterface $paymentRestrictionsConfigurator

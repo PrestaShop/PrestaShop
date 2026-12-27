@@ -37,10 +37,6 @@ final class UpdateCartDeliverySettingsHandler extends AbstractCartHandler implem
      */
     private $configuration;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(TranslatorInterface $translator, ConfigurationInterface $configuration)
     {
         $this->translator = $translator;
@@ -98,10 +94,6 @@ final class UpdateCartDeliverySettingsHandler extends AbstractCartHandler implem
         return new CartRule((int) $cartRuleId);
     }
 
-    /**
-     * @param Cart $cart
-     * @param string $backOfficeOrderCode
-     */
     private function createCartRule(Cart $cart, string $backOfficeOrderCode): CartRule
     {
         $freeShippingCartRule = new CartRule();
@@ -132,9 +124,6 @@ final class UpdateCartDeliverySettingsHandler extends AbstractCartHandler implem
      * 1. if free shipping should be enabled, enable it
      * 2. if free shipping should not be enabled and cart already does not have free shipping, do nothing
      * 3.if free shipping should not be enabled and cart has free shipping, disable it
-     *
-     * @param Cart $cart
-     * @param UpdateCartDeliverySettingsCommand $command
      *
      * @throws CannotDeleteCartRuleException
      */
@@ -173,9 +162,6 @@ final class UpdateCartDeliverySettingsHandler extends AbstractCartHandler implem
     }
 
     /**
-     * @param Cart $cart
-     * @param UpdateCartDeliverySettingsCommand $command
-     *
      * @return bool should save the cart or not
      *
      * @throws CartException
@@ -193,9 +179,6 @@ final class UpdateCartDeliverySettingsHandler extends AbstractCartHandler implem
     }
 
     /**
-     * @param Cart $cart
-     * @param UpdateCartDeliverySettingsCommand $command
-     *
      * @return bool should save the cart or not
      */
     private function handleRecycledWrappingOption(Cart $cart, UpdateCartDeliverySettingsCommand $command): bool
@@ -210,9 +193,6 @@ final class UpdateCartDeliverySettingsHandler extends AbstractCartHandler implem
     }
 
     /**
-     * @param Cart $cart
-     * @param UpdateCartDeliverySettingsCommand $command
-     *
      * @return bool should save the cart or not
      */
     private function handleGiftMessageOption(Cart $cart, UpdateCartDeliverySettingsCommand $command): bool

@@ -22,8 +22,6 @@ use PrestaShopException;
 final class AddManufacturerAddressHandler extends AbstractAddressHandler implements AddManufacturerAddressHandlerInterface
 {
     /**
-     * @param AddManufacturerAddressCommand $command
-     *
      * @return AddressId
      *
      * @throws AddressException
@@ -45,8 +43,6 @@ final class AddManufacturerAddressHandler extends AbstractAddressHandler impleme
     }
 
     /**
-     * @param AddManufacturerAddressCommand $command
-     *
      * @return Address
      */
     private function createAddressFromCommand(AddManufacturerAddressCommand $command)

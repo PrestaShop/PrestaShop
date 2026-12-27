@@ -58,13 +58,6 @@ class GetEditableCombinationsList
     private $orderWay;
 
     /**
-     * @param int $productId
-     * @param int $languageId
-     * @param ShopConstraint $shopConstraint
-     * @param int|null $limit
-     * @param int|null $offset
-     * @param string|null $orderBy
-     * @param string|null $orderWay
      * @param array<string, mixed> $filters
      */
     public function __construct(

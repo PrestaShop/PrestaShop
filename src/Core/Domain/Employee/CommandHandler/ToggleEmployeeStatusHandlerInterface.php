@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\Command\ToggleEmployeeStatusComma
  */
 interface ToggleEmployeeStatusHandlerInterface
 {
-    /**
-     * @param ToggleEmployeeStatusCommand $command
-     */
     public function handle(ToggleEmployeeStatusCommand $command);
 }

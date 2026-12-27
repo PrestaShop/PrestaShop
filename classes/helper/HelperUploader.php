@@ -113,8 +113,6 @@ class HelperUploaderCore extends Uploader
     }
 
     /**
-     * @param $value
-     *
      * @return static
      */
     public function setName($value)

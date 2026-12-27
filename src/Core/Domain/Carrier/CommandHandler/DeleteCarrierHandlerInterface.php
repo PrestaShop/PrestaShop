@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\Command\DeleteCarrierCommand;
  */
 interface DeleteCarrierHandlerInterface
 {
-    /**
-     * @param DeleteCarrierCommand $command
-     */
     public function handle(DeleteCarrierCommand $command);
 }

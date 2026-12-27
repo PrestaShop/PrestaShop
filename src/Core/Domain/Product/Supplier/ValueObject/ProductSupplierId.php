@@ -20,9 +20,6 @@ class ProductSupplierId
      */
     private $value;
 
-    /**
-     * @param int $value
-     */
     public function __construct(int $value)
     {
         $this->assertValueIsGreaterThanZero($value);
@@ -35,8 +32,6 @@ class ProductSupplierId
     }
 
     /**
-     * @param int $value
-     *
      * @throws ProductSupplierConstraintException
      */
     private function assertValueIsGreaterThanZero(int $value): void

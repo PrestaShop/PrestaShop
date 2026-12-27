@@ -22,17 +22,11 @@ class LegacyUrlListener
      */
     private $converter;
 
-    /**
-     * @param LegacyUrlConverter $converter
-     */
     public function __construct(LegacyUrlConverter $converter)
     {
         $this->converter = $converter;
     }
 
-    /**
-     * @param RequestEvent $event
-     */
     public function onKernelRequest(RequestEvent $event)
     {
         if (!$event->isMainRequest()) {

@@ -67,9 +67,6 @@ final class EditLanguageHandler extends AbstractLanguageHandler implements EditL
 
     /**
      * Update legacy language only with data that is set
-     *
-     * @param Language $language
-     * @param EditLanguageCommand $command
      */
     private function updateLanguageWithCommandData(Language $language, EditLanguageCommand $command)
     {
@@ -115,9 +112,6 @@ final class EditLanguageHandler extends AbstractLanguageHandler implements EditL
 
     /**
      * Only copy new "No picture" if it's being updated
-     *
-     * @param Language $language
-     * @param EditLanguageCommand $command
      */
     private function copyNoPictureIfChanged(Language $language, EditLanguageCommand $command)
     {
@@ -139,8 +133,6 @@ final class EditLanguageHandler extends AbstractLanguageHandler implements EditL
 
     /**
      * Default language cannot be disabled
-     *
-     * @param EditLanguageCommand $command
      */
     private function assertDefaultLanguageIsNotDisabled(EditLanguageCommand $command)
     {
@@ -155,8 +147,6 @@ final class EditLanguageHandler extends AbstractLanguageHandler implements EditL
      * If language that is being updated is disabled
      * and there are employees that use this language
      * then their language has to be updated to default
-     *
-     * @param EditLanguageCommand $command
      */
     private function updateEmployeeLanguage(EditLanguageCommand $command)
     {
@@ -171,9 +161,6 @@ final class EditLanguageHandler extends AbstractLanguageHandler implements EditL
 
     /**
      * Move translation files if language's ISO code has changed
-     *
-     * @param Language $language
-     * @param EditLanguageCommand $command
      */
     private function moveTranslationsIfIsoChanged(Language $language, EditLanguageCommand $command)
     {
@@ -184,10 +171,6 @@ final class EditLanguageHandler extends AbstractLanguageHandler implements EditL
         }
     }
 
-    /**
-     * @param Language $language
-     * @param EditLanguageCommand $command
-     */
     private function updateShopAssociationIfChanged(Language $language, EditLanguageCommand $command)
     {
         if (null === $command->getShopAssociation()) {
@@ -202,9 +185,6 @@ final class EditLanguageHandler extends AbstractLanguageHandler implements EditL
 
     /**
      * Update language's flag image if it has changed
-     *
-     * @param Language $language
-     * @param EditLanguageCommand $command
      */
     private function uploadFlagImageIfChanged(Language $language, EditLanguageCommand $command)
     {
@@ -223,9 +203,6 @@ final class EditLanguageHandler extends AbstractLanguageHandler implements EditL
 
     /**
      * Assert that language with updated ISO code does not exist
-     *
-     * @param Language $language
-     * @param EditLanguageCommand $command
      */
     private function assertLanguageWithIsoCodeDoesNotExist(Language $language, EditLanguageCommand $command)
     {

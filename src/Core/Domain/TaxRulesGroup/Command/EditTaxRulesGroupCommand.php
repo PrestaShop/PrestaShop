@@ -37,8 +37,6 @@ class EditTaxRulesGroupCommand
     protected $shopAssociation;
 
     /**
-     * @param int $taxRulesGroupId
-     *
      * @throws TaxRulesGroupConstraintException
      */
     public function __construct(int $taxRulesGroupId)
@@ -56,9 +54,6 @@ class EditTaxRulesGroupCommand
         return $this->name;
     }
 
-    /**
-     * @param string|null $name
-     */
     public function setName(?string $name): self
     {
         $this->name = $name;
@@ -71,9 +66,6 @@ class EditTaxRulesGroupCommand
         return $this->enabled;
     }
 
-    /**
-     * @param bool|null $enabled
-     */
     public function setEnabled(?bool $enabled): self
     {
         $this->enabled = $enabled;
@@ -111,9 +103,6 @@ class EditTaxRulesGroupCommand
         return $this;
     }
 
-    /**
-     * @param array $values
-     */
     protected function assertArrayContainsOnlyIntegerValues(array $values): bool
     {
         $filterAllIntegers = function ($value) {

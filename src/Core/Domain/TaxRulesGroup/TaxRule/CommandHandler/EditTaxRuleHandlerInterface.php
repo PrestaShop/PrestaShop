@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\TaxRule\Command\EditTaxRuleC
  */
 interface EditTaxRuleHandlerInterface
 {
-    /**
-     * @param EditTaxRuleCommand $command
-     */
     public function handle(EditTaxRuleCommand $command): void;
 }

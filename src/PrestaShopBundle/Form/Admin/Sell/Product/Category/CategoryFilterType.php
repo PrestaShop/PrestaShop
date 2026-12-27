@@ -36,11 +36,6 @@ class CategoryFilterType extends AbstractType
      */
     private $contextLangId;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param CategoryDataProvider $categoryDataProvider
-     * @param int $contextLangId
-     */
     public function __construct(
         TranslatorInterface $translator,
         CategoryDataProvider $categoryDataProvider,

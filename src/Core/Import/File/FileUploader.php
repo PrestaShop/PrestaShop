@@ -34,11 +34,6 @@ final class FileUploader
      */
     private $pharDetector;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param ImportDirectory $importDirectory
-     * @param PharDetector|null $pharDetector
-     */
     public function __construct(
         TranslatorInterface $translator,
         ImportDirectory $importDirectory,
@@ -51,8 +46,6 @@ final class FileUploader
 
     /**
      * Handle import file uploading to admin import/ directory.
-     *
-     * @param UploadedFile $uploadedFile
      *
      * @return File
      *
@@ -86,8 +79,6 @@ final class FileUploader
 
     /**
      * Check if uploaded file is valid.
-     *
-     * @param UploadedFile $uploadedFile
      *
      * @return string|false Returns error string on error or FALSE otherwise
      */

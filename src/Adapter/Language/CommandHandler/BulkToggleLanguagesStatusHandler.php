@@ -25,17 +25,11 @@ final class BulkToggleLanguagesStatusHandler extends AbstractLanguageHandler imp
      */
     private $robotsTextFileGenerator;
 
-    /**
-     * @param RobotsTextFileGenerator $robotsTextFileGenerator
-     */
     public function __construct(RobotsTextFileGenerator $robotsTextFileGenerator)
     {
         $this->robotsTextFileGenerator = $robotsTextFileGenerator;
     }
 
-    /**
-     * @param BulkToggleLanguagesStatusCommand $command
-     */
     public function handle(BulkToggleLanguagesStatusCommand $command)
     {
         foreach ($command->getLanguageIds() as $languageId) {

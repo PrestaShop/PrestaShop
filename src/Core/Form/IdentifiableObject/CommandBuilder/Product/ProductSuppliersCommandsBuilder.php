@@ -68,9 +68,6 @@ final class ProductSuppliersCommandsBuilder implements ProductCommandsBuilderInt
     }
 
     /**
-     * @param int $supplierId
-     * @param array $productSupplierData
-     *
      * @return array<string, mixed>
      */
     private function formatProductSupplier(int $supplierId, array $productSupplierData): array

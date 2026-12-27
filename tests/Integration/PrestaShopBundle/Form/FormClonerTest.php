@@ -211,9 +211,6 @@ class FormClonerTest extends AbstractFormTester
         $this->assertEquals($overrideChoices, $clonedChoicesList->getStructuredValues());
     }
 
-    /**
-     * @param DataTransformerInterface $transformer
-     */
     private function getTransformerChoiceList(DataTransformerInterface $transformer): ChoiceListInterface
     {
         $reflectionProperty = new ReflectionProperty(ChoiceToValueTransformer::class, 'choiceList');
@@ -223,10 +220,6 @@ class FormClonerTest extends AbstractFormTester
         return $choiceList;
     }
 
-    /**
-     * @param FormInterface $form
-     * @param int $expectedCount
-     */
     private function assertTotalNumberOfListeners(FormInterface $form, int $expectedCount): void
     {
         $listenersCount = 0;
@@ -236,11 +229,6 @@ class FormClonerTest extends AbstractFormTester
         $this->assertSame($expectedCount, $listenersCount);
     }
 
-    /**
-     * @param FormInterface $originalForm
-     * @param FormInterface $clonedForm
-     * @param array $newOptions
-     */
     private function compareForms(FormInterface $originalForm, FormInterface $clonedForm, array $newOptions = []): void
     {
         // Note: we use assertSame everywhere instead of assertEquals because of a bug with isolated process in PHPUnit
@@ -257,11 +245,6 @@ class FormClonerTest extends AbstractFormTester
         }
     }
 
-    /**
-     * @param FormConfigInterface $originalConfig
-     * @param FormConfigInterface $clonedConfig
-     * @param array $newOptions
-     */
     private function compareFormConfigs(
         FormConfigInterface $originalConfig,
         FormConfigInterface $clonedConfig,
@@ -281,11 +264,6 @@ class FormClonerTest extends AbstractFormTester
         $this->compareDataTransformers($originalConfig->getViewTransformers(), $clonedConfig->getViewTransformers());
     }
 
-    /**
-     * @param array $originalOptions
-     * @param array $clonedOptions
-     * @param array $newOptions
-     */
     private function compareFormOptions(array $originalOptions, array $clonedOptions, array $newOptions = []): void
     {
         $this->assertSame(count($originalOptions), count($clonedOptions));
@@ -312,10 +290,6 @@ class FormClonerTest extends AbstractFormTester
         }
     }
 
-    /**
-     * @param EventDispatcherInterface $originalDispatcher
-     * @param EventDispatcherInterface $clonedDispatcher
-     */
     private function compareEventDispatchers(EventDispatcherInterface $originalDispatcher, EventDispatcherInterface $clonedDispatcher): void
     {
         foreach ($originalDispatcher->getListeners() as $eventName => $originalListeners) {

@@ -23,16 +23,12 @@ interface DataRowInterface extends ArrayAccess, IteratorAggregate, Countable
     /**
      * Add a cell to this row.
      *
-     * @param DataCellInterface $cell
-     *
      * @return self
      */
     public function addCell(DataCellInterface $cell);
 
     /**
      * Create a data row from given array.
-     *
-     * @param array $data
      *
      * @return self
      */

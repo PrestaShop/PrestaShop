@@ -48,7 +48,6 @@ class Reduction
     private $value;
 
     /**
-     * @param string $type
      * @param string $value For percentage, we use value between 0 and 100
      *
      * @throws DomainConstraintException
@@ -74,8 +73,6 @@ class Reduction
     }
 
     /**
-     * @param string $type
-     *
      * @throws DomainConstraintException
      */
     private function assertIsAllowedType(string $type)
@@ -86,9 +83,6 @@ class Reduction
     }
 
     /**
-     * @param string $type
-     * @param DecimalNumber $value
-     *
      * @throws DomainConstraintException
      */
     private function assertIsValidValue(string $type, DecimalNumber $value)

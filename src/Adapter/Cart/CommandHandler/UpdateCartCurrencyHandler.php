@@ -46,8 +46,6 @@ final class UpdateCartCurrencyHandler extends AbstractCartHandler implements Upd
     }
 
     /**
-     * @param CurrencyId $currencyId
-     *
      * @throws CurrencyNotFoundException
      */
     private function getCurrencyObject(CurrencyId $currencyId): Currency
@@ -62,8 +60,6 @@ final class UpdateCartCurrencyHandler extends AbstractCartHandler implements Upd
     }
 
     /**
-     * @param Currency $currency
-     *
      * @throws CurrencyException
      */
     private function assertCurrencyIsActive(Currency $currency): void
@@ -74,8 +70,6 @@ final class UpdateCartCurrencyHandler extends AbstractCartHandler implements Upd
     }
 
     /**
-     * @param Currency $currency
-     *
      * @throws CurrencyException
      */
     private function assertCurrencyIsNotDeleted(Currency $currency): void

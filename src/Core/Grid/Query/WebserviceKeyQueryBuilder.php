@@ -35,11 +35,7 @@ final class WebserviceKeyQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * WebserviceKeyQueryBuilder constructor.
      *
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param array $contextShopIds
-     * @param DoctrineFilterApplicatorInterface $doctrineFilterApplicator
      */
     public function __construct(
         Connection $connection,
@@ -90,8 +86,6 @@ final class WebserviceKeyQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Gets query builder with the common sql used for displaying webservice list and applying filter actions.
-     *
-     * @param array $filters
      *
      * @return QueryBuilder
      */

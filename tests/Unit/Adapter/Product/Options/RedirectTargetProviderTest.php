@@ -30,12 +30,6 @@ class RedirectTargetProviderTest extends TestCase
     private const PRODUCT_TARGET_ID = 51;
     private const LANGUAGE_ID = 69;
 
-    /**
-     * @param array|null $mockOptions
-     * @param string $redirectType
-     * @param int $redirectTargetId
-     * @param RedirectTargetInformation|null $expectedTarget
-     */
     #[DataProvider('getRedirectTargetData')]
     public function testGetRedirectTarget(?array $mockOptions, string $redirectType, int $redirectTargetId, ?RedirectTargetInformation $expectedTarget): void
     {

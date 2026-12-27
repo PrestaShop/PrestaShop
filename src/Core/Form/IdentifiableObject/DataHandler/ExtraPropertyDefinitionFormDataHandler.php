@@ -151,8 +151,6 @@ class ExtraPropertyDefinitionFormDataHandler implements FormDataHandlerInterface
     /**
      * Decodes the JSON object submitted by the form_options textarea.
      *
-     * @param string|null $rawValue
-     *
      * @return array<string, mixed>|null
      *
      * @throws InvalidExtraPropertyDefinitionException when the value is not valid JSON or does not decode to a JSON object

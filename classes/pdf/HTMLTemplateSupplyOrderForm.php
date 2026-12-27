@@ -35,9 +35,6 @@ class HTMLTemplateSupplyOrderFormCore extends HTMLTemplate
     public $context;
 
     /**
-     * @param SupplyOrder $supply_order
-     * @param Smarty $smarty
-     *
      * @throws PrestaShopException
      */
     public function __construct(SupplyOrder $supply_order, Smarty $smarty)
@@ -226,8 +223,6 @@ class HTMLTemplateSupplyOrderFormCore extends HTMLTemplate
 
     /**
      * Rounds values of a SupplyOrder object.
-     *
-     * @param SupplyOrder $supply_order
      */
     protected function roundSupplyOrder(SupplyOrder &$supply_order)
     {

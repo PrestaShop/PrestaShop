@@ -22,13 +22,6 @@ final class AttachmentGridDataFactoryDecorator implements GridDataFactoryInterfa
 {
     use TranslatorAwareTrait;
 
-    /**
-     * @param GridDataFactoryInterface $attachmentDoctrineGridDataFactory
-     * @param LanguageContext $languageContext
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param FileSizeConverter $fileSizeConverter
-     */
     public function __construct(
         private GridDataFactoryInterface $attachmentDoctrineGridDataFactory,
         private LanguageContext $languageContext,
@@ -54,9 +47,6 @@ final class AttachmentGridDataFactoryDecorator implements GridDataFactoryInterfa
         );
     }
 
-    /**
-     * @param RecordCollectionInterface $attachments
-     */
     private function applyModifications(RecordCollectionInterface $attachments): RecordCollection
     {
         $modifiedAttachments = [];
@@ -82,9 +72,6 @@ final class AttachmentGridDataFactoryDecorator implements GridDataFactoryInterfa
         return new RecordCollection($modifiedAttachments);
     }
 
-    /**
-     * @param string $attachmentId
-     */
     private function getProductNames(string $attachmentId): array
     {
         $qb = $this->connection->createQueryBuilder();

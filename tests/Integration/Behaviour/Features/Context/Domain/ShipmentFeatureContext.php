@@ -83,9 +83,6 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
     /**
      * @Then the order :orderReference should have the following shipments:
      *
-     * @param string $orderReference
-     * @param TableNode $table
-     *
      * @throws RuntimeException
      */
     public function verifyOrderShipment(string $orderReference, TableNode $table)
@@ -125,9 +122,6 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the shipment :shipmentReference should have the following products:
-     *
-     * @param string $shipmentReference
-     * @param TableNode $table
      */
     public function verifyShipmentProducts(string $shipmentReference, TableNode $table)
     {
@@ -146,10 +140,6 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the shipment :shipmentReference of order :orderReference should be editable with the following products:
-     *
-     * @param string $shipmentReference
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function assertShipmentForEditing(string $shipmentReference, string $orderReference, TableNode $table): void
     {
@@ -213,10 +203,6 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the available shipments of order :orderReference for product :productReference should be:
-     *
-     * @param string $orderReference
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function assertAvailableShipmentsForProduct(
         string $orderReference,
@@ -282,8 +268,6 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the shipment :shipmentReference should be deleted
-     *
-     * @param string $shipmentReference
      */
     public function verifyIfShipmentIsDeleted(string $shipmentReference)
     {
@@ -301,10 +285,6 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given I merge product from :sourceShipment into :targetShipment with following information:
-     *
-     * @param string $sourceShipmentReference
-     * @param string $targetShipmentReference
-     * @param TableNode $table
      */
     public function mergeProductsToShipment(string $sourceShipmentReference, string $targetShipmentReference, TableNode $table): void
     {
@@ -386,9 +366,6 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given I split the shipment :shipmentReference to create a new shipment with :carrierReference with following products:
-     *
-     * @param string $shipmentReference
-     * @param TableNode $table
      */
     public function splitShipment(string $shipmentReference, string $carrierReference, TableNode $table): void
     {
@@ -419,9 +396,6 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the order :orderReference should have :shipmentNumberReference shipments:
-     *
-     * @param string $orderReference
-     * @param string $nbrShipment
      */
     public function assertShipmentForOrder(string $orderReference, string $nbrShipment): void
     {
@@ -438,9 +412,6 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then I remove product from the shipment :shipmentReference with following properties:
-     *
-     * @param string $shipmentReference
-     * @param TableNode $table
      */
     public function deleteProductFromShipment(string $shipmentReference, TableNode $table)
     {

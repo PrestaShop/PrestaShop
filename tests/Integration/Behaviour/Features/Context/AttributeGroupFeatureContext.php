@@ -17,10 +17,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @Given attribute group :reference named :name in :langIso language exists
-     *
-     * @param string $attributeGroupReference
-     * @param string $name
-     * @param string $langIso
      */
     public function assertNamedAttributeGroupExists(string $attributeGroupReference, string $name, string $langIso): void
     {
@@ -47,9 +43,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given /^I associate attribute group "(.+)" with shops "(.+)"$/
-     *
-     * @param string $attributeGroupReference
-     * @param string $shopReferences
      */
     public function associateAttributeGroupWithShops(string $attributeGroupReference, string $shopReferences): void
     {
@@ -70,9 +63,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given attribute group ":attributeGroupReference" is not associated to shops ":shopReferences"
-     *
-     * @param string $attributeGroupReference
-     * @param string $shopReferences
      */
     public function assertAttributeGroupIsNotAssociatedToShops(string $attributeGroupReference, string $shopReferences): void
     {

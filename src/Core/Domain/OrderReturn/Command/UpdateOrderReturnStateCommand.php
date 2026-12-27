@@ -28,9 +28,6 @@ class UpdateOrderReturnStateCommand
     private $orderReturnStateId;
 
     /**
-     * @param int $orderReturnId
-     * @param int $orderReturnStateId
-     *
      * @throws OrderReturnConstraintException
      */
     public function __construct(int $orderReturnId, int $orderReturnStateId)

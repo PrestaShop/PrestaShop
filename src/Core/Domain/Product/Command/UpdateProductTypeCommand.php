@@ -23,10 +23,6 @@ class UpdateProductTypeCommand
      */
     private $productType;
 
-    /**
-     * @param int $productId
-     * @param string $productType
-     */
     public function __construct(int $productId, string $productType)
     {
         $this->productId = new ProductId($productId);

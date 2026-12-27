@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Command\DeleteImageTypeComma
  */
 interface DeleteImageTypeHandlerInterface
 {
-    /**
-     * @param DeleteImageTypeCommand $command
-     */
     public function handle(DeleteImageTypeCommand $command): void;
 }

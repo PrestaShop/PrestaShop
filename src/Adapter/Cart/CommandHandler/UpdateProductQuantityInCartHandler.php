@@ -39,9 +39,6 @@ final class UpdateProductQuantityInCartHandler extends AbstractCartHandler imple
      */
     private $contextStateManager;
 
-    /**
-     * @param ContextStateManager $contextStateManager
-     */
     public function __construct(ContextStateManager $contextStateManager)
     {
         $this->contextStateManager = $contextStateManager;
@@ -66,9 +63,6 @@ final class UpdateProductQuantityInCartHandler extends AbstractCartHandler imple
     }
 
     /**
-     * @param Cart $cart
-     * @param UpdateProductQuantityInCartCommand $command
-     *
      * @throws CartConstraintException
      * @throws CartException
      * @throws ProductException
@@ -127,8 +121,6 @@ final class UpdateProductQuantityInCartHandler extends AbstractCartHandler imple
     }
 
     /**
-     * @param Cart $cart
-     *
      * @throws CartException
      */
     private function assertOrderDoesNotExistForCart(Cart $cart)
@@ -139,8 +131,6 @@ final class UpdateProductQuantityInCartHandler extends AbstractCartHandler imple
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @return Product
      *
      * @throws ProductNotFoundException
@@ -157,9 +147,6 @@ final class UpdateProductQuantityInCartHandler extends AbstractCartHandler imple
     }
 
     /**
-     * @param Product $product
-     * @param UpdateProductQuantityInCartCommand $command
-     *
      * @throws ProductOutOfStockException
      * @throws PackOutOfStockException
      */
@@ -200,9 +187,6 @@ final class UpdateProductQuantityInCartHandler extends AbstractCartHandler imple
      * If product is customizable and customization is not provided,
      * then exception is thrown.
      *
-     * @param Product $product
-     * @param UpdateProductQuantityInCartCommand $command
-     *
      * @throws ProductCustomizationNotFoundException
      */
     private function assertProductCustomization(Product $product, UpdateProductQuantityInCartCommand $command)
@@ -215,10 +199,6 @@ final class UpdateProductQuantityInCartHandler extends AbstractCartHandler imple
         }
     }
 
-    /**
-     * @param Cart $cart
-     * @param UpdateProductQuantityInCartCommand $command
-     */
     private function findPreviousQuantityInCart(Cart $cart, UpdateProductQuantityInCartCommand $command): int
     {
         $isCombination = ($command->getCombinationId() !== null);

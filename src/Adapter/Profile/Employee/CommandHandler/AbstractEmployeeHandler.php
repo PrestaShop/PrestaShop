@@ -31,9 +31,6 @@ use Tab;
 abstract class AbstractEmployeeHandler extends AbstractObjectModelHandler
 {
     /**
-     * @param EmployeeId $employeeId
-     * @param Employee $employee
-     *
      * @throws EmployeeNotFoundException
      */
     protected function assertEmployeeWasFoundById(EmployeeId $employeeId, Employee $employee)
@@ -45,8 +42,6 @@ abstract class AbstractEmployeeHandler extends AbstractObjectModelHandler
 
     /**
      * If employee is admin and no other admins exists, then terminate command execution.
-     *
-     * @param Employee $employee
      */
     protected function assertEmployeeIsNotTheOnlyAdminInShop(Employee $employee)
     {
@@ -57,8 +52,6 @@ abstract class AbstractEmployeeHandler extends AbstractObjectModelHandler
 
     /**
      * If logged in employee is trying to toggle itself, then terminate execution.
-     *
-     * @param Employee $employee
      */
     protected function assertLoggedInEmployeeIsNotTheSameAsBeingUpdatedEmployee(Employee $employee)
     {

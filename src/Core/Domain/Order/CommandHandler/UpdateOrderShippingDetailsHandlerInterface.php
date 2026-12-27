@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\UpdateOrderShippingDetailsCo
  */
 interface UpdateOrderShippingDetailsHandlerInterface
 {
-    /**
-     * @param UpdateOrderShippingDetailsCommand $command
-     */
     public function handle(UpdateOrderShippingDetailsCommand $command);
 }

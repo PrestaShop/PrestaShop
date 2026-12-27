@@ -34,9 +34,6 @@ class EditableTaxRulesGroup
     protected $shopAssociationIds;
 
     /**
-     * @param TaxRulesGroupId $taxRulesGroupId
-     * @param string $name
-     * @param bool $active
      * @param array<int> $shopAssociationIds
      */
     public function __construct(

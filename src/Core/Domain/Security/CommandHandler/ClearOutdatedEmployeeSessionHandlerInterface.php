@@ -15,8 +15,6 @@ interface ClearOutdatedEmployeeSessionHandlerInterface
 {
     /**
      * Delete session.
-     *
-     * @param ClearOutdatedEmployeeSessionCommand $command
      */
     public function handle(ClearOutdatedEmployeeSessionCommand $command): void;
 }

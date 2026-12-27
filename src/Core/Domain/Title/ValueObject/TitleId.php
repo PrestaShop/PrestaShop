@@ -19,8 +19,6 @@ class TitleId
     protected $id;
 
     /**
-     * @param int $id
-     *
      * @throws TitleConstraintException
      */
     public function __construct(int $id)
@@ -35,8 +33,6 @@ class TitleId
     }
 
     /**
-     * @param int $value
-     *
      * @throws TitleConstraintException
      */
     private function assertPositiveInt(int $value)

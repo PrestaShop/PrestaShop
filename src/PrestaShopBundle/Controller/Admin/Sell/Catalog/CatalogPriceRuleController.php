@@ -46,9 +46,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
 
     /**
      * Displays catalog price rule listing page.
-     *
-     * @param Request $request
-     * @param CatalogPriceRuleFilters $catalogPriceRuleFilters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -68,8 +65,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
 
     /**
      * Retrieves catalog prices rules for product.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('read', 'AdminProducts') || is_granted('read', 'AdminSpecificPriceRule')")]
     public function listForProductAction(Request $request, int $productId): JsonResponse
@@ -93,8 +88,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
 
     /**
      * Provides filters functionality.
-     *
-     * @param Request $request
      *
      * @return RedirectResponse
      */
@@ -139,8 +132,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
     /**
      * Deletes catalogPriceRules on bulk action
      *
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_catalog_price_rules_index')]
@@ -164,8 +155,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
 
     /**
      * Show & process catalog price rule creation.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function createAction(
@@ -199,9 +188,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
 
     /**
      * Show & process catalog price rule editing.
-     *
-     * @param int $catalogPriceRuleId
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function editAction(
@@ -290,8 +276,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
     /**
      * Provides catalog price rule ids from request of bulk action
      *
-     * @param Request $request
-     *
      * @return array
      */
     private function getBulkCatalogPriceRulesFromRequest(Request $request)
@@ -306,8 +290,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
     }
 
     /**
-     * @param CatalogPriceRuleList $catalogPriceRuleList
-     *
      * @return array<int, array<string, mixed>>
      */
     private function formatCatalogPriceRule(CatalogPriceRuleList $catalogPriceRuleList): array
@@ -336,11 +318,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
         return $list;
     }
 
-    /**
-     * @param string $reductionType
-     * @param DecimalNumber $reductionValue
-     * @param string $currencyIsoCode
-     */
     private function formatImpact(
         string $reductionType,
         DecimalNumber $reductionValue,

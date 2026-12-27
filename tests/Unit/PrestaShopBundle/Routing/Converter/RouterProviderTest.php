@@ -367,8 +367,6 @@ class RouterProviderTest extends TestCase
     }
 
     /**
-     * @param array $routes
-     *
      * @return MockObject|RouterInterface
      */
     private function buildMultipleRouterMock(array $routes)
@@ -399,8 +397,6 @@ class RouterProviderTest extends TestCase
     }
 
     /**
-     * @param array $routes
-     *
      * @return RouteCollection
      */
     private function buildRouteCollection(array $routes)

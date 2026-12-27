@@ -19,8 +19,6 @@ class AttachmentId
     private $id;
 
     /**
-     * @param int $id
-     *
      * @throws AttachmentConstraintException
      */
     public function __construct(int $id)
@@ -36,8 +34,6 @@ class AttachmentId
     }
 
     /**
-     * @param int $attachmentId
-     *
      * @throws AttachmentConstraintException
      */
     private function assertIsValidId(int $attachmentId): void

@@ -898,8 +898,6 @@ class ShopCore extends ObjectModel
      * Dedicated method to get the shop group ID based on a shop ID, because getGroupFromShop is based on a cache dependent
      * of the Context->employee which can cause unexpected behaviour.
      *
-     * @param int $shopId
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */

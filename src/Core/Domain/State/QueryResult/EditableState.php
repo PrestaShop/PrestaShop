@@ -52,12 +52,7 @@ class EditableState
     private $associatedShops;
 
     /**
-     * @param StateId $stateId
-     * @param CountryId $countryId
      * @param ZoneId|null $zoneId Null when the state has no zone, e.g. after its zone was deleted
-     * @param string $name
-     * @param string $isoCode
-     * @param bool $enabled
      * @param array<int, int> $associatedShops
      */
     public function __construct(

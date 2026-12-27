@@ -35,8 +35,6 @@ final class AddCustomizationHandler extends AbstractCartHandler implements AddCu
      *  then no customizations are saved and null returned.
      *  Else, saved customizationId is returned or exception is thrown.
      *
-     * @param AddCustomizationCommand $command
-     *
      * @return CustomizationId|null
      *
      * @throws CartNotFoundException
@@ -107,8 +105,6 @@ final class AddCustomizationHandler extends AbstractCartHandler implements AddCu
     /**
      * Uploads image from customized field
      *
-     * @param UploadedFile $file
-     *
      * @throws FileUploadException
      */
     private function uploadImage(UploadedFile $file): string
@@ -141,8 +137,6 @@ final class AddCustomizationHandler extends AbstractCartHandler implements AddCu
     /**
      * Validates uploaded image
      *
-     * @param UploadedFile $file
-     *
      * @throws FileUploadException
      */
     private function validateUpload(UploadedFile $file): void
@@ -163,9 +157,6 @@ final class AddCustomizationHandler extends AbstractCartHandler implements AddCu
     }
 
     /**
-     * @param int $customFieldId
-     * @param string $value
-     *
      * @throws CustomizationConstraintException
      */
     private function assertCustomTextField(int $customFieldId, string $value)

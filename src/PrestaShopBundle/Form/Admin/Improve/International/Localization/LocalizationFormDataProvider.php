@@ -20,9 +20,6 @@ class LocalizationFormDataProvider implements FormDataProviderInterface
      */
     private $dataConfiguration;
 
-    /**
-     * @param DataConfigurationInterface $dataConfiguration
-     */
     public function __construct(
         DataConfigurationInterface $dataConfiguration
     ) {

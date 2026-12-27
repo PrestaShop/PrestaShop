@@ -104,8 +104,6 @@ class GeneralConfiguration extends AbstractMultistoreConfiguration
     /**
      * Validate SameSite.
      * The SameSite=None is only working when Secure is settled
-     *
-     * @param string $sameSite
      */
     protected function validateSameSite(string $sameSite): bool
     {

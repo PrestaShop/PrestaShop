@@ -75,7 +75,6 @@ class LegacyFileLoaderTest extends TestCase
     }
 
     /**
-     * @param MessageCatalogue $messageCatalogue
      * @param array[] $expected
      */
     private function verifyCatalogue(MessageCatalogue $messageCatalogue, $expected)

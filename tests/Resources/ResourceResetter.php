@@ -34,10 +34,6 @@ class ResourceResetter
      */
     private $backupRootDir;
 
-    /**
-     * @param Filesystem|null $filesystem
-     * @param string|null $backupRootDir
-     */
     public function __construct(
         ?Filesystem $filesystem = null,
         ?string $backupRootDir = null

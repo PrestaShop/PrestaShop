@@ -32,10 +32,6 @@ final class AddProductToCartHandler extends AbstractCartHandler implements AddPr
      */
     private $updateProductQuantityInCartHandler;
 
-    /**
-     * @param AddCustomizationHandlerInterface $addCustomizationHandler
-     * @param UpdateProductQuantityInCartHandlerInterface $updateProductQuantityInCartHandler
-     */
     public function __construct(
         AddCustomizationHandlerInterface $addCustomizationHandler,
         UpdateProductQuantityInCartHandlerInterface $updateProductQuantityInCartHandler
@@ -81,8 +77,6 @@ final class AddProductToCartHandler extends AbstractCartHandler implements AddPr
     }
 
     /**
-     * @param int $quantity
-     *
      * @throws CartConstraintException
      */
     private function assertQuantityIsPositiveInt(int $quantity): void

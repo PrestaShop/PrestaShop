@@ -30,10 +30,6 @@ class ForwardCustomerThreadType extends AbstractType
      */
     private $employeeChoiceProvider;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param FormChoiceProviderInterface $employeeChoiceProvider
-     */
     public function __construct(TranslatorInterface $translator, FormChoiceProviderInterface $employeeChoiceProvider)
     {
         $this->translator = $translator;

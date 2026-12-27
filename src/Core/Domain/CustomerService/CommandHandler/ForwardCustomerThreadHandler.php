@@ -43,10 +43,6 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
      */
     private $configuration;
 
-    /**
-     * @param Context $context
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(Context $context, ConfigurationInterface $configuration)
     {
         $this->context = $context;
@@ -68,8 +64,6 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
 
     /**
      * Forward customer thread to another employee
-     *
-     * @param ForwardCustomerThreadCommand $command
      */
     private function forwardToEmployee(ForwardCustomerThreadCommand $command)
     {
@@ -129,8 +123,6 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
 
     /**
      * Forward customer thread to someone else
-     *
-     * @param ForwardCustomerThreadCommand $command
      */
     private function forwardToSomeoneElse(ForwardCustomerThreadCommand $command)
     {
@@ -183,7 +175,6 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
     }
 
     /**
-     * @param array $message
      * @param int|null $id_employee
      *
      * @return string
@@ -254,8 +245,6 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
     }
 
     /**
-     * @param CustomerThreadId $customerThreadId
-     *
      * @return array
      */
     private function getCustomerThreadMessage(CustomerThreadId $customerThreadId)
@@ -278,8 +267,6 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
     }
 
     /**
-     * @param ForwardCustomerThreadCommand $command
-     *
      * @return CustomerMessage
      */
     private function createCustomerMessage(ForwardCustomerThreadCommand $command)

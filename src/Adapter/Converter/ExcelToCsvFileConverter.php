@@ -28,7 +28,6 @@ final class ExcelToCsvFileConverter implements FileConverterInterface
     private $excelDirectory;
 
     /**
-     * @param Filesystem $filesystem
      * @param string $excelDirectory path to excel files directory
      */
     public function __construct(Filesystem $filesystem, $excelDirectory)

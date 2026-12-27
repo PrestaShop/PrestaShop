@@ -116,9 +116,6 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
     /**
      * @When /^I create customer "(.+)" with following details:$/
      *
-     * @param string $customerReference
-     * @param TableNode $table
-     *
      * @throws Exception
      */
     public function createCustomerUsingCommand(string $customerReference, TableNode $table)
@@ -182,8 +179,6 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given customer :reference does not exist
-     *
-     * @param string $reference
      */
     public function setNonExistingCustomerReference(string $reference): void
     {
@@ -310,9 +305,6 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given group :groupReference named :name exists
-     *
-     * @param string $groupReference
-     * @param string $name
      */
     public function assertGroupExists(string $groupReference, string $name): void
     {
@@ -326,8 +318,6 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given group :reference does not exist
-     *
-     * @param string $reference
      */
     public function setNonExistingGroupReference(string $reference): void
     {
@@ -349,8 +339,6 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
     /**
      * @Transform table:firstName,lastName,email,birthday
      * @Transform table:firstName,lastName,email,birthday,companyName
-     *
-     * @param TableNode $customersTable
      */
     public function transformCustomers(TableNode $customersTable): array
     {
@@ -371,9 +359,6 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I search for the phrases :searchPhrases I should get the following results:
-     *
-     * @param string $searchPhrases
-     * @param array $expectedCustomers
      */
     public function assertFoundCustomers(string $searchPhrases, array $expectedCustomers): void
     {
@@ -448,8 +433,6 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I search for the phrases :searchPhrases I should not get any results
-     *
-     * @param string $searchPhrases
      */
     public function assertNoCustomersWasFound(string $searchPhrases): void
     {

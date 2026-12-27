@@ -23,8 +23,6 @@ class RedirectTarget
     private $value;
 
     /**
-     * @param int $value
-     *
      * @throws ProductConstraintException
      */
     public function __construct(int $value)
@@ -44,8 +42,6 @@ class RedirectTarget
     }
 
     /**
-     * @param int $value
-     *
      * @throws ProductConstraintException
      */
     private function assertTargetValueIsValid(int $value): void

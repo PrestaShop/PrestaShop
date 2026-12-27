@@ -32,8 +32,6 @@ class QuantifiedProduct
     private $combinationId;
 
     /**
-     * @param int $productId
-     * @param int $quantity
      * @param int $combinationId
      */
     public function __construct(

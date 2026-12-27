@@ -22,18 +22,12 @@ class TranslationControllerTest extends ApiTestCase
         $this->loginUser(self::$client);
     }
 
-    /**
-     * @param array $params
-     */
     #[DataProvider('getBadLocales')]
     public function testItShouldReturnBadResponseWhenRequestingInvalidLocales(array $params): void
     {
         $this->assertBadRequest('api_translation_domain_catalog', $params);
     }
 
-    /**
-     * @param array $params
-     */
     #[DataProvider('getGoodLocales')]
     public function testItShouldReturnOkResponseWhenRequestingValidLocales(array $params): void
     {
@@ -70,18 +64,12 @@ class TranslationControllerTest extends ApiTestCase
         ];
     }
 
-    /**
-     * @param array $params
-     */
     #[DataProvider('getBadDomainsCatalog')]
     public function testItShouldReturnBadResponseWhenRequestingDomainCatalog(array $params): void
     {
         $this->assertBadRequest('api_translation_domains_tree', $params);
     }
 
-    /**
-     * @param array $params
-     */
     #[DataProvider('getGoodDomainsCatalog')]
     public function testItShouldReturnOkResponseWhenRequestingDomainCatalog(array $params): void
     {

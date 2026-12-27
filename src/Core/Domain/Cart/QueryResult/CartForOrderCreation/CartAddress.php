@@ -36,13 +36,6 @@ class CartAddress
      */
     private $invoice;
 
-    /**
-     * @param int $addressId
-     * @param string $alias
-     * @param string $formattedAddress
-     * @param bool $delivery
-     * @param bool $invoice
-     */
     public function __construct(
         int $addressId,
         string $alias,

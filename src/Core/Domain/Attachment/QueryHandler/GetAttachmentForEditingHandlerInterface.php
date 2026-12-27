@@ -11,8 +11,5 @@ use PrestaShop\PrestaShop\Core\Domain\Attachment\QueryResult\EditableAttachment;
 
 interface GetAttachmentForEditingHandlerInterface
 {
-    /**
-     * @param GetAttachmentForEditing $query
-     */
     public function handle(GetAttachmentForEditing $query): EditableAttachment;
 }

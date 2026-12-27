@@ -19,7 +19,6 @@ class CombinationNameBuilderTest extends TestCase
 {
     /**
      * @param CombinationAttributeInformation[] $combinationAttributesInfo
-     * @param string $expected
      */
     #[DataProvider('getDataForTestItBuildsCombinationName')]
     public function testItBuildsCombinationName(array $combinationAttributesInfo, string $expected): void
@@ -35,10 +34,6 @@ class CombinationNameBuilderTest extends TestCase
         Assert::assertSame($expected, $actual);
     }
 
-    /**
-     * @param array $productNameAndCombinationAttributesInfo
-     * @param string $expected
-     */
     #[DataProvider('getDataForTestItBuildsCombinationFullName')]
     public function testItBuildsCombinationFullName(array $productNameAndCombinationAttributesInfo, string $expected): void
     {

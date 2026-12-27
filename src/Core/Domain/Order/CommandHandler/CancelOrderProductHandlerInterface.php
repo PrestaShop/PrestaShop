@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\CancelOrderProductCommand;
  */
 interface CancelOrderProductHandlerInterface
 {
-    /**
-     * @param CancelOrderProductCommand $command
-     */
     public function handle(CancelOrderProductCommand $command);
 }

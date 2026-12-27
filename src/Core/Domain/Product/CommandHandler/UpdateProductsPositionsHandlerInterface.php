@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Command\UpdateProductsPositionsCom
  */
 interface UpdateProductsPositionsHandlerInterface
 {
-    /**
-     * @param UpdateProductsPositionsCommand $command
-     */
     public function handle(UpdateProductsPositionsCommand $command): void;
 }

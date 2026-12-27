@@ -17,9 +17,7 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\DataField;
 class CommandFieldTest extends TestCase
 {
     /**
-     * @param string $commandSetter
      * @param array<int, DataField> $dataFields
-     * @param bool $isMultiShopField
      */
     #[DataProvider('getValidParameters')]
     public function testValidConstructors(string $commandSetter, array $dataFields, bool $isMultiShopField): void
@@ -54,9 +52,7 @@ class CommandFieldTest extends TestCase
     }
 
     /**
-     * @param string $commandSetter
      * @param array<int, DataField> $dataFields
-     * @param string $expectedException
      */
     #[DataProvider('getInvalidParameters')]
     public function testInvalidConstructors(string $commandSetter, array $dataFields, string $expectedException): void

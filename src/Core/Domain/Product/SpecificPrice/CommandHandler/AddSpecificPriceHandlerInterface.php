@@ -16,8 +16,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\ValueObject\Specific
  */
 interface AddSpecificPriceHandlerInterface
 {
-    /**
-     * @param AddSpecificPriceCommand $command
-     */
     public function handle(AddSpecificPriceCommand $command): SpecificPriceId;
 }

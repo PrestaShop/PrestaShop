@@ -120,9 +120,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then attribute group :reference should have the following properties:
-     *
-     * @param string $reference
-     * @param TableNode $tableNode
      */
     public function assertAttributeGroupProperties(string $reference, TableNode $tableNode): void
     {
@@ -145,8 +142,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given there is a list of following attribute groups:
-     *
-     * @param TableNode $tableNode
      */
     public function assertAllAttributeGroupsForDefaultShop(TableNode $tableNode): void
     {
@@ -155,9 +150,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given there is a list of following attribute groups for shops ":shopReferences":
-     *
-     * @param TableNode $tableNode
-     * @param string $shopReferences
      */
     public function assertAllAttributeGroupsForShops(TableNode $tableNode, string $shopReferences): void
     {
@@ -173,8 +165,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given there is a list of following attribute groups for all shops:
-     *
-     * @param TableNode $tableNode
      */
     public function assertAllAttributeGroupsForAllShops(TableNode $tableNode): void
     {
@@ -186,8 +176,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given there should be no attribute groups for shops ":shopReferences"
-     *
-     * @param string $shopReferences
      */
     public function assertAllAttributeGroupsListForShopIsEmpty(string $shopReferences): void
     {
@@ -207,8 +195,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product ":productReference" should have the following list of attribute groups:
-     *
-     * @param TableNode $tableNode
      */
     public function assertProductAttributeGroupsForDefaultShop(string $productReference, TableNode $tableNode): void
     {
@@ -217,8 +203,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product ":productReference" should have the following list of attribute groups for shops ":shopReferences":
-     *
-     * @param TableNode $tableNode
      */
     public function assertProductAttributeGroupsForShops(string $productReference, TableNode $tableNode, string $shopReferences): void
     {
@@ -231,8 +215,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product ":productReference" should have the following list of attribute groups for all shops:
-     *
-     * @param TableNode $tableNode
      */
     public function assertProductAttributeGroupsForAllShops(string $productReference, TableNode $tableNode): void
     {
@@ -241,8 +223,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product :productReference should have no attribute groups
-     *
-     * @param string $productReference
      */
     public function assertNoProductAttributesForDefaultShop(string $productReference): void
     {
@@ -260,9 +240,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given the attribute group :attributeGroupReference should have the following attributes:
-     *
-     * @param TableNode $tableNode
-     * @param string $attributeGroupReference
      */
     public function assertAttributesInGroupForDefaultShop(TableNode $tableNode, string $attributeGroupReference): void
     {
@@ -275,9 +252,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given the attribute group :attributeGroupReference should have the following attributes for all shops:
-     *
-     * @param TableNode $tableNode
-     * @param string $attributeGroupReference
      */
     public function assertAttributesInGroupForAllShops(TableNode $tableNode, string $attributeGroupReference): void
     {
@@ -290,10 +264,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given the attribute group :attributeGroupReference should have the following attributes for shops ":shopReferences":
-     *
-     * @param TableNode $tableNode
-     * @param string $attributeGroupReference
-     * @param string $shopReferences
      */
     public function assertAttributesInGroupForShops(
         TableNode $tableNode,
@@ -313,9 +283,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the attribute group ":attributeGroupReference" should have no attributes for shops ":shopReferences"
-     *
-     * @param string $attributeGroupReference
-     * @param string $shopReferences
      */
     public function assertAttributesAreEmptyInGroupForShops(string $attributeGroupReference, string $shopReferences): void
     {
@@ -332,10 +299,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product ":productReference" should have the following list of attributes in attribute group ":attributeGroupReference":
-     *
-     * @param TableNode $tableNode
-     * @param string $productReference
-     * @param string $attributeGroupReference
      */
     public function assertProductAttributesInGroupForDefaultShop(TableNode $tableNode, string $productReference, string $attributeGroupReference): void
     {
@@ -349,11 +312,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product ":productReference" should have the following list of attributes in attribute group ":attributeGroupReference" for shops ":shopReferences":
-     *
-     * @param TableNode $tableNode
-     * @param string $productReference
-     * @param string $attributeGroupReference
-     * @param string $shopReferences
      */
     public function assertProductAttributesInGroupForShops(
         TableNode $tableNode,
@@ -375,10 +333,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product ":productReference" should have the following list of attributes in attribute group ":attributeGroupReference" for all shops:
-     *
-     * @param TableNode $tableNode
-     * @param string $productReference
-     * @param string $attributeGroupReference
      */
     public function assertProductAttributesInGroupForAllShops(
         TableNode $tableNode,
@@ -435,10 +389,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
         );
     }
 
-    /**
-     * @param TableNode $tableNode
-     * @param array $actualAttributeGroups
-     */
     private function performAttributeGroupsAssertion(TableNode $tableNode, array $actualAttributeGroups): void
     {
         $expectedAttributeGroups = $this->localizeByColumns($tableNode);
@@ -474,8 +424,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param TableNode|null $tableNode when null is passed, it means we expect empty result
-     * @param array $attributeGroups
-     * @param string $attributeGroupReference
      */
     private function performAttributesInGroupAssertion(?TableNode $tableNode, array $attributeGroups, string $attributeGroupReference): void
     {
@@ -525,9 +473,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
         }
     }
 
-    /**
-     * @param string $reference
-     */
     private function getAttributeGroup(string $reference): EditableAttributeGroup
     {
         $id = $this->referenceToId($reference);

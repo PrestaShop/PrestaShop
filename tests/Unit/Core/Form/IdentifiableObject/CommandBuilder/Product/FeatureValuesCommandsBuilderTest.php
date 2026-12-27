@@ -17,10 +17,6 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Fe
 
 class FeatureValuesCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     public function testBuildCommand(array $formData, array $expectedCommands): void
     {
@@ -359,10 +355,6 @@ class FeatureValuesCommandsBuilderTest extends AbstractProductCommandBuilderTest
         ];
     }
 
-    /**
-     * @param array $formData
-     * @param string $exceptionClass
-     */
     #[DataProvider('getInvalidCommands')]
     public function testInvalidBuildCommand(array $formData, string $exceptionClass): void
     {

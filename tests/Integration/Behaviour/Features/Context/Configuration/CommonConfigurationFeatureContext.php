@@ -79,8 +79,6 @@ class CommonConfigurationFeatureContext extends AbstractConfigurationFeatureCont
      * @Given /^customization feature is (enabled|disabled)$/
      *
      * Status transformation handled by @see StringToBoolTransformContext
-     *
-     * @param bool $status
      */
     public function toggleCustomizationFeature(bool $status)
     {
@@ -94,8 +92,6 @@ class CommonConfigurationFeatureContext extends AbstractConfigurationFeatureCont
      * @Given /^search indexation feature is (enabled|disabled)$/
      *
      * Status transformation handled by @see StringToBoolTransformContext
-     *
-     * @param bool $status
      */
     public function toggleSearchIndexation(bool $status): void
     {

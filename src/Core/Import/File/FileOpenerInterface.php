@@ -17,8 +17,6 @@ use SplFileInfo;
 interface FileOpenerInterface
 {
     /**
-     * @param SplFileInfo $file
-     *
      * @return mixed file handle
      */
     public function open(SplFileInfo $file);

@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Zone\QueryResult\EditableZone;
  */
 interface GetZoneForEditingHandlerInterface
 {
-    /**
-     * @param GetZoneForEditing $query
-     */
     public function handle(GetZoneForEditing $query): EditableZone;
 }

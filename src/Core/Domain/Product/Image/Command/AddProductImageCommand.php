@@ -31,11 +31,6 @@ class AddProductImageCommand
      */
     private $shopConstraint;
 
-    /**
-     * @param int $productId
-     * @param string $pathName
-     * @param ShopConstraint $shopConstraint
-     */
     public function __construct(
         int $productId,
         string $pathName,

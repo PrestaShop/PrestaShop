@@ -35,11 +35,6 @@ class ProductImagePathFactory
      */
     private $contextLangIsoCode;
 
-    /**
-     * @param string $pathToBaseDir
-     * @param string $temporaryImgDir
-     * @param string $contextLangIsoCode
-     */
     public function __construct(
         string $pathToBaseDir,
         string $temporaryImgDir,
@@ -51,10 +46,6 @@ class ProductImagePathFactory
         $this->contextLangIsoCode = $contextLangIsoCode;
     }
 
-    /**
-     * @param ImageId $imageId
-     * @param string $extension
-     */
     public function getPath(ImageId $imageId, string $extension = self::DEFAULT_IMAGE_FORMAT): string
     {
         $path = $this->getBaseImagePathWithoutExtension($imageId);
@@ -62,11 +53,6 @@ class ProductImagePathFactory
         return sprintf('%s.%s', $path, $extension);
     }
 
-    /**
-     * @param ImageId $imageId
-     * @param string $type
-     * @param string $extension
-     */
     public function getPathByType(ImageId $imageId, string $type, string $extension = self::DEFAULT_IMAGE_FORMAT): string
     {
         $path = $this->getBaseImagePathWithoutExtension($imageId);
@@ -75,7 +61,6 @@ class ProductImagePathFactory
     }
 
     /**
-     * @param string $type
      * @param string|null $langIso if null, will use $contextLangIsoCode by default
      */
     public function getNoImagePath(string $type, ?string $langIso = null): string
@@ -87,26 +72,16 @@ class ProductImagePathFactory
         return sprintf('%s%s-%s-%s.jpg', $this->pathToBaseDir, $langIso, 'default', $type);
     }
 
-    /**
-     * @param int $productId
-     */
     public function getCachedCover(int $productId): string
     {
         return sprintf('%sproduct_%d.jpg', $this->temporaryImgDir, $productId);
     }
 
-    /**
-     * @param int $productId
-     * @param int $shopId
-     */
     public function getHelperThumbnail(int $productId, int $shopId): string
     {
         return sprintf('%sproduct_mini_%d_%d.jpg', $this->temporaryImgDir, $productId, $shopId);
     }
 
-    /**
-     * @param ImageId $imageId
-     */
     public function getImageFolder(ImageId $imageId): string
     {
         $path = implode('/', str_split((string) $imageId->getValue()));
@@ -114,9 +89,6 @@ class ProductImagePathFactory
         return $this->pathToBaseDir . $path;
     }
 
-    /**
-     * @param ImageId $imageId
-     */
     private function getBaseImagePathWithoutExtension(ImageId $imageId): string
     {
         return $this->getImageFolder($imageId) . '/' . $imageId->getValue();

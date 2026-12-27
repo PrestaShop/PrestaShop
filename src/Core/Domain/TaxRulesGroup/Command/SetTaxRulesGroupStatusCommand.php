@@ -25,9 +25,6 @@ class SetTaxRulesGroupStatusCommand
     private $expectedStatus;
 
     /**
-     * @param int $taxRulesGroupId
-     * @param bool $expectedStatus
-     *
      * @throws TaxRulesGroupConstraintException
      */
     public function __construct(int $taxRulesGroupId, bool $expectedStatus)

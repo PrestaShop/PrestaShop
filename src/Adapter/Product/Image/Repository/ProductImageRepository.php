@@ -115,8 +115,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @return Image[]
      */
     public function getImages(ProductId $productId, ShopConstraint $shopConstraint): array
@@ -144,9 +142,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopConstraint $shopConstraint
-     *
      * @return ImageId[]
      */
     public function getImageIds(ProductId $productId, ShopConstraint $shopConstraint): array
@@ -205,9 +200,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
         }, $qb->executeQuery()->fetchFirstColumn());
     }
 
-    /**
-     * @param ProductId $productId
-     */
     public function getDefaultImageId(ProductId $productId, ShopId $shopId): ?ImageId
     {
         $coverId = $this->findCoverId($productId, $shopId);
@@ -220,10 +212,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
         return !empty($imagesIds) ? reset($imagesIds) : null;
     }
 
-    /**
-     * @param ProductId $productId
-     * @param ShopId $shopId
-     */
     public function findCoverId(ProductId $productId, ShopId $shopId): ?ImageId
     {
         $qb = $this->connection->createQueryBuilder()
@@ -296,8 +284,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ImageId $imageId
-     *
      * @throws CoreException
      */
     public function get(ImageId $imageId, ShopId $shopId): Image
@@ -331,8 +317,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ImageId $imageId
-     *
      * @return ShopId[]
      */
     public function getAssociatedShopIds(ImageId $imageId): array
@@ -352,9 +336,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ImageId $imageId
-     * @param ShopConstraint $shopConstraint
-     *
      * @return ShopId[]
      */
     public function getAssociatedShopIdsByShopConstraint(ImageId $imageId, ShopConstraint $shopConstraint): array
@@ -417,10 +398,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
      * specified shop constraint. Unles the image is associated to no shops matching the shop constraint, in
      * which case no duplication is done and null is returned.
      *
-     * @param ImageId $sourceImageId
-     * @param ProductId $newProductId
-     * @param ShopConstraint $shopConstraint
-     *
      * @throws CoreException
      */
     public function duplicate(ImageId $sourceImageId, ProductId $newProductId, ShopConstraint $shopConstraint): ?Image
@@ -442,7 +419,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ImageId $imageId
      * @param ShopId[] $shopIds
      */
     public function deleteFromShops(ImageId $imageId, array $shopIds): void
@@ -459,10 +435,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
         );
     }
 
-    /**
-     * @param ImageId $imageId
-     * @param ShopConstraint $shopConstraint
-     */
     public function deleteByShopConstraint(ImageId $imageId, ShopConstraint $shopConstraint): void
     {
         $shopIds = $this->getAssociatedShopIdsByShopConstraint($imageId, $shopConstraint);
@@ -479,8 +451,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ImageId $imageId
-     *
      * @return ShopId[]
      */
     public function getShopIdsByCoverId(ImageId $imageId): array
@@ -503,9 +473,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
         );
     }
 
-    /**
-     * @param ProductId $productId
-     */
     public function getImagesFromAllShop(ProductId $productId): ShopProductImagesCollection
     {
         $results = $this->connection->createQueryBuilder()
@@ -679,8 +646,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ImageId $imageId
-     *
      * @throws CoreException
      */
     public function getImageById(ImageId $imageId): Image

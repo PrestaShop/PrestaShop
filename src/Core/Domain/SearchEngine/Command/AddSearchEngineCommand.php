@@ -23,10 +23,6 @@ class AddSearchEngineCommand
      */
     private $queryKey;
 
-    /**
-     * @param string $server
-     * @param string $queryKey
-     */
     public function __construct(string $server, string $queryKey)
     {
         $this->server = $server;

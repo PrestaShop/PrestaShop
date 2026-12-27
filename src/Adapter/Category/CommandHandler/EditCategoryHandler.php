@@ -52,9 +52,6 @@ final class EditCategoryHandler extends AbstractEditCategoryHandler implements E
     /**
      * Updates legacy object model with data from command
      *
-     * @param Category $category
-     * @param EditCategoryCommand $command
-     *
      * @throws CannotEditCategoryException
      */
     private function updateCategoryFromCommandData(Category $category, EditCategoryCommand $command)

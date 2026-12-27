@@ -56,9 +56,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 {
     /**
      * Show tax rules group page.
-     *
-     * @param Request $request
-     * @param TaxRulesGroupFilters $filters
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -77,9 +74,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param Request $request
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_tax_rules_groups_index')]
     public function createAction(
         Request $request,
@@ -114,9 +108,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Handles tax rules group edit
-     *
-     * @param Request $request
-     * @param int $taxRulesGroupId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_tax_rules_groups_index')]
     public function editAction(
@@ -161,8 +152,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Returns states for a given country as JSON.
-     *
-     * @param int $countryId
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function getStatesForCountryAction(
@@ -188,9 +177,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Returns paginated list of tax rules for a group as JSON.
-     *
-     * @param Request $request
-     * @param int $taxRulesGroupId
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function listTaxRulesAction(Request $request, int $taxRulesGroupId): JsonResponse
@@ -238,9 +224,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Handles tax rules grid search (filters).
-     *
-     * @param Request $request
-     * @param int $taxRulesGroupId
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function searchTaxRulesAction(
@@ -260,9 +243,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Creates a tax rule within a group.
-     *
-     * @param Request $request
-     * @param int $taxRulesGroupId
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_tax_rules_groups_index')]
     public function createTaxRuleAction(
@@ -311,10 +291,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Edits a tax rule.
-     *
-     * @param Request $request
-     * @param int $taxRulesGroupId
-     * @param int $taxRuleId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_tax_rules_groups_index')]
     public function editTaxRuleAction(
@@ -370,9 +346,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Deletes a single tax rule.
-     *
-     * @param int $taxRulesGroupId
-     * @param int $taxRuleId
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_tax_rules_groups_index')]
     public function deleteTaxRuleAction(int $taxRulesGroupId, int $taxRuleId): JsonResponse
@@ -391,8 +364,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Bulk deletes tax rules within a group.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_tax_rules_groups_index')]
     public function bulkDeleteTaxRulesAction(Request $request): RedirectResponse
@@ -430,8 +401,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Deletes tax rules group.
-     *
-     * @param int $taxRulesGroupId
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_tax_rules_groups_index')]
     public function deleteAction(int $taxRulesGroupId): RedirectResponse
@@ -451,8 +420,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Toggles status.
-     *
-     * @param int $taxRulesGroupId
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_tax_rules_groups_index')]
     public function toggleStatusAction(int $taxRulesGroupId): RedirectResponse
@@ -480,8 +447,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Enables tax rules groups status on bulk action.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_tax_rules_groups_index')]
     public function bulkEnableStatusAction(Request $request): RedirectResponse
@@ -503,8 +468,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Disables tax rules groups status on bulk action.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_tax_rules_groups_index')]
     public function bulkDisableStatusAction(Request $request): RedirectResponse
@@ -526,8 +489,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
 
     /**
      * Delete tax rules groups on bulk action.
-     *
-     * @param Request $request
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_tax_rules_groups_index')]
     public function bulkDeleteAction(Request $request): RedirectResponse
@@ -547,9 +508,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_tax_rules_groups_index');
     }
 
-    /**
-     * @param Request $request
-     */
     private function getBulkTaxRulesGroupFromRequest(Request $request): array
     {
         $taxRulesGroupIds = $request->request->all('tax_rules_group_bulk');
@@ -557,9 +515,6 @@ class TaxRulesGroupController extends PrestaShopAdminController
         return array_map('intval', $taxRulesGroupIds);
     }
 
-    /**
-     * @param Request $request
-     */
     private function getBulkTaxRulesFromRequest(Request $request): array
     {
         $taxRuleIds = $request->request->all('tax_rules_bulk');

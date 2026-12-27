@@ -21,9 +21,6 @@ final class CustomerDiscountGridDataFactoryDecorator implements GridDataFactoryI
      */
     private $customerDiscountDoctrineGridDataFactory;
 
-    /**
-     * @param GridDataFactoryInterface $customerDiscountDoctrineGridDataFactory
-     */
     public function __construct(
         GridDataFactoryInterface $customerDiscountDoctrineGridDataFactory
     ) {

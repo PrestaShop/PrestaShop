@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\Command\BulkDeleteCarrierCommand;
  */
 interface BulkDeleteCarrierHandlerInterface
 {
-    /**
-     * @param BulkDeleteCarrierCommand $command
-     */
     public function handle(BulkDeleteCarrierCommand $command);
 }

@@ -61,8 +61,6 @@ class ProductType
     private $value;
 
     /**
-     * @param string $value
-     *
      * @throws ProductConstraintException
      */
     public function __construct(string $value)
@@ -77,8 +75,6 @@ class ProductType
     }
 
     /**
-     * @param string $value
-     *
      * @throws ProductConstraintException
      */
     private function assertProductType(string $value): void

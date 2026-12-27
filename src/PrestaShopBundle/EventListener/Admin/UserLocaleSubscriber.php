@@ -37,9 +37,6 @@ class UserLocaleSubscriber implements EventSubscriberInterface
         ];
     }
 
-    /**
-     * @param RequestEvent $event
-     */
     public function onKernelRequest(RequestEvent $event): void
     {
         if ($this->security->getUser() instanceof SessionEmployeeInterface) {

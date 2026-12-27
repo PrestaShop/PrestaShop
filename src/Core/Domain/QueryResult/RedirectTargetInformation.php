@@ -36,12 +36,6 @@ class RedirectTargetInformation
      */
     private $image;
 
-    /**
-     * @param int $id
-     * @param string $type
-     * @param string $name
-     * @param string $image
-     */
     public function __construct(
         int $id,
         string $type,

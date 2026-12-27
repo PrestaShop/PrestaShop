@@ -34,10 +34,6 @@ class CategoryPreviewRepository
      */
     private $categoryImagePathFactory;
 
-    /**
-     * @param CategoryRepository $categoryRepository
-     * @param ImagePathFactory $categoryImagePathFactory
-     */
     public function __construct(
         CategoryRepository $categoryRepository,
         ImagePathFactory $categoryImagePathFactory
@@ -47,9 +43,6 @@ class CategoryPreviewRepository
     }
 
     /**
-     * @param CategoryId $categoryId
-     * @param LanguageId $languageId
-     *
      * @throws CategoryNotFoundException
      */
     public function getPreview(CategoryId $categoryId, LanguageId $languageId): CategoryPreview

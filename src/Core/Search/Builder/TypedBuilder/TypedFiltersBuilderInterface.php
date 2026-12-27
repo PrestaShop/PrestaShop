@@ -21,8 +21,5 @@ use PrestaShop\PrestaShop\Core\Search\Builder\FiltersBuilderInterface;
  */
 interface TypedFiltersBuilderInterface extends FiltersBuilderInterface
 {
-    /**
-     * @param string $filterClassName
-     */
     public function supports(string $filterClassName): bool;
 }

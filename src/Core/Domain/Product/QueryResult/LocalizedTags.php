@@ -24,7 +24,6 @@ class LocalizedTags
     private $tags;
 
     /**
-     * @param int $languageId
      * @param string[] $tags
      */
     public function __construct(int $languageId, array $tags)

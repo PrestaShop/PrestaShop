@@ -204,9 +204,6 @@ class MailTemplateGeneratorTest extends TestCase
         $this->checkExpectedFiles($expectedFiles);
     }
 
-    /**
-     * @param array $expectedFiles
-     */
     private function checkExpectedFiles(array $expectedFiles)
     {
         $finder = new Finder();
@@ -258,8 +255,6 @@ class MailTemplateGeneratorTest extends TestCase
     }
 
     /**
-     * @param string|null $isoCode
-     *
      * @return MockObject|LanguageInterface
      */
     private function createLanguageMock(?string $isoCode = null)

@@ -75,10 +75,6 @@ class StockManagementControllerTest extends ApiTestCase
         }
     }
 
-    /**
-     * @param array $params
-     * @param int $expectedTotalPages
-     */
     #[DataProvider('getProductsStockParams')]
     public function testItShouldReturnOkResponseWhenRequestingProductsStock(array $params, int $expectedTotalPages): void
     {
@@ -115,10 +111,6 @@ class StockManagementControllerTest extends ApiTestCase
         ];
     }
 
-    /**
-     * @param array $params
-     * @param int $expectedTotalPages
-     */
     #[DataProvider('getProductsCombinationsParams')]
     public function testItShouldReturnOkResponseWhenRequestingProductsCombinationsStock(array $params, int $expectedTotalPages): void
     {
@@ -143,11 +135,6 @@ class StockManagementControllerTest extends ApiTestCase
         ];
     }
 
-    /**
-     * @param string $routeName
-     * @param array $parameters
-     * @param int|null $expectedTotalPages
-     */
     private function assertOkResponseOnList(
         string $routeName,
         array $parameters = [],
@@ -164,10 +151,6 @@ class StockManagementControllerTest extends ApiTestCase
         }
     }
 
-    /**
-     * @param array $parameters
-     * @param int $expectedTotalPages
-     */
     private function assertResponseHasTotalPages(array $parameters, int $expectedTotalPages): void
     {
         $QueryStockParamsCollection = new QueryStockParamsCollection();
@@ -308,10 +291,6 @@ class StockManagementControllerTest extends ApiTestCase
         $this->assertResponseBodyValidJson(200);
     }
 
-    /**
-     * @param array $expectedQuantities
-     * @param array $content
-     */
     private function assertProductQuantity(array $expectedQuantities, array $content): void
     {
         $this->assertSame(
@@ -461,10 +440,6 @@ class StockManagementControllerTest extends ApiTestCase
         $this->assertResponseBodyValidJson(200);
     }
 
-    /**
-     * @param array $params
-     * @param int $expectedTotalPages
-     */
     #[DataProvider('getMovementsStockParams')]
     public function itShouldReturnOkResponseWhenRequestingMovementsStock(array $params, int $expectedTotalPages): void
     {

@@ -30,13 +30,6 @@ final class AddressQueryBuilder extends AbstractDoctrineQueryBuilder
      */
     private $contextShopIds;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param int $contextLangId
-     * @param array $contextShopIds
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -85,8 +78,6 @@ final class AddressQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Gets query builder with the common sql used for displaying addresses list and applying filter actions.
-     *
-     * @param array $filters
      */
     private function getQueryBuilder(array $filters): QueryBuilder
     {
@@ -128,9 +119,6 @@ final class AddressQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Apply filters to address query builder.
-     *
-     * @param array $filters
-     * @param QueryBuilder $qb
      */
     private function applyFilters(QueryBuilder $qb, array $filters)
     {

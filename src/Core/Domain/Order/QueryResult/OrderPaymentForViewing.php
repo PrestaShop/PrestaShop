@@ -65,19 +65,6 @@ class OrderPaymentForViewing
      */
     protected $employeeName;
 
-    /**
-     * @param int $paymentId
-     * @param DateTimeImmutable $date
-     * @param string $paymentMethod
-     * @param string $transactionId
-     * @param string $amount
-     * @param string|null $invoiceNumber
-     * @param string $cardNumber
-     * @param string $cardBrand
-     * @param string $cardExpiration
-     * @param string $cardHolder
-     * @param string|null $employeeName
-     */
     public function __construct(
         int $paymentId,
         DateTimeImmutable $date,

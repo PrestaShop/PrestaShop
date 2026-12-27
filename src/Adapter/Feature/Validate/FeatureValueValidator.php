@@ -19,8 +19,6 @@ use PrestaShop\PrestaShop\Core\Exception\CoreException;
 class FeatureValueValidator extends AbstractObjectModelValidator
 {
     /**
-     * @param FeatureValue $featureValue
-     *
      * @throws CoreException
      * @throws FeatureValueConstraintException
      */
@@ -31,10 +29,6 @@ class FeatureValueValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param FeatureValue $featureValue
-     * @param string $property
-     * @param int $errorCode
-     *
      * @throws CoreException
      * @throws FeatureValueConstraintException
      */

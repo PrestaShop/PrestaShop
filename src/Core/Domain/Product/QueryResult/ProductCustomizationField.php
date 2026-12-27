@@ -34,12 +34,6 @@ class ProductCustomizationField
      */
     private $isRequired;
 
-    /**
-     * @param int $customizationFieldId
-     * @param int $type
-     * @param string $name
-     * @param bool $isRequired
-     */
     public function __construct(
         int $customizationFieldId,
         int $type,

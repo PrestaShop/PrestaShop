@@ -19,8 +19,6 @@ final class AttributeId
     private int $attributeId;
 
     /**
-     * @param int $attributeId
-     *
      * @throws AttributeConstraintException
      */
     public function __construct(int $attributeId)

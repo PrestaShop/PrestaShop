@@ -22,8 +22,6 @@ class OptionalFeaturesType extends TranslatorAwareType
     private $isCombinationsUsed;
 
     /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
      * @param bool $isCombinationsUsed
      */
     public function __construct(TranslatorInterface $translator, array $locales, $isCombinationsUsed)

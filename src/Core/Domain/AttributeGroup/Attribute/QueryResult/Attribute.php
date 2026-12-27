@@ -36,9 +36,6 @@ class Attribute
     private $textureFilePath;
 
     /**
-     * @param int $attributeId
-     * @param int $position
-     * @param string $color
      * @param string[] $localizedNames key => value pairs where each key represents language id
      */
     public function __construct(

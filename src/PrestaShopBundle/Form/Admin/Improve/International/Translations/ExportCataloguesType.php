@@ -35,13 +35,6 @@ class ExportCataloguesType extends TranslatorAwareType
      */
     private $moduleChoices;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param array $themeChoices
-     * @param array $exportTranslationCoreTypeChoices
-     * @param array $moduleChoices
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,
@@ -104,9 +97,6 @@ class ExportCataloguesType extends TranslatorAwareType
         ]);
     }
 
-    /**
-     * @param array $themeChoices
-     */
     private function excludeCoreThemesFromChoices(array $themeChoices): array
     {
         foreach (Theme::CORE_THEMES as $coreTheme) {

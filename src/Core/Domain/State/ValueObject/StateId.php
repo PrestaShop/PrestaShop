@@ -19,8 +19,6 @@ class StateId implements StateIdInterface
     private $id;
 
     /**
-     * @param int $id
-     *
      * @throws StateConstraintException
      */
     public function __construct(int $id)
@@ -35,8 +33,6 @@ class StateId implements StateIdInterface
     }
 
     /**
-     * @param int $value
-     *
      * @throws StateConstraintException
      */
     private function assertPositiveInt(int $value)

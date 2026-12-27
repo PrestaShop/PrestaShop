@@ -22,9 +22,6 @@ class CannotBulkDeleteSessionException extends SessionException
 
     /**
      * @param array<int, int> $sessionIds
-     * @param string $message
-     * @param int $code
-     * @param Throwable|null $previous
      */
     public function __construct(
         array $sessionIds,

@@ -323,9 +323,6 @@ class AddCategoryCommand
         return $this->coverImage;
     }
 
-    /**
-     * @param UploadedFile|null $coverImage
-     */
     public function setCoverImage(?UploadedFile $coverImage): void
     {
         $this->coverImage = $coverImage;
@@ -336,9 +333,6 @@ class AddCategoryCommand
         return $this->thumbnailImage;
     }
 
-    /**
-     * @param UploadedFile|null $thumbnailImage
-     */
     public function setThumbnailImage(?UploadedFile $thumbnailImage): void
     {
         $this->thumbnailImage = $thumbnailImage;

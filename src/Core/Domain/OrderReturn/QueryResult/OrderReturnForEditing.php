@@ -54,15 +54,6 @@ class OrderReturnForEditing
 
     /**
      * OrderReturnForEditing constructor.
-     *
-     * @param int $orderReturnId
-     * @param int $customerId
-     * @param string $customerFirstName
-     * @param string $customerLastName
-     * @param int $orderId
-     * @param DateTimeImmutable $orderDate
-     * @param int $orderReturnStateId
-     * @param string $question
      */
     public function __construct(
         int $orderReturnId,

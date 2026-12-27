@@ -31,11 +31,6 @@ class GetProductForEditing
      */
     private $displayLanguageId;
 
-    /**
-     * @param int $productId
-     * @param ShopConstraint $shopConstraint
-     * @param int $displayLanguageId
-     */
     public function __construct(
         int $productId,
         ShopConstraint $shopConstraint,

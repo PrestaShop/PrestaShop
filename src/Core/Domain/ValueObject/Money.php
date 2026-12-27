@@ -28,10 +28,6 @@ class Money
     private $taxIncluded;
 
     /**
-     * @param DecimalNumber $amount
-     * @param CurrencyId $currencyId
-     * @param bool $taxIncluded
-     *
      * @throws DomainConstraintException
      */
     public function __construct(

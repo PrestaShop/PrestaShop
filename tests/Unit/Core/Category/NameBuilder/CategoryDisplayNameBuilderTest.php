@@ -17,12 +17,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 
 class CategoryDisplayNameBuilderTest extends TestCase
 {
-    /**
-     * @param CategoryDisplayNameBuilder $builder
-     * @param string $categoryName
-     * @param int $categoryId
-     * @param string $expectedResult
-     */
     #[DataProvider('getDataForTestBuildsDisplayNames')]
     public function testBuildsDisplayNames(
         CategoryDisplayNameBuilder $builder,

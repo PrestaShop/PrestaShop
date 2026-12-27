@@ -39,12 +39,9 @@ abstract class AbstractProductQueryBuilder extends AbstractDoctrineQueryBuilder
     protected $multistoreContextChecker;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicator $searchCriteriaApplicator
      * @param int $contextLangId
      * @param int $contextShopId
-     * @param MultistoreContextCheckerInterface $multistoreContextChecker
      */
     public function __construct(
         Connection $connection,
@@ -63,8 +60,6 @@ abstract class AbstractProductQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Provides commonly reusable query for monitoring products lists
-     *
-     * @param SearchCriteriaInterface $searchCriteria
      *
      * @return QueryBuilder
      */
@@ -106,10 +101,6 @@ abstract class AbstractProductQueryBuilder extends AbstractDoctrineQueryBuilder
         return $qb;
     }
 
-    /**
-     * @param QueryBuilder $qb
-     * @param array $filters
-     */
     private function applyFilters(QueryBuilder $qb, array $filters)
     {
         $allowedFilters = ['id_product', 'reference', 'name', 'active'];

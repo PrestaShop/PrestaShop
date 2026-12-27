@@ -24,8 +24,6 @@ use Tools;
 abstract class AbstractImageUploader
 {
     /**
-     * @param UploadedFile $image
-     *
      * @throws UploadedImageConstraintException
      */
     public function checkImageIsAllowedForUpload(UploadedFile $image)
@@ -53,8 +51,6 @@ abstract class AbstractImageUploader
 
     /**
      * Creates temporary image from uploaded file
-     *
-     * @param UploadedFile $image
      *
      * @return string
      *
@@ -143,7 +139,6 @@ abstract class AbstractImageUploader
      *
      * @param int $id
      * @param string $imageDir
-     * @param array $imageType
      *
      * @return bool
      */

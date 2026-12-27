@@ -105,8 +105,6 @@ class TabRepository extends EntityRepository
     }
 
     /**
-     * @param string $className
-     *
      * @throws \Doctrine\ORM\NoResultException
      * @throws \Doctrine\ORM\NonUniqueResultException
      */
@@ -130,8 +128,6 @@ class TabRepository extends EntityRepository
     }
 
     /**
-     * @param int $tabId
-     *
      * @return Tab[] breadcrumb to access the Tab, ordered from closest to oldest ancestor
      *
      * @throws \Doctrine\ORM\NoResultException
@@ -144,8 +140,6 @@ class TabRepository extends EntityRepository
 
     /**
      * Recursive method is kept as private.
-     *
-     * @param int $tabId
      *
      * @return Tab[]
      *

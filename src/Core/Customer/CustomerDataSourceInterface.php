@@ -8,8 +8,5 @@ namespace PrestaShop\PrestaShop\Core\Customer;
 
 interface CustomerDataSourceInterface
 {
-    /**
-     * @param string $email
-     */
     public function hasCustomerWithEmail(string $email): bool;
 }

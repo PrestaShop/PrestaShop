@@ -50,8 +50,6 @@ class CartGridDataFactory implements GridDataFactoryInterface
 
     /**
      * Modify all records in grid data.
-     *
-     * @param RecordCollectionInterface $records
      */
     private function applyModifications(RecordCollectionInterface $records): RecordCollectionInterface
     {
@@ -92,8 +90,6 @@ class CartGridDataFactory implements GridDataFactoryInterface
 
     /**
      * Compute id_order column label.
-     *
-     * @param array $record
      */
     private function getOrderLabel(array $record): string
     {

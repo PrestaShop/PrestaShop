@@ -13,9 +13,6 @@ use Symfony\Component\Validator\ConstraintValidatorInterface;
 
 class CustomerNameValidatorFactory implements ConstraintValidatorFactoryInterface
 {
-    /**
-     * @param Constraint $constraint
-     */
     public function getInstance(Constraint $constraint): ConstraintValidatorInterface
     {
         return new CustomerNameValidator();

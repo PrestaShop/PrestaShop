@@ -35,10 +35,6 @@ class OrderShippingForViewing
 
     /**
      * @param OrderCarrierForViewing[] $carriers
-     * @param bool $isRecycledPackaging
-     * @param bool $isGiftWrapping
-     * @param string|null $giftMessage
-     * @param string|null $carrierModuleInfo
      */
     public function __construct(
         array $carriers,
@@ -87,9 +83,6 @@ class OrderShippingForViewing
         return $this->giftMessage;
     }
 
-    /**
-     * @param OrderCarrierForViewing $carrier
-     */
     private function addCarrier(OrderCarrierForViewing $carrier): void
     {
         $this->carriers[] = $carrier;

@@ -14,8 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Supplier\QueryResult\ProductSuppli
  */
 interface GetProductSupplierOptionsHandlerInterface
 {
-    /**
-     * @param GetProductSupplierOptions $query
-     */
     public function handle(GetProductSupplierOptions $query): ProductSupplierOptions;
 }

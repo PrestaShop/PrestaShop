@@ -24,8 +24,6 @@ class DeliveryController extends PrestaShopAdminController
     /**
      * Main page for Delivery slips.
      *
-     * @param Request $request
-     *
      * @return Response|RedirectResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('update', request.get('_legacy_controller')) || is_granted('create', request.get('_legacy_controller')) || is_granted('delete', request.get('_legacy_controller'))", message: 'Access denied.')]
@@ -67,8 +65,6 @@ class DeliveryController extends PrestaShopAdminController
 
     /**
      * Delivery slips PDF generator.
-     *
-     * @param Request $request
      *
      * @return RedirectResponse
      */

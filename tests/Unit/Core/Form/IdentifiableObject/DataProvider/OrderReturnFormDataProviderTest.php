@@ -36,9 +36,6 @@ class OrderReturnFormDataProviderTest extends TestCase
         $this->assertEquals($expectedResult, $data);
     }
 
-    /**
-     * @param OrderReturnForEditing $orderReturnForEditing
-     */
     private function createQueryBusMock(OrderReturnForEditing $orderReturnForEditing): CommandBusInterface
     {
         $queryBusMock = $this->createMock(CommandBusInterface::class);
@@ -111,10 +108,6 @@ class OrderReturnFormDataProviderTest extends TestCase
         ];
     }
 
-    /**
-     * @param string $route
-     * @param array $arguments
-     */
     private function createResultBasedOnQuery(string $route, array $arguments): string
     {
         switch ($route) {

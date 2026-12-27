@@ -23,9 +23,6 @@ class Ean13Test extends TestCase
         Assert::assertSame('9780201379621', $ean13->getValue());
     }
 
-    /**
-     * @param string $value
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(string $value): void
     {

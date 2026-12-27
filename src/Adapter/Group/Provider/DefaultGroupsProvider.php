@@ -30,7 +30,6 @@ final class DefaultGroupsProvider implements DefaultGroupsProviderInterface
     private $contextLangId;
 
     /**
-     * @param ConfigurationInterface $configuration
      * @param int $contextLangId
      */
     public function __construct(ConfigurationInterface $configuration, $contextLangId)

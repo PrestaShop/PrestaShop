@@ -16,8 +16,5 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\CarrierId;
  */
 interface AddCarrierHandlerInterface
 {
-    /**
-     * @param AddCarrierCommand $command
-     */
     public function handle(AddCarrierCommand $command): CarrierId;
 }

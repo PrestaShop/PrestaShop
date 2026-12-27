@@ -69,18 +69,8 @@ class FoundProduct
     private bool $isVirtual;
 
     /**
-     * @param int $productId
-     * @param string $name
-     * @param string $formattedPrice
-     * @param float $priceTaxIncl
-     * @param float $priceTaxExcl
-     * @param float $taxRate
-     * @param int $stock
-     * @param string $location
-     * @param bool $availableOutOfStock
      * @param ProductCombination[] $combinations
      * @param ProductCustomizationField[] $customizationFields
-     * @param bool $isVirtual
      */
     public function __construct(
         int $productId,

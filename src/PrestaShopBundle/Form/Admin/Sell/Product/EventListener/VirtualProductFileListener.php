@@ -37,8 +37,6 @@ class VirtualProductFileListener implements EventSubscriberInterface
 
     /**
      * Remove form constraints if there is no virtual file added, to avoid invalidating the form for nothing
-     *
-     * @param FormEvent $event
      */
     public function adaptFormConstraints(FormEvent $event): void
     {

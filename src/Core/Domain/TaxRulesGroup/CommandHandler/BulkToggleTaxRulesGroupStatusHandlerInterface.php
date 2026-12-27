@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\Command\BulkSetTaxRulesGroup
  */
 interface BulkToggleTaxRulesGroupStatusHandlerInterface
 {
-    /**
-     * @param BulkSetTaxRulesGroupStatusCommand $command
-     */
     public function handle(BulkSetTaxRulesGroupStatusCommand $command): void;
 }

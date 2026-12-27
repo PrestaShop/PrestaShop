@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\AttributeGroup\Attribute\Command\DeleteAtt
  */
 interface DeleteAttributeHandlerInterface
 {
-    /**
-     * @param DeleteAttributeCommand $command
-     */
     public function handle(DeleteAttributeCommand $command);
 }

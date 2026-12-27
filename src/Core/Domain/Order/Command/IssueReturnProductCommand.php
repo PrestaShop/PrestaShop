@@ -27,14 +27,6 @@ class IssueReturnProductCommand extends AbstractRefundCommand
      *      ],
      * ];
      *
-     * @param int $orderId
-     * @param array $orderDetailRefunds
-     * @param bool $restockRefundedProducts
-     * @param bool $refundShippingCost
-     * @param bool $generateCreditSlip
-     * @param bool $generateVoucher
-     * @param int $voucherRefundType
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      */

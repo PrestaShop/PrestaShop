@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Store\Command\BulkUpdateStoreStatusCommand
  */
 interface BulkUpdateStoreStatusHandlerInterface
 {
-    /**
-     * @param BulkUpdateStoreStatusCommand $command
-     */
     public function handle(BulkUpdateStoreStatusCommand $command): void;
 }
