@@ -77,7 +77,7 @@ class ValidateCore
     {
         if (!$url || $url == 'http://') {
             $errors[] = Context::getContext()->getTranslator()->trans('Please specify module URL', [], 'Admin.Modules.Notification');
-        } elseif (substr($url, -4) != '.tar' && substr($url, -4) != '.zip' && substr($url, -4) != '.tgz' && substr($url, -7) != '.tar.gz') {
+        } elseif (!str_ends_with($url, '.tar') && !str_ends_with($url, '.zip') && !str_ends_with($url, '.tgz') && !str_ends_with($url, '.tar.gz')) {
             $errors[] = Context::getContext()->getTranslator()->trans('Unknown archive type.', [], 'Admin.Modules.Notification');
         } else {
             if (!str_contains($url, 'http')) {

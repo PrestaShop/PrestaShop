@@ -1853,7 +1853,7 @@ class ToolsCore
 
             if (
                 preg_match('/(.*-----BEGIN CERTIFICATE-----.*-----END CERTIFICATE-----){50}$/Uims', $ca_cert_content)
-                && substr(rtrim($ca_cert_content), -1) == '-'
+                && str_ends_with(rtrim($ca_cert_content), '-')
             ) {
                 file_put_contents(_PS_CACHE_CA_CERT_FILE_, $ca_cert_content);
             }

@@ -786,7 +786,7 @@ class DispatcherCore
          * both slashed and non-slashed variant of the URL. The user will be automatically redirected
          * to the proper canonical variant in the controller, but he won't get a 404.
          */
-        if (substr($regexp, -1) == '/') {
+        if (str_ends_with($regexp, '/')) {
             // If the expression ends with a slash, we make it optional.
             $regexp .= '?';
         } else {

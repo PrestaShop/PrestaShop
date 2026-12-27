@@ -800,7 +800,7 @@ class AdminTranslationsControllerCore extends AdminController
                 $content = file_get_contents($dir . $file);
 
                 // Get file type
-                $type_file = substr($file, -4) == '.tpl' ? 'tpl' : 'php';
+                $type_file = str_ends_with($file, '.tpl') ? 'tpl' : 'php';
 
                 // Parse this content
                 $matches = $this->userParseFile($content, $this->type_selected, $type_file, $module_name);
@@ -899,7 +899,7 @@ class AdminTranslationsControllerCore extends AdminController
                 }
 
                 // Get file type
-                $type_file = substr($file, -4) == '.tpl' ? 'tpl' : 'php';
+                $type_file = str_ends_with($file, '.tpl') ? 'tpl' : 'php';
 
                 // Parse this content
                 $matches = $this->userParseFile($content, $this->type_selected, $type_file, $module_name);
