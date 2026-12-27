@@ -2020,7 +2020,7 @@ class WebserviceRequestCore
         // if just one language is asked
         if (is_numeric($this->urlFragments['language'])) {
             $arr_languages[] = (int) $this->urlFragments['language'];
-        } elseif (strpos($this->urlFragments['language'], '[') === 0
+        } elseif (str_starts_with($this->urlFragments['language'], '[')
             // if a range or a list is asked
             && strpos($this->urlFragments['language'], ']') === $length_values - 1) {
             if (str_contains($this->urlFragments['language'], '|')

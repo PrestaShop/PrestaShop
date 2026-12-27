@@ -3052,8 +3052,8 @@ class AdminTranslationsControllerCore extends AdminController
             return '';
         }
 
-        $isCoreMail = strpos($realEmailPath, _PS_MAIL_DIR_) === 0;
-        $isModuleMail = strpos($realEmailPath, _PS_MODULE_DIR_) === 0
+        $isCoreMail = str_starts_with($realEmailPath, _PS_MAIL_DIR_);
+        $isModuleMail = str_starts_with($realEmailPath, _PS_MODULE_DIR_)
             && str_contains($realEmailPath, '/mails/');
 
         $email_html = '';

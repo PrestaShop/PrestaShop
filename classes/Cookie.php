@@ -443,7 +443,7 @@ class CookieCore
             return $result;
         }
         foreach ($this->_content as $key => $value) {
-            if (strncmp($key, $origin, strlen($origin)) == 0) {
+            if (str_starts_with($key, $origin)) {
                 $result[$key] = $value;
             }
         }

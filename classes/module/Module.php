@@ -1398,7 +1398,7 @@ abstract class ModuleCore implements ModuleInterface
             $reflection_class = new ReflectionClass($current_class);
             $file_path = realpath($reflection_class->getFileName());
             $realpath_module_dir = realpath(_PS_MODULE_DIR_);
-            if (substr(realpath($file_path), 0, strlen($realpath_module_dir)) == $realpath_module_dir) {
+            if (str_starts_with(realpath($file_path), $realpath_module_dir)) {
                 // For controllers in module/controllers path
                 if (basename(dirname(dirname($file_path))) == 'controllers') {
                     static::$classInModule[$current_class] = basename(dirname(dirname(dirname($file_path))));

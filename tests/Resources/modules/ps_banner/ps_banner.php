@@ -254,7 +254,7 @@ class Ps_Banner extends Module implements WidgetInterface
 
     private function updateUrl($link)
     {
-        if (substr($link, 0, 7) !== 'http://' && substr($link, 0, 8) !== 'https://') {
+        if (!str_starts_with($link, 'http://') && !str_starts_with($link, 'https://')) {
             $link = 'http://' . $link;
         }
 

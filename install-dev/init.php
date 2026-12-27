@@ -110,7 +110,7 @@ if (file_exists(_PS_CORE_DIR_ . '/app/config/parameters.php')) {
             throw $e;
         }
     } catch (\Symfony\Component\DependencyInjection\Exception\RuntimeException $e) {
-        if (strpos($e->getMessage(), 'You have requested a non-existent parameter') === 0) {
+        if (str_starts_with($e->getMessage(), 'You have requested a non-existent parameter')) {
             die(sprintf('Error: %s', $e->getMessage())
                 . PHP_EOL . 'A missing parameter was detected, which may be caused by old configuration files.'
                 . PHP_EOL . 'Try clearing the /var/cache directory and deleting parameters.php and parameters.yml in the /app/config/ directory.'

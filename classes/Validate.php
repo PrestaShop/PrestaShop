@@ -628,9 +628,9 @@ class ValidateCore
                 $attributeName = strtolower($attribute->localName);
                 // References are decoded in values, and browsers ignore whitespaces in URL schemes (java&#9;script:)
                 $value = strtolower(preg_replace('/[\x00-\x20]+/', '', $attribute->value));
-                if (strpos($attributeName, 'on') === 0
+                if (str_starts_with($attributeName, 'on')
                     || str_contains($value, 'script:')
-                    || ($elementName === 'use' && $attributeName === 'href' && strpos($value, 'data:') === 0)
+                    || ($elementName === 'use' && $attributeName === 'href' && str_starts_with($value, 'data:'))
                 ) {
                     return false;
                 }

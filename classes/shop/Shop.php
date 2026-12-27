@@ -1404,7 +1404,7 @@ class ShopCore extends ObjectModel
 
         $url = $domain;
         // Catch url with subdomain "www"
-        if (strpos($domain, 'www.') === 0 && 'www.' . $httpHost === $domain || $httpHost === 'www.' . $domain) {
+        if (str_starts_with($domain, 'www.') && 'www.' . $httpHost === $domain || $httpHost === 'www.' . $domain) {
             // Keep the path only: the query string is rebuilt below from $queryParameters (without id_shop)
             $url .= explode('?', $requestUri, 2)[0];
         } else {

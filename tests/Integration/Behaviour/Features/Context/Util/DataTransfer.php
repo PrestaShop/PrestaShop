@@ -92,7 +92,7 @@ class DataTransfer
     private static function isGetMethod(ReflectionMethod $method)
     {
         return
-            0 === strpos($method->name, 'get')
+            str_starts_with($method->name, 'get')
             && 3 < strlen($method->name)
             && 0 === $method->getNumberOfRequiredParameters()
         ;
