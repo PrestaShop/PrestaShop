@@ -12,6 +12,7 @@ use Configuration;
 use Group;
 use Module;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Command\AddCustomerGroupCommand;
@@ -101,9 +102,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         }
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testFilters(): void
     {
         $gridFilters = [
@@ -137,9 +136,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         $this->resetGridFilters();
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testDeletingDefaultGroupIsRefused(): void
     {
         $this->client->request('POST', $this->router->generate('admin_customer_groups_delete', ['groupId' => self::CUSTOMERS_GROUP_ID]));
@@ -150,9 +147,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         $this->assertCollectionContainsEntity($this->getEntitiesFromGrid(), self::CUSTOMERS_GROUP_ID);
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testDelete(): void
     {
         $this->client->disableReboot();
@@ -165,9 +160,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         $this->assertNotContains(self::$retailGroupId, $this->getIds($groups));
     }
 
-    /**
-     * @depends testDelete
-     */
+    #[Depends('testDelete')]
     public function testBulkDeleteSkipsDefaultGroups(): void
     {
         $this->client->disableReboot();
@@ -189,9 +182,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         $this->assertNotContains(self::$secondBulkGroupId, $ids);
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testBulkDeleteWithoutSelectionShowsAnInfo(): void
     {
         $this->client->request('POST', $this->router->generate('admin_customer_groups_bulk_delete'));
@@ -201,9 +192,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         $this->assertCount(0, $crawler->filter('.alert-danger .alert-text'));
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testSaveDefaultGroups(): void
     {
         $crawler = $this->saveDefaultCustomersGroup(self::$wholesaleGroupId);
@@ -237,9 +226,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         $this->assertSame(sprintf('Wholesale (%d)', self::$secondWholesaleGroupId), $choices[self::$secondWholesaleGroupId] ?? null);
     }
 
-    /**
-     * @depends testSaveDefaultGroups
-     */
+    #[Depends('testSaveDefaultGroups')]
     public function testSavingInvalidDefaultGroupShowsAnError(): void
     {
         $crawler = $this->saveDefaultCustomersGroup(self::NON_EXISTING_GROUP_ID);
@@ -423,9 +410,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         );
     }
 
-    /**
-     * @depends testCreate
-     */
+    #[Depends('testCreate')]
     public function testEditCategoryReductionsAndModules(int $groupId): void
     {
         $this->client->disableReboot();
@@ -468,9 +453,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         $this->assertCount(0, $crawler->filter('input[name="customer_group[authorized_modules][]"]:checked'));
     }
 
-    /**
-     * @depends testCreate
-     */
+    #[Depends('testCreate')]
     public function testDuplicateCategoryReductionIsRefused(int $groupId): void
     {
         $this->client->disableReboot();
@@ -488,9 +471,7 @@ class CustomerGroupsControllerTest extends FormGridControllerTestCase
         $this->assertCount(2, $crawler->filter('.js-category-reduction-row'));
     }
 
-    /**
-     * @depends testCreate
-     */
+    #[Depends('testCreate')]
     public function testInvalidCategoryIdIsRefused(int $groupId): void
     {
         $this->client->disableReboot();
