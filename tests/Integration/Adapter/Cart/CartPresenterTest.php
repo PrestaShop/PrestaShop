@@ -199,10 +199,10 @@ class CartPresenterTest extends TestCase
         $this->assertSame('Engraved text', $presented[1]['customizations'][0]['fields'][0]['text']);
         $this->assertSame([], $presented[2]['customizations']);
 
-        $queriesForOneProduct = $this->countQueries(function () use ($plainProduct) {
+        $queriesForOneProduct = $this->countQueries(function () use ($plainProduct): void {
             $this->cartPresenter->addCustomizedData([$plainProduct(6)], $this->cart);
         });
-        $queriesForThreeProducts = $this->countQueries(function () use ($plainProduct) {
+        $queriesForThreeProducts = $this->countQueries(function () use ($plainProduct): void {
             $this->cartPresenter->addCustomizedData([$plainProduct(6), $plainProduct(7), $plainProduct(8)], $this->cart);
         });
         $this->assertGreaterThan(0, $queriesForOneProduct);

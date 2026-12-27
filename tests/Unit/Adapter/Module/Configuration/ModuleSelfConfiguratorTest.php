@@ -170,7 +170,7 @@ class ModuleSelfConfiguratorTest extends TestCase
         $invokedCount = $this->exactly(2);
         $mockFilesystem->expects($invokedCount)
             ->method('copy')
-            ->willReturnCallback(function (string $originFile, string $targetFile) use ($invokedCount, $basePath) {
+            ->willReturnCallback(function (string $originFile, string $targetFile) use ($invokedCount, $basePath): void {
                 if ($invokedCount->numberOfInvocations() === 1) {
                     $this->assertEquals($basePath . '/modules/ganalytics/ganalytics.php', $originFile);
                     $this->assertEquals($basePath . '/modules/ganalytics/ganalytics_copy.php', $targetFile);

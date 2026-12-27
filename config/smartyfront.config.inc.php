@@ -160,7 +160,7 @@ function smartyWidgetBlock($params, $content, $smarty)
         // Function is called twice: at the opening of the block
         // and when it is closed.
         // This is the first call.
-        withWidget($params, function ($widget, $params) use (&$smarty, &$backedUpVariablesStack) {
+        withWidget($params, function ($widget, $params) use (&$smarty, &$backedUpVariablesStack): void {
             // Assign widget variables and backup all the variables they override
             $currentVariables = $smarty->getTemplateVars();
             $scopedVariables = $widget->getWidgetVariables(isset($params['hook']) ? $params['hook'] : null, $params);

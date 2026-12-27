@@ -66,7 +66,7 @@ class ModuleParser
     public function __construct(
         private readonly array $extractedModuleProperties = self::DEFAULT_EXTRACTED_PROPERTIES,
     ) {
-        array_map(static function ($propertyName) {
+        array_map(static function ($propertyName): void {
             if (!is_string($propertyName)) {
                 throw new ModuleParserException('List of extracted properties is expected to be an array of string');
             }

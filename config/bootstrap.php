@@ -65,7 +65,7 @@ if ($lastParametersModificationTime) {
     }
 
     $config = require_once _PS_CACHE_DIR_ . 'appParameters.php';
-    array_walk($config['parameters'], function (&$param) {
+    array_walk($config['parameters'], function (&$param): void {
         $param = str_replace('%%', '%', $param ?? '');
     });
 

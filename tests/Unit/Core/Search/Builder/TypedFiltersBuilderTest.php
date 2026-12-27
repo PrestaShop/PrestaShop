@@ -170,7 +170,7 @@ class TypedFiltersBuilderTest extends TestCase
         $builderMock
             ->expects(null === $expectedConfig ? $this->never() : $this->once())
             ->method('setConfig')
-            ->willReturnCallback(function (array $config) use ($expectedConfig) {
+            ->willReturnCallback(function (array $config) use ($expectedConfig): void {
                 $this->assertEquals($expectedConfig, $config);
             })
         ;

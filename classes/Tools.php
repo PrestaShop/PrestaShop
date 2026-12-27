@@ -3584,7 +3584,7 @@ exit;
 
         $dir = _PS_ROOT_DIR_ . '/var/cache/' . $env . '/';
 
-        register_shutdown_function(function () use ($dir) {
+        register_shutdown_function(function () use ($dir): void {
             $fs = new Filesystem();
             $fs->remove($dir);
             Hook::exec('actionClearSf2Cache');

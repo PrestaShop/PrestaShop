@@ -2429,7 +2429,7 @@ class CartCore extends ObjectModel
     protected function countProductLines($products)
     {
         $productsLines = [];
-        array_map(function ($product) use (&$productsLines) {
+        array_map(function ($product) use (&$productsLines): void {
             $productIndex = $product['id_product'] . '-' . $product['id_product_attribute'];
 
             if (!array_key_exists($productIndex, $productsLines)) {

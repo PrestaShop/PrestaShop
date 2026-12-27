@@ -44,7 +44,7 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
     {
         // We retrieve the data from the table and cast the active column to a boolean
         $aliases = $table->getColumnsHash();
-        array_walk($aliases, function (&$alias) {
+        array_walk($aliases, function (&$alias): void {
             $alias['active'] = filter_var($alias['active'], FILTER_VALIDATE_BOOL);
         });
 

@@ -192,7 +192,7 @@ abstract class AppKernel extends Kernel
         }
 
         $installedModules = $this->getModuleRepository()->getInstalledModules();
-        $loader->load(function (ContainerBuilder $container) use ($moduleTranslationsPaths, $activeModules, $installedModules) {
+        $loader->load(function (ContainerBuilder $container) use ($moduleTranslationsPaths, $activeModules, $installedModules): void {
             $container->setParameter('container.autowiring.strict_mode', true);
             $container->setParameter('.container.dumper.inline_class_loader', false);
             $container->setParameter('prestashop.module_dir', _PS_MODULE_DIR_);

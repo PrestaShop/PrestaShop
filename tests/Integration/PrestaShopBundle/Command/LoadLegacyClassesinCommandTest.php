@@ -41,7 +41,7 @@ class LoadLegacyClassesinCommandTest extends KernelTestCase
     public function testLoadLegacyCommandWithoutContextFails()
     {
         set_error_handler(
-            static function ($errno, $errstr) {
+            static function ($errno, $errstr): void {
                 restore_error_handler();
                 throw new Exception($errstr, $errno);
             },

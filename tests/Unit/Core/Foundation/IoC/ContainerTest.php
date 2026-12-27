@@ -40,8 +40,8 @@ class ContainerTest extends TestCase
     {
         $this->expectException(\PrestaShop\PrestaShop\Core\Foundation\IoC\Exception::class);
 
-        $this->container->bind('foo', function () {});
-        $this->container->bind('foo', function () {});
+        $this->container->bind('foo', function (): void {});
+        $this->container->bind('foo', function (): void {});
     }
 
     public function testBindByClosureInstanceNotSharedByDefault()

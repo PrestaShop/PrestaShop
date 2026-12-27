@@ -31,7 +31,7 @@ class ProductSplitType extends AbstractType
             ->add('product_reference', HiddenType::class)
             ->add('quantity', HiddenType::class);
 
-        $builder->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event) {
+        $builder->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event): void {
             $data = $event->getData();
             $form = $event->getForm();
 
