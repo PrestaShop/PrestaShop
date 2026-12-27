@@ -143,7 +143,7 @@ class EmailBodyTranslationFeatureContext extends AbstractDomainFeatureContext
      */
     public function shouldGetEditableEmailBodyTemplateWithHtmlContent(): void
     {
-        Assert::assertNotNull($this->editableTemplate);
+        Assert::assertInstanceOf(EditableEmailBodyTemplate::class, $this->editableTemplate);
         Assert::assertNotEmpty($this->editableTemplate->getHtmlContent());
     }
 
@@ -152,7 +152,7 @@ class EmailBodyTranslationFeatureContext extends AbstractDomainFeatureContext
      */
     public function shouldGetEditableEmailBodyTemplateWithTxtContent(): void
     {
-        Assert::assertNotNull($this->editableTemplate);
+        Assert::assertInstanceOf(EditableEmailBodyTemplate::class, $this->editableTemplate);
         Assert::assertNotEmpty($this->editableTemplate->getTxtContent());
     }
 

@@ -167,7 +167,7 @@ class LegacyUrlConverterTest extends TestCase
             } catch (RouteNotFoundException $e) {
                 $caughtException = $e;
             }
-            $this->assertNotNull($caughtException, 'Expected RouteNotFoundException for parameters: ' . json_encode($parameters));
+            $this->assertInstanceOf(RouteNotFoundException::class, $caughtException, 'Expected RouteNotFoundException for parameters: ' . json_encode($parameters));
         }
 
         $urls = [
@@ -183,7 +183,7 @@ class LegacyUrlConverterTest extends TestCase
             } catch (RouteNotFoundException $e) {
                 $caughtException = $e;
             }
-            $this->assertNotNull($caughtException, 'Expected RouteNotFoundException for URL: ' . $url);
+            $this->assertInstanceOf(RouteNotFoundException::class, $caughtException, 'Expected RouteNotFoundException for URL: ' . $url);
         }
     }
 
@@ -314,7 +314,7 @@ class LegacyUrlConverterTest extends TestCase
         } catch (RouteNotFoundException $e) {
             $caughtException = $e;
         }
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(RouteNotFoundException::class, $caughtException);
         $this->assertInstanceOf(RouteNotFoundException::class, $caughtException);
         $this->assertEquals('Could not find a route matching for legacy controller: AdminModules', $caughtException->getMessage());
     }
@@ -334,7 +334,7 @@ class LegacyUrlConverterTest extends TestCase
         } catch (RouteNotFoundException $e) {
             $caughtException = $e;
         }
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(RouteNotFoundException::class, $caughtException);
         $this->assertInstanceOf(RouteNotFoundException::class, $caughtException);
         $this->assertEquals('Could not find a route matching for legacy action: AdminProducts:configure', $caughtException->getMessage());
     }

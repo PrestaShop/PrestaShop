@@ -42,7 +42,7 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
                 $caughtException = $e;
             }
 
-            Assert::assertNotNull($caughtException);
+            Assert::assertInstanceOf(CombinationNotFoundException::class, $caughtException);
         }
     }
 

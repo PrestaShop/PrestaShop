@@ -179,7 +179,7 @@ class FolderThemeCatalogTest extends TestCase
         } catch (FileNotFoundException $e) {
             $caughtException = $e;
         }
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(FileNotFoundException::class, $caughtException);
         $this->assertStringContainsString('Invalid mail themes folder', $caughtException->getMessage());
         $this->assertStringContainsString(': no such directory', $caughtException->getMessage());
     }

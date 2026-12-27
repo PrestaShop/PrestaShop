@@ -277,7 +277,7 @@ class EmployeeFeatureContext extends AbstractDomainFeatureContext
         } catch (EmployeeNotFoundException $e) {
             $caughtException = $e;
         }
-        Assert::assertNotNull($caughtException);
+        Assert::assertInstanceOf(EmployeeNotFoundException::class, $caughtException);
     }
 
     /**

@@ -373,7 +373,7 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
         } catch (AlreadyConvertedException $e) {
             $caughtException = $e;
         }
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(AlreadyConvertedException::class, $caughtException);
         $this->assertTrue($convertedUrl . ' is already a converted url' == $caughtException->getMessage());
     }
 

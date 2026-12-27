@@ -97,7 +97,7 @@ class SearchCombinationsForAssociationTest extends TestCase
         } catch (Throwable $e) {
             $caughtException = $e;
         }
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(Throwable::class, $caughtException);
         $this->assertInstanceOf($exceptionClass, $caughtException);
         $this->assertEquals($errorCode, $caughtException->getCode());
     }

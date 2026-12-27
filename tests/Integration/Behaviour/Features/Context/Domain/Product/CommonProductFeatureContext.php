@@ -151,7 +151,7 @@ class CommonProductFeatureContext extends AbstractProductFeatureContext
         } catch (ProductNotFoundException $e) {
             $caughtException = $e;
         }
-        Assert::assertNotNull($caughtException);
+        Assert::assertInstanceOf(ProductNotFoundException::class, $caughtException);
     }
 
     /**

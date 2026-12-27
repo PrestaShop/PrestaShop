@@ -87,7 +87,7 @@ class CQRSPaginateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertEquals('Specifying an extra property CQRSQuery and a CQRSQuery argument that are different is invalid', $caughtException->getMessage());
     }
@@ -139,7 +139,7 @@ class CQRSPaginateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertEquals('Specifying an extra property CQRSQueryMapping and a CQRSQueryMapping argument that are different is invalid', $caughtException->getMessage());
     }
@@ -188,7 +188,7 @@ class CQRSPaginateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertEquals('Specifying an extra property itemsField and a itemsField argument that are different is invalid', $caughtException->getMessage());
     }
@@ -238,7 +238,7 @@ class CQRSPaginateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertEquals('Specifying an extra property countField and a countField argument that are different is invalid', $caughtException->getMessage());
     }
@@ -290,7 +290,7 @@ class CQRSPaginateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertEquals('Specifying an extra property filtersClass and a filtersClass argument that are different is invalid', $caughtException->getMessage());
     }
@@ -342,7 +342,7 @@ class CQRSPaginateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertEquals('Specifying an extra property filtersMapping and a filtersMapping argument that are different is invalid', $caughtException->getMessage());
     }
@@ -428,7 +428,7 @@ class CQRSPaginateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertEquals('Specifying an extra property ApiResourceMapping and a ApiResourceMapping argument that are different is invalid', $caughtException->getMessage());
     }
@@ -572,7 +572,7 @@ class CQRSPaginateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertEquals('Specifying an extra property experimentalOperation and a experimentalOperation argument that are different is invalid', $caughtException->getMessage());
     }
@@ -626,7 +626,7 @@ class CQRSPaginateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertEquals('Specifying an extra property minVersion and a minVersion argument that are different is invalid', $caughtException->getMessage());
     }
@@ -680,7 +680,7 @@ class CQRSPaginateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertEquals('Specifying an extra property maxVersion and a maxVersion argument that are different is invalid', $caughtException->getMessage());
     }
@@ -733,7 +733,7 @@ class CQRSPaginateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
         $this->assertEquals('Specifying an extra property defaultValues and a defaultValues argument that are different is invalid', $caughtException->getMessage());
     }

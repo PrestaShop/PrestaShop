@@ -135,7 +135,7 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
         } catch (EmptySearchException $e) {
             $caughtException = $e;
         }
-        Assert::assertNotNull($caughtException, 'Expected to get no results for this search');
+        Assert::assertInstanceOf(EmptySearchException::class, $caughtException, 'Expected to get no results for this search');
     }
 
     /**

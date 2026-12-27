@@ -73,7 +73,8 @@ class FormListenerTestCase extends KernelTestCase
             } catch (OutOfBoundsException $e) {
                 $expectedException = $e;
             }
-            $this->assertNotNull(
+            $this->assertInstanceOf(
+                OutOfBoundsException::class,
                 $expectedException,
                 sprintf('Exception not triggered meaning the field %s is still present', $typeName)
             );

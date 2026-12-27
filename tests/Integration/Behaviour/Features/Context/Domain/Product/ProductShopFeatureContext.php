@@ -35,7 +35,7 @@ class ProductShopFeatureContext extends AbstractProductFeatureContext
                 $caughtException = $e;
             }
 
-            Assert::assertNotNull($caughtException);
+            Assert::assertInstanceOf(ProductShopAssociationNotFoundException::class, $caughtException);
         }
     }
 

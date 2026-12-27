@@ -240,7 +240,8 @@ class HookModuleFeatureContext extends AbstractDomainFeatureContext
     {
         $info = $this->findPossibleHook($moduleName, $hookName);
 
-        Assert::assertNotNull(
+        Assert::assertInstanceOf(
+            HookableInfo::class,
             $info,
             sprintf('Hook "%s" is not in the list of possible hooks for module "%s".', $hookName, $moduleName)
         );
@@ -257,7 +258,8 @@ class HookModuleFeatureContext extends AbstractDomainFeatureContext
     {
         $info = $this->findPossibleHook($moduleName, $hookName);
 
-        Assert::assertNotNull(
+        Assert::assertInstanceOf(
+            HookableInfo::class,
             $info,
             sprintf('Hook "%s" is not in the list of possible hooks for module "%s".', $hookName, $moduleName)
         );
