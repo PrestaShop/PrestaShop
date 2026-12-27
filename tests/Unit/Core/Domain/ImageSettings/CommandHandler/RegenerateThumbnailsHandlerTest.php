@@ -110,4 +110,25 @@ class RegenerateThumbnailsHandlerTest extends TestCase
 
         $this->addToAssertionCount(1); // Assert no exceptions were thrown
     }
+
+    public function testHandleForwardsTheWorkersOfEachCommand(): void
+    {
+        $this->languageRepository->method('findAll')->willReturn([]);
+        $this->imageTypeRepository->method('findBy')->willReturn(['dummy_format']);
+
+        $calls = [];
+        $this->imageThumbnailsRegenerator->method('setWorkers')->willReturnCallback(function (int $count, ?int $index) use (&$calls): void {
+            $calls[] = [$count, $index];
+        });
+        $this->imageThumbnailsRegenerator->method('regenerateNewImages')->willReturnCallback(function () use (&$calls): array {
+            $calls[] = 'regenerate';
+
+            return [];
+        });
+
+        $this->handler->handle(new RegenerateThumbnailsCommand(ImageDomain::CATEGORIES->value, 0, false, 4, 2));
+        $this->handler->handle(new RegenerateThumbnailsCommand(ImageDomain::CATEGORIES->value, 0, false));
+
+        $this->assertSame([[4, 2], 'regenerate', [1, null], 'regenerate'], $calls);
+    }
 }
