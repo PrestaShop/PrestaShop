@@ -46,8 +46,6 @@ class ArabicToLatinDigitConverter
      * Convert from arabic/persian digits to latin digits
      *
      * @param string $str
-     *
-     * @return string
      */
     public function convert(string $str): string
     {
@@ -59,8 +57,6 @@ class ArabicToLatinDigitConverter
      *
      * @param string $str
      * @param int $lang
-     *
-     * @return string
      */
     public function reverseConvert(string $str, int $lang = self::ARABIC): string
     {

@@ -16,8 +16,6 @@ interface GetCarrierForEditingHandlerInterface
 {
     /**
      * @param GetCarrierForEditing $query
-     *
-     * @return EditableCarrier
      */
     public function handle(GetCarrierForEditing $query): EditableCarrier;
 }

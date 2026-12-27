@@ -15,8 +15,6 @@ class CustomerNameValidatorFactory implements ConstraintValidatorFactoryInterfac
 {
     /**
      * @param Constraint $constraint
-     *
-     * @return ConstraintValidatorInterface
      */
     public function getInstance(Constraint $constraint): ConstraintValidatorInterface
     {

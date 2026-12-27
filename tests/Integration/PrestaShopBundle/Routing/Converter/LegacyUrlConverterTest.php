@@ -265,8 +265,6 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
      * @param string $controller
      * @param string|null $action
      * @param array|null $params
-     *
-     * @return void
      */
     #[DataProvider('getMigratedControllers')]
     public function testConverterByParameters(
@@ -382,8 +380,6 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
      * @param string $controller
      * @param string|null $action
      * @param array|null $params
-     *
-     * @return void
      */
     #[DataProvider('getMigratedControllers')]
     public function testLegacyLinkClass(
@@ -514,8 +510,6 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
 
     /**
      * @param string $url
-     *
-     * @return string
      */
     private function getCleanUrl(string $url): string
     {

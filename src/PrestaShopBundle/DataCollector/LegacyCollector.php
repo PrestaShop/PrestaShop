@@ -71,89 +71,56 @@ final class LegacyCollector extends DataCollector
         $this->data = [];
     }
 
-    /**
-     * @return bool
-     */
     public function isProfilerEnabled(): bool
     {
         return $this->data['isProfilerEnabled'];
     }
 
-    /**
-     * @return array
-     */
     public function getConfiguration(): array
     {
         return $this->data['configuration'];
     }
 
-    /**
-     * @return array
-     */
     public function getDoubles(): array
     {
         return $this->data['doubles'];
     }
 
-    /**
-     * @return array
-     */
     public function getHooks(): array
     {
         return $this->data['hooks'];
     }
 
-    /**
-     * @return array
-     */
     public function getIncludedFiles(): array
     {
         return $this->data['includedFiles'];
     }
 
-    /**
-     * @return array
-     */
     public function getModules(): array
     {
         return $this->data['modules'];
     }
 
-    /**
-     * @return array
-     */
     public function getObjectModelInstances(): array
     {
         return $this->data['objectModelInstances'];
     }
 
-    /**
-     * @return array
-     */
     public function getRun(): array
     {
         return $this->data['run'];
     }
 
-    /**
-     * @return array
-     */
     public function getSqlTableStress(): array
     {
         return $this->data['sqlTableStress'];
     }
 
-    /**
-     * @return array
-     */
     public function getStopwatch(): array
     {
         return $this->data['stopwatch'];
     }
 
-    /**
-     * @return array
-     */
     public function getSummary(): array
     {
         return $this->data['summary'];

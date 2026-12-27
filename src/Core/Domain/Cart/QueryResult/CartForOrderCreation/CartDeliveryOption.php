@@ -38,25 +38,16 @@ class CartDeliveryOption
         $this->carrierDelay = $carrierDelay;
     }
 
-    /**
-     * @return int
-     */
     public function getCarrierId(): int
     {
         return $this->carrierId;
     }
 
-    /**
-     * @return string
-     */
     public function getCarrierName(): string
     {
         return $this->carrierName;
     }
 
-    /**
-     * @return string
-     */
     public function getCarrierDelay(): string
     {
         return $this->carrierDelay;

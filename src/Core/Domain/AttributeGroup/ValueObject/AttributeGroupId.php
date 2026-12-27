@@ -30,9 +30,6 @@ class AttributeGroupId
         $this->attributeGroupId = $attributeGroupId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->attributeGroupId;

@@ -55,25 +55,16 @@ class Attribute
         $this->textureFilePath = $textureFilePath;
     }
 
-    /**
-     * @return int
-     */
     public function getAttributeId(): int
     {
         return $this->attributeId;
     }
 
-    /**
-     * @return int
-     */
     public function getPosition(): int
     {
         return $this->position;
     }
 
-    /**
-     * @return string
-     */
     public function getColor(): string
     {
         return $this->color;

@@ -130,8 +130,6 @@ class LanguageImageManager
 
     /**
      * @param string $locale IETF language tag
-     *
-     * @return string
      */
     private function getFlagCountryCodeFromLocale(string $locale): string
     {
@@ -140,8 +138,6 @@ class LanguageImageManager
 
     /**
      * @param string $countryCode
-     *
-     * @return string
      */
     private function getFlagPath(string $countryCode): string
     {
@@ -150,8 +146,6 @@ class LanguageImageManager
 
     /**
      * @param int $langId
-     *
-     * @return string
      */
     private function getFlagDestination(int $langId): string
     {
@@ -173,8 +167,6 @@ class LanguageImageManager
     /**
      * @param string $isoCode
      * @param string|null $imageTypeName
-     *
-     * @return string
      */
     private function getPlaceholderImageFilename(string $isoCode, ?string $imageTypeName = null): string
     {

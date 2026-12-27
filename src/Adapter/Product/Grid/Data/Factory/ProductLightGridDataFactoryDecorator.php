@@ -85,8 +85,6 @@ class ProductLightGridDataFactoryDecorator implements GridDataFactoryInterface
      * Applies modifications for product grid.
      *
      * @param array $products
-     *
-     * @return array
      */
     private function applyModification(array $products): array
     {

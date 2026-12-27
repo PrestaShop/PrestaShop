@@ -45,9 +45,6 @@ class SetProductImagesForAllShopCommand
         return $this->productImageSettings;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;

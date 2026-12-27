@@ -42,8 +42,6 @@ class CategoryFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $categoryName
-     *
-     * @return Category
      */
     public function getCategoryWithName($categoryName): Category
     {

@@ -21,9 +21,6 @@ class I18nControllerTest extends ApiTestCase
         $this->assertBadRequest('api_i18n_translations_list', $params);
     }
 
-    /**
-     * @return array
-     */
     public function getBadListTranslations(): array
     {
         return [
@@ -45,9 +42,6 @@ class I18nControllerTest extends ApiTestCase
         $this->assertOkRequest('api_i18n_translations_list', $params);
     }
 
-    /**
-     * @return array
-     */
     public function getGoodListTranslations(): array
     {
         return [

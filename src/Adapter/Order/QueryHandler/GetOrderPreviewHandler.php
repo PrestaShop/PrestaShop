@@ -92,8 +92,6 @@ final class GetOrderPreviewHandler implements GetOrderPreviewHandlerInterface
     /**
      * @param OrderId $orderId
      *
-     * @return Order
-     *
      * @throws OrderNotFoundException
      */
     private function getOrder(OrderId $orderId): Order
@@ -108,8 +106,6 @@ final class GetOrderPreviewHandler implements GetOrderPreviewHandlerInterface
 
     /**
      * @param Order $order
-     *
-     * @return OrderPreviewInvoiceDetails
      */
     private function getInvoiceDetails(Order $order): OrderPreviewInvoiceDetails
     {
@@ -232,8 +228,6 @@ final class GetOrderPreviewHandler implements GetOrderPreviewHandlerInterface
 
     /**
      * @param Order $order
-     *
-     * @return int
      */
     private function getOrderTaxCalculationMethod(Order $order): int
     {

@@ -39,8 +39,6 @@ class CombinationFeatureValuesCommandsBuilder implements CombinationCommandsBuil
 
     /**
      * @param array $featuresCollection
-     *
-     * @return array
      */
     private function formatFeatureValues(array $featuresCollection): array
     {
@@ -72,8 +70,6 @@ class CombinationFeatureValuesCommandsBuilder implements CombinationCommandsBuil
 
     /**
      * @param array $featureValueData
-     *
-     * @return bool
      */
     private function hasCustomValues(array $featureValueData): bool
     {

@@ -51,17 +51,11 @@ class SetProductShopsCommand
         }, $shopIds);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return ShopId
-     */
     public function getSourceShopId(): ShopId
     {
         return $this->sourceShopId;

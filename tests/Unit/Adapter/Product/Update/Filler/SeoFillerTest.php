@@ -180,8 +180,6 @@ class SeoFillerTest extends ProductFillerTestCase
     /**
      * @param bool $redirectProductExists
      * @param bool $redirectCategoryExists
-     *
-     * @return SeoFiller
      */
     private function getFiller(bool $redirectProductExists, bool $redirectCategoryExists): SeoFiller
     {
@@ -194,8 +192,6 @@ class SeoFillerTest extends ProductFillerTestCase
 
     /**
      * @param bool $redirectProductExists
-     *
-     * @return ProductRepository
      */
     private function mockProductRepository(bool $redirectProductExists): ProductRepository
     {
@@ -211,8 +207,6 @@ class SeoFillerTest extends ProductFillerTestCase
 
     /**
      * @param bool $redirectCategoryExists
-     *
-     * @return CategoryRepository
      */
     private function mockCategoryRepository(bool $redirectCategoryExists): CategoryRepository
     {
@@ -226,9 +220,6 @@ class SeoFillerTest extends ProductFillerTestCase
         return $mock;
     }
 
-    /**
-     * @return Tools
-     */
     private function mockTools(): Tools
     {
         $toolsMock = $this->getMockBuilder(Tools::class)

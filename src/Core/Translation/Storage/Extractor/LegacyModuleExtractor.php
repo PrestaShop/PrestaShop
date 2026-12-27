@@ -97,8 +97,6 @@ final class LegacyModuleExtractor implements LegacyModuleExtractorInterface
      *
      * @param MessageCatalogue $extractedCatalogue
      * @param string $moduleName
-     *
-     * @return MessageCatalogue
      */
     private function postprocessPhpCatalogue(MessageCatalogue $extractedCatalogue, string $moduleName): MessageCatalogue
     {

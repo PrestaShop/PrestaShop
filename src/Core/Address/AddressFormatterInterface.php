@@ -15,8 +15,6 @@ interface AddressFormatterInterface
 {
     /**
      * @param AddressId $addressId
-     *
-     * @return string
      */
     public function format(AddressId $addressId): string;
 }

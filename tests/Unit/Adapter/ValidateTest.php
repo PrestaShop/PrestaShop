@@ -112,8 +112,6 @@ class ValidateTest extends TestCase
      * @param string $html
      * @param bool $allowFrame
      * @param $expectedResult
-     *
-     * @return void
      */
     #[DataProvider('isCleanHtmlDataProvider')]
     public function testIsCleanHtml(string $html, bool $allowFrame, $expectedResult): void

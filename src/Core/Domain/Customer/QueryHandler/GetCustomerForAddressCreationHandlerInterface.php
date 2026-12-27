@@ -16,8 +16,6 @@ interface GetCustomerForAddressCreationHandlerInterface
 {
     /**
      * @param GetCustomerForAddressCreation $query
-     *
-     * @return AddressCreationCustomerInformation
      */
     public function handle(GetCustomerForAddressCreation $query): AddressCreationCustomerInformation;
 }

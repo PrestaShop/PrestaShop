@@ -111,8 +111,6 @@ class DataLangCore
 
     /**
      * Returns the table name where the translations are to be performed
-     *
-     * @return string
      */
     public function getTableName(): string
     {

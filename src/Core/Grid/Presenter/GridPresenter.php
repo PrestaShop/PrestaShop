@@ -143,8 +143,6 @@ final class GridPresenter implements GridPresenterInterface
 
     /**
      * @param GridInterface $grid
-     *
-     * @return FormView
      */
     protected function getFilterForm(GridInterface $grid): FormView
     {

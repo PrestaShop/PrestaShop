@@ -30,8 +30,6 @@ class OrderDetailRepository extends AbstractObjectModelRepository
      *
      * @param OrderDetailId $orderDetailId
      *
-     * @return OrderDetail
-     *
      * @throws CoreException
      */
     public function get(OrderDetailId $orderDetailId): OrderDetail

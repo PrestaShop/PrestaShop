@@ -70,8 +70,6 @@ class TitleQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * @param SearchCriteriaInterface $searchCriteria
-     *
-     * @return QueryBuilder
      */
     private function getTitleQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder
     {

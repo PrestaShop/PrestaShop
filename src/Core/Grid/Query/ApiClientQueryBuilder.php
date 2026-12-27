@@ -85,8 +85,6 @@ class ApiClientQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Get generic query builder.
-     *
-     * @return QueryBuilder
      */
     private function getQueryBuilder(): QueryBuilder
     {

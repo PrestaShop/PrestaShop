@@ -41,8 +41,6 @@ class ModuleCollection implements ArrayAccess, Countable, IteratorAggregate
 
     /**
      * @param ModuleInterface[] $modules
-     *
-     * @return ModuleCollection
      */
     public static function createFrom(array $modules): ModuleCollection
     {

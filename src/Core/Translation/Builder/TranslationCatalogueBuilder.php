@@ -52,8 +52,6 @@ class TranslationCatalogueBuilder
      * @param string $domain
      * @param array $search
      *
-     * @return array
-     *
      * @throws TranslationFilesNotFoundException
      * @throws UnexpectedTranslationTypeException
      */
@@ -107,8 +105,6 @@ class TranslationCatalogueBuilder
      * @param string $locale
      * @param array $search
      *
-     * @return array
-     *
      * @throws TranslationFilesNotFoundException
      * @throws UnexpectedTranslationTypeException
      */
@@ -135,8 +131,6 @@ class TranslationCatalogueBuilder
      * @param string $locale
      * @param array $search
      * @param string|null $domain
-     *
-     * @return Catalogue
      *
      * @throws TranslationFilesNotFoundException
      * @throws UnexpectedTranslationTypeException

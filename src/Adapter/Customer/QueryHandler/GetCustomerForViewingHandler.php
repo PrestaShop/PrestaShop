@@ -195,8 +195,6 @@ final class GetCustomerForViewingHandler implements GetCustomerForViewingHandler
 
     /**
      * @param Customer $customer
-     *
-     * @return OrdersInformation
      */
     private function getCustomerOrders(Customer $customer): OrdersInformation
     {

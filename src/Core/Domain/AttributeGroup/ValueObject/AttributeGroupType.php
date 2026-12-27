@@ -36,9 +36,6 @@ class AttributeGroupType
         $this->type = $type;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->type;
@@ -46,8 +43,6 @@ class AttributeGroupType
 
     /**
      * @param string $type
-     *
-     * @return void
      *
      * @throws InvalidAttributeGroupTypeException
      */

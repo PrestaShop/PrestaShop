@@ -118,8 +118,6 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
     /**
      * @param SearchProducts $query
      * @param Currency $currency
-     *
-     * @return array
      */
     private function searchProducts(SearchProducts $query, Currency $currency): array
     {
@@ -163,8 +161,6 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
      * @param int $computingPrecision
      * @param Order|null $order
      * @param Address|null $address
-     *
-     * @return FoundProduct
      */
     private function createFoundProductFromLegacy(
         Product $product,
@@ -227,8 +223,6 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
      * @param string $currencyIsoCode
      * @param int $computingPrecision
      * @param Order|null $order
-     *
-     * @return array
      */
     private function getProductCombinations(
         Product $product,

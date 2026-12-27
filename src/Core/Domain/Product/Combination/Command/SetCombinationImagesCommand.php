@@ -33,9 +33,6 @@ class SetCombinationImagesCommand
         $this->imageIds = array_map(function (int $imageId) { return new ImageId($imageId); }, $imageIds);
     }
 
-    /**
-     * @return CombinationId
-     */
     public function getCombinationId(): CombinationId
     {
         return $this->combinationId;

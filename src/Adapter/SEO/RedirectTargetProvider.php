@@ -59,8 +59,6 @@ class RedirectTargetProvider
      * @param string $redirectType
      * @param int $redirectTargetId
      *
-     * @return RedirectTargetInformation|null
-     *
      * @throws CategoryNotFoundException
      * @throws ProductNotFoundException
      */
@@ -89,8 +87,6 @@ class RedirectTargetProvider
     /**
      * @param int $redirectTargetId
      *
-     * @return RedirectTargetInformation
-     *
      * @throws ProductNotFoundException
      */
     private function getProductTarget(int $redirectTargetId): RedirectTargetInformation
@@ -111,8 +107,6 @@ class RedirectTargetProvider
 
     /**
      * @param int $redirectTargetId
-     *
-     * @return RedirectTargetInformation
      *
      * @throws CategoryNotFoundException
      */

@@ -29,9 +29,6 @@ class VirtualProductFileId
         $this->value = $virtualProductFileId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;

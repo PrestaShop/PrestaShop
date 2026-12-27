@@ -64,9 +64,6 @@ class AttachmentInformation
         $this->fileSize = $fileSize;
     }
 
-    /**
-     * @return int
-     */
     public function getAttachmentId(): int
     {
         return $this->attachmentId;
@@ -88,25 +85,16 @@ class AttachmentInformation
         return $this->localizedDescriptions;
     }
 
-    /**
-     * @return string
-     */
     public function getFileName(): string
     {
         return $this->fileName;
     }
 
-    /**
-     * @return string
-     */
     public function getMimeType(): string
     {
         return $this->mimeType;
     }
 
-    /**
-     * @return int
-     */
     public function getFileSize(): int
     {
         return $this->fileSize;

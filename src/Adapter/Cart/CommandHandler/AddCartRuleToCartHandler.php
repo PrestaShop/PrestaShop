@@ -89,8 +89,6 @@ final class AddCartRuleToCartHandler extends AbstractCartHandler implements AddC
      * Returns translated error message if cart rule is not valid.
      *
      * @param CartRule $cartRule
-     *
-     * @return string|null
      */
     private function validateCartRule(CartRule $cartRule, Cart $cart): ?string
     {

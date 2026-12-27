@@ -54,8 +54,6 @@ class ProductImagePathFactory
     /**
      * @param ImageId $imageId
      * @param string $extension
-     *
-     * @return string
      */
     public function getPath(ImageId $imageId, string $extension = self::DEFAULT_IMAGE_FORMAT): string
     {
@@ -68,8 +66,6 @@ class ProductImagePathFactory
      * @param ImageId $imageId
      * @param string $type
      * @param string $extension
-     *
-     * @return string
      */
     public function getPathByType(ImageId $imageId, string $type, string $extension = self::DEFAULT_IMAGE_FORMAT): string
     {
@@ -81,8 +77,6 @@ class ProductImagePathFactory
     /**
      * @param string $type
      * @param string|null $langIso if null, will use $contextLangIsoCode by default
-     *
-     * @return string
      */
     public function getNoImagePath(string $type, ?string $langIso = null): string
     {
@@ -95,8 +89,6 @@ class ProductImagePathFactory
 
     /**
      * @param int $productId
-     *
-     * @return string
      */
     public function getCachedCover(int $productId): string
     {
@@ -106,8 +98,6 @@ class ProductImagePathFactory
     /**
      * @param int $productId
      * @param int $shopId
-     *
-     * @return string
      */
     public function getHelperThumbnail(int $productId, int $shopId): string
     {
@@ -116,8 +106,6 @@ class ProductImagePathFactory
 
     /**
      * @param ImageId $imageId
-     *
-     * @return string
      */
     public function getImageFolder(ImageId $imageId): string
     {
@@ -128,8 +116,6 @@ class ProductImagePathFactory
 
     /**
      * @param ImageId $imageId
-     *
-     * @return string
      */
     private function getBaseImagePathWithoutExtension(ImageId $imageId): string
     {

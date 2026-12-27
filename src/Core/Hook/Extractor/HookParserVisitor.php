@@ -126,9 +126,6 @@ class HookParserVisitor extends NodeVisitorAbstract
         }
     }
 
-    /**
-     * @return array
-     */
     public function getHooks(): array
     {
         return $this->hooks;

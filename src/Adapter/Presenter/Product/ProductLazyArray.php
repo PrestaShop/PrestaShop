@@ -242,8 +242,6 @@ class ProductLazyArray extends AbstractLazyArray
 
     /**
      * Get the short description converted to readable plain text.
-     *
-     * @return string
      */
     #[LazyArrayAttribute(arrayAccess: true)]
     public function getDescriptionShortText(): string
@@ -920,8 +918,6 @@ class ProductLazyArray extends AbstractLazyArray
      *
      * @param ProductPresentationSettings $settings
      * @param array $product
-     *
-     * @return bool
      */
     protected function shouldShowPrice(
         ProductPresentationSettings $settings,
@@ -932,8 +928,6 @@ class ProductLazyArray extends AbstractLazyArray
 
     /**
      * @param array $product
-     *
-     * @return bool
      */
     protected function shouldShowOutOfStockLabel(
         ProductPresentationSettings $settings,

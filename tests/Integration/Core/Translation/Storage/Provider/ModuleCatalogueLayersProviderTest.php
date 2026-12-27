@@ -435,8 +435,6 @@ class ModuleCatalogueLayersProviderTest extends KernelTestCase
     /**
      * @param string $moduleName
      * @param array $databaseContent
-     *
-     * @return ModuleCatalogueLayersProvider
      */
     private function getProvider(string $moduleName, array $databaseContent = []): ModuleCatalogueLayersProvider
     {

@@ -87,8 +87,6 @@ final class GetProfileForEditingHandler extends AbstractObjectModelHandler imple
 
     /**
      * @param int $imageId
-     *
-     * @return array|null
      */
     private function getAvatarUrl(int $imageId): ?array
     {

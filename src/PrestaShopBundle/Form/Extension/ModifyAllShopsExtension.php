@@ -132,9 +132,6 @@ class ModifyAllShopsExtension extends AbstractTypeExtension
         ]);
     }
 
-    /**
-     * @return string
-     */
     private function getCheckboxLabel(): string
     {
         if (!$this->checkboxLabel) {

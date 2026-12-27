@@ -56,9 +56,6 @@ class AddSearchTermAliasesCommand
         return $this->aliases;
     }
 
-    /**
-     * @return string
-     */
     public function getSearchTerm(): string
     {
         return $this->searchTerm;

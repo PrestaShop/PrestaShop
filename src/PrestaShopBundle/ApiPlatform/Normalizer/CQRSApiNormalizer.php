@@ -246,8 +246,6 @@ class CQRSApiNormalizer extends ObjectNormalizer
      * @param array $data
      * @param object $object
      * @param array<string, ReflectionMethod> $methodsWithMultipleArguments
-     *
-     * @return void
      */
     protected function executeMethodsWithMultipleArguments(array &$data, object $object, array $methodsWithMultipleArguments, array $context, ?string $format = null): void
     {

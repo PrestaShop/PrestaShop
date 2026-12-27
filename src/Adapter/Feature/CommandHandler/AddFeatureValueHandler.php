@@ -52,8 +52,6 @@ class AddFeatureValueHandler implements AddFeatureValueHandlerInterface
 
     /**
      * @param AddFeatureValueCommand $command
-     *
-     * @return FeatureValue
      */
     private function fillObjectWithCommand(AddFeatureValueCommand $command): FeatureValue
     {

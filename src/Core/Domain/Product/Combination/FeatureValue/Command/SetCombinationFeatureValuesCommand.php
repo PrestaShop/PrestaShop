@@ -48,9 +48,6 @@ class SetCombinationFeatureValuesCommand
         $this->setCombinationFeatures($featureValues);
     }
 
-    /**
-     * @return CombinationId
-     */
     public function getCombinationId(): CombinationId
     {
         return $this->combinationId;

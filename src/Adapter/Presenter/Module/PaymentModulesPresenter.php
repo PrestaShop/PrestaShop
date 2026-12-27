@@ -40,8 +40,6 @@ class PaymentModulesPresenter
 
     /**
      * Get presented payment modules.
-     *
-     * @return array
      */
     public function present(): array
     {

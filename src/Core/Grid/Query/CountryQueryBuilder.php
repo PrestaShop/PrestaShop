@@ -77,8 +77,6 @@ class CountryQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * @param SearchCriteriaInterface $searchCriteria
-     *
-     * @return QueryBuilder
      */
     protected function getQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder
     {

@@ -111,8 +111,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
      * @param ProductId $productId
      * @param ShopId $shopId
      *
-     * @return Product
-     *
      * @throws CoreException
      */
     public function get(ProductId $productId, ShopId $shopId): Product
@@ -122,8 +120,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param ProductId $productId
-     *
-     * @return ShopId
      *
      * @throws ProductNotFoundException
      */
@@ -154,8 +150,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
      *
      * @param ProductId $productId
      * @param ShopGroupId $shopGroupId
-     *
-     * @return ShopId
      */
     public function getProductDefaultShopIdForGroup(ProductId $productId, ShopGroupId $shopGroupId): ShopId
     {
@@ -208,8 +202,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
      * @param ProductId $productId
      * @param ShopConstraint $shopConstraint
      *
-     * @return Product
-     *
      * @throws CoreException
      */
     public function getByShopConstraint(ProductId $productId, ShopConstraint $shopConstraint): Product
@@ -234,8 +226,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
      * @param array<int, string> $localizedLinkRewrites
      * @param string $productType
      * @param ShopId $shopId
-     *
-     * @return Product
      *
      * @throws CoreException
      */
@@ -563,8 +553,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param ProductId $productId
-     *
-     * @return bool
      */
     public function hasCombinations(ProductId $productId): bool
     {
@@ -726,8 +714,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param ProductId $productId
      *
-     * @return ProductType
-     *
      * @throws ProductNotFoundException
      */
     public function getProductType(ProductId $productId): ProductType
@@ -759,8 +745,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param ProductId $productId
      *
-     * @return Product
-     *
      * @throws ProductNotFoundException
      */
     public function getProductByDefaultShop(ProductId $productId): Product
@@ -790,8 +774,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
      *
      * @param ProductId $productId
      * @param CategoryId $categoryId
-     *
-     * @return int|null
      */
     public function getPositionInCategory(ProductId $productId, CategoryId $categoryId): ?int
     {
@@ -1013,8 +995,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
      * @param ShopId $shopId
      * @param array $filters
      * @param int|null $limit
-     *
-     * @return QueryBuilder
      */
     protected function getSearchQueryBuilder(
         string $searchPhrase,
@@ -1089,8 +1069,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
      * @param ProductId $productId
      * @param ShopId $shopId
      *
-     * @return Product
-     *
      * @throws CoreException
      */
     private function getProductByShopId(ProductId $productId, ShopId $shopId): Product
@@ -1137,8 +1115,6 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
      * @todo: this should be removable soon once the deprecated stock properties have been removed see PR #26682
      *
      * @param Product $product
-     *
-     * @return Product
      *
      * @throws CoreException
      */

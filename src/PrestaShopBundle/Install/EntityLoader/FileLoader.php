@@ -49,8 +49,6 @@ class FileLoader
      * @param string $entity Name of the entity to load (eg. 'tab')
      * @param string|null $iso Language in which to load said entity. If not found, will fall back to default language.
      *
-     * @return SimpleXMLElement|null
-     *
      * @throws PrestashopInstallerException
      */
     public function load(string $entity, $iso = null): ?SimpleXMLElement

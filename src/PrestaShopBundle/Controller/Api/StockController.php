@@ -175,8 +175,6 @@ class StockController extends ApiController
 
     /**
      * @param Request $request
-     *
-     * @return void
      */
     private function guardAgainstMissingDeltaParameter(Request $request): void
     {
@@ -196,8 +194,6 @@ class StockController extends ApiController
     /**
      * @param string $content
      * @param string $message
-     *
-     * @return array
      */
     private function guardAgainstInvalidRequestContent(string $content, string $message): array
     {

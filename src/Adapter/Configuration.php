@@ -88,8 +88,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
      * @param mixed $default Fallback for missing scalar values in non-strict mode
      * @param ShopConstraint|null $shopConstraint This parameter should always be given, if not, a ShopConstraint will
      *                                            be built based on the current shop context
-     *
-     * @return mixed
      */
     public function get($key, $default = null, ?ShopConstraint $shopConstraint = null): mixed
     {
@@ -179,8 +177,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
      * @param string $key
      * @param ShopConstraint|null $shopConstraint This parameter should always be given, if not, a ShopConstraint will
      *                                            be built based on the current shop context
-     *
-     * @return bool
      */
     public function has($key, ?ShopConstraint $shopConstraint = null): bool
     {
@@ -215,8 +211,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
      * @param int|null $shopId
      * @param int|null $shopGroupId
      * @param bool $isStrict
-     *
-     * @return bool
      */
     private function hasMultilang(string $key, ?int $shopId, ?int $shopGroupId, bool $isStrict): bool
     {
@@ -352,8 +346,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
 
     /**
      * @param ShopConstraint $shopConstraint
-     *
-     * @return int|null
      */
     private function getShopId(ShopConstraint $shopConstraint): ?int
     {
@@ -365,8 +357,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
 
     /**
      * @param ShopConstraint $shopConstraint
-     *
-     * @return int|null
      */
     private function getShopGroupId(ShopConstraint $shopConstraint): ?int
     {
@@ -414,9 +404,6 @@ class Configuration extends ParameterBag implements ShopConfigurationInterface
         );
     }
 
-    /**
-     * @return ShopConstraint
-     */
     private function buildShopConstraintFromContext(): ShopConstraint
     {
         if (Shop::getContext() === Shop::CONTEXT_SHOP) {

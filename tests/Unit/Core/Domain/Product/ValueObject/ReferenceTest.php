@@ -35,9 +35,6 @@ class ReferenceTest extends TestCase
         new Reference($value);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield ['123456789012345678901234567890123456789012345678901234567890---65'];

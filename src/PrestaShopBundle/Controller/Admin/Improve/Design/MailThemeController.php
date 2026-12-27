@@ -57,8 +57,6 @@ class MailThemeController extends PrestaShopAdminController
      * Show mail theme settings and generation page.
      *
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -87,8 +85,6 @@ class MailThemeController extends PrestaShopAdminController
      * Manage generation form post and generate mails.
      *
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function generateMailsAction(Request $request): Response
@@ -176,8 +172,6 @@ class MailThemeController extends PrestaShopAdminController
      *
      * @param Request $request
      *
-     * @return Response
-     *
      * @throws Exception
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_mail_theme_index')]
@@ -220,8 +214,6 @@ class MailThemeController extends PrestaShopAdminController
      * @param Request $request
      * @param string $theme
      *
-     * @return Response
-     *
      * @throws InvalidArgumentException
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
@@ -254,8 +246,6 @@ class MailThemeController extends PrestaShopAdminController
      * @param string $layout
      * @param string $locale
      * @param string $module
-     *
-     * @return Response
      *
      * @throws InvalidArgumentException
      */
@@ -337,8 +327,6 @@ class MailThemeController extends PrestaShopAdminController
 
     /**
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to update this.')]
     public function translateBodyAction(
@@ -382,8 +370,6 @@ class MailThemeController extends PrestaShopAdminController
      * @param string $locale
      * @param string $module
      *
-     * @return Response
-     *
      * @throws FileNotFoundException
      * @throws InvalidArgumentException
      */
@@ -403,8 +389,6 @@ class MailThemeController extends PrestaShopAdminController
      * @param string $type
      * @param string $locale
      * @param string $module
-     *
-     * @return Response
      *
      * @throws FileNotFoundException
      * @throws InvalidArgumentException
@@ -430,8 +414,6 @@ class MailThemeController extends PrestaShopAdminController
      * @param string $type
      * @param string $locale
      * @param string $module
-     *
-     * @return string
      *
      * @throws FileNotFoundException
      * @throws InvalidArgumentException
@@ -473,8 +455,6 @@ class MailThemeController extends PrestaShopAdminController
      * @param string $themeName
      * @param string $layoutName
      * @param string $module
-     *
-     * @return LayoutInterface
      *
      * @throws FileNotFoundException
      * @throws InvalidArgumentException

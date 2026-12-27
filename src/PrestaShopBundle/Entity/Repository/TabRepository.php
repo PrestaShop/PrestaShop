@@ -107,8 +107,6 @@ class TabRepository extends EntityRepository
     /**
      * @param string $className
      *
-     * @return int
-     *
      * @throws \Doctrine\ORM\NoResultException
      * @throws \Doctrine\ORM\NonUniqueResultException
      */

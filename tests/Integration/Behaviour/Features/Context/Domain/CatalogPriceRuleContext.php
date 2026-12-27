@@ -277,8 +277,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
 
     /**
      * @param TableNode $tableNode
-     *
-     * @return AddCatalogPriceRuleCommand
      */
     private function createAddCatalogPriceRuleCommand(TableNode $tableNode): AddCatalogPriceRuleCommand
     {
@@ -308,8 +306,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
     /**
      * @param array $dataRows
      * @param string $fieldId
-     *
-     * @return int|null
      */
     private function getStoredId(array $dataRows, string $fieldId): ?int
     {
@@ -332,8 +328,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
      * @Transform table:catalog price rule detail,value
      *
      * @param TableNode $tableNode
-     *
-     * @return EditableCatalogPriceRule
      */
     public function transformCatalogPriceRule(TableNode $tableNode): EditableCatalogPriceRule
     {
@@ -357,8 +351,6 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
 
     /**
      * @param TableNode $tableNode
-     *
-     * @return CatalogPriceRuleList
      */
     public function transformCatalogPriceRuleList(TableNode $tableNode, int $languageId): CatalogPriceRuleList
     {

@@ -53,8 +53,6 @@ class ConfigReader implements ConfigReaderInterface
      * Find config file depending on the iso code.
      *
      * @param string $name The module name
-     *
-     * @return string|null
      */
     protected function findConfigFile(string $name): ?string
     {

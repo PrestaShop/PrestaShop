@@ -136,8 +136,6 @@ class TestAbstractBulkCommandHandler extends AbstractBulkCommandHandler
 
     /**
      * Allows test case to check the commands that is drilled through method parameters.
-     *
-     * @return mixed
      */
     public function getCommand(): mixed
     {

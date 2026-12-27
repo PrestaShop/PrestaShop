@@ -90,9 +90,6 @@ class OrderControllerCore extends FrontController
         $this->bootstrap();
     }
 
-    /**
-     * @return CheckoutProcess
-     */
     public function getCheckoutProcess(): CheckoutProcess
     {
         return $this->checkoutProcess;
@@ -115,9 +112,6 @@ class OrderControllerCore extends FrontController
         return $breadcrumb;
     }
 
-    /**
-     * @return CheckoutSession
-     */
     public function getCheckoutSession(): CheckoutSession
     {
         /** @var FeatureFlagStateCheckerInterface $featureFlagManager */
@@ -365,8 +359,6 @@ class OrderControllerCore extends FrontController
 
     /**
      * Return default TOS link for checkout footer
-     *
-     * @return string|bool
      */
     protected function getDefaultTermsAndConditions(): string|bool
     {

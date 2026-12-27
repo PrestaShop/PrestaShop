@@ -72,8 +72,6 @@ class PageVoter extends Voter
      *
      * @param string $attribute Rights to test
      * @param mixed $subject Subject to secure (a controller name)
-     *
-     * @return bool
      */
     protected function supports($attribute, $subject): bool
     {
@@ -89,8 +87,6 @@ class PageVoter extends Voter
      * @param string $attribute Access right to test
      * @param string $subject Controller name
      * @param TokenInterface $token
-     *
-     * @return bool
      */
     protected function voteOnAttribute($attribute, $subject, TokenInterface $token): bool
     {
@@ -110,8 +106,6 @@ class PageVoter extends Voter
      *
      * @param string $subject Subject the attribute is performed onto (usually a controller name)
      * @param string $attribute
-     *
-     * @return string
      */
     private function buildAction(string $subject, string $attribute): string
     {

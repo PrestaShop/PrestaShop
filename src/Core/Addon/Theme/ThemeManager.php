@@ -256,8 +256,6 @@ class ThemeManager implements AddonManagerInterface
 
     /**
      * @param array $hooks
-     *
-     * @return self
      */
     private function doCreateCustomHooks(array $hooks): self
     {
@@ -274,8 +272,6 @@ class ThemeManager implements AddonManagerInterface
 
     /**
      * @param array $configuration
-     *
-     * @return self
      */
     private function doApplyConfiguration(array $configuration): self
     {
@@ -288,8 +284,6 @@ class ThemeManager implements AddonManagerInterface
 
     /**
      * @param array $modules
-     *
-     * @return self
      *
      * @throws Exception
      */
@@ -315,8 +309,6 @@ class ThemeManager implements AddonManagerInterface
 
     /**
      * @param array $modules
-     *
-     * @return self
      *
      * @throws FailedToEnableThemeModuleException
      */
@@ -349,8 +341,6 @@ class ThemeManager implements AddonManagerInterface
      * Reset the modules received in parameters if they are installed and enabled.
      *
      * @param string[] $modules
-     *
-     * @return self
      */
     private function doResetModules(array $modules): self
     {
@@ -374,8 +364,6 @@ class ThemeManager implements AddonManagerInterface
 
     /**
      * @param array $hooks
-     *
-     * @return self
      */
     private function doHookModules(array $hooks): self
     {
@@ -386,8 +374,6 @@ class ThemeManager implements AddonManagerInterface
 
     /**
      * @param array $hooks
-     *
-     * @return self
      */
     private function doUnhookModules(array $hooks): self
     {
@@ -398,8 +384,6 @@ class ThemeManager implements AddonManagerInterface
 
     /**
      * @param array $types
-     *
-     * @return self
      */
     private function doApplyImageTypes(array $types): self
     {

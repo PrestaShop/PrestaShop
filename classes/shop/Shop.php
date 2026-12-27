@@ -900,8 +900,6 @@ class ShopCore extends ObjectModel
      *
      * @param int $shopId
      *
-     * @return int|null
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -1385,8 +1383,6 @@ class ShopCore extends ObjectModel
      * @param string $httpHost Host of the current request
      * @param string $requestUri URI of the current request, query string included
      * @param array $queryParameters GET parameters of the current request
-     *
-     * @return string
      */
     private static function getDefaultShopRedirectUrl(
         string $domain,

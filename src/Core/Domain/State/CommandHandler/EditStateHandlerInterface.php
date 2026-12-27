@@ -12,8 +12,6 @@ interface EditStateHandlerInterface
 {
     /**
      * @param EditStateCommand $command
-     *
-     * @return void
      */
     public function handle(EditStateCommand $command): void;
 }

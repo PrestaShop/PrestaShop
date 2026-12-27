@@ -41,17 +41,11 @@ class EditSearchEngineCommand
         $this->searchEngineId = new SearchEngineId($searchEngineId);
     }
 
-    /**
-     * @return SearchEngineId
-     */
     public function getSearchEngineId(): SearchEngineId
     {
         return $this->searchEngineId;
     }
 
-    /**
-     * @return string|null
-     */
     public function getServer(): ?string
     {
         return $this->server;
@@ -59,8 +53,6 @@ class EditSearchEngineCommand
 
     /**
      * @param string|null $server
-     *
-     * @return self
      */
     public function setServer(?string $server): self
     {
@@ -69,9 +61,6 @@ class EditSearchEngineCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getQueryKey(): ?string
     {
         return $this->queryKey;
@@ -79,8 +68,6 @@ class EditSearchEngineCommand
 
     /**
      * @param string|null $queryKey
-     *
-     * @return self
      */
     public function setQueryKey(?string $queryKey): self
     {

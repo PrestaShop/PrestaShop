@@ -25,9 +25,6 @@ class DeleteVirtualProductFileCommand
         $this->virtualProductFileId = new VirtualProductFileId($virtualProductFileId);
     }
 
-    /**
-     * @return VirtualProductFileId
-     */
     public function getVirtualProductFileId(): VirtualProductFileId
     {
         return $this->virtualProductFileId;

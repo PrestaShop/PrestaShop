@@ -16,8 +16,6 @@ interface GetPermissionsForConfigurationHandlerInterface
 {
     /**
      * @param GetPermissionsForConfiguration $query
-     *
-     * @return ConfigurablePermissions
      */
     public function handle(GetPermissionsForConfiguration $query): ConfigurablePermissions;
 }

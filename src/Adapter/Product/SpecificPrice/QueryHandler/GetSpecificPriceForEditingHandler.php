@@ -89,8 +89,6 @@ class GetSpecificPriceForEditingHandler implements GetSpecificPriceForEditingHan
 
     /**
      * @param SpecificPrice $specificPrice
-     *
-     * @return CustomerInfo|null
      */
     private function getCustomerInfo(SpecificPrice $specificPrice): ?CustomerInfo
     {

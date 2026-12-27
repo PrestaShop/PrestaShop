@@ -43,9 +43,6 @@ class CatalogPriceRuleList
         return $this->catalogPriceRules;
     }
 
-    /**
-     * @return int
-     */
     public function getTotalCount(): int
     {
         return $this->totalCount;

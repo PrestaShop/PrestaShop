@@ -119,8 +119,6 @@ class CountryControllerTest extends FormGridControllerTestCase
 
     /**
      * @param int $countryId
-     *
-     * @return int
      */
     #[Depends('testEdit')]
     public function testFilters(int $countryId): int
@@ -148,8 +146,6 @@ class CountryControllerTest extends FormGridControllerTestCase
 
     /**
      * @param int $countryId
-     *
-     * @return int
      */
     #[Depends('testFilters')]
     public function testEditCountryWithoutZoneRequiresToChooseOne(int $countryId): int

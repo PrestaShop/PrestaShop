@@ -203,8 +203,6 @@ final class GetSupplierForViewingHandler implements GetSupplierForViewingHandler
 
     /**
      * @param array<string, mixed> $attributesInfo
-     *
-     * @return string
      */
     private function buildCombinationName(array $attributesInfo): string
     {

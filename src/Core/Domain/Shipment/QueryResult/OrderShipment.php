@@ -100,49 +100,31 @@ class OrderShipment
         $this->cancelledAt = $cancelledAt;
     }
 
-    /**
-     * @return int
-     */
     public function getId(): int
     {
         return $this->id;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderId(): int
     {
         return $this->orderId;
     }
 
-    /**
-     * @return CarrierSummary
-     */
     public function getCarrierSummary(): CarrierSummary
     {
         return $this->carrierSummary;
     }
 
-    /**
-     * @return int
-     */
     public function getAddressId(): int
     {
         return $this->addressId;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getShippingCostTaxExcluded(): DecimalNumber
     {
         return $this->shippingCostTaxExcluded;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getShippingCostTaxIncluded(): DecimalNumber
     {
         return $this->shippingCostTaxIncluded;
@@ -188,9 +170,6 @@ class OrderShipment
         return $this->cancelledAt;
     }
 
-    /**
-     * @return int
-     */
     public function getProductsCount(): int
     {
         return $this->productsCount;

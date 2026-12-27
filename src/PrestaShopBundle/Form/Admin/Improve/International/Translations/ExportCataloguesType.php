@@ -106,8 +106,6 @@ class ExportCataloguesType extends TranslatorAwareType
 
     /**
      * @param array $themeChoices
-     *
-     * @return array
      */
     private function excludeCoreThemesFromChoices(array $themeChoices): array
     {

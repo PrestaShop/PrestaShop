@@ -160,8 +160,6 @@ class CartRuleCore extends ObjectModel
 
     /**
      * Get the discount type string from id_cart_rule_type
-     *
-     * @return string|null
      */
     public function getType(): ?string
     {
@@ -567,8 +565,6 @@ class CartRuleCore extends ObjectModel
      * Get all (inactive too) CartRules for a given customer
      *
      * @param int $customerId
-     *
-     * @return array
      */
     public static function getAllCustomerCartRules(
         int $customerId

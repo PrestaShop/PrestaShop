@@ -1313,8 +1313,6 @@ class ProductCore extends ObjectModel
 
     /**
      * Resets all entries where this product was used as a redirection target
-     *
-     * @return bool
      */
     public function deleteRedirections(): bool
     {
@@ -3850,8 +3848,6 @@ class ProductCore extends ObjectModel
      * @param bool $useReduction
      * @param bool $withEcoTax
      *
-     * @return float|null
-     *
      * @throws PrestaShopDatabaseException
      */
     public static function getPriceFromOrder(
@@ -5325,8 +5321,6 @@ class ProductCore extends ObjectModel
      *
      * @param int $oldProductId Old Product identifier
      * @param int $newProductId New Product identifier
-     *
-     * @return bool
      */
     public static function duplicateCarriers(int $oldProductId, int $newProductId): bool
     {
@@ -5352,8 +5346,6 @@ class ProductCore extends ObjectModel
      *
      * @param int $oldProductId Old Product identifier
      * @param int $newProductId New Product identifier
-     *
-     * @return bool
      */
     public static function duplicateAttachmentAssociation(int $oldProductId, int $newProductId): bool
     {
@@ -5723,8 +5715,6 @@ class ProductCore extends ObjectModel
      * @param array $productRow
      * @param int $combinationId
      * @param Context $context
-     *
-     * @return float
      */
     private static function computeUnitPriceRatio(array $productRow, int $combinationId, Context $context): float
     {
@@ -5923,8 +5913,6 @@ class ProductCore extends ObjectModel
      *
      * @param array $productFeatures
      * @param array $combinationFeatures
-     *
-     * @return array
      */
     protected static function mergeFrontFeatures(array $productFeatures, array $combinationFeatures): array
     {
@@ -6511,8 +6499,6 @@ class ProductCore extends ObjectModel
 
     /**
      * @param int $fieldType |null
-     *
-     * @return int
      *
      * @throws PrestaShopDatabaseException
      */
@@ -7728,8 +7714,6 @@ class ProductCore extends ObjectModel
 
     /**
      * Get the default category id according to the shop.
-     *
-     * @return int
      */
     public function getDefaultCategory(): int
     {
@@ -8194,8 +8178,6 @@ class ProductCore extends ObjectModel
      * @param int $idSupplier
      * @param float $wholesalePrice
      * @param string $supplierReference
-     *
-     * @return bool
      */
     public function updateDefaultSupplierData(int $idSupplier, string $supplierReference, float $wholesalePrice): bool
     {
@@ -8245,9 +8227,6 @@ class ProductCore extends ObjectModel
         return $formated ? $context->getCurrentLocale()->formatPrice($ecotax, $currency->iso_code) : $ecotax;
     }
 
-    /**
-     * @return string
-     */
     public function getProductType(): string
     {
         // Default value is the one saved, but in case it is not set we use dynamic definition
@@ -8261,8 +8240,6 @@ class ProductCore extends ObjectModel
     /**
      * Returns product type based on existing associations without taking the saved value
      * in database into account.
-     *
-     * @return string
      */
     public function getDynamicProductType(): string
     {

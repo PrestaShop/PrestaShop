@@ -277,8 +277,6 @@ class CartGridDefinitionFactory extends AbstractFilterableGridDefinitionFactory
 
     /**
      * Add row actions in grid.
-     *
-     * @return RowActionCollectionInterface
      */
     protected function getRowActions(): RowActionCollectionInterface
     {
@@ -311,8 +309,6 @@ class CartGridDefinitionFactory extends AbstractFilterableGridDefinitionFactory
     /**
      * Function aim to define if we need to add Shop Name column in grid.
      * (Only if we are on Multistore mode and All ou Group context)
-     *
-     * @return bool
      */
     private function needShopNameColumn(): bool
     {

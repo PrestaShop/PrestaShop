@@ -118,8 +118,6 @@ class SetProductShopsHandler implements SetProductShopsHandlerInterface
     /**
      * @param ShopId $searchableShopId
      * @param ShopId[] $shopIds
-     *
-     * @return bool
      */
     private function shopInArray(ShopId $searchableShopId, array $shopIds): bool
     {

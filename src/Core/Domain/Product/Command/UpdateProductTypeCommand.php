@@ -33,17 +33,11 @@ class UpdateProductTypeCommand
         $this->productType = new ProductType($productType);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return ProductType
-     */
     public function getProductType(): ProductType
     {
         return $this->productType;

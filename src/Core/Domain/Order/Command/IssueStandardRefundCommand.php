@@ -59,9 +59,6 @@ class IssueStandardRefundCommand extends AbstractRefundCommand
         $this->refundShippingCost = $refundShippingCost;
     }
 
-    /**
-     * @return bool
-     */
     public function refundShippingCost(): bool
     {
         return $this->refundShippingCost;

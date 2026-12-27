@@ -96,25 +96,16 @@ class OrderDocumentForViewing
         return $this->createdAt;
     }
 
-    /**
-     * @return string
-     */
     public function getReferenceNumber(): string
     {
         return $this->referenceNumber;
     }
 
-    /**
-     * @return string|null
-     */
     public function getAmount(): ?string
     {
         return $this->amount;
     }
 
-    /**
-     * @return string|null
-     */
     public function getAmountMismatch(): ?string
     {
         return $this->amountMismatch;
@@ -128,17 +119,11 @@ class OrderDocumentForViewing
         return $this->note;
     }
 
-    /**
-     * @return bool
-     */
     public function isAddPaymentAllowed(): bool
     {
         return $this->isAddPaymentAllowed;
     }
 
-    /**
-     * @return float|null
-     */
     public function getNumericalAmount(): ?float
     {
         return $this->numericalAmount;

@@ -16,8 +16,6 @@ interface GetOrderMessageForEditingHandlerInterface
 {
     /**
      * @param GetOrderMessageForEditing $query
-     *
-     * @return EditableOrderMessage
      */
     public function handle(GetOrderMessageForEditing $query): EditableOrderMessage;
 }

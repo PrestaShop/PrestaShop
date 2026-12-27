@@ -92,25 +92,16 @@ class OrderMessageForViewing
         $this->isCurrentEmployeesMessage = $isCurrentEmployeesMessage;
     }
 
-    /**
-     * @return int
-     */
     public function getMessageId(): int
     {
         return $this->messageId;
     }
 
-    /**
-     * @return string
-     */
     public function getMessage(): string
     {
         return $this->message;
     }
 
-    /**
-     * @return OrderMessageDateForViewing
-     */
     public function getMessageDate(): OrderMessageDateForViewing
     {
         return $this->messageDate;
@@ -132,41 +123,26 @@ class OrderMessageForViewing
         return $this->employeeLastName;
     }
 
-    /**
-     * @return string
-     */
     public function getCustomerFirstName(): string
     {
         return $this->customerFirstName;
     }
 
-    /**
-     * @return string
-     */
     public function getCustomerLastName(): string
     {
         return $this->customerLastName;
     }
 
-    /**
-     * @return int
-     */
     public function getEmployeeId(): int
     {
         return $this->employeeId;
     }
 
-    /**
-     * @return bool
-     */
     public function isCurrentEmployeesMessage(): bool
     {
         return $this->isCurrentEmployeesMessage;
     }
 
-    /**
-     * @return bool
-     */
     public function isPrivate(): bool
     {
         return $this->isPrivate;

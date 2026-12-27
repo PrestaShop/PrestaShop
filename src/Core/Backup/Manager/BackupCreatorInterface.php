@@ -15,8 +15,6 @@ interface BackupCreatorInterface
 {
     /**
      * Create new backup.
-     *
-     * @return BackupInterface
      */
     public function createBackup(): BackupInterface;
 }

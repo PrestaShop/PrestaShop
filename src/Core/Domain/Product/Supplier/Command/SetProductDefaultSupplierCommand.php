@@ -33,17 +33,11 @@ class SetProductDefaultSupplierCommand
         $this->defaultSupplierId = new SupplierId($defaultSupplierId);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return SupplierId
-     */
     public function getDefaultSupplierId(): SupplierId
     {
         return $this->defaultSupplierId;

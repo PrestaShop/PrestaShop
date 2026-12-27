@@ -85,8 +85,6 @@ class OrderReturnController extends PrestaShopAdminController
      *
      * @param int $orderReturnId
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_merchandise_returns_index')]
     public function editAction(
@@ -223,8 +221,6 @@ class OrderReturnController extends PrestaShopAdminController
 
     /**
      * Provides error messages for exceptions
-     *
-     * @return array
      */
     private function getErrorMessages(): array
     {

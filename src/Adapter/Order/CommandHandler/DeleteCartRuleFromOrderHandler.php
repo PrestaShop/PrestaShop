@@ -120,8 +120,6 @@ final class DeleteCartRuleFromOrderHandler extends AbstractOrderHandler implemen
     /**
      * @param Order $order
      * @param CartRule $cartRule
-     *
-     * @return OrderDetail|null
      */
     private function getGiftOrderDetail(Order $order, CartRule $cartRule): ?OrderDetail
     {

@@ -20,8 +20,6 @@ class SorterTest extends TestCase
      * @param string $order
      * @param string $criteria1
      * @param string $criteria2
-     *
-     * @return void
      */
     #[DataProvider('dataProviderNatural')]
     public function testNatural(

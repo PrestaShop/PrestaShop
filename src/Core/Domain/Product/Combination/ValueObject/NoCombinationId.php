@@ -17,9 +17,6 @@ class NoCombinationId implements CombinationIdInterface
      */
     public const NO_COMBINATION_ID = 0;
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return self::NO_COMBINATION_ID;

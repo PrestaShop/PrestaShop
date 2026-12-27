@@ -40,17 +40,11 @@ class OrderMessageNameAlreadyUsedException extends OrderMessageException
         $this->langId = $langId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return int
-     */
     public function getLangId(): int
     {
         return $this->langId;

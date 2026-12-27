@@ -35,9 +35,6 @@ class Ean13Test extends TestCase
         new Ean13($value);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield ['12345678901234'];

@@ -37,9 +37,6 @@ class IsbnTest extends TestCase
         new Isbn($value);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield ['123456789123456789123456789-33'];

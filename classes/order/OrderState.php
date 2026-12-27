@@ -153,8 +153,6 @@ class OrderStateCore extends ObjectModel
      * @param string $name
      * @param int $idLang
      * @param int|null $excludeIdOrderState ID of the order state excluded for the search
-     *
-     * @return bool
      */
     public static function existsLocalizedNameInDatabase(string $name, int $idLang, ?int $excludeIdOrderState): bool
     {

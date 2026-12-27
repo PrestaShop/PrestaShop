@@ -46,8 +46,6 @@ final class AddCustomerAddressHandler extends AbstractAddressHandler implements 
 
     /**
      * @param AddCustomerAddressCommand $command
-     *
-     * @return Address
      */
     private function createAddressFromCommand(AddCustomerAddressCommand $command): Address
     {

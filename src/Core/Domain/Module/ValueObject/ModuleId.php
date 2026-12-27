@@ -25,9 +25,6 @@ class ModuleId
         $this->moduleId = $moduleId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->moduleId;

@@ -34,8 +34,6 @@ class ProductProvider implements UrlProviderInterface
      *
      * @param int|null $productId
      * @param string|null $rewrite
-     *
-     * @return string
      */
     public function getUrl(?int $productId = null, ?string $rewrite = null): string
     {

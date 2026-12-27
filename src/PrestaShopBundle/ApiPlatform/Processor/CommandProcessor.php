@@ -85,8 +85,6 @@ class CommandProcessor implements ProcessorInterface
      * @param mixed $commandResult
      * @param Operation $operation
      * @param array $uriVariables
-     *
-     * @return mixed
      */
     protected function denormalizeCommandResult(mixed $commandResult, Operation $operation, array $uriVariables): mixed
     {
@@ -122,8 +120,6 @@ class CommandProcessor implements ProcessorInterface
      *
      * @param array $normalizedCommandResult
      * @param Operation $operation
-     *
-     * @return mixed
      */
     protected function denormalizeApiPlatformDTO(array $normalizedCommandResult, Operation $operation): mixed
     {
@@ -155,8 +151,6 @@ class CommandProcessor implements ProcessorInterface
      * @param string $CQRSQueryClass
      * @param array $normalizedCommandResult
      * @param Operation $operation
-     *
-     * @return mixed
      */
     protected function handleCQRSQueryAndReturnResult(string $CQRSQueryClass, array $normalizedCommandResult, Operation $operation): mixed
     {
@@ -170,8 +164,6 @@ class CommandProcessor implements ProcessorInterface
      * Return the mapping used for normalizing AND denormalizing the CQRS command, if specified.
      *
      * @param Operation $operation
-     *
-     * @return array|null
      */
     protected function getCQRSCommandMapping(Operation $operation): ?array
     {

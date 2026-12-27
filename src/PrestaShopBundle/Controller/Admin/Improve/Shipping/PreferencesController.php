@@ -23,8 +23,6 @@ class PreferencesController extends PrestaShopAdminController
      * Show shipping preferences page.
      *
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -42,8 +40,6 @@ class PreferencesController extends PrestaShopAdminController
 
     /**
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_shipping_preferences')]
     public function processCarrierOptionsFormAction(
@@ -83,8 +79,6 @@ class PreferencesController extends PrestaShopAdminController
 
     /**
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_shipping_preferences')]
     public function processHandlingFormAction(
@@ -125,8 +119,6 @@ class PreferencesController extends PrestaShopAdminController
      * @param FormInterface $handlingForm
      * @param FormInterface $carrierOptionsForm
      * @param Request $request
-     *
-     * @return Response
      */
     private function doRenderForm($handlingForm, $carrierOptionsForm, $request): Response
     {

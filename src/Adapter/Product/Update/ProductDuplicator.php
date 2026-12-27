@@ -120,8 +120,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     /**
      * @param ProductId $sourceProductId
      * @param ShopConstraint $shopConstraint
-     *
-     * @return Product
      */
     private function duplicateProduct(ProductId $sourceProductId, ShopConstraint $shopConstraint): Product
     {
@@ -968,8 +966,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
      * @param string $table
      * @param array $rowValues
      * @param int $errorCode
-     *
-     * @return int
      */
     private function insertRow(string $table, array $rowValues, int $errorCode): int
     {
@@ -1037,8 +1033,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
      *
      * @param array $rows
      * @param array $replacements
-     *
-     * @return array
      */
     private function replaceInRows(array $rows, array $replacements): array
     {
@@ -1057,8 +1051,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
      * @param array $criteria
      * @param int $errorCode
      * @param array<string, string|array<string|int>> $orderBy
-     *
-     * @return array
      */
     private function getRows(string $table, array $criteria, int $errorCode, array $orderBy = []): array
     {

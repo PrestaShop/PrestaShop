@@ -31,8 +31,6 @@ final class SessionRenewer
 
     /**
      * Change PHPSESSID and clear tokens registered in session
-     *
-     * @return void
      */
     public function renew(): void
     {

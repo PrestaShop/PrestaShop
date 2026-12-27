@@ -349,8 +349,6 @@ class OrderSlipCreator
     /**
      * @param array $product
      *
-     * @return bool
-     *
      * @throws PrestaShopDatabaseException
      */
     private function addProductOrderSlip(int $orderSlipId, array $product): bool

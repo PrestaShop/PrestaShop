@@ -28,9 +28,6 @@ class DeleteEmployeeSessionCommand
         $this->sessionId = new EmployeeSessionId($sessionId);
     }
 
-    /**
-     * @return EmployeeSessionId
-     */
     public function getEmployeeSessionId(): EmployeeSessionId
     {
         return $this->sessionId;

@@ -27,9 +27,6 @@ class TabId implements TabIdInterface
         $this->tabId = $tabId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->tabId;

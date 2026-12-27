@@ -15,8 +15,6 @@ interface GetAttributeGroupListHandlerInterface
 {
     /**
      * @param GetAttributeGroupList $query
-     *
-     * @return array
      */
     public function handle(GetAttributeGroupList $query): array;
 }

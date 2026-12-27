@@ -34,9 +34,6 @@ class CustomerSessionId
         $this->sessionId = $sessionId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->sessionId;

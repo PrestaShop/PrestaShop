@@ -161,18 +161,12 @@ class NullDateTimeTest extends TestCase
         NullDateTime::createFromInterface(new DateTime());
     }
 
-    /**
-     * @return iterable
-     */
     public static function getValidDataForDateFormatting(): iterable
     {
         yield ['Y-m-d', '0000-00-00'];
         yield ['Y-m-d H:i:s', '0000-00-00 00:00:00'];
     }
 
-    /**
-     * @return iterable
-     */
     public static function getSupportedDateFormats(): iterable
     {
         yield [
@@ -183,9 +177,6 @@ class NullDateTimeTest extends TestCase
         ];
     }
 
-    /**
-     * @return iterable
-     */
     public static function getUnsupportedDateFormats(): iterable
     {
         yield ['d-m-Y'];

@@ -25,8 +25,6 @@ class LegacyParametersConverter
      *
      * @param array $requestAttributes
      * @param array $queryParameters
-     *
-     * @return array|null
      */
     public function getParameters(array $requestAttributes, array $queryParameters): ?array
     {

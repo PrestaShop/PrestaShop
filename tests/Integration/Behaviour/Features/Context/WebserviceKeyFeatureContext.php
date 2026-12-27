@@ -76,8 +76,6 @@ class WebserviceKeyFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $key
-     *
-     * @return WebserviceKey
      */
     private function getWebserviceKeyFromKey(string $key): WebserviceKey
     {

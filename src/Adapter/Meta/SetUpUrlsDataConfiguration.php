@@ -126,9 +126,6 @@ final class SetUpUrlsDataConfiguration extends AbstractMultistoreConfiguration
         return $errors;
     }
 
-    /**
-     * @return OptionsResolver
-     */
     protected function buildResolver(): OptionsResolver
     {
         $resolver = (new OptionsResolver())

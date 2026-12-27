@@ -57,8 +57,6 @@ abstract class AbstractOrderHandler
 
     /**
      * @param Order $order
-     *
-     * @return bool
      */
     protected function isTaxIncludedInOrder(Order $order): bool
     {
@@ -67,8 +65,6 @@ abstract class AbstractOrderHandler
 
     /**
      * @param Order $order
-     *
-     * @return int
      */
     protected function getOrderTaxCalculationMethod(Order $order): int
     {
@@ -79,8 +75,6 @@ abstract class AbstractOrderHandler
 
     /**
      * @param Cart $cart
-     *
-     * @return int
      */
     protected function getPrecisionFromCart(Cart $cart): int
     {
@@ -127,9 +121,6 @@ abstract class AbstractOrderHandler
         return $product;
     }
 
-    /**
-     * @return string
-     */
     protected function getNumberRoundMode(): string
     {
         return RoundModeConverter::getNumberRoundMode((int) Configuration::get('PS_PRICE_ROUND_MODE'));
@@ -145,8 +136,6 @@ abstract class AbstractOrderHandler
      * this method provides assurance for deliveryOption structure until major refactoring
      *
      * @param int $carrierId
-     *
-     * @return string
      */
     protected function formatLegacyDeliveryOptionFromCarrierId(int $carrierId): string
     {

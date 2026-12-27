@@ -208,8 +208,6 @@ class ColumnCollectionTest extends TestCase
 
     /**
      * @param int|string $id
-     *
-     * @return ColumnInterface
      */
     private function createColumnMock($id): ColumnInterface
     {

@@ -848,8 +848,6 @@ class AdminCartRulesControllerCore extends AdminController
      * @param string $token
      * @param string $id
      * @param string|null $name
-     *
-     * @return string
      */
     public function displayDeleteLink(string $token, string $id, ?string $name = null): string
     {

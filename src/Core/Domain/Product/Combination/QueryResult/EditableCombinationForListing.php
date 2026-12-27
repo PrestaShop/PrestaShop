@@ -94,9 +94,6 @@ class EditableCombinationForListing
         $this->ecoTax = $ecoTax;
     }
 
-    /**
-     * @return int
-     */
     public function getCombinationId(): int
     {
         return $this->combinationId;
@@ -110,57 +107,36 @@ class EditableCombinationForListing
         return $this->attributesInformation;
     }
 
-    /**
-     * @return string
-     */
     public function getCombinationName(): string
     {
         return $this->combinationName;
     }
 
-    /**
-     * @return string
-     */
     public function getReference(): string
     {
         return $this->reference;
     }
 
-    /**
-     * @return bool
-     */
     public function isDefault(): bool
     {
         return $this->default;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getImpactOnPrice(): DecimalNumber
     {
         return $this->impactOnPrice;
     }
 
-    /**
-     * @return int
-     */
     public function getQuantity(): int
     {
         return $this->quantity;
     }
 
-    /**
-     * @return string
-     */
     public function getImageUrl(): string
     {
         return $this->imageUrl;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getEcoTax(): DecimalNumber
     {
         return $this->ecoTax;

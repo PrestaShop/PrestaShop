@@ -28,9 +28,6 @@ class DeleteZoneCommand
         $this->zoneId = new ZoneId($zoneId);
     }
 
-    /**
-     * @return ZoneId
-     */
     public function getZoneId(): ZoneId
     {
         return $this->zoneId;

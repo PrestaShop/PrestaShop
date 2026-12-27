@@ -29,9 +29,6 @@ class TaxRulesGroupId
         $this->id = $id;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->id;

@@ -31,9 +31,6 @@ class SearchEngineId
         $this->searchEngineId = $searchEngineId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->searchEngineId;

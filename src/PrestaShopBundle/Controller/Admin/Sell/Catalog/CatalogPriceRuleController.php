@@ -49,8 +49,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param CatalogPriceRuleFilters $catalogPriceRuleFilters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -72,8 +70,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
      * Retrieves catalog prices rules for product.
      *
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', 'AdminProducts') || is_granted('read', 'AdminSpecificPriceRule')")]
     public function listForProductAction(Request $request, int $productId): JsonResponse
@@ -170,8 +166,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
      * Show & process catalog price rule creation.
      *
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function createAction(
@@ -208,8 +202,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
      *
      * @param int $catalogPriceRuleId
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function editAction(
@@ -259,8 +251,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
 
     /**
      * Provides translated error messages for exceptions
-     *
-     * @return array
      */
     private function getErrorMessages(): array
     {
@@ -350,8 +340,6 @@ class CatalogPriceRuleController extends PrestaShopAdminController
      * @param string $reductionType
      * @param DecimalNumber $reductionValue
      * @param string $currencyIsoCode
-     *
-     * @return string
      */
     private function formatImpact(
         string $reductionType,

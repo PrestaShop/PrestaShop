@@ -16,8 +16,6 @@ interface GetEditableCombinationsListHandlerInterface
 {
     /**
      * @param GetEditableCombinationsList $query
-     *
-     * @return CombinationListForEditing
      */
     public function handle(GetEditableCombinationsList $query): CombinationListForEditing;
 }

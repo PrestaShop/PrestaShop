@@ -114,8 +114,6 @@ class SplitShipmentFormDataProvider extends ShipmentFormDataProvider
      *      product_reference: string,
      *      product_image_path: string
      *  }> $products
-     *
-     * @return bool
      */
     private function checkFormValidity(array $products): bool
     {

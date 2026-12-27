@@ -149,8 +149,6 @@ class DisablingSwitchExtension extends AbstractTypeExtension
      * config from the parent, it means the prototype is being rendered not an actual form field.
      *
      * @param FormInterface $form
-     *
-     * @return bool
      */
     private function isRenderingPrototype(FormInterface $form): bool
     {
@@ -173,8 +171,6 @@ class DisablingSwitchExtension extends AbstractTypeExtension
      * the switchable parent is actually itself.
      *
      * @param FormInterface $form
-     *
-     * @return FormInterface|null
      */
     private function getSwitchableParent(FormInterface $form): ?FormInterface
     {

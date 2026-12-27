@@ -190,8 +190,6 @@ class OrderAmountUpdater
     /**
      * @param CartProductUpdate $productUpdate
      * @param Cart $cart
-     *
-     * @return array|null
      */
     private function findProductInCart(CartProductUpdate $productUpdate, Cart $cart): ?array
     {
@@ -211,8 +209,6 @@ class OrderAmountUpdater
     /**
      * @param CartProductUpdate $productUpdate
      * @param Order $order
-     *
-     * @return array|null
      */
     private function findProductInOrder(CartProductUpdate $productUpdate, Order $order): ?array
     {
@@ -376,8 +372,6 @@ class OrderAmountUpdater
      * @param array $cartProducts
      * @param int $productId
      * @param int $productAttributeId
-     *
-     * @return array
      */
     private function getProductFromCart(array $cartProducts, int $productId, int $productAttributeId, int $customizationId = 0): array
     {
@@ -579,8 +573,6 @@ class OrderAmountUpdater
 
     /**
      * @param Order $order
-     *
-     * @return bool
      */
     protected function isFreeShipping(Order $order): bool
     {
@@ -595,8 +587,6 @@ class OrderAmountUpdater
 
     /**
      * @param Cart $cart
-     *
-     * @return int
      */
     private function getPrecisionFromCart(Cart $cart): int
     {
@@ -619,8 +609,6 @@ class OrderAmountUpdater
 
     /**
      * @param Order $order
-     *
-     * @return ShopConstraint
      */
     private function getOrderShopConstraint(Order $order): ShopConstraint
     {

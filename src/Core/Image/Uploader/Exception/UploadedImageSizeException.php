@@ -21,8 +21,6 @@ class UploadedImageSizeException extends ImageUploadException
      * @param string|null $message
      * @param int $code
      * @param Throwable|null $previous
-     *
-     * @return self
      */
     public static function build(
         int $allowedSizeBytes,
@@ -45,9 +43,6 @@ class UploadedImageSizeException extends ImageUploadException
         );
     }
 
-    /**
-     * @return int
-     */
     public function getAllowedSizeBytes(): int
     {
         return $this->allowedSizeBytes;

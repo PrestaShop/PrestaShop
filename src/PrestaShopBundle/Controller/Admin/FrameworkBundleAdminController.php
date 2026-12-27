@@ -59,11 +59,9 @@ class FrameworkBundleAdminController extends AbstractController
      * done on controllers that extend this class which should not be used anymore and be replaced by PrestaShopAdminController
      * controller by controller along with a refacto to do proper dependency injection.
      *
-     * @param ContainerInterface $container
-     *
-     * @return ContainerInterface|null
-     *
      * Note: this annotation is a MUST-HAVE, we have to keep it
+     *
+     * @param ContainerInterface $container
      *
      * @required
      */
@@ -159,9 +157,6 @@ class FrameworkBundleAdminController extends AbstractController
      */
     protected $layoutTitle;
 
-    /**
-     * @return ShopConfigurationInterface
-     */
     protected function getConfiguration(): ShopConfigurationInterface
     {
         return $this->get('prestashop.adapter.legacy.configuration');
@@ -283,8 +278,6 @@ class FrameworkBundleAdminController extends AbstractController
     }
 
     /**
-     * @return string
-     *
      * //@todo: is there a better way using currency iso_code?
      */
     protected function getContextCurrencyIso(): string
@@ -294,8 +287,6 @@ class FrameworkBundleAdminController extends AbstractController
 
     /**
      * Get the locale based on the context
-     *
-     * @return LocaleInterface
      */
     protected function getContextLocale(): LocaleInterface
     {

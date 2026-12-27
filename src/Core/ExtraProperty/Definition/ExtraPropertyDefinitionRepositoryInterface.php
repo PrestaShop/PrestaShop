@@ -52,8 +52,6 @@ interface ExtraPropertyDefinitionRepositoryInterface
      * @param string $entityName Normalized entity name
      * @param string|null $moduleName Module technical name, or null for core fields
      * @param string $fieldName Property name
-     *
-     * @return ExtraPropertyDefinition|null
      */
     public function findDefinitionByModuleAndField(
         string $entityName,

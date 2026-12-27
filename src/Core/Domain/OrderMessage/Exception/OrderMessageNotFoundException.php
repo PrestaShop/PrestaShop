@@ -36,9 +36,6 @@ class OrderMessageNotFoundException extends OrderMessageException
         $this->orderMessageId = $orderMessageId;
     }
 
-    /**
-     * @return OrderMessageId
-     */
     public function getOrderMessageId(): OrderMessageId
     {
         return $this->orderMessageId;

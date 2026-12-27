@@ -97,8 +97,6 @@ abstract class QueryParamsCollection
     /**
      * @param array $queryParams
      * @param array $allParams
-     *
-     * @return $this
      */
     public function fromArray(array $queryParams, array $allParams = []): QueryParamsCollection
     {
@@ -156,8 +154,6 @@ abstract class QueryParamsCollection
     /**
      * @param array $queryParams
      * @param array<array|string|int> $allParameters
-     *
-     * @return array
      */
     protected function parseFilterParamsArray(array $queryParams, array $allParameters): array
     {

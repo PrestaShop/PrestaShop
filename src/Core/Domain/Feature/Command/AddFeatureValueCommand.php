@@ -36,17 +36,11 @@ class AddFeatureValueCommand
         $this->localizedValues = $localizedValues;
     }
 
-    /**
-     * @return FeatureId
-     */
     public function getFeatureId(): FeatureId
     {
         return $this->featureId;
     }
 
-    /**
-     * @return array
-     */
     public function getLocalizedValues(): array
     {
         return $this->localizedValues;

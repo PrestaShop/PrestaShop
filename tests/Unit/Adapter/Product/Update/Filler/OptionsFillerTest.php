@@ -42,8 +42,6 @@ class OptionsFillerTest extends ProductFillerTestCase
     /**
      * This provider Provides the initial product and the expected one,
      * because there are some cases that depends on previous and new values
-     *
-     * @return iterable
      */
     public function getDataToTestShowPriceAndAvailableForOrderPropertiesFilling(): iterable
     {
@@ -119,9 +117,6 @@ class OptionsFillerTest extends ProductFillerTestCase
         ];
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUpdatablePropertiesFilling(): iterable
     {
         $command = $this->getEmptyCommand();

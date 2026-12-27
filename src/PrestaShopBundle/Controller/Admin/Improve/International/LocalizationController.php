@@ -27,8 +27,6 @@ class LocalizationController extends PrestaShopAdminController
      * Show localization settings page.
      *
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'Access denied.')]
     public function indexAction(
@@ -67,8 +65,6 @@ class LocalizationController extends PrestaShopAdminController
      * Process the Localization Configuration form.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_localization_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_localization_index')]
@@ -88,8 +84,6 @@ class LocalizationController extends PrestaShopAdminController
      * Process the Localization Local Units form.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_localization_index')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.')]
@@ -109,8 +103,6 @@ class LocalizationController extends PrestaShopAdminController
      * Process the Localization Advanced form.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_localization_index')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.')]
@@ -132,8 +124,6 @@ class LocalizationController extends PrestaShopAdminController
      * @param Request $request
      * @param FormHandlerInterface $formHandler
      * @param string $hookName
-     *
-     * @return RedirectResponse
      */
     protected function processForm(Request $request, FormHandlerInterface $formHandler, string $hookName): RedirectResponse
     {
@@ -165,8 +155,6 @@ class LocalizationController extends PrestaShopAdminController
      * Handles localization pack import.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_localization_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_localization_index')]

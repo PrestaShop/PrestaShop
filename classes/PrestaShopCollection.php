@@ -443,8 +443,6 @@ class PrestaShopCollectionCore implements Iterator, ArrayAccess, Countable
      * Check if there is a current result.
      *
      * @see Iterator::valid()
-     *
-     * @return bool
      */
     public function valid(): bool
     {
@@ -478,8 +476,6 @@ class PrestaShopCollectionCore implements Iterator, ArrayAccess, Countable
      * Get total of results.
      *
      * @see Countable::count()
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -494,8 +490,6 @@ class PrestaShopCollectionCore implements Iterator, ArrayAccess, Countable
      * @see ArrayAccess::offsetExists()
      *
      * @param mixed $offset
-     *
-     * @return bool
      */
     public function offsetExists($offset): bool
     {

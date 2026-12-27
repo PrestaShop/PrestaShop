@@ -54,8 +54,6 @@ class ProductCombinationFiltersBuilder extends AbstractFiltersBuilder implements
     /**
      * Fetch the product ID from request attributes (based on routing attribute since the product ID is in the URL)
      * This method might need to evolve if the ID were to passed differently (GET or POST for example).
-     *
-     * @return int
      */
     private function getProductId(): int
     {
@@ -64,8 +62,6 @@ class ProductCombinationFiltersBuilder extends AbstractFiltersBuilder implements
 
     /**
      * Build ShopConstraint from request. These filters only supports single shop constraint.
-     *
-     * @return ShopConstraint
      */
     private function buildShopConstraint(): ShopConstraint
     {

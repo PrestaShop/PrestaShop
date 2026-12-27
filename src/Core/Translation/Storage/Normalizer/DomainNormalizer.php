@@ -18,8 +18,6 @@ class DomainNormalizer
     /**
      * @param string $domain Domain name
      *
-     * @return string
-     *
      * @throws RuntimeException
      */
     public function normalize(string $domain): string

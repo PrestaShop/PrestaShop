@@ -54,17 +54,11 @@ class AddProductCommand
         return $this->localizedNames;
     }
 
-    /**
-     * @return ProductType
-     */
     public function getProductType(): ProductType
     {
         return $this->productType;
     }
 
-    /**
-     * @return ShopId
-     */
     public function getShopId(): ShopId
     {
         return $this->shopId;

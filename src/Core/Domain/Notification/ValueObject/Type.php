@@ -36,9 +36,6 @@ class Type
         $this->type = $type;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->type;

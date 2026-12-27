@@ -118,8 +118,6 @@ trait PrestaShopTranslatorTrait
      * @param string $translated the (possibly malformed) translated string
      * @param array $parameters sprintf parameters
      * @param string|null $source source string to fall back to (placeholders match $parameters)
-     *
-     * @return string
      */
     private function formatWithParameters(string $translated, array $parameters, ?string $source = null): string
     {
@@ -187,8 +185,6 @@ trait PrestaShopTranslatorTrait
      * @param string $message Message to translate
      * @param ?string $domain Translation domain
      * @param ?string $locale Translation locale
-     *
-     * @return bool
      */
     private function shouldFallbackToLegacyModuleTranslation(string $message, ?string $domain, ?string $locale): bool
     {

@@ -75,8 +75,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $productName
-     *
-     * @return Product
      */
     public function getProductWithName(string $productName): Product
     {
@@ -98,8 +96,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $productName
-     *
-     * @return bool
      */
     private function hasProduct(string $productName): bool
     {
@@ -148,8 +144,6 @@ class LegacyProductFeatureContext extends AbstractPrestaShopFeatureContext
     /**
      * @param string $productName
      * @param string $combinationName
-     *
-     * @return Combination
      */
     public function getCombinationWithName(string $productName, string $combinationName): Combination
     {

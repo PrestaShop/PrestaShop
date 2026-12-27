@@ -16,8 +16,6 @@ interface AddImageTypeHandlerInterface
 {
     /**
      * @param AddImageTypeCommand $command
-     *
-     * @return ImageTypeId
      */
     public function handle(AddImageTypeCommand $command): ImageTypeId;
 }

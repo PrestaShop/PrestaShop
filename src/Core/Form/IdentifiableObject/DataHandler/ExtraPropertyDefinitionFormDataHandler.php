@@ -54,8 +54,6 @@ class ExtraPropertyDefinitionFormDataHandler implements FormDataHandlerInterface
      * {@inheritdoc}
      *
      * @param array<string, mixed> $data
-     *
-     * @return int
      */
     public function create(array $data): int
     {

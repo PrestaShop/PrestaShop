@@ -82,8 +82,6 @@ class ObjectModelTest extends TestCase
     /**
      * Check if html in trans is not escaped by trans method but escaped with htmlspecialchars on parameters
      *
-     * @return void
-     *
      * @throws ReflectionException
      */
     public function testTrans(): void
@@ -663,8 +661,6 @@ class ObjectModelTest extends TestCase
 
     /**
      * @param array $value
-     *
-     * @return array
      */
     private function convertLocalizedValue(array $value): array
     {

@@ -16,8 +16,6 @@ interface GetTitleForEditingHandlerInterface
 {
     /**
      * @param GetTitleForEditing $query
-     *
-     * @return EditableTitle
      */
     public function handle(GetTitleForEditing $query): EditableTitle;
 }

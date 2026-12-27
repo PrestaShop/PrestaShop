@@ -35,8 +35,6 @@ interface ExtraPropertyDefinitionWriterInterface
      * a non-empty list = the stored rows are replaced.
      *
      * @param ExtraPropertyDefinition $definition Typed definition as declared by the module
-     *
-     * @return int|false
      */
     public function save(ExtraPropertyDefinition $definition): int|false;
 
@@ -44,8 +42,6 @@ interface ExtraPropertyDefinitionWriterInterface
      * Deletes one definition row by primary key.
      *
      * @param int $id
-     *
-     * @return bool
      */
     public function delete(int $id): bool;
 

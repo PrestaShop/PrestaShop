@@ -35,9 +35,6 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
         $this->mockProductEcotaxResetter = $this->createProductEcotaxResetterMock();
     }
 
-    /**
-     * @return ProductEcotaxResetterInterface
-     */
     protected function createProductEcotaxResetterMock(): ProductEcotaxResetterInterface
     {
         return $this->getMockBuilder(ProductEcotaxResetterInterface::class)

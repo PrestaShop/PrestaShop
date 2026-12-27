@@ -37,9 +37,6 @@ class SetAssociatedProductAttachmentsCommand
         $this->setAttachmentIds($attachmentIds);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;

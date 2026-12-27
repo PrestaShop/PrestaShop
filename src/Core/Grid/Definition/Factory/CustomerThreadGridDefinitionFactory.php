@@ -307,9 +307,6 @@ class CustomerThreadGridDefinitionFactory extends AbstractGridDefinitionFactory
             );
     }
 
-    /**
-     * @return RowActionCollection
-     */
     protected function getRowActions(): RowActionCollection
     {
         $rowActionCollection = new RowActionCollection();

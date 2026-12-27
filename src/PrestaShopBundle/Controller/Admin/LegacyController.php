@@ -61,8 +61,6 @@ class LegacyController extends PrestaShopAdminController
      *
      * @param Request $request
      *
-     * @return Response
-     *
      * @throws CoreException
      */
     public function legacyPageAction(Request $request): Response
@@ -130,8 +128,6 @@ class LegacyController extends PrestaShopAdminController
      *
      * @param AdminController $adminController
      *
-     * @return Response
-     *
      * @throws SmartyException
      */
     protected function renderPageContent(AdminController $adminController): Response
@@ -182,8 +178,6 @@ class LegacyController extends PrestaShopAdminController
      *
      * @param AdminController $adminController
      * @param string $action
-     *
-     * @return Response
      */
     protected function renderAjaxController(AdminController $adminController, string $action): Response
     {
@@ -207,8 +201,6 @@ class LegacyController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param array $dispatcherHookParameters
-     *
-     * @return AdminController
      */
     protected function initController(Request $request, array $dispatcherHookParameters): AdminController
     {

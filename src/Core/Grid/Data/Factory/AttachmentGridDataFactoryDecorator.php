@@ -56,8 +56,6 @@ final class AttachmentGridDataFactoryDecorator implements GridDataFactoryInterfa
 
     /**
      * @param RecordCollectionInterface $attachments
-     *
-     * @return RecordCollection
      */
     private function applyModifications(RecordCollectionInterface $attachments): RecordCollection
     {
@@ -86,8 +84,6 @@ final class AttachmentGridDataFactoryDecorator implements GridDataFactoryInterfa
 
     /**
      * @param string $attachmentId
-     *
-     * @return array
      */
     private function getProductNames(string $attachmentId): array
     {

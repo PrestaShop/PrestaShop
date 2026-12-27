@@ -40,8 +40,6 @@ class TitleRepository extends AbstractObjectModelRepository
     /**
      * @param TitleId $titleId
      *
-     * @return Gender
-     *
      * @throws CoreException
      * @throws TitleNotFoundException
      */
@@ -60,8 +58,6 @@ class TitleRepository extends AbstractObjectModelRepository
     /**
      * @param Gender $title
      * @param int $errorCode
-     *
-     * @return TitleId
      */
     public function add(Gender $title, int $errorCode = 0): TitleId
     {

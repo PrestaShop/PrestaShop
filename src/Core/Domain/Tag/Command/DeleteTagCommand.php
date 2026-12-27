@@ -28,9 +28,6 @@ class DeleteTagCommand
         $this->tagId = new TagId($tagId);
     }
 
-    /**
-     * @return TagId
-     */
     public function getTagId(): TagId
     {
         return $this->tagId;

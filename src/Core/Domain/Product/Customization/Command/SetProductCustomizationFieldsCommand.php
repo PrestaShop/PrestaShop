@@ -51,9 +51,6 @@ class SetProductCustomizationFieldsCommand
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
@@ -67,9 +64,6 @@ class SetProductCustomizationFieldsCommand
         return $this->customizationFields;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

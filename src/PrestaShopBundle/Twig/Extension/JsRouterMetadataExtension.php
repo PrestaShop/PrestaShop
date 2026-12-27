@@ -36,8 +36,6 @@ class JsRouterMetadataExtension extends AbstractExtension
 
     /**
      * Get base url and security token used for javascript router component.
-     *
-     * @return array
      */
     public function getJsRouterMetadata(): array
     {

@@ -63,8 +63,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
      * @param FeatureValue $featureValue
      * @param int $errorCode
      *
-     * @return FeatureValueId
-     *
      * @throws CannotAddFeatureValueException
      * @throws InvalidFeatureValueIdException
      * @throws CoreException
@@ -94,8 +92,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
 
     /**
      * @param FeatureValueId $featureValueId
-     *
-     * @return FeatureValue
      *
      * @throws FeatureValueNotFoundException
      */
@@ -172,8 +168,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
     /**
      * @param CombinationId $combinationId
      * @param ShopId $shopId
-     *
-     * @return array
      */
     public function getAllCombinationFeatureValues(CombinationId $combinationId, ShopId $shopId): array
     {
@@ -208,8 +202,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
     /**
      * @param int $langId
      * @param array $filters
-     *
-     * @return array
      */
     public function getFeatureValuesByLang(int $langId, array $filters): array
     {
@@ -228,8 +220,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
      * @param int|null $limit
      * @param int|null $offset
      * @param array|null $filters
-     *
-     * @return array
      */
     public function getFeatureValues(?int $limit = null, ?int $offset = null, ?array $filters = []): array
     {
@@ -258,8 +248,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
     /**
      * @param ProductId $productId
      * @param array|null $filters
-     *
-     * @return int
      */
     public function getProductFeatureValuesCount(ProductId $productId, ?array $filters = []): int
     {
@@ -268,8 +256,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
 
     /**
      * @param array|null $filters
-     *
-     * @return int
      */
     public function getFeatureValuesCount(?array $filters = []): int
     {
@@ -326,8 +312,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
     /**
      * @param array $featureValuesIds
      * @param array $filters
-     *
-     * @return array
      */
     private function getFeatureValueLocalizedValues(array $featureValuesIds, array $filters): array
     {
@@ -351,8 +335,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
 
     /**
      * @param array|null $filters
-     *
-     * @return QueryBuilder
      */
     private function getFeatureValuesQueryBuilder(?array $filters): QueryBuilder
     {

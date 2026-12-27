@@ -42,8 +42,6 @@ final class AttributeGridDataFactory implements GridDataFactoryInterface
 
     /**
      * @param array $records
-     *
-     * @return array
      */
     private function modifyRecords(array $records): array
     {

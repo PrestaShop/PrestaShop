@@ -43,9 +43,6 @@ class SetSuppliersCommand
         $this->setSupplierIds($supplierIds);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;

@@ -30,8 +30,6 @@ final class CurrencyByIdChoiceProvider implements FormChoiceProviderInterface, F
 
     /**
      * Get currency choices.
-     *
-     * @return array
      */
     public function getChoices(): array
     {

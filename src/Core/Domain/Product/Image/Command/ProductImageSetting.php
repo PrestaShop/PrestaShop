@@ -38,9 +38,6 @@ class ProductImageSetting
         );
     }
 
-    /**
-     * @return ImageId
-     */
     public function getImageId(): ImageId
     {
         return $this->productImageId;

@@ -31,9 +31,6 @@ class ZoneId
         $this->zoneId = $zoneId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->zoneId;

@@ -16,8 +16,6 @@ interface AddTitleHandlerInterface
 {
     /**
      * @param AddTitleCommand $command
-     *
-     * @return TitleId
      */
     public function handle(AddTitleCommand $command): TitleId;
 }

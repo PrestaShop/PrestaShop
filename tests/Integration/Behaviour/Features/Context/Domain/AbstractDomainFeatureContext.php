@@ -65,8 +65,6 @@ abstract class AbstractDomainFeatureContext extends AbstractPrestaShopFeatureCon
      * @param string $dirImage
      * @param string $imageName
      * @param int $objectId
-     *
-     * @return string
      */
     protected function pretendImageUploaded(string $dirImage, string $imageName, int $objectId): string
     {

@@ -51,8 +51,6 @@ class CategoryDisplayNameBuilder
      * @param LanguageId $languageId
      * @param CategoryId $categoryId
      * @param bool $useCache
-     *
-     * @return string
      */
     public function build(
         string $categoryName,
@@ -161,8 +159,6 @@ class CategoryDisplayNameBuilder
      *
      * @param CategoryId $categoryId
      * @param array<int, string[]> $duplicateCategoriesBreadcrumbs
-     *
-     * @return string
      */
     private function buildBreadcrumb(CategoryId $categoryId, array $duplicateCategoriesBreadcrumbs): string
     {
@@ -204,8 +200,6 @@ class CategoryDisplayNameBuilder
     /**
      * @param string[] $parts
      * @param int $step
-     *
-     * @return string
      */
     private function extractBreadcrumbFromParts(array $parts, int $step): string
     {
@@ -215,8 +209,6 @@ class CategoryDisplayNameBuilder
     /**
      * @param ShopId $shopId
      * @param LanguageId $langId
-     *
-     * @return string
      */
     private function buildCacheKeyForNameIds(ShopId $shopId, LanguageId $langId): string
     {
@@ -230,8 +222,6 @@ class CategoryDisplayNameBuilder
     /**
      * @param ShopId $shopId
      * @param LanguageId $langId
-     *
-     * @return string
      */
     private function buildCacheKeyForBreadcrumbs(ShopId $shopId, LanguageId $langId): string
     {

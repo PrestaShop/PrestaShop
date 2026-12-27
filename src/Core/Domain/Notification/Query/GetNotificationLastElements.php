@@ -31,9 +31,6 @@ class GetNotificationLastElements
         $this->employeeId = new EmployeeId($employeeId);
     }
 
-    /**
-     * @return EmployeeId
-     */
     public function getEmployeeId(): EmployeeId
     {
         return $this->employeeId;

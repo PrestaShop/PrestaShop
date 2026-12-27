@@ -73,8 +73,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
      * @param SpecificPrice $specificPrice
      * @param int $errorCode
      *
-     * @return SpecificPriceId
-     *
      * @throws SpecificPriceConstraintException
      * @throws CoreException
      */
@@ -89,8 +87,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
 
     /**
      * @param SpecificPriceId $specificPriceId
-     *
-     * @return SpecificPrice
      *
      * @throws SpecificPriceNotFoundException
      */
@@ -108,8 +104,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
 
     /**
      * @param SpecificPriceId $specificPriceId
-     *
-     * @return void
      */
     public function delete(SpecificPriceId $specificPriceId): void
     {
@@ -193,8 +187,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
      * @param ProductId $productId
      * @param LanguageId $langId
      * @param array<string, mixed> $filters
-     *
-     * @return int
      */
     public function countProductSpecificPrices(ProductId $productId, LanguageId $langId, array $filters = []): int
     {
@@ -218,8 +210,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
      * @param int $fromQuantity
      * @param string $durationFrom
      * @param string $durationTo
-     *
-     * @return SpecificPriceId|null
      *
      * @throws CoreException
      * @throws SpecificPriceConstraintException
@@ -266,8 +256,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
 
     /**
      * @param ProductId $productId
-     *
-     * @return PriorityList|null
      */
     public function findPrioritiesForProduct(ProductId $productId): ?PriorityList
     {
@@ -288,8 +276,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @return PriorityList
-     *
      * @throws CoreException
      */
     public function getDefaultPriorities(): PriorityList
@@ -311,8 +297,6 @@ class SpecificPriceRepository extends AbstractObjectModelRepository
      * @param ProductId $productId
      * @param LanguageId $langId
      * @param array<string, mixed> $filters
-     *
-     * @return QueryBuilder
      */
     private function getSpecificPricesQueryBuilder(ProductId $productId, LanguageId $langId, array $filters): QueryBuilder
     {

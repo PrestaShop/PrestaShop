@@ -122,8 +122,6 @@ class EditableCurrency
 
     /**
      * Currency's names, indexed by language id.
-     *
-     * @return array
      */
     public function getNames(): array
     {
@@ -132,8 +130,6 @@ class EditableCurrency
 
     /**
      * Currency's names, indexed by language id.
-     *
-     * @return array
      */
     public function getSymbols(): array
     {
@@ -142,8 +138,6 @@ class EditableCurrency
 
     /**
      * Currency's transformations, indexed by language id.
-     *
-     * @return array
      */
     public function getTransformations(): array
     {
@@ -162,8 +156,6 @@ class EditableCurrency
 
     /**
      * Currency decimal precision
-     *
-     * @return int
      */
     public function getPrecision(): int
     {
@@ -182,8 +174,6 @@ class EditableCurrency
 
     /**
      * Whether the currency is an unofficial one (custom created)
-     *
-     * @return bool
      */
     public function isUnofficial(): bool
     {

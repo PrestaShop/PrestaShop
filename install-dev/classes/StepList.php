@@ -132,9 +132,6 @@ class StepList implements IteratorAggregate
         return $this->offset == count($this->steps) - 1;
     }
 
-    /**
-     * @return Traversable
-     */
     public function getIterator(): Traversable
     {
         return new ArrayIterator($this->steps);

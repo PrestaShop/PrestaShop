@@ -136,8 +136,6 @@ class FormBuilderTest extends TestCase
 
     /**
      * @param SymfonyFormBuilderInterface $formBuilder
-     *
-     * @return FormFactoryInterface
      */
     private function createFormFactoryMock(SymfonyFormBuilderInterface $formBuilder): FormFactoryInterface
     {
@@ -152,8 +150,6 @@ class FormBuilderTest extends TestCase
 
     /**
      * @param FormInterface $form
-     *
-     * @return SymfonyFormBuilderInterface
      */
     private function createSymfonyFormBuilderMock(FormInterface $form, string $formName): SymfonyFormBuilderInterface
     {
@@ -173,8 +169,6 @@ class FormBuilderTest extends TestCase
      * @param string $formName
      * @param int|null $expectedId
      * @param array $expectedOptions
-     *
-     * @return HookDispatcherInterface
      */
     private function createHookDispatcherMock(
         SymfonyFormBuilderInterface $formBuilder,
@@ -222,9 +216,6 @@ class FormBuilderTest extends TestCase
         return $hookDispatcherMock;
     }
 
-    /**
-     * @return FormDataProviderInterface
-     */
     private function createDataProviderMock(): FormDataProviderInterface
     {
         $dataProviderMock = $this->createMock(FormDataProviderInterface::class);
@@ -240,9 +231,6 @@ class FormBuilderTest extends TestCase
         return $dataProviderMock;
     }
 
-    /**
-     * @return FormDataProviderInterface
-     */
     private function createDefaultDataProviderMock(): FormDataProviderInterface
     {
         $dataProviderMock = $this->createMock(FormDataProviderInterface::class);
@@ -260,8 +248,6 @@ class FormBuilderTest extends TestCase
 
     /**
      * @param array $options
-     *
-     * @return FormOptionsProviderInterface
      */
     private function createDefaultOptionProviderMock(array $options): FormOptionsProviderInterface
     {
@@ -280,8 +266,6 @@ class FormBuilderTest extends TestCase
 
     /**
      * @param array $options
-     *
-     * @return FormOptionsProviderInterface
      */
     private function createOptionProviderMock(array $options): FormOptionsProviderInterface
     {

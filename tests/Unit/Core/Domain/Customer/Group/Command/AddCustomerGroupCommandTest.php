@@ -50,9 +50,6 @@ class AddCustomerGroupCommandTest extends TestCase
         );
     }
 
-    /**
-     * @return Generator
-     */
     public static function getValidValues(): Generator
     {
         yield [new DecimalNumber('-0.00')];
@@ -69,9 +66,6 @@ class AddCustomerGroupCommandTest extends TestCase
         yield [new DecimalNumber('100.00')];
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield [new DecimalNumber('-0.001')];

@@ -628,8 +628,6 @@ class VersionTest extends TestCase
 
     /**
      * @param bool $result
-     *
-     * @return string
      */
     private function getVerb(bool $result): string
     {

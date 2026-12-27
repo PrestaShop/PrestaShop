@@ -31,9 +31,6 @@ class DeleteOrderStateCommand
         $this->orderStateId = new OrderStateId($orderStateId);
     }
 
-    /**
-     * @return OrderStateId
-     */
     public function getOrderStateId(): OrderStateId
     {
         return $this->orderStateId;

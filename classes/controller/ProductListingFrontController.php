@@ -600,8 +600,6 @@ abstract class ProductListingFrontControllerCore extends ProductPresentingFrontC
 
     /**
      * Generates structured data for the current listing, extending the default ones.
-     *
-     * @return array
      */
     public function getStructuredData(): array
     {

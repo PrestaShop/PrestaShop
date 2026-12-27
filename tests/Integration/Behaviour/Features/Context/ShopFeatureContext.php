@@ -341,8 +341,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
      * @Transform table:name,group_name,color,group_color,is_shop_group
      *
      * @param TableNode $shopsTable
-     *
-     * @return array
      */
     public function transformShops(TableNode $shopsTable): array
     {

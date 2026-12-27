@@ -436,9 +436,6 @@ final class OrderGridDefinitionFactory extends AbstractFilterableGridDefinitionF
         ;
     }
 
-    /**
-     * @return RowActionCollection
-     */
     private function getRowActions(): RowActionCollection
     {
         $rowActionCollection = new RowActionCollection();

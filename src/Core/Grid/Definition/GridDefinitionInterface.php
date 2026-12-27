@@ -41,8 +41,6 @@ interface GridDefinitionInterface
 
     /**
      * @param string $id
-     *
-     * @return ColumnInterface
      */
     public function getColumnById(string $id): ColumnInterface;
 

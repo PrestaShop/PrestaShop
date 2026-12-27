@@ -46,8 +46,6 @@ abstract class AbstractAddressHandler
      *
      * @param Address $address
      *
-     * @return bool
-     *
      * @throws AddressException
      */
     protected function deleteAddress(Address $address): bool

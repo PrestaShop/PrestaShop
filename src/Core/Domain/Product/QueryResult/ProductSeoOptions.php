@@ -86,25 +86,16 @@ class ProductSeoOptions
         return $this->localizedLinkRewrites;
     }
 
-    /**
-     * @return string
-     */
     public function getRedirectType(): string
     {
         return $this->redirectType;
     }
 
-    /**
-     * @return int
-     */
     public function getRedirectTargetId(): int
     {
         return null !== $this->redirectTarget ? $this->redirectTarget->getId() : RedirectTarget::NO_TARGET;
     }
 
-    /**
-     * @return RedirectTargetInformation|null
-     */
     public function getRedirectTarget(): ?RedirectTargetInformation
     {
         return $this->redirectTarget;

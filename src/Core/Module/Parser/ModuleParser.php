@@ -385,8 +385,6 @@ class ModuleParser
      * unless it is empty then all properties are extracted
      *
      * @param string $propertyName
-     *
-     * @return bool
      */
     protected function shouldPropertyBeExtracted(string $propertyName): bool
     {

@@ -137,8 +137,6 @@ class Domain
      *
      * @param array $tree
      *
-     * @return array
-     *
      * @phpstan-impure
      */
     public function mergeTree(array &$tree): array
@@ -195,8 +193,6 @@ class Domain
 
     /**
      * @param bool $withMetadata
-     *
-     * @return array
      */
     public function toArray(bool $withMetadata = true): array
     {

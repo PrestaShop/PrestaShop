@@ -22,8 +22,6 @@ class OptionsAssertionFeatureContext extends AbstractProductFeatureContext
      * @Transform table:product option,value
      *
      * @param TableNode $tableNode
-     *
-     * @return ProductOptions
      */
     public function transformOptions(TableNode $tableNode): ProductOptions
     {

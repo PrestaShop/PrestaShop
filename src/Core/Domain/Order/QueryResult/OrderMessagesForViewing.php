@@ -37,9 +37,6 @@ class OrderMessagesForViewing
         return $this->messages;
     }
 
-    /**
-     * @return int
-     */
     public function getTotal(): int
     {
         return $this->total;

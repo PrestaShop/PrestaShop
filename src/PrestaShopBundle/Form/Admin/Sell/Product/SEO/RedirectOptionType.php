@@ -181,9 +181,6 @@ class RedirectOptionType extends TranslatorAwareType
         ;
     }
 
-    /**
-     * @return array
-     */
     private function getRedirectionAlertMessages(): array
     {
         $formatParameters = [

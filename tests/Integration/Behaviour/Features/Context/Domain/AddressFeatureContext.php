@@ -473,8 +473,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param array $testCaseData
      * @param int $addressId
-     *
-     * @return EditableManufacturerAddress
      */
     private function mapEditableManufacturerAddress(array $testCaseData, int $addressId): EditableManufacturerAddress
     {
@@ -573,8 +571,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param int $countryId
      * @param array $testCaseData
-     *
-     * @return int|null
      *
      * @throws RuntimeException
      */

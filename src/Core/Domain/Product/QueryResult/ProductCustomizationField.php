@@ -52,33 +52,21 @@ class ProductCustomizationField
         $this->isRequired = $isRequired;
     }
 
-    /**
-     * @return int
-     */
     public function getCustomizationFieldId(): int
     {
         return $this->customizationFieldId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return int
-     */
     public function getType(): int
     {
         return $this->type;
     }
 
-    /**
-     * @return bool
-     */
     public function isRequired(): bool
     {
         return $this->isRequired;

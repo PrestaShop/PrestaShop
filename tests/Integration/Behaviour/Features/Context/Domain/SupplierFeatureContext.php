@@ -327,8 +327,6 @@ class SupplierFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param string $supplierReference
      *
-     * @return EditableSupplier
-     *
      * @throws SupplierException
      */
     private function getEditableSupplier(string $supplierReference): EditableSupplier
@@ -340,8 +338,6 @@ class SupplierFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $name
-     *
-     * @return int
      */
     private function getCountryIdByName(string $name): int
     {
@@ -368,8 +364,6 @@ class SupplierFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param string $reference
      * @param int|null $langId
-     *
-     * @return ViewableSupplier
      */
     private function getSupplierForViewing(string $reference, ?int $langId = null): ViewableSupplier
     {

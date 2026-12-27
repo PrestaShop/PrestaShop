@@ -79,8 +79,6 @@ final class AddCartRuleToOrderHandler extends AbstractOrderHandler implements Ad
      * @param AddCartRuleToOrderCommand $command
      * @param Order $order
      *
-     * @return void
-     *
      * @throws InvalidCartRuleDiscountValueException
      * @throws OrderException
      * @throws PrestaShopException

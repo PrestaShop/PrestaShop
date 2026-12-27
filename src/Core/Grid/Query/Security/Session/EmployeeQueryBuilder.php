@@ -69,8 +69,6 @@ class EmployeeQueryBuilder extends AbstractDoctrineQueryBuilder
      * Get generic query builder.
      *
      * @param array $filters
-     *
-     * @return QueryBuilder
      */
     private function getQueryBuilder(array $filters): QueryBuilder
     {

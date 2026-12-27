@@ -514,8 +514,6 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
     /**
      * This method is private because last exception should only be accessed inside this abstract class, you can only
      * use setLastException from inherited classes.
-     *
-     * @return Exception|null
      */
     private function getLastException(): ?Exception
     {
@@ -529,8 +527,6 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
     /**
      * This method is private because expected exception should only be handled inside this abstract class, if you need
      * to assert it you should use the assertLastError function which returns the exception if you need more assertions.
-     *
-     * @return Exception|null
      */
     private function getExpectedException(): ?Exception
     {
@@ -544,8 +540,6 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
     /**
      * This method is private because expected exception step should only be handled inside this abstract class, it is
      * only necessary to throw the unexpected exception in the next step only.
-     *
-     * @return StepNode|null
      */
     private function getExpectedExceptionStep(): ?StepNode
     {

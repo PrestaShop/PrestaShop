@@ -86,8 +86,6 @@ class ProductCombinationFiltersBuilderTest extends TestCase
 
     /**
      * @param int $productId
-     *
-     * @return Request
      */
     private function buildRequestMock(int $productId, int $shopId): Request
     {

@@ -197,9 +197,6 @@ final class CountryGridDefinitionFactory extends AbstractGridDefinitionFactory
             );
     }
 
-    /**
-     * @return RowActionCollection
-     */
     protected function getRowActions(): RowActionCollection
     {
         $rowActionCollection = new RowActionCollection();

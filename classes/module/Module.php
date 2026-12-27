@@ -1893,8 +1893,6 @@ abstract class ModuleCore implements ModuleInterface
     }
 
     /**
-     * @return ModuleRepository
-     *
      * @throws ContainerNotFoundException
      */
     private static function getModuleRepository(): ModuleRepository
@@ -3224,8 +3222,6 @@ abstract class ModuleCore implements ModuleInterface
      *
      * @param string $directoryOverride Absolute path of the override directory
      * @param string $directoryPath Absolute path of the overriden file directory
-     *
-     * @return void
      */
     private function createOverrideDirectory(string $directoryOverride, string $directoryPath): void
     {
@@ -3500,8 +3496,6 @@ abstract class ModuleCore implements ModuleInterface
      *
      * @param string $directoryOverride
      * @param string $directoryPath
-     *
-     * @return void
      */
     private function removeOverrideDirectory(string $directoryOverride, string $directoryPath): void
     {
@@ -3694,8 +3688,6 @@ abstract class ModuleCore implements ModuleInterface
      * trying to get a service not defined.
      *
      * @param string $serviceName
-     *
-     * @return bool
      */
     public function has(string $serviceName): bool
     {
@@ -3721,8 +3713,6 @@ abstract class ModuleCore implements ModuleInterface
      *
      * If you need to detect which kind of container you are using you can check if it is an instance of LegacyContainerInterface,
      * which means it's a legacy/light container.
-     *
-     * @return ContainerInterface
      *
      * @throws ContainerNotFoundException
      */
@@ -3781,8 +3771,6 @@ abstract class ModuleCore implements ModuleInterface
 
     /**
      * Returns the declared multistore compatibility level
-     *
-     * @return int
      */
     public function getMultistoreCompatibility(): int
     {

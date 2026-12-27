@@ -14,8 +14,6 @@ interface AddCustomerGroupHandlerInterface
 {
     /**
      * @param AddCustomerGroupCommand $command
-     *
-     * @return GroupId
      */
     public function handle(AddCustomerGroupCommand $command): GroupId;
 }

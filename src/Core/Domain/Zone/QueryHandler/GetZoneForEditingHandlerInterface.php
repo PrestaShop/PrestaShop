@@ -16,8 +16,6 @@ interface GetZoneForEditingHandlerInterface
 {
     /**
      * @param GetZoneForEditing $query
-     *
-     * @return EditableZone
      */
     public function handle(GetZoneForEditing $query): EditableZone;
 }

@@ -34,17 +34,11 @@ class UpdateHookStatusCommand
         $this->active = $active;
     }
 
-    /**
-     * @return HookId
-     */
     public function getHookId(): HookId
     {
         return $this->id;
     }
 
-    /**
-     * @return bool
-     */
     public function isActive(): bool
     {
         return $this->active;

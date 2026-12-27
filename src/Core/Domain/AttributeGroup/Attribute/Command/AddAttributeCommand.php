@@ -61,9 +61,6 @@ class AddAttributeCommand
         return $this->attributeGroupId;
     }
 
-    /**
-     * @return array
-     */
     public function getLocalizedNames(): array
     {
         return $this->localizedNames;

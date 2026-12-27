@@ -71,8 +71,6 @@ abstract class AbstractProductSupplierHandler
      * Loads ProductSupplier object model with data from DTO.
      *
      * @param ProductSupplierUpdate $productSupplierUpdate
-     *
-     * @return ProductSupplier
      */
     protected function loadEntityFromDTO(ProductSupplierUpdate $productSupplierUpdate): ProductSupplier
     {

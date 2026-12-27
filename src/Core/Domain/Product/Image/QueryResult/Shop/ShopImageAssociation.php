@@ -28,17 +28,11 @@ class ShopImageAssociation
         $this->isCover = $isCover;
     }
 
-    /**
-     * @return int
-     */
     public function getImageId(): int
     {
         return $this->imageId;
     }
 
-    /**
-     * @return bool
-     */
     public function isCover(): bool
     {
         return $this->isCover;

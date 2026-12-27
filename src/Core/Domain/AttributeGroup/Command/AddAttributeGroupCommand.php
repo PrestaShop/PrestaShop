@@ -85,9 +85,6 @@ class AddAttributeGroupCommand
         return $this->localizedPublicNames;
     }
 
-    /**
-     * @return AttributeGroupType
-     */
     public function getType(): AttributeGroupType
     {
         return $this->type;

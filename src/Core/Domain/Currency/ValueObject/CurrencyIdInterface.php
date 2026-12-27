@@ -15,8 +15,5 @@ namespace PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject;
  */
 interface CurrencyIdInterface
 {
-    /**
-     * @return int
-     */
     public function getValue(): int;
 }

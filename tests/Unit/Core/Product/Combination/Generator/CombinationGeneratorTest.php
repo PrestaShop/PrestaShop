@@ -42,9 +42,6 @@ class CombinationGeneratorTest extends TestCase
         $this->assertEquals($expectedCombinations, $generatedCombinations);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getValidData(): Generator
     {
         yield [

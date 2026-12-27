@@ -14,16 +14,12 @@ interface ZipCodePatternResolverInterface
     /**
      * @param string $format
      * @param string $isoCode
-     *
-     * @return string
      */
     public function getRegexPattern(string $format, string $isoCode): string;
 
     /**
      * @param string $format
      * @param string $isoCode
-     *
-     * @return string
      */
     public function getHumanReadablePattern(string $format, string $isoCode): string;
 }

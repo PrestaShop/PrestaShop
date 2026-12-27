@@ -47,17 +47,11 @@ class CustomizationFieldType
         $this->value = $value;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;
     }
 
-    /**
-     * @return bool
-     */
     public function isTextType(): bool
     {
         return $this->value === self::TYPE_TEXT;

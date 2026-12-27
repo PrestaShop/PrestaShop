@@ -85,9 +85,6 @@ class StockManagementControllerTest extends ApiTestCase
         $this->assertOkResponseOnList('api_stock_list_products', $params, $expectedTotalPages);
     }
 
-    /**
-     * @return array
-     */
     public function getProductsStockParams(): array
     {
         return [
@@ -128,9 +125,6 @@ class StockManagementControllerTest extends ApiTestCase
         $this->assertOkResponseOnList('api_stock_list_product_combinations', $params, $expectedTotalPages);
     }
 
-    /**
-     * @return array
-     */
     public function getProductsCombinationsParams(): array
     {
         return [

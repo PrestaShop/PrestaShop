@@ -43,9 +43,6 @@ class UpdateCombinationSuppliersCommand
         $this->setCombinationSuppliers($combinationSuppliers);
     }
 
-    /**
-     * @return CombinationId
-     */
     public function getCombinationId(): CombinationId
     {
         return $this->combinationId;

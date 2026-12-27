@@ -153,8 +153,6 @@ final class ExtraPropertyDefinitionQueryBuilder extends AbstractDoctrineQueryBui
      * Builds the base query with FROM and WHERE clauses applied from active filters.
      *
      * @param array<string, mixed> $filters
-     *
-     * @return QueryBuilder
      */
     protected function buildBaseQuery(array $filters): QueryBuilder
     {

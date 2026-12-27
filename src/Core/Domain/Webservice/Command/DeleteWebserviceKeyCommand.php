@@ -28,9 +28,6 @@ class DeleteWebserviceKeyCommand
         $this->webserviceKeyId = new WebserviceKeyId($webserviceKeyId);
     }
 
-    /**
-     * @return WebserviceKeyId
-     */
     public function getWebserviceKeyId(): WebserviceKeyId
     {
         return $this->webserviceKeyId;

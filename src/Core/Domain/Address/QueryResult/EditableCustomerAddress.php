@@ -175,73 +175,46 @@ class EditableCustomerAddress
         $this->requiredFields = $requiredFields;
     }
 
-    /**
-     * @return AddressId
-     */
     public function getAddressId(): AddressId
     {
         return $this->addressId;
     }
 
-    /**
-     * @return CustomerId
-     */
     public function getCustomerId(): CustomerId
     {
         return $this->customerId;
     }
 
-    /**
-     * @return string
-     */
     public function getCustomerEmail(): string
     {
         return $this->customerEmail;
     }
 
-    /**
-     * @return string
-     */
     public function getAddressAlias(): string
     {
         return $this->addressAlias;
     }
 
-    /**
-     * @return string
-     */
     public function getFirstName(): string
     {
         return $this->firstName;
     }
 
-    /**
-     * @return string
-     */
     public function getLastName(): string
     {
         return $this->lastName;
     }
 
-    /**
-     * @return string
-     */
     public function getAddress(): string
     {
         return $this->address;
     }
 
-    /**
-     * @return string
-     */
     public function getCity(): string
     {
         return $this->city;
     }
 
-    /**
-     * @return CountryId
-     */
     public function getCountryId(): CountryId
     {
         return $this->countryId;
@@ -255,73 +228,46 @@ class EditableCustomerAddress
         return $this->requiredFields;
     }
 
-    /**
-     * @return string|null
-     */
     public function getPostCode(): ?string
     {
         return $this->postCode;
     }
 
-    /**
-     * @return string|null
-     */
     public function getDni(): ?string
     {
         return $this->dni;
     }
 
-    /**
-     * @return string|null
-     */
     public function getCompany(): ?string
     {
         return $this->company;
     }
 
-    /**
-     * @return string|null
-     */
     public function getVatNumber(): ?string
     {
         return $this->vatNumber;
     }
 
-    /**
-     * @return string|null
-     */
     public function getAddress2(): ?string
     {
         return $this->address2;
     }
 
-    /**
-     * @return StateIdInterface
-     */
     public function getStateId(): StateIdInterface
     {
         return $this->stateId;
     }
 
-    /**
-     * @return string|null
-     */
     public function getHomePhone(): ?string
     {
         return $this->homePhone;
     }
 
-    /**
-     * @return string|null
-     */
     public function getMobilePhone(): ?string
     {
         return $this->mobilePhone;
     }
 
-    /**
-     * @return string|null
-     */
     public function getOther(): ?string
     {
         return $this->other;

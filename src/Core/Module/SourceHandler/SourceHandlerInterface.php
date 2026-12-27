@@ -10,8 +10,6 @@ interface SourceHandlerInterface
 {
     /**
      * @param mixed $source
-     *
-     * @return bool
      */
     public function canHandle($source): bool;
 

@@ -66,8 +66,6 @@ class ThemeImportSource
      * @param string $sourceType
      * @param UploadedFile|string $source
      *
-     * @return ThemeImportSource
-     *
      * @throws NotSupportedThemeImportSourceException
      */
     public static function fromSourceTypeAndSource(string $sourceType, UploadedFile|string $source): ThemeImportSource

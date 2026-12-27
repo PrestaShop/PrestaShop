@@ -399,9 +399,6 @@ class AddCustomerCommand
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function isGuest(): bool
     {
         return $this->isGuest;

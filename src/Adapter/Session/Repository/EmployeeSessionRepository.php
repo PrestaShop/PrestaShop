@@ -57,8 +57,6 @@ class EmployeeSessionRepository extends AbstractObjectModelRepository
 
     /**
      * @param EmployeeSessionId $sessionId
-     *
-     * @return EmployeeSession
      */
     public function get(EmployeeSessionId $sessionId): EmployeeSession
     {
@@ -125,8 +123,6 @@ class EmployeeSessionRepository extends AbstractObjectModelRepository
 
     /**
      * Clear outdated employee sessions
-     *
-     * @return void
      *
      * @throws CannotClearEmployeeSessionException
      */

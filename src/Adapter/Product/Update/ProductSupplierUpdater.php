@@ -374,8 +374,6 @@ class ProductSupplierUpdater
      *
      * @param ProductId $productId
      * @param SupplierId $supplierId
-     *
-     * @return ProductSupplier|null
      */
     private function getDefaultCombinationProductSupplier(ProductId $productId, SupplierId $supplierId): ?ProductSupplier
     {
@@ -399,8 +397,6 @@ class ProductSupplierUpdater
      *
      * @param ProductId $productId
      * @param SupplierId $supplierId
-     *
-     * @return ProductSupplier
      *
      * @throws ProductSupplierNotFoundException
      */

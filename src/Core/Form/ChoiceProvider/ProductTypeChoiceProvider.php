@@ -85,8 +85,6 @@ class ProductTypeChoiceProvider implements FormChoiceProviderInterface, FormChoi
     /**
      * @param string $id
      * @param string $domain
-     *
-     * @return string
      */
     private function trans(string $id, string $domain): string
     {

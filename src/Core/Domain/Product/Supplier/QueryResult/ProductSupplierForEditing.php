@@ -82,65 +82,41 @@ class ProductSupplierForEditing
         $this->combinationId = $combinationId;
     }
 
-    /**
-     * @return int
-     */
     public function getProductSupplierId(): int
     {
         return $this->productSupplierId;
     }
 
-    /**
-     * @return int
-     */
     public function getProductId(): int
     {
         return $this->productId;
     }
 
-    /**
-     * @return int
-     */
     public function getSupplierId(): int
     {
         return $this->supplierId;
     }
 
-    /**
-     * @return string
-     */
     public function getSupplierName(): string
     {
         return $this->supplierName;
     }
 
-    /**
-     * @return string
-     */
     public function getReference(): string
     {
         return $this->reference;
     }
 
-    /**
-     * @return string
-     */
     public function getPriceTaxExcluded(): string
     {
         return $this->priceTaxExcluded;
     }
 
-    /**
-     * @return int
-     */
     public function getCurrencyId(): int
     {
         return $this->currencyId;
     }
 
-    /**
-     * @return int|null
-     */
     public function getCombinationId(): ?int
     {
         return $this->combinationId;

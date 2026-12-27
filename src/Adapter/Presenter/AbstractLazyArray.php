@@ -240,8 +240,6 @@ abstract class AbstractLazyArray implements Iterator, ArrayAccess, Countable, Js
 
     /**
      * The number of keys defined into the lazyArray.
-     *
-     * @return int
      */
     public function count(): int
     {
@@ -373,8 +371,6 @@ abstract class AbstractLazyArray implements Iterator, ArrayAccess, Countable, Js
      * Check if the index exists inside the lazyArray.
      *
      * @param mixed $index
-     *
-     * @return bool
      */
     public function offsetExists($index): bool
     {
@@ -427,8 +423,6 @@ abstract class AbstractLazyArray implements Iterator, ArrayAccess, Countable, Js
 
     /**
      * Check if we are at the end of the lazyArray.
-     *
-     * @return bool
      */
     public function valid(): bool
     {

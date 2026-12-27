@@ -65,9 +65,6 @@ class UpdateProductsPositionsCommand
         return $this->positions;
     }
 
-    /**
-     * @return CategoryId
-     */
     public function getCategoryId(): CategoryId
     {
         return $this->categoryId;

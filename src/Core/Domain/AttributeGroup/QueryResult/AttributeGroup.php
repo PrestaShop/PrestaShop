@@ -74,9 +74,6 @@ class AttributeGroup
         $this->attributes = $attributes;
     }
 
-    /**
-     * @return int
-     */
     public function getAttributeGroupId(): int
     {
         return $this->attributeGroupId;
@@ -98,25 +95,16 @@ class AttributeGroup
         return $this->localizedPublicNames;
     }
 
-    /**
-     * @return string
-     */
     public function getGroupType(): string
     {
         return $this->groupType;
     }
 
-    /**
-     * @return bool
-     */
     public function isColorGroup(): bool
     {
         return $this->isColorGroup;
     }
 
-    /**
-     * @return int
-     */
     public function getPosition(): int
     {
         return $this->position;

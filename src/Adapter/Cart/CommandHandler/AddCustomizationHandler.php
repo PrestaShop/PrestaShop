@@ -109,8 +109,6 @@ final class AddCustomizationHandler extends AbstractCartHandler implements AddCu
      *
      * @param UploadedFile $file
      *
-     * @return string
-     *
      * @throws FileUploadException
      */
     private function uploadImage(UploadedFile $file): string

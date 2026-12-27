@@ -42,9 +42,6 @@ class ProductSupplierOptions
         $this->productSuppliers = $productSuppliers;
     }
 
-    /**
-     * @return int
-     */
     public function getDefaultSupplierId(): int
     {
         return $this->defaultSupplierId;

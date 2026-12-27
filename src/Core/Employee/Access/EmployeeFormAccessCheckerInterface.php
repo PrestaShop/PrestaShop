@@ -19,8 +19,6 @@ interface EmployeeFormAccessCheckerInterface
      * E.g. active status, profile, shop association.
      *
      * @param int $employeeId
-     *
-     * @return bool
      */
     public function isRestrictedAccess(int $employeeId): bool;
 
@@ -28,8 +26,6 @@ interface EmployeeFormAccessCheckerInterface
      * Check if context employee can access edit form for given employee.
      *
      * @param int $employeeId
-     *
-     * @return bool
      */
     public function canAccessEditFormFor(int $employeeId): bool;
 }

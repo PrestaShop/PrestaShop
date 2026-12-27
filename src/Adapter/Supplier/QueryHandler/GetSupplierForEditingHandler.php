@@ -61,8 +61,6 @@ final class GetSupplierForEditingHandler extends AbstractSupplierHandler impleme
 
     /**
      * @param int $imageId
-     *
-     * @return array|null
      */
     private function getLogoImage(int $imageId): ?array
     {

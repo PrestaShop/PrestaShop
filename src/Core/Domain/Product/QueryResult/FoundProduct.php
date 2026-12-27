@@ -110,65 +110,41 @@ class FoundProduct
         $this->isVirtual = $isVirtual;
     }
 
-    /**
-     * @return int
-     */
     public function getProductId(): int
     {
         return $this->productId;
     }
 
-    /**
-     * @return string
-     */
     public function getLocation(): string
     {
         return $this->location;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
     public function getFormattedPrice(): string
     {
         return $this->formattedPrice;
     }
 
-    /**
-     * @return float
-     */
     public function getPriceTaxIncl(): float
     {
         return $this->priceTaxIncl;
     }
 
-    /**
-     * @return float
-     */
     public function getPriceTaxExcl(): float
     {
         return $this->priceTaxExcl;
     }
 
-    /**
-     * @return int
-     */
     public function getStock(): int
     {
         return $this->stock;
     }
 
-    /**
-     * @return float
-     */
     public function getTaxRate(): float
     {
         return $this->taxRate;
@@ -190,9 +166,6 @@ class FoundProduct
         return $this->customizationFields;
     }
 
-    /**
-     * @return bool
-     */
     public function isAvailableOutOfStock(): bool
     {
         return $this->availableOutOfStock;

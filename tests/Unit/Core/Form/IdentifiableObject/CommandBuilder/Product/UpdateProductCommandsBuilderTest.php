@@ -38,9 +38,6 @@ class UpdateProductCommandsBuilderTest extends AbstractProductCommandBuilderTest
         $this->assertEquals($expectedCommands, $builtCommands);
     }
 
-    /**
-     * @return iterable
-     */
     public function getExpectedCommands(): iterable
     {
         yield [
@@ -715,9 +712,6 @@ class UpdateProductCommandsBuilderTest extends AbstractProductCommandBuilderTest
         ];
     }
 
-    /**
-     * @return iterable
-     */
     public function getExpectedCommandsMultiShop(): iterable
     {
         $localizedNames = [

@@ -37,8 +37,6 @@ class AttributeGroupController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param AttributeGroupFilters $attributeGroupFilters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -65,8 +63,6 @@ class AttributeGroupController extends PrestaShopAdminController
 
     /**
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", message: 'You do not have permission to create this.')]
     public function createAction(
@@ -102,8 +98,6 @@ class AttributeGroupController extends PrestaShopAdminController
 
     /**
      * @param int $attributeGroupId
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to update this.')]
     public function editAction(
@@ -149,8 +143,6 @@ class AttributeGroupController extends PrestaShopAdminController
 
     /**
      * @param AttributeGroupFilters $filters
-     *
-     * @return CsvResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to export this.')]
     public function exportAction(
@@ -187,8 +179,6 @@ class AttributeGroupController extends PrestaShopAdminController
      * Updates attribute groups positioning order
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_attribute_groups_index')]
     public function updatePositionAction(

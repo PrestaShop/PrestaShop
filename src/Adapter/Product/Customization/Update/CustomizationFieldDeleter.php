@@ -107,8 +107,6 @@ class CustomizationFieldDeleter
     /**
      * @param int $productId
      *
-     * @return Product
-     *
      * @throws ProductException
      * @throws ProductNotFoundException
      */

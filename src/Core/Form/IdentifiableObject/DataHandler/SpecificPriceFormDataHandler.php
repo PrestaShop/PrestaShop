@@ -123,8 +123,6 @@ class SpecificPriceFormDataHandler implements FormDataHandlerInterface
 
     /**
      * @param array<string, mixed> $data
-     *
-     * @return int
      */
     private function getCustomerId(array $data): int
     {

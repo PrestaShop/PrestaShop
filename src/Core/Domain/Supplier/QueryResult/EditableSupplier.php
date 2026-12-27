@@ -156,17 +156,11 @@ class EditableSupplier
         $this->associatedShops = $associatedShops;
     }
 
-    /**
-     * @return SupplierId
-     */
     public function getSupplierId(): SupplierId
     {
         return $this->supplierId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
@@ -180,73 +174,46 @@ class EditableSupplier
         return $this->localizedDescriptions;
     }
 
-    /**
-     * @return string
-     */
     public function getAddress(): string
     {
         return $this->address;
     }
 
-    /**
-     * @return string
-     */
     public function getCity(): string
     {
         return $this->city;
     }
 
-    /**
-     * @return string
-     */
     public function getAddress2(): string
     {
         return $this->address2;
     }
 
-    /**
-     * @return int
-     */
     public function getCountryId(): int
     {
         return $this->countryId;
     }
 
-    /**
-     * @return string
-     */
     public function getPostCode(): string
     {
         return $this->postCode;
     }
 
-    /**
-     * @return int
-     */
     public function getStateId(): int
     {
         return $this->stateId;
     }
 
-    /**
-     * @return string
-     */
     public function getPhone(): string
     {
         return $this->phone;
     }
 
-    /**
-     * @return string
-     */
     public function getMobilePhone(): string
     {
         return $this->mobilePhone;
     }
 
-    /**
-     * @return array|null
-     */
     public function getLogoImage(): ?array
     {
         return $this->logoImage;
@@ -268,25 +235,16 @@ class EditableSupplier
         return $this->localizedMetaDescriptions;
     }
 
-    /**
-     * @return bool
-     */
     public function isEnabled(): bool
     {
         return $this->enabled;
     }
 
-    /**
-     * @return array
-     */
     public function getAssociatedShops(): array
     {
         return $this->associatedShops;
     }
 
-    /**
-     * @return string
-     */
     public function getDni(): string
     {
         return $this->dni;

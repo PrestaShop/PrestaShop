@@ -44,9 +44,6 @@ class MultistoreCheckboxEnabler
     ) {
     }
 
-    /**
-     * @return bool
-     */
     public function shouldAddMultistoreElements(): bool
     {
         if (!$this->shopContext->isMultiShopUsed()) {
@@ -85,8 +82,6 @@ class MultistoreCheckboxEnabler
      * Check if given configuration value is overridden by current shop / group shop context
      *
      * @param string $configurationKey
-     *
-     * @return bool
      */
     private function isOverriddenInCurrentContext(string $configurationKey): bool
     {

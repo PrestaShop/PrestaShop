@@ -28,8 +28,6 @@ class ShopRepository extends \Doctrine\ORM\EntityRepository
      * Get a list of shops for a given search term
      *
      * @param string $searchTerm
-     *
-     * @return array
      */
     public function findBySearchTerm(string $searchTerm): array
     {

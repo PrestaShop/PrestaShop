@@ -64,25 +64,16 @@ class AddTaxRuleCommand
         $this->taxId = $taxId;
     }
 
-    /**
-     * @return TaxRulesGroupId
-     */
     public function getTaxRulesGroupId(): TaxRulesGroupId
     {
         return $this->taxRulesGroupId;
     }
 
-    /**
-     * @return int
-     */
     public function getCountryId(): int
     {
         return $this->countryId;
     }
 
-    /**
-     * @return int
-     */
     public function getTaxId(): int
     {
         return $this->taxId;
@@ -98,8 +89,6 @@ class AddTaxRuleCommand
 
     /**
      * @param int[] $stateIds
-     *
-     * @return self
      */
     public function setStateIds(array $stateIds): self
     {
@@ -108,9 +97,6 @@ class AddTaxRuleCommand
         return $this;
     }
 
-    /**
-     * @return int
-     */
     public function getBehavior(): int
     {
         return $this->behavior;
@@ -118,8 +104,6 @@ class AddTaxRuleCommand
 
     /**
      * @param int $behavior
-     *
-     * @return self
      *
      * @throws TaxRuleConstraintException
      */
@@ -137,9 +121,6 @@ class AddTaxRuleCommand
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getZipCode(): string
     {
         return $this->zipCode;
@@ -147,8 +128,6 @@ class AddTaxRuleCommand
 
     /**
      * @param string $zipCode
-     *
-     * @return self
      */
     public function setZipCode(string $zipCode): self
     {
@@ -157,9 +136,6 @@ class AddTaxRuleCommand
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getDescription(): string
     {
         return $this->description;
@@ -167,8 +143,6 @@ class AddTaxRuleCommand
 
     /**
      * @param string $description
-     *
-     * @return self
      */
     public function setDescription(string $description): self
     {

@@ -65,8 +65,6 @@ abstract class AbstractObjectModelRepository
      * @param string $objectModelClass
      * @param string $exceptionClass
      *
-     * @return ObjectModel
-     *
      * @throws CoreException
      */
     protected function getObjectModel(int $id, string $objectModelClass, string $exceptionClass): ObjectModel
@@ -78,8 +76,6 @@ abstract class AbstractObjectModelRepository
      * @param ObjectModel $objectModel
      * @param string $exceptionClass
      * @param int $errorCode
-     *
-     * @return int
      */
     protected function addObjectModel(ObjectModel $objectModel, string $exceptionClass, int $errorCode = 0): int
     {
@@ -263,8 +259,6 @@ abstract class AbstractObjectModelRepository
      * @param string $exceptionClass
      * @param int|null $shopId
      *
-     * @return ObjectModel
-     *
      * @throws CoreException
      */
     protected function fetchObjectModel(int $id, string $objectModelClass, string $exceptionClass, ?int $shopId): ObjectModel
@@ -296,8 +290,6 @@ abstract class AbstractObjectModelRepository
      * @param int $id
      * @param string $objectModelClass
      * @param int|null $shopId
-     *
-     * @return ObjectModel
      */
     protected function constructObjectModel(int $id, string $objectModelClass, ?int $shopId): ObjectModel
     {

@@ -38,9 +38,6 @@ class CurrencyId implements CurrencyIdInterface
         $this->currencyId = $currencyId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->currencyId;

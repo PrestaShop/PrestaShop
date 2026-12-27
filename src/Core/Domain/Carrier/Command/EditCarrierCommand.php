@@ -272,8 +272,6 @@ class EditCarrierCommand
     /**
      * @param int[] $associatedShopIds
      *
-     * @return void
-     *
      * @throws ShopException
      */
     public function setAssociatedShopIds(array $associatedShopIds): void

@@ -65,8 +65,6 @@ class CartController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param CartFilter $filters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -96,8 +94,6 @@ class CartController extends PrestaShopAdminController
      * Delete given cart
      *
      * @param int $cartId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function deleteCartAction(
@@ -118,8 +114,6 @@ class CartController extends PrestaShopAdminController
      * Deletes carts on bulk action
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function bulkDeleteCartAction(
@@ -146,8 +140,6 @@ class CartController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param CartFilter $filters
-     *
-     * @return CsvResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function exportCartAction(
@@ -259,8 +251,6 @@ class CartController extends PrestaShopAdminController
      * Creates empty cart
      *
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function createAction(
@@ -285,8 +275,6 @@ class CartController extends PrestaShopAdminController
      *
      * @param int $cartId
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function editAddressesAction(
@@ -316,8 +304,6 @@ class CartController extends PrestaShopAdminController
     /**
      * @param int $cartId
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function editCurrencyAction(
@@ -343,8 +329,6 @@ class CartController extends PrestaShopAdminController
     /**
      * @param int $cartId
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function editLanguageAction(
@@ -370,8 +354,6 @@ class CartController extends PrestaShopAdminController
     /**
      * @param Request $request
      * @param int $cartId
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function editCarrierAction(
@@ -398,8 +380,6 @@ class CartController extends PrestaShopAdminController
     /**
      * @param Request $request
      * @param int $cartId
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function updateDeliverySettingsAction(
@@ -434,8 +414,6 @@ class CartController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param int $cartId
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function addCartRuleAction(
@@ -461,8 +439,6 @@ class CartController extends PrestaShopAdminController
      *
      * @param int $cartId
      * @param int $cartRuleId
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function deleteCartRuleAction(
@@ -487,8 +463,6 @@ class CartController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param int $cartId
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function addProductAction(
@@ -532,8 +506,6 @@ class CartController extends PrestaShopAdminController
      * @param Request $request
      * @param int $cartId
      * @param int $productId
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function editProductPriceAction(
@@ -610,8 +582,6 @@ class CartController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param int $cartId
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function deleteProductAction(
@@ -642,8 +612,6 @@ class CartController extends PrestaShopAdminController
 
     /**
      * @param int $cartId
-     *
-     * @return CartForOrderCreation
      *
      * @throws CartConstraintException
      */
@@ -791,8 +759,6 @@ class CartController extends PrestaShopAdminController
 
     /**
      * @param Exception $e
-     *
-     * @return int
      */
     private function getErrorCode(Exception $e): int
     {
@@ -811,8 +777,6 @@ class CartController extends PrestaShopAdminController
      * @param int $cartId
      * @param int $productId
      * @param int|null $attributeId
-     *
-     * @return int
      */
     private function getProductGiftedQuantity(int $cartId, int $productId, ?int $attributeId): int
     {

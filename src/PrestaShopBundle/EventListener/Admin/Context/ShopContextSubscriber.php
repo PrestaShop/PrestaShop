@@ -209,8 +209,6 @@ class ShopContextSubscriber implements EventSubscriberInterface
 
     /**
      * Get shop context from the token attribute.
-     *
-     * @return ShopConstraint|null
      */
     private function getShopConstraintFromTokenAttribute(): ?ShopConstraint
     {

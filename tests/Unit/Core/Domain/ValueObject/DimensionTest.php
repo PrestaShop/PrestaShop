@@ -33,9 +33,6 @@ class DimensionTest extends TestCase
         new Dimension('-1');
     }
 
-    /**
-     * @return iterable
-     */
     public static function getDataForTestingItIsConstructedCorrectly(): iterable
     {
         yield ['0'];

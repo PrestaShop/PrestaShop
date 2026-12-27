@@ -162,8 +162,6 @@ class SpecificPriceFormDataProviderTest extends TestCase
 
     /**
      * @param SpecificPriceForEditing $specificPriceForEditing
-     *
-     * @return CommandBusInterface
      */
     private function createQueryBusMock(SpecificPriceForEditing $specificPriceForEditing): CommandBusInterface
     {

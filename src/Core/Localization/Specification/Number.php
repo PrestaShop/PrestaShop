@@ -297,8 +297,6 @@ class Number implements NumberInterface
 
     /**
      * To array function
-     *
-     * @return array
      */
     public function toArray(): array
     {

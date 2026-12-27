@@ -16,8 +16,6 @@ interface AddTaxRulesGroupHandlerInterface
 {
     /**
      * @param AddTaxRulesGroupCommand $command
-     *
-     * @return TaxRulesGroupId
      */
     public function handle(AddTaxRulesGroupCommand $command): TaxRulesGroupId;
 }

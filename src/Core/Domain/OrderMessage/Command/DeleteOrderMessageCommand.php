@@ -26,9 +26,6 @@ class DeleteOrderMessageCommand
         $this->orderMessageId = new OrderMessageId($orderMessageId);
     }
 
-    /**
-     * @return OrderMessageId
-     */
     public function getOrderMessageId(): OrderMessageId
     {
         return $this->orderMessageId;

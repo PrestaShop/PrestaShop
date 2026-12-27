@@ -113,17 +113,11 @@ class EditSpecificPriceCommand
         $this->specificPriceId = new SpecificPriceId($specificPriceId);
     }
 
-    /**
-     * @return SpecificPriceId
-     */
     public function getSpecificPriceId(): SpecificPriceId
     {
         return $this->specificPriceId;
     }
 
-    /**
-     * @return Reduction|null
-     */
     public function getReduction(): ?Reduction
     {
         return $this->reduction;
@@ -132,8 +126,6 @@ class EditSpecificPriceCommand
     /**
      * @param string $reductionType
      * @param string $reductionValue
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setReduction(string $reductionType, string $reductionValue): self
     {
@@ -142,9 +134,6 @@ class EditSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return bool|null
-     */
     public function includesTax(): ?bool
     {
         return $this->includesTax;
@@ -152,8 +141,6 @@ class EditSpecificPriceCommand
 
     /**
      * @param bool $includesTax
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setIncludesTax(bool $includesTax): self
     {
@@ -162,9 +149,6 @@ class EditSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return FixedPriceInterface|null
-     */
     public function getFixedPrice(): ?FixedPriceInterface
     {
         return $this->fixedPrice;
@@ -172,8 +156,6 @@ class EditSpecificPriceCommand
 
     /**
      * @param string $fixedPrice
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setFixedPrice(string $fixedPrice): self
     {
@@ -186,9 +168,6 @@ class EditSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
     public function getFromQuantity(): ?int
     {
         return $this->fromQuantity;
@@ -196,8 +175,6 @@ class EditSpecificPriceCommand
 
     /**
      * @param int $fromQuantity
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setFromQuantity(int $fromQuantity): self
     {
@@ -206,9 +183,6 @@ class EditSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return ShopIdInterface|null
-     */
     public function getShopId(): ?ShopIdInterface
     {
         return $this->shopId;
@@ -216,8 +190,6 @@ class EditSpecificPriceCommand
 
     /**
      * @param int $shopId
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setShopId(int $shopId): self
     {
@@ -226,9 +198,6 @@ class EditSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return CombinationIdInterface|null
-     */
     public function getCombinationId(): ?CombinationIdInterface
     {
         return $this->combinationId;
@@ -236,8 +205,6 @@ class EditSpecificPriceCommand
 
     /**
      * @param int $combinationId
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setCombinationId(int $combinationId): self
     {
@@ -246,9 +213,6 @@ class EditSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return CurrencyIdInterface|null
-     */
     public function getCurrencyId(): ?CurrencyIdInterface
     {
         return $this->currencyId;
@@ -256,8 +220,6 @@ class EditSpecificPriceCommand
 
     /**
      * @param int $currencyId
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setCurrencyId(int $currencyId): self
     {
@@ -266,9 +228,6 @@ class EditSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
     public function getCountryId(): ?int
     {
         return $this->countryId;
@@ -276,8 +235,6 @@ class EditSpecificPriceCommand
 
     /**
      * @param int $countryId
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setCountryId(int $countryId): self
     {
@@ -286,9 +243,6 @@ class EditSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return GroupIdInterface|null
-     */
     public function getGroupId(): ?GroupIdInterface
     {
         return $this->groupId;
@@ -296,8 +250,6 @@ class EditSpecificPriceCommand
 
     /**
      * @param int $groupId
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setGroupId(int $groupId): self
     {
@@ -306,9 +258,6 @@ class EditSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
     public function getCustomerId(): ?int
     {
         return $this->customerId;
@@ -316,8 +265,6 @@ class EditSpecificPriceCommand
 
     /**
      * @param int $customerId
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setCustomerId(int $customerId): self
     {
@@ -326,9 +273,6 @@ class EditSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return DateTimeInterface|null
-     */
     public function getDateTimeFrom(): ?DateTimeInterface
     {
         return $this->dateTimeFrom;
@@ -336,8 +280,6 @@ class EditSpecificPriceCommand
 
     /**
      * @param DateTimeInterface $dateTimeFrom
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setDateTimeFrom(DateTimeInterface $dateTimeFrom): self
     {
@@ -346,9 +288,6 @@ class EditSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return DateTimeInterface|null
-     */
     public function getDateTimeTo(): ?DateTimeInterface
     {
         return $this->dateTimeTo;
@@ -356,8 +295,6 @@ class EditSpecificPriceCommand
 
     /**
      * @param DateTimeInterface $dateTimeTo
-     *
-     * @return EditSpecificPriceCommand
      */
     public function setDateTimeTo(DateTimeInterface $dateTimeTo): self
     {

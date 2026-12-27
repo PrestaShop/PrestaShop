@@ -55,17 +55,11 @@ class SearchCustomers
         return $this->phrases;
     }
 
-    /**
-     * @return ShopConstraint|null
-     */
     public function getShopConstraint(): ?ShopConstraint
     {
         return $this->shopConstraint;
     }
 
-    /**
-     * @return bool
-     */
     public function getExcludeGuests(): bool
     {
         return $this->excludeGuests;

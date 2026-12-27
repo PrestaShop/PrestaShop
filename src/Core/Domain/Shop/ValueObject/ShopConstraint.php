@@ -100,33 +100,21 @@ class ShopConstraint
         return new static($this->shopId?->getValue(), $this->shopGroupId?->getValue(), $strict !== null ? $strict : $this->strict);
     }
 
-    /**
-     * @return ShopId|null
-     */
     public function getShopId(): ?ShopId
     {
         return $this->shopId;
     }
 
-    /**
-     * @return ShopGroupId|null
-     */
     public function getShopGroupId(): ?ShopGroupId
     {
         return $this->shopGroupId;
     }
 
-    /**
-     * @return bool
-     */
     public function forAllShops(): bool
     {
         return null === $this->shopId && null === $this->shopGroupId;
     }
 
-    /**
-     * @return bool
-     */
     public function isStrict(): bool
     {
         return $this->strict;

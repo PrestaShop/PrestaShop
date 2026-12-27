@@ -89,8 +89,6 @@ class CLDRFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $reference
-     *
-     * @return Currency
      */
     private function getCurrency(string $reference): Currency
     {

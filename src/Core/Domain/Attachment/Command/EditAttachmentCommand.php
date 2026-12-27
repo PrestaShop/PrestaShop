@@ -56,9 +56,6 @@ class EditAttachmentCommand
         $this->attachmentId = $attachmentId;
     }
 
-    /**
-     * @return AttachmentId
-     */
     public function getAttachmentId(): AttachmentId
     {
         return $this->attachmentId;
@@ -77,8 +74,6 @@ class EditAttachmentCommand
      * @param string $mimeType
      * @param string $originalFileName
      * @param int $fileSize
-     *
-     * @return EditAttachmentCommand
      */
     public function setFileInfo(
         string $pathName,
@@ -94,17 +89,11 @@ class EditAttachmentCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getOriginalFileName(): ?string
     {
         return $this->originalFileName;
     }
 
-    /**
-     * @return string|null
-     */
     public function getMimeType(): ?string
     {
         return $this->mimeType;
@@ -120,8 +109,6 @@ class EditAttachmentCommand
 
     /**
      * @param string[] $localizedNames
-     *
-     * @return EditAttachmentCommand
      */
     public function setLocalizedNames(array $localizedNames): EditAttachmentCommand
     {
@@ -140,8 +127,6 @@ class EditAttachmentCommand
 
     /**
      * @param string[]|null $localizedDescriptions
-     *
-     * @return EditAttachmentCommand
      */
     public function setLocalizedDescriptions(?array $localizedDescriptions): EditAttachmentCommand
     {
@@ -150,9 +135,6 @@ class EditAttachmentCommand
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
     public function getFileSize(): ?int
     {
         return $this->fileSize;

@@ -64,8 +64,6 @@ final class GetSqlRequestExecutionResultHandler implements GetSqlRequestExecutio
      *
      * @param array $records
      * @param string $query
-     *
-     * @return array
      */
     private function hideSensitiveData(array $records, string $query): array
     {
@@ -87,8 +85,6 @@ final class GetSqlRequestExecutionResultHandler implements GetSqlRequestExecutio
      * then add alias in the list of sensitives attributes to hide.
      *
      * @param string $query
-     *
-     * @return array
      */
     private function getSensitiveAttributes(string $query): array
     {

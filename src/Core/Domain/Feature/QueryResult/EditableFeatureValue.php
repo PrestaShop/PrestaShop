@@ -46,17 +46,11 @@ class EditableFeatureValue
         $this->localizedValues = $localizedValues;
     }
 
-    /**
-     * @return FeatureValueId
-     */
     public function getFeatureValueId(): FeatureValueId
     {
         return $this->featureValueId;
     }
 
-    /**
-     * @return FeatureId
-     */
     public function getFeatureId(): FeatureId
     {
         return $this->featureId;

@@ -22,8 +22,6 @@ class FormFiller
     /**
      * @param Form $form
      * @param array $formModifications
-     *
-     * @return Form
      */
     public function fillForm(Form $form, array $formModifications): Form
     {

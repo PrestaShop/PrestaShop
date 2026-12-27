@@ -51,8 +51,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
      *
      * @param string $attributeReference
      * @param string $shopReferences
-     *
-     * @return void
      */
     public function associateAttributeWithShops(string $attributeReference, string $shopReferences): void
     {
@@ -76,8 +74,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
      *
      * @param string $attributeReference
      * @param string $secondAttributeReference
-     *
-     * @return void
      */
     public function switchAttributePosition(string $attributeReference, string $secondAttributeReference): void
     {
@@ -98,8 +94,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
      *
      * @param string $attributeReference
      * @param string $shopReferences
-     *
-     * @return void
      */
     public function assertAttributeIsNotAssociatedToShops(string $attributeReference, string $shopReferences): void
     {

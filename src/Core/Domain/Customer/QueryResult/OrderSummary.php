@@ -66,49 +66,31 @@ class OrderSummary
         $this->totalPaid = $totalPaid;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderId(): int
     {
         return $this->orderId;
     }
 
-    /**
-     * @return string
-     */
     public function getOrderPlacedDate(): string
     {
         return $this->orderPlacedDate;
     }
 
-    /**
-     * @return string
-     */
     public function getPaymentMethodName(): string
     {
         return $this->paymentMethodName;
     }
 
-    /**
-     * @return string
-     */
     public function getOrderStatus(): string
     {
         return $this->orderStatus;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderProductsCount(): int
     {
         return $this->orderProductsCount;
     }
 
-    /**
-     * @return string
-     */
     public function getTotalPaid(): string
     {
         return $this->totalPaid;

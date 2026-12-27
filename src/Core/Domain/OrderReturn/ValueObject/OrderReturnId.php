@@ -31,9 +31,6 @@ class OrderReturnId
         $this->id = $id;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->id;

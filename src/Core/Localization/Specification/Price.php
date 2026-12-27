@@ -146,8 +146,6 @@ class Price extends NumberSpecification
 
     /**
      * To array function
-     *
-     * @return array
      */
     public function toArray(): array
     {

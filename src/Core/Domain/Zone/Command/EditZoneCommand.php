@@ -43,17 +43,11 @@ class EditZoneCommand
         $this->zoneId = new ZoneId($zoneId);
     }
 
-    /**
-     * @return ZoneId
-     */
     public function getZoneId(): ZoneId
     {
         return $this->zoneId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
@@ -61,8 +55,6 @@ class EditZoneCommand
 
     /**
      * @param string $name
-     *
-     * @return self
      */
     public function setName(string $name): self
     {
@@ -71,9 +63,6 @@ class EditZoneCommand
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function isEnabled(): bool
     {
         return $this->enabled;
@@ -81,8 +70,6 @@ class EditZoneCommand
 
     /**
      * @param bool $enabled
-     *
-     * @return self
      */
     public function setEnabled(bool $enabled): self
     {
@@ -91,9 +78,6 @@ class EditZoneCommand
         return $this;
     }
 
-    /**
-     * @return array|null
-     */
     public function getShopAssociation(): ?array
     {
         return $this->shopAssociation;
@@ -101,8 +85,6 @@ class EditZoneCommand
 
     /**
      * @param array|null $shopAssociation
-     *
-     * @return self
      */
     public function setShopAssociation(?array $shopAssociation): self
     {

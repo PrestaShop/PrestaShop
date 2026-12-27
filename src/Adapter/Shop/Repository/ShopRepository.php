@@ -42,8 +42,6 @@ class ShopRepository extends AbstractObjectModelRepository implements ShopThemes
     /**
      * @param ShopId $shopId
      *
-     * @return Shop
-     *
      * @throws ShopNotFoundException
      */
     public function get(ShopId $shopId): Shop

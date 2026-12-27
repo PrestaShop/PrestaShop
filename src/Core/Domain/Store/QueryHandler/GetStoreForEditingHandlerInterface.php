@@ -13,8 +13,6 @@ interface GetStoreForEditingHandlerInterface
 {
     /**
      * @param GetStoreForEditing $query
-     *
-     * @return StoreForEditing
      */
     public function handle(GetStoreForEditing $query): StoreForEditing;
 }

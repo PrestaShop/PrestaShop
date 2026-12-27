@@ -52,8 +52,6 @@ final class AddVirtualProductFileHandler implements AddVirtualProductFileHandler
 
     /**
      * @param AddVirtualProductFileCommand $command
-     *
-     * @return VirtualProductFile
      */
     private function buildObjectModel(AddVirtualProductFileCommand $command): VirtualProductFile
     {

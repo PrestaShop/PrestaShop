@@ -62,8 +62,6 @@ final class CategoryFormDataHandler implements FormDataHandlerInterface
      *
      * @param array $data
      *
-     * @return AddCategoryCommand
-     *
      * @throws CategoryConstraintException
      */
     private function createAddCategoryCommand(array $data): AddCategoryCommand
@@ -101,8 +99,6 @@ final class CategoryFormDataHandler implements FormDataHandlerInterface
      *
      * @param int $categoryId
      * @param array $data
-     *
-     * @return EditCategoryCommand
      *
      * @throws CategoryConstraintException
      */

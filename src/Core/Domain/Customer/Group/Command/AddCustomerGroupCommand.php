@@ -71,25 +71,16 @@ class AddCustomerGroupCommand
         return $this->localizedNames;
     }
 
-    /**
-     * @return bool
-     */
     public function displayPriceTaxExcluded(): bool
     {
         return $this->displayPriceTaxExcluded;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getReductionPercent(): DecimalNumber
     {
         return $this->reductionPercent;
     }
 
-    /**
-     * @return bool
-     */
     public function showPrices(): bool
     {
         return $this->showPrices;

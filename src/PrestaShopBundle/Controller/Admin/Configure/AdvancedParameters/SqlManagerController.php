@@ -50,8 +50,6 @@ class SqlManagerController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param RequestSqlFilters $filters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -90,8 +88,6 @@ class SqlManagerController extends PrestaShopAdminController
      * Process Request SQL settings save.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_sql_requests_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_sql_requests_index')]
@@ -118,8 +114,6 @@ class SqlManagerController extends PrestaShopAdminController
      * Show Request SQL create page.
      *
      * @param Request $request
-     *
-     * @return Response|RedirectResponse
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", message: 'You do not have permission to create this.', redirectRoute: 'admin_sql_requests_index')]
     public function createAction(
@@ -166,8 +160,6 @@ class SqlManagerController extends PrestaShopAdminController
      *
      * @param int $sqlRequestId
      * @param Request $request
-     *
-     * @return Response|RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_sql_requests_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_sql_requests_index')]
@@ -214,8 +206,6 @@ class SqlManagerController extends PrestaShopAdminController
      * Delete selected Request SQL.
      *
      * @param int $sqlRequestId ID of selected Request SQL
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_sql_requests_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to delete this.', redirectRoute: 'admin_sql_requests_index')]
@@ -238,8 +228,6 @@ class SqlManagerController extends PrestaShopAdminController
      * Process bulk action delete of RequestSql's.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_sql_requests_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to delete this.', redirectRoute: 'admin_sql_requests_index')]
@@ -267,8 +255,6 @@ class SqlManagerController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param int $sqlRequestId
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to view this.', redirectRoute: 'admin_sql_requests_index')]
     public function viewAction(Request $request, int $sqlRequestId): Response
@@ -296,8 +282,6 @@ class SqlManagerController extends PrestaShopAdminController
      * Export Request SQL data.
      *
      * @param int $sqlRequestId Request SQL id
-     *
-     * @return RedirectResponse|BinaryFileResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_sql_requests_index')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_sql_requests_index')]
@@ -335,8 +319,6 @@ class SqlManagerController extends PrestaShopAdminController
      * Get MySQL table columns data.
      *
      * @param string $mySqlTableName Database table name
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_sql_requests_index')]
     public function ajaxTableColumnsAction(string $mySqlTableName): JsonResponse
@@ -355,8 +337,6 @@ class SqlManagerController extends PrestaShopAdminController
      * when creating SqlRequest.
      *
      * @param Request $request
-     *
-     * @return array
      */
     protected function getSqlRequestDataFromRequest(Request $request): array
     {
@@ -410,8 +390,6 @@ class SqlManagerController extends PrestaShopAdminController
      * Get error message when exception occurs on View action.
      *
      * @param SqlRequestException $e
-     *
-     * @return string
      */
     protected function handleViewException(SqlRequestException $e): string
     {
@@ -470,8 +448,6 @@ class SqlManagerController extends PrestaShopAdminController
 
     /**
      * @param SqlRequestException $e
-     *
-     * @return string
      */
     protected function handleDomainExportException(SqlRequestException $e): string
     {

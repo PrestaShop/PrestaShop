@@ -317,8 +317,6 @@ class CurrencyFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $reference
-     *
-     * @return Currency
      */
     private function getCurrency(string $reference): Currency
     {

@@ -194,8 +194,6 @@ class ModuleRepository implements ModuleRepositoryInterface
     /**
      * @param string|null $moduleName The module to clear the cache for. If the name is null, the cache will be cleared for all modules.
      * @param bool $allShops Default to false. If the value is true, the cache will be cleared for all the active shops. If not it will be cleared only for the shop in the context.
-     *
-     * @return bool
      */
     public function clearCache(?string $moduleName = null, bool $allShops = false): bool
     {
@@ -221,8 +219,6 @@ class ModuleRepository implements ModuleRepositoryInterface
     /**
      * @param string $moduleName
      * @param int|null $shopId If this parameter is given, the key returned will be the one for the shop. Otherwise, it will be the cache key for the shop in the context.
-     *
-     * @return string
      */
     protected function getCacheKey(string $moduleName, ?int $shopId = null): string
     {
@@ -301,8 +297,6 @@ class ModuleRepository implements ModuleRepositoryInterface
 
     /**
      * @param ModuleCollection $modules
-     *
-     * @return ModuleCollection
      */
     protected function addModulesFromHook(ModuleCollection $modules): ModuleCollection
     {

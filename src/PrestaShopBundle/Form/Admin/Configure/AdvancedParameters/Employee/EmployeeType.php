@@ -265,8 +265,6 @@ final class EmployeeType extends AbstractType
     /**
      * @param int $maxLength
      * @param int|null $minLength
-     *
-     * @return Length
      */
     private function getLengthConstraint(int $maxLength, ?int $minLength = null): Length
     {
@@ -293,8 +291,6 @@ final class EmployeeType extends AbstractType
 
     /**
      * @param int $minLength
-     *
-     * @return string
      */
     private function getMinLengthValidationMessage(int $minLength): string
     {
@@ -307,8 +303,6 @@ final class EmployeeType extends AbstractType
 
     /**
      * @param int $maxLength
-     *
-     * @return string
      */
     private function getMaxLengthValidationMessage(int $maxLength): string
     {
@@ -319,9 +313,6 @@ final class EmployeeType extends AbstractType
         );
     }
 
-    /**
-     * @return NotBlank
-     */
     private function getNotBlankConstraint(): NotBlank
     {
         return new NotBlank([

@@ -61,8 +61,6 @@ abstract class AbstractOrderStateHandler
     /**
      * @param OrderStateId $orderStateId
      *
-     * @return OrderState
-     *
      * @throws OrderStateException
      * @throws OrderStateNotFoundException
      */
@@ -85,8 +83,6 @@ abstract class AbstractOrderStateHandler
      * Deletes legacy Address
      *
      * @param OrderState $orderState
-     *
-     * @return bool
      *
      * @throws OrderStateException
      */

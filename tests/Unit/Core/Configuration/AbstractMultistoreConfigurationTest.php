@@ -93,8 +93,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
      * @param bool $isMultistoreUsed
      * @param int $shopGroupId
      * @param int $shopId
-     *
-     * @return DummyMultistoreConfiguration
      */
     private function getTestableClass(
         bool $isAllShopContext,
@@ -114,8 +112,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
      * @param bool $isAllShopContext
      * @param int $shopGroupId
      * @param int $shopId
-     *
-     * @return ShopContext
      */
     private function createMultistoreContextMock(bool $isAllShopContext, int $shopGroupId, int $shopId): ShopContext
     {
@@ -129,8 +125,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
 
     /**
      * @param string|null $expectedMethodCalled
-     *
-     * @return ShopConfiguration
      */
     private function createShopConfigurationMock(?string $expectedMethodCalled): ShopConfiguration
     {
@@ -149,8 +143,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
 
     /**
      * @param int $shopGroupId
-     *
-     * @return MockObject
      */
     private function getShopGroupMock(int $shopGroupId): MockObject
     {
@@ -160,9 +152,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         return $stub;
     }
 
-    /**
-     * @return MockObject
-     */
     private function getShopConstraintMock(): MockObject
     {
         return $this->createMock(ShopConstraint::class);
@@ -170,8 +159,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
 
     /**
      * @param bool $isUsed
-     *
-     * @return FeatureInterface
      */
     private function getMultistoreFeatureMock(bool $isUsed = true): FeatureInterface
     {

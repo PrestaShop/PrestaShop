@@ -32,9 +32,6 @@ class StockId
         $this->stockId = $stockId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->stockId;

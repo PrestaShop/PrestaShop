@@ -31,9 +31,6 @@ class OrderDetailId
         $this->orderDetailId = $orderDetailId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->orderDetailId;

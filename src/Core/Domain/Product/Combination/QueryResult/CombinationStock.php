@@ -80,49 +80,31 @@ class CombinationStock
         $this->localizedAvailableLaterLabels = $localizedAvailableLaterLabels;
     }
 
-    /**
-     * @return int
-     */
     public function getQuantity(): int
     {
         return $this->quantity;
     }
 
-    /**
-     * @return int
-     */
     public function getMinimalQuantity(): int
     {
         return $this->minimalQuantity;
     }
 
-    /**
-     * @return string
-     */
     public function getLocation(): string
     {
         return $this->location;
     }
 
-    /**
-     * @return int
-     */
     public function getLowStockThreshold(): int
     {
         return $this->lowStockThreshold;
     }
 
-    /**
-     * @return bool
-     */
     public function isLowStockAlertEnabled(): bool
     {
         return $this->lowStockAlertEnabled;
     }
 
-    /**
-     * @return DateTimeInterface|null
-     */
     public function getAvailableDate(): ?DateTimeInterface
     {
         return $this->availableDate;

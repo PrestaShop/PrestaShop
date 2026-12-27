@@ -25,9 +25,6 @@ class RemoveSpecificPricePriorityForProductCommand
         $this->productId = new ProductId($productId);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;

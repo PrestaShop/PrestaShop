@@ -16,8 +16,6 @@ interface AddZoneHandlerInterface
 {
     /**
      * @param AddZoneCommand $command
-     *
-     * @return ZoneId
      */
     public function handle(AddZoneCommand $command): ZoneId;
 }

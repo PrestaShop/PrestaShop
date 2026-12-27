@@ -178,8 +178,6 @@ class UpdateSchemaCommand extends Command
      *
      * @param array $queries List of SQL queries to parse
      * @param array $removedTables Tables removed by previous methods
-     *
-     * @return void
      */
     public function removeAlterTables(array &$queries, array $removedTables): void
     {
@@ -198,8 +196,6 @@ class UpdateSchemaCommand extends Command
      * Remove duplicated DROP FOREIGN KEY queries
      *
      * @param array $queries List of SQL queries to parse
-     *
-     * @return void
      */
     public function removeDuplicateDropForeignKeys(array &$queries): void
     {
@@ -219,8 +215,6 @@ class UpdateSchemaCommand extends Command
      * Remove ADD CONSTRAINT queries
      *
      * @param array $queries List of SQL queries to parse
-     *
-     * @return void
      */
     public function removeAddConstraints(array &$queries): void
     {

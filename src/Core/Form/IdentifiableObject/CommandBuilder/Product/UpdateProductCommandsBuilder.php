@@ -63,8 +63,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
 
     /**
      * @param CommandBuilderConfig $config
-     *
-     * @return self
      */
     private function configureBasicInformation(CommandBuilderConfig $config): self
     {
@@ -79,8 +77,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
 
     /**
      * @param CommandBuilderConfig $config
-     *
-     * @return self
      */
     private function configureOptions(CommandBuilderConfig $config, array $formData): self
     {
@@ -104,8 +100,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
 
     /**
      * @param CommandBuilderConfig $config
-     *
-     * @return self
      */
     private function configurePrices(CommandBuilderConfig $config): self
     {
@@ -124,8 +118,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
 
     /**
      * @param CommandBuilderConfig $config
-     *
-     * @return self
      */
     private function configureSeo(CommandBuilderConfig $config): self
     {
@@ -147,8 +139,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
 
     /**
      * @param CommandBuilderConfig $config
-     *
-     * @return self
      */
     private function configureDetails(CommandBuilderConfig $config): self
     {
@@ -165,8 +155,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
 
     /**
      * @param CommandBuilderConfig $config
-     *
-     * @return self
      */
     private function configureShipping(CommandBuilderConfig $config): self
     {
@@ -236,8 +224,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
      *
      * @param array<string, mixed> $formData
      * @param UpdateProductCommand $singleShopCommand
-     *
-     * @return void
      */
     private function setNameDependingOnStatus(array $formData, UpdateProductCommand $singleShopCommand): void
     {

@@ -37,9 +37,6 @@ class ModulePermission implements PermissionInterface
         $this->permission = $permission;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->permission;

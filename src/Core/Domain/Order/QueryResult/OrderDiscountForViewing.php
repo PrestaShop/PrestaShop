@@ -42,33 +42,21 @@ class OrderDiscountForViewing
         $this->amountRaw = $amountRaw;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderCartRuleId(): int
     {
         return $this->orderCartRuleId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
     public function getAmountFormatted(): string
     {
         return $this->amountFormatted;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getAmountRaw(): DecimalNumber
     {
         return $this->amountRaw;

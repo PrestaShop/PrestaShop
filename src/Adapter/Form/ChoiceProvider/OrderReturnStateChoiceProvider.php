@@ -30,8 +30,6 @@ class OrderReturnStateChoiceProvider implements FormChoiceProviderInterface
     /**
      * Get available order return states.
      *
-     * @return array
-     *
      * @throws OrderReturnStateException
      */
     public function getChoices(): array

@@ -29,8 +29,6 @@ class ImageTypeRepository extends EntityRepository
      * Save an image type into database.
      *
      * @param ImageType $imageType
-     *
-     * @return ImageType
      */
     public function save(ImageType $imageType): ImageType
     {
@@ -44,8 +42,6 @@ class ImageTypeRepository extends EntityRepository
      * Delete an image type into database.
      *
      * @param ImageType $imageType
-     *
-     * @return void
      */
     public function delete(ImageType $imageType): void
     {

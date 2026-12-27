@@ -118,8 +118,6 @@ class PreferencesConfiguration implements DataConfigurationInterface
      * is not settled to None
      *
      * @param array $configuration
-     *
-     * @return bool
      */
     protected function validateSameSiteConfiguration(array $configuration): bool
     {

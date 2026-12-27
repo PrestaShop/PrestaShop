@@ -130,8 +130,6 @@ class UpdateOrderReturnStateHandler implements UpdateOrderReturnStateHandlerInte
      * @param OrderReturn $orderReturn
      * @param UpdateOrderReturnStateCommand $command
      *
-     * @return OrderReturn
-     *
      * @throws OrderReturnException
      */
     private function updateOrderReturnWithCommandData(OrderReturn $orderReturn, UpdateOrderReturnStateCommand $command): OrderReturn

@@ -37,17 +37,11 @@ final class GetCategoriesTree
         $this->shopId = new ShopId($shopId);
     }
 
-    /**
-     * @return LanguageId
-     */
     public function getLanguageId(): LanguageId
     {
         return $this->languageId;
     }
 
-    /**
-     * @return ShopId
-     */
     public function getShopId(): ShopId
     {
         return $this->shopId;

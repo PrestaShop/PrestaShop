@@ -35,17 +35,11 @@ class DeleteExtraPropertyDefinitionCommand
         $this->id = new ExtraPropertyDefinitionId($id);
     }
 
-    /**
-     * @return ExtraPropertyDefinitionId
-     */
     public function getId(): ExtraPropertyDefinitionId
     {
         return $this->id;
     }
 
-    /**
-     * @return bool
-     */
     public function shouldDropColumn(): bool
     {
         return $this->dropColumn;

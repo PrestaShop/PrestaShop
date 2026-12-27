@@ -89,8 +89,6 @@ class ProductTagUpdater
     /**
      * @param ProductId $productId
      * @param LocalizedTags[] $localizedTagsList
-     *
-     * @return bool
      */
     private function hasModification(ProductId $productId, array $localizedTagsList): bool
     {
@@ -121,8 +119,6 @@ class ProductTagUpdater
 
     /**
      * @param string[] $tags
-     *
-     * @return string
      */
     private function stringifyTags(array $tags): string
     {

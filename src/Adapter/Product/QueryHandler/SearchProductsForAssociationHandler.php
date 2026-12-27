@@ -63,8 +63,6 @@ class SearchProductsForAssociationHandler implements SearchProductsForAssociatio
 
     /**
      * @param array $foundProduct
-     *
-     * @return ProductForAssociation
      */
     private function createResult(array $foundProduct): ProductForAssociation
     {

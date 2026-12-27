@@ -91,8 +91,6 @@ final class ProductCombinationQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * @param ProductCombinationFilters $productCombinationFilters
-     *
-     * @return QueryBuilder
      */
     private function getCombinationsQueryBuilder(ProductCombinationFilters $productCombinationFilters): QueryBuilder
     {
@@ -154,8 +152,6 @@ final class ProductCombinationQueryBuilder extends AbstractDoctrineQueryBuilder
      * @param QueryBuilder $qb
      * @param string $stockAlias
      * @param int $shopId
-     *
-     * @return QueryBuilder
      */
     private function addShopCondition(QueryBuilder $qb, string $stockAlias, int $shopId): QueryBuilder
     {

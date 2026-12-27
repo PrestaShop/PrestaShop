@@ -28,9 +28,6 @@ class DeleteTaxRuleCommand
         $this->taxRuleId = new TaxRuleId($taxRuleId);
     }
 
-    /**
-     * @return TaxRuleId
-     */
     public function getTaxRuleId(): TaxRuleId
     {
         return $this->taxRuleId;

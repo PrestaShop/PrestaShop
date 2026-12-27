@@ -39,25 +39,16 @@ class InvalidConfigurationDataError
         $this->languageId = $languageId;
     }
 
-    /**
-     * @return int
-     */
     public function getErrorCode(): int
     {
         return $this->errorCode;
     }
 
-    /**
-     * @return string
-     */
     public function getFieldName(): string
     {
         return $this->fieldName;
     }
 
-    /**
-     * @return int|null
-     */
     public function getLanguageId(): ?int
     {
         return $this->languageId;

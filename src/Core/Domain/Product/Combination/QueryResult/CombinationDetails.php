@@ -69,9 +69,6 @@ class CombinationDetails
         $this->impactOnWeight = $impactOnWeight;
     }
 
-    /**
-     * @return string
-     */
     public function getGtin(): string
     {
         return $this->gtin;
@@ -82,41 +79,26 @@ class CombinationDetails
         return $this->getGtin();
     }
 
-    /**
-     * @return string
-     */
     public function getIsbn(): string
     {
         return $this->isbn;
     }
 
-    /**
-     * @return string
-     */
     public function getMpn(): string
     {
         return $this->mpn;
     }
 
-    /**
-     * @return string
-     */
     public function getReference(): string
     {
         return $this->reference;
     }
 
-    /**
-     * @return string
-     */
     public function getUpc(): string
     {
         return $this->upc;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getImpactOnWeight(): DecimalNumber
     {
         return $this->impactOnWeight;

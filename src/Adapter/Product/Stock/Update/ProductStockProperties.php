@@ -42,25 +42,16 @@ class ProductStockProperties
         $this->location = $location;
     }
 
-    /**
-     * @return StockModification|null
-     */
     public function getStockModification(): ?StockModification
     {
         return $this->stockModification;
     }
 
-    /**
-     * @return OutOfStockType|null
-     */
     public function getOutOfStockType(): ?OutOfStockType
     {
         return $this->outOfStockType;
     }
 
-    /**
-     * @return string|null
-     */
     public function getLocation(): ?string
     {
         return $this->location;

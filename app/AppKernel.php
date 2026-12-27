@@ -248,8 +248,6 @@ abstract class AppKernel extends Kernel
 
     /**
      * If the app has a dedicated config file load it, else load the common one.
-     *
-     * @return string
      */
     protected function getKernelConfigPath(): string
     {
@@ -263,8 +261,6 @@ abstract class AppKernel extends Kernel
 
     /**
      * Add default kernel parameters like kernel.app_id
-     *
-     * @return array
      */
     protected function getKernelParameters(): array
     {
@@ -330,8 +326,6 @@ abstract class AppKernel extends Kernel
 
     /**
      * Get App type of current Kernel based on kernel class name. (admin or front)
-     *
-     * @return string
      */
     public function getAppType(): string
     {

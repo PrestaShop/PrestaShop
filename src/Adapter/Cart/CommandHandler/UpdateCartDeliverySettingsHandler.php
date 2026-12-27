@@ -85,8 +85,6 @@ final class UpdateCartDeliverySettingsHandler extends AbstractCartHandler implem
      *
      * @param string $code
      *
-     * @return CartRule|null
-     *
      * @throws PrestaShopException
      */
     private function getCartRuleForBackOfficeFreeShipping($code): ?CartRule
@@ -103,8 +101,6 @@ final class UpdateCartDeliverySettingsHandler extends AbstractCartHandler implem
     /**
      * @param Cart $cart
      * @param string $backOfficeOrderCode
-     *
-     * @return CartRule
      */
     private function createCartRule(Cart $cart, string $backOfficeOrderCode): CartRule
     {

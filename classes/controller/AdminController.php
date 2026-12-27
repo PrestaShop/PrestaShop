@@ -4248,9 +4248,6 @@ class AdminControllerCore extends Controller
         return $this->tabSlug;
     }
 
-    /**
-     * @return ContainerInterface
-     */
     protected function buildContainer(): ContainerInterface
     {
         return SymfonyContainer::getInstance();
@@ -4428,8 +4425,6 @@ class AdminControllerCore extends Controller
 
     /**
      * @param ActionsBarButtonInterface $actionBarButton
-     *
-     * @return array
      */
     private function transformActionBarButtonToToolbarButton(ActionsBarButtonInterface $actionBarButton): array
     {

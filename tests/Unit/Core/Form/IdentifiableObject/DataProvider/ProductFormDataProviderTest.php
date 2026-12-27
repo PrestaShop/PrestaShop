@@ -180,9 +180,6 @@ class ProductFormDataProviderTest extends TestCase
         yield 'multiple shops' => [[1, 2], true];
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForVirtualProductFile(): array
     {
         $datasets = [];
@@ -245,9 +242,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForSeo(): array
     {
         $datasets = [];
@@ -274,9 +268,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForDescription(): array
     {
         $datasets = [];
@@ -319,9 +310,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForPrices(): array
     {
         $datasets = [];
@@ -386,9 +374,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForStock(): array
     {
         $datasets = [];
@@ -526,9 +511,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForCategories(): array
     {
         $datasets = [];
@@ -567,9 +549,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForPackedProducts(): array
     {
         $datasets = [];
@@ -625,9 +604,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForRelatedProducts(): array
     {
         $datasets = [];
@@ -671,9 +647,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForShipping(): array
     {
         $datasets = [];
@@ -720,9 +693,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForOptions(): array
     {
         $datasets = [];
@@ -800,9 +770,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForRedirectOption(): array
     {
         $datasets = [];
@@ -835,9 +802,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForProductSuppliers(): array
     {
         $datasets = [];
@@ -920,9 +884,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDataSetsForManufacturer(): array
     {
         $datasets = [];
@@ -942,9 +903,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDataSetsForFeatures(): array
     {
         $datasets = [];
@@ -1025,9 +983,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForCustomizations(): array
     {
         $datasets = [];
@@ -1082,9 +1037,6 @@ class ProductFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForCombinations(): array
     {
         $datasets = [];
@@ -1128,8 +1080,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $product
-     *
-     * @return ProductForEditing
      */
     private function createProductForEditing(array $product): ProductForEditing
     {
@@ -1155,8 +1105,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $productData
-     *
-     * @return ProductSupplierOptions
      */
     private function createProductSupplierOptions(array $productData): ProductSupplierOptions
     {
@@ -1327,8 +1275,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $product
-     *
-     * @return VirtualProductFileForEditing|null
      */
     private function createVirtualProductFile(array $product): ?VirtualProductFileForEditing
     {
@@ -1348,8 +1294,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $product
-     *
-     * @return ProductStockInformation
      */
     private function createProductStockInformation(array $product): ProductStockInformation
     {
@@ -1369,8 +1313,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $product
-     *
-     * @return ProductSeoOptions
      */
     private function createSeoOptions(array $product): ProductSeoOptions
     {
@@ -1385,8 +1327,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $product
-     *
-     * @return ProductShippingInformation
      */
     private function createShippingInformation(array $product): ProductShippingInformation
     {
@@ -1405,8 +1345,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $product
-     *
-     * @return ProductDetails
      */
     private function createDetails(array $product): ProductDetails
     {
@@ -1421,8 +1359,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $product
-     *
-     * @return ProductOptions
      */
     private function createOptions(array $product): ProductOptions
     {
@@ -1439,8 +1375,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $product
-     *
-     * @return ProductPricesInformation
      */
     private function createPricesInformation(array $product): ProductPricesInformation
     {
@@ -1462,8 +1396,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $product
-     *
-     * @return CategoriesInformation
      */
     private function createCategories(array $product): CategoriesInformation
     {
@@ -1482,8 +1414,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $product
-     *
-     * @return ProductBasicInformation
      */
     private function createBasic(array $product): ProductBasicInformation
     {
@@ -1497,8 +1427,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param int $expectedShopId
-     *
-     * @return CommandBusInterface
      */
     private function createQueryBusCheckingShopMock(int $expectedShopId): CommandBusInterface
     {
@@ -1521,8 +1449,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param array $productData
-     *
-     * @return CommandBusInterface
      */
     private function createQueryBusMock(array $productData): CommandBusInterface
     {
@@ -1539,9 +1465,6 @@ class ProductFormDataProviderTest extends TestCase
         return $queryBusMock;
     }
 
-    /**
-     * @return LogicalOr
-     */
     private function getHandledQueries(): LogicalOr
     {
         return $this->logicalOr(
@@ -1583,9 +1506,6 @@ class ProductFormDataProviderTest extends TestCase
         throw new RuntimeException(sprintf('Query "%s" was not expected in query bus mock', $queryClass));
     }
 
-    /**
-     * @return array
-     */
     private function getDefaultOutputData(): array
     {
         return [
@@ -1712,8 +1632,6 @@ class ProductFormDataProviderTest extends TestCase
 
     /**
      * @param CommandBusInterface $queryBusMock
-     *
-     * @return ProductFormDataProvider
      */
     private function buildProvider(CommandBusInterface $queryBusMock): ProductFormDataProvider
     {
@@ -1727,9 +1645,6 @@ class ProductFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @return ConfigurationInterface
-     */
     private function getDefaultConfigurationMock(): ConfigurationInterface
     {
         $configurationMock = $this->getMockBuilder(ConfigurationInterface::class)->getMock();

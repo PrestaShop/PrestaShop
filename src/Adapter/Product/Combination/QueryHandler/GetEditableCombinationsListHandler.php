@@ -135,8 +135,6 @@ final class GetEditableCombinationsListHandler implements GetEditableCombination
      * @param int $totalCombinationsCount
      * @param array $imageIdsByCombinationIds
      * @param array $defaultImageIds
-     *
-     * @return CombinationListForEditing
      */
     private function formatEditableCombinationsForListing(
         array $combinations,

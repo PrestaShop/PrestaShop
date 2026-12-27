@@ -200,8 +200,6 @@ final class CatalogPriceRuleQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * @param string $value
-     *
-     * @return int
      */
     private function findNumberOfDecimals($value): int
     {

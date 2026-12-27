@@ -146,8 +146,6 @@ class EntityTranslator implements EntityTranslatorInterface
      *
      * @param string $tableNameSql
      *
-     * @return bool
-     *
      * @throws PrestaShopDatabaseException
      */
     protected function shopFieldExists(string $tableNameSql): bool

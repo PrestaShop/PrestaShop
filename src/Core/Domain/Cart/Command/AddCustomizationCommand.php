@@ -44,25 +44,16 @@ class AddCustomizationCommand
         $this->customizationValuesByFieldIds = $customizationValuesByFieldIds;
     }
 
-    /**
-     * @return CartId
-     */
     public function getCartId(): CartId
     {
         return $this->cartId;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return array
-     */
     public function getCustomizationValuesByFieldIds(): array
     {
         return $this->customizationValuesByFieldIds;

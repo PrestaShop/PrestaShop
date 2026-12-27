@@ -16,8 +16,6 @@ interface GetProductImageHandlerInterface
 {
     /**
      * @param GetProductImage $query
-     *
-     * @return ProductImage
      */
     public function handle(GetProductImage $query): ProductImage;
 }

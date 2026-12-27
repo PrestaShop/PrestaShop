@@ -49,33 +49,21 @@ class CartRule
         $this->value = $value;
     }
 
-    /**
-     * @return int
-     */
     public function getCartRuleId(): int
     {
         return $this->cartRuleId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
     public function getDescription(): string
     {
         return $this->description;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->value;

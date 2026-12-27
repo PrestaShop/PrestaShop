@@ -48,9 +48,6 @@ class SetProductFeatureValuesCommand
         $this->setProductFeatures($featureValues);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;

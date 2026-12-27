@@ -38,8 +38,6 @@ class OrderReturnFormDataProviderTest extends TestCase
 
     /**
      * @param OrderReturnForEditing $orderReturnForEditing
-     *
-     * @return CommandBusInterface
      */
     private function createQueryBusMock(OrderReturnForEditing $orderReturnForEditing): CommandBusInterface
     {
@@ -52,9 +50,6 @@ class OrderReturnFormDataProviderTest extends TestCase
         return $queryBusMock;
     }
 
-    /**
-     * @return Router
-     */
     private function createRouterMock(): Router
     {
         $routerMock = $this->createMock(Router::class);
@@ -68,9 +63,6 @@ class OrderReturnFormDataProviderTest extends TestCase
         return $routerMock;
     }
 
-    /**
-     * @return TranslatorInterface
-     */
     private function createTranslatorMock(): TranslatorInterface
     {
         $translatorMock = $this->createMock(TranslatorInterface::class);
@@ -95,9 +87,6 @@ class OrderReturnFormDataProviderTest extends TestCase
         return $translatorMock;
     }
 
-    /**
-     * @return Generator
-     */
     public static function getExpectedChoices(): Generator
     {
         yield [
@@ -125,8 +114,6 @@ class OrderReturnFormDataProviderTest extends TestCase
     /**
      * @param string $route
      * @param array $arguments
-     *
-     * @return string
      */
     private function createResultBasedOnQuery(string $route, array $arguments): string
     {

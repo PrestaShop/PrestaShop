@@ -44,8 +44,6 @@ interface PositionDefinitionInterface
 
     /**
      * Which value should be used for the first position (can be 0, 1 or anything else)
-     *
-     * @return int
      */
     public function getFirstPosition(): int;
 }

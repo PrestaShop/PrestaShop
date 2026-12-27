@@ -205,8 +205,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then I should get error that alias cannot be empty
-     *
-     * @return void
      */
     public function assertLastErrorIsInvalidAliasConstraint(): void
     {
@@ -215,8 +213,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then I should get error that search term cannot be empty
-     *
-     * @return void
      */
     public function assertLastErrorIsInvalidSearchTermConstraint(): void
     {
@@ -225,8 +221,6 @@ class AliasFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then I should get error that alias is already used by another search term
-     *
-     * @return void
      */
     public function assertLastErrorIsAliasAlreadyInUse(): void
     {

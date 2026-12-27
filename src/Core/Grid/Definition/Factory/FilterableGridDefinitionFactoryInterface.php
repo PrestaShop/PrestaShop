@@ -17,8 +17,6 @@ interface FilterableGridDefinitionFactoryInterface extends GridDefinitionFactory
     /**
      * Returns a (unique) id to identify the grid filters, this is used as a key to persist
      * (and clear) the Filters associated to the grid.
-     *
-     * @return string
      */
     public function getFilterId(): string;
 }

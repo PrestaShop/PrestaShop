@@ -91,49 +91,31 @@ class CombinationForEditing
         $this->isDefault = $isDefault;
     }
 
-    /**
-     * @return int
-     */
     public function getCombinationId(): int
     {
         return $this->combinationId;
     }
 
-    /**
-     * @return int
-     */
     public function getProductId(): int
     {
         return $this->productId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return CombinationDetails
-     */
     public function getDetails(): CombinationDetails
     {
         return $this->details;
     }
 
-    /**
-     * @return CombinationPrices
-     */
     public function getPrices(): CombinationPrices
     {
         return $this->prices;
     }
 
-    /**
-     * @return CombinationStock
-     */
     public function getStock(): CombinationStock
     {
         return $this->stock;
@@ -147,17 +129,11 @@ class CombinationForEditing
         return $this->imageIds;
     }
 
-    /**
-     * @return string
-     */
     public function getCoverThumbnailUrl(): string
     {
         return $this->coverThumbnailUrl;
     }
 
-    /**
-     * @return bool
-     */
     public function isDefault(): bool
     {
         return $this->isDefault;

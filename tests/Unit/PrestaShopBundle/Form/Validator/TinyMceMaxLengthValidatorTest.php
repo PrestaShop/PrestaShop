@@ -34,8 +34,6 @@ class TinyMceMaxLengthValidatorTest extends ConstraintValidatorTestCase
     /**
      * @param mixed $max
      * @param string|null $message
-     *
-     * @return TinyMceMaxLength
      */
     private function getConstraintInstance($max, ?string $message = null): TinyMceMaxLength
     {
@@ -208,8 +206,6 @@ White Hot Ceramic Mug',
 
     /**
      * @param int|null $length
-     *
-     * @return string
      */
     protected function generateRandomTinyMceText(?int $length = null): string
     {

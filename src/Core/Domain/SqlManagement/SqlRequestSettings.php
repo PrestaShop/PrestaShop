@@ -41,9 +41,6 @@ class SqlRequestSettings
         $this->fileSeparator = $fileSeparator;
     }
 
-    /**
-     * @return string
-     */
     public function getFileEncoding(): string
     {
         return $this->fileEncoding;

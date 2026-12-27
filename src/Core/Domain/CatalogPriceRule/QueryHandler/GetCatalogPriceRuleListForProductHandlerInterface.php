@@ -16,8 +16,6 @@ interface GetCatalogPriceRuleListForProductHandlerInterface
 {
     /**
      * @param GetCatalogPriceRuleListForProduct $query
-     *
-     * @return CatalogPriceRuleList
      */
     public function handle(GetCatalogPriceRuleListForProduct $query): CatalogPriceRuleList;
 }

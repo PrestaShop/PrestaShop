@@ -30,9 +30,6 @@ class CarrierReferenceId
         $this->carrierReferenceId = $carrierReferenceId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->carrierReferenceId;

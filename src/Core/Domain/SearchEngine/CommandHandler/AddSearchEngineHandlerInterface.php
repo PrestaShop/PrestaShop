@@ -16,8 +16,6 @@ interface AddSearchEngineHandlerInterface
 {
     /**
      * @param AddSearchEngineCommand $command
-     *
-     * @return SearchEngineId
      */
     public function handle(AddSearchEngineCommand $command): SearchEngineId;
 }

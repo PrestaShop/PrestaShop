@@ -129,9 +129,6 @@ class ToolsTest extends TestCase
         $this->assertEquals($cleanedString, Tools::getValue('NON EXISTING KEY', $rawString));
     }
 
-    /**
-     * @return iterable
-     */
     public static function providerDirectories(): iterable
     {
         yield [__DIR__, true];

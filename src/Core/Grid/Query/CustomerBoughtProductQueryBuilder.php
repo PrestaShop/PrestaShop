@@ -64,8 +64,6 @@ final class CustomerBoughtProductQueryBuilder extends AbstractDoctrineQueryBuild
      * Gets query builder with the common sql used for displaying bought products list and applying filter actions.
      *
      * @param array $filters
-     *
-     * @return QueryBuilder
      */
     private function getQueryBuilder(array $filters): QueryBuilder
     {

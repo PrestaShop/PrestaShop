@@ -34,8 +34,6 @@ class OrderRefundCalculator
      * @param int $voucherRefundType
      * @param DecimalNumber|null $chosenVoucherAmount
      *
-     * @return OrderRefundSummary
-     *
      * @throws InvalidCancelProductException
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -210,8 +208,6 @@ class OrderRefundCalculator
 
     /**
      * @param Order $order
-     *
-     * @return bool
      */
     private function isTaxIncludedInOrder(Order $order): bool
     {
@@ -224,8 +220,6 @@ class OrderRefundCalculator
 
     /**
      * @param Order $order
-     *
-     * @return int
      */
     private function getPrecision(Order $order): int
     {

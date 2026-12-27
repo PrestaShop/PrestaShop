@@ -45,9 +45,6 @@ class BulkUpdateStateZoneCommand
         return $this->stateIds;
     }
 
-    /**
-     * @return int
-     */
     public function getNewZoneId(): int
     {
         return $this->newZoneId;

@@ -148,8 +148,6 @@ class AddOrderCustomerMessageHandler implements AddOrderCustomerMessageHandlerIn
      *
      * @param Order $order
      *
-     * @return int
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -196,8 +194,6 @@ class AddOrderCustomerMessageHandler implements AddOrderCustomerMessageHandlerIn
      * @param Customer $customer
      * @param Order $order
      * @param AddOrderCustomerMessageCommand $command
-     *
-     * @return bool
      *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException

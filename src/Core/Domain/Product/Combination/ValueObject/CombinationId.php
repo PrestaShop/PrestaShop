@@ -29,9 +29,6 @@ class CombinationId implements CombinationIdInterface
         $this->combinationId = $combinationId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->combinationId;

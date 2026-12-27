@@ -94,8 +94,6 @@ class DiscountQueryBuilder extends AbstractDoctrineQueryBuilder
      * Gets query builder with the common sql for discounts listing.
      *
      * @param array $filters
-     *
-     * @return QueryBuilder
      */
     private function getQueryBuilder(array $filters): QueryBuilder
     {

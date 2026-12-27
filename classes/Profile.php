@@ -42,9 +42,6 @@ class ProfileCore extends ObjectModel
         $this->image_dir = _PS_PROFILE_IMG_DIR_;
     }
 
-    /**
-     * @return string|null
-     */
     public function getProfileImage(): ?string
     {
         $path = $this->image_dir . $this->id . '.jpg';

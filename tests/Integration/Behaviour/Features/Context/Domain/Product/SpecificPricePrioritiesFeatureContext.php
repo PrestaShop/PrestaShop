@@ -171,8 +171,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
      * @Transform table:priorities
      *
      * @param TableNode $tableNode
-     *
-     * @return PriorityList
      */
     public function transformPriorityList(TableNode $tableNode): PriorityList
     {
@@ -202,8 +200,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
      * Retrieves priority list using object model method which is actually used when prioritizing in FO.
      *
      * @param string|null $productReference gets default priority list if $productReference is null
-     *
-     * @return PriorityList
      */
     private function getUsablePriorities(?string $productReference): PriorityList
     {
@@ -219,8 +215,6 @@ class SpecificPricePrioritiesFeatureContext extends AbstractProductFeatureContex
     }
 
     /**
-     * @return PriorityList
-     *
      * @throws CoreException
      */
     private function getDefaultPriorities(): PriorityList

@@ -39,8 +39,6 @@ final class FeatureValuesCommandsBuilder implements ProductCommandsBuilderInterf
 
     /**
      * @param array $featuresCollection
-     *
-     * @return array
      */
     private function formatFeatureValues(array $featuresCollection): array
     {
@@ -72,8 +70,6 @@ final class FeatureValuesCommandsBuilder implements ProductCommandsBuilderInterf
 
     /**
      * @param array $featureValueData
-     *
-     * @return bool
      */
     private function hasCustomValues(array $featureValueData): bool
     {

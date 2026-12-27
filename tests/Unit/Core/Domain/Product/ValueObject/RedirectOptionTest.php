@@ -39,9 +39,6 @@ class RedirectOptionTest extends TestCase
         Assert::assertTrue($redirectOption->getRedirectTarget()->isNoTarget());
     }
 
-    /**
-     * @return Generator
-     */
     public static function getValidDataForCreation(): Generator
     {
         yield ['404', 0];
@@ -64,9 +61,6 @@ class RedirectOptionTest extends TestCase
         new RedirectOption($redirectType, $redirectTarget);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidDataForCreation(): Generator
     {
         yield ['301-product', 0];

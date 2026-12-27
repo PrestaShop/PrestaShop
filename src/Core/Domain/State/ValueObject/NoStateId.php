@@ -17,9 +17,6 @@ class NoStateId implements StateIdInterface
      */
     public const NO_STATE_ID_VALUE = 0;
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return self::NO_STATE_ID_VALUE;

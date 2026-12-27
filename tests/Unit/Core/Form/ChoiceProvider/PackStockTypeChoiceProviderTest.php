@@ -34,9 +34,6 @@ class PackStockTypeChoiceProviderTest extends ChoiceProviderTestCase
         $this->assertEquals($expectedChoices, $choiceProvider->getChoices());
     }
 
-    /**
-     * @return Generator
-     */
     public function getExpectedChoices(): Generator
     {
         yield [

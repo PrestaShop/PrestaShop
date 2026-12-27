@@ -64,8 +64,6 @@ abstract class AbstractDeleteCategoryHandler
     /**
      * @param int $categoryId
      * @param array<int, int[]> $deletedCategoryIdsByParent
-     *
-     * @return int|null
      */
     private function findCategoryParentId(int $categoryId, array $deletedCategoryIdsByParent): ?int
     {

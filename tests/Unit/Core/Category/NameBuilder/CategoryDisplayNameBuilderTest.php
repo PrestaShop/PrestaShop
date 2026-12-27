@@ -42,9 +42,6 @@ class CategoryDisplayNameBuilderTest extends TestCase
         $this->assertSame($expectedResult, $actualResult);
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataForTestBuildsDisplayNames(): iterable
     {
         $categoryRepositoryMock = $this->mockRepository([]);
@@ -146,8 +143,6 @@ class CategoryDisplayNameBuilderTest extends TestCase
 
     /**
      * @param array<int, string[]> $breadcrumbPartsByDuplicatedIds
-     *
-     * @return CategoryRepository
      */
     private function mockRepository(array $breadcrumbPartsByDuplicatedIds): CategoryRepository
     {

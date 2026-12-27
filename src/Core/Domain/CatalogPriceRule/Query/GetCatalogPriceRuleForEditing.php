@@ -29,9 +29,6 @@ class GetCatalogPriceRuleForEditing
         $this->catalogPriceRuleId = new CatalogPriceRuleId($catalogPriceRuleId);
     }
 
-    /**
-     * @return CatalogPriceRuleId
-     */
     public function getCatalogPriceRuleId(): CatalogPriceRuleId
     {
         return $this->catalogPriceRuleId;

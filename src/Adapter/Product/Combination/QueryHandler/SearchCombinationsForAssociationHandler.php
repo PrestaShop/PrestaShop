@@ -85,8 +85,6 @@ class SearchCombinationsForAssociationHandler implements SearchCombinationsForAs
 
     /**
      * @param array $foundCombination
-     *
-     * @return CombinationForAssociation
      */
     protected function createResult(array $foundCombination, LanguageId $languageId): CombinationForAssociation
     {

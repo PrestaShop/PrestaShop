@@ -46,8 +46,6 @@ class AttachmentRepository extends AbstractObjectModelRepository
     /**
      * @param AttachmentId $attachmentId
      *
-     * @return Attachment
-     *
      * @throws CoreException
      * @throws AttachmentNotFoundException
      */
@@ -144,8 +142,6 @@ class AttachmentRepository extends AbstractObjectModelRepository
 
     /**
      * @param array $results
-     *
-     * @return array
      */
     private function addLocalizedValues(array $results): array
     {

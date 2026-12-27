@@ -87,8 +87,6 @@ final class UpdateCartCarrierHandler extends AbstractCartHandler implements Upda
      * this method provides assurance for deliveryOption structure until major refactoring
      *
      * @param int $carrierId
-     *
-     * @return string
      */
     private function formatLegacyDeliveryOptionFromCarrierId(int $carrierId): string
     {

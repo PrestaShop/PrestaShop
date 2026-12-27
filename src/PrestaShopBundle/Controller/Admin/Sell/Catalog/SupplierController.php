@@ -51,8 +51,6 @@ class SupplierController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param SupplierFilters $filters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -79,8 +77,6 @@ class SupplierController extends PrestaShopAdminController
      * Displays supplier creation form and handles form submit which creates new supplier.
      *
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to add this.')]
     public function createAction(
@@ -122,8 +118,6 @@ class SupplierController extends PrestaShopAdminController
      * Deletes supplier.
      *
      * @param int $supplierId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_suppliers_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to delete this.')]
@@ -147,8 +141,6 @@ class SupplierController extends PrestaShopAdminController
      * Bulk deletion of suppliers.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_suppliers_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to delete this.')]
@@ -180,8 +172,6 @@ class SupplierController extends PrestaShopAdminController
      * Bulk disables supplier statuses.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_suppliers_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to edit this.')]
@@ -212,8 +202,6 @@ class SupplierController extends PrestaShopAdminController
      * Bulk enables supplier statuses.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_suppliers_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to edit this.')]
@@ -245,8 +233,6 @@ class SupplierController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param int $supplierId
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to edit this.')]
     public function editAction(
@@ -305,8 +291,6 @@ class SupplierController extends PrestaShopAdminController
      * Toggles supplier active status.
      *
      * @param int $supplierId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_suppliers_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_suppliers_index', message: 'You do not have permission to edit this.')]
@@ -331,8 +315,6 @@ class SupplierController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param int $supplierId
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function viewAction(
@@ -372,8 +354,6 @@ class SupplierController extends PrestaShopAdminController
      * Exports to csv visible suppliers list data.
      *
      * @param SupplierFilters $filters
-     *
-     * @return CsvResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function exportAction(
@@ -414,8 +394,6 @@ class SupplierController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param int $supplierId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_suppliers_edit', redirectQueryParamsToKeep: ['supplierId'])]
     public function deleteLogoImageAction(Request $request, int $supplierId): RedirectResponse
@@ -437,8 +415,6 @@ class SupplierController extends PrestaShopAdminController
 
     /**
      * Provides error messages for exceptions
-     *
-     * @return array
      */
     private function getErrorMessages(): array
     {
@@ -536,9 +512,6 @@ class SupplierController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @return array
-     */
     private function getSupplierIndexToolbarButtons(): array
     {
         $toolbarButtons = [];
@@ -554,8 +527,6 @@ class SupplierController extends PrestaShopAdminController
 
     /**
      * @param int $supplierId
-     *
-     * @return array
      */
     private function getSupplierViewToolbarButtons(int $supplierId): array
     {

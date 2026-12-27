@@ -33,17 +33,11 @@ class UpdateInvoiceNoteCommand
         $this->note = $note;
     }
 
-    /**
-     * @return OrderInvoiceId
-     */
     public function getOrderInvoiceId(): OrderInvoiceId
     {
         return $this->orderInvoiceId;
     }
 
-    /**
-     * @return string|null
-     */
     public function getNote(): ?string
     {
         return $this->note;

@@ -221,8 +221,6 @@ class PrimitiveUtils
     /**
      * @param int $length
      *
-     * @return string
-     *
      * @throws Exception
      */
     public static function generateRandomString(int $length): string

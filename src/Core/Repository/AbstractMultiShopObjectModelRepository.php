@@ -38,8 +38,6 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
      * @param ShopId $shopId
      * @param string $shopAssociationClass
      *
-     * @return ObjectModel
-     *
      * @throws CoreException
      * @throws ShopAssociationNotFound
      */
@@ -61,8 +59,6 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
      * @param ShopId[] $shopIds
      * @param string $exceptionClass
      * @param int $errorCode
-     *
-     * @return int
      */
     protected function addObjectModelToShops(ObjectModel $objectModel, array $shopIds, string $exceptionClass, int $errorCode = 0): int
     {
@@ -120,8 +116,6 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
      * @param int $id
      * @param string $objectModelClassName
      * @param ShopId $shopId
-     *
-     * @return bool
      */
     protected function hasShopAssociation(int $id, string $objectModelClassName, ShopId $shopId): bool
     {

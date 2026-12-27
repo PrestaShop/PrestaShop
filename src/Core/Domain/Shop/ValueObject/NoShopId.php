@@ -17,9 +17,6 @@ class NoShopId implements ShopIdInterface
      */
     public const NO_SHOP_ID = 0;
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return self::NO_SHOP_ID;

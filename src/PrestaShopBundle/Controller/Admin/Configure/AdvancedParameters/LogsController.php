@@ -27,8 +27,6 @@ class LogsController extends PrestaShopAdminController
 {
     /**
      * @param LogsFilters $filters the list of filters from the request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'Access denied.')]
     public function indexAction(
@@ -59,8 +57,6 @@ class LogsController extends PrestaShopAdminController
 
     /**
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_logs_index')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_logs_index')]
@@ -146,8 +142,6 @@ class LogsController extends PrestaShopAdminController
     }
 
     /**
-     * @return RedirectResponse
-     *
      * @throws \Doctrine\DBAL\Exception\InvalidArgumentException
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_logs_index')]

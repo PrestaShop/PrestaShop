@@ -46,25 +46,16 @@ class GetProductForEditing
         $this->displayLanguageId = new LanguageId($displayLanguageId);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;
     }
 
-    /**
-     * @return LanguageId
-     */
     public function getDisplayLanguageId(): LanguageId
     {
         return $this->displayLanguageId;

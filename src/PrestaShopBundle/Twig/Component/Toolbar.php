@@ -125,8 +125,6 @@ class Toolbar
     /**
      * @param MenuLink[] $breadcrumbs
      * @param list<Tab|Tab[]> $tabs
-     *
-     * @return void
      */
     protected function setBreadcrumbs(array $breadcrumbs, array $tabs): void
     {

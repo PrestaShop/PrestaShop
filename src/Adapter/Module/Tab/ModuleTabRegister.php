@@ -167,8 +167,6 @@ class ModuleTabRegister
      *
      * @param string $moduleName
      *
-     * @return array
-     *
      * @throws Exception
      */
     protected function getDetectedModuleControllers(string $moduleName): array

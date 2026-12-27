@@ -76,8 +76,6 @@ trait QueryResultSerializerTrait
      * Return the mapping used for normalizing AND denormalizing the ApiResource DTO, if specified.
      *
      * @param Operation $operation
-     *
-     * @return array|null
      */
     protected function getApiResourceMapping(Operation $operation): ?array
     {
@@ -88,8 +86,6 @@ trait QueryResultSerializerTrait
      * Return the mapping used for normalizing AND denormalizing the CQRS query, if specified.
      *
      * @param Operation $operation
-     *
-     * @return array|null
      */
     protected function getCQRSQueryMapping(Operation $operation): ?array
     {

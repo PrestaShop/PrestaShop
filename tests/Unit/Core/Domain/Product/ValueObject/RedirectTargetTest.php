@@ -32,9 +32,6 @@ class RedirectTargetTest extends TestCase
         Assert::assertSame($isNoTarget, $redirectTarget->isNoTarget());
     }
 
-    /**
-     * @return Generator
-     */
     public static function getValidDataForCreation(): Generator
     {
         yield [1, false];
@@ -55,9 +52,6 @@ class RedirectTargetTest extends TestCase
         new RedirectTarget($targetValue);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidDataForCreation(): Generator
     {
         yield [-1];

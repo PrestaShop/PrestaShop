@@ -59,25 +59,16 @@ class OrderPaymentsForViewing
         return $this->payments;
     }
 
-    /**
-     * @return string|null
-     */
     public function getAmountToPay(): ?string
     {
         return $this->amountToPay;
     }
 
-    /**
-     * @return string|null
-     */
     public function getPaidAmount(): ?string
     {
         return $this->paidAmount;
     }
 
-    /**
-     * @return array
-     */
     public function getPaymentMismatchOrderIds(): array
     {
         return $this->paymentMismatchOrderIds;

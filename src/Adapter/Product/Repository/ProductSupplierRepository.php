@@ -64,8 +64,6 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
     /**
      * @param ProductSupplierId $productSupplierId
      *
-     * @return ProductSupplier
-     *
      * @throws ProductSupplierNotFoundException
      */
     public function get(ProductSupplierId $productSupplierId): ProductSupplier
@@ -86,8 +84,6 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
      * data is not consistent so an exception is raised.
      *
      * @param SupplierAssociationInterface $association
-     *
-     * @return ProductSupplierId|null
      *
      * @throws InvalidProductSupplierAssociationException
      */
@@ -136,8 +132,6 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
      *
      * @param SupplierAssociationInterface $association
      *
-     * @return ProductSupplier
-     *
      * @throws InvalidProductSupplierAssociationException
      * @throws ProductSupplierNotAssociatedException
      * @throws ProductSupplierNotFoundException
@@ -160,8 +154,6 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
      * but is only returned if the association is present in product_supplier relation table.
      *
      * @param ProductId $productId
-     *
-     * @return SupplierId|null
      */
     public function getDefaultSupplierId(ProductId $productId): ?SupplierId
     {
@@ -192,8 +184,6 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
      * Returns the ProductSupplier associated to a product as its default one.
      *
      * @param ProductId $productId
-     *
-     * @return ProductSupplierId|null
      */
     public function getDefaultProductSupplierId(ProductId $productId): ?ProductSupplierId
     {
@@ -284,8 +274,6 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
      * @param ProductSupplier $productSupplier
      * @param int $errorCode
      *
-     * @return ProductSupplierId
-     *
      * @throws CannotAddProductSupplierException
      */
     public function add(ProductSupplier $productSupplier, int $errorCode = 0): ProductSupplierId
@@ -346,8 +334,6 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
     /**
      * @param ProductId $productId
      * @param CombinationIdInterface|null $combinationId
-     *
-     * @return array
      */
     public function getProductSuppliersInfo(ProductId $productId, ?CombinationIdInterface $combinationId = null): array
     {
@@ -377,8 +363,6 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
 
     /**
      * Returns true if some suppliers have identical names, in which case we integrate the ID into the name to avoid confusion.
-     *
-     * @return bool
      */
     public function hasDuplicateSuppliersName(): bool
     {

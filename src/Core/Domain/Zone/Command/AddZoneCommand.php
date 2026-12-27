@@ -40,25 +40,16 @@ class AddZoneCommand
         $this->shopAssociation = $shopAssociation;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return bool
-     */
     public function isEnabled(): bool
     {
         return $this->enabled;
     }
 
-    /**
-     * @return array
-     */
     public function getShopAssociation(): array
     {
         return $this->shopAssociation;

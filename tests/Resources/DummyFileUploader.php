@@ -41,9 +41,6 @@ class DummyFileUploader
         return $destination;
     }
 
-    /**
-     * @return string
-     */
     public static function getDummyFilesPath(): string
     {
         return __DIR__ . '/dummyFile/';
@@ -54,9 +51,6 @@ class DummyFileUploader
         return static::getDummyFilesPath() . $dummyFilename;
     }
 
-    /**
-     * @return string
-     */
     private static function createTempFilename(): string
     {
         return tempnam(sys_get_temp_dir(), static::UPLOADED_TMP_FILE_PREFIX);

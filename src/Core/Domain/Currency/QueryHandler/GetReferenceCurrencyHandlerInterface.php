@@ -16,8 +16,6 @@ interface GetReferenceCurrencyHandlerInterface
 {
     /**
      * @param GetReferenceCurrency $query
-     *
-     * @return ReferenceCurrency
      */
     public function handle(GetReferenceCurrency $query): ReferenceCurrency;
 }

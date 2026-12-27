@@ -56,9 +56,6 @@ class QueryParamsCollectionTest extends TestCase
         }
     }
 
-    /**
-     * @return array
-     */
     public static function getInvalidPaginationParams(): array
     {
         return [
@@ -445,8 +442,6 @@ AND EXISTS(SELECT 1
 
     /**
      * @param array $testedParams
-     *
-     * @return InputBag
      */
     private function mockQuery(array $testedParams): InputBag
     {

@@ -46,8 +46,6 @@ final class GetSqlRequestSettingsHandler implements GetSqlRequestSettingsHandler
      * File encodings are saved as integer values in databases.
      *
      * @param int|null $rawValue
-     *
-     * @return string
      */
     private function getFileEncoding(?int $rawValue): string
     {

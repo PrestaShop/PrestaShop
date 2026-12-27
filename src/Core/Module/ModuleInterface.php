@@ -44,9 +44,6 @@ interface ModuleInterface
      */
     public function onDisable(): bool;
 
-    /**
-     * @return bool
-     */
     public function onReset(): bool;
 
     /**

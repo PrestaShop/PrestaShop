@@ -15,8 +15,6 @@ interface EmailLogEraserInterface
      * Erase given email logs.
      *
      * @param int[] $mailLogIds
-     *
-     * @return array
      */
     public function erase(array $mailLogIds): array;
 

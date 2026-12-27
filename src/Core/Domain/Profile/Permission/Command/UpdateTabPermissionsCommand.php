@@ -55,9 +55,6 @@ class UpdateTabPermissionsCommand
         $this->isActive = $isActive;
     }
 
-    /**
-     * @return ProfileId
-     */
     public function getProfileId(): ProfileId
     {
         return $this->profileId;
@@ -71,17 +68,11 @@ class UpdateTabPermissionsCommand
         return $this->tabId;
     }
 
-    /**
-     * @return PermissionInterface
-     */
     public function getPermission(): PermissionInterface
     {
         return $this->permission;
     }
 
-    /**
-     * @return bool
-     */
     public function isActive(): bool
     {
         return $this->isActive;

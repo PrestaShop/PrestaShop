@@ -28,9 +28,6 @@ class GetAttributeGroupList
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

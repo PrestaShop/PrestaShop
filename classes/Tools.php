@@ -248,8 +248,6 @@ class ToolsCore
      * folder is absent it is also prepended. Absolute urls are left untouched.
      *
      * @param string $url
-     *
-     * @return string
      */
     public static function sanitizeAdminUrl(string $url): string
     {
@@ -2498,9 +2496,6 @@ class ToolsCore
 
     protected static $_cache_nb_media_servers = null;
 
-    /**
-     * @return bool
-     */
     public static function hasMediaServer(): bool
     {
         if (self::$_cache_nb_media_servers === null && defined('_MEDIA_SERVER_1_') && defined('_MEDIA_SERVER_2_') && defined('_MEDIA_SERVER_3_')) {
@@ -2520,8 +2515,6 @@ class ToolsCore
 
     /**
      * @param string $filename
-     *
-     * @return string
      */
     public static function getMediaServer(string $filename): string
     {
@@ -4387,8 +4380,6 @@ exit;
     /**
      * @param string $file_to_refresh
      * @param string $external_file
-     *
-     * @return bool
      */
     public static function refreshFile(string $file_to_refresh, string $external_file): bool
     {
@@ -4398,8 +4389,6 @@ exit;
     /**
      * @param string $file
      * @param int $timeout
-     *
-     * @return bool
      */
     public static function isFileFresh(string $file, int $timeout = self::CACHE_LIFETIME_SECONDS): bool
     {
@@ -4410,9 +4399,6 @@ exit;
         return false;
     }
 
-    /**
-     * @return bool
-     */
     public static function isCountryFromBrowserAvailable(): bool
     {
         $languageAvailable = static::getCountryIsoCodeFromHeader();
@@ -4424,9 +4410,6 @@ exit;
             && Validate::isLanguageIsoCode($languageAvailable);
     }
 
-    /**
-     * @return string|null
-     */
     public static function getCountryIsoCodeFromHeader(): ?string
     {
         if (!isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
@@ -4445,8 +4428,6 @@ exit;
      * @param string $targetKey Key to search for
      * @param string $newDataKey Key for an added data
      * @param array $newDataArray New data to insert
-     *
-     * @return array
      */
     public static function arrayInsertElementAfterKey(array $array, string $targetKey, string $newDataKey, array $newDataArray): array
     {

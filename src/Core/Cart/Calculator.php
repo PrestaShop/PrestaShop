@@ -400,8 +400,6 @@ class Calculator
      *
      * @param AmountImmutable $amount
      * @param int $computePrecision
-     *
-     * @return AmountImmutable
      */
     private function roundedTaxIncluded(AmountImmutable $amount, int $computePrecision): AmountImmutable
     {

@@ -40,8 +40,6 @@ class InitialPrice implements FixedPriceInterface
 
     /**
      * @param string $value
-     *
-     * @return bool
      */
     public static function isInitialPriceValue(string $value): bool
     {

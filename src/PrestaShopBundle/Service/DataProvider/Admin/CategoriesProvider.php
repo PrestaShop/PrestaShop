@@ -133,8 +133,6 @@ class CategoriesProvider
      * Considering a category name, return his category parent name.
      *
      * @param string $categoryName
-     *
-     * @return string
      */
     public function getParentCategory(string $categoryName): string
     {
@@ -156,8 +154,6 @@ class CategoriesProvider
      * @param string $name
      * @param array $moduleIds
      * @param string $tab
-     *
-     * @return stdClass
      */
     private function createMenuObject(string $menu, string $name, array $moduleIds = [], ?string $tab = null): stdClass
     {
@@ -197,8 +193,6 @@ class CategoriesProvider
      * Sort addons categories by order field.
      *
      * @param array $categories
-     *
-     * @return stdClass
      */
     private function sortCategories(array $categories): stdClass
     {
@@ -219,8 +213,6 @@ class CategoriesProvider
      * For example, a module with analytics_stats will end up in administration category.
      *
      * @param ModuleInterface $module
-     *
-     * @return ?string
      */
     private function getParentCategoryFromTabAttribute(ModuleInterface $module): ?string
     {

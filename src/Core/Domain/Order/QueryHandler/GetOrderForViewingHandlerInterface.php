@@ -13,8 +13,6 @@ interface GetOrderForViewingHandlerInterface
 {
     /**
      * @param GetOrderForViewing $query
-     *
-     * @return OrderForViewing
      */
     public function handle(GetOrderForViewing $query): OrderForViewing;
 }

@@ -1689,8 +1689,6 @@ class FrontControllerCore extends Controller
      * Provides customer URLs with a validated back parameter so templates do not inject it themselves.
      *
      * @param string $pageName
-     *
-     * @return string
      */
     protected function getPageLinkForTemplate(string $pageName): string
     {
@@ -2463,8 +2461,6 @@ class FrontControllerCore extends Controller
      * Recursively sanitize output query
      *
      * @param array $query URL query
-     *
-     * @return array
      */
     protected function sanitizeQueryOutput(array $query): array
     {
@@ -2482,8 +2478,6 @@ class FrontControllerCore extends Controller
 
     /**
      * Validate data recursively to be sure it's URL compliant
-     *
-     * @return bool
      */
     protected function validateInputAsUrl($data): bool
     {

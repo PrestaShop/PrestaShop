@@ -89,8 +89,6 @@ class OrderShipmentCreator
      *     product_attribute_id: int,
      *     product_quantity: int
      * } $orderDetailProduct
-     *
-     * @return bool
      */
     private function needShipmentProductCreation(array $product, array $orderDetailProduct): bool
     {

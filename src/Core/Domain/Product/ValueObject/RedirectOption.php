@@ -36,17 +36,11 @@ class RedirectOption
         $this->assertTypeAndTargetIntegrity();
     }
 
-    /**
-     * @return RedirectType
-     */
     public function getRedirectType(): RedirectType
     {
         return $this->redirectType;
     }
 
-    /**
-     * @return RedirectTarget
-     */
     public function getRedirectTarget(): RedirectTarget
     {
         return $this->redirectTarget;

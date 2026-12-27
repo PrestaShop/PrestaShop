@@ -265,8 +265,6 @@ abstract class AbstractFormCore implements FormInterface
      * Validate field length
      *
      * @param FormField $field the field to check
-     *
-     * @return bool
      */
     protected function checkFieldMaxLength(FormField $field): bool
     {
@@ -279,8 +277,6 @@ abstract class AbstractFormCore implements FormInterface
      * Validate field length
      *
      * @param FormField $field the field to check
-     *
-     * @return bool
      */
     protected function checkFieldMinLength(FormField $field): bool
     {

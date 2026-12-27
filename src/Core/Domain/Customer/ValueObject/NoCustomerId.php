@@ -17,9 +17,6 @@ class NoCustomerId implements CustomerIdInterface
      */
     public const NO_CUSTOMER_ID_VALUE = 0;
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return self::NO_CUSTOMER_ID_VALUE;

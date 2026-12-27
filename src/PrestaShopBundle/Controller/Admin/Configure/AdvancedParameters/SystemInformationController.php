@@ -22,8 +22,6 @@ class SystemInformationController extends PrestaShopAdminController
 {
     /**
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'Access denied.')]
     public function indexAction(
@@ -50,9 +48,6 @@ class SystemInformationController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @return JsonResponse
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'Access denied.')]
     public function displayCheckFilesAction(
         CheckMissingOrUpdatedFiles $requiredFilesChecker,

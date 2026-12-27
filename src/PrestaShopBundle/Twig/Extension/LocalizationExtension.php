@@ -49,8 +49,6 @@ class LocalizationExtension extends AbstractExtension
      * @param float $price
      * @param string|null $currencyCode
      * @param string|null $locale
-     *
-     * @return string
      */
     public function priceFormat(float $price, ?string $currencyCode = null, ?string $locale = null): string
     {
@@ -65,8 +63,6 @@ class LocalizationExtension extends AbstractExtension
 
     /**
      * @param DateTimeInterface|string $date
-     *
-     * @return string
      */
     public function dateFormatFull($date): string
     {
@@ -79,8 +75,6 @@ class LocalizationExtension extends AbstractExtension
 
     /**
      * @param DateTimeInterface|string $date
-     *
-     * @return string
      */
     public function dateFormatLite($date): string
     {

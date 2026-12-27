@@ -280,8 +280,6 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
     /**
      * @param string $domain
      * @param array $databaseContent
-     *
-     * @return CoreCatalogueLayersProvider
      */
     private function getProvider(string $domain, array $databaseContent = [], ?ExtraPropertyTranslationExtractor $extraPropertyTranslationExtractor = null): CoreCatalogueLayersProvider
     {

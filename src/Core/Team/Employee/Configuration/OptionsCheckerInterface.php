@@ -13,8 +13,6 @@ interface OptionsCheckerInterface
 {
     /**
      * Check if employee options can be changed.
-     *
-     * @return bool
      */
     public function canBeChanged(): bool;
 }

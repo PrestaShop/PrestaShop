@@ -207,8 +207,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param ProductId $productId
-     *
-     * @return ImageId|null
      */
     public function getDefaultImageId(ProductId $productId, ShopId $shopId): ?ImageId
     {
@@ -225,8 +223,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param ProductId $productId
      * @param ShopId $shopId
-     *
-     * @return ImageId|null
      */
     public function findCoverId(ProductId $productId, ShopId $shopId): ?ImageId
     {
@@ -301,8 +297,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param ImageId $imageId
-     *
-     * @return Image
      *
      * @throws CoreException
      */
@@ -427,8 +421,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
      * @param ProductId $newProductId
      * @param ShopConstraint $shopConstraint
      *
-     * @return Image|null
-     *
      * @throws CoreException
      */
     public function duplicate(ImageId $sourceImageId, ProductId $newProductId, ShopConstraint $shopConstraint): ?Image
@@ -452,8 +444,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param ImageId $imageId
      * @param ShopId[] $shopIds
-     *
-     * @return void
      */
     public function deleteFromShops(ImageId $imageId, array $shopIds): void
     {
@@ -472,8 +462,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param ImageId $imageId
      * @param ShopConstraint $shopConstraint
-     *
-     * @return void
      */
     public function deleteByShopConstraint(ImageId $imageId, ShopConstraint $shopConstraint): void
     {
@@ -517,8 +505,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param ProductId $productId
-     *
-     * @return ShopProductImagesCollection
      */
     public function getImagesFromAllShop(ProductId $productId): ShopProductImagesCollection
     {
@@ -694,8 +680,6 @@ class ProductImageRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param ImageId $imageId
-     *
-     * @return Image
      *
      * @throws CoreException
      */

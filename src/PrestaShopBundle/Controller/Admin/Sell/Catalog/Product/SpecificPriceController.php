@@ -52,9 +52,6 @@ class SpecificPriceController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @return Response
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function createAction(
         Request $request,
@@ -89,9 +86,6 @@ class SpecificPriceController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @return Response
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function editAction(
         Request $request,
@@ -127,8 +121,6 @@ class SpecificPriceController extends PrestaShopAdminController
 
     /**
      * @param int $specificPriceId
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function deleteAction(int $specificPriceId): JsonResponse
@@ -210,8 +202,6 @@ class SpecificPriceController extends PrestaShopAdminController
     /**
      * @param FixedPriceInterface $fixedPrice
      * @param string $currencyIsoCode
-     *
-     * @return string
      */
     private function formatPrice(FixedPriceInterface $fixedPrice, string $currencyIsoCode): string
     {
@@ -226,8 +216,6 @@ class SpecificPriceController extends PrestaShopAdminController
      * @param string $reductionType
      * @param DecimalNumber $reductionValue
      * @param string $currencyIsoCode
-     *
-     * @return string
      */
     private function formatImpact(string $reductionType, DecimalNumber $reductionValue, string $currencyIsoCode): string
     {

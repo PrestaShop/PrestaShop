@@ -40,8 +40,6 @@ class AssignProductToCategoryCommand
 
     /**
      * @param int $categoryId
-     *
-     * @return self
      */
     public function setCategoryId(int $categoryId): AssignProductToCategoryCommand
     {
@@ -50,9 +48,6 @@ class AssignProductToCategoryCommand
         return $this;
     }
 
-    /**
-     * @return CategoryId
-     */
     public function getCategoryId(): CategoryId
     {
         return $this->categoryId;
@@ -60,8 +55,6 @@ class AssignProductToCategoryCommand
 
     /**
      * @param int $productId
-     *
-     * @return self
      */
     public function setProductId(int $productId): AssignProductToCategoryCommand
     {
@@ -70,9 +63,6 @@ class AssignProductToCategoryCommand
         return $this;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;

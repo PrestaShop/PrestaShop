@@ -138,8 +138,6 @@ class TabDataProvider
 
     /**
      * Reset static tab cache
-     *
-     * @return void
      */
     public function resetTabCache(): void
     {

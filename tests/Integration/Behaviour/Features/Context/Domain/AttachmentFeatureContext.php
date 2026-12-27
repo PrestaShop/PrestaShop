@@ -140,8 +140,6 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $reference
-     *
-     * @return AttachmentInformation
      */
     private function getAttachment(string $reference): AttachmentInformation
     {

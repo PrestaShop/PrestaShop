@@ -76,8 +76,6 @@ class RedirectOptionListener implements EventSubscriberInterface
      * @param array $targetOptions
      * @param string $entityType
      * @param string $attributeName
-     *
-     * @return string
      */
     private function getEntityAttribute(array $targetOptions, string $entityType, string $attributeName): string
     {

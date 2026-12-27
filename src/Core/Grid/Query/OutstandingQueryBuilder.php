@@ -89,8 +89,6 @@ final class OutstandingQueryBuilder implements DoctrineQueryBuilderInterface
 
     /**
      * @param SearchCriteriaInterface $criteria
-     *
-     * @return QueryBuilder
      */
     private function getBaseQueryBuilder(SearchCriteriaInterface $criteria): QueryBuilder
     {
@@ -207,8 +205,6 @@ final class OutstandingQueryBuilder implements DoctrineQueryBuilderInterface
     /**
      * The customer column is displayed abbreviated to keep it narrow, but a merchant searching it
      * types the real first name, so the filter has to match the full name.
-     *
-     * @return string
      */
     private function getCustomerField(bool $includeFullFirstname = true): string
     {

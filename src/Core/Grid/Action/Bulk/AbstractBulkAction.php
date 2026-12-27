@@ -86,9 +86,6 @@ abstract class AbstractBulkAction implements BulkActionInterface
         return $this->options;
     }
 
-    /**
-     * @return string
-     */
     public function getIcon(): string
     {
         return $this->icon;

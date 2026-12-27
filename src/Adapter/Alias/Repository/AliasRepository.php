@@ -94,8 +94,6 @@ class AliasRepository extends AbstractObjectModelRepository
 
     /**
      * @param AliasId $aliasId
-     *
-     * @return Alias
      */
     public function get(AliasId $aliasId): Alias
     {
@@ -112,8 +110,6 @@ class AliasRepository extends AbstractObjectModelRepository
     /**
      * @param string $alias
      * @param string $searchTerm
-     *
-     * @return Alias|null
      */
     public function getAliasIfExists(string $alias, string $searchTerm): ?Alias
     {
@@ -166,8 +162,6 @@ class AliasRepository extends AbstractObjectModelRepository
      * @param Alias $alias
      * @param string[] $propertiesToUpdate
      * @param string $exceptionClass
-     *
-     * @return void
      */
     public function partialUpdate(Alias $alias, array $propertiesToUpdate, string $exceptionClass): void
     {

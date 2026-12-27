@@ -65,8 +65,6 @@ class AdministrationController extends PrestaShopAdminController
      * Process the Administration general configuration form.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_administration')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_administration')]
@@ -116,8 +114,6 @@ class AdministrationController extends PrestaShopAdminController
      * @param Request $request
      * @param FormHandlerInterface $formHandler
      * @param string $hookName
-     *
-     * @return RedirectResponse
      */
     protected function processForm(Request $request, FormHandlerInterface $formHandler, string $hookName): RedirectResponse
     {
@@ -165,8 +161,6 @@ class AdministrationController extends PrestaShopAdminController
 
     /**
      * @param InvalidConfigurationDataError $error
-     *
-     * @return string
      *
      * @throws FieldNotFoundException
      */
@@ -218,8 +212,6 @@ class AdministrationController extends PrestaShopAdminController
 
     /**
      * @param string $fieldName
-     *
-     * @return string
      */
     private function getFieldLabel(string $fieldName): string
     {

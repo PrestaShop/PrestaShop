@@ -47,8 +47,6 @@ class AttributeRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param AttributeId $attributeId
      *
-     * @return ProductAttribute
-     *
      * @throws AttributeNotFoundException
      * @throws CoreException
      */
@@ -71,8 +69,6 @@ class AttributeRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param ProductAttribute $attribute
-     *
-     * @return AttributeId
      *
      * @throws CoreException
      */

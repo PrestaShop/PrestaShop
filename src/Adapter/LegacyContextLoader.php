@@ -40,8 +40,6 @@ class LegacyContextLoader
      * @param int|null $employeeId
      * @param int|null $shopId
      * @param int|null $shopGroupId
-     *
-     * @return self
      */
     public function loadGenericContext(
         ?string $controllerClassName = null,
@@ -66,8 +64,6 @@ class LegacyContextLoader
 
     /**
      * @param string|null $controllerClassName
-     *
-     * @return self
      */
     public function loadControllerContext(?string $controllerClassName = null): self
     {
@@ -93,8 +89,6 @@ class LegacyContextLoader
 
     /**
      * @param int|null $currencyId
-     *
-     * @return self
      */
     public function loadCurrencyContext(?int $currencyId = null): self
     {
@@ -112,8 +106,6 @@ class LegacyContextLoader
 
     /**
      * @param int|null $employeeId
-     *
-     * @return self
      */
     public function loadEmployeeContext(?int $employeeId = null): self
     {
@@ -124,8 +116,6 @@ class LegacyContextLoader
 
     /**
      * @param int $shopId
-     *
-     * @return self
      */
     public function loadShopContext(int $shopId = 1): self
     {
@@ -137,8 +127,6 @@ class LegacyContextLoader
 
     /**
      * @param int $shopGroupId
-     *
-     * @return self
      */
     public function loadShopGroupId(int $shopGroupId): self
     {

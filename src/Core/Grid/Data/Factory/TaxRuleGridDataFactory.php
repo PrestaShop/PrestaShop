@@ -61,8 +61,6 @@ class TaxRuleGridDataFactory implements GridDataFactoryInterface
 
     /**
      * @param array $records
-     *
-     * @return array
      */
     private function applyModification(array $records): array
     {

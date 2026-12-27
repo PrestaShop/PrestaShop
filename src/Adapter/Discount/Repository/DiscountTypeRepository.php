@@ -68,8 +68,6 @@ class DiscountTypeRepository
 
     /**
      * Get all active discount types
-     *
-     * @return array
      */
     public function getAllActiveTypes(int $languageId): array
     {
@@ -91,8 +89,6 @@ class DiscountTypeRepository
      * Get compatible types for a discount
      *
      * @param int $discountId
-     *
-     * @return array
      */
     public function getCompatibleTypesIdsForDiscount(int $discountId): array
     {
@@ -120,8 +116,6 @@ class DiscountTypeRepository
      *
      * @param int $discountId
      * @param array $compatibleTypeIds
-     *
-     * @return bool
      */
     public function setCompatibleTypesForDiscount(int $discountId, array $compatibleTypeIds): bool
     {
@@ -167,8 +161,6 @@ class DiscountTypeRepository
      *
      * @param int $firstDiscount
      * @param int $secondDiscount
-     *
-     * @return bool
      */
     public function areDiscountsCompatible(int $firstDiscount, int $secondDiscount): bool
     {
@@ -199,8 +191,6 @@ class DiscountTypeRepository
      * Get discount type ID by type string
      *
      * @param string $typeString
-     *
-     * @return int|null
      */
     public function getTypeIdByString(string $typeString): ?int
     {
@@ -221,8 +211,6 @@ class DiscountTypeRepository
      * Get discount type by type string
      *
      * @param string $discountType
-     *
-     * @return array|null
      */
     public function getByDiscountType(string $discountType, int $languageId): ?array
     {
@@ -243,8 +231,6 @@ class DiscountTypeRepository
      * Get discount type for a discount
      *
      * @param int $discountId
-     *
-     * @return array|null
      */
     public function getDiscountTypeForDiscount(int $discountId): ?array
     {

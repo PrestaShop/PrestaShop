@@ -28,8 +28,6 @@ class OrderMessageProvider
 
     /**
      * @param int|null $langId
-     *
-     * @return array
      */
     public function getMessages(?int $langId = null): array
     {

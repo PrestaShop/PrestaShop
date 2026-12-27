@@ -53,8 +53,6 @@ class NumberExtractor
      * @param array|object $resource
      * @param string $propertyPath
      *
-     * @return DecimalNumber
-     *
      * @throws NumberExtractorException
      */
     public function extract($resource, string $propertyPath): DecimalNumber
@@ -101,8 +99,6 @@ class NumberExtractor
      * @param string|object $resource
      * @param string $property
      *
-     * @return DecimalNumber|null
-     *
      * @throws ReflectionException
      */
     private function extractPublicPropertyFirst($resource, string $property): ?DecimalNumber
@@ -122,8 +118,6 @@ class NumberExtractor
 
     /**
      * @param mixed $value
-     *
-     * @return DecimalNumber
      *
      * @throws NumberExtractorException
      */

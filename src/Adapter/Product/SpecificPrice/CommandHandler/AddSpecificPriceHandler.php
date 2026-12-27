@@ -54,8 +54,6 @@ class AddSpecificPriceHandler implements AddSpecificPriceHandlerInterface
      *
      * @param AddSpecificPriceCommand $command
      *
-     * @return SpecificPrice
-     *
      * @throws PrestaShopException
      * @throws SpecificPriceConstraintException
      */

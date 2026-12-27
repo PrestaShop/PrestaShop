@@ -34,9 +34,6 @@ class NumericIsoCode
         $this->numericIsoCode = $numericIsoCode;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->numericIsoCode;

@@ -144,8 +144,6 @@ class ProductSearchContext
 
     /**
      * @param int $idShopGroup
-     *
-     * @return self
      */
     public function setIdShopGroup(int $idShopGroup): self
     {
@@ -164,8 +162,6 @@ class ProductSearchContext
 
     /**
      * @param bool $stockSharingBetweenShopGroupEnabled
-     *
-     * @return self
      */
     public function setStockSharingBetweenShopGroupEnabled(bool $stockSharingBetweenShopGroupEnabled): self
     {

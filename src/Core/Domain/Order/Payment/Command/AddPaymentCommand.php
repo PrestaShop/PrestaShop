@@ -151,9 +151,6 @@ class AddPaymentCommand
         return $this->orderInvoiceId;
     }
 
-    /**
-     * @return EmployeeId
-     */
     public function getEmployeeId(): EmployeeId
     {
         return $this->employeeId;
@@ -170,8 +167,6 @@ class AddPaymentCommand
     /**
      * @param string $paymentMethod
      *
-     * @return void
-     *
      * @throws OrderConstraintException
      */
     private function assertPaymentMethodIsGenericName(string $paymentMethod): void
@@ -186,8 +181,6 @@ class AddPaymentCommand
 
     /**
      * @param DecimalNumber $amount
-     *
-     * @return void
      *
      * @throws NegativePaymentAmountException
      */

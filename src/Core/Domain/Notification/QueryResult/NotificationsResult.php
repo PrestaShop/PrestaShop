@@ -50,9 +50,6 @@ class NotificationsResult
         return $this->type;
     }
 
-    /**
-     * @return int
-     */
     public function getTotal(): int
     {
         return $this->total;

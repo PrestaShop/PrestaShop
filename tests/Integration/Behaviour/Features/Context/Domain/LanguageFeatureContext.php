@@ -298,8 +298,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $languageReference
-     *
-     * @return EditableLanguage|null
      */
     private function getLanguage(string $languageReference): ?EditableLanguage
     {

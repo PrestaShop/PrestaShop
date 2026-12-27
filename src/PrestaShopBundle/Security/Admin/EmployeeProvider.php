@@ -40,8 +40,6 @@ class EmployeeProvider implements UserProviderInterface
      *
      * @param string $identifier
      *
-     * @return UserInterface
-     *
      * @throws UserNotFoundException
      */
     public function loadUserByIdentifier(string $identifier): UserInterface

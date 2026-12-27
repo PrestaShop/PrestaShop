@@ -52,9 +52,6 @@ class FormHandlerChecker implements FormHandlerInterface
         return $this->formHandler->handleFor($id, $form);
     }
 
-    /**
-     * @return int|null
-     */
     public function getLastCreatedId(): ?int
     {
         return $this->lastCreatedId;

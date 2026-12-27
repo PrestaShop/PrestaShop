@@ -55,8 +55,6 @@ class ProductShopsQueryBuilder extends ProductQueryBuilder
      * @param string $tableAlias
      * @param int|null $shopId
      * @param int|null $filteredShopGroupId
-     *
-     * @return string
      */
     protected function addShopCondition(string $sql, string $tableAlias, ?int $shopId, ?int $filteredShopGroupId): string
     {
@@ -69,8 +67,6 @@ class ProductShopsQueryBuilder extends ProductQueryBuilder
      * @param int|null $sharedStockGroupId
      * @param int|null $shopId
      * @param int|null $filteredShopGroupId
-     *
-     * @return string
      */
     protected function getStockOnCondition(?int $sharedStockGroupId, ?int $shopId, ?int $filteredShopGroupId): string
     {

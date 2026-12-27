@@ -35,8 +35,6 @@ class Gender
     /**
      * @param int $gender
      *
-     * @return void
-     *
      * @throws TitleConstraintException
      */
     protected function assertIsAuthValues(int $gender): void
@@ -50,9 +48,6 @@ class Gender
         }
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->type;

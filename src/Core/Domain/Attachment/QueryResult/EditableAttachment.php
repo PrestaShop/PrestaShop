@@ -48,9 +48,6 @@ class EditableAttachment
         $this->description = $description;
     }
 
-    /**
-     * @return string
-     */
     public function getFileName(): string
     {
         return $this->fileName;
@@ -72,9 +69,6 @@ class EditableAttachment
         return $this->description;
     }
 
-    /**
-     * @return SplFileInfo|null
-     */
     public function getFile(): ?SplFileInfo
     {
         return $this->file;
@@ -82,8 +76,6 @@ class EditableAttachment
 
     /**
      * @param SplFileInfo|null $file
-     *
-     * @return EditableAttachment
      */
     public function setFile(?SplFileInfo $file): EditableAttachment
     {

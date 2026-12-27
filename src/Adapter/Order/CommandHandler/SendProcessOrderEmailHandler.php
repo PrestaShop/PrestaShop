@@ -128,8 +128,6 @@ class SendProcessOrderEmailHandler implements SendProcessOrderEmailHandlerInterf
      * Provides translated subject for email
      *
      * @param Language $cartLanguage
-     *
-     * @return string
      */
     private function getSubject(Language $cartLanguage): string
     {
@@ -147,8 +145,6 @@ class SendProcessOrderEmailHandler implements SendProcessOrderEmailHandlerInterf
      * @param int $cartId
      * @param Language $cartLanguage
      * @param Customer $customer
-     *
-     * @return array
      */
     private function getEmailTemplateVars(int $cartId, Language $cartLanguage, Customer $customer): array
     {

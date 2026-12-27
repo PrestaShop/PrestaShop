@@ -137,8 +137,6 @@ class UpdatePackFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @param array<string, string> $dataRow
-     *
-     * @return int
      */
     private function getExpectedCombinationId(array $dataRow): int
     {

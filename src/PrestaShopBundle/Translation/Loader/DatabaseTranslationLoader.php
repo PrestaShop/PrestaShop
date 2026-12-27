@@ -38,8 +38,6 @@ class DatabaseTranslationLoader implements LoaderInterface
      * @param string $domain
      * @param string|null $theme
      *
-     * @return MessageCatalogue
-     *
      * @todo: this method doesn't match the interface
      */
     public function load($resource, $locale, $domain = 'messages', $theme = null): MessageCatalogue

@@ -171,8 +171,6 @@ class AdminModuleDataProvider implements ModuleInterface
      *
      * @param ModuleCollection $modules
      * @param string|null $specific_action
-     *
-     * @return ModuleCollection
      */
     public function setActionUrls(ModuleCollection $modules, ?string $specific_action = null): ModuleCollection
     {

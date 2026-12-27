@@ -100,8 +100,6 @@ class FileUploader implements FileUploaderInterface
 
     /**
      * Generate file name from uniqid
-     *
-     * @return string
      */
     protected function generateFileName(): string
     {

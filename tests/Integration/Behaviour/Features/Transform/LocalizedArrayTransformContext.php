@@ -39,8 +39,6 @@ class LocalizedArrayTransformContext implements Context
 
     /**
      * @param string $locale
-     *
-     * @return int
      */
     private function getIdByLocale(string $locale): int
     {

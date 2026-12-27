@@ -74,8 +74,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
      * @When I delete feature value :featureValueReference
      *
      * @param string $featureValueReference
-     *
-     * @return void
      */
     public function deleteFeatureValue(string $featureValueReference): void
     {
@@ -86,8 +84,6 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
      * @When I bulk delete feature values :featureValueReferences
      *
      * @param string $featureValueReferences
-     *
-     * @return void
      */
     public function bulkDeleteFeatureValues(string $featureValueReferences): void
     {

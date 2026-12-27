@@ -397,8 +397,6 @@ class AddDiscountCommand
     /**
      * @param ProductRuleGroup[]|array<int, array{quantity: int, rules: array<int, array{type: string, itemIds: int[]}>, type: string}> $productConditions
      *
-     * @return self
-     *
      * @throws DiscountConstraintException
      */
     public function setProductConditions(array $productConditions): self

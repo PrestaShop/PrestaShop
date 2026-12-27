@@ -65,8 +65,6 @@ trait LastExceptionTrait
     /**
      * This method is private because expected exception should only be handled inside this abstract class, if you need
      * to assert it you should use the assertLastError function which returns the exception if you need more assertions.
-     *
-     * @return Exception|null
      */
     private function getExpectedExceptionFromStorage(): ?Exception
     {
@@ -80,8 +78,6 @@ trait LastExceptionTrait
     /**
      * This method is private because expected exception should only be handled inside this abstract class, if you need
      * to assert it you should use the assertLastError function which returns the exception if you need more assertions.
-     *
-     * @return Exception|null
      */
     private function getLastExceptionFromStorage(): ?Exception
     {

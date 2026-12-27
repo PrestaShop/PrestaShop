@@ -148,49 +148,31 @@ class AddSpecificPriceCommand
         $this->dateTimeTo = $dateTimeTo;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return Reduction
-     */
     public function getReduction(): Reduction
     {
         return $this->reduction;
     }
 
-    /**
-     * @return bool
-     */
     public function includesTax(): bool
     {
         return $this->includesTax;
     }
 
-    /**
-     * @return FixedPriceInterface
-     */
     public function getFixedPrice(): FixedPriceInterface
     {
         return $this->fixedPrice;
     }
 
-    /**
-     * @return int
-     */
     public function getFromQuantity(): int
     {
         return $this->fromQuantity;
     }
 
-    /**
-     * @return DateTimeInterface
-     */
     public function getDateTimeFrom(): DateTimeInterface
     {
         return $this->dateTimeFrom;
@@ -201,8 +183,6 @@ class AddSpecificPriceCommand
      *
      * @see DateTime
      * @see NullDateTime
-     *
-     * @return AddSpecificPriceCommand
      */
     public function setDateTimeFrom(DateTimeInterface $dateTimeFrom): self
     {
@@ -224,8 +204,6 @@ class AddSpecificPriceCommand
      *
      * @see DateTime
      * @see NullDateTime
-     *
-     * @return AddSpecificPriceCommand
      */
     public function setDateTimeTo(DateTimeInterface $dateTimeTo): self
     {
@@ -234,9 +212,6 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return ShopIdInterface
-     */
     public function getShopId(): ShopIdInterface
     {
         return $this->shopId;
@@ -258,9 +233,6 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return CombinationIdInterface
-     */
     public function getCombinationId(): CombinationIdInterface
     {
         return $this->combinationId;
@@ -282,9 +254,6 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return CurrencyIdInterface
-     */
     public function getCurrencyId(): CurrencyIdInterface
     {
         return $this->currencyId;
@@ -306,9 +275,6 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return CountryIdInterface
-     */
     public function getCountryId(): CountryIdInterface
     {
         return $this->countryId;
@@ -332,9 +298,6 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return GroupIdInterface
-     */
     public function getGroupId(): GroupIdInterface
     {
         return $this->groupId;
@@ -356,9 +319,6 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return int
-     */
     public function getCustomerId(): int
     {
         return $this->customerId;

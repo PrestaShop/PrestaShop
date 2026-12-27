@@ -97,41 +97,26 @@ class RedirectType
         $this->value = $type;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->value;
     }
 
-    /**
-     * @return bool
-     */
     public function isProductType(): bool
     {
         return in_array($this->value, [static::TYPE_PRODUCT_PERMANENT, static::TYPE_PRODUCT_TEMPORARY]);
     }
 
-    /**
-     * @return bool
-     */
     public function isCategoryType(): bool
     {
         return in_array($this->value, [static::TYPE_CATEGORY_PERMANENT, static::TYPE_CATEGORY_TEMPORARY]);
     }
 
-    /**
-     * @return bool
-     */
     public function isTypeNotFound(): bool
     {
         return $this->getValue() === static::TYPE_NOT_FOUND;
     }
 
-    /**
-     * @return bool
-     */
     public function isTypeGone(): bool
     {
         return $this->getValue() === static::TYPE_GONE;

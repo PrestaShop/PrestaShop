@@ -25,8 +25,6 @@ class TaxRuleRepository extends AbstractObjectModelRepository
     /**
      * @param TaxRuleId $taxRuleId
      *
-     * @return TaxRule
-     *
      * @throws CoreException
      * @throws TaxRuleNotFoundException
      */
@@ -59,8 +57,6 @@ class TaxRuleRepository extends AbstractObjectModelRepository
 
     /**
      * @param TaxRule $taxRule
-     *
-     * @return TaxRuleId
      *
      * @throws CannotAddTaxRuleException
      */

@@ -55,9 +55,6 @@ class ShopCollection extends ShopConstraint
         return null !== $this->shopIds;
     }
 
-    /**
-     * @return bool
-     */
     public function forAllShops(): bool
     {
         return null === $this->shopId && null === $this->shopGroupId && null === $this->shopIds;

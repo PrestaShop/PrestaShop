@@ -35,9 +35,6 @@ class CartSummary
     ) {
     }
 
-    /**
-     * @return string
-     */
     public function getTotalProductsPrice(): string
     {
         return $this->totalProductsPrice;

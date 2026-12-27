@@ -65,8 +65,6 @@ final class LegacyFileLoader implements LoaderInterface
      * Builds the domain using information in the translation key
      *
      * @param LegacyTranslationKey $translationKey
-     *
-     * @return string
      */
     private function buildDomain(LegacyTranslationKey $translationKey): string
     {

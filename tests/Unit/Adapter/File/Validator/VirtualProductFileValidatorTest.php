@@ -38,9 +38,6 @@ class VirtualProductFileValidatorTest extends TestCase
         $validator->validate(DummyFileUploader::getDummyFilesPath() . 'app_icon.png');
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidPaths(): Generator
     {
         yield [__DIR__];

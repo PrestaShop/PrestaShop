@@ -137,8 +137,6 @@ class PricesFiller implements ProductFillerInterface
      * @param DecimalNumber|null $ecotax
      * @param Product $product
      * @param ShopConstraint $shopConstraint
-     *
-     * @return DecimalNumber
      */
     private function getProductFinalPrice(
         ?DecimalNumber $price,

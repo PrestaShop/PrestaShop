@@ -55,8 +55,6 @@ class DiscountSupplierType extends AbstractType
      * @param string $key
      * @param string $domain
      * @param array $parameters
-     *
-     * @return string
      */
     protected function trans(string $key, string $domain, array $parameters = []): string
     {

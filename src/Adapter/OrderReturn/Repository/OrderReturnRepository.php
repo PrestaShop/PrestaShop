@@ -37,8 +37,6 @@ class OrderReturnRepository extends AbstractObjectModelRepository
      *
      * @param OrderReturnId $orderReturnId
      *
-     * @return OrderReturn
-     *
      * @throws OrderReturnException
      * @throws CoreException
      */

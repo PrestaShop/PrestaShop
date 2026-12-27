@@ -12,9 +12,6 @@ namespace PrestaShop\PrestaShop\Core\Translation\Storage\Provider\Definition;
  */
 abstract class AbstractCoreProviderDefinition implements ProviderDefinitionInterface
 {
-    /**
-     * @return string
-     */
     abstract public function getType(): string;
 
     /**

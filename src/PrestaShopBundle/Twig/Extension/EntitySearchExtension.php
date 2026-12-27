@@ -37,8 +37,6 @@ class EntitySearchExtension extends AbstractExtension
      *
      * @param FormView $form
      * @param string $fieldName
-     *
-     * @return string
      */
     public function getEntityField(FormView $form, string $fieldName): string
     {

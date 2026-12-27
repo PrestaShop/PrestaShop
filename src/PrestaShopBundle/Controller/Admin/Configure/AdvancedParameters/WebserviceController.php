@@ -46,8 +46,6 @@ class WebserviceController extends PrestaShopAdminController
      *
      * @param WebserviceKeyFilters $filters - filters for webservice list
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -67,8 +65,6 @@ class WebserviceController extends PrestaShopAdminController
      * Shows Webservice Key form and handles its submit
      *
      * @param Request $request
-     *
-     * @return Response|RedirectResponse
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function createAction(
@@ -109,8 +105,6 @@ class WebserviceController extends PrestaShopAdminController
      *
      * @param int $webserviceKeyId
      * @param Request $request
-     *
-     * @return Response|RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_webservice_keys_index')]
     public function editAction(
@@ -155,8 +149,6 @@ class WebserviceController extends PrestaShopAdminController
      * Deletes single record.
      *
      * @param int $webserviceKeyId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_webservice_keys_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to delete this.')]
@@ -182,8 +174,6 @@ class WebserviceController extends PrestaShopAdminController
      * Deletes selected records.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_webservice_keys_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to delete this.')]
@@ -211,8 +201,6 @@ class WebserviceController extends PrestaShopAdminController
      * Enables status for selected rows.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_webservice_keys_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.')]
@@ -236,8 +224,6 @@ class WebserviceController extends PrestaShopAdminController
      * Disables status for selected rows.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_webservice_keys_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.')]
@@ -261,8 +247,6 @@ class WebserviceController extends PrestaShopAdminController
      * Toggles webservice account status.
      *
      * @param int $webserviceKeyId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_webservice_keys_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.')]
@@ -289,8 +273,6 @@ class WebserviceController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param WebserviceKeyFilters $filters
-     *
-     * @return Response|RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_webservice_keys_index')]
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.')]
@@ -347,9 +329,6 @@ class WebserviceController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @return array
-     */
     private function getErrorMessages(): array
     {
         return [
@@ -394,8 +373,6 @@ class WebserviceController extends PrestaShopAdminController
 
     /**
      * @param string $url
-     *
-     * @return bool
      */
     private function checkWebserviceEndpoint(string $url): bool
     {

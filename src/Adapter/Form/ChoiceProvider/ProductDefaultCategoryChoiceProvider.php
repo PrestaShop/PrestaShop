@@ -107,8 +107,6 @@ class ProductDefaultCategoryChoiceProvider implements ConfigurableFormChoiceProv
     /**
      * @param CategoryId $categoryId
      * @param string $categoryName
-     *
-     * @return string
      */
     private function getDisplayName(CategoryId $categoryId, string $categoryName): string
     {

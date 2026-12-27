@@ -23,8 +23,6 @@ interface TypedFiltersBuilderInterface extends FiltersBuilderInterface
 {
     /**
      * @param string $filterClassName
-     *
-     * @return bool
      */
     public function supports(string $filterClassName): bool;
 }

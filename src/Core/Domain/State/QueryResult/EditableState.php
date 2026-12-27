@@ -78,49 +78,31 @@ class EditableState
         $this->associatedShops = $associatedShops;
     }
 
-    /**
-     * @return StateId
-     */
     public function getStateId(): StateId
     {
         return $this->stateId;
     }
 
-    /**
-     * @return CountryId
-     */
     public function getCountryId(): CountryId
     {
         return $this->countryId;
     }
 
-    /**
-     * @return ZoneId|null
-     */
     public function getZoneId(): ?ZoneId
     {
         return $this->zoneId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
     public function getIsoCode(): string
     {
         return $this->isoCode;
     }
 
-    /**
-     * @return bool
-     */
     public function isEnabled(): bool
     {
         return $this->enabled;

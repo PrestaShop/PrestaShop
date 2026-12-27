@@ -142,9 +142,6 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
         return $profiles;
     }
 
-    /**
-     * @return array
-     */
     private function getTabsForPermissionsConfiguration(): array
     {
         $nonConfigurableTabs = $this->getNonConfigurableTabs();
@@ -187,8 +184,6 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
      * @param array $tabs
      * @param int $parentId
      * @param int $nestingLevel
-     *
-     * @return array
      */
     private function buildTabsTree(array &$tabs, int $parentId = 0, int $nestingLevel = 0): array
     {
@@ -216,8 +211,6 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
 
     /**
      * @param array $profiles
-     *
-     * @return array
      */
     private function getTabPermissionsForProfiles(array $profiles): array
     {
@@ -243,8 +236,6 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
      * @param array $profiles
      * @param array $tabs
      * @param array $permissions
-     *
-     * @return array
      */
     private function getBulkConfigurationForProfiles(
         int $employeeProfileId,
@@ -329,8 +320,6 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
 
     /**
      * @param array $profiles
-     *
-     * @return array
      */
     private function getModulePermissionsForProfiles(array $profiles): array
     {

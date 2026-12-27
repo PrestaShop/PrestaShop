@@ -64,9 +64,6 @@ class ContextStateManager
         $this->legacyContext = $legacyContext;
     }
 
-    /**
-     * @return Context
-     */
     public function getContext(): Context
     {
         return $this->legacyContext->getContext();
@@ -238,8 +235,6 @@ class ContextStateManager
 
     /**
      * Restores context to a state before changes
-     *
-     * @return self
      */
     public function restorePreviousContext(): self
     {
@@ -284,8 +279,6 @@ class ContextStateManager
     /**
      * Return the stack of modified fields
      * If it's null, no context field has been overridden
-     *
-     * @return array|null
      */
     public function getContextFieldsStack(): ?array
     {
@@ -345,8 +338,6 @@ class ContextStateManager
 
     /**
      * Returns the index of the current stack
-     *
-     * @return int
      */
     private function getCurrentStashIndex(): int
     {

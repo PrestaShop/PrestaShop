@@ -434,8 +434,6 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
 
     /**
      * @param string $tableName Full table name (with prefix)
-     *
-     * @return bool
      */
     protected function tableExists(string $tableName): bool
     {
@@ -445,8 +443,6 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
     /**
      * @param string $tableName Full table name (with prefix)
      * @param string $columnName
-     *
-     * @return bool
      */
     protected function columnExists(string $tableName, string $columnName): bool
     {
@@ -460,8 +456,6 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
     /**
      * @param string $tableName Full table name (with prefix)
      * @param string $indexName
-     *
-     * @return bool
      */
     protected function indexExists(string $tableName, string $indexName): bool
     {
@@ -496,8 +490,6 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
      * @param string $tableName Full table name (with prefix)
      * @param string $columnName
      * @param ExtraPropertySqlIndex $sqlIndex
-     *
-     * @return string
      */
     protected function buildExtraColumnIndexName(string $tableName, string $columnName, ExtraPropertySqlIndex $sqlIndex): string
     {

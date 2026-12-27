@@ -38,9 +38,6 @@ class AddTaxRuleResult
         $this->taxRuleIds = $taxRuleIds;
     }
 
-    /**
-     * @return TaxRulesGroupId
-     */
     public function getTaxRulesGroupId(): TaxRulesGroupId
     {
         return $this->taxRulesGroupId;

@@ -76,8 +76,6 @@ final class ReductionValidator extends ConstraintValidator
      * Returns true if type is defined in allowed types, false otherwise
      *
      * @param string $type
-     *
-     * @return bool
      */
     private function isAllowedType(string $type): bool
     {

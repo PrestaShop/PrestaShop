@@ -32,8 +32,6 @@ class CustomizedConfigurationChecker
      * @param string $configurationKey
      * @param Shop $shop
      * @param bool $isGroupShopContext
-     *
-     * @return bool
      */
     public function isConfigurationCustomizedForThisShop(string $configurationKey, Shop $shop, bool $isGroupShopContext): bool
     {

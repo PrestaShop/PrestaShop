@@ -39,9 +39,6 @@ class CustomerAddressFormOptionsProviderTest extends TestCase
         );
     }
 
-    /**
-     * @return CommandBusInterface
-     */
     private function mockQueryBus(): CommandBusInterface
     {
         $queryBus = $this

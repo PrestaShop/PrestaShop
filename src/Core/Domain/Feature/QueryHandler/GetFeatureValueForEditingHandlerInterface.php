@@ -13,8 +13,6 @@ interface GetFeatureValueForEditingHandlerInterface
 {
     /**
      * @param GetFeatureValueForEditing $query
-     *
-     * @return EditableFeatureValue
      */
     public function handle(GetFeatureValueForEditing $query): EditableFeatureValue;
 }

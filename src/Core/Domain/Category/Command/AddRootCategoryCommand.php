@@ -285,9 +285,6 @@ class AddRootCategoryCommand
         return $this;
     }
 
-    /**
-     * @return UploadedFile|null
-     */
     public function getCoverImage(): ?UploadedFile
     {
         return $this->coverImage;
@@ -301,9 +298,6 @@ class AddRootCategoryCommand
         $this->coverImage = $coverImage;
     }
 
-    /**
-     * @return UploadedFile|null
-     */
     public function getThumbnailImage(): ?UploadedFile
     {
         return $this->thumbnailImage;

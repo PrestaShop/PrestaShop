@@ -26,9 +26,6 @@ class ModalOptions
         $this->setOptions($options);
     }
 
-    /**
-     * @return array
-     */
     public function getOptions(): array
     {
         return $this->options;
@@ -36,8 +33,6 @@ class ModalOptions
 
     /**
      * @param array $options
-     *
-     * @return ModalOptions
      */
     public function setOptions(array $options): ModalOptions
     {

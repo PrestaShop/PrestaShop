@@ -31,9 +31,6 @@ class DeleteSearchEngineCommand
         $this->searchEngineId = new SearchEngineId($searchEngineId);
     }
 
-    /**
-     * @return SearchEngineId
-     */
     public function getSearchEngineId(): SearchEngineId
     {
         return $this->searchEngineId;

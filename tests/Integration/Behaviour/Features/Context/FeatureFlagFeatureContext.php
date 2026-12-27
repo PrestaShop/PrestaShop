@@ -79,9 +79,6 @@ class FeatureFlagFeatureContext extends AbstractPrestaShopFeatureContext
         }
     }
 
-    /**
-     * @return EntityManager
-     */
     protected function getDoctrineEntityManager(): EntityManager
     {
         /** @var EntityManager $doctrineEntityManager */

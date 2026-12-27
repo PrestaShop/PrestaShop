@@ -50,8 +50,6 @@ class ProductControllerTest extends FormGridControllerTestCase
 
     /**
      * @param int $initialEntityCount
-     *
-     * @return int
      */
     #[Depends('testIndex')]
     public function testCreate(int $initialEntityCount): int
@@ -83,8 +81,6 @@ class ProductControllerTest extends FormGridControllerTestCase
 
     /**
      * @param int $productId
-     *
-     * @return int
      */
     #[Depends('testCreate')]
     public function testEdit(int $productId): int
@@ -207,8 +203,6 @@ class ProductControllerTest extends FormGridControllerTestCase
 
     /**
      * @param int $productId
-     *
-     * @return int
      */
     #[Depends('testEdit')]
     public function testFilters(int $productId): int

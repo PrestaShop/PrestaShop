@@ -127,8 +127,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
      * @param array $localizedValues
      * @param string $color
      *
-     * @return AttributeId
-     *
      * @throws AttributeConstraintException
      */
     private function createAttributeUsingCommand(
@@ -181,8 +179,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $reference
-     *
-     * @return EditableAttribute
      */
     private function getAttribute(string $reference): EditableAttribute
     {

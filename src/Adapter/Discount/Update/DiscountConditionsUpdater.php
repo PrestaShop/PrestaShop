@@ -37,8 +37,6 @@ class DiscountConditionsUpdater
      * @param int[]|null $carrierIds
      * @param int[]|null $countryIds
      * @param int[]|null $customerGroupIds
-     *
-     * @return void
      */
     public function update(
         DiscountId $discountId,
@@ -80,8 +78,6 @@ class DiscountConditionsUpdater
     /**
      * @param CartRule $discount
      * @param ProductRuleGroup[] $productRuleGroups
-     *
-     * @return array
      */
     private function applyProductConditions(
         CartRule $discount,

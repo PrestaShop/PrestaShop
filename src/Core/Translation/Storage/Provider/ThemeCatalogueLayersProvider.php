@@ -192,9 +192,6 @@ class ThemeCatalogueLayersProvider implements CatalogueLayersProviderInterface
         }
     }
 
-    /**
-     * @return string
-     */
     private function getResourceDirectory(): string
     {
         $resourceDirectory = implode(DIRECTORY_SEPARATOR, [

@@ -49,25 +49,16 @@ class GenerateProductCombinationsCommand
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return array
-     */
     public function getGroupedAttributeIdsList(): array
     {
         return $this->groupedAttributeIdsList;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

@@ -63,9 +63,6 @@ class CommandBuilderTestCommand
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
@@ -83,9 +80,6 @@ class CommandBuilderTestCommand
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getUrl(): string
     {
         return $this->url;
@@ -103,9 +97,6 @@ class CommandBuilderTestCommand
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function isValid(): bool
     {
         return $this->isValid;
@@ -123,9 +114,6 @@ class CommandBuilderTestCommand
         return $this;
     }
 
-    /**
-     * @return int
-     */
     public function getCount(): int
     {
         return $this->count;
@@ -143,9 +131,6 @@ class CommandBuilderTestCommand
         return $this;
     }
 
-    /**
-     * @return array
-     */
     public function getChildren(): array
     {
         return $this->children;
@@ -163,17 +148,11 @@ class CommandBuilderTestCommand
         return $this;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;
     }
 
-    /**
-     * @return DateTimeImmutable
-     */
     public function getDate(): DateTimeImmutable
     {
         return $this->date;

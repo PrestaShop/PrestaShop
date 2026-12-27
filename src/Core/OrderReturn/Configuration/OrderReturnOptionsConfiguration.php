@@ -71,9 +71,6 @@ class OrderReturnOptionsConfiguration extends AbstractMultistoreConfiguration
         return [];
     }
 
-    /**
-     * @return OptionsResolver
-     */
     protected function buildResolver(): OptionsResolver
     {
         return (new OptionsResolver())

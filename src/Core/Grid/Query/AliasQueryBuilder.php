@@ -61,8 +61,6 @@ class AliasQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * @param SearchCriteriaInterface $searchCriteria
-     *
-     * @return QueryBuilder
      */
     private function getAliasQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder
     {

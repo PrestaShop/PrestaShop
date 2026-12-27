@@ -29,8 +29,6 @@ class FeatureFlagRepository extends EntityRepository
      * Check if a feature flag is enabled based on its name (if it doesn't exist false is returned).
      *
      * @param string $featureFlagName
-     *
-     * @return bool
      */
     public function isEnabled(string $featureFlagName): bool
     {
@@ -43,8 +41,6 @@ class FeatureFlagRepository extends EntityRepository
      * Check if a feature flag is disabled based on its name (if it doesn't exist true is returned).
      *
      * @param string $featureFlagName
-     *
-     * @return bool
      */
     public function isDisabled(string $featureFlagName): bool
     {

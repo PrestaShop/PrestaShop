@@ -16,8 +16,6 @@ interface GetCountryRequiredFieldsHandlerInterface
 {
     /**
      * @param GetCountryRequiredFields $query
-     *
-     * @return CountryRequiredFields
      */
     public function handle(GetCountryRequiredFields $query): CountryRequiredFields;
 }

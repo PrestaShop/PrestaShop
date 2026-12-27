@@ -83,8 +83,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
     /**
      * @param GetCartForOrderCreation $query
      *
-     * @return CartForOrderCreation
-     *
      * @throws CartNotFoundException
      * @throws LocalizationException
      * @throws PrestaShopException
@@ -167,8 +165,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
     /**
      * @param int $addressId
      * @param Cart $cart
-     *
-     * @return CartAddress
      */
     private function buildCartAddress(int $addressId, Cart $cart): CartAddress
     {
@@ -280,8 +276,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
 
     /**
      * @param array $giftProducts
-     *
-     * @return array
      */
     private function mergeGiftProducts(array $giftProducts): array
     {
@@ -307,8 +301,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
      * Forms a unique product key using combination and customization ids.
      *
      * @param array $product
-     *
-     * @return string
      */
     private function generateUniqueProductKey(array $product): string
     {
@@ -324,8 +316,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
      * @param Cart $cart
      * @param array $legacySummary
      * @param bool $hideDiscounts
-     *
-     * @return CartShipping|null
      */
     private function extractShippingFromLegacySummary(Cart $cart, array $legacySummary, bool $hideDiscounts = true): ?CartShipping
     {
@@ -394,8 +384,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
      * @param Currency $currency
      * @param Cart $cart
      *
-     * @return CartSummary
-     *
      * @throws LocalizationException
      */
     private function extractSummaryFromLegacySummary(array $legacySummary, Currency $currency, Cart $cart): CartSummary
@@ -436,8 +424,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
      *
      * @param Cart $cart
      * @param array $product the product array from legacy summary
-     *
-     * @return Customization|null
      */
     private function getProductCustomizedData(Cart $cart, array $product): ?Customization
     {
@@ -511,8 +497,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
      * @param Cart $cart
      * @param Currency $currency
      * @param array $product
-     *
-     * @return CartProduct
      */
     private function buildCartProduct(
         Cart $cart,

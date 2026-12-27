@@ -43,17 +43,11 @@ class ProductFeatureValue
         $this->localizedCustomValues = $localizedCustomValues;
     }
 
-    /**
-     * @return FeatureId
-     */
     public function getFeatureId(): FeatureId
     {
         return $this->featureId;
     }
 
-    /**
-     * @return FeatureValueId|null
-     */
     public function getFeatureValueId(): ?FeatureValueId
     {
         return $this->featureValueId;

@@ -87,17 +87,11 @@ class EditCatalogPriceRuleCommand
         $this->catalogPriceRuleId = new CatalogPriceRuleId($catalogPriceRuleId);
     }
 
-    /**
-     * @return CatalogPriceRuleId
-     */
     public function getCatalogPriceRuleId(): CatalogPriceRuleId
     {
         return $this->catalogPriceRuleId;
     }
 
-    /**
-     * @return string|null
-     */
     public function getName(): ?string
     {
         return $this->name;
@@ -111,9 +105,6 @@ class EditCatalogPriceRuleCommand
         $this->name = $name;
     }
 
-    /**
-     * @return int|null
-     */
     public function getShopId(): ?int
     {
         return $this->shopId;
@@ -127,9 +118,6 @@ class EditCatalogPriceRuleCommand
         $this->shopId = $shopId;
     }
 
-    /**
-     * @return int|null
-     */
     public function getCurrencyId(): ?int
     {
         return $this->currencyId;
@@ -143,9 +131,6 @@ class EditCatalogPriceRuleCommand
         $this->currencyId = $currencyId;
     }
 
-    /**
-     * @return int|null
-     */
     public function getCountryId(): ?int
     {
         return $this->countryId;
@@ -159,9 +144,6 @@ class EditCatalogPriceRuleCommand
         $this->countryId = $countryId;
     }
 
-    /**
-     * @return int|null
-     */
     public function getGroupId(): ?int
     {
         return $this->groupId;
@@ -175,9 +157,6 @@ class EditCatalogPriceRuleCommand
         $this->groupId = $groupId;
     }
 
-    /**
-     * @return int|null
-     */
     public function getFromQuantity(): ?int
     {
         return $this->fromQuantity;
@@ -191,9 +170,6 @@ class EditCatalogPriceRuleCommand
         $this->fromQuantity = $fromQuantity;
     }
 
-    /**
-     * @return float|null
-     */
     public function getPrice(): ?float
     {
         return $this->price;
@@ -207,9 +183,6 @@ class EditCatalogPriceRuleCommand
         $this->price = $price;
     }
 
-    /**
-     * @return DateTime|null
-     */
     public function getDateTimeFrom(): ?DateTime
     {
         return $this->dateTimeFrom;
@@ -225,9 +198,6 @@ class EditCatalogPriceRuleCommand
         $this->dateTimeFrom = $this->createDateTime($dateTimeFrom);
     }
 
-    /**
-     * @return DateTime|null
-     */
     public function getDateTimeTo(): ?DateTime
     {
         return $this->dateTimeTo;
@@ -243,9 +213,6 @@ class EditCatalogPriceRuleCommand
         $this->dateTimeTo = $this->createDateTime($dateTimeTo);
     }
 
-    /**
-     * @return bool|null
-     */
     public function isTaxIncluded(): ?bool
     {
         return $this->includeTax;
@@ -259,9 +226,6 @@ class EditCatalogPriceRuleCommand
         $this->includeTax = $includeTax;
     }
 
-    /**
-     * @return Reduction|null
-     */
     public function getReduction(): ?Reduction
     {
         return $this->reduction;

@@ -82,8 +82,6 @@ class Profiler
      *
      * @param array $a
      * @param array $b
-     *
-     * @return int
      */
     public function sortByQueryTime(array $a, array $b): int
     {
@@ -270,8 +268,6 @@ class Profiler
 
     /**
      * Format performance details for modules
-     *
-     * @return array
      */
     public function getFormattedModulePerfs(): array
     {
@@ -301,8 +297,6 @@ class Profiler
 
     /**
      * Prepare and return smarty variables
-     *
-     * @return array
      */
     public function getSmartyVariables(): array
     {

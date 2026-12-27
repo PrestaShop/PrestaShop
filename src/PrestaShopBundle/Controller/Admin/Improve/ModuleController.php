@@ -49,8 +49,6 @@ class ModuleController extends ModuleAbstractController
 
     /**
      * Controller responsible for displaying "Catalog Module Grid" section of Module management pages with ajax.
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', 'ADMINMODULESSF_')")]
     public function manageAction(
@@ -95,8 +93,6 @@ class ModuleController extends ModuleAbstractController
 
     /**
      * @param string $module_name
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', 'ADMINMODULESSF_') || is_granted('create', 'ADMINMODULESSF_') || is_granted('update', 'ADMINMODULESSF_') || is_granted('delete', 'ADMINMODULESSF_')")]
     public function configureModuleAction(
@@ -305,8 +301,6 @@ class ModuleController extends ModuleAbstractController
      * Controller responsible for importing new module from DropFile zone in BO.
      *
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     public function importModuleAction(
         Request $request,
@@ -497,8 +491,6 @@ class ModuleController extends ModuleAbstractController
 
     /**
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     private function getDisabledFunctionalityResponse(Request $request): JsonResponse
     {
@@ -514,8 +506,6 @@ class ModuleController extends ModuleAbstractController
 
     /**
      * Get categories and its modules.
-     *
-     * @return array
      */
     private function getCategories(CategoriesProvider $categoriesProvider, AdminModuleDataProvider $modulesProvider, ModuleCollection $modules): array
     {
@@ -557,8 +547,6 @@ class ModuleController extends ModuleAbstractController
 
     /**
      * Common method for all module related controller for getting the header buttons.
-     *
-     * @return array
      */
     protected function getConfigureToolbarButtons(?ModuleAdapter $module): array
     {

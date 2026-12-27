@@ -25,9 +25,6 @@ class DeleteImagesFromTypeCommand
         $this->imageTypeId = new ImageTypeId($imageTypeId);
     }
 
-    /**
-     * @return ImageTypeId
-     */
     public function getImageTypeId(): ImageTypeId
     {
         return $this->imageTypeId;

@@ -33,17 +33,11 @@ class CombinationStockProperties
         $this->location = $location;
     }
 
-    /**
-     * @return StockModification|null
-     */
     public function getStockModification(): ?StockModification
     {
         return $this->stockModification;
     }
 
-    /**
-     * @return string|null
-     */
     public function getLocation(): ?string
     {
         return $this->location;

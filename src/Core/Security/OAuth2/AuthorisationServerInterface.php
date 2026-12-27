@@ -22,8 +22,6 @@ interface AuthorisationServerInterface
      * recognize itself).
      *
      * @param Request $request
-     *
-     * @return bool
      */
     public function isTokenValid(Request $request): bool;
 
@@ -37,8 +35,6 @@ interface AuthorisationServerInterface
      *    - for our internal authorization server: null (it is the only allowed to use null as an issuer)
      *
      * @param Request $request
-     *
-     * @return JwtTokenUser|null
      */
     public function getJwtTokenUser(Request $request): ?JwtTokenUser;
 }

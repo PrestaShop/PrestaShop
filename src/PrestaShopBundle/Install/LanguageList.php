@@ -136,8 +136,6 @@ class LanguageList
 
     /**
      * @param string|null $iso
-     *
-     * @return array
      */
     public function getCountriesByLanguage(?string $iso = null): array
     {

@@ -204,8 +204,6 @@ class ExchangeRateProvider
 
     /**
      * @param SimpleXMLElement $xmlFeed
-     *
-     * @return bool
      */
     private function isValidXMLFeed(SimpleXMLElement $xmlFeed): bool
     {

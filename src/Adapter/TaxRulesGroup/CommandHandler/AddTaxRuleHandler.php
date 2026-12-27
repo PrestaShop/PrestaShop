@@ -90,8 +90,6 @@ final class AddTaxRuleHandler implements AddTaxRuleHandlerInterface
      * @param int $countryId
      * @param int $stateId
      * @param AddTaxRuleCommand $command
-     *
-     * @return TaxRuleId
      */
     private function createTaxRule(
         int $taxRulesGroupId,

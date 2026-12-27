@@ -16,8 +16,6 @@ interface FormOptionsProviderInterface
      *
      * @param int $id
      * @param array $data
-     *
-     * @return array
      */
     public function getOptions(int $id, array $data): array;
 
@@ -25,8 +23,6 @@ interface FormOptionsProviderInterface
      * Get default form options.
      *
      * @param array $data
-     *
-     * @return array
      */
     public function getDefaultOptions(array $data): array;
 }

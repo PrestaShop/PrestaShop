@@ -96,8 +96,6 @@ class ResponseBuilder
 
     /**
      * @param string $filterId
-     *
-     * @return void
      */
     private function resetPersistedFilter(string $filterId): void
     {
@@ -119,8 +117,6 @@ class ResponseBuilder
      * Return true if array is empty (null values or empty array)
      *
      * @param array $formData
-     *
-     * @return bool
      */
     private function checkIsFormDataEmpty(array $formData): bool
     {

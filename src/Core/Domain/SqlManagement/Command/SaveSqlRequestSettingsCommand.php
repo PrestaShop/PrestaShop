@@ -30,17 +30,11 @@ class SaveSqlRequestSettingsCommand
         $this->setFileSeparator($fileSeparator);
     }
 
-    /**
-     * @return string
-     */
     public function getFileEncoding(): string
     {
         return $this->fileEncoding;
     }
 
-    /**
-     * @return string
-     */
     public function getFileSeparator(): string
     {
         return $this->fileSeparator;
@@ -48,8 +42,6 @@ class SaveSqlRequestSettingsCommand
 
     /**
      * @param string $fileEncoding
-     *
-     * @return void
      *
      * @throws SqlRequestSettingsConstraintException
      */
@@ -83,8 +75,6 @@ class SaveSqlRequestSettingsCommand
 
     /**
      * @param string $fileSeparator
-     *
-     * @return void
      *
      * @throws SqlRequestSettingsConstraintException
      */

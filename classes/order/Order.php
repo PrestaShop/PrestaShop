@@ -703,8 +703,6 @@ class OrderCore extends ObjectModel
 
     /**
      * @param array $product
-     *
-     * @return array
      */
     protected function setProductReduction(array $product): array
     {
@@ -1830,8 +1828,6 @@ class OrderCore extends ObjectModel
 
     /**
      * Indicates if order has any associated payments.
-     *
-     * @return bool
      */
     public function hasPayments(): bool
     {
@@ -2644,8 +2640,6 @@ class OrderCore extends ObjectModel
     /**
      * @param int $productId
      * @param int $productAttributeId
-     *
-     * @return int|null
      */
     public function getProductSpecificPriceId(int $productId, int $productAttributeId): ?int
     {

@@ -54,8 +54,6 @@ class ThemeMailTemplatesFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param array $testCaseData
      * @param array $data
-     *
-     * @return array
      */
     private function mapGenerateThemeMailTemplatesData(array $testCaseData, array $data): array
     {

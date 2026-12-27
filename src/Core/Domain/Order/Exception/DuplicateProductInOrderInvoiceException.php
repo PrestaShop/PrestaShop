@@ -32,9 +32,6 @@ class DuplicateProductInOrderInvoiceException extends DuplicateProductInOrderExc
         $this->orderInvoiceNumber = $orderInvoiceId;
     }
 
-    /**
-     * @return string
-     */
     public function getOrderInvoiceNumber(): string
     {
         return $this->orderInvoiceNumber;

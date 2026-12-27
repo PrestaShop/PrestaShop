@@ -56,9 +56,6 @@ class CombinationNameBuilderTest extends TestCase
         Assert::assertSame($expected, $actual);
     }
 
-    /**
-     * @return Generator
-     */
     public function getDataForTestItBuildsCombinationName(): Generator
     {
         foreach ($this->getCombinationNameData() as $data) {
@@ -130,9 +127,6 @@ class CombinationNameBuilderTest extends TestCase
         ];
     }
 
-    /**
-     * @return Generator
-     */
     public function getDataForTestItBuildsCombinationFullName(): Generator
     {
         $productType = [

@@ -50,8 +50,6 @@ class CategoryPreviewRepository
      * @param CategoryId $categoryId
      * @param LanguageId $languageId
      *
-     * @return CategoryPreview
-     *
      * @throws CategoryNotFoundException
      */
     public function getPreview(CategoryId $categoryId, LanguageId $languageId): CategoryPreview

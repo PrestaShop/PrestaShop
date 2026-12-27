@@ -344,8 +344,6 @@ class InstallControllerHttp
      * Check is given step is already finished
      *
      * @param string $step
-     *
-     * @return bool
      */
     public function isStepFinished(string $step): bool
     {

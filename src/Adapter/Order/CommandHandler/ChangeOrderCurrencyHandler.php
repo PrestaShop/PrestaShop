@@ -180,8 +180,6 @@ final class ChangeOrderCurrencyHandler extends AbstractOrderHandler implements C
 
     /**
      * Provides fields for Order and OrderInvoice amounts update
-     *
-     * @return array
      */
     private function getSharedAmountFields(): array
     {

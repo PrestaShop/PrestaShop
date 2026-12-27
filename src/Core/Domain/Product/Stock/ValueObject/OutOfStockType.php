@@ -51,9 +51,6 @@ class OutOfStockType
         $this->setOutOfStockType($outOfStockType);
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;

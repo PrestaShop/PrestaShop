@@ -24,8 +24,6 @@ class PaymentPreferencesController extends PrestaShopAdminController
      * Show payment preferences page.
      *
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'Access denied.')]
     public function indexAction(
@@ -61,8 +59,6 @@ class PaymentPreferencesController extends PrestaShopAdminController
      * Process payment modules preferences form.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'Access denied.', redirectRoute: 'admin_payment_preferences')]
     public function processFormAction(

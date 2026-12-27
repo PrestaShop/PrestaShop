@@ -70,8 +70,6 @@ class CurrencyController extends PrestaShopAdminController
      *
      * @param CurrencyFilters $filters
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -98,8 +96,6 @@ class CurrencyController extends PrestaShopAdminController
      * Displays and handles currency form.
      *
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index', message: 'You need permission to create this.')]
     public function createAction(
@@ -135,8 +131,6 @@ class CurrencyController extends PrestaShopAdminController
      *
      * @param int $currencyId
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index', message: 'You need permission to edit this.')]
     public function editAction(
@@ -187,8 +181,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * @param string $currencyIsoCode
-     *
-     * @return array
      */
     private function getLanguagesData(string $currencyIsoCode): array
     {
@@ -235,8 +227,6 @@ class CurrencyController extends PrestaShopAdminController
      * Deletes currency.
      *
      * @param int $currencyId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_currencies_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index', message: 'You need permission to delete this.')]
@@ -259,8 +249,6 @@ class CurrencyController extends PrestaShopAdminController
      * Get the data for a currency (from CLDR)
      *
      * @param string $currencyIsoCode
-     *
-     * @return JsonResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_currencies_index')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
@@ -305,8 +293,6 @@ class CurrencyController extends PrestaShopAdminController
      * Toggles status.
      *
      * @param int $currencyId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_currencies_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index', message: 'You need permission to edit this.')]
@@ -330,8 +316,6 @@ class CurrencyController extends PrestaShopAdminController
 
     /**
      * Refresh exchange rates.
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_currencies_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index', message: 'You need permission to edit this.')]
@@ -352,8 +336,6 @@ class CurrencyController extends PrestaShopAdminController
      * Handles ajax request which updates live exchange rates.
      *
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     public function updateLiveExchangeRatesAction(
         Request $request,
@@ -419,8 +401,6 @@ class CurrencyController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param string $status
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_currencies_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index')]
@@ -450,8 +430,6 @@ class CurrencyController extends PrestaShopAdminController
      * Deletes currencies in bulk action
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_currencies_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_currencies_index')]
@@ -477,8 +455,6 @@ class CurrencyController extends PrestaShopAdminController
      * Gets an error by exception class and its code.
      *
      * @param Exception $e
-     *
-     * @return array
      */
     private function getErrorMessages(Exception $e): array
     {

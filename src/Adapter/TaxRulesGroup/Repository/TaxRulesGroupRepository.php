@@ -61,8 +61,6 @@ class TaxRulesGroupRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param TaxRulesGroupId $taxRulesGroupId
      * @param CountryId $countryId
-     *
-     * @return int
      */
     public function getTaxRulesGroupDefaultStateId(TaxRulesGroupId $taxRulesGroupId, CountryId $countryId): int
     {
@@ -92,8 +90,6 @@ class TaxRulesGroupRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param TaxRulesGroupId $taxRulesGroupId
-     *
-     * @return TaxRulesGroup
      *
      * @throws CoreException
      * @throws TaxRulesGroupNotFoundException
@@ -129,8 +125,6 @@ class TaxRulesGroupRepository extends AbstractMultiShopObjectModelRepository
      * @param TaxRulesGroup $taxRulesGroup
      * @param ShopId[] $shopIds
      * @param int $errorCode
-     *
-     * @return TaxRulesGroupId
      */
     public function add(TaxRulesGroup $taxRulesGroup, array $shopIds, int $errorCode = 0): TaxRulesGroupId
     {

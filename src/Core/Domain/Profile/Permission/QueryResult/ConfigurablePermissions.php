@@ -82,25 +82,16 @@ class ConfigurablePermissions
         $this->hasEmployeeEditPermission = $hasEmployeeEditPermission;
     }
 
-    /**
-     * @return array
-     */
     public function getProfilePermissionsForTabs(): array
     {
         return $this->profilePermissionsForTabs;
     }
 
-    /**
-     * @return array
-     */
     public function getProfiles(): array
     {
         return $this->profiles;
     }
 
-    /**
-     * @return array
-     */
     public function getTabs(): array
     {
         return $this->tabs;
@@ -108,8 +99,6 @@ class ConfigurablePermissions
 
     /**
      * @param int $profileId
-     *
-     * @return bool
      */
     public function isBulkViewConfigurationEnabled(int $profileId): bool
     {
@@ -118,8 +107,6 @@ class ConfigurablePermissions
 
     /**
      * @param int $profileId
-     *
-     * @return bool
      */
     public function isBulkAddConfigurationEnabled(int $profileId): bool
     {
@@ -128,8 +115,6 @@ class ConfigurablePermissions
 
     /**
      * @param int $profileId
-     *
-     * @return bool
      */
     public function isBulkEditConfigurationEnabled(int $profileId): bool
     {
@@ -138,8 +123,6 @@ class ConfigurablePermissions
 
     /**
      * @param int $profileId
-     *
-     * @return bool
      */
     public function isBulkDeleteConfigurationEnabled(int $profileId): bool
     {
@@ -148,41 +131,27 @@ class ConfigurablePermissions
 
     /**
      * @param int $profileId
-     *
-     * @return bool
      */
     public function isBulkAllConfigurationEnabled(int $profileId): bool
     {
         return $this->bulkConfiguration[$profileId][ControllerPermission::ALL];
     }
 
-    /**
-     * @return array
-     */
     public function getProfilePermissionsForModules(): array
     {
         return $this->profilePermissionsForModules;
     }
 
-    /**
-     * @return array
-     */
     public function getPermissions(): array
     {
         return $this->permissions;
     }
 
-    /**
-     * @return int
-     */
     public function getEmployeeProfileId(): int
     {
         return $this->employeeProfileId;
     }
 
-    /**
-     * @return bool
-     */
     public function hasEmployeeEditPermission(): bool
     {
         return $this->hasEmployeeEditPermission;

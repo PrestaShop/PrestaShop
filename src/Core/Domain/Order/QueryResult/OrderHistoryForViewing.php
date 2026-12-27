@@ -39,9 +39,6 @@ class OrderHistoryForViewing
         return $this->statuses;
     }
 
-    /**
-     * @return int
-     */
     public function getCurrentOrderStatusId(): int
     {
         return $this->currentOrderStatusId;

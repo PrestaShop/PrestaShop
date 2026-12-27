@@ -62,8 +62,6 @@ abstract class GridControllerTestCase extends SymfonyIntegrationTestCase
      * sub-class must implement.
      *
      * @param array $routeParams
-     *
-     * @return TestEntityDTOCollection
      */
     protected function getEntitiesFromGrid(array $routeParams = []): TestEntityDTOCollection
     {
@@ -78,8 +76,6 @@ abstract class GridControllerTestCase extends SymfonyIntegrationTestCase
      * Parses all the entities' data from the grid table, based on the parseEntityFromRow that each subclass must implement.
      *
      * @param Crawler $crawler
-     *
-     * @return TestEntityDTOCollection
      */
     protected function parseEntitiesFromGridTable(Crawler $crawler): TestEntityDTOCollection
     {
@@ -106,8 +102,6 @@ abstract class GridControllerTestCase extends SymfonyIntegrationTestCase
      * Parses all the entities' data from the table rows, based on the parseEntityFromRow that each subclass must implement.
      *
      * @param Crawler $entitiesRows
-     *
-     * @return TestEntityDTOCollection
      */
     protected function parseEntitiesFromRows(Crawler $entitiesRows): TestEntityDTOCollection
     {
@@ -134,8 +128,6 @@ abstract class GridControllerTestCase extends SymfonyIntegrationTestCase
      *
      * @param array $testFilters
      * @param array $routeParams
-     *
-     * @return TestEntityDTOCollection
      */
     protected function getFilteredEntitiesFromGrid(array $testFilters, array $routeParams = []): TestEntityDTOCollection
     {
@@ -173,8 +165,6 @@ abstract class GridControllerTestCase extends SymfonyIntegrationTestCase
     /**
      * @param Crawler $crawler
      * @param array $formModifications
-     *
-     * @return Form
      */
     protected function fillFiltersForm(Crawler $crawler, array $formModifications): Form
     {
@@ -187,8 +177,6 @@ abstract class GridControllerTestCase extends SymfonyIntegrationTestCase
     /**
      * @param Crawler $crawler
      * @param string $formButtonSelector
-     *
-     * @return Form
      */
     protected function getFormByButton(Crawler $crawler, string $formButtonSelector): Form
     {
@@ -254,22 +242,16 @@ abstract class GridControllerTestCase extends SymfonyIntegrationTestCase
 
     /**
      * Returns the selector allowing to get the grid's search button.
-     *
-     * @return string
      */
     abstract protected function getFilterSearchButtonSelector(): string;
 
     /**
      * @param array $routeParams
-     *
-     * @return string
      */
     abstract protected function generateGridUrl(array $routeParams = []): string;
 
     /**
      * Returns the selector of the tested grid, for example: #products_grid_table
-     *
-     * @return string
      */
     abstract protected function getGridSelector(): string;
 
@@ -279,8 +261,6 @@ abstract class GridControllerTestCase extends SymfonyIntegrationTestCase
      *
      * @param Crawler $tr
      * @param int $i
-     *
-     * @return TestEntityDTO
      */
     abstract protected function parseEntityFromRow(Crawler $tr, int $i): TestEntityDTO;
 }

@@ -84,8 +84,6 @@ class EditCartAddressHandler implements EditCartAddressHandlerInterface
     /**
      * @param EditCartAddressCommand $cartCommand
      *
-     * @return EditCustomerAddressCommand
-     *
      * @throws AddressConstraintException
      * @throws CountryConstraintException
      * @throws StateConstraintException

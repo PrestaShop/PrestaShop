@@ -51,9 +51,6 @@ class PriorityListTest extends TestCase
         new PriorityList($priorities);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getValidPriorities(): Generator
     {
         yield [
@@ -65,9 +62,6 @@ class PriorityListTest extends TestCase
         ];
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidPriorities(): Generator
     {
         yield [
@@ -76,9 +70,6 @@ class PriorityListTest extends TestCase
         ];
     }
 
-    /**
-     * @return Generator
-     */
     public static function getDuplicatePriorities(): Generator
     {
         yield [

@@ -97,8 +97,6 @@ abstract class AbstractOrderCommandHandler extends AbstractOrderHandler
     /**
      * @param Cart $cart
      *
-     * @return Country
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */

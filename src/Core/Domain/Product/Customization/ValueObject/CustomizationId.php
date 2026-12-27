@@ -27,9 +27,6 @@ class CustomizationId
         $this->customizationId = $customizationId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->customizationId;

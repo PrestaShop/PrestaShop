@@ -78,8 +78,6 @@ class AdminControllerTest extends TestCase
      * Check if html in trans is not escaped by trans method but escaped with htmlspecialchars on parameters
      *
      * @param string $controllerClass
-     *
-     * @return void
      */
     #[DataProvider('getControllersClasses')]
     public function testTrans(string $controllerClass): void
@@ -95,8 +93,6 @@ class AdminControllerTest extends TestCase
 
     /**
      * @param string $controllerClass
-     *
-     * @return void
      */
     #[DataProvider('getControllersClasses')]
     public function testItShouldRunTheTestedController(string $controllerClass): void

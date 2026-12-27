@@ -16,8 +16,6 @@ interface GetAttachmentInformationHandlerInterface
 {
     /**
      * @param GetAttachmentInformation $query
-     *
-     * @return AttachmentInformation
      */
     public function handle(GetAttachmentInformation $query): AttachmentInformation;
 }

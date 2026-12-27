@@ -56,8 +56,6 @@ class CategoryRepository extends AbstractObjectModelRepository
     /**
      * @param CategoryId $categoryId
      *
-     * @return Category
-     *
      * @throws CategoryNotFoundException
      */
     public function get(CategoryId $categoryId): Category
@@ -241,8 +239,6 @@ class CategoryRepository extends AbstractObjectModelRepository
      * @param CategoryId $categoryId
      * @param LanguageId $languageId
      * @param string $separator
-     *
-     * @return string
      */
     public function getBreadcrumb(CategoryId $categoryId, LanguageId $languageId, string $separator = ' > '): string
     {
@@ -429,8 +425,6 @@ class CategoryRepository extends AbstractObjectModelRepository
      *
      * @param ProductId $productId
      * @param ShopId $shopId
-     *
-     * @return CategoryId|null
      */
     public function getProductDefaultCategory(ProductId $productId, ShopId $shopId): ?CategoryId
     {

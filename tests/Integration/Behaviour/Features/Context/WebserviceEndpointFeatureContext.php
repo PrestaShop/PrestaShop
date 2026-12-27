@@ -371,8 +371,6 @@ class WebserviceEndpointFeatureContext extends AbstractPrestaShopFeatureContext
      * @param string $requestMethod
      * @param string $url
      * @param string $postFields
-     *
-     * @return string
      */
     private function requestWebservice(
         string $output,

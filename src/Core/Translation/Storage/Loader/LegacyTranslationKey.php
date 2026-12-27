@@ -54,33 +54,21 @@ class LegacyTranslationKey
         $this->hash = $hash;
     }
 
-    /**
-     * @return string
-     */
     public function getModule(): string
     {
         return $this->module;
     }
 
-    /**
-     * @return string
-     */
     public function getTheme(): string
     {
         return $this->theme;
     }
 
-    /**
-     * @return string
-     */
     public function getSource(): string
     {
         return $this->source;
     }
 
-    /**
-     * @return string
-     */
     public function getHash(): string
     {
         return $this->hash;
@@ -90,8 +78,6 @@ class LegacyTranslationKey
      * Parses a legacy translation key and returns its data
      *
      * @param string $key Legacy translation key
-     *
-     * @return LegacyTranslationKey
      *
      * @throws InvalidLegacyTranslationKeyException
      */

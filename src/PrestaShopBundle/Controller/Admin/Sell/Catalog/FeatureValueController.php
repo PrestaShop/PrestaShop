@@ -78,8 +78,6 @@ class FeatureValueController extends PrestaShopAdminController
 
     /**
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function createAction(
@@ -138,8 +136,6 @@ class FeatureValueController extends PrestaShopAdminController
      * @param int $featureId
      * @param int $featureValueId
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function editAction(
@@ -189,8 +185,6 @@ class FeatureValueController extends PrestaShopAdminController
 
     /**
      * @param FeatureValueFilters $filters
-     *
-     * @return CsvResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function exportAction(
@@ -227,8 +221,6 @@ class FeatureValueController extends PrestaShopAdminController
     /**
      * @param int $featureId
      * @param int $featureValueId
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function deleteAction(int $featureId, int $featureValueId): Response
@@ -249,8 +241,6 @@ class FeatureValueController extends PrestaShopAdminController
     /**
      * @param int $featureId
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function bulkDeleteAction(int $featureId, Request $request): Response
@@ -308,8 +298,6 @@ class FeatureValueController extends PrestaShopAdminController
      * Changes feature value position
      *
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function updatePositionAction(

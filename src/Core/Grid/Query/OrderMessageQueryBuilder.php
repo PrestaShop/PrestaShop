@@ -92,8 +92,6 @@ final class OrderMessageQueryBuilder implements DoctrineQueryBuilderInterface
 
     /**
      * @param SearchCriteriaInterface $criteria
-     *
-     * @return QueryBuilder
      */
     private function buildBaseQuery(SearchCriteriaInterface $criteria): QueryBuilder
     {

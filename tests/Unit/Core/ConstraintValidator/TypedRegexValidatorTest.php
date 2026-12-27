@@ -353,8 +353,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
 
     /**
      * @param string $value
-     *
-     * @return void
      */
     #[DataProvider('getDataForDiscountCodeTest')]
     public function testDiscountCode(string $value, bool $expectSuccess): void
@@ -373,8 +371,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
 
     /**
      * @param string $value
-     *
-     * @return void
      */
     #[DataProvider('getDataForLinkRewriteTest')]
     public function testLinkRewriteType(string $value, string $allowAccentedChars, bool $expectSuccess): void
@@ -574,9 +570,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         ];
     }
 
-    /**
-     * @return Generator
-     */
     public function getInvalidCharactersForUpc(): Generator
     {
         yield ['1234567890013'];
@@ -609,9 +602,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         yield [','];
     }
 
-    /**
-     * @return Generator
-     */
     public function getInvalidCharactersForEan13(): Generator
     {
         yield ['10000000000014'];
@@ -644,9 +634,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         yield [','];
     }
 
-    /**
-     * @return Generator
-     */
     public function getInvalidCharactersForIsbn(): Generator
     {
         yield ['12345678901234567890123412345678901234-33'];
@@ -678,9 +665,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         yield [','];
     }
 
-    /**
-     * @return Generator
-     */
     public function getInvalidCharactersForReference(): Generator
     {
         yield ['='];
@@ -691,9 +675,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         yield [';'];
     }
 
-    /**
-     * @return Generator
-     */
     public function getInvalidCharactersForUrl(): Generator
     {
         yield ['!'];
@@ -709,9 +690,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         yield [';'];
     }
 
-    /**
-     * @return Generator
-     */
     public function getInvalidCharactersForModuleName(): Generator
     {
         yield ['~'];
@@ -783,9 +761,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         yield ['|'];
     }
 
-    /**
-     * @return Generator
-     */
     public function getInvalidCharactersForWebServiceKey(): Generator
     {
         yield ['~'];
@@ -819,9 +794,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         yield [' '];
     }
 
-    /**
-     * @return Generator
-     */
     public function getInvalidZipCodeFormats(): Generator
     {
         yield ['A'];
@@ -857,9 +829,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         yield [','];
     }
 
-    /**
-     * @return Generator
-     */
     public function getInvalidCharactersForDiscountCode(): Generator
     {
         yield ['!'];
@@ -904,9 +873,6 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         ];
     }
 
-    /**
-     * @return TypedRegexValidator
-     */
     protected function createValidator(): TypedRegexValidator
     {
         $configurationMock = $this->createMock(ConfigurationInterface::class);

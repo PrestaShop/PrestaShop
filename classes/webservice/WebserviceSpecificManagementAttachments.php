@@ -351,8 +351,6 @@ class WebserviceSpecificManagementAttachmentsCore implements WebserviceSpecificM
      * @param string $message
      * @param array $params
      * @param string $domain
-     *
-     * @return string
      */
     protected function trans(string $message, array $params, string $domain): string
     {

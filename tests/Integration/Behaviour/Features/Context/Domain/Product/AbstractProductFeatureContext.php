@@ -45,8 +45,6 @@ abstract class AbstractProductFeatureContext extends AbstractDomainFeatureContex
      *  http://myshop.com/img/p/4/5/45-small_default.jpg
      *
      * @param string $imageUrl
-     *
-     * @return string
      */
     protected function getRealImageUrl(string $imageUrl): string
     {
@@ -84,8 +82,6 @@ abstract class AbstractProductFeatureContext extends AbstractDomainFeatureContex
      *  http://myshop.com/img/c/4.jpg
      *
      * @param string $imageUrl
-     *
-     * @return string
      */
     protected function getRealCategoryImageUrl(string $imageUrl): string
     {
@@ -107,8 +103,6 @@ abstract class AbstractProductFeatureContext extends AbstractDomainFeatureContex
     /**
      * @param string $reference
      * @param int|null $shopId
-     *
-     * @return ProductForEditing
      */
     protected function getProductForEditing(string $reference, ?int $shopId = null): ProductForEditing
     {
@@ -305,8 +299,6 @@ abstract class AbstractProductFeatureContext extends AbstractDomainFeatureContex
 
     /**
      * @param string $outOfStock
-     *
-     * @return int
      */
     protected function convertOutOfStockToInt(string $outOfStock): int
     {
@@ -322,8 +314,6 @@ abstract class AbstractProductFeatureContext extends AbstractDomainFeatureContex
 
     /**
      * @param string $outOfStock
-     *
-     * @return int
      */
     protected function convertPackStockTypeToInt(string $outOfStock): int
     {
@@ -357,8 +347,6 @@ abstract class AbstractProductFeatureContext extends AbstractDomainFeatureContex
 
     /**
      * @param string $manufacturerReference
-     *
-     * @return int
      */
     protected function getManufacturerId(string $manufacturerReference): int
     {

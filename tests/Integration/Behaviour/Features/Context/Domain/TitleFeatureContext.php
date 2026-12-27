@@ -202,8 +202,6 @@ class TitleFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $reference
-     *
-     * @return EditableTitle
      */
     protected function getTitleForEdition(string $reference): EditableTitle
     {

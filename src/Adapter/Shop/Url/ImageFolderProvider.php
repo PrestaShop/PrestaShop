@@ -40,8 +40,6 @@ class ImageFolderProvider implements UrlProviderInterface
 
     /**
      * Create a link to product images base folder.
-     *
-     * @return string
      */
     public function getUrl(): string
     {

@@ -171,8 +171,6 @@ class DiscountControllerCore extends FrontController
      * Prepares a single row of voucher table to show it to customer.
      *
      * @param array $voucher
-     *
-     * @return array
      */
     protected function buildCartRuleFromVoucher(array $voucher): array
     {

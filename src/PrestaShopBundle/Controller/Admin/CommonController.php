@@ -54,8 +54,6 @@ class CommonController extends PrestaShopAdminController
      * - Created orders
      * - Registered customers
      * - New messages.
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', 'AdminOrders') || is_granted('read', 'AdminCustomers') || is_granted('read', 'AdminCustomerThreads')", message: 'You do not have permission to view this.')]
     public function notificationsAction(): JsonResponse
@@ -70,8 +68,6 @@ class CommonController extends PrestaShopAdminController
      * Update the last time a notification type has been seen.
      *
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', 'AdminOrders') || is_granted('read', 'AdminCustomers') || is_granted('read', 'AdminCustomerThreads')", message: 'You do not have permission to view this.')]
     public function notificationsAckAction(Request $request): JsonResponse
@@ -220,8 +216,6 @@ class CommonController extends PrestaShopAdminController
      * @param int $total
      * @param string $view full|quicknav To change default template used to render the content
      * @param string $prefix Indicates the params prefix (eg: ?limit=10&offset=20 -> ?scope[limit]=10&scope[offset]=20)
-     *
-     * @return Response
      */
     public function paginationAction(Request $request, ?int $limit = 10, ?int $offset = 0, ?int $total = 0, string $view = 'full', string $prefix = ''): Response
     {
@@ -319,8 +313,6 @@ class CommonController extends PrestaShopAdminController
      * @param Tools $tools
      * @param string $title
      * @param string $footer
-     *
-     * @return Response
      */
     public function renderSidebarAction(
         Request $request,
@@ -339,8 +331,6 @@ class CommonController extends PrestaShopAdminController
      * Renders a KPI row.
      *
      * @param KpiRowInterface $kpiRow
-     *
-     * @return Response
      */
     public function renderKpiRowAction(
         KpiRowInterface $kpiRow,
@@ -355,8 +345,6 @@ class CommonController extends PrestaShopAdminController
      * @param string $controller
      * @param string $action
      * @param string $filterId
-     *
-     * @return JsonResponse
      *
      * @throws \Doctrine\ORM\OptimisticLockException
      */
@@ -444,8 +432,6 @@ class CommonController extends PrestaShopAdminController
 
     /**
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function updatePositionAction(

@@ -32,9 +32,6 @@ class MinimalQuantityException extends CartException
         $this->minimalQuantity = $minimalQuantity;
     }
 
-    /**
-     * @return int
-     */
     public function getMinimalQuantity(): int
     {
         return $this->minimalQuantity;

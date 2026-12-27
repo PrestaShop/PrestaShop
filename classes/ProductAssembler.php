@@ -35,8 +35,6 @@ class ProductAssemblerCore
      *
      * @param array $rawProduct
      *
-     * @return array
-     *
      * @throws PrestaShopDatabaseException
      */
     private function addMissingProductFields(array $rawProduct): array
@@ -59,8 +57,6 @@ class ProductAssemblerCore
      * Add missing product fields to multiple products.
      *
      * @param array $rawProducts
-     *
-     * @return array
      *
      * @throws PrestaShopDatabaseException
      */
@@ -97,8 +93,6 @@ class ProductAssemblerCore
      * Return the SQL query to get all product fields.
      *
      * @param array $productIds
-     *
-     * @return string
      */
     private function getSqlQueryProductFields(array $productIds): string
     {

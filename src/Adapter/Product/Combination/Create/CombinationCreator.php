@@ -239,8 +239,6 @@ class CombinationCreator
     /**
      * @param ProductId $productId
      * @param int[] $generatedCombination
-     *
-     * @return CombinationId|null
      */
     private function findMatchingCombinationId(ProductId $productId, array $generatedCombination): ?CombinationId
     {
@@ -253,8 +251,6 @@ class CombinationCreator
      * @param ProductId $productId
      * @param int[] $generatedCombination
      * @param ShopId[] $shopIds
-     *
-     * @return CombinationId
      */
     private function persistCombination(
         ProductId $productId,
@@ -313,8 +309,6 @@ class CombinationCreator
      * @param ProductId $productId
      * @param GroupedAttributeIds[] $groupedAttributeIdsList
      * @param ShopConstraint $shopConstraint
-     *
-     * @return void
      *
      * @throws CannotGenerateCombinationException
      */

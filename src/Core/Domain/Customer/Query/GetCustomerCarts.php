@@ -26,9 +26,6 @@ class GetCustomerCarts
         $this->customerId = new CustomerId($customerId);
     }
 
-    /**
-     * @return CustomerId
-     */
     public function getCustomerId(): CustomerId
     {
         return $this->customerId;

@@ -139,8 +139,6 @@ final class ChangeOrderDeliveryAddressHandler extends AbstractOrderCommandHandle
      * @param CartProductUpdate $productUpdate
      * @param Order $order
      * @param Cart $cart
-     *
-     * @return OrderDetail|null
      */
     private function getOrderDetail(CartProductUpdate $productUpdate, Order $order, Cart $cart): ?OrderDetail
     {

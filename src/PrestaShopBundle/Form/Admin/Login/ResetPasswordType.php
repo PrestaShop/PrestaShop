@@ -92,8 +92,6 @@ class ResetPasswordType extends AbstractType
     /**
      * @param int $maxLength
      * @param int|null $minLength
-     *
-     * @return Length
      */
     private function getLengthConstraint(int $maxLength, ?int $minLength = null): Length
     {
@@ -112,8 +110,6 @@ class ResetPasswordType extends AbstractType
 
     /**
      * @param int $minLength
-     *
-     * @return string
      */
     private function getMinLengthValidationMessage(int $minLength): string
     {
@@ -126,8 +122,6 @@ class ResetPasswordType extends AbstractType
 
     /**
      * @param int $maxLength
-     *
-     * @return string
      */
     private function getMaxLengthValidationMessage(int $maxLength): string
     {

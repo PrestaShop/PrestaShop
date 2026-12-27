@@ -75,8 +75,6 @@ class CsvResponse extends StreamedResponse
 
     /**
      * Returns true, if the header line should be exported.
-     *
-     * @return bool
      */
     public function isHeaderRowIncluded(): bool
     {
@@ -204,8 +202,6 @@ class CsvResponse extends StreamedResponse
      * Values starting with =, +, -, @, tab or carriage return are prefixed with a single quote.
      *
      * @param array $row
-     *
-     * @return array
      */
     private function sanitizeRow(array $row): array
     {

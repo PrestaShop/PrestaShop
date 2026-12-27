@@ -136,9 +136,6 @@ class Filters extends ParameterBag implements SearchCriteriaInterface
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function needsToBePersisted(): bool
     {
         return $this->needsToBePersisted;

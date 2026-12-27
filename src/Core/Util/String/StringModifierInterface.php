@@ -26,8 +26,6 @@ interface StringModifierInterface
      *
      * @param string $string
      * @param int $expectedLength
-     *
-     * @return string
      */
     public function cutEnd(string $string, int $expectedLength): string;
 
@@ -35,8 +33,6 @@ interface StringModifierInterface
      * Converts HTML content to readable plain text.
      *
      * @param string $html
-     *
-     * @return string
      */
     public function htmlToText(string $html): string;
 }

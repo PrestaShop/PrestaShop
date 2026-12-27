@@ -81,9 +81,6 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
         self::assertResponseStatusCodeSame(200);
     }
 
-    /**
-     * @return string
-     */
     #[Depends('testAPIIsProtectedByDefault')]
     public function testGetBearerTokenWhenAdminAPIIsEnabled(): string
     {
@@ -101,8 +98,6 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
 
     /**
      * @param string $bearerToken
-     *
-     * @return string
      */
     #[Depends('testGetBearerTokenWhenAdminAPIIsEnabled')]
     public function testAccessTokenNotFoundAfterDisablingAdminAPI(string $bearerToken): string
@@ -130,8 +125,6 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
 
     /**
      * @param string $bearerToken
-     *
-     * @return string
      */
     #[Depends('testAccessTokenNotFoundAfterDisablingAdminAPI')]
     public function testAdminAPIFeatureDisabled(string $bearerToken): string
@@ -149,8 +142,6 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
 
     /**
      * @param string $bearerToken
-     *
-     * @return string
      */
     #[Depends('testAdminAPIFeatureDisabled')]
     public function testAdminAPIFeatureMultistoreEnabled(string $bearerToken): string
@@ -174,8 +165,6 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
 
     /**
      * @param string $bearerToken
-     *
-     * @return string
      */
     #[Depends('testAdminAPIFeatureMultistoreEnabled')]
     public function testAdminAPIFeatureMultistoreSuccess(string $bearerToken): string
@@ -197,8 +186,6 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
 
     /**
      * @param string $bearerToken
-     *
-     * @return string
      */
     #[Depends('testAdminAPIFeatureMultistoreSuccess')]
     public function testAdminAPIWhenMultistoreEnabledButNotDedicatedFeatureFlag(string $bearerToken): string

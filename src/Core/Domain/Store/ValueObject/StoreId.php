@@ -31,9 +31,6 @@ class StoreId
         $this->storeId = $storeId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->storeId;

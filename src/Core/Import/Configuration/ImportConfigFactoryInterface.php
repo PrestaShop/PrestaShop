@@ -19,8 +19,6 @@ interface ImportConfigFactoryInterface
      * Build import configuration VO out of form data.
      *
      * @param Request $request
-     *
-     * @return ImportConfigInterface
      */
     public function buildFromRequest(Request $request): ImportConfigInterface;
 }

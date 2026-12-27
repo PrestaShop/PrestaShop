@@ -72,9 +72,6 @@ class IssuePartialRefundCommand extends AbstractRefundCommand
         }
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getShippingCostRefundAmount(): DecimalNumber
     {
         return $this->shippingCostRefundAmount;

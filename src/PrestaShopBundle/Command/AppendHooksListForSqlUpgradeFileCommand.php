@@ -174,8 +174,6 @@ class AppendHooksListForSqlUpgradeFileCommand extends Command
      *
      * @param HookDescription[] $hookDescriptions
      * @param string $prestashopVersion
-     *
-     * @return string
      */
     private function getSqlInsertStatement(array $hookDescriptions, string $prestashopVersion): string
     {

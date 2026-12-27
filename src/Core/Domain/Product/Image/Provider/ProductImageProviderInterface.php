@@ -17,8 +17,6 @@ interface ProductImageProviderInterface
      * @param ProductId $productId
      * @param ShopId $shopId
      *
-     * @return string
-     *
      * @throws ShopAssociationNotFound
      */
     public function getProductCoverUrl(ProductId $productId, ShopId $shopId): string;
@@ -26,8 +24,6 @@ interface ProductImageProviderInterface
     /**
      * @param CombinationId $combinationId
      * @param ShopId $shopId
-     *
-     * @return string
      *
      * @throws ShopAssociationNotFound
      */

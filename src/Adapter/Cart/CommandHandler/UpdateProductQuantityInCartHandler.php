@@ -218,8 +218,6 @@ final class UpdateProductQuantityInCartHandler extends AbstractCartHandler imple
     /**
      * @param Cart $cart
      * @param UpdateProductQuantityInCartCommand $command
-     *
-     * @return int
      */
     private function findPreviousQuantityInCart(Cart $cart, UpdateProductQuantityInCartCommand $command): int
     {

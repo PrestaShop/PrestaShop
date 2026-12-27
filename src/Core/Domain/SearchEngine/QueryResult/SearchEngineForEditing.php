@@ -42,25 +42,16 @@ class SearchEngineForEditing
         $this->queryKey = $queryKey;
     }
 
-    /**
-     * @return SearchEngineId
-     */
     public function getSearchEngineId(): SearchEngineId
     {
         return $this->searchEngineId;
     }
 
-    /**
-     * @return string
-     */
     public function getServer(): string
     {
         return $this->server;
     }
 
-    /**
-     * @return string
-     */
     public function getQueryKey(): string
     {
         return $this->queryKey;

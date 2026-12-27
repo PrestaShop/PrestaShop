@@ -32,25 +32,16 @@ class ResendOrderEmailCommand
         $this->orderHistoryId = $orderHistoryId;
     }
 
-    /**
-     * @return OrderId
-     */
     public function getOrderId(): OrderId
     {
         return $this->orderId;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderStatusId(): int
     {
         return $this->orderStatusId;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderHistoryId(): int
     {
         return $this->orderHistoryId;

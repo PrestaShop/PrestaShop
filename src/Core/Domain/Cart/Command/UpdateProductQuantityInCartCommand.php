@@ -94,17 +94,11 @@ class UpdateProductQuantityInCartCommand
         return $this->newQuantity;
     }
 
-    /**
-     * @return CombinationId|null
-     */
     public function getCombinationId(): ?CombinationId
     {
         return $this->combinationId;
     }
 
-    /**
-     * @return CustomizationId|null
-     */
     public function getCustomizationId(): ?CustomizationId
     {
         return $this->customizationId;

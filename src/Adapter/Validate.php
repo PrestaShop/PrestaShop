@@ -60,8 +60,6 @@ class Validate
      * Check for a given email validity.
      *
      * @param string $email
-     *
-     * @return bool
      */
     public function isEmail(string $email): bool
     {
@@ -132,8 +130,6 @@ class Validate
      * Check the given string is a valid object class name
      *
      * @param string $objectClassName object class name
-     *
-     * @return bool
      */
     public static function isValidObjectClassName(string $objectClassName): bool
     {

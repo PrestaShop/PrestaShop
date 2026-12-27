@@ -28,9 +28,6 @@ class RemoveAllProductsFromPackCommand
         $this->packId = new PackId($packId);
     }
 
-    /**
-     * @return PackId
-     */
     public function getPackId(): PackId
     {
         return $this->packId;

@@ -306,8 +306,6 @@ class Theme implements AddonInterface
 
     /**
      * Defines if the theme requires core.js scripts or it provides it's own implementation.
-     *
-     * @return bool
      */
     public function requiresCoreScripts(): bool
     {
@@ -319,8 +317,6 @@ class Theme implements AddonInterface
      *
      * @param string $name Framework name (e.g., 'bootstrap')
      * @param string $version Version constraint (e.g., '^5.0')
-     *
-     * @return bool
      */
     public function isCompatibleWithFramework(string $name, string $version): bool
     {

@@ -148,8 +148,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
 
     /**
      * @param ProductForEditing $productForEditing
-     *
-     * @return array
      */
     private function extractCategoriesData(ProductForEditing $productForEditing): array
     {
@@ -489,8 +487,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
 
     /**
      * @param ProductForEditing $productForEditing
-     *
-     * @return array
      */
     private function extractSEOData(ProductForEditing $productForEditing, ShopConstraint $shopConstraint): array
     {
@@ -725,8 +721,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
      * We need the opposite so we reformat this array. Also, we use the choice provider instead of the repository
      * for performance reason because it already handles an internal cache, so we don't need to perform the same
      * SQL query several times.
-     *
-     * @return array
      */
     private function getFeatureNames(): array
     {

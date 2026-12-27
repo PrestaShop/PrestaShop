@@ -69,9 +69,6 @@ class ExternalLinkExtension extends AbstractTypeExtension
         return [FormType::class];
     }
 
-    /**
-     * @return OptionsResolver
-     */
     private function getExternalLinkResolver(): OptionsResolver
     {
         $externalLinkResolver = new OptionsResolver();

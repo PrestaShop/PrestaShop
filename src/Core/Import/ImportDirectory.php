@@ -50,8 +50,6 @@ final class ImportDirectory
      *
      * A subdirectory, not the import root: FileFinder lists the root at depth 0 and excludes only
      * index.php, so a working file there would show up in the merchant's uploaded-file dropdown.
-     *
-     * @return string
      */
     public function getWorkingDir(): string
     {
@@ -60,8 +58,6 @@ final class ImportDirectory
 
     /**
      * One job's working file: the normalized copy every batch reads from, named after the job.
-     *
-     * @return string
      */
     public function getWorkingFile(string $importJobUuid): string
     {

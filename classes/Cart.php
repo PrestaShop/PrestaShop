@@ -1081,8 +1081,6 @@ class CartCore extends ObjectModel
      * @param int|null $addressId Customer's address id (for tax calculation)
      * @param Context $shopContext
      * @param array|false|null $specificPriceOutput
-     *
-     * @return array
      */
     private function getCartPrices(
         array $productRow,
@@ -1158,8 +1156,6 @@ class CartCore extends ObjectModel
      * @param int|null $addressId Customer's address id (for tax calculation)
      * @param Context $shopContext
      * @param array|false|null $specificPriceOutput
-     *
-     * @return float|null
      */
     private function getCartPriceFromCatalog(
         int $productId,
@@ -1202,8 +1198,6 @@ class CartCore extends ObjectModel
      * @param int|null $addressId Customer's address id (for tax calculation)
      * @param Context $shopContext
      * @param array|false|null $specificPriceOutput
-     *
-     * @return array
      */
     private function getOrderPrices(
         array $productRow,
@@ -2491,8 +2485,6 @@ class CartCore extends ObjectModel
      * 3. Creation date (older = higher priority)
      *
      * @param array $cartRules
-     *
-     * @return array
      */
     protected function sortCartRulesByPriority(array $cartRules): array
     {
@@ -5125,8 +5117,6 @@ class CartCore extends ObjectModel
     }
 
     /**
-     * @return Country
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -5144,8 +5134,6 @@ class CartCore extends ObjectModel
      *
      * @param array $summary
      * @param bool $refresh
-     *
-     * @return array
      */
     private function alterSummaryForDisplay(array $summary, bool $refresh = false): array
     {

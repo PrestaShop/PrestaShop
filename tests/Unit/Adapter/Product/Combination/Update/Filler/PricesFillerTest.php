@@ -37,9 +37,6 @@ class PricesFillerTest extends CombinationFillerTestCase
         );
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUpdatablePropertiesFilling(): iterable
     {
         $command = $this->getEmptyCommand()
@@ -78,9 +75,6 @@ class PricesFillerTest extends CombinationFillerTestCase
         ];
     }
 
-    /**
-     * @return PricesFiller
-     */
     private function getFiller(): PricesFiller
     {
         return new PricesFiller();

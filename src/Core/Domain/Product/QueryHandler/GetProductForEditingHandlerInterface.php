@@ -19,8 +19,6 @@ interface GetProductForEditingHandlerInterface
     /**
      * @param GetProductForEditing $query
      *
-     * @return ProductForEditing
-     *
      * @throws ProductNotFoundException
      * @throws ProductShopAssociationNotFoundException
      */

@@ -1766,8 +1766,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
      * @param int $productId
      * @param int $combinationId
      * @param int $orderId
-     *
-     * @return int|null
      */
     private function getSpecificPriceId(int $productId, int $combinationId, int $orderId): ?int
     {
@@ -1780,8 +1778,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $productName
-     *
-     * @return FoundProduct
      *
      * @throws RuntimeException
      */
@@ -1890,8 +1886,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
      * @param string $orderReference
      * @param string|null $combinationName
      * @param int|null $orderInvoiceId
-     *
-     * @return array
      */
     private function getOrderDetailFromOrder(
         string $productName,
@@ -1948,8 +1942,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
      *
      * @param int $orderId
      *
-     * @return PrestaShopCollection
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -1976,8 +1968,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param int $orderId
      * @param string $cartRuleName
-     *
-     * @return OrderDiscountForViewing|null
      */
     private function getOrderDiscountByName(int $orderId, string $cartRuleName): ?OrderDiscountForViewing
     {
@@ -2074,8 +2064,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param int $orderId
      * @param int $productId
-     *
-     * @return TaxCalculator
      *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException

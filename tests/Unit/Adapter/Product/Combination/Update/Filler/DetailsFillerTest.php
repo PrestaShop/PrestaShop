@@ -37,9 +37,6 @@ class DetailsFillerTest extends CombinationFillerTestCase
         );
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUpdatablePropertiesFilling(): iterable
     {
         $command = $this->getEmptyCommand()
@@ -88,9 +85,6 @@ class DetailsFillerTest extends CombinationFillerTestCase
         ];
     }
 
-    /**
-     * @return DetailsFiller
-     */
     private function getFiller(): DetailsFiller
     {
         return new DetailsFiller();

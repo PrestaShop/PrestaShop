@@ -52,8 +52,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param array<int, string> $localizedNames
      * @param ShopId[] $associatedShopIds
-     *
-     * @return Feature
      */
     public function create(
         array $localizedNames,
@@ -70,8 +68,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param Feature $feature
-     *
-     * @return void
      *
      * @throws CoreException
      */
@@ -124,8 +120,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param FeatureId $featureId
      * @param LanguageId $languageId
-     *
-     * @return string
      *
      * @throws FeatureNotFoundException
      */
@@ -180,8 +174,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param array|null $filters
-     *
-     * @return int
      */
     public function getFeaturesCount(?array $filters = []): int
     {
@@ -330,9 +322,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
         return array_values($features);
     }
 
-    /**
-     * @return QueryBuilder
-     */
     private function getFeaturesQueryBuilder(): QueryBuilder
     {
         // Filters not handled yet

@@ -29,8 +29,6 @@ class TranslationFinder
      * @param string $locale the Symfony (not the PrestaShop one) locale
      * @param string|null $pattern a regular expression
      *
-     * @return MessageCatalogue
-     *
      * @throws TranslationFilesNotFoundException
      */
     public function getCatalogueFromPaths(array $paths, string $locale, ?string $pattern = null): MessageCatalogue
@@ -42,8 +40,6 @@ class TranslationFinder
 
     /**
      * @param MessageCatalogueInterface $catalogue
-     *
-     * @return MessageCatalogue
      */
     private function removeTrailingLocaleFromDomains(MessageCatalogueInterface $catalogue): MessageCatalogue
     {
@@ -66,8 +62,6 @@ class TranslationFinder
     /**
      * @param string[] $paths
      * @param string $pattern
-     *
-     * @return Finder
      *
      * @throws TranslationFilesNotFoundException
      */
@@ -95,8 +89,6 @@ class TranslationFinder
     /**
      * @param Finder $translationFiles
      * @param string $locale
-     *
-     * @return MessageCatalogue
      */
     private function buildCatalogueFromFiles(Finder $translationFiles, string $locale): MessageCatalogue
     {
@@ -121,8 +113,6 @@ class TranslationFinder
     /**
      * @param SplFileInfo $file
      * @param string $locale
-     *
-     * @return string
      */
     private function getDomainFromFile(SplFileInfo $file, string $locale): string
     {

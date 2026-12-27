@@ -256,33 +256,21 @@ class AddOrderStateCommand
         $this->originalName = $originalName;
     }
 
-    /**
-     * @return string|null
-     */
     public function getFilePathName(): ?string
     {
         return $this->pathName;
     }
 
-    /**
-     * @return int|null
-     */
     public function getFileSize(): ?int
     {
         return $this->fileSize;
     }
 
-    /**
-     * @return string|null
-     */
     public function getMimeType(): ?string
     {
         return $this->mimeType;
     }
 
-    /**
-     * @return string|null
-     */
     public function getOriginalName(): ?string
     {
         return $this->originalName;

@@ -41,25 +41,16 @@ class CartSummary
         $this->totalPrice = $totalPrice;
     }
 
-    /**
-     * @return int
-     */
     public function getCartId(): int
     {
         return $this->cartId;
     }
 
-    /**
-     * @return string
-     */
     public function getCreationDate(): string
     {
         return $this->creationDate;
     }
 
-    /**
-     * @return string
-     */
     public function getTotalPrice(): string
     {
         return $this->totalPrice;

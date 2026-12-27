@@ -29,17 +29,11 @@ class OrderMessageDateForViewing
         $this->dateFormat = $dateFormat;
     }
 
-    /**
-     * @return DateTimeImmutable
-     */
     public function getDate(): DateTimeImmutable
     {
         return $this->date;
     }
 
-    /**
-     * @return string
-     */
     public function getFormat(): string
     {
         return $this->date->format($this->dateFormat);

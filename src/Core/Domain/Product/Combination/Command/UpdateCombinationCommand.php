@@ -132,17 +132,11 @@ class UpdateCombinationCommand
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return CombinationId
-     */
     public function getCombinationId(): CombinationId
     {
         return $this->combinationId;
     }
 
-    /**
-     * @return bool|null
-     */
     public function isDefault(): ?bool
     {
         return $this->isDefault;
@@ -162,8 +156,6 @@ class UpdateCombinationCommand
 
     /**
      * @deprecated since 9.0 will be removed in 10.0
-     *
-     * @return Gtin|null
      */
     public function getEan13(): ?Gtin
     {
@@ -182,9 +174,6 @@ class UpdateCombinationCommand
         return $this->setGtin($gtin);
     }
 
-    /**
-     * @return Gtin|null
-     */
     public function getGtin(): ?Gtin
     {
         return $this->gtin;
@@ -202,9 +191,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return Isbn|null
-     */
     public function getIsbn(): ?Isbn
     {
         return $this->isbn;
@@ -222,9 +208,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getMpn(): ?string
     {
         return $this->mpn;
@@ -242,9 +225,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return Reference|null
-     */
     public function getReference(): ?Reference
     {
         return $this->reference;
@@ -262,9 +242,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return Upc|null
-     */
     public function getUpc(): ?Upc
     {
         return $this->upc;
@@ -282,9 +259,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return DecimalNumber|null
-     */
     public function getImpactOnWeight(): ?DecimalNumber
     {
         return $this->impactOnWeight;
@@ -302,9 +276,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return DecimalNumber|null
-     */
     public function getImpactOnPrice(): ?DecimalNumber
     {
         return $this->impactOnPrice;
@@ -322,9 +293,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return DecimalNumber|null
-     */
     public function getEcoTax(): ?DecimalNumber
     {
         return $this->ecoTax;
@@ -342,9 +310,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return DecimalNumber|null
-     */
     public function getImpactOnUnitPrice(): ?DecimalNumber
     {
         return $this->impactOnUnitPrice;
@@ -362,9 +327,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return DecimalNumber|null
-     */
     public function getWholesalePrice(): ?DecimalNumber
     {
         return $this->wholesalePrice;
@@ -382,9 +344,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
     public function getMinimalQuantity(): ?int
     {
         return $this->minimalQuantity;
@@ -402,9 +361,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return LowStockThreshold|null
-     */
     public function getLowStockThreshold(): ?LowStockThreshold
     {
         return $this->lowStockThreshold;
@@ -422,9 +378,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return DateTimeInterface|null
-     */
     public function getAvailableDate(): ?DateTimeInterface
     {
         return $this->availableDate;
@@ -482,9 +435,6 @@ class UpdateCombinationCommand
         return $this;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

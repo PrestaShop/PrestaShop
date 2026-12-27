@@ -28,9 +28,6 @@ class DeleteCustomerSessionCommand
         $this->sessionId = new CustomerSessionId($sessionId);
     }
 
-    /**
-     * @return CustomerSessionId
-     */
     public function getCustomerSessionId(): CustomerSessionId
     {
         return $this->sessionId;

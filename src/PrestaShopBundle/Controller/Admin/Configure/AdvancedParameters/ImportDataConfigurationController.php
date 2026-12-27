@@ -34,8 +34,6 @@ class ImportDataConfigurationController extends PrestaShopAdminController
      * Shows import data page where the configuration of importable data and the final step of import is handled.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse|Response
      */
     #[DemoRestricted(redirectRoute: 'admin_import')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
@@ -87,8 +85,6 @@ class ImportDataConfigurationController extends PrestaShopAdminController
      * Create import data match configuration.
      *
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_import')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_import')]
@@ -124,8 +120,6 @@ class ImportDataConfigurationController extends PrestaShopAdminController
      * Delete import data match configuration.
      *
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_import')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_import')]
@@ -142,8 +136,6 @@ class ImportDataConfigurationController extends PrestaShopAdminController
      * Get import data match configuration.
      *
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_import')]
     public function getAction(

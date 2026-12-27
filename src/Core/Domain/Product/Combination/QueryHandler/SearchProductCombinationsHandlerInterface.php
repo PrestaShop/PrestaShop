@@ -13,8 +13,6 @@ interface SearchProductCombinationsHandlerInterface
 {
     /**
      * @param SearchProductCombinations $query
-     *
-     * @return ProductCombinationsCollection
      */
     public function handle(SearchProductCombinations $query): ProductCombinationsCollection;
 }

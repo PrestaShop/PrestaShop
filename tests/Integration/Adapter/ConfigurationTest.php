@@ -237,9 +237,6 @@ class ConfigurationTest extends KernelTestCase
         return $values;
     }
 
-    /**
-     * @return iterable
-     */
     public function hasProvider(): iterable
     {
         // simple test when value doesn't exist and we ask for it in all shop context
@@ -362,9 +359,6 @@ class ConfigurationTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @return iterable
-     */
     public function getProvider(): iterable
     {
         // simple case: get an all shop config value
@@ -505,9 +499,6 @@ class ConfigurationTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @return iterable
-     */
     public function getWithStrictParameterProvider(): iterable
     {
         // try getting a non existing value for a aingle shop, with is strict = true => should not inherit from parent group

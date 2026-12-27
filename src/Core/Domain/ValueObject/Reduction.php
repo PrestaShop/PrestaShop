@@ -63,17 +63,11 @@ class Reduction
         $this->value = $decimalValue;
     }
 
-    /**
-     * @return string
-     */
     public function getType(): string
     {
         return $this->type;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getValue(): DecimalNumber
     {
         return $this->value;

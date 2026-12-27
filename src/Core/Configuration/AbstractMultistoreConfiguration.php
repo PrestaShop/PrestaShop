@@ -48,9 +48,6 @@ abstract class AbstractMultistoreConfiguration implements DataConfigurationInter
 
     abstract protected function buildResolver(): OptionsResolver;
 
-    /**
-     * @return ShopConstraint|null
-     */
     public function getShopConstraint(): ?ShopConstraint
     {
         if ($this->shopContext->isAllShopContext()) {
@@ -92,8 +89,6 @@ abstract class AbstractMultistoreConfiguration implements DataConfigurationInter
      * - In all shop context, all fields are required
      *
      * @param array $configurationInputValues
-     *
-     * @return bool
      */
     public function validateConfiguration(array $configurationInputValues): bool
     {

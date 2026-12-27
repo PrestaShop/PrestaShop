@@ -48,9 +48,6 @@ class EditOrderAddressCommand extends AbstractEditAddressCommand
         $this->setAddressType($addressType);
     }
 
-    /**
-     * @return OrderId
-     */
     public function getOrderId(): OrderId
     {
         return $this->orderId;

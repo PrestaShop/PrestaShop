@@ -45,8 +45,6 @@ class ConfigYamlLoader extends FileLoader
 
     /**
      * Returns the parsed config after the YAML file has been loaded.
-     *
-     * @return array
      */
     public function getConfig(): array
     {

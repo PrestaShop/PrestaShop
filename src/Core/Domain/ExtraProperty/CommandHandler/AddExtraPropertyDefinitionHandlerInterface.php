@@ -19,8 +19,6 @@ interface AddExtraPropertyDefinitionHandlerInterface
 {
     /**
      * @param AddExtraPropertyDefinitionCommand $command
-     *
-     * @return ExtraPropertyDefinitionId
      */
     public function handle(AddExtraPropertyDefinitionCommand $command): ExtraPropertyDefinitionId;
 }

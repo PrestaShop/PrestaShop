@@ -151,9 +151,6 @@ final class ImageTypeGridDefinitionFactory extends AbstractGridDefinitionFactory
         return $columns;
     }
 
-    /**
-     * @return RowActionCollection
-     */
     private function getRowActions(): RowActionCollection
     {
         $rowActionCollection = new RowActionCollection();

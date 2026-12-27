@@ -298,8 +298,6 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
     /**
      * @param CartProductUpdate[] $creationUpdates
      * @param CartProductUpdate[] $cartProducts
-     *
-     * @return array
      */
     private function getCreatedCartProducts(
         array $creationUpdates,
@@ -327,8 +325,6 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
      *
      * @param array $productList
      * @param array $searchedProduct
-     *
-     * @return array|null
      */
     private function getMatchingProduct(array $productList, array $searchedProduct): ?array
     {

@@ -44,8 +44,6 @@ class SecurityController extends PrestaShopAdminController
 {
     /**
      * Show sessions listing page.
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -81,8 +79,6 @@ class SecurityController extends PrestaShopAdminController
      * Process the Security general configuration form.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_security')]
     public function processGeneralFormAction(
@@ -101,8 +97,6 @@ class SecurityController extends PrestaShopAdminController
      * Process the Security password policy configuration form.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_security')]
     public function processPasswordPolicyFormAction(
@@ -123,8 +117,6 @@ class SecurityController extends PrestaShopAdminController
      * @param Request $request
      * @param FormHandlerInterface $formHandler
      * @param string $hookName
-     *
-     * @return RedirectResponse
      */
     protected function processForm(Request $request, FormHandlerInterface $formHandler, string $hookName): RedirectResponse
     {
@@ -156,8 +148,6 @@ class SecurityController extends PrestaShopAdminController
      * Show Employees sessions listing page.
      *
      * @param EmployeeFilters $filters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function employeeSessionAction(
@@ -187,8 +177,6 @@ class SecurityController extends PrestaShopAdminController
      * Show Customers sessions listing page.
      *
      * @param CustomerFilters $filters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function customerSessionAction(
@@ -214,9 +202,6 @@ class SecurityController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @return RedirectResponse
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function clearCustomerSessionAction(): RedirectResponse
     {
@@ -233,9 +218,6 @@ class SecurityController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_security_sessions_customer_list');
     }
 
-    /**
-     * @return RedirectResponse
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function clearEmployeeSessionAction(): RedirectResponse
     {
@@ -256,8 +238,6 @@ class SecurityController extends PrestaShopAdminController
      * Delete an employee session.
      *
      * @param int $sessionId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_security_sessions_employee_list')]
     public function deleteEmployeeSessionAction(int $sessionId): RedirectResponse
@@ -279,8 +259,6 @@ class SecurityController extends PrestaShopAdminController
      * Delete a customer session.
      *
      * @param int $sessionId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_security_sessions_customer_list')]
     public function deleteCustomerSessionAction(int $sessionId): RedirectResponse
@@ -302,8 +280,6 @@ class SecurityController extends PrestaShopAdminController
      * Bulk delete customer session.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function bulkDeleteCustomerSessionAction(Request $request): RedirectResponse
@@ -327,8 +303,6 @@ class SecurityController extends PrestaShopAdminController
      * Bulk delete employee session.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function bulkDeleteEmployeeSessionAction(Request $request): RedirectResponse
@@ -352,8 +326,6 @@ class SecurityController extends PrestaShopAdminController
      * Get human-readable error for exception.
      *
      * @param Exception $e
-     *
-     * @return array
      */
     protected function getErrorMessages(Exception $e): array
     {

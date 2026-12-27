@@ -61,9 +61,6 @@ class SearchProducts
         }
     }
 
-    /**
-     * @return AlphaIsoCode
-     */
     public function getAlphaIsoCode(): AlphaIsoCode
     {
         return $this->alphaIsoCode;
@@ -77,17 +74,11 @@ class SearchProducts
         return $this->phrase;
     }
 
-    /**
-     * @return int
-     */
     public function getResultsLimit(): int
     {
         return $this->resultsLimit;
     }
 
-    /**
-     * @return OrderId|null
-     */
     public function getOrderId(): ?OrderId
     {
         return $this->orderId;

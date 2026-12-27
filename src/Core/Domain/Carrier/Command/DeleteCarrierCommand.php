@@ -31,9 +31,6 @@ class DeleteCarrierCommand
         $this->carrierId = new CarrierId($carrierId);
     }
 
-    /**
-     * @return CarrierId
-     */
     public function getCarrierId(): CarrierId
     {
         return $this->carrierId;

@@ -38,9 +38,6 @@ class SetProductTagsCommand
         $this->setLocalizedTagsList($localizedTags);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;

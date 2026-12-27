@@ -72,8 +72,6 @@ class CountryFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $countryIsoCode
-     *
-     * @return int
      */
     public function getCountryWithIsoCode(string $countryIsoCode): int
     {

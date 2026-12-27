@@ -54,8 +54,6 @@ abstract class AbstractTypedCollection extends ArrayCollection
      * @param mixed $offset
      * @param mixed $value
      *
-     * @return void
-     *
      * @throws TypeException
      */
     public function offsetSet($offset, $value): void

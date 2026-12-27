@@ -340,8 +340,6 @@ class AttachmentCore extends ObjectModel
      * Set products ids of current attachment for association.
      *
      * @param array<int, array{id: int|string }> $products Products ids
-     *
-     * @return bool
      */
     public function setWsProducts(array $products): bool
     {

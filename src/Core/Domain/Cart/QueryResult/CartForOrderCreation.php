@@ -95,17 +95,11 @@ class CartForOrderCreation
         $this->summary = $summary;
     }
 
-    /**
-     * @return int
-     */
     public function getCartId(): int
     {
         return $this->cartId;
     }
 
-    /**
-     * @return int
-     */
     public function getCustomerId(): int
     {
         return $this->customerId;
@@ -119,17 +113,11 @@ class CartForOrderCreation
         return $this->products;
     }
 
-    /**
-     * @return int
-     */
     public function getCurrencyId(): int
     {
         return $this->currencyId;
     }
 
-    /**
-     * @return int
-     */
     public function getLangId(): int
     {
         return $this->langId;
@@ -151,17 +139,11 @@ class CartForOrderCreation
         return $this->addresses;
     }
 
-    /**
-     * @return CartShipping|null
-     */
     public function getShipping(): ?CartShipping
     {
         return $this->shipping;
     }
 
-    /**
-     * @return CartSummary
-     */
     public function getSummary(): CartSummary
     {
         return $this->summary;

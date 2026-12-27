@@ -55,9 +55,6 @@ class InvalidCancelProductException extends OrderException
         $this->refundableQuantity = $refundableQuantity;
     }
 
-    /**
-     * @return int
-     */
     public function getRefundableQuantity(): int
     {
         return $this->refundableQuantity;

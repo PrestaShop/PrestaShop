@@ -12,9 +12,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 abstract class ChoiceProviderTestCase extends TestCase
 {
-    /**
-     * @return TranslatorInterface
-     */
     protected function mockTranslator(): TranslatorInterface
     {
         $mock = $this->createMock(TranslatorInterface::class);

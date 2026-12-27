@@ -49,8 +49,6 @@ class PatternTransformer
      * @param string $currencyPattern
      * @param string $transformationType
      *
-     * @return string
-     *
      * @throws InvalidArgumentException
      */
     public function transform(string $currencyPattern, string $transformationType): string
@@ -117,8 +115,6 @@ class PatternTransformer
 
     /**
      * @param string $currencyPattern
-     *
-     * @return string
      */
     private function getRtlCharacter(string $currencyPattern): string
     {

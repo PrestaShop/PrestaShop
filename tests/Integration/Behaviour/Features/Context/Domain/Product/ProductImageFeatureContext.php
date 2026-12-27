@@ -93,8 +93,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
      * @param string $productReference
      * @param string $shopReference
      *
-     * @return void
-     *
      * @throws ShopException
      */
     public function uploadImageForSpecificShop(string $imageReference, string $fileName, string $productReference, string $shopReference): void
@@ -112,8 +110,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
      * @param string $productReference
      * @param string $shopReferences
      *
-     * @return void
-     *
      * @throws ShopException
      */
     public function uploadImageForSpecificShopCollection(string $imageReference, string $fileName, string $productReference, string $shopReferences): void
@@ -128,8 +124,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
      * @param string $imageReference
      * @param string $fileName
      * @param string $productReference
-     *
-     * @return void
      */
     public function uploadImageForAllShops(string $imageReference, string $fileName, string $productReference): void
     {
@@ -292,8 +286,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @param int $imageId
-     *
-     * @return string
      */
     private function getImageGenerationPath(int $imageId): string
     {
@@ -306,8 +298,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
     /**
      * @param int $imageId
      * @param string $imageTypeName
-     *
-     * @return string
      */
     private function parseGeneratedImagePath(int $imageId, string $imageTypeName): string
     {
@@ -396,8 +386,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
      * @param string $productReference
      * @param TableNode $table
      * @param string $shopReferences
-     *
-     * @return void
      */
     public function assertProductImagesForShops(string $productReference, TableNode $table, string $shopReferences): void
     {
@@ -450,8 +438,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
      * @Transform table:image reference,cover,shopReference
      *
      * @param TableNode $tableNode
-     *
-     * @return ShopProductImagesCollection
      */
     public function transformShopProductImagesCollection(TableNode $tableNode): ShopProductImagesCollection
     {
@@ -555,8 +541,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @param int $imageId
-     *
-     * @return string
      */
     private function getImagePath(int $imageId): string
     {
@@ -583,8 +567,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
      * @param string $fileName
      * @param string $productReference
      * @param ShopConstraint $shopConstraint
-     *
-     * @return void
      */
     private function uploadImageByShopConstraint(string $imageReference, string $fileName, string $productReference, ShopConstraint $shopConstraint): void
     {
@@ -617,8 +599,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @param TableNode $tableNode
-     *
-     * @return void
      */
     private function assertProductImages(string $productReference, TableNode $tableNode, ShopConstraint $shopConstraint): void
     {

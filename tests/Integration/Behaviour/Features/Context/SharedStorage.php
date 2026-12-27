@@ -83,8 +83,6 @@ class SharedStorage
 
     /**
      * @param string $key
-     *
-     * @return bool
      */
     public function exists(string $key): bool
     {

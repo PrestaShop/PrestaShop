@@ -135,8 +135,6 @@ class CatalogueProviderFactory
     /**
      * @param ProviderDefinitionInterface $providerDefinition
      *
-     * @return CatalogueLayersProviderInterface
-     *
      * @throws UnexpectedTranslationTypeException
      */
     public function getProvider(ProviderDefinitionInterface $providerDefinition): CatalogueLayersProviderInterface
@@ -160,8 +158,6 @@ class CatalogueProviderFactory
 
     /**
      * @param ProviderDefinitionInterface $providerDefinition
-     *
-     * @return CatalogueLayersProviderInterface
      */
     private function getCoreCatalogueProvider(ProviderDefinitionInterface $providerDefinition): CatalogueLayersProviderInterface
     {
@@ -180,8 +176,6 @@ class CatalogueProviderFactory
 
     /**
      * @param ThemeProviderDefinition $providerDefinition
-     *
-     * @return CatalogueLayersProviderInterface
      */
     private function getThemeCatalogueProvider(ThemeProviderDefinition $providerDefinition): CatalogueLayersProviderInterface
     {

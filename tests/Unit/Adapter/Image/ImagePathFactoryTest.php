@@ -25,9 +25,6 @@ class ImagePathFactoryTest extends TestCase
         $this->assertInstanceOf(ImagePathFactory::class, $imagePathFactory);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getArgumentsForSmokeTest(): Generator
     {
         yield ['/img/p/'];

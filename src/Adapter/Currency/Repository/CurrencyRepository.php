@@ -33,8 +33,6 @@ class CurrencyRepository extends AbstractObjectModelRepository
     /**
      * @param CurrencyId $currencyId
      *
-     * @return Currency
-     *
      * @throws CoreException
      * @throws CurrencyNotFoundException
      */
@@ -52,8 +50,6 @@ class CurrencyRepository extends AbstractObjectModelRepository
 
     /**
      * @param CurrencyId $currencyId
-     *
-     * @return string
      */
     public function getIsoCode(CurrencyId $currencyId): string
     {

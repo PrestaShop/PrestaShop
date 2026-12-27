@@ -46,17 +46,11 @@ class OrderDocumentsForViewing
         return $this->documents;
     }
 
-    /**
-     * @return bool
-     */
     public function canGenerateInvoice(): bool
     {
         return $this->canGenerateInvoice;
     }
 
-    /**
-     * @return bool
-     */
     public function canGenerateDeliverySlip(): bool
     {
         return $this->canGenerateDeliverySlip;

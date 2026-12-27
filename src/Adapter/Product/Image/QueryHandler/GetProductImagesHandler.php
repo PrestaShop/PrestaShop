@@ -96,8 +96,6 @@ final class GetProductImagesHandler implements GetProductImagesHandlerInterface
 
     /**
      * @param Image $image
-     *
-     * @return ProductImage
      */
     private function formatImage(Image $image, array $shopIds, ImageId $coverId): ProductImage
     {

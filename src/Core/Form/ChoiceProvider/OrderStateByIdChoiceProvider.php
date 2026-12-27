@@ -120,8 +120,6 @@ final class OrderStateByIdChoiceProvider implements FormChoiceProviderInterface,
 
     /**
      * Update name for deleted order states
-     *
-     * @return array
      */
     protected function updateOrderStatesNames(array $orderStates): array
     {

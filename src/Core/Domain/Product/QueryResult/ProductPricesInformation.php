@@ -118,97 +118,61 @@ class ProductPricesInformation
         $this->specificPricePriorities = $specificPricePriorities;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getPrice(): DecimalNumber
     {
         return $this->price;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getPriceTaxIncluded(): DecimalNumber
     {
         return $this->priceTaxIncluded;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getEcotax(): DecimalNumber
     {
         return $this->ecotax;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getEcotaxTaxIncluded(): DecimalNumber
     {
         return $this->ecotaxTaxIncluded;
     }
 
-    /**
-     * @return int
-     */
     public function getTaxRulesGroupId(): int
     {
         return $this->taxRulesGroupId;
     }
 
-    /**
-     * @return bool
-     */
     public function isOnSale(): bool
     {
         return $this->onSale;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getWholesalePrice(): DecimalNumber
     {
         return $this->wholesalePrice;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getUnitPrice(): DecimalNumber
     {
         return $this->unitPrice;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getUnitPriceTaxIncluded(): DecimalNumber
     {
         return $this->unitPriceTaxIncluded;
     }
 
-    /**
-     * @return string
-     */
     public function getUnity(): string
     {
         return $this->unity;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getUnitPriceRatio(): DecimalNumber
     {
         return $this->unitPriceRatio;
     }
 
-    /**
-     * @return PriorityList|null
-     */
     public function getSpecificPricePriorities(): ?PriorityList
     {
         return $this->specificPricePriorities;

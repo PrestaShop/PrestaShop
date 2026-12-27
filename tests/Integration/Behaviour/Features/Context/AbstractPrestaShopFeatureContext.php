@@ -43,8 +43,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
 
     /**
      * @param string $reference
-     *
-     * @return int
      */
     protected function referenceToId(string $reference): int
     {
@@ -59,8 +57,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
      * Same as referenceToId for the identities that are not integers.
      *
      * @param string $reference
-     *
-     * @return string
      */
     protected function referenceToUuid(string $reference): string
     {
@@ -125,8 +121,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
 
     /**
      * @param TableNode $tableNode
-     *
-     * @return array
      */
     protected function localizeByRows(TableNode $tableNode): array
     {
@@ -135,8 +129,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
 
     /**
      * @param TableNode $table
-     *
-     * @return array
      */
     protected function localizeByColumns(TableNode $table): array
     {
@@ -155,8 +147,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
 
     /**
      * @param array $row
-     *
-     * @return array
      */
     protected function parseLocalizedRow(array $row): array
     {
@@ -186,8 +176,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
 
     /**
      * @param string $localizedValue
-     *
-     * @return array
      */
     protected function localizeByCell(string $localizedValue): array
     {
@@ -202,17 +190,11 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
         return $localizedValues;
     }
 
-    /**
-     * @return int
-     */
     protected function getDefaultLangId(): int
     {
         return (int) $this->getConfiguration()->get('PS_LANG_DEFAULT');
     }
 
-    /**
-     * @return int
-     */
     protected function getDefaultShopId(): int
     {
         return (int) $this->getConfiguration()->get('PS_SHOP_DEFAULT');

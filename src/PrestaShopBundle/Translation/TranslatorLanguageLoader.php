@@ -39,8 +39,6 @@ class TranslatorLanguageLoader
 
     /**
      * @param bool $isAdminContext
-     *
-     * @return self
      */
     public function setIsAdminContext(bool $isAdminContext): self
     {
@@ -197,8 +195,6 @@ class TranslatorLanguageLoader
 
     /**
      * @param Theme|null $theme
-     *
-     * @return array
      */
     protected function getTranslationResourcesDirectories(?Theme $theme = null): array
     {

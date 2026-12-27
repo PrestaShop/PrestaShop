@@ -31,9 +31,6 @@ class GetReferenceCurrency
         $this->isoCode = new AlphaIsoCode($isoCode);
     }
 
-    /**
-     * @return AlphaIsoCode
-     */
     public function getIsoCode(): AlphaIsoCode
     {
         return $this->isoCode;

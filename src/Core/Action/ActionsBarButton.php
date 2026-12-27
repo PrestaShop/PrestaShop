@@ -36,9 +36,6 @@ class ActionsBarButton implements ActionsBarButtonInterface
         $this->content = $content;
     }
 
-    /**
-     * @return string
-     */
     public function getClass(): string
     {
         return $this->class;
@@ -52,9 +49,6 @@ class ActionsBarButton implements ActionsBarButtonInterface
         return $this->properties;
     }
 
-    /**
-     * @return string
-     */
     public function getContent(): string
     {
         return $this->content;

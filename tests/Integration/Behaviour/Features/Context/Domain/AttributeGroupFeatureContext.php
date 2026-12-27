@@ -188,8 +188,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
      * @Given there should be no attribute groups for shops ":shopReferences"
      *
      * @param string $shopReferences
-     *
-     * @return void
      */
     public function assertAllAttributeGroupsListForShopIsEmpty(string $shopReferences): void
     {
@@ -318,8 +316,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
      *
      * @param string $attributeGroupReference
      * @param string $shopReferences
-     *
-     * @return void
      */
     public function assertAttributesAreEmptyInGroupForShops(string $attributeGroupReference, string $shopReferences): void
     {
@@ -531,8 +527,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $reference
-     *
-     * @return EditableAttributeGroup
      */
     private function getAttributeGroup(string $reference): EditableAttributeGroup
     {

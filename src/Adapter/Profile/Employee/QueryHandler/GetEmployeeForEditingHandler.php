@@ -69,8 +69,6 @@ final class GetEmployeeForEditingHandler extends AbstractObjectModelHandler impl
 
     /**
      * @param int $imageId
-     *
-     * @return array|null
      */
     private function getAvatarUrl(int $imageId): ?array
     {

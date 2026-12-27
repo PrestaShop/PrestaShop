@@ -171,8 +171,6 @@ class SearchEnginesController extends PrestaShopAdminController
 
     /**
      * Gets error messages for exceptions.
-     *
-     * @return array
      */
     private function getErrorMessages(): array
     {

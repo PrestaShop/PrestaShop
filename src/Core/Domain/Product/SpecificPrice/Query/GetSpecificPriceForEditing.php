@@ -29,9 +29,6 @@ class GetSpecificPriceForEditing
         $this->specificPriceId = new SpecificPriceId($specificPriceId);
     }
 
-    /**
-     * @return SpecificPriceId
-     */
     public function getSpecificPriceId(): SpecificPriceId
     {
         return $this->specificPriceId;

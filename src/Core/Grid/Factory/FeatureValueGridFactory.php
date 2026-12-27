@@ -99,8 +99,6 @@ class FeatureValueGridFactory extends GridFactory
      *
      * @param GridDefinition $definition
      * @param FeatureValueFilters $featureValueFilters
-     *
-     * @return void
      */
     protected function modifyDefinition(GridDefinition $definition, FeatureValueFilters $featureValueFilters): void
     {
@@ -119,8 +117,6 @@ class FeatureValueGridFactory extends GridFactory
      *
      * @param GridDefinition $definition
      * @param FeatureValueFilters $featureValueFilters
-     *
-     * @return void
      */
     protected function addFilters(GridDefinition $definition, FeatureValueFilters $featureValueFilters): void
     {
@@ -146,8 +142,6 @@ class FeatureValueGridFactory extends GridFactory
      *
      * @param GridDefinition $definition
      * @param FeatureValueFilters $featureValueFilters
-     *
-     * @return void
      */
     protected function addGridActions(GridDefinition $definition, FeatureValueFilters $featureValueFilters): void
     {
@@ -191,8 +185,6 @@ class FeatureValueGridFactory extends GridFactory
      *
      * @param GridDefinition $definition
      * @param FeatureValueFilters $featureValueFilters
-     *
-     * @return void
      */
     protected function addBulkActions(GridDefinition $definition, FeatureValueFilters $featureValueFilters): void
     {

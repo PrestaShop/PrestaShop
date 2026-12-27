@@ -32,8 +32,6 @@ class DeleteTagHandler implements DeleteTagHandlerInterface
 
     /**
      * @param TagId $tagId
-     *
-     * @return Tag
      */
     protected function getLegacyTag(TagId $tagId): Tag
     {

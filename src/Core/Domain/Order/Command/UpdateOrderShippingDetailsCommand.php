@@ -55,33 +55,21 @@ class UpdateOrderShippingDetailsCommand
         $this->currentOrderCarrierId = $currentOrderCarrierId;
     }
 
-    /**
-     * @return OrderId
-     */
     public function getOrderId(): OrderId
     {
         return $this->orderId;
     }
 
-    /**
-     * @return int
-     */
     public function getNewCarrierId(): int
     {
         return $this->newCarrierId;
     }
 
-    /**
-     * @return string|null
-     */
     public function getShippingTrackingNumber(): ?string
     {
         return $this->trackingNumber;
     }
 
-    /**
-     * @return int
-     */
     public function getCurrentOrderCarrierId(): int
     {
         return $this->currentOrderCarrierId;

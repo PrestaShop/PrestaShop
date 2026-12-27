@@ -13,8 +13,6 @@ interface GetAttachmentForEditingHandlerInterface
 {
     /**
      * @param GetAttachmentForEditing $query
-     *
-     * @return EditableAttachment
      */
     public function handle(GetAttachmentForEditing $query): EditableAttachment;
 }

@@ -16,8 +16,6 @@ interface AddCatalogPriceRuleHandlerInterface
 {
     /**
      * @param AddCatalogPriceRuleCommand $command
-     *
-     * @return CatalogPriceRuleId
      */
     public function handle(AddCatalogPriceRuleCommand $command): CatalogPriceRuleId;
 }

@@ -43,8 +43,6 @@ class TaxComputer
      * @param DecimalNumber $priceTaxExcluded
      * @param TaxRulesGroupId $taxRulesGroupId
      * @param CountryId $countryId
-     *
-     * @return DecimalNumber
      */
     public function computePriceWithTaxes(
         DecimalNumber $priceTaxExcluded,
@@ -60,8 +58,6 @@ class TaxComputer
      * @param DecimalNumber $priceTaxIncluded
      * @param TaxRulesGroupId $taxRulesGroupId
      * @param CountryId $countryId
-     *
-     * @return DecimalNumber
      */
     public function computePriceWithoutTaxes(
         DecimalNumber $priceTaxIncluded,
@@ -78,8 +74,6 @@ class TaxComputer
      *
      * @param TaxRulesGroupId $taxRulesGroupId
      * @param CountryId $countryId
-     *
-     * @return DecimalNumber
      */
     public function getTaxRate(TaxRulesGroupId $taxRulesGroupId, CountryId $countryId): DecimalNumber
     {
@@ -101,8 +95,6 @@ class TaxComputer
      * @param TaxRulesGroupId $taxRulesGroupId
      * @param CountryId $countryId
      * @param StateId $stateId
-     *
-     * @return DecimalNumber
      */
     public function getTaxRateByState(TaxRulesGroupId $taxRulesGroupId, CountryId $countryId, StateId $stateId): DecimalNumber
     {
@@ -118,8 +110,6 @@ class TaxComputer
     /**
      * @param TaxRulesGroupId $taxRulesGroupId
      * @param CountryId $countryId
-     *
-     * @return DecimalNumber
      */
     protected function getTaxRatio(TaxRulesGroupId $taxRulesGroupId, CountryId $countryId): DecimalNumber
     {

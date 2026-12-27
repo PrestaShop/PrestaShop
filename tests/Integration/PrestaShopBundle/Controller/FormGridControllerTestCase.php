@@ -103,8 +103,6 @@ abstract class FormGridControllerTestCase extends GridControllerTestCase
     /**
      * @param string $formUrl
      * @param string $formButtonSelector
-     *
-     * @return Form
      */
     protected function getFormFromPage(string $formUrl, string $formButtonSelector): Form
     {
@@ -116,15 +114,11 @@ abstract class FormGridControllerTestCase extends GridControllerTestCase
 
     /**
      * Returns the url of the create page.
-     *
-     * @return string
      */
     abstract protected function generateCreateUrl(): string;
 
     /**
      * Returns the selector allowing to get the create form's submit button.
-     *
-     * @return string
      */
     abstract protected function getCreateSubmitButtonSelector(): string;
 
@@ -132,8 +126,6 @@ abstract class FormGridControllerTestCase extends GridControllerTestCase
      * In test environment all form handlers are decorated inside a FormHandlerChecker which allows us to get the
      * last created ID. This method must be implemented if you want to test your creation form, it returns the form
      * handler service used in your creation form.
-     *
-     * @return FormHandlerChecker
      */
     abstract protected function getFormHandlerChecker(): FormHandlerChecker;
 
@@ -141,15 +133,11 @@ abstract class FormGridControllerTestCase extends GridControllerTestCase
      * Returns the url of the edit page.
      *
      * @param array $routeParams
-     *
-     * @return string
      */
     abstract protected function generateEditUrl(array $routeParams): string;
 
     /**
      * Returns the selector allowing to get the edit form's submit button.
-     *
-     * @return string
      */
     abstract protected function getEditSubmitButtonSelector(): string;
 }

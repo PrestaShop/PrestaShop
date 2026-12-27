@@ -18,8 +18,6 @@ interface AddTaxRuleHandlerInterface
 {
     /**
      * @param AddTaxRuleCommand $command
-     *
-     * @return AddTaxRuleResult
      */
     public function handle(AddTaxRuleCommand $command): AddTaxRuleResult;
 }

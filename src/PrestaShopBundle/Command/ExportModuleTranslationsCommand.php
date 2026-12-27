@@ -287,8 +287,6 @@ class ExportModuleTranslationsCommand extends Command
      *
      * @param string $localeOrIso
      *
-     * @return string
-     *
      * @throws Exception
      */
     private function resolveLocale(string $localeOrIso): string

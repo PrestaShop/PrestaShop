@@ -70,49 +70,31 @@ class AddVirtualProductFileCommand
         $this->expirationDate = $expirationDate;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return string
-     */
     public function getFilePath(): string
     {
         return $this->filePath;
     }
 
-    /**
-     * @return string
-     */
     public function getDisplayName(): string
     {
         return $this->displayName;
     }
 
-    /**
-     * @return DateTimeInterface|null
-     */
     public function getExpirationDate(): ?DateTimeInterface
     {
         return $this->expirationDate;
     }
 
-    /**
-     * @return int|null
-     */
     public function getAccessDays(): ?int
     {
         return $this->accessDays;
     }
 
-    /**
-     * @return int|null
-     */
     public function getDownloadTimesLimit(): ?int
     {
         return $this->downloadTimesLimit;

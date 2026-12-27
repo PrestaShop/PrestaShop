@@ -45,8 +45,6 @@ abstract class CombinationFillerTestCase extends TestCase
     /**
      * This method mocks combination into its default state.
      * Feel free to override it if needed for specific test cases.
-     *
-     * @return Combination
      */
     protected function mockDefaultCombination(): Combination
     {
@@ -57,9 +55,6 @@ abstract class CombinationFillerTestCase extends TestCase
         return $combination;
     }
 
-    /**
-     * @return UpdateCombinationCommand
-     */
     protected function getEmptyCommand(): UpdateCombinationCommand
     {
         return new UpdateCombinationCommand(self::COMBINATION_ID, ShopConstraint::shop(self::DEFAULT_SHOP_ID));

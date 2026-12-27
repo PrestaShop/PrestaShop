@@ -45,33 +45,21 @@ class AddressCreationCustomerInformation
         $this->lastName = $lastName;
     }
 
-    /**
-     * @return CustomerId
-     */
     public function getCustomerId(): CustomerId
     {
         return $this->customerId;
     }
 
-    /**
-     * @return string
-     */
     public function getFirstName(): string
     {
         return $this->firstName;
     }
 
-    /**
-     * @return string
-     */
     public function getLastName(): string
     {
         return $this->lastName;
     }
 
-    /**
-     * @return string|null
-     */
     public function getCompany(): ?string
     {
         return $this->company;
@@ -79,8 +67,6 @@ class AddressCreationCustomerInformation
 
     /**
      * @param string $company
-     *
-     * @return AddressCreationCustomerInformation
      */
     public function setCompany(string $company): AddressCreationCustomerInformation
     {

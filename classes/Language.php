@@ -769,8 +769,6 @@ class LanguageCore extends ObjectModel implements LanguageInterface
      * Provides locale by language id (e.g. en-US, fr-FR, ru-RU)
      *
      * @param int $langId
-     *
-     * @return string|null
      */
     public static function getLocaleById(int $langId): ?string
     {
@@ -1319,8 +1317,6 @@ class LanguageCore extends ObjectModel implements LanguageInterface
      * @param array $langPack
      * @param array $errors
      * @param bool $overwriteTemplates
-     *
-     * @return bool
      */
     private static function generateEmailsLanguagePack($langPack, &$errors = [], $overwriteTemplates = false): bool
     {
@@ -1408,8 +1404,6 @@ class LanguageCore extends ObjectModel implements LanguageInterface
      * @param string $iso Language ISO code
      * @param array $params Optional parameters for self::checkAndAddLanguage
      * @param array $errors
-     *
-     * @return bool
      *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -1703,8 +1697,6 @@ class LanguageCore extends ObjectModel implements LanguageInterface
      *
      * @param string $type IETF language tag
      * @param string $locale self::PACK_TYPE_SYMFONY|self::PACK_TYPE_EMAILS
-     *
-     * @return bool
      */
     public static function translationPackIsInCache(string $locale, string $type = self::PACK_TYPE_SYMFONY): bool
     {

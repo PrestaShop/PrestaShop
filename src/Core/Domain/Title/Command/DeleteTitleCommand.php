@@ -28,9 +28,6 @@ class DeleteTitleCommand
         $this->titleId = new TitleId($titleId);
     }
 
-    /**
-     * @return TitleId
-     */
     public function getTitleId(): TitleId
     {
         return $this->titleId;

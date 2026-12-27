@@ -28,9 +28,6 @@ class ImageTypeId
         $this->imageTypeId = $imageTypeId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->imageTypeId;

@@ -67,9 +67,6 @@ class ThemeTranslationsFactoryTest extends TestCase
         $this->factory->createCatalogue($theme, $locale);
     }
 
-    /**
-     * @return array
-     */
     public static function getThemeAndLocale(): array
     {
         return [

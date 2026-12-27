@@ -24,8 +24,6 @@ class CheckoutProcessProviderResolver
      *
      * @param CheckoutSession $session
      * @param TranslatorComponent $translator
-     *
-     * @return CheckoutProcess|null
      */
     public function resolve(CheckoutSession $session, TranslatorComponent $translator): ?CheckoutProcess
     {

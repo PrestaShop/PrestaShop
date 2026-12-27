@@ -38,9 +38,6 @@ class RedirectTarget
         return $this->value === static::NO_TARGET;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;

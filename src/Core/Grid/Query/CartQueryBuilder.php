@@ -80,8 +80,6 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Format cart status query.
-     *
-     * @return string
      */
     private function getCartStatusQuery(): string
     {
@@ -98,8 +96,6 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
      * Gets query builder with the common sql used for displaying carts list and applying filter actions.
      *
      * @param SearchCriteriaInterface $searchCriteria
-     *
-     * @return QueryBuilder
      *
      * @throws InvalidArgumentException
      */
@@ -175,8 +171,6 @@ final class CartQueryBuilder extends AbstractDoctrineQueryBuilder
      *
      * @param QueryBuilder $qb
      * @param array<string, mixed> $filters
-     *
-     * @return void
      */
     private function applyFilters(QueryBuilder $qb, array $filters): void
     {

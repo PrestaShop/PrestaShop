@@ -57,8 +57,6 @@ class UserTranslatedCatalogueFinder extends AbstractCatalogueFinder
      * Returns the translation catalogue for the provided locale
      *
      * @param string $locale
-     *
-     * @return MessageCatalogue
      */
     public function getCatalogue(string $locale): MessageCatalogue
     {

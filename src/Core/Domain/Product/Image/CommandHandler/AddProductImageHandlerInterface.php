@@ -16,8 +16,6 @@ interface AddProductImageHandlerInterface
 {
     /**
      * @param AddProductImageCommand $command
-     *
-     * @return ImageId
      */
     public function handle(AddProductImageCommand $command): ImageId;
 }

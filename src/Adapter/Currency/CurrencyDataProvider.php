@@ -139,8 +139,6 @@ class CurrencyDataProvider implements CurrencyDataProviderInterface
 
     /**
      * Returns default Currency set in Configuration
-     *
-     * @return Currency
      */
     public function getDefaultCurrency(): Currency
     {

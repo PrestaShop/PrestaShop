@@ -42,8 +42,6 @@ class TranslationController extends ApiController
      * Show translations for 1 domain & 1 locale given & 1 theme given (optional).
      *
      * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function listDomainTranslationAction(Request $request): JsonResponse
@@ -344,8 +342,6 @@ class TranslationController extends ApiController
      * @param array $search Search strings
      * @param string|null $selectedValue Depends on the type. It's a theme name if type = "themes" or a module name if type = "modules"
      *
-     * @return array
-     *
      * @throws Exception
      */
     private function getTree(string $lang, string $type, array $search, ?string $selectedValue = null): array
@@ -362,8 +358,6 @@ class TranslationController extends ApiController
 
     /**
      * @param string|array $search
-     *
-     * @return array
      */
     private function searchExpressionToArray($search): array
     {

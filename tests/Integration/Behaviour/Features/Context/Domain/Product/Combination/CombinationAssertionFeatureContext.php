@@ -72,8 +72,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
      * @Transform table:combination detail,value
      *
      * @param TableNode $tableNode
-     *
-     * @return CombinationDetails
      */
     public function transformDetails(TableNode $tableNode): CombinationDetails
     {
@@ -115,8 +113,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
      * @Transform table:combination price detail,value
      *
      * @param TableNode $tableNode
-     *
-     * @return CombinationPrices
      */
     public function transformCombinationPrices(TableNode $tableNode): CombinationPrices
     {
@@ -154,8 +150,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
 
     /**
      * @Then I should get error that it is not allowed to perform update using both - delta and fixed quantity
-     *
-     * @return void
      */
     public function assertLastErrorIsDuplicateQuantityUpdate(): void
     {
@@ -202,8 +196,6 @@ class CombinationAssertionFeatureContext extends AbstractCombinationFeatureConte
      * @Transform table:combination stock detail,value
      *
      * @param TableNode $tableNode
-     *
-     * @return CombinationStock
      */
     public function transformCombinationStock(TableNode $tableNode): CombinationStock
     {

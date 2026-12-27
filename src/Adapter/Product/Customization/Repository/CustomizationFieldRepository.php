@@ -62,8 +62,6 @@ class CustomizationFieldRepository extends AbstractMultiShopObjectModelRepositor
      *
      * @param CustomizationFieldId $fieldId
      *
-     * @return CustomizationField
-     *
      * @throws CoreException
      */
     public function get(CustomizationFieldId $fieldId): CustomizationField
@@ -81,8 +79,6 @@ class CustomizationFieldRepository extends AbstractMultiShopObjectModelRepositor
     /**
      * @param CustomizationFieldId $fieldId
      * @param ShopId $shopId
-     *
-     * @return CustomizationField
      *
      * @throws CoreException
      */
@@ -103,8 +99,6 @@ class CustomizationFieldRepository extends AbstractMultiShopObjectModelRepositor
      * @param CustomizationField $customizationField
      * @param ShopId[] $shopIds
      * @param int $errorCode
-     *
-     * @return CustomizationFieldId
      *
      * @throws CoreException
      */

@@ -1067,8 +1067,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param string $cartReference
      * @param string $productName
-     *
-     * @return bool
      */
     private function productIsInCart(string $cartReference, string $productName): bool
     {
@@ -1087,8 +1085,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param string $cartReference
      * @param bool $hideDiscounts
-     *
-     * @return CartForOrderCreation
      */
     private function getCartForOrderCreationByReference(string $cartReference, bool $hideDiscounts = true): CartForOrderCreation
     {
@@ -1102,8 +1098,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $voucherCode
-     *
-     * @return CartRule
      */
     private function createCommonCartRule(string $voucherCode): CartRule
     {
@@ -1195,8 +1189,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
      * @Then my cart :cartReference should have the following details:
      *
      * @param TableNode $tableNode
-     *
-     * @return void
      */
     public function assertCartDetailsAfterDiscount(string $cartReference, TableNode $tableNode): void
     {
@@ -1257,8 +1249,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
      * @Then my cart :cartReference should have the following details, without hiding auto discounts:
      *
      * @param TableNode $tableNode
-     *
-     * @return void
      */
     public function assertCartDetailsAfterDiscountWihoutHidingAutoDiscounts(string $cartReference, TableNode $tableNode): void
     {
@@ -1313,8 +1303,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $reference
-     *
-     * @return Currency
      */
     private function getCurrency(string $reference): Currency
     {

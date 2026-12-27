@@ -193,8 +193,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
     }
 
     /**
-     * @return DefaultCatalogueFinder
-     *
      * @throws TranslationFilesNotFoundException
      */
     private function getDefaultCatalogueFinder(): DefaultCatalogueFinder
@@ -210,8 +208,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
     }
 
     /**
-     * @return FileTranslatedCatalogueFinder
-     *
      * @throws TranslationFilesNotFoundException
      */
     private function getCoreFileTranslatedCatalogueFinder(): FileTranslatedCatalogueFinder
@@ -226,9 +222,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
         return $this->fileTranslatedCatalogueFinder;
     }
 
-    /**
-     * @return UserTranslatedCatalogueFinder
-     */
     private function getUserTranslatedCatalogueFinder(): UserTranslatedCatalogueFinder
     {
         if (null === $this->userTranslatedCatalogueFinder) {
@@ -242,8 +235,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
     }
 
     /**
-     * @return FileTranslatedCatalogueFinder
-     *
      * @throws TranslationFilesNotFoundException
      */
     private function getModuleBuiltInFileTranslatedCatalogueFinder(): FileTranslatedCatalogueFinder
@@ -266,8 +257,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
      * Builds the catalogue including the translated wordings ONLY
      *
      * @param string $locale
-     *
-     * @return MessageCatalogue
      */
     private function buildTranslationCatalogueFromLegacyFiles(string $locale): MessageCatalogue
     {
@@ -309,8 +298,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
 
     /**
      * Returns the translations directory within the module files
-     *
-     * @return string
      */
     private function getBuiltInModuleDirectory(): string
     {
@@ -325,8 +312,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
      * Returns the cached default catalogue
      *
      * @param string $locale
-     *
-     * @return MessageCatalogue
      */
     private function getDefaultCatalogueExtractedFromTemplates(string $locale): MessageCatalogue
     {
@@ -343,8 +328,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
      * Builds the default catalogue
      *
      * @param string $locale
-     *
-     * @return MessageCatalogue
      */
     private function buildFreshDefaultCatalogueFromTemplates(string $locale): MessageCatalogue
     {
@@ -378,8 +361,6 @@ class ModuleCatalogueLayersProvider implements CatalogueLayersProviderInterface
      * The required catalogue domains format is something like ModulesModulenameDomain... : Camelcased with max 3 levels
      *
      * @param MessageCatalogue $catalogue
-     *
-     * @return MessageCatalogue
      */
     private function convertDomainsAndFilterCatalogue(MessageCatalogue $catalogue): MessageCatalogue
     {

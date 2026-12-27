@@ -35,9 +35,6 @@ class AliasIdTest extends TestCase
         new AliasId($value);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield [0];

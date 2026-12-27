@@ -39,9 +39,6 @@ class SetPackProductsCommand
         $this->setProducts($products);
     }
 
-    /**
-     * @return PackId
-     */
     public function getPackId(): PackId
     {
         return $this->packId;

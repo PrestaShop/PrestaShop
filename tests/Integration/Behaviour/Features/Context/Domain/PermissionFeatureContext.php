@@ -216,8 +216,6 @@ class PermissionFeatureContext extends AbstractDomainFeatureContext
     /**
      * Return big fat configuration object with all the data, the input employee has few impact since the object contains
      * everything anyway.
-     *
-     * @return ConfigurablePermissions
      */
     private function getConfigurablePermissions(): ConfigurablePermissions
     {

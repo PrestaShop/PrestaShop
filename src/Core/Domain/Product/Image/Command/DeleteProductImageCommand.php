@@ -28,9 +28,6 @@ class DeleteProductImageCommand
         $this->imageId = new ImageId($imageId);
     }
 
-    /**
-     * @return ImageId
-     */
     public function getImageId(): ImageId
     {
         return $this->imageId;

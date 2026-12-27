@@ -55,8 +55,6 @@ class AddressControllerTest extends FormGridControllerTestCase
 
     /**
      * @param int $initialEntityCount
-     *
-     * @return int
      */
     #[Depends('testIndex')]
     public function testCreate(int $initialEntityCount): int
@@ -93,8 +91,6 @@ class AddressControllerTest extends FormGridControllerTestCase
 
     /**
      * @param int $addressId
-     *
-     * @return int
      */
     #[Depends('testCreate')]
     public function testEdit(int $addressId): int
@@ -125,8 +121,6 @@ class AddressControllerTest extends FormGridControllerTestCase
 
     /**
      * @param int $addressId
-     *
-     * @return int
      */
     #[Depends('testEdit')]
     public function testFilters(int $addressId): int

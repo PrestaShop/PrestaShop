@@ -14,8 +14,6 @@ interface GetCustomerGroupForEditingHandlerInterface
 {
     /**
      * @param GetCustomerGroupForEditing $customerForEditingQuery
-     *
-     * @return EditableCustomerGroup
      */
     public function handle(GetCustomerGroupForEditing $customerForEditingQuery): EditableCustomerGroup;
 }

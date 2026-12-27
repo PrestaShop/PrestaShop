@@ -26,9 +26,6 @@ class GetCustomerForAddressCreation
         $this->customerEmail = $customerEmail;
     }
 
-    /**
-     * @return string
-     */
     public function getCustomerEmail(): string
     {
         return $this->customerEmail;

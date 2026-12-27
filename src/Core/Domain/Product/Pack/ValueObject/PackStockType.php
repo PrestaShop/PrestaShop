@@ -57,9 +57,6 @@ class PackStockType
         $this->setStockType($value);
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;

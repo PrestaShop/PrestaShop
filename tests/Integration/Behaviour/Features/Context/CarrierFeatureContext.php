@@ -97,8 +97,6 @@ class CarrierFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $countryName
-     *
-     * @return Country
      */
     public function getCountryWithName($countryName): Country
     {
@@ -131,8 +129,6 @@ class CarrierFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $stateName
-     *
-     * @return State
      */
     public function getStateWithName(string $stateName): State
     {

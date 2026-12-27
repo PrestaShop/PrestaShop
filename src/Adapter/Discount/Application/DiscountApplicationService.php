@@ -127,8 +127,6 @@ class DiscountApplicationService
      * @param array $newDiscountInfo Full discount info with type, priority, date_add
      * @param array $existingDiscountsWithTypes
      * @param array $incompatibleDiscounts
-     *
-     * @return DiscountApplicationResult
      */
     private function resolveByPriority(
         array $newDiscountInfo,

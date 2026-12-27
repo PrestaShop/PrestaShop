@@ -195,8 +195,6 @@ class UpdateProductFeatureContext extends AbstractProductFeatureContext
      * @param string $productReference
      * @param TableNode $table
      * @param ShopConstraint $shopConstraint
-     *
-     * @return UpdateProductCommand
      */
     private function buildUpdateProductCommand(string $productReference, TableNode $table, ShopConstraint $shopConstraint): UpdateProductCommand
     {

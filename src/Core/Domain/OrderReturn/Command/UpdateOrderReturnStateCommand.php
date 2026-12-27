@@ -39,17 +39,11 @@ class UpdateOrderReturnStateCommand
         $this->orderReturnStateId = new OrderReturnStateId($orderReturnStateId);
     }
 
-    /**
-     * @return OrderReturnId
-     */
     public function getOrderReturnId(): OrderReturnId
     {
         return $this->orderReturnId;
     }
 
-    /**
-     * @return OrderReturnStateId
-     */
     public function getOrderReturnStateId(): OrderReturnStateId
     {
         return $this->orderReturnStateId;

@@ -48,9 +48,6 @@ class ThemeProviderDefinition implements ProviderDefinitionInterface
         return ProviderDefinitionInterface::TYPE_THEMES;
     }
 
-    /**
-     * @return string
-     */
     public function getThemeName(): string
     {
         return $this->themeName;

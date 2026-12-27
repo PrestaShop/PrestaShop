@@ -91,9 +91,6 @@ class AbstractEditAddressCommand
      */
     protected $other;
 
-    /**
-     * @return string|null
-     */
     public function getAddressAlias(): ?string
     {
         return $this->addressAlias;
@@ -101,8 +98,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $addressAlias
-     *
-     * @return self
      */
     public function setAddressAlias(string $addressAlias): self
     {
@@ -111,9 +106,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getFirstName(): ?string
     {
         return $this->firstName;
@@ -121,8 +113,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $firstName
-     *
-     * @return self
      */
     public function setFirstName(string $firstName): self
     {
@@ -131,9 +121,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getLastName(): ?string
     {
         return $this->lastName;
@@ -141,8 +128,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $lastName
-     *
-     * @return self
      */
     public function setLastName(string $lastName): self
     {
@@ -151,9 +136,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getAddress(): ?string
     {
         return $this->address;
@@ -161,8 +143,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $address
-     *
-     * @return self
      */
     public function setAddress(string $address): self
     {
@@ -171,9 +151,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getCity(): ?string
     {
         return $this->city;
@@ -181,8 +158,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $city
-     *
-     * @return self
      */
     public function setCity(string $city): self
     {
@@ -191,9 +166,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getPostCode(): ?string
     {
         return $this->postCode;
@@ -201,8 +173,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $postCode
-     *
-     * @return self
      */
     public function setPostCode(string $postCode): self
     {
@@ -211,9 +181,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return CountryId|null
-     */
     public function getCountryId(): ?CountryId
     {
         return $this->countryId;
@@ -221,8 +188,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param int $countryId
-     *
-     * @return self
      *
      * @throws CountryConstraintException
      */
@@ -233,9 +198,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getDni(): ?string
     {
         return $this->dni;
@@ -243,8 +205,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $dni
-     *
-     * @return self
      */
     public function setDni(string $dni): self
     {
@@ -253,9 +213,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getCompany(): ?string
     {
         return $this->company;
@@ -263,8 +220,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $company
-     *
-     * @return self
      */
     public function setCompany(string $company): self
     {
@@ -273,9 +228,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getVatNumber(): ?string
     {
         return $this->vatNumber;
@@ -283,8 +235,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $vatNumber
-     *
-     * @return self
      */
     public function setVatNumber(string $vatNumber): self
     {
@@ -293,9 +243,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getAddress2(): ?string
     {
         return $this->address2;
@@ -303,8 +250,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $address2
-     *
-     * @return self
      */
     public function setAddress2(string $address2): self
     {
@@ -313,9 +258,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return StateIdInterface|null
-     */
     public function getStateId(): ?StateIdInterface
     {
         return $this->stateId;
@@ -323,8 +265,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param int $stateId
-     *
-     * @return self
      *
      * @throws StateConstraintException
      */
@@ -335,9 +275,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getHomePhone(): ?string
     {
         return $this->homePhone;
@@ -345,8 +282,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $homePhone
-     *
-     * @return self
      */
     public function setHomePhone(string $homePhone): self
     {
@@ -355,9 +290,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getMobilePhone(): ?string
     {
         return $this->mobilePhone;
@@ -365,8 +297,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $mobilePhone
-     *
-     * @return self
      */
     public function setMobilePhone(string $mobilePhone): self
     {
@@ -375,9 +305,6 @@ class AbstractEditAddressCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getOther(): ?string
     {
         return $this->other;
@@ -385,8 +312,6 @@ class AbstractEditAddressCommand
 
     /**
      * @param string $other
-     *
-     * @return self
      */
     public function setOther(string $other): self
     {

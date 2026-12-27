@@ -351,8 +351,6 @@ class CustomerFeatureContext extends AbstractDomainFeatureContext
      * @Transform table:firstName,lastName,email,birthday,companyName
      *
      * @param TableNode $customersTable
-     *
-     * @return array
      */
     public function transformCustomers(TableNode $customersTable): array
     {

@@ -15,8 +15,6 @@ interface DeleteSpecificPriceHandlerInterface
 {
     /**
      * @param DeleteSpecificPriceCommand $command
-     *
-     * @return void
      */
     public function handle(DeleteSpecificPriceCommand $command): void;
 }

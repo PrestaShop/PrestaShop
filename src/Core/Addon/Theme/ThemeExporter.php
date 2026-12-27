@@ -133,8 +133,6 @@ class ThemeExporter
     /**
      * @param string $sourceDir
      * @param string $destinationFileName
-     *
-     * @return bool
      */
     private function createZip(string $sourceDir, string $destinationFileName): bool
     {

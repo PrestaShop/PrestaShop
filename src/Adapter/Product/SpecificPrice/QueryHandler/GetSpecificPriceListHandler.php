@@ -132,8 +132,6 @@ class GetSpecificPriceListHandler implements GetSpecificPriceListHandlerInterfac
 
     /**
      * @param array<string, string|null> $specificPrice
-     *
-     * @return string|null
      */
     private function buildCustomerFullName(array $specificPrice): ?string
     {

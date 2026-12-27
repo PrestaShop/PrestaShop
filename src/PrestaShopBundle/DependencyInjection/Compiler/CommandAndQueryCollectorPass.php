@@ -89,8 +89,6 @@ class CommandAndQueryCollectorPass implements CompilerPassInterface
      * @param ReflectionAttribute[] $handlerAttributes
      * @param array{0: array{'method': string, 'handles': string}} $value
      * @param string[] $commands
-     *
-     * @return void
      */
     private function processHandlerAttributes(array $handlerAttributes, array $value, array &$commands): void
     {

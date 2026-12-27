@@ -138,8 +138,6 @@ class TranslationService
      * @param string $locale
      * @param array $search
      *
-     * @return array
-     *
      * @throws Exception
      */
     public function getTranslationsTree(
@@ -170,8 +168,6 @@ class TranslationService
      * @param string $locale
      * @param string $domain
      * @param array|null $search
-     *
-     * @return array
      *
      * @throws Exception
      *

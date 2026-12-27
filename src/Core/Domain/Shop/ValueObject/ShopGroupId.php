@@ -29,9 +29,6 @@ class ShopGroupId
         $this->shopGroupId = $shopGroupId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->shopGroupId;

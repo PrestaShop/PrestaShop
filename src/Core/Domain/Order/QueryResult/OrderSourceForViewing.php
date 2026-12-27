@@ -46,33 +46,21 @@ class OrderSourceForViewing
         $this->keywords = $keywords;
     }
 
-    /**
-     * @return string
-     */
     public function getHttpReferer(): string
     {
         return $this->httpReferer;
     }
 
-    /**
-     * @return string
-     */
     public function getRequestUri(): string
     {
         return $this->requestUri;
     }
 
-    /**
-     * @return DateTimeImmutable
-     */
     public function getAddedAt(): DateTimeImmutable
     {
         return $this->addedAt;
     }
 
-    /**
-     * @return string
-     */
     public function getKeywords(): string
     {
         return $this->keywords;

@@ -43,25 +43,16 @@ class UpdateCartAddressesCommand
         $this->setNewInvoiceAddressId($newInvoiceAddressId);
     }
 
-    /**
-     * @return CartId
-     */
     public function getCartId(): CartId
     {
         return $this->cartId;
     }
 
-    /**
-     * @return AddressId
-     */
     public function getNewDeliveryAddressId(): AddressId
     {
         return $this->newDeliveryAddressId;
     }
 
-    /**
-     * @return AddressId
-     */
     public function getNewInvoiceAddressId(): AddressId
     {
         return $this->newInvoiceAddressId;

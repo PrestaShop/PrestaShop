@@ -33,8 +33,6 @@ class ToolsTest extends TestCase
      * @param string $url
      * @param string $expected
      * @param string $physicalUri
-     *
-     * @return void
      */
     #[DataProvider('getUrlsToSanitize')]
     public function testSanitizeAdminUrl(string $url, string $expected, string $physicalUri = ''): void

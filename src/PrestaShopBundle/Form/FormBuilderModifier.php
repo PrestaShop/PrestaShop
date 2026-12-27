@@ -55,8 +55,6 @@ class FormBuilderModifier
 
     /**
      * @param FormBuilderInterface $formBuilder
-     *
-     * @return array
      */
     private function cleanAllChildren(FormBuilderInterface $formBuilder): array
     {

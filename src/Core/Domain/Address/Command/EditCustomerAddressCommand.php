@@ -29,9 +29,6 @@ class EditCustomerAddressCommand extends AbstractEditAddressCommand
         $this->addressId = new AddressId($addressId);
     }
 
-    /**
-     * @return AddressId
-     */
     public function getAddressId(): AddressId
     {
         return $this->addressId;

@@ -148,9 +148,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         $testedObject->updateConfiguration($confValues);
     }
 
-    /**
-     * @return array
-     */
     public function provideShopConstraints(): array
     {
         return [
@@ -160,9 +157,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         ];
     }
 
-    /**
-     * @return iterable
-     */
     public function updateDataProvider(): iterable
     {
         // First test changes the config for all shops which impacts also shop and shopGroup

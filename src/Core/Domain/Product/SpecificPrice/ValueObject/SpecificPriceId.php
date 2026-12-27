@@ -27,9 +27,6 @@ class SpecificPriceId
         $this->specificPriceId = $specificPriceId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->specificPriceId;

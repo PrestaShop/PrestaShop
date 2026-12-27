@@ -134,17 +134,11 @@ class UpdateExtraPropertyDefinitionCommand
         $this->id = new ExtraPropertyDefinitionId($id);
     }
 
-    /**
-     * @return ExtraPropertyDefinitionId
-     */
     public function getId(): ExtraPropertyDefinitionId
     {
         return $this->id;
     }
 
-    /**
-     * @return bool|null
-     */
     public function getDisplayFront(): ?bool
     {
         return $this->displayFront;
@@ -152,8 +146,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param bool $displayFront
-     *
-     * @return self
      */
     public function setDisplayFront(bool $displayFront): self
     {
@@ -162,9 +154,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this;
     }
 
-    /**
-     * @return bool|null
-     */
     public function getRequired(): ?bool
     {
         return $this->required;
@@ -172,8 +161,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param bool $required
-     *
-     * @return self
      */
     public function setRequired(bool $required): self
     {
@@ -182,9 +169,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this;
     }
 
-    /**
-     * @return bool|null
-     */
     public function getNullable(): ?bool
     {
         return $this->nullable;
@@ -192,8 +176,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param bool $nullable
-     *
-     * @return self
      */
     public function setNullable(bool $nullable): self
     {
@@ -202,9 +184,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
     public function getSize(): ?int
     {
         return $this->size;
@@ -212,8 +191,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param int $size
-     *
-     * @return self
      */
     public function setSize(int $size): self
     {
@@ -232,8 +209,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param list<string>|null $enumValues
-     *
-     * @return self
      */
     public function setEnumValues(?array $enumValues): self
     {
@@ -242,9 +217,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this;
     }
 
-    /**
-     * @return ExtraPropertySqlIndex|null
-     */
     public function getSqlIndex(): ?ExtraPropertySqlIndex
     {
         return $this->sqlIndex;
@@ -252,8 +224,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param ExtraPropertySqlIndex $sqlIndex
-     *
-     * @return self
      */
     public function setSqlIndex(ExtraPropertySqlIndex $sqlIndex): self
     {
@@ -262,9 +232,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getLabelWording(): ?string
     {
         return $this->labelWording;
@@ -272,8 +239,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param string|null $labelWording
-     *
-     * @return self
      */
     public function setLabelWording(?string $labelWording): self
     {
@@ -282,9 +247,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getLabelDomain(): ?string
     {
         return $this->labelDomain;
@@ -292,8 +254,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param string|null $labelDomain
-     *
-     * @return self
      */
     public function setLabelDomain(?string $labelDomain): self
     {
@@ -302,9 +262,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getDescriptionWording(): ?string
     {
         return $this->descriptionWording;
@@ -312,8 +269,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param string|null $descriptionWording
-     *
-     * @return self
      */
     public function setDescriptionWording(?string $descriptionWording): self
     {
@@ -322,9 +277,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getDescriptionDomain(): ?string
     {
         return $this->descriptionDomain;
@@ -332,8 +284,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param string|null $descriptionDomain
-     *
-     * @return self
      */
     public function setDescriptionDomain(?string $descriptionDomain): self
     {
@@ -356,8 +306,6 @@ class UpdateExtraPropertyDefinitionCommand
      *                                 (one per line or comma-separated, e.g. "NotBlank\nLength(min: 2, max: 64)");
      *                                 null or empty removes every constraint
      *
-     * @return self
-     *
      * @throws ExtraPropertyConstraintException when the DSL cannot be parsed
      */
     public function setConstraints(?string $constraints): self
@@ -374,9 +322,6 @@ class UpdateExtraPropertyDefinitionCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getFormType(): ?string
     {
         return $this->formType;
@@ -384,8 +329,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param string|null $formType
-     *
-     * @return self
      */
     public function setFormType(?string $formType): self
     {
@@ -404,8 +347,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param array<string, mixed>|null $formOptions
-     *
-     * @return self
      */
     public function setFormOptions(?array $formOptions): self
     {
@@ -424,8 +365,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param list<string>|null $associatedForms
-     *
-     * @return self
      */
     public function setAssociatedForms(?array $associatedForms): self
     {
@@ -444,8 +383,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param list<string>|null $associatedGrids
-     *
-     * @return self
      */
     public function setAssociatedGrids(?array $associatedGrids): self
     {
@@ -464,8 +401,6 @@ class UpdateExtraPropertyDefinitionCommand
 
     /**
      * @param list<string>|null $associatedApis
-     *
-     * @return self
      */
     public function setAssociatedApis(?array $associatedApis): self
     {
@@ -491,8 +426,6 @@ class UpdateExtraPropertyDefinitionCommand
      * ProtectedModuleExtraPropertyDefinitionException.
      *
      * @param list<int> $associatedShopIds Empty = revert to the fallback behavior
-     *
-     * @return self
      */
     public function setAssociatedShopIds(array $associatedShopIds): self
     {

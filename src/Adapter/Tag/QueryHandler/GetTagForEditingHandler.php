@@ -72,8 +72,6 @@ class GetTagForEditingHandler implements GetTagForEditingHandlerInterface
 
     /**
      * @param TagId $tagId
-     *
-     * @return Tag
      */
     protected function getLegacyTagObject(TagId $tagId): Tag
     {

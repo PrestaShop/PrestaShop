@@ -14,8 +14,6 @@ class FileSizeConverter
     /**
      * @param int $bytes
      * @param int $precision
-     *
-     * @return string
      */
     public function convert(int $bytes, int $precision = 2): string
     {

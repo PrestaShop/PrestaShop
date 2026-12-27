@@ -270,8 +270,6 @@ class OrderStateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $orderStateReference
-     *
-     * @return EditableOrderState|null
      */
     private function getOrderState(string $orderStateReference): ?EditableOrderState
     {

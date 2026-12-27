@@ -29,9 +29,6 @@ class SupplierId implements SupplierIdInterface
         $this->value = $supplierId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;

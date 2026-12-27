@@ -84,8 +84,6 @@ final class AddOfficialCurrencyHandler extends AbstractCurrencyHandler implement
 
     /**
      * @param AddCurrencyCommand $command
-     *
-     * @return int
      */
     private function getPrecision(AddCurrencyCommand $command): int
     {
@@ -103,8 +101,6 @@ final class AddOfficialCurrencyHandler extends AbstractCurrencyHandler implement
 
     /**
      * @param string $isoCode
-     *
-     * @return string
      *
      * @throws CurrencyNotFoundException
      */

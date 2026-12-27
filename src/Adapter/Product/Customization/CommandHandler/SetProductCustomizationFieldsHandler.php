@@ -88,8 +88,6 @@ class SetProductCustomizationFieldsHandler implements SetProductCustomizationFie
      * @param ProductId $productId
      * @param CustomizationFieldDTO $customizationFieldDTO
      * @param ShopId $shopId
-     *
-     * @return CustomizationField
      */
     private function buildEntityFromDTO(ProductId $productId, CustomizationFieldDTO $customizationFieldDTO, ShopId $shopId): CustomizationField
     {

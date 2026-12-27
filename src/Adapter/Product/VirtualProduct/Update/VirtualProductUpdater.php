@@ -77,8 +77,6 @@ class VirtualProductUpdater
      * @param string $filePath
      * @param VirtualProductFile $virtualProductFile
      *
-     * @return VirtualProductFileId
-     *
      * @throws InvalidProductTypeException
      * @throws VirtualProductFileConstraintException
      */

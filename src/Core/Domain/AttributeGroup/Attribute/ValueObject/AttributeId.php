@@ -29,9 +29,6 @@ final class AttributeId
         $this->attributeId = $attributeId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->attributeId;

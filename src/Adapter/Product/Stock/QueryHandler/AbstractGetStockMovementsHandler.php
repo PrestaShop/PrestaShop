@@ -100,8 +100,6 @@ abstract class AbstractGetStockMovementsHandler
     /**
      * @param array<string, string|int|null> $historyRow
      * @param array<int, array<string, mixed>> $apiClients indexed by stock movement id
-     *
-     * @return StockMovement
      */
     protected function createEditionStockMovement(array $historyRow, array $apiClients = []): StockMovement
     {
@@ -135,8 +133,6 @@ abstract class AbstractGetStockMovementsHandler
     /**
      * @param array<string, string|int|null> $historyRow
      * @param array<int, array<string, mixed>> $apiClients indexed by stock movement id
-     *
-     * @return StockMovement
      */
     protected function createOrdersStockMovement(array $historyRow, array $apiClients = []): StockMovement
     {

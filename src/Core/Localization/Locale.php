@@ -80,8 +80,6 @@ class Locale implements LocaleInterface
      * Get this locale's code (simplified IETF tag syntax)
      * Combination of ISO 639-1 (2-letters language code) and ISO 3166-2 (2-letters region code)
      * eg: fr-FR, en-US.
-     *
-     * @return string
      */
     public function getCode(): string
     {

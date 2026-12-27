@@ -41,9 +41,6 @@ class CombinationListForEditing
         return $this->combinations;
     }
 
-    /**
-     * @return int
-     */
     public function getTotalCombinationsCount(): int
     {
         return $this->totalCombinationsCount;

@@ -148,8 +148,6 @@ class GetCombinationIdsFeatureContext extends AbstractCombinationFeatureContext
     /**
      * @param string $productReference
      * @param int $shopId
-     *
-     * @return string
      */
     private function getSearchCriteriaKey(string $productReference, int $shopId): string
     {

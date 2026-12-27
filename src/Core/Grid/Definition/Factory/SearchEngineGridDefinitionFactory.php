@@ -177,8 +177,6 @@ final class SearchEngineGridDefinitionFactory extends AbstractFilterableGridDefi
 
     /**
      * Provides search engines grid row actions.
-     *
-     * @return RowActionCollectionInterface
      */
     private function getRowActions(): RowActionCollectionInterface
     {

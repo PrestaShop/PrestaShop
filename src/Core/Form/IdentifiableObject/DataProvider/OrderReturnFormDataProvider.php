@@ -86,8 +86,6 @@ class OrderReturnFormDataProvider implements FormDataProviderInterface
 
     /**
      * @param OrderReturnForEditing $orderReturnForEditing
-     *
-     * @return string
      */
     private function buildOrderReturnInformation(OrderReturnForEditing $orderReturnForEditing): string
     {

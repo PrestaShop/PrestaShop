@@ -35,9 +35,6 @@ class BulkToggleStateStatusCommand
         $this->expectedStatus = $expectedStatus;
     }
 
-    /**
-     * @return bool
-     */
     public function getExpectedStatus(): bool
     {
         return $this->expectedStatus;

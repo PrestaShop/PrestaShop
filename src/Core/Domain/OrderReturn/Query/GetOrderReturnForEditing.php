@@ -31,9 +31,6 @@ class GetOrderReturnForEditing
         $this->orderReturnId = new OrderReturnId($orderReturnId);
     }
 
-    /**
-     * @return OrderReturnId
-     */
     public function getOrderReturnId(): OrderReturnId
     {
         return $this->orderReturnId;

@@ -31,9 +31,6 @@ class VirtualProductFileCommandsBuilderTest extends AbstractProductCommandBuilde
         $this->assertEquals($expectedCommands, $builtCommands);
     }
 
-    /**
-     * @return Generator
-     */
     public function getExpectedCommands(): Generator
     {
         yield [

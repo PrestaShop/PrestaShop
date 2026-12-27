@@ -190,8 +190,6 @@ class CommandBuilder
      * @param array $data
      * @param object $singleShopCommand
      * @param object|null $allShopsCommand
-     *
-     * @return object
      */
     private function getAppropriateCommand(
         CommandField $commandField,

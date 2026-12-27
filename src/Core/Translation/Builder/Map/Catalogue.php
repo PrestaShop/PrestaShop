@@ -29,8 +29,6 @@ class Catalogue
 
     /**
      * @param Domain $domain
-     *
-     * @return Catalogue
      */
     public function addDomain(Domain $domain): self
     {
@@ -42,10 +40,7 @@ class Catalogue
     }
 
     /** Returns a single Domain DTO.
-     *
      * @param string $domainName
-     *
-     * @return Domain|null
      */
     public function getDomain(string $domainName): ?Domain
     {
@@ -80,8 +75,6 @@ class Catalogue
 
     /**
      * @param bool $withMetadata
-     *
-     * @return array
      */
     public function toArray(bool $withMetadata = true): array
     {

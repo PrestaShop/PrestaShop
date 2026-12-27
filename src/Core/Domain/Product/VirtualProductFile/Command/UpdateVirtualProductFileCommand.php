@@ -51,17 +51,11 @@ class UpdateVirtualProductFileCommand
         $this->virtualProductFileId = new VirtualProductFileId($virtualProductFileId);
     }
 
-    /**
-     * @return VirtualProductFileId
-     */
     public function getVirtualProductFileId(): VirtualProductFileId
     {
         return $this->virtualProductFileId;
     }
 
-    /**
-     * @return string|null
-     */
     public function getFilePath(): ?string
     {
         return $this->filePath;
@@ -75,9 +69,6 @@ class UpdateVirtualProductFileCommand
         $this->filePath = $filePath;
     }
 
-    /**
-     * @return string|null
-     */
     public function getDisplayName(): ?string
     {
         return $this->displayName;
@@ -91,9 +82,6 @@ class UpdateVirtualProductFileCommand
         $this->displayName = $displayName;
     }
 
-    /**
-     * @return DateTimeInterface|null
-     */
     public function getExpirationDate(): ?DateTimeInterface
     {
         return $this->expirationDate;
@@ -107,9 +95,6 @@ class UpdateVirtualProductFileCommand
         $this->expirationDate = $expirationDate;
     }
 
-    /**
-     * @return int|null
-     */
     public function getAccessDays(): ?int
     {
         return $this->accessDays;
@@ -123,9 +108,6 @@ class UpdateVirtualProductFileCommand
         $this->accessDays = $accessDays;
     }
 
-    /**
-     * @return int|null
-     */
     public function getDownloadTimesLimit(): ?int
     {
         return $this->downloadTimesLimit;

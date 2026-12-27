@@ -89,8 +89,6 @@ class FeatureQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * @param SearchCriteriaInterface $searchCriteria
      *
-     * @return QueryBuilder
-     *
      * @throws InvalidArgumentException
      */
     private function getQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder

@@ -16,8 +16,6 @@ interface AddAttributeGroupHandlerInterface
 {
     /**
      * @param AddAttributeGroupCommand $command
-     *
-     * @return AttributeGroupId
      */
     public function handle(AddAttributeGroupCommand $command): AttributeGroupId;
 }

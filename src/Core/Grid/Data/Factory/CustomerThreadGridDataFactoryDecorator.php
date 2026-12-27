@@ -49,8 +49,6 @@ final class CustomerThreadGridDataFactoryDecorator implements GridDataFactoryInt
 
     /**
      * @param RecordCollectionInterface $customerThreads
-     *
-     * @return RecordCollection
      */
     private function applyModifications(RecordCollectionInterface $customerThreads): RecordCollection
     {

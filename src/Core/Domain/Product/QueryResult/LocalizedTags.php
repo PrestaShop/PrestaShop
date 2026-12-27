@@ -33,9 +33,6 @@ class LocalizedTags
         $this->tags = $tags;
     }
 
-    /**
-     * @return int
-     */
     public function getLanguageId(): int
     {
         return $this->languageId;

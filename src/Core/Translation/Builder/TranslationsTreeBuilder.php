@@ -47,8 +47,6 @@ class TranslationsTreeBuilder
      * @param string $locale
      * @param array $search
      *
-     * @return array
-     *
      * @throws TranslationFilesNotFoundException
      * @throws UnexpectedTranslationTypeException
      */

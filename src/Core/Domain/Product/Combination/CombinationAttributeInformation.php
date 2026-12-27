@@ -51,33 +51,21 @@ class CombinationAttributeInformation
         $this->attributeName = $attributeName;
     }
 
-    /**
-     * @return int
-     */
     public function getAttributeGroupId(): int
     {
         return $this->attributeGroupId;
     }
 
-    /**
-     * @return string
-     */
     public function getAttributeGroupName(): string
     {
         return $this->attributeGroupName;
     }
 
-    /**
-     * @return int
-     */
     public function getAttributeId(): int
     {
         return $this->attributeId;
     }
 
-    /**
-     * @return string
-     */
     public function getAttributeName(): string
     {
         return $this->attributeName;

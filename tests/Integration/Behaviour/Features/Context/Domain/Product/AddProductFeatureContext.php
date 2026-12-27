@@ -41,8 +41,6 @@ class AddProductFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then I should get error that stock available quantity is invalid
-     *
-     * @return void
      */
     public function assertLastErrorIsInvalidStockAvailableQuantity(): void
     {

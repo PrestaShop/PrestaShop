@@ -51,17 +51,11 @@ class ProductFeatureValue
         $this->custom = $custom;
     }
 
-    /**
-     * @return int
-     */
     public function getFeatureId(): int
     {
         return $this->featureId;
     }
 
-    /**
-     * @return int
-     */
     public function getFeatureValueId(): int
     {
         return $this->featureValueId;
@@ -75,9 +69,6 @@ class ProductFeatureValue
         return $this->localizedValues;
     }
 
-    /**
-     * @return bool
-     */
     public function isCustom(): bool
     {
         return $this->custom;

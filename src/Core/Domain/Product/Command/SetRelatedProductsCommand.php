@@ -38,9 +38,6 @@ class SetRelatedProductsCommand
         $this->setRelatedProductIds($relatedProductIds);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;

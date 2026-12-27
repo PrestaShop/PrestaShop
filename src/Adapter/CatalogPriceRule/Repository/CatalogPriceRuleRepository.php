@@ -72,8 +72,6 @@ class CatalogPriceRuleRepository
     /**
      * @param ProductId $productId
      * @param LanguageId $langId
-     *
-     * @return int
      */
     public function countByProductId(ProductId $productId, LanguageId $langId): int
     {
@@ -86,8 +84,6 @@ class CatalogPriceRuleRepository
     /**
      * @param LanguageId $langId
      * @param ProductId $productId
-     *
-     * @return QueryBuilder
      */
     private function getCatalogPriceRulesQueryBuilder(LanguageId $langId, ProductId $productId): QueryBuilder
     {

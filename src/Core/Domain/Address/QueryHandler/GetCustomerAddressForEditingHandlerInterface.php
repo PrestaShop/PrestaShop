@@ -16,8 +16,6 @@ interface GetCustomerAddressForEditingHandlerInterface
 {
     /**
      * @param GetCustomerAddressForEditing $query
-     *
-     * @return EditableCustomerAddress
      */
     public function handle(GetCustomerAddressForEditing $query): EditableCustomerAddress;
 }

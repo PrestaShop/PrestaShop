@@ -31,9 +31,6 @@ class DeleteSupplierLogoImageCommand
         $this->supplierId = new SupplierId($supplierId);
     }
 
-    /**
-     * @return SupplierId
-     */
     public function getSupplierId(): SupplierId
     {
         return $this->supplierId;

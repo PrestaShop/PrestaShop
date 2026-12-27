@@ -30,9 +30,6 @@ class CarrierReferenceIdTest extends TestCase
         new CarrierReferenceId($invalidValue);
     }
 
-    /**
-     * @return iterable
-     */
     public static function getInvalidValues(): iterable
     {
         yield [0];

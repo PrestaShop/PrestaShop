@@ -22,8 +22,6 @@ class ValueObjectNormalizerTest extends TestCase
     /**
      * @param mixed $data
      * @param bool $expectedSupport
-     *
-     * @return void
      */
     #[DataProvider('getSupportsNormalizationValues')]
     public function testSupportsNormalization(mixed $data, bool $expectedSupport): void
@@ -45,8 +43,6 @@ class ValueObjectNormalizerTest extends TestCase
      * @param mixed $data
      * @param mixed $expectedNormalization
      * @param array $context
-     *
-     * @return void
      */
     #[DataProvider('getNormalizationValues')]
     public function testNormalize(mixed $data, mixed $expectedNormalization, array $context = []): void
@@ -70,8 +66,6 @@ class ValueObjectNormalizerTest extends TestCase
     /**
      * @param mixed $data
      * @param bool $expectedSupport
-     *
-     * @return void
      */
     #[DataProvider('getSupportsDenormalizationValues')]
     public function testSupportsDenormalization(mixed $data, string $type, bool $expectedSupport): void
@@ -109,8 +103,6 @@ class ValueObjectNormalizerTest extends TestCase
      * @param string $type
      * @param mixed $expectedDenormalize
      * @param array $context
-     *
-     * @return void
      */
     #[DataProvider('getSupportsDenormalizeValues')]
     public function testDenormalize(mixed $data, string $type, mixed $expectedDenormalize, array $context = []): void

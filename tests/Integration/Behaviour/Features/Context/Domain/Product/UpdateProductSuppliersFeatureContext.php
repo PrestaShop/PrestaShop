@@ -342,8 +342,6 @@ class UpdateProductSuppliersFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @param string $productReference
-     *
-     * @return AssociatedSuppliers
      */
     private function getAssociatedSuppliers(string $productReference): AssociatedSuppliers
     {
@@ -354,8 +352,6 @@ class UpdateProductSuppliersFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @param string $productReference
-     *
-     * @return ProductSupplierOptions
      */
     private function getProductSupplierOptions(string $productReference): ProductSupplierOptions
     {

@@ -85,15 +85,13 @@ class ArrayFinder implements ArrayAccess, Countable
     }
 
     /**
-     * @param string $path selector for the value to be set
-     * @param mixed $value input value to be set inside array
-     *
-     * @return self
-     *
      * Examples of use:
      * $arrayFinder->set('a', $aNewValue);
      * $arrayFinder->set('a.e.9', $aNewValue);
      * $arrayFinder->set('4', $aNewValue);
+     *
+     * @param string $path selector for the value to be set
+     * @param mixed $value input value to be set inside array
      */
     public function set(string $path, $value): self
     {
@@ -178,8 +176,6 @@ class ArrayFinder implements ArrayAccess, Countable
      * to Symfony format [a][4][9][d][10]
      *
      * @param string $dotPath
-     *
-     * @return string
      */
     private function convertDotPathToArrayPath(string $dotPath): string
     {

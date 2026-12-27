@@ -62,8 +62,6 @@ final class RootCategoryFormDataHandler implements FormDataHandlerInterface
      *
      * @param array $data
      *
-     * @return AddRootCategoryCommand
-     *
      * @throws CategoryConstraintException
      */
     public function createAddRootCategoryCommand(array $data): AddRootCategoryCommand
@@ -98,8 +96,6 @@ final class RootCategoryFormDataHandler implements FormDataHandlerInterface
     /**
      * @param int $rootCategoryId
      * @param array $data
-     *
-     * @return EditRootCategoryCommand
      *
      * @throws CategoryConstraintException
      */

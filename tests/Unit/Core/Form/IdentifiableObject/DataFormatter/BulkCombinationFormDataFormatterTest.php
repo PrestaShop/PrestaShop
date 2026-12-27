@@ -29,9 +29,6 @@ class BulkCombinationFormDataFormatterTest extends TestCase
         $this->assertEquals($formData, $expectedFormattedData);
     }
 
-    /**
-     * @return iterable
-     */
     public static function getDataToFormat(): iterable
     {
         yield 'empty data' => [

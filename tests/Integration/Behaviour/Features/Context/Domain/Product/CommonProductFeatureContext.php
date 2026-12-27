@@ -225,8 +225,6 @@ class CommonProductFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @param string $fieldName
-     *
-     * @return int
      */
     private function getConstraintErrorCode(string $fieldName): int
     {

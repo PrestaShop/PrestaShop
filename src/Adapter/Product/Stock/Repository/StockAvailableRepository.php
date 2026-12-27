@@ -85,8 +85,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
      * shop ID from the StockAvailable group.
      *
      * @param StockAvailable $stockAvailable
-     *
-     * @return ShopId
      */
     public function getFallbackShopId(StockAvailable $stockAvailable): ShopId
     {
@@ -103,8 +101,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param StockId $stockId
-     *
-     * @return StockAvailable
      *
      * @throws CoreException
      * @throws StockAvailableNotFoundException
@@ -125,8 +121,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
      * @param ProductId $productId
      * @param ShopId $shopId
      *
-     * @return StockId
-     *
      * @throws StockAvailableNotFoundException
      */
     public function getStockIdByProduct(ProductId $productId, ShopId $shopId): StockId
@@ -146,8 +140,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param ProductId $productId
      * @param ShopId $shopId
-     *
-     * @return StockAvailable
      *
      * @throws CoreException
      * @throws StockAvailableNotFoundException
@@ -172,8 +164,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param CombinationId $combinationId
      * @param ShopId $shopId
-     *
-     * @return StockId
      *
      * @throws CoreException
      * @throws StockAvailableNotFoundException
@@ -232,8 +222,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param CombinationId $combinationId
      *
-     * @return StockAvailable
-     *
      * @throws CoreException
      * @throws StockAvailableNotFoundException
      */
@@ -247,8 +235,6 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param ProductId $productId
      * @param CombinationId|null $combinationId
-     *
-     * @return StockAvailable
      *
      * @throws CoreException
      * @throws StockAvailableNotFoundException

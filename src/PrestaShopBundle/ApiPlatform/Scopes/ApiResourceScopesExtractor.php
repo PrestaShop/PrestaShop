@@ -184,8 +184,6 @@ class ApiResourceScopesExtractor implements ApiResourceScopesExtractorInterface
      * queries or commands that don't exist yet are skipped.
      *
      * @param Operation $operation
-     *
-     * @return bool
      */
     private function skipCQRSNotFound(Operation $operation): bool
     {
@@ -213,8 +211,6 @@ class ApiResourceScopesExtractor implements ApiResourceScopesExtractorInterface
      * minVersion/maxVersion extra properties don't match the running core version are skipped.
      *
      * @param Operation $operation
-     *
-     * @return bool
      */
     private function skipIncompatibleCoreVersion(Operation $operation): bool
     {

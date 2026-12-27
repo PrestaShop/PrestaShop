@@ -55,8 +55,6 @@ abstract class AbstractBulkCommandHandler
 
     /**
      * @param Throwable[] $caughtExceptions
-     *
-     * @return BulkCommandExceptionInterface
      */
     abstract protected function buildBulkException(array $caughtExceptions): BulkCommandExceptionInterface;
 
@@ -70,8 +68,6 @@ abstract class AbstractBulkCommandHandler
      * Should return true if provided $id type is supported by actions, false otherwise
      *
      * @param mixed $id
-     *
-     * @return bool
      */
     abstract protected function supports($id): bool;
 }

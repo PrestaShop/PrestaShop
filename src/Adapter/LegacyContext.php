@@ -295,8 +295,6 @@ class LegacyContext
      * @param bool $active
      * @param bool|int $id_shop
      * @param bool $ids_only
-     *
-     * @return array
      */
     private function getLegacyLanguages(bool $active = true, $id_shop = false, bool $ids_only = false): array
     {

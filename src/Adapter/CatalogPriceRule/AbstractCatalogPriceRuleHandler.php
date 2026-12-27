@@ -23,8 +23,6 @@ abstract class AbstractCatalogPriceRuleHandler
      * Gets legacy SpecificPriceRule
      *
      * @param CatalogPriceRuleId $catalogPriceRuleId
-     *
-     * @return SpecificPriceRule
      */
     protected function getSpecificPriceRule(CatalogPriceRuleId $catalogPriceRuleId): SpecificPriceRule
     {

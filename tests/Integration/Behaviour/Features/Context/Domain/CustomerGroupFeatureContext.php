@@ -481,8 +481,6 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $customerGroupReference
-     *
-     * @return EditableCustomerGroup
      */
     private function getCustomerGroupForEditing(string $customerGroupReference): EditableCustomerGroup
     {

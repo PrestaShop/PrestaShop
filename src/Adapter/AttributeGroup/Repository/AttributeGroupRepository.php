@@ -31,8 +31,6 @@ class AttributeGroupRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param AttributeGroup $attributeGroup
      *
-     * @return AttributeGroupId
-     *
      * @throws CoreException
      */
     public function add(AttributeGroup $attributeGroup): AttributeGroupId
@@ -58,8 +56,6 @@ class AttributeGroupRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param AttributeGroupId $attributeGroupId
-     *
-     * @return AttributeGroup
      *
      * @throws ShopAssociationNotFound
      * @throws CoreException

@@ -24,9 +24,6 @@ class DataProviderException extends DomainException
         $this->InvalidConfigurationDataErrors = $InvalidConfigurationDataErrors ?: new InvalidConfigurationDataErrorCollection();
     }
 
-    /**
-     * @return InvalidConfigurationDataErrorCollection
-     */
     public function getInvalidConfigurationDataErrors(): InvalidConfigurationDataErrorCollection
     {
         return $this->InvalidConfigurationDataErrors;

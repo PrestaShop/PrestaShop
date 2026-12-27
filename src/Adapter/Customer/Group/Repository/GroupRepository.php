@@ -43,8 +43,6 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param GroupId $customerGroupId
      *
-     * @return CustomerGroup
-     *
      * @throws CoreException
      * @throws GroupNotFoundException
      */
@@ -76,8 +74,6 @@ class GroupRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param CustomerGroup $customerGroup
-     *
-     * @return GroupId
      *
      * @throws CoreException
      */

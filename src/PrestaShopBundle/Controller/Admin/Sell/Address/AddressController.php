@@ -57,8 +57,6 @@ class AddressController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param AddressFilters $filters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -83,8 +81,6 @@ class AddressController extends PrestaShopAdminController
      * Process addresses required fields configuration form.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      *
      * @throws Exception
      */
@@ -112,8 +108,6 @@ class AddressController extends PrestaShopAdminController
      * Deletes address
      *
      * @param int $addressId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_addresses_index')]
     public function deleteAction(Request $request, int $addressId): RedirectResponse
@@ -137,8 +131,6 @@ class AddressController extends PrestaShopAdminController
      * Delete addresses in bulk action.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_addresses_index', message: 'You do not have permission to delete this.')]
     public function deleteBulkAction(Request $request): RedirectResponse
@@ -158,9 +150,6 @@ class AddressController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_addresses_index');
     }
 
-    /**
-     * @return array
-     */
     private function getAddressToolbarButtons(): array
     {
         $toolbarButtons = [];
@@ -174,9 +163,6 @@ class AddressController extends PrestaShopAdminController
         return $toolbarButtons;
     }
 
-    /**
-     * @return FormInterface
-     */
     private function getRequiredFieldsForm(): FormInterface
     {
         $requiredFields = $this->dispatchQuery(new GetRequiredFieldsForAddress());
@@ -186,8 +172,6 @@ class AddressController extends PrestaShopAdminController
 
     /**
      * @param Request $request
-     *
-     * @return array
      */
     private function getBulkAddressesFromRequest(Request $request): array
     {
@@ -204,8 +188,6 @@ class AddressController extends PrestaShopAdminController
      * Show "Add new" form and handle form submit.
      *
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_addresses_index', message: 'You do not have permission to create this.')]
     public function createAction(
@@ -288,8 +270,6 @@ class AddressController extends PrestaShopAdminController
      *
      * @param int $addressId
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_addresses_index')]
     public function editAction(
@@ -360,8 +340,6 @@ class AddressController extends PrestaShopAdminController
      * @param int $orderId
      * @param string $addressType
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function editOrderAddressAction(
@@ -456,8 +434,6 @@ class AddressController extends PrestaShopAdminController
      * @param int $cartId
      * @param string $addressType
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
     public function editCartAddressAction(
@@ -548,8 +524,6 @@ class AddressController extends PrestaShopAdminController
 
     /**
      * @param Exception $e
-     *
-     * @return array
      */
     private function getErrorMessages(Exception $e): array
     {

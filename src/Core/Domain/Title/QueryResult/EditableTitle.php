@@ -50,9 +50,6 @@ class EditableTitle
         $this->height = $height;
     }
 
-    /**
-     * @return int
-     */
     public function getTitleId(): int
     {
         return $this->titleId;
@@ -66,9 +63,6 @@ class EditableTitle
         return $this->localizedNames;
     }
 
-    /**
-     * @return int
-     */
     public function getGender(): int
     {
         return $this->gender;

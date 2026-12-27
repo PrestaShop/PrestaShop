@@ -81,8 +81,6 @@ final class LogDataFactory implements GridDataFactoryInterface
      * Modify log records.
      *
      * @param array $records
-     *
-     * @return array
      */
     private function modifyRecords(array $records): array
     {
@@ -99,8 +97,6 @@ final class LogDataFactory implements GridDataFactoryInterface
      * Format shop context for grid.
      *
      * @param array $record
-     *
-     * @return string
      */
     private function ShopContextFormatted(array $record): string
     {
@@ -127,8 +123,6 @@ final class LogDataFactory implements GridDataFactoryInterface
 
     /**
      * @param int $idEmployee
-     *
-     * @return string
      */
     private function getEmployeeAvatar(int $idEmployee): string
     {

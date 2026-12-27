@@ -397,8 +397,6 @@ class CartRuleTest extends TestCase
      * @param bool $active
      * @param int $customerId
      * @param bool $code
-     *
-     * @return CartRule
      */
     public function createDummyCartRule(
         bool $active,
@@ -427,9 +425,6 @@ class CartRuleTest extends TestCase
         return $cart_rule;
     }
 
-    /**
-     * @return Customer
-     */
     public function createDummyCustomer(): Customer
     {
         $customer = new Customer();

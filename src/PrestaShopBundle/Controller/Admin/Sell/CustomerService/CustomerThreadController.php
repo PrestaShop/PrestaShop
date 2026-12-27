@@ -42,8 +42,6 @@ class CustomerThreadController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param CustomerThreadFilter $filters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -183,8 +181,6 @@ class CustomerThreadController extends PrestaShopAdminController
      *
      * @param int $customerThreadId
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_customer_threads')]
     public function updateStatusFromListAction(int $customerThreadId, Request $request): RedirectResponse
@@ -276,8 +272,6 @@ class CustomerThreadController extends PrestaShopAdminController
      * Delete customer thread
      *
      * @param int $customerThreadId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_customer_threads')]
     public function deleteAction(int $customerThreadId): RedirectResponse
@@ -298,8 +292,6 @@ class CustomerThreadController extends PrestaShopAdminController
      * Bulk delete customer thread
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_customer_threads')]
     public function bulkDeleteAction(Request $request): RedirectResponse
@@ -322,8 +314,6 @@ class CustomerThreadController extends PrestaShopAdminController
 
     /**
      * Returns customer thread error messages mapping.
-     *
-     * @return array
      */
     private function getErrorMessages(): array
     {
@@ -362,8 +352,6 @@ class CustomerThreadController extends PrestaShopAdminController
      * Collects customer thread IDs from request.
      *
      * @param Request $request
-     *
-     * @return array
      */
     private function getBulkCustomerThreadsFromRequest(Request $request): array
     {

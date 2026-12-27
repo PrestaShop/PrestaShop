@@ -31,9 +31,6 @@ class DeleteManufacturerLogoImageCommand
         $this->manufacturerId = new ManufacturerId($manufacturerId);
     }
 
-    /**
-     * @return ManufacturerId
-     */
     public function getManufacturerId(): ManufacturerId
     {
         return $this->manufacturerId;

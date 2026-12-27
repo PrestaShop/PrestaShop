@@ -18,8 +18,6 @@ interface GetTaxRuleForEditingHandlerInterface
 {
     /**
      * @param GetTaxRuleForEditing $query
-     *
-     * @return EditableTaxRule
      */
     public function handle(GetTaxRuleForEditing $query): EditableTaxRule;
 }

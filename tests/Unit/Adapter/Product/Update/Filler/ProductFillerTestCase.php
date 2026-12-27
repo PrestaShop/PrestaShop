@@ -49,8 +49,6 @@ abstract class ProductFillerTestCase extends TestCase
     /**
      * This method mocks product into its default state.
      * Feel free to override it if needed for specific test cases.
-     *
-     * @return Product
      */
     protected function mockDefaultProduct(): Product
     {
@@ -82,9 +80,6 @@ abstract class ProductFillerTestCase extends TestCase
         return $product;
     }
 
-    /**
-     * @return UpdateProductCommand
-     */
     protected function getEmptyCommand(): UpdateProductCommand
     {
         return new UpdateProductCommand(self::PRODUCT_ID, ShopConstraint::shop(self::DEFAULT_SHOP_ID));

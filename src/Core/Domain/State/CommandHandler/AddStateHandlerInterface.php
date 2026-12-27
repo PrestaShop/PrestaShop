@@ -13,8 +13,6 @@ interface AddStateHandlerInterface
 {
     /**
      * @param AddStateCommand $command
-     *
-     * @return StateId
      */
     public function handle(AddStateCommand $command): StateId;
 }

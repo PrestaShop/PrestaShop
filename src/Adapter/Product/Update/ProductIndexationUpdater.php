@@ -47,8 +47,6 @@ class ProductIndexationUpdater
      * then a new indexation is needed.
      *
      * @param array $updatedFields
-     *
-     * @return bool
      */
     public function isIndexationNeeded(array $updatedFields): bool
     {
@@ -76,8 +74,6 @@ class ProductIndexationUpdater
 
     /**
      * @param Product $product
-     *
-     * @return bool
      */
     public function isVisibleOnSearch(Product $product): bool
     {

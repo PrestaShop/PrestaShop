@@ -29,9 +29,6 @@ class SendProcessOrderEmailCommand
         $this->cartId = new CartId($cartId);
     }
 
-    /**
-     * @return CartId
-     */
     public function getCartId(): CartId
     {
         return $this->cartId;

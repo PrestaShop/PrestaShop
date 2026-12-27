@@ -839,8 +839,6 @@ class ValidateCore
      * Check for barcode validity (GTIN)
      *
      * @param $gtin
-     *
-     * @return bool
      */
     public static function isGtin($gtin): bool
     {
@@ -1507,8 +1505,6 @@ class ValidateCore
      * Check the given string is a valid PHP class name
      *
      * @param string $objectClassName object class name
-     *
-     * @return bool
      */
     public static function isValidObjectClassName(string $objectClassName): bool
     {

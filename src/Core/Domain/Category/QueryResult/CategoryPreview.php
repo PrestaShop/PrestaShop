@@ -51,33 +51,21 @@ class CategoryPreview
         $this->image = $imageUrl;
     }
 
-    /**
-     * @return int
-     */
     public function getCategoryId(): int
     {
         return $this->categoryId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
     public function getBreadcrumb(): string
     {
         return $this->breadcrumb;
     }
 
-    /**
-     * @return string
-     */
     public function getImage(): string
     {
         return $this->image;

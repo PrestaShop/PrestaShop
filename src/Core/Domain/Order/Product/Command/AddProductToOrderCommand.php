@@ -196,65 +196,41 @@ class AddProductToOrderCommand
         $this->setProductQuantity($productQuantity);
     }
 
-    /**
-     * @return OrderId
-     */
     public function getOrderId(): OrderId
     {
         return $this->orderId;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return CombinationId|null
-     */
     public function getCombinationId(): ?CombinationId
     {
         return $this->combinationId;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getProductPriceTaxIncluded(): DecimalNumber
     {
         return $this->productPriceTaxIncluded;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getProductPriceTaxExcluded(): DecimalNumber
     {
         return $this->productPriceTaxExcluded;
     }
 
-    /**
-     * @return int
-     */
     public function getProductQuantity(): int
     {
         return $this->productQuantity;
     }
 
-    /**
-     * @return int|null
-     */
     public function getOrderInvoiceId(): ?int
     {
         return $this->orderInvoiceId;
     }
 
-    /**
-     * @return bool|null
-     */
     public function hasFreeShipping(): ?bool
     {
         return $this->hasFreeShipping;

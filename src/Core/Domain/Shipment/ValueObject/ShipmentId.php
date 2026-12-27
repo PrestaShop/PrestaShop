@@ -34,9 +34,6 @@ class ShipmentId
         $this->shipmentId = $shipmentId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->shipmentId;

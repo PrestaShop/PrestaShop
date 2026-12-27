@@ -74,8 +74,6 @@ final class SearchEngineQueryBuilder extends AbstractDoctrineQueryBuilder
      * Gets query builder with the common sql used for displaying search engines list and applying filter actions.
      *
      * @param array $filters
-     *
-     * @return QueryBuilder
      */
     private function getSearchEngineQueryBuilder(array $filters): QueryBuilder
     {

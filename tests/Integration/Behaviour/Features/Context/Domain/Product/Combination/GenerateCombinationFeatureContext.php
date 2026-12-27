@@ -201,8 +201,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
 
     /**
      * @param array $groupedReferences
-     *
-     * @return array
      */
     private function parseGroupedAttributeIds(array $groupedReferences): array
     {

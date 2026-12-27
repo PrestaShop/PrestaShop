@@ -77,9 +77,6 @@ class ProductSpecificPricePriorityType extends TranslatorAwareType
         ;
     }
 
-    /**
-     * @return string
-     */
     private function buildDefaultPriorityChoiceLabel(): string
     {
         $defaultPriorities = implode(' - ', $this->getTranslatedDefaultPriorities());

@@ -186,8 +186,6 @@ class DatabaseDump
      * Wrapper to easily build mysql commands: sets password, port, user.
      *
      * @param array $arguments
-     *
-     * @return string
      */
     private function buildMySQLCommand(array $arguments = []): string
     {
@@ -200,8 +198,6 @@ class DatabaseDump
      * Wrapper to easily build mysql commands: sets password, port, user.
      *
      * @param array $arguments
-     *
-     * @return string
      */
     private function buildMySQLCommandDumpFile(string $dumpfile, array $arguments = []): string
     {
@@ -235,8 +231,6 @@ class DatabaseDump
      * Like exec, but will raise an exception if the command failed.
      *
      * @param string $command
-     *
-     * @return array
      *
      * @throws Exception
      */
@@ -312,8 +306,6 @@ class DatabaseDump
      * checksum, this allows to restore the index when needed as well.
      *
      * @param string $table
-     *
-     * @return string
      */
     private function getTableChecksum(string $table): string
     {

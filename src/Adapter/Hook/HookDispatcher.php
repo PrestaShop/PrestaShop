@@ -223,8 +223,6 @@ class HookDispatcher extends EventDispatcher implements HookDispatcherInterface
     }
 
     /**
-     * @return array
-     *
      * Returns context parameters that will be injected into the new HookEvent
      *
      * Note: _ps_version contains PrestaShop version, and is here only if the Hook is triggered by Symfony architecture

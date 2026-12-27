@@ -73,8 +73,6 @@ abstract class ApiTestCase extends WebTestCase
 
     /**
      * @param int $expectedStatusCode
-     *
-     * @return array
      */
     protected function assertResponseBodyValidJson(int $expectedStatusCode): array
     {

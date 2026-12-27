@@ -33,8 +33,6 @@ class ProductCommandsBuilder implements ProductCommandsBuilderInterface
      * @param ProductId $productId
      * @param array $formData
      * @param ShopConstraint $singleShopConstraint
-     *
-     * @return array
      */
     public function buildCommands(ProductId $productId, array $formData, ShopConstraint $singleShopConstraint): array
     {

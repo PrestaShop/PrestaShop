@@ -21,8 +21,6 @@ class DetailsAssertionFeatureContext extends AbstractProductFeatureContext
      * @Transform table:product detail,value
      *
      * @param TableNode $tableNode
-     *
-     * @return ProductDetails
      */
     public function transformDetails(TableNode $tableNode): ProductDetails
     {

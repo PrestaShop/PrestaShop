@@ -198,8 +198,6 @@ class FormFieldCore
 
     /**
      * @param string $autocomplete
-     *
-     * @return FormFieldCore
      */
     public function setAutocompleteAttribute(string $autocomplete): FormFieldCore
     {
@@ -208,9 +206,6 @@ class FormFieldCore
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getAutocompleteAttribute(): string
     {
         return $this->autocomplete;
@@ -218,8 +213,6 @@ class FormFieldCore
 
     /**
      * @param array $attr
-     *
-     * @return FormFieldCore
      */
     public function setAttr(array $attr): FormFieldCore
     {
@@ -228,9 +221,6 @@ class FormFieldCore
         return $this;
     }
 
-    /**
-     * @return array
-     */
     public function getAttr(): array
     {
         return $this->attr;

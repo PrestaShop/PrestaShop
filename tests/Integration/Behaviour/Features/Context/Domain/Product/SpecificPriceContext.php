@@ -45,8 +45,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
      * @Transform table:specific price detail,value
      *
      * @param TableNode $tableNode
-     *
-     * @return SpecificPriceForEditing
      */
     public function transformSpecificPrice(TableNode $tableNode): SpecificPriceForEditing
     {
@@ -86,8 +84,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 
     /**
      * @param TableNode $tableNode
-     *
-     * @return SpecificPriceList
      */
     private function transformSpecificPriceList(TableNode $tableNode): SpecificPriceList
     {
@@ -377,8 +373,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 
     /**
      * @param string $fieldName
-     *
-     * @return int
      */
     private function getConstraintErrorCode(string $fieldName): int
     {
@@ -404,8 +398,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
     /**
      * @param int $productId
      * @param TableNode $tableNode
-     *
-     * @return AddSpecificPriceCommand
      *
      * @throws DomainConstraintException
      * @throws ProductConstraintException
@@ -455,8 +447,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
     /**
      * @param int $specificPriceId
      * @param TableNode $tableNode
-     *
-     * @return EditSpecificPriceCommand
      */
     private function createEditSpecificPriceCommand(int $specificPriceId, TableNode $tableNode): EditSpecificPriceCommand
     {
@@ -505,8 +495,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 
     /**
      * @param string $input
-     *
-     * @return DateTimeInterface
      */
     private function getDateTime(string $input): DateTimeInterface
     {
@@ -518,8 +506,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
      *
      * @param array $dataRows
      * @param string $fieldId
-     *
-     * @return int
      */
     private function getNullableIdForEdit(array $dataRows, string $fieldId): int
     {
@@ -533,8 +519,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
     /**
      * @param array $dataRows
      * @param string $fieldId
-     *
-     * @return int|null
      */
     private function getStoredId(array $dataRows, string $fieldId): ?int
     {

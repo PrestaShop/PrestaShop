@@ -20,8 +20,6 @@ class CustomerRepository extends AbstractObjectModelRepository
     /**
      * @param CustomerId $customerId
      *
-     * @return Customer
-     *
      * @throws CustomerNotFoundException
      */
     public function get(CustomerId $customerId): Customer

@@ -23,9 +23,6 @@ class GetOrderPreview
         $this->orderId = new OrderId($orderId);
     }
 
-    /**
-     * @return OrderId
-     */
     public function getOrderId(): OrderId
     {
         return $this->orderId;

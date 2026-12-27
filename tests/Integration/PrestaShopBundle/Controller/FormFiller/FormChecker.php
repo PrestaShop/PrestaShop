@@ -18,8 +18,6 @@ class FormChecker
     /**
      * @param Form $form
      * @param array $expectedFormData
-     *
-     * @return Form
      */
     public function checkForm(Form $form, array $expectedFormData): Form
     {

@@ -71,8 +71,6 @@ final class AttributeGroupChoiceProvider implements FormChoiceProviderInterface,
 
     /**
      * Set attribute groups to return in getChoices() and getChoicesAttributes()
-     *
-     * @return void
      */
     private function setAttributeGroups(): void
     {

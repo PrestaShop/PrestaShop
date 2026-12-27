@@ -14,8 +14,6 @@ interface ShopConstraintContextInterface
 {
     /**
      * Returns the shop constraint for the current context.
-     *
-     * @return ShopConstraint
      */
     public function getShopConstraint(): ShopConstraint;
 }

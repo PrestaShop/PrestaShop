@@ -35,8 +35,6 @@ final class ZoneFormDataHandler implements FormDataHandlerInterface
      * Create object from form data.
      *
      * @param array $data
-     *
-     * @return int
      */
     public function create(array $data): int
     {

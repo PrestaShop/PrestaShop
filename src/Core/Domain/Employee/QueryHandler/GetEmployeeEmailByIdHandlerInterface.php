@@ -13,8 +13,6 @@ interface GetEmployeeEmailByIdHandlerInterface
 {
     /**
      * @param GetEmployeeEmailById $query
-     *
-     * @return Email
      */
     public function handle(GetEmployeeEmailById $query): Email;
 }

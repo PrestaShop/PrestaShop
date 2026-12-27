@@ -27,8 +27,6 @@ class CustomizedConfigurationCheckerTest extends TestCase
 
     /**
      * @param bool $hasConfig
-     *
-     * @return ShopConfigurationInterface
      */
     private function mockShopConfiguration(bool $hasConfig): ShopConfigurationInterface
     {
@@ -38,9 +36,6 @@ class CustomizedConfigurationCheckerTest extends TestCase
         return $shopConfigurationMock;
     }
 
-    /**
-     * @return Shop
-     */
     private function prophesizeShopEntity(): Shop
     {
         $shopGroupMock = $this->createMock(ShopGroup::class);

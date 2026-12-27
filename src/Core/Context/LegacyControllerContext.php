@@ -243,8 +243,6 @@ class LegacyControllerContext
 
     /**
      * This is an equivalent of AdminController::setMedia(false)
-     *
-     * @return void
      */
     public function loadLegacyMedia(): void
     {

@@ -75,57 +75,36 @@ class ProductOptions
         $this->manufacturerId = $manufacturerId;
     }
 
-    /**
-     * @return string
-     */
     public function getVisibility(): string
     {
         return $this->visibility;
     }
 
-    /**
-     * @return bool
-     */
     public function isAvailableForOrder(): bool
     {
         return $this->availableForOrder;
     }
 
-    /**
-     * @return bool
-     */
     public function isOnlineOnly(): bool
     {
         return $this->onlineOnly;
     }
 
-    /**
-     * @return bool
-     */
     public function showPrice(): bool
     {
         return $this->showPrice;
     }
 
-    /**
-     * @return string
-     */
     public function getCondition(): string
     {
         return $this->condition;
     }
 
-    /**
-     * @return bool
-     */
     public function showCondition(): bool
     {
         return $this->showCondition;
     }
 
-    /**
-     * @return int
-     */
     public function getManufacturerId(): int
     {
         return $this->manufacturerId;

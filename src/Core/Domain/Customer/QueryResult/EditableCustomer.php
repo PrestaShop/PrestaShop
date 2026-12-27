@@ -319,9 +319,6 @@ class EditableCustomer
         return $this->isNewsletterSubscribed;
     }
 
-    /**
-     * @return bool
-     */
     public function isGuest(): bool
     {
         return $this->isGuest;

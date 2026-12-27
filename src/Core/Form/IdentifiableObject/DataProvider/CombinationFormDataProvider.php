@@ -124,8 +124,6 @@ class CombinationFormDataProvider implements FormDataProviderInterface
     /**
      * @param int $combinationId
      * @param ShopConstraint $shopConstraint
-     *
-     * @return array
      */
     private function extractFeatureValues(int $combinationId, ShopConstraint $shopConstraint): array
     {
@@ -248,8 +246,6 @@ class CombinationFormDataProvider implements FormDataProviderInterface
 
     /**
      * @param CombinationForEditing $combinationForEditing
-     *
-     * @return array
      */
     private function extractPriceImpactData(CombinationForEditing $combinationForEditing): array
     {
@@ -272,8 +268,6 @@ class CombinationFormDataProvider implements FormDataProviderInterface
 
     /**
      * @param CombinationForEditing $combinationForEditing
-     *
-     * @return array
      */
     private function extractReferencesData(CombinationForEditing $combinationForEditing): array
     {

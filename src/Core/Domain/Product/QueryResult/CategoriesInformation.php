@@ -41,9 +41,6 @@ class CategoriesInformation
         return $this->categoriesInformation;
     }
 
-    /**
-     * @return int
-     */
     public function getDefaultCategoryId(): int
     {
         return $this->defaultCategoryId;

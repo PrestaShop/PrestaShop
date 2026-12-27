@@ -27,9 +27,6 @@ class PositiveOrZeroValidatorTest extends ConstraintValidatorTestCase
         $this->assertNoViolation();
     }
 
-    /**
-     * @return Generator
-     */
     public function getValidValues(): Generator
     {
         yield ['1'];
@@ -54,9 +51,6 @@ class PositiveOrZeroValidatorTest extends ConstraintValidatorTestCase
         $this->buildViolation($constraint->message)->assertRaised();
     }
 
-    /**
-     * @return Generator
-     */
     public function getInvalidValues(): Generator
     {
         yield ['-1'];
@@ -70,9 +64,6 @@ class PositiveOrZeroValidatorTest extends ConstraintValidatorTestCase
         yield [[]];
     }
 
-    /**
-     * @return PositiveOrZeroValidator
-     */
     protected function createValidator(): PositiveOrZeroValidator
     {
         return new PositiveOrZeroValidator();

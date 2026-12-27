@@ -363,8 +363,6 @@ abstract class ModuleGraphCore extends Module
      * In all situation, add double quote to encapsulate the content.
      *
      * @param string $content
-     *
-     * @return string
      */
     public function escapeCell(string $content): string
     {

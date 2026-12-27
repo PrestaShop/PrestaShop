@@ -15,8 +15,6 @@ interface SetAssociatedProductAttachmentsHandlerInterface
 {
     /**
      * @param SetAssociatedProductAttachmentsCommand $command
-     *
-     * @return void
      */
     public function handle(SetAssociatedProductAttachmentsCommand $command): void;
 }

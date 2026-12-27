@@ -51,33 +51,21 @@ class UpdateModulePermissionsCommand
         $this->isActive = $isActive;
     }
 
-    /**
-     * @return ProfileId
-     */
     public function getProfileId(): ProfileId
     {
         return $this->profileId;
     }
 
-    /**
-     * @return ModuleId
-     */
     public function getModuleId(): ModuleId
     {
         return $this->moduleId;
     }
 
-    /**
-     * @return ModulePermission
-     */
     public function getPermission(): ModulePermission
     {
         return $this->permission;
     }
 
-    /**
-     * @return bool
-     */
     public function isActive(): bool
     {
         return $this->isActive;

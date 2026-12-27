@@ -15,8 +15,6 @@ interface GetSpecificPriceListHandlerInterface
 {
     /**
      * @param GetSpecificPriceList $query
-     *
-     * @return SpecificPriceList
      */
     public function handle(GetSpecificPriceList $query): SpecificPriceList;
 }

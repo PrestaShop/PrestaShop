@@ -84,65 +84,41 @@ class OrderStatusForViewing
         $this->apiClientId = $apiClientId;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderHistoryId(): int
     {
         return $this->orderHistoryId;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderStatusId(): int
     {
         return $this->orderStatusId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
     public function getColor(): string
     {
         return $this->color;
     }
 
-    /**
-     * @return DateTimeImmutable
-     */
     public function getCreatedAt(): DateTimeImmutable
     {
         return $this->createdAt;
     }
 
-    /**
-     * @return bool
-     */
     public function withEmail(): bool
     {
         return $this->withEmail;
     }
 
-    /**
-     * @return string|null
-     */
     public function getEmployeeFirstName(): ?string
     {
         return $this->employeeFirstName;
     }
 
-    /**
-     * @return string|null
-     */
     public function getEmployeeLastName(): ?string
     {
         return $this->employeeLastName;

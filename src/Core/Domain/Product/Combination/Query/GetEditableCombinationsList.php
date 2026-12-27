@@ -87,57 +87,36 @@ class GetEditableCombinationsList
         $this->orderWay = $orderWay;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return LanguageId
-     */
     public function getLanguageId(): LanguageId
     {
         return $this->languageId;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;
     }
 
-    /**
-     * @return string|null
-     */
     public function getOrderBy(): ?string
     {
         return $this->orderBy;
     }
 
-    /**
-     * @return string|null
-     */
     public function getOrderWay(): ?string
     {
         return $this->orderWay;
     }
 
-    /**
-     * @return int|null
-     */
     public function getLimit(): ?int
     {
         return $this->limit;
     }
 
-    /**
-     * @return int|null
-     */
     public function getOffset(): ?int
     {
         return $this->offset;

@@ -362,8 +362,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
      *
      * @param string $productReference
      * @param string $fileReference
-     *
-     * @return string
      */
     private function buildSystemFileReference(string $productReference, string $fileReference): string
     {
@@ -374,8 +372,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
      * @param int $virtualProductFileId
      * @param array<string, string> $data
      * @param string|null $newFileName provide new file name to replace old file with new one from dummy files
-     *
-     * @return UpdateVirtualProductFileCommand
      *
      * @throws Exception
      */

@@ -58,17 +58,11 @@ class EditStateCommand
         $this->stateId = new StateId($stateId);
     }
 
-    /**
-     * @return StateId
-     */
     public function getStateId(): StateId
     {
         return $this->stateId;
     }
 
-    /**
-     * @return CountryId|null
-     */
     public function getCountryId(): ?CountryId
     {
         return $this->countryId;
@@ -76,8 +70,6 @@ class EditStateCommand
 
     /**
      * @param int $countryId
-     *
-     * @return EditStateCommand
      *
      * @throws CountryConstraintException
      */
@@ -88,9 +80,6 @@ class EditStateCommand
         return $this;
     }
 
-    /**
-     * @return ZoneId|null
-     */
     public function getZoneId(): ?ZoneId
     {
         return $this->zoneId;
@@ -98,8 +87,6 @@ class EditStateCommand
 
     /**
      * @param int $zoneId
-     *
-     * @return EditStateCommand
      *
      * @throws ZoneException
      */
@@ -110,9 +97,6 @@ class EditStateCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getName(): ?string
     {
         return $this->name;
@@ -120,8 +104,6 @@ class EditStateCommand
 
     /**
      * @param string $name
-     *
-     * @return EditStateCommand
      */
     public function setName(string $name): EditStateCommand
     {
@@ -130,9 +112,6 @@ class EditStateCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getIsoCode(): ?string
     {
         return $this->isoCode;
@@ -140,8 +119,6 @@ class EditStateCommand
 
     /**
      * @param string $isoCode
-     *
-     * @return EditStateCommand
      */
     public function setIsoCode(string $isoCode): EditStateCommand
     {
@@ -150,9 +127,6 @@ class EditStateCommand
         return $this;
     }
 
-    /**
-     * @return bool|null
-     */
     public function getActive(): ?bool
     {
         return $this->active;
@@ -160,8 +134,6 @@ class EditStateCommand
 
     /**
      * @param bool $active
-     *
-     * @return EditStateCommand
      */
     public function setActive(bool $active): EditStateCommand
     {

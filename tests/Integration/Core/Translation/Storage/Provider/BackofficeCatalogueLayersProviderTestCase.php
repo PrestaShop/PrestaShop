@@ -100,8 +100,6 @@ class BackofficeCatalogueLayersProviderTestCase extends AbstractCatalogueLayersP
 
     /**
      * @param array $databaseContent
-     *
-     * @return CoreCatalogueLayersProvider
      */
     protected function getProvider(array $databaseContent = []): CoreCatalogueLayersProvider
     {

@@ -43,25 +43,16 @@ class LinkedOrderForViewing
         $this->amount = $amount;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderId(): int
     {
         return $this->orderId;
     }
 
-    /**
-     * @return string
-     */
     public function getStatusName(): string
     {
         return $this->statusName;
     }
 
-    /**
-     * @return string
-     */
     public function getAmount(): string
     {
         return $this->amount;

@@ -25,8 +25,6 @@ class EmployeeRepository extends EntityRepository
      * @param string $userIdentifier
      * @param bool $refresh Force return a fresh entity
      *
-     * @return Employee|null
-     *
      * @throws \Doctrine\ORM\NonUniqueResultException
      */
     public function loadEmployeeByIdentifier(string $userIdentifier, bool $refresh = false): ?Employee

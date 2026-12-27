@@ -45,8 +45,6 @@ class AttributeController extends PrestaShopAdminController
      * @param Request $request
      * @param int|string $attributeGroupId
      * @param AttributeFilters $attributeFilters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_attributes_index', redirectQueryParamsToKeep: ['attributeGroupId'])]
     public function indexAction(
@@ -82,8 +80,6 @@ class AttributeController extends PrestaShopAdminController
      *
      * @param Request $request
      * @param int $attributeGroupId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_attributes_index', redirectQueryParamsToKeep: ['attributeGroupId'])]
     public function updatePositionAction(
@@ -205,8 +201,6 @@ class AttributeController extends PrestaShopAdminController
      *
      * @param int $attributeGroupId
      * @param int $attributeId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_attributes_index', redirectQueryParamsToKeep: ['attributeGroupId'])]
     public function deleteAction(int $attributeGroupId, int $attributeId): RedirectResponse
@@ -272,8 +266,6 @@ class AttributeController extends PrestaShopAdminController
 
     /**
      * @param AttributeFilters $filters
-     *
-     * @return CsvResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to export this.')]
     public function exportAction(

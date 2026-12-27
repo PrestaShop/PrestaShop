@@ -92,8 +92,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
      * @param CombinationId $combinationId
      * @param ShopId $shopId
      *
-     * @return Combination
-     *
      * @throws CoreException
      */
     public function get(CombinationId $combinationId, ShopId $shopId): Combination
@@ -113,8 +111,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param ProductId $productId
      * @param ShopId[] $shopIds
-     *
-     * @return Combination
      *
      * @throws CannotAddCombinationException
      */
@@ -195,8 +191,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param CombinationId $combinationId
-     *
-     * @return ProductId
      */
     public function getProductId(CombinationId $combinationId): ProductId
     {
@@ -217,8 +211,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param CombinationId $combinationId
-     *
-     * @return string
      */
     private function getCombinationReference(CombinationId $combinationId): string
     {
@@ -271,8 +263,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param CombinationId $combinationId
      * @param ShopConstraint $shopConstraint
-     *
-     * @return Combination
      *
      * @throws InvalidShopConstraintException
      */
@@ -344,8 +334,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
 
     /**
      * @param CombinationId $combinationId
-     *
-     * @return ShopId
      *
      * @throws ProductNotFoundException
      */
@@ -472,8 +460,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param ProductId $productId
      * @param ShopConstraint $shopConstraint
-     *
-     * @return CombinationId|null
      */
     public function findFirstCombinationId(ProductId $productId, ShopConstraint $shopConstraint): ?CombinationId
     {
@@ -513,8 +499,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
      *
      * @param CombinationId $combinationId
      * @param ShopId $shopId
-     *
-     * @return bool
      */
     public function isAssociatedWithShop(CombinationId $combinationId, ShopId $shopId): bool
     {
@@ -537,8 +521,6 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
      *
      * @param ProductId $productId
      * @param ShopId $shopId
-     *
-     * @return CombinationId|null
      */
     public function findDefaultCombinationIdForShop(ProductId $productId, ShopId $shopId): ?CombinationId
     {

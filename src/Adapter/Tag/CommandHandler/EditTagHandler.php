@@ -33,8 +33,6 @@ class EditTagHandler implements EditTagCommandHandlerInterface
 
     /**
      * @param TagId $tagId
-     *
-     * @return Tag
      */
     private function getLegacyTag(TagId $tagId): Tag
     {

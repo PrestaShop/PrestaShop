@@ -233,8 +233,6 @@ class ProductShopUpdater
      * @param ShopId $sourceShopId
      * @param ShopId $targetShopId
      *
-     * @return void
-     *
      * @throws \PrestaShop\PrestaShop\Core\Domain\Shop\Exception\ShopException
      * @throws \PrestaShop\PrestaShop\Core\Exception\CoreException
      */

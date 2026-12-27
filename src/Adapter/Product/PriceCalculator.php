@@ -169,8 +169,6 @@ class PriceCalculator
      * @param bool $useReduction With or without reduction
      * @param bool $withEcoTax With or without ecto tax
      *
-     * @return float|null
-     *
      * @throws PrestaShopDatabaseException
      */
     public function getOrderPrice(

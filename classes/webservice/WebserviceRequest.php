@@ -1551,8 +1551,6 @@ class WebserviceRequestCore
 
     /**
      * Execute PATCH method on a PrestaShop entity.
-     *
-     * @return bool
      */
     public function executeEntityPatch(): bool
     {

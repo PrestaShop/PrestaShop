@@ -80,57 +80,36 @@ class VirtualProductFileForEditing
         $this->productId = $productId;
     }
 
-    /**
-     * @return int
-     */
     public function getId(): int
     {
         return $this->id;
     }
 
-    /**
-     * @return string
-     */
     public function getFileName(): string
     {
         return $this->fileName;
     }
 
-    /**
-     * @return string
-     */
     public function getDisplayName(): string
     {
         return $this->displayName;
     }
 
-    /**
-     * @return int
-     */
     public function getAccessDays(): int
     {
         return $this->accessDays;
     }
 
-    /**
-     * @return int
-     */
     public function getDownloadTimesLimit(): int
     {
         return $this->downloadTimesLimit;
     }
 
-    /**
-     * @return DateTimeInterface|null
-     */
     public function getExpirationDate(): ?DateTimeInterface
     {
         return $this->expirationDate;
     }
 
-    /**
-     * @return int|null
-     */
     public function getProductId(): ?int
     {
         return $this->productId;

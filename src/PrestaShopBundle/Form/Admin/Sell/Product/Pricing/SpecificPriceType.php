@@ -180,8 +180,6 @@ class SpecificPriceType extends TranslatorAwareType
 
     /**
      * @param int $combinationIdValue
-     *
-     * @return string
      */
     private function getCombinationName(int $combinationIdValue): string
     {

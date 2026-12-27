@@ -27,8 +27,6 @@ class SearchProductCombinationFeatureContext extends AbstractCombinationFeatureC
      * @param int $limit
      * @param ProductCombinationsCollection $expectedResults
      *
-     * @return void
-     *
      * @see transformProductCombinationsResult for $expectedResults type transformation
      */
     public function searchProductCombinationsForShop(
@@ -58,8 +56,6 @@ class SearchProductCombinationFeatureContext extends AbstractCombinationFeatureC
      * @param int $limit
      * @param ProductCombinationsCollection $expectedResults
      *
-     * @return void
-     *
      * @see transformProductCombinationsResult for $expectedResults type transformation
      */
     public function searchProductCombinationsForAllShops(
@@ -81,8 +77,6 @@ class SearchProductCombinationFeatureContext extends AbstractCombinationFeatureC
 
     /**
      * @Transform table:id reference,combination name
-     *
-     * @return ProductCombinationsCollection
      */
     public function transformProductCombinationsResult(TableNode $tableNode): ProductCombinationsCollection
     {
@@ -107,8 +101,6 @@ class SearchProductCombinationFeatureContext extends AbstractCombinationFeatureC
      * @param string $shopReference
      * @param int $limit
      * @param ProductCombinationsCollection $expectedResults
-     *
-     * @return void
      *
      * @see transformProductCombinationsResult for $expectedResults type transformation
      */
@@ -136,8 +128,6 @@ class SearchProductCombinationFeatureContext extends AbstractCombinationFeatureC
      * @param ShopConstraint $shopConstraint
      * @param int $limit
      * @param ProductCombinationsCollection $expectedResults
-     *
-     * @return void
      *
      * @see transformProductCombinationsResult for $expectedResults type transformation
      */

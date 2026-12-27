@@ -29,8 +29,6 @@ class TaxRulesGroupFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @param string $name
-     *
-     * @return TaxRulesGroup
      */
     public static function getTaxRulesGroupByName(string $name): TaxRulesGroup
     {

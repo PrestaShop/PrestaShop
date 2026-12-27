@@ -103,8 +103,6 @@ class CustomMoneyTypeExtension extends AbstractTypeExtension
      *
      * @param string $currencyCode e.g. EUR, USD
      *
-     * @return string
-     *
      * @throws InvalidArgumentException
      * @throws LocalizationException
      */

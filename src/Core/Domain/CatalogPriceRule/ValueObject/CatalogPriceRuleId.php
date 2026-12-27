@@ -29,9 +29,6 @@ final class CatalogPriceRuleId
         $this->catalogPriceRuleId = $catalogPriceRuleId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->catalogPriceRuleId;

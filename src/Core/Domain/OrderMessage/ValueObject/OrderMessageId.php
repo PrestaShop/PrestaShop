@@ -24,9 +24,6 @@ class OrderMessageId
         $this->orderMessageId = $orderMessageId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->orderMessageId;

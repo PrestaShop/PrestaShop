@@ -102,8 +102,6 @@ class ResourceResetter
 
     /**
      * Provide test img directory path, in which initial dummy images state should be saved
-     *
-     * @return string
      */
     public function getBackupTestImgDir(): string
     {
@@ -112,8 +110,6 @@ class ResourceResetter
 
     /**
      * Provide test downloads directory path, in which initial downloads state should be saved
-     *
-     * @return string
      */
     public function getBackupTestDownloadsDir(): string
     {
@@ -122,8 +118,6 @@ class ResourceResetter
 
     /**
      * Provide test modules directory path, in which initial test modules state should be saved
-     *
-     * @return string
      */
     public function getBackupTestModulesDir(): string
     {

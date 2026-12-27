@@ -17,9 +17,6 @@ class TestEntityDTOCollection extends AbstractTypedCollection
      */
     private $totalCount = 0;
 
-    /**
-     * @return int
-     */
     public function getTotalCount(): int
     {
         return $this->totalCount;

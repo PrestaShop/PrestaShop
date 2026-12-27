@@ -50,8 +50,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
      *
      * @param string $attributeGroupReference
      * @param string $shopReferences
-     *
-     * @return void
      */
     public function associateAttributeGroupWithShops(string $attributeGroupReference, string $shopReferences): void
     {
@@ -75,8 +73,6 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
      *
      * @param string $attributeGroupReference
      * @param string $shopReferences
-     *
-     * @return void
      */
     public function assertAttributeGroupIsNotAssociatedToShops(string $attributeGroupReference, string $shopReferences): void
     {

@@ -30,9 +30,6 @@ class AliasId
         $this->aliasId = $aliasId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->aliasId;

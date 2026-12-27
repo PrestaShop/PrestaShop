@@ -62,8 +62,6 @@ class TagQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * @param SearchCriteriaInterface $searchCriteria
-     *
-     * @return QueryBuilder
      */
     private function getTagQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder
     {

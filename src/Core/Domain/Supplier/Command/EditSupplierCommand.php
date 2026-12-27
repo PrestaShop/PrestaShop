@@ -104,17 +104,11 @@ class EditSupplierCommand
         $this->supplierId = new SupplierId($supplierId);
     }
 
-    /**
-     * @return SupplierId
-     */
     public function getSupplierId(): SupplierId
     {
         return $this->supplierId;
     }
 
-    /**
-     * @return string|null
-     */
     public function getName(): ?string
     {
         return $this->name;
@@ -122,8 +116,6 @@ class EditSupplierCommand
 
     /**
      * @param string $name
-     *
-     * @return EditSupplierCommand
      */
     public function setName(string $name): self
     {
@@ -142,8 +134,6 @@ class EditSupplierCommand
 
     /**
      * @param string[] $localizedDescriptions
-     *
-     * @return EditSupplierCommand
      */
     public function setLocalizedDescriptions(array $localizedDescriptions): self
     {
@@ -152,9 +142,6 @@ class EditSupplierCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getAddress(): ?string
     {
         return $this->address;
@@ -162,8 +149,6 @@ class EditSupplierCommand
 
     /**
      * @param string $address
-     *
-     * @return EditSupplierCommand
      */
     public function setAddress(string $address): self
     {
@@ -172,9 +157,6 @@ class EditSupplierCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getCity(): ?string
     {
         return $this->city;
@@ -182,8 +164,6 @@ class EditSupplierCommand
 
     /**
      * @param string $city
-     *
-     * @return EditSupplierCommand
      */
     public function setCity(string $city): self
     {
@@ -192,9 +172,6 @@ class EditSupplierCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getAddress2(): ?string
     {
         return $this->address2;
@@ -202,8 +179,6 @@ class EditSupplierCommand
 
     /**
      * @param string $address2
-     *
-     * @return EditSupplierCommand
      */
     public function setAddress2(string $address2): self
     {
@@ -212,9 +187,6 @@ class EditSupplierCommand
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
     public function getCountryId(): ?int
     {
         return $this->countryId;
@@ -222,8 +194,6 @@ class EditSupplierCommand
 
     /**
      * @param int $countryId
-     *
-     * @return EditSupplierCommand
      */
     public function setCountryId(int $countryId): self
     {
@@ -232,9 +202,6 @@ class EditSupplierCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getPostCode(): ?string
     {
         return $this->postCode;
@@ -242,8 +209,6 @@ class EditSupplierCommand
 
     /**
      * @param string $postCode
-     *
-     * @return EditSupplierCommand
      */
     public function setPostCode(string $postCode): self
     {
@@ -252,9 +217,6 @@ class EditSupplierCommand
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
     public function getStateId(): ?int
     {
         return $this->stateId;
@@ -262,8 +224,6 @@ class EditSupplierCommand
 
     /**
      * @param int $stateId
-     *
-     * @return EditSupplierCommand
      */
     public function setStateId(int $stateId): self
     {
@@ -272,9 +232,6 @@ class EditSupplierCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getPhone(): ?string
     {
         return $this->phone;
@@ -282,8 +239,6 @@ class EditSupplierCommand
 
     /**
      * @param string $phone
-     *
-     * @return EditSupplierCommand
      */
     public function setPhone(string $phone): self
     {
@@ -292,9 +247,6 @@ class EditSupplierCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getMobilePhone(): ?string
     {
         return $this->mobilePhone;
@@ -302,8 +254,6 @@ class EditSupplierCommand
 
     /**
      * @param string $mobilePhone
-     *
-     * @return EditSupplierCommand
      */
     public function setMobilePhone(string $mobilePhone): self
     {
@@ -322,8 +272,6 @@ class EditSupplierCommand
 
     /**
      * @param string[] $localizedMetaTitles
-     *
-     * @return EditSupplierCommand
      */
     public function setLocalizedMetaTitles(array $localizedMetaTitles): self
     {
@@ -342,8 +290,6 @@ class EditSupplierCommand
 
     /**
      * @param string[] $localizedMetaDescriptions
-     *
-     * @return EditSupplierCommand
      */
     public function setLocalizedMetaDescriptions(array $localizedMetaDescriptions): self
     {
@@ -352,9 +298,6 @@ class EditSupplierCommand
         return $this;
     }
 
-    /**
-     * @return bool|null
-     */
     public function isEnabled(): ?bool
     {
         return $this->enabled;
@@ -362,8 +305,6 @@ class EditSupplierCommand
 
     /**
      * @param bool $enabled
-     *
-     * @return EditSupplierCommand
      */
     public function setEnabled(bool $enabled): self
     {
@@ -372,9 +313,6 @@ class EditSupplierCommand
         return $this;
     }
 
-    /**
-     * @return array|null
-     */
     public function getAssociatedShops(): ?array
     {
         return $this->associatedShops;
@@ -382,8 +320,6 @@ class EditSupplierCommand
 
     /**
      * @param array $associatedShops
-     *
-     * @return EditSupplierCommand
      */
     public function setAssociatedShops(array $associatedShops): self
     {
@@ -392,9 +328,6 @@ class EditSupplierCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getDni(): ?string
     {
         return $this->dni;
@@ -402,8 +335,6 @@ class EditSupplierCommand
 
     /**
      * @param string $dni
-     *
-     * @return EditSupplierCommand
      */
     public function setDni(string $dni): self
     {

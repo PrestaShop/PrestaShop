@@ -29,9 +29,6 @@ class Customization
         $this->customizationFieldsData = $customizationFieldsData;
     }
 
-    /**
-     * @return int
-     */
     public function getCustomizationId(): int
     {
         return $this->customizationId;

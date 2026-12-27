@@ -38,9 +38,6 @@ class StockInformationFillerTest extends ProductFillerTestCase
         );
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUpdatablePropertiesFilling(): iterable
     {
         $product = $this->mockDefaultProduct();

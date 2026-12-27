@@ -152,8 +152,6 @@ class SpecificPriceImpactType extends TranslatorAwareType
      * However, the most trustable value is the one from the checkbox, so it is used as priority when present.
      *
      * @param array|null $impactData
-     *
-     * @return bool
      */
     private function isUsingFixedPrice(?array $impactData): bool
     {
@@ -190,8 +188,6 @@ class SpecificPriceImpactType extends TranslatorAwareType
      * However, the most trustable value is the one from the checkbox, so it is used as priority when present.
      *
      * @param array|null $impactData
-     *
-     * @return bool
      */
     private function isUsingReduction(?array $impactData): bool
     {

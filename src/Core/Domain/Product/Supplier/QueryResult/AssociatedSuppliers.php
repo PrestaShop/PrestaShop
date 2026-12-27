@@ -33,9 +33,6 @@ class AssociatedSuppliers
         $this->supplierIds = $supplierIds;
     }
 
-    /**
-     * @return int
-     */
     public function getDefaultSupplierId(): int
     {
         return $this->defaultSupplierId;

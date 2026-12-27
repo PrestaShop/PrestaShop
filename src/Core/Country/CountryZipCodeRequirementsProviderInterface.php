@@ -12,8 +12,6 @@ interface CountryZipCodeRequirementsProviderInterface
 {
     /**
      * @param CountryId $countryId
-     *
-     * @return CountryZipCodeRequirements
      */
     public function getCountryZipCodeRequirements(CountryId $countryId): CountryZipCodeRequirements;
 }

@@ -58,8 +58,6 @@ class ColumnDefinitionMapper
      * @param list<string> $enumValues Only used for Choice type
      * @param int|null $size For STRING type: varchar length (1–16383). Defaults to 255 when null.
      *                       Ignored for all other types.
-     *
-     * @return string
      */
     private static function buildBaseDefinition(ExtraPropertyType $type, array $enumValues, ?int $size = null): string
     {
@@ -140,8 +138,6 @@ class ColumnDefinitionMapper
      *
      * @param ExtraPropertyType $type
      * @param scalar $defaultValue
-     *
-     * @return string
      */
     private static function quoteDefaultValue(ExtraPropertyType $type, mixed $defaultValue): string
     {

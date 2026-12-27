@@ -99,8 +99,6 @@ class EditOrderAddressHandler implements EditOrderAddressHandlerInterface
     /**
      * @param EditOrderAddressCommand $orderCommand
      *
-     * @return EditCustomerAddressCommand
-     *
      * @throws AddressConstraintException
      * @throws CountryConstraintException
      * @throws StateConstraintException

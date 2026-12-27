@@ -51,8 +51,6 @@ class HookInformationProvider
 
     /**
      * @param string $hookName
-     *
-     * @return array
      */
     public function getRegisteredModulesByHookName(string $hookName): array
     {

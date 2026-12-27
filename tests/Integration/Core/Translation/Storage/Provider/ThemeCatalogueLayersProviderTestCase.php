@@ -237,8 +237,6 @@ class ThemeCatalogueLayersProviderTestCase extends AbstractCatalogueLayersProvid
 
     /**
      * @param array $databaseContent
-     *
-     * @return ThemeCatalogueLayersProvider
      */
     protected function getProvider(array $databaseContent = []): ThemeCatalogueLayersProvider
     {

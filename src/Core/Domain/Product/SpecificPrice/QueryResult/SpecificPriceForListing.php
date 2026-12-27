@@ -139,121 +139,76 @@ class SpecificPriceForListing
         $this->customerName = $customer;
     }
 
-    /**
-     * @return int
-     */
     public function getSpecificPriceId(): int
     {
         return $this->specificPriceId;
     }
 
-    /**
-     * @return string
-     */
     public function getReductionType(): string
     {
         return $this->reductionType;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getReductionValue(): DecimalNumber
     {
         return $this->reductionValue;
     }
 
-    /**
-     * @return bool
-     */
     public function includesTax(): bool
     {
         return $this->includesTax;
     }
 
-    /**
-     * @return string|null
-     */
     public function getCombinationName(): ?string
     {
         return $this->combinationName;
     }
 
-    /**
-     * @return FixedPriceInterface
-     */
     public function getFixedPrice(): FixedPriceInterface
     {
         return $this->fixedPrice;
     }
 
-    /**
-     * @return int
-     */
     public function getFromQuantity(): int
     {
         return $this->fromQuantity;
     }
 
-    /**
-     * @return string|null
-     */
     public function getShopName(): ?string
     {
         return $this->shopName;
     }
 
-    /**
-     * @return string|null
-     */
     public function getCurrencyName(): ?string
     {
         return $this->currencyName;
     }
 
-    /**
-     * @return string|null
-     */
     public function getCurrencyISOCode(): ?string
     {
         return $this->currencyISOCode;
     }
 
-    /**
-     * @return string|null
-     */
     public function getCountryName(): ?string
     {
         return $this->countryName;
     }
 
-    /**
-     * @return string|null
-     */
     public function getGroupName(): ?string
     {
         return $this->groupName;
     }
 
-    /**
-     * @return string|null
-     */
     public function getCustomerName(): ?string
     {
         return $this->customerName;
     }
 
-    /**
-     * @return DateTimeInterface
-     */
     public function getDateTimeFrom(): DateTimeInterface
     {
         return $this->dateTimeFrom;
     }
 
-    /**
-     * @return DateTimeInterface
-     */
     public function getDateTimeTo(): DateTimeInterface
     {
         return $this->dateTimeTo;

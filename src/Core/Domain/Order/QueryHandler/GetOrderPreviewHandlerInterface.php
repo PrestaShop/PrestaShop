@@ -16,8 +16,6 @@ interface GetOrderPreviewHandlerInterface
 {
     /**
      * @param GetOrderPreview $query
-     *
-     * @return OrderPreview
      */
     public function handle(GetOrderPreview $query): OrderPreview;
 }

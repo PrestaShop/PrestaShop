@@ -64,8 +64,6 @@ class DoctrineNamingStrategy extends UnderscoreNamingStrategy
      *
      * @param string $sourceEntity
      * @param string|null $propertyName
-     *
-     * @return string|null
      */
     private function getPrestashopTable($sourceEntity, $propertyName = null): ?string
     {

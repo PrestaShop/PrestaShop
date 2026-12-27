@@ -117,8 +117,6 @@ class ApiSecurityTest extends ApiTestCase
      * @param string $scopeParameter
      * @param string|array $scopes
      * @param array $expectedScopes
-     *
-     * @return void
      */
     #[DataProvider('getValidScopeParameters')]
     public function testAuthenticationWithDifferentScopesSuccess(string $scopeParameter, string|array $scopes, array $expectedScopes): void

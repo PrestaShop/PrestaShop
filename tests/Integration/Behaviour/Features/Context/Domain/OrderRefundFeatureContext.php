@@ -309,8 +309,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
      * @param int $voucherRefundType
      * @param string|null $voucherRefundAmount
      *
-     * @return IssuePartialRefundCommand
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      */
@@ -365,8 +363,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
      * @param bool $generateVoucher
      * @param int $voucherRefundType
      *
-     * @return IssueStandardRefundCommand
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      */
@@ -416,8 +412,6 @@ class OrderRefundFeatureContext extends AbstractDomainFeatureContext
      * @param bool $generateCreditSlip
      * @param bool $generateVoucher
      * @param int $voucherRefundType
-     *
-     * @return IssueReturnProductCommand
      *
      * @throws InvalidCancelProductException
      * @throws OrderException

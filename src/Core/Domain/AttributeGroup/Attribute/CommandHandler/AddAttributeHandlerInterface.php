@@ -16,8 +16,6 @@ interface AddAttributeHandlerInterface
 {
     /**
      * @param AddAttributeCommand $command
-     *
-     * @return AttributeId
      */
     public function handle(AddAttributeCommand $command): AttributeId;
 }

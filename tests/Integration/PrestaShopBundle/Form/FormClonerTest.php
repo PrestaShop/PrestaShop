@@ -213,8 +213,6 @@ class FormClonerTest extends AbstractFormTester
 
     /**
      * @param DataTransformerInterface $transformer
-     *
-     * @return ChoiceListInterface
      */
     private function getTransformerChoiceList(DataTransformerInterface $transformer): ChoiceListInterface
     {

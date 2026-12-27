@@ -239,8 +239,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
 
     /**
      * @param Product $product
-     *
-     * @return ProductBasicInformation
      */
     private function getBasicInformation(Product $product): ProductBasicInformation
     {
@@ -255,8 +253,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
     /**
      * @param Product $product
      * @param LanguageId $languageId
-     *
-     * @return CategoriesInformation
      */
     private function getCategoriesInformation(Product $product, LanguageId $languageId): CategoriesInformation
     {
@@ -290,8 +286,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
     /**
      * @param Product $product
      * @param ShopConstraint $shopConstraint
-     *
-     * @return ProductPricesInformation
      *
      * @throws NumberExtractorException
      */
@@ -351,8 +345,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
 
     /**
      * @param Product $product
-     *
-     * @return ProductOptions
      */
     private function getOptions(Product $product): ProductOptions
     {
@@ -369,8 +361,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
 
     /**
      * @param Product $product
-     *
-     * @return ProductDetails
      */
     private function getDetails(Product $product): ProductDetails
     {
@@ -385,8 +375,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
 
     /**
      * @param Product $product
-     *
-     * @return ProductShippingInformation
      *
      * @throws NumberExtractorException
      */
@@ -433,8 +421,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
 
     /**
      * @param Product $product
-     *
-     * @return ProductCustomizationOptions
      */
     private function getCustomizationOptions(Product $product): ProductCustomizationOptions
     {
@@ -461,8 +447,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
 
     /**
      * @param Product $product
-     *
-     * @return ProductSeoOptions
      */
     private function getSeoOptions(Product $product): ProductSeoOptions
     {
@@ -492,8 +476,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
      *
      * @param Product $product
      * @param ShopConstraint $shopConstraint
-     *
-     * @return ProductStockInformation
      */
     private function getProductStockInformation(Product $product, ShopConstraint $shopConstraint): ProductStockInformation
     {
@@ -527,8 +509,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
      * Legacy object ProductDownload is referred as VirtualProductFile in Core
      *
      * @param Product $product
-     *
-     * @return VirtualProductFileForEditing|null
      */
     private function getVirtualProductFile(Product $product): ?VirtualProductFileForEditing
     {

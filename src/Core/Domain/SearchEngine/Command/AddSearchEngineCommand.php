@@ -33,17 +33,11 @@ class AddSearchEngineCommand
         $this->queryKey = $queryKey;
     }
 
-    /**
-     * @return string
-     */
     public function getServer(): string
     {
         return $this->server;
     }
 
-    /**
-     * @return string
-     */
     public function getQueryKey(): string
     {
         return $this->queryKey;

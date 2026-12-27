@@ -54,8 +54,6 @@ final class GetProductCustomizationFieldsHandler implements GetProductCustomizat
     /**
      * @param CustomizationFieldId $fieldId
      * @param ShopId $shopId
-     *
-     * @return CustomizationField
      */
     private function buildCustomizationField(CustomizationFieldId $fieldId, ShopId $shopId): CustomizationField
     {

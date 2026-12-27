@@ -36,9 +36,6 @@ class GtinTest extends TestCase
         new Gtin($value);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield ['123456789012345'];

@@ -38,8 +38,6 @@ class SupplierRepository extends AbstractObjectModelRepository
     /**
      * @param SupplierId $supplierId
      *
-     * @return Supplier
-     *
      * @throws SupplierNotFoundException
      */
     public function get(SupplierId $supplierId): Supplier

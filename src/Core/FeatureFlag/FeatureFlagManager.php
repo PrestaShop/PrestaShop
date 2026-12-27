@@ -106,8 +106,6 @@ class FeatureFlagManager implements FeatureFlagStateCheckerInterface, ResetInter
      * adding an actual cache layer over this, which would cache values in filesystem cache.
      *
      * @param string $featureFlagName
-     *
-     * @return bool
      */
     private function getFeatureFlagState(string $featureFlagName): bool
     {

@@ -70,8 +70,6 @@ class TitleGridDataFactory implements GridDataFactoryInterface
 
     /**
      * @param array $titles
-     *
-     * @return array
      */
     private function applyModification(array $titles): array
     {

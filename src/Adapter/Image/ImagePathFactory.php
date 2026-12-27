@@ -26,8 +26,6 @@ class ImagePathFactory
 
     /**
      * @param int|string $imageName
-     *
-     * @return string
      */
     public function getPath($imageName): string
     {

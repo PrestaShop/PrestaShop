@@ -16,8 +16,6 @@ interface GetCarrierRangesHandlerInterface
 {
     /**
      * @param GetCarrierRanges $query
-     *
-     * @return CarrierRangesCollection
      */
     public function handle(GetCarrierRanges $query): CarrierRangesCollection;
 }

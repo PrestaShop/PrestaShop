@@ -356,8 +356,6 @@ class ModuleManager implements ModuleManagerInterface
      * so we manually add it in case the module has just been uploaded)
      *
      * @param string $moduleName
-     *
-     * @return void
      */
     protected function updateTranslatorCatalogues(string $moduleName): void
     {
@@ -448,8 +446,6 @@ class ModuleManager implements ModuleManagerInterface
      * we can still clear the cache which can prevent some failure after an installation failed for example.
      *
      * @param ModuleInterface $module
-     *
-     * @return void
      */
     private function dispatchPreAction(ModuleInterface $module): void
     {

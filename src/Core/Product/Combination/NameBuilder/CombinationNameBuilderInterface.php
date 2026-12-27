@@ -15,8 +15,6 @@ interface CombinationNameBuilderInterface
      * Build combination name from related attributes and attribute group names
      *
      * @param CombinationAttributeInformation[] $attributesInfo
-     *
-     * @return string
      */
     public function buildName(array $attributesInfo): string;
 
@@ -25,8 +23,6 @@ interface CombinationNameBuilderInterface
      *
      * @param string $productName
      * @param CombinationAttributeInformation[] $attributesInfo
-     *
-     * @return string
      */
     public function buildFullName(string $productName, array $attributesInfo): string;
 }

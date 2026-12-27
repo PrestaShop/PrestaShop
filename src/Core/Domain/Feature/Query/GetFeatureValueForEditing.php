@@ -31,9 +31,6 @@ class GetFeatureValueForEditing
         $this->featureValueId = new FeatureValueId($featureValueId);
     }
 
-    /**
-     * @return FeatureValueId
-     */
     public function getFeatureValueId(): FeatureValueId
     {
         return $this->featureValueId;

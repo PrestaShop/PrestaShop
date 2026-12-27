@@ -57,8 +57,6 @@ class CartProductUpdate
 
     /**
      * @param CartProductUpdate $cartProductUpdate
-     *
-     * @return bool
      */
     public function productMatches(CartProductUpdate $cartProductUpdate): bool
     {
@@ -74,33 +72,21 @@ class CartProductUpdate
         return $combinationIdValue === $checkedCombinationIdValue && $customizationIdValue === $checkedCustomizationIdValue;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return CombinationId|null
-     */
     public function getCombinationId(): ?CombinationId
     {
         return $this->combinationId;
     }
 
-    /**
-     * @return CustomizationId|null
-     */
     public function getCustomizationId(): ?CustomizationId
     {
         return $this->customizationId;
     }
 
-    /**
-     * @return int
-     */
     public function getDeltaQuantity(): int
     {
         return $this->deltaQuantity;
@@ -118,17 +104,11 @@ class CartProductUpdate
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function isCreated(): bool
     {
         return $this->created;
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [

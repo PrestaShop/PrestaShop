@@ -18,8 +18,6 @@ interface AddSpecificPriceHandlerInterface
 {
     /**
      * @param AddSpecificPriceCommand $command
-     *
-     * @return SpecificPriceId
      */
     public function handle(AddSpecificPriceCommand $command): SpecificPriceId;
 }

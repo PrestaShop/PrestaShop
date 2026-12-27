@@ -57,8 +57,6 @@ class CustomerSessionRepository extends AbstractObjectModelRepository
 
     /**
      * @param CustomerSessionId $sessionId
-     *
-     * @return CustomerSession
      */
     public function get(CustomerSessionId $sessionId): CustomerSession
     {
@@ -108,8 +106,6 @@ class CustomerSessionRepository extends AbstractObjectModelRepository
 
     /**
      * Clear outdated customer sessions
-     *
-     * @return void
      *
      * @throws CannotClearCustomerSessionException
      */

@@ -38,9 +38,6 @@ class StockInformationFillerTest extends CombinationFillerTestCase
         );
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUpdatablePropertiesFilling(): iterable
     {
         $combination = $this->mockDefaultCombination();
@@ -99,9 +96,6 @@ class StockInformationFillerTest extends CombinationFillerTestCase
         ];
     }
 
-    /**
-     * @return StockInformationFiller
-     */
     private function getFiller(): StockInformationFiller
     {
         return new StockInformationFiller();

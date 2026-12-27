@@ -28,9 +28,6 @@ class Dimension
         $this->setDecimalValue($value);
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getDecimalValue(): DecimalNumber
     {
         return $this->decimalValue;

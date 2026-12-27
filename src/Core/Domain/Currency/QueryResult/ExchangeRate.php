@@ -26,9 +26,6 @@ class ExchangeRate
         $this->exchangeRate = $exchangeRate;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getValue(): DecimalNumber
     {
         return $this->exchangeRate;

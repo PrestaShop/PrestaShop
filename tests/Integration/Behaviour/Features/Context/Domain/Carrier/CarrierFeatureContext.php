@@ -648,8 +648,6 @@ class CarrierFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $shippingMethod
-     *
-     * @return int
      */
     protected function convertShippingMethodToInt(string $shippingMethod): int
     {
@@ -664,8 +662,6 @@ class CarrierFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $outOfRangeBehavior
-     *
-     * @return int
      */
     protected function convertOutOfRangeBehaviorToInt(string $outOfRangeBehavior): int
     {

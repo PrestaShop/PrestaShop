@@ -19,8 +19,6 @@ interface GetExtraPropertyDefinitionForEditingHandlerInterface
 {
     /**
      * @param GetExtraPropertyDefinitionForEditing $query
-     *
-     * @return EditableExtraPropertyDefinition
      */
     public function handle(GetExtraPropertyDefinitionForEditing $query): EditableExtraPropertyDefinition;
 }

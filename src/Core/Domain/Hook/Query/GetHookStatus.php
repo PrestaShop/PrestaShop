@@ -27,9 +27,6 @@ class GetHookStatus
         $this->id = new HookId($id);
     }
 
-    /**
-     * @return HookId
-     */
     public function getId(): HookId
     {
         return $this->id;

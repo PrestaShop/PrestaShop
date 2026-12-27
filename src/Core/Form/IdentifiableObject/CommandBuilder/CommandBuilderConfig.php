@@ -133,9 +133,6 @@ class CommandBuilderConfig
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getModifyAllNamePrefix(): string
     {
         return $this->modifyAllNamePrefix;
@@ -170,8 +167,6 @@ class CommandBuilderConfig
     /**
      * @param string $path
      * @param string|array<string, mixed> $dataFieldDescription
-     *
-     * @return DataField
      *
      * @throws DataFieldException
      */

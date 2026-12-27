@@ -34,17 +34,11 @@ class GetCartForOrderCreation
         $this->cartId = new CartId($cartId);
     }
 
-    /**
-     * @return CartId
-     */
     public function getCartId(): CartId
     {
         return $this->cartId;
     }
 
-    /**
-     * @return bool
-     */
     public function hideDiscounts(): bool
     {
         return $this->hideDiscounts;
@@ -61,8 +55,6 @@ class GetCartForOrderCreation
      * Shipping has its original price, and if it's free, the shipping value will be added as a discount
      *
      * @param bool $hideDiscounts
-     *
-     * @return GetCartForOrderCreation
      */
     public function setHideDiscounts(bool $hideDiscounts): self
     {

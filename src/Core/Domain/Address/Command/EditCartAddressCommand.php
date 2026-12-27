@@ -48,17 +48,11 @@ class EditCartAddressCommand extends AbstractEditAddressCommand
         $this->setAddressType($addressType);
     }
 
-    /**
-     * @return CartId
-     */
     public function getCartId(): CartId
     {
         return $this->cartId;
     }
 
-    /**
-     * @return string
-     */
     public function getAddressType(): string
     {
         return $this->addressType;

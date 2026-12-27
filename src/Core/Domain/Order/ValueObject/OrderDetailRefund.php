@@ -37,8 +37,6 @@ class OrderDetailRefund
      * @param int $productQuantity
      * @param string $refundedAmount
      *
-     * @return self
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      */
@@ -62,8 +60,6 @@ class OrderDetailRefund
     /**
      * @param int $orderDetailId
      * @param int $productQuantity
-     *
-     * @return self
      *
      * @throws OrderException
      */
@@ -90,25 +86,16 @@ class OrderDetailRefund
         $this->refundedAmount = $refundedAmount;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderDetailId(): int
     {
         return $this->orderDetailId;
     }
 
-    /**
-     * @return int
-     */
     public function getProductQuantity(): int
     {
         return $this->productQuantity;
     }
 
-    /**
-     * @return DecimalNumber|null
-     */
     public function getRefundedAmount(): ?DecimalNumber
     {
         return $this->refundedAmount;

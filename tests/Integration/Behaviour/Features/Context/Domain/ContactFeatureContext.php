@@ -96,8 +96,6 @@ class ContactFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param int $contactId
      * @param array $data
-     *
-     * @return EditableContact
      */
     private function mapToEditableContact(int $contactId, array $data): EditableContact
     {

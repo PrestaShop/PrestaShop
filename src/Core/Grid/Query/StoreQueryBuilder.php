@@ -77,8 +77,6 @@ class StoreQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * @param SearchCriteriaInterface $searchCriteria
-     *
-     * @return QueryBuilder
      */
     protected function getCommonQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder
     {

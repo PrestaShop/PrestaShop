@@ -28,9 +28,6 @@ class GetAttributeForEditing
         $this->attributeId = new AttributeId($attributeId);
     }
 
-    /**
-     * @return AttributeId
-     */
     public function getAttributeId(): AttributeId
     {
         return $this->attributeId;

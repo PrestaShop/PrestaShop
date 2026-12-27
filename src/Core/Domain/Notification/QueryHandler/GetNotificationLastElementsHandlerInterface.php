@@ -16,8 +16,6 @@ interface GetNotificationLastElementsHandlerInterface
 {
     /**
      * @param GetNotificationLastElements $query
-     *
-     * @return NotificationsResults
      */
     public function handle(GetNotificationLastElements $query): NotificationsResults;
 }

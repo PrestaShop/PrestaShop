@@ -194,8 +194,6 @@ class CustomerFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $customerName
-     *
-     * @return Customer
      */
     public function getCustomerWithName(string $customerName): Customer
     {
@@ -215,8 +213,6 @@ class CustomerFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $customerReference
-     *
-     * @return Customer
      */
     private function getCustomerByReference(string $customerReference): Customer
     {

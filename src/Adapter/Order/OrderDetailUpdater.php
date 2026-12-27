@@ -257,8 +257,6 @@ class OrderDetailUpdater
 
     /**
      * @param Order $order
-     *
-     * @return array
      */
     private function prepareOrderContext(Order $order): array
     {
@@ -394,8 +392,6 @@ class OrderDetailUpdater
      * @param Order $order
      * @param int $productId
      * @param int $combinationId
-     *
-     * @return array
      */
     private function getOrderDetailsForProduct(
         Order $order,
@@ -426,8 +422,6 @@ class OrderDetailUpdater
      * @param Order $order
      * @param OrderDetail $orderDetail
      * @param Address $taxAddress
-     *
-     * @return DecimalNumber
      */
     private function getPrecisePriceTaxExcluded(
         DecimalNumber $priceTaxIncluded,
@@ -466,8 +460,6 @@ class OrderDetailUpdater
      * @param Order $order
      * @param OrderDetail $orderDetail
      * @param Address $taxAddress
-     *
-     * @return DecimalNumber
      */
     private function getPrecisePriceTaxIncluded(
         DecimalNumber $priceTaxIncluded,
@@ -493,8 +485,6 @@ class OrderDetailUpdater
      * @param Order $order
      * @param OrderDetail $orderDetail
      * @param Address $taxAddress
-     *
-     * @return DecimalNumber
      */
     private function getProductRegularPrice(
         Order $order,
@@ -527,8 +517,6 @@ class OrderDetailUpdater
      *
      * @param Address $address
      * @param OrderDetail $orderDetail
-     *
-     * @return TaxCalculator
      */
     private function getTaxCalculatorByAddress(Address $address, OrderDetail $orderDetail): TaxCalculator
     {
@@ -541,8 +529,6 @@ class OrderDetailUpdater
      * Get a TaxCalculator adapted for Ecotax
      *
      * @param Address $address
-     *
-     * @return TaxCalculator
      */
     private function getTaxCalculatorForEcotax(Address $address): TaxCalculator
     {

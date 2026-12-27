@@ -36,9 +36,6 @@ class ShippingFillerTest extends ProductFillerTestCase
         );
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUpdatablePropertiesFilling(): iterable
     {
         $command = $this->getEmptyCommand()
@@ -103,9 +100,6 @@ class ShippingFillerTest extends ProductFillerTestCase
         ];
     }
 
-    /**
-     * @return ShippingFiller
-     */
     private function getFiller(): ShippingFiller
     {
         return new ShippingFiller();

@@ -146,8 +146,6 @@ class CoreCatalogueLayersProvider implements CatalogueLayersProviderInterface
     }
 
     /**
-     * @return DefaultCatalogueFinder
-     *
      * @throws TranslationFilesNotFoundException
      */
     private function getDefaultCatalogueFinder(): DefaultCatalogueFinder
@@ -163,8 +161,6 @@ class CoreCatalogueLayersProvider implements CatalogueLayersProviderInterface
     }
 
     /**
-     * @return FileTranslatedCatalogueFinder
-     *
      * @throws TranslationFilesNotFoundException
      */
     private function getFileTranslatedCatalogueFinder(): FileTranslatedCatalogueFinder
@@ -179,9 +175,6 @@ class CoreCatalogueLayersProvider implements CatalogueLayersProviderInterface
         return $this->fileTranslatedCatalogueFinder;
     }
 
-    /**
-     * @return UserTranslatedCatalogueFinder
-     */
     private function getUserTranslatedCatalogueFinder(): UserTranslatedCatalogueFinder
     {
         if (null === $this->userTranslatedCatalogueFinder) {

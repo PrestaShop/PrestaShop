@@ -81,8 +81,6 @@ class ThemeExtractor
      * @param string $locale
      * @param bool $rootDir
      *
-     * @return MessageCatalogue|null
-     *
      * @throws Exception
      */
     public function extract(Theme $theme, $locale = 'en-US', $rootDir = false): ?MessageCatalogue

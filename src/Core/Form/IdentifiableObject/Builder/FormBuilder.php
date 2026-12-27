@@ -175,8 +175,6 @@ final class FormBuilder implements FormBuilderInterface
 
     /**
      * @param string $hookName
-     *
-     * @return string
      */
     private function camelize(string $hookName): string
     {

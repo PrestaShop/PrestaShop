@@ -105,9 +105,6 @@ final class UrlSchemaDataConfiguration extends AbstractMultistoreConfiguration
         return [];
     }
 
-    /**
-     * @return OptionsResolver
-     */
     protected function buildResolver(): OptionsResolver
     {
         $rulesIds = array_keys($this->rules);

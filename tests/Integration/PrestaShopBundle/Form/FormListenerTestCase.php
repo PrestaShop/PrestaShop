@@ -49,8 +49,6 @@ class FormListenerTestCase extends KernelTestCase
      * @param string $type
      * @param array $options
      * @param mixed|null $data
-     *
-     * @return FormInterface
      */
     protected function createForm(string $type, array $options = [], $data = null): FormInterface
     {
@@ -106,8 +104,6 @@ class FormListenerTestCase extends KernelTestCase
     /**
      * @param FormInterface $form
      * @param string $typeName
-     *
-     * @return FormInterface
      */
     protected function getFormChild(FormInterface $form, string $typeName): FormInterface
     {

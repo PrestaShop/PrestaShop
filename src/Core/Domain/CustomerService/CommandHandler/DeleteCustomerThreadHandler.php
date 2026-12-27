@@ -30,8 +30,6 @@ class DeleteCustomerThreadHandler implements DeleteCustomerThreadHandlerInterfac
 
     /**
      * @param DeleteCustomerThreadCommand $command
-     *
-     * @return void
      */
     public function handle(DeleteCustomerThreadCommand $command): void
     {

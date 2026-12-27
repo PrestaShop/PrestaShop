@@ -48,8 +48,6 @@ final class UpdateCartCurrencyHandler extends AbstractCartHandler implements Upd
     /**
      * @param CurrencyId $currencyId
      *
-     * @return Currency
-     *
      * @throws CurrencyNotFoundException
      */
     private function getCurrencyObject(CurrencyId $currencyId): Currency

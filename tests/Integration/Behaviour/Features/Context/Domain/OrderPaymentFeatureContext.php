@@ -204,8 +204,6 @@ class OrderPaymentFeatureContext extends AbstractDomainFeatureContext
      * @param OrderForViewing $orderForViewing
      * @param string $position
      *
-     * @return OrderPaymentForViewing
-     *
      * @throws RuntimeException
      */
     private function getPaymentForViewing(int $orderId, OrderForViewing $orderForViewing, string $position): OrderPaymentForViewing

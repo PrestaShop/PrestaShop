@@ -42,8 +42,6 @@ class CartProductsComparator
 
     /**
      * @param array $knownUpdates
-     *
-     * @return CartProductsComparator
      */
     public function setKnownUpdates(array $knownUpdates): self
     {
@@ -98,8 +96,6 @@ class CartProductsComparator
      * Returns the list of updates for products that were not in the cart previously
      *
      * @param array[] $newProducts
-     *
-     * @return array
      */
     private function getAllAdditionalProducts(array $newProducts): array
     {
@@ -183,8 +179,6 @@ class CartProductsComparator
     /**
      * @param array $products
      * @param array $searchedProduct
-     *
-     * @return array|null
      */
     private function getMatchingProduct(array $products, array $searchedProduct): ?array
     {

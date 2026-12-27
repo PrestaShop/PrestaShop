@@ -28,9 +28,6 @@ class GetCountryForEditing
         $this->countryId = new CountryId($countryId);
     }
 
-    /**
-     * @return CountryId
-     */
     public function getCountryId(): CountryId
     {
         return $this->countryId;

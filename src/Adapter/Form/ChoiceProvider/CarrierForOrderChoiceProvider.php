@@ -39,8 +39,6 @@ final class CarrierForOrderChoiceProvider implements ConfigurableFormChoiceProvi
 
     /**
      * @param array $options
-     *
-     * @return array
      */
     private function resolveOptions(array $options): array
     {

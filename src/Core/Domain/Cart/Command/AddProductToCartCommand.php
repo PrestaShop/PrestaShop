@@ -65,41 +65,26 @@ class AddProductToCartCommand
         $this->customizationsByFieldIds = $customizationsByFieldIds;
     }
 
-    /**
-     * @return CartId
-     */
     public function getCartId(): CartId
     {
         return $this->cartId;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return int
-     */
     public function getQuantity(): int
     {
         return $this->quantity;
     }
 
-    /**
-     * @return CombinationId|null
-     */
     public function getCombinationId(): ?CombinationId
     {
         return $this->combinationId;
     }
 
-    /**
-     * @return array
-     */
     public function getCustomizationsByFieldIds(): array
     {
         return $this->customizationsByFieldIds;

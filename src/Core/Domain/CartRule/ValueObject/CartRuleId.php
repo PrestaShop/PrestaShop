@@ -27,9 +27,6 @@ class CartRuleId
         $this->cartRuleId = $cartRuleId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->cartRuleId;

@@ -587,8 +587,6 @@ class CartControllerCore extends FrontController
     /**
      * Initializes a set of commonly used variables related to the current page, available for use
      * in the template. @see FrontController::assignGeneralPurposeVariables for more information.
-     *
-     * @return array
      */
     public function getTemplateVarPage(): array
     {
@@ -649,8 +647,6 @@ class CartControllerCore extends FrontController
      * Check if the products in the cart are available.
      * This is a general check that is handy when you want to check whole cart,
      * for example when loading the cart or order page.
-     *
-     * @return bool|string
      */
     protected function areProductsAvailable(): bool|string
     {

@@ -43,9 +43,6 @@ class SpecificPriceList
         return $this->specificPrices;
     }
 
-    /**
-     * @return int
-     */
     public function getTotalSpecificPricesCount(): int
     {
         return $this->totalSpecificPricesCount;

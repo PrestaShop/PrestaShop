@@ -22,8 +22,6 @@ class ModifyAllShopsUtil
      *
      * @param string $fieldPath
      * @param string $allShopsPrefix
-     *
-     * @return string
      */
     public static function prefixFieldPathWithAllShops(string $fieldPath, string $allShopsPrefix): string
     {

@@ -57,41 +57,26 @@ class CartAddress
         $this->invoice = $invoice;
     }
 
-    /**
-     * @return int
-     */
     public function getAddressId(): int
     {
         return $this->addressId;
     }
 
-    /**
-     * @return string
-     */
     public function getAlias(): string
     {
         return $this->alias;
     }
 
-    /**
-     * @return string
-     */
     public function getFormattedAddress(): string
     {
         return $this->formattedAddress;
     }
 
-    /**
-     * @return bool
-     */
     public function isDelivery(): bool
     {
         return $this->delivery;
     }
 
-    /**
-     * @return bool
-     */
     public function isInvoice(): bool
     {
         return $this->invoice;

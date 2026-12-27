@@ -88,8 +88,6 @@ class CartSummaryType extends AbstractType
 
     /**
      * Gets payment module choices
-     *
-     * @return array
      */
     private function getPaymentModuleChoices(): array
     {

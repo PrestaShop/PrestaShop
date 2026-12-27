@@ -79,8 +79,6 @@ final class LogQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Get generic query builder.
-     *
-     * @return QueryBuilder
      */
     private function getQueryBuilder(): QueryBuilder
     {
@@ -153,8 +151,6 @@ final class LogQueryBuilder extends AbstractDoctrineQueryBuilder
      *
      * @param array $filters
      * @param QueryBuilder $qb
-     *
-     * @return QueryBuilder
      */
     private function applyFilters(array $filters, QueryBuilder $qb): QueryBuilder
     {
@@ -204,9 +200,6 @@ final class LogQueryBuilder extends AbstractDoctrineQueryBuilder
         return $qb;
     }
 
-    /**
-     * @return string
-     */
     private function getEmployeeField(bool $includeFullFirstname = true): string
     {
         if ($includeFullFirstname) {

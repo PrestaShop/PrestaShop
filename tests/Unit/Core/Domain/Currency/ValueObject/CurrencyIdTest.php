@@ -38,9 +38,6 @@ class CurrencyIdTest extends TestCase
         new CurrencyId($value);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getValidValues(): Generator
     {
         yield [
@@ -52,9 +49,6 @@ class CurrencyIdTest extends TestCase
         ];
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield [

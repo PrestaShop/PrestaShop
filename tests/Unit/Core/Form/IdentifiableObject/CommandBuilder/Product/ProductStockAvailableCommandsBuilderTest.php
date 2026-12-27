@@ -28,9 +28,6 @@ class ProductStockAvailableCommandsBuilderTest extends AbstractProductCommandBui
         $this->assertEquals($expectedCommands, $builtCommands);
     }
 
-    /**
-     * @return iterable
-     */
     public function getExpectedCommands(): iterable
     {
         yield [

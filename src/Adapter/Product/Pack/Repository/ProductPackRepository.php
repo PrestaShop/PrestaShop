@@ -177,8 +177,6 @@ class ProductPackRepository extends AbstractObjectModelRepository
 
     /**
      * @param ProductId $productId
-     *
-     * @return array
      */
     public function getPacksContaining(ProductId $productId): array
     {
@@ -275,8 +273,6 @@ class ProductPackRepository extends AbstractObjectModelRepository
      * @param string $messageBody
      * @param QuantifiedProduct $product
      * @param int $packId
-     *
-     * @return string
      */
     private function appendIdsToMessage(string $messageBody, QuantifiedProduct $product, int $packId): string
     {

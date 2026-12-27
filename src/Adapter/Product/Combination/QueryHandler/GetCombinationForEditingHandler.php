@@ -164,8 +164,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
 
     /**
      * @param CombinationId $combinationId
-     *
-     * @return string
      */
     private function getCombinationName(CombinationId $combinationId): string
     {
@@ -179,8 +177,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
 
     /**
      * @param Combination $combination
-     *
-     * @return CombinationDetails
      */
     private function getDetails(Combination $combination): CombinationDetails
     {
@@ -200,8 +196,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
      * @param Combination $combination
      * @param Product $product
      * @param ShopConstraint $shopConstraint
-     *
-     * @return CombinationPrices
      */
     private function getPrices(Combination $combination, Product $product, ShopConstraint $shopConstraint): CombinationPrices
     {
@@ -258,8 +252,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
 
     /**
      * @param Combination $combination
-     *
-     * @return CombinationStock
      */
     private function getStock(Combination $combination): CombinationStock
     {
@@ -303,8 +295,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
     /**
      * @param array $imageIds
      * @param ProductId $productId
-     *
-     * @return string
      */
     private function getCoverUrl(array $imageIds, ProductId $productId, ShopConstraint $shopConstraint): string
     {

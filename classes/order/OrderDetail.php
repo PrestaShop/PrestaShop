@@ -447,8 +447,6 @@ class OrderDetailCore extends ObjectModel
      * Get a TaxCalculator adapted for the OrderDetail's product and the specified address
      *
      * @param Address $address
-     *
-     * @return TaxCalculator
      */
     public function getTaxCalculatorByAddress(Address $address): TaxCalculator
     {
@@ -460,8 +458,6 @@ class OrderDetailCore extends ObjectModel
 
     /**
      * Dynamically get the taxRulesGroupId instead of relying one the one saved in database
-     *
-     * @return int
      */
     public function getTaxRulesGroupId(): int
     {

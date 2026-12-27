@@ -15,8 +15,6 @@ interface SearchShopsHandlerInterface
 {
     /**
      * @param SearchShops $query
-     *
-     * @return array
      */
     public function handle(SearchShops $query): array;
 }

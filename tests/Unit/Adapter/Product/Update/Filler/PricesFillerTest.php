@@ -43,9 +43,6 @@ class PricesFillerTest extends ProductFillerTestCase
         );
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUpdatablePropertiesFilling(): iterable
     {
         $command = $this->getEmptyCommand()
@@ -92,9 +89,6 @@ class PricesFillerTest extends ProductFillerTestCase
         ];
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUnitPriceAndPricePropertiesFilling(): iterable
     {
         // When product price is 0 and ecotax is disabled, it should force unit_price to 0 as well
@@ -148,8 +142,6 @@ class PricesFillerTest extends ProductFillerTestCase
     /**
      * @param bool $ecoTaxEnabled
      * @param ShopConstraint $shopConstraint
-     *
-     * @return PricesFiller
      */
     private function getFiller(bool $ecoTaxEnabled, ShopConstraint $shopConstraint): PricesFiller
     {

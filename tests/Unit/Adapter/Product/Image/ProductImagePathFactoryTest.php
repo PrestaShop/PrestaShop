@@ -89,9 +89,6 @@ class ProductImagePathFactoryTest extends TestCase
         Assert::assertEquals($expected, $imagePathFactory->getNoImagePath($type, $langIso));
     }
 
-    /**
-     * @return Generator
-     */
     public static function getArgumentsForSmokeTest(): Generator
     {
         yield ['/img/p/', 'img/tmp', 'en'];
@@ -99,9 +96,6 @@ class ProductImagePathFactoryTest extends TestCase
         yield ['/img', 'img/tmp', 'lt'];
     }
 
-    /**
-     * @return Generator
-     */
     public static function getDataForBaseImagePathBuilding(): Generator
     {
         yield ['/img/p', new ImageId(10), '/img/p/1/0/10.jpg'];
@@ -109,9 +103,6 @@ class ProductImagePathFactoryTest extends TestCase
         yield ['img/p/', new ImageId(2504), 'img/p/2/5/0/4/2504.jpg'];
     }
 
-    /**
-     * @return Generator
-     */
     public static function getDataForPathByType(): Generator
     {
         yield ['/img/p/', new ImageId(10), ProductImagePathFactory::IMAGE_TYPE_SMALL_DEFAULT, '/img/p/1/0/10-small_default.jpg'];
@@ -138,8 +129,6 @@ class ProductImagePathFactoryTest extends TestCase
 
     /**
      * @param string $pathToBaseDir
-     *
-     * @return ProductImagePathFactory
      */
     private function buildImagePathFactory(string $pathToBaseDir): ProductImagePathFactory
     {

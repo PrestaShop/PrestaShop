@@ -19,8 +19,6 @@ interface GetCombinationForEditingHandlerInterface
     /**
      * @param GetCombinationForEditing $query
      *
-     * @return CombinationForEditing
-     *
      * @throws CombinationNotFoundException
      * @throws CombinationShopAssociationNotFoundException
      */

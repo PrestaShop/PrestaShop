@@ -12,8 +12,6 @@ interface UpdateOrderReturnStateHandlerInterface
 {
     /**
      * @param UpdateOrderReturnStateCommand $command
-     *
-     * @return void
      */
     public function handle(UpdateOrderReturnStateCommand $command): void;
 }

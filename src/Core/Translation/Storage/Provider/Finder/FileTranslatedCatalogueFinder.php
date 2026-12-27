@@ -55,8 +55,6 @@ class FileTranslatedCatalogueFinder extends AbstractCatalogueFinder
      *
      * @param string $locale
      *
-     * @return MessageCatalogue
-     *
      * @throws TranslationFilesNotFoundException
      */
     public function getCatalogue(string $locale): MessageCatalogue

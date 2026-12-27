@@ -86,8 +86,6 @@ class TranslationsController extends PrestaShopAdminController
      * Show translations settings page.
      *
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function showSettingsAction(
@@ -127,8 +125,6 @@ class TranslationsController extends PrestaShopAdminController
      * Modify translations action.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function modifyTranslationsAction(
@@ -153,8 +149,6 @@ class TranslationsController extends PrestaShopAdminController
      * Add language pack for new languages and updates for the existing ones action.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function addUpdateLanguageAction(
@@ -194,8 +188,6 @@ class TranslationsController extends PrestaShopAdminController
      * Extract catalogues using locale.
      *
      * @param Request $request
-     *
-     * @return BinaryFileResponse|RedirectResponse
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function exportCataloguesAction(
@@ -294,8 +286,6 @@ class TranslationsController extends PrestaShopAdminController
      * Copy language action.
      *
      * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function copyLanguageAction(

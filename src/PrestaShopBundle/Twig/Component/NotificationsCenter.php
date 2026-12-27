@@ -38,9 +38,6 @@ class NotificationsCenter
         $this->link = $legacyContext->getContext()->link;
     }
 
-    /**
-     * @return bool
-     */
     public function isShowNewOrders(): bool
     {
         if ($this->showNewOrders === null) {
@@ -50,9 +47,6 @@ class NotificationsCenter
         return $this->showNewOrders;
     }
 
-    /**
-     * @return bool
-     */
     public function isShowNewCustomers(): bool
     {
         if ($this->showNewCustomers === null) {
@@ -62,9 +56,6 @@ class NotificationsCenter
         return $this->showNewCustomers;
     }
 
-    /**
-     * @return bool
-     */
     public function isShowNewMessages(): bool
     {
         if ($this->showNewMessages === null) {
@@ -74,9 +65,6 @@ class NotificationsCenter
         return $this->showNewMessages;
     }
 
-    /**
-     * @return string
-     */
     public function getNoOrderTip(): string
     {
         if ($this->noOrderTip === null) {
@@ -86,9 +74,6 @@ class NotificationsCenter
         return $this->noOrderTip;
     }
 
-    /**
-     * @return string
-     */
     public function getNoCustomerTip(): string
     {
         if ($this->noCustomerTip === null) {
@@ -98,9 +83,6 @@ class NotificationsCenter
         return $this->noCustomerTip;
     }
 
-    /**
-     * @return string
-     */
     public function getNoCustomerMessageTip(): string
     {
         if ($this->noCustomerMessageTip === null) {

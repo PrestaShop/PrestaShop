@@ -43,9 +43,6 @@ class GroupedAttributeIds
         $this->setAttributeIds($attributeIds);
     }
 
-    /**
-     * @return AttributeGroupId
-     */
     public function getAttributeGroupId(): AttributeGroupId
     {
         return $this->attributeGroupId;

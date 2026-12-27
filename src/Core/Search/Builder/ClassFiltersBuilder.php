@@ -63,8 +63,6 @@ final class ClassFiltersBuilder extends AbstractFiltersBuilder
      *
      * @param array $filters
      * @param string $filterId
-     *
-     * @return Filters
      */
     private function constructFilters(array $filters, string $filterId): Filters
     {

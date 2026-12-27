@@ -15,8 +15,6 @@ interface GetSpecificPriceForEditingHandlerInterface
 {
     /**
      * @param GetSpecificPriceForEditing $query
-     *
-     * @return SpecificPriceForEditing
      */
     public function handle(GetSpecificPriceForEditing $query): SpecificPriceForEditing;
 }

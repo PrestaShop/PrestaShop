@@ -55,8 +55,6 @@ class EntityTranslatorFactory
      *
      * @param string $tableName Table name (accepts with or without db prefix and _lang suffix)
      * @param string $locale IETF language tag
-     *
-     * @return EntityTranslatorInterface
      */
     public function buildFromTableName(string $tableName, string $locale): EntityTranslatorInterface
     {
@@ -69,8 +67,6 @@ class EntityTranslatorFactory
      * Builds an entity translator
      *
      * @param DataLangCore $dataLang DataLang class for this entity
-     *
-     * @return EntityTranslatorInterface
      */
     public function build(DataLangCore $dataLang): EntityTranslatorInterface
     {

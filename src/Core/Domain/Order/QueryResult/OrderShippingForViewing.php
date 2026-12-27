@@ -67,33 +67,21 @@ class OrderShippingForViewing
         return $this->carriers;
     }
 
-    /**
-     * @return bool
-     */
     public function isRecycledPackaging(): bool
     {
         return $this->isRecycledPackaging;
     }
 
-    /**
-     * @return bool
-     */
     public function isGiftWrapping(): bool
     {
         return $this->isGiftWrapping;
     }
 
-    /**
-     * @return string|null
-     */
     public function getCarrierModuleInfo(): ?string
     {
         return $this->carrierModuleInfo;
     }
 
-    /**
-     * @return string|null
-     */
     public function getGiftMessage(): ?string
     {
         return $this->giftMessage;

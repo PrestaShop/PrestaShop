@@ -29,9 +29,6 @@ class CustomerId implements CustomerIdInterface
         $this->customerId = $customerId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->customerId;

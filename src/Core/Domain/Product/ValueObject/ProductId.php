@@ -29,9 +29,6 @@ class ProductId
         $this->productId = $productId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->productId;

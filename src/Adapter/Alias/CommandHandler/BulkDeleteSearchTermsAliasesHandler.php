@@ -39,8 +39,6 @@ class BulkDeleteSearchTermsAliasesHandler extends AbstractBulkCommandHandler imp
     /**
      * @param SearchTerm $term
      * @param mixed $command
-     *
-     * @return void
      */
     protected function handleSingleAction(mixed $term, mixed $command): void
     {

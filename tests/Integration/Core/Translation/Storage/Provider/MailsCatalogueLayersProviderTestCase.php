@@ -147,8 +147,6 @@ class MailsCatalogueLayersProviderTestCase extends AbstractCatalogueLayersProvid
 
     /**
      * @param array $databaseContent
-     *
-     * @return CoreCatalogueLayersProvider
      */
     protected function getProvider(array $databaseContent = []): CoreCatalogueLayersProvider
     {

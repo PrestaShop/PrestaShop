@@ -23,8 +23,6 @@ class FormCloner
     /**
      * @param FormInterface $form
      * @param array $options
-     *
-     * @return FormInterface
      */
     public function cloneForm(FormInterface $form, array $options = []): FormInterface
     {
@@ -36,8 +34,6 @@ class FormCloner
     /**
      * @param FormInterface $form
      * @param array $options
-     *
-     * @return FormBuilderInterface
      */
     private function cloneFormBuilder(FormInterface $form, array $options = []): FormBuilderInterface
     {
@@ -67,8 +63,6 @@ class FormCloner
      *
      * @param DataTransformerInterface $initialTransformer
      * @param array $clonedTransformers
-     *
-     * @return bool
      */
     private function hasSimilarTransformer(DataTransformerInterface $initialTransformer, array $clonedTransformers): bool
     {
@@ -84,8 +78,6 @@ class FormCloner
     /**
      * @param FormInterface $form
      * @param array $options
-     *
-     * @return FormBuilderInterface
      */
     private function createFormBuilder(FormInterface $form, array $options = []): FormBuilderInterface
     {

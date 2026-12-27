@@ -69,8 +69,6 @@ class VirtualProductFileUploader
     /**
      * @param string $newFilepath
      * @param string|null $oldFilename
-     *
-     * @return string
      */
     public function replace(string $newFilepath, ?string $oldFilename): string
     {

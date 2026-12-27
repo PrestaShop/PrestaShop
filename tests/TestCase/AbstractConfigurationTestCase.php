@@ -54,9 +54,6 @@ abstract class AbstractConfigurationTestCase extends KernelTestCase
         $this->mockMultistoreFeature = $this->createMultistoreFeatureMock();
     }
 
-    /**
-     * @return Configuration
-     */
     protected function createConfigurationMock(): Configuration
     {
         return $this->getMockBuilder(Configuration::class)
@@ -75,9 +72,6 @@ abstract class AbstractConfigurationTestCase extends KernelTestCase
             ->getMock();
     }
 
-    /**
-     * @return FeatureInterface
-     */
     protected function createMultistoreFeatureMock(): FeatureInterface
     {
         return $this->getMockForAbstractClass(FeatureInterface::class);
@@ -85,8 +79,6 @@ abstract class AbstractConfigurationTestCase extends KernelTestCase
 
     /**
      * @param ShopConstraint $shopConstraint
-     *
-     * @return DummyMultistoreConfiguration
      */
     protected function getDummyMultistoreConfiguration(ShopConstraint $shopConstraint): DummyMultistoreConfiguration
     {

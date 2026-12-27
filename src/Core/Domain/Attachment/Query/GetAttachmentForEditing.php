@@ -29,9 +29,6 @@ class GetAttachmentForEditing
         $this->attachmentId = new AttachmentId($attachmentIdValue);
     }
 
-    /**
-     * @return AttachmentId
-     */
     public function getAttachmentId(): AttachmentId
     {
         return $this->attachmentId;

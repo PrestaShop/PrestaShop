@@ -18,8 +18,6 @@ interface GetAssociatedSuppliersHandlerInterface
 {
     /**
      * @param GetAssociatedSuppliers $query
-     *
-     * @return AssociatedSuppliers
      */
     public function handle(GetAssociatedSuppliers $query): AssociatedSuppliers;
 }

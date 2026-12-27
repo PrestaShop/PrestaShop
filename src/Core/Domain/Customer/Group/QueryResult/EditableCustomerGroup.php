@@ -81,9 +81,6 @@ class EditableCustomerGroup
         $this->authorizedModuleIds = $authorizedModuleIds;
     }
 
-    /**
-     * @return int
-     */
     public function getId(): int
     {
         return $this->id;
@@ -97,25 +94,16 @@ class EditableCustomerGroup
         return $this->localizedNames;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getReduction(): DecimalNumber
     {
         return $this->reduction;
     }
 
-    /**
-     * @return bool
-     */
     public function displayPriceTaxExcluded(): bool
     {
         return $this->displayPriceTaxExcluded;
     }
 
-    /**
-     * @return bool
-     */
     public function showPrices(): bool
     {
         return $this->showPrices;

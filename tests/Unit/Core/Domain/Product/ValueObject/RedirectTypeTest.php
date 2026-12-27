@@ -43,9 +43,6 @@ class RedirectTypeTest extends TestCase
         Assert::assertEquals($isTypeGone, $redirectType->isTypeGone());
     }
 
-    /**
-     * @return Generator
-     */
     public static function getValidDataForCreation(): Generator
     {
         yield ['404', false, false, true, false];

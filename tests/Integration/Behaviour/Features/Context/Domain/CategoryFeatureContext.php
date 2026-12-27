@@ -719,8 +719,6 @@ class CategoryFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I upload cover image ":imageReference" named ":fileName" to category ":categoryReference"
-     *
-     * @return string
      */
     public function uploadCoverImage(string $imageReference, string $fileName, string $categoryReference): string
     {
@@ -735,8 +733,6 @@ class CategoryFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I upload thumbnail image ":imageReference" named ":fileName" to category ":categoryReference"
-     *
-     * @return string
      */
     public function uploadThumbnailImage(string $imageReference, string $fileName, string $categoryReference): string
     {
@@ -759,8 +755,6 @@ class CategoryFeatureContext extends AbstractDomainFeatureContext
      * @param string $imageReference
      * @param string $fileName
      * @param string $destinationPath
-     *
-     * @return string
      */
     private function uploadImage(string $imageReference, string $fileName, string $destinationPath): string
     {
@@ -777,8 +771,6 @@ class CategoryFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $categoryReference
-     *
-     * @return EditableCategory
      */
     private function getEditableCategory(string $categoryReference): EditableCategory
     {
@@ -826,8 +818,6 @@ class CategoryFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param int $categoryId
-     *
-     * @return Category
      */
     private function getCategory(int $categoryId): Category
     {

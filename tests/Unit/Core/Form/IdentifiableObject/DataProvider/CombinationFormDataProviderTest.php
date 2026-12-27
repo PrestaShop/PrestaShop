@@ -144,9 +144,6 @@ class CombinationFormDataProviderTest extends TestCase
         }
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForStock(): array
     {
         $datasets = [];
@@ -281,9 +278,6 @@ class CombinationFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForPriceImpact(): array
     {
         $datasets = [];
@@ -331,9 +325,6 @@ class CombinationFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForDetails(): array
     {
         $datasets = [];
@@ -368,9 +359,6 @@ class CombinationFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForProductSuppliers(): array
     {
         $datasets = [];
@@ -430,9 +418,6 @@ class CombinationFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForImages(): array
     {
         $datasets = [];
@@ -529,8 +514,6 @@ class CombinationFormDataProviderTest extends TestCase
 
     /**
      * @param array $combination
-     *
-     * @return CombinationForEditing
      */
     private function createCombinationForEditing(array $combination): CombinationForEditing
     {
@@ -549,8 +532,6 @@ class CombinationFormDataProviderTest extends TestCase
 
     /**
      * @param array $combination
-     *
-     * @return CombinationPrices
      */
     private function createPrices(array $combination): CombinationPrices
     {
@@ -570,8 +551,6 @@ class CombinationFormDataProviderTest extends TestCase
 
     /**
      * @param array $combination
-     *
-     * @return CombinationStock
      */
     private function createStock(array $combination): CombinationStock
     {
@@ -589,8 +568,6 @@ class CombinationFormDataProviderTest extends TestCase
 
     /**
      * @param array $combination
-     *
-     * @return CombinationDetails
      */
     private function createDetails(array $combination): CombinationDetails
     {
@@ -606,8 +583,6 @@ class CombinationFormDataProviderTest extends TestCase
 
     /**
      * @param array $combinationData
-     *
-     * @return AssociatedSuppliers
      */
     private function createAssociatedSuppliers(array $combinationData): AssociatedSuppliers
     {
@@ -708,9 +683,6 @@ class CombinationFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @return array
-     */
     private function getDefaultOutputData(): array
     {
         return [
@@ -777,9 +749,6 @@ class CombinationFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @return FeatureFlagStateCheckerInterface
-     */
     private function mockFeatureFlagStateChecker(): FeatureFlagStateCheckerInterface
     {
         $featureFlagStateChecker = $this->createMock(FeatureFlagStateCheckerInterface::class);
@@ -792,9 +761,6 @@ class CombinationFormDataProviderTest extends TestCase
         return $featureFlagStateChecker;
     }
 
-    /**
-     * @return ShopContext
-     */
     private function mockShopContext(): ShopContext
     {
         $shopContext = $this->getMockBuilder(ShopContext::class)

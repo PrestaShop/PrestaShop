@@ -61,9 +61,6 @@ class EditableAttributeGroup
         $this->type = $type;
     }
 
-    /**
-     * @return AttributeGroupId
-     */
     public function getAttributeGroupId(): AttributeGroupId
     {
         return $this->attributeGroupId;
@@ -85,17 +82,11 @@ class EditableAttributeGroup
         return $this->associatedShopIds;
     }
 
-    /**
-     * @return array
-     */
     public function getPublicName(): array
     {
         return $this->publicName;
     }
 
-    /**
-     * @return string
-     */
     public function getType(): string
     {
         return $this->type;

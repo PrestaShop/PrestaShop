@@ -26,8 +26,6 @@ abstract class AbstractCombinationFeatureContext extends AbstractProductFeatureC
      * @param string $productReference
      * @param int $shopId
      * @param ProductCombinationFilters|null $combinationFilters
-     *
-     * @return CombinationListForEditing
      */
     protected function getCombinationsList(string $productReference, int $shopId, ?ProductCombinationFilters $combinationFilters = null): CombinationListForEditing
     {
@@ -65,8 +63,6 @@ abstract class AbstractCombinationFeatureContext extends AbstractProductFeatureC
 
     /**
      * @param string $combinationReference
-     *
-     * @return CombinationForEditing
      */
     protected function getCombinationForEditing(string $combinationReference, int $shopId): CombinationForEditing
     {
@@ -79,8 +75,6 @@ abstract class AbstractCombinationFeatureContext extends AbstractProductFeatureC
     /**
      * @param int $productId
      * @param TableNode $tableNode
-     *
-     * @return ProductCombinationFilters
      */
     protected function buildProductCombinationFiltersForShop(int $productId, TableNode $tableNode, int $shopId): ProductCombinationFilters
     {
@@ -126,8 +120,6 @@ abstract class AbstractCombinationFeatureContext extends AbstractProductFeatureC
 
     /**
      * @param string $field
-     *
-     * @return string
      */
     private function getDbField(string $field): string
     {
@@ -146,8 +138,6 @@ abstract class AbstractCombinationFeatureContext extends AbstractProductFeatureC
     /**
      * @param int $page
      * @param int $limit
-     *
-     * @return int
      */
     private function countOffset(int $page, int $limit): int
     {

@@ -16,8 +16,6 @@ class AuthControllerCore extends FrontController
      * Check if the controller is available for the current user/visitor.
      *
      * @see Controller::checkAccess()
-     *
-     * @return bool
      */
     public function checkAccess(): bool
     {

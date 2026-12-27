@@ -35,8 +35,6 @@ interface ActionsBarButtonInterface
 {
     /**
      * This function will provide content to add extra CSS classes
-     *
-     * @return string
      */
     public function getClass(): string;
 
@@ -53,8 +51,6 @@ interface ActionsBarButtonInterface
 
     /**
      * This function will provide content rendered raw inside the <button>
-     *
-     * @return string
      */
     public function getContent(): string;
 }

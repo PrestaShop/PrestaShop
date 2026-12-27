@@ -134,9 +134,6 @@ class EditableOrderState
         return $this->color;
     }
 
-    /**
-     * @return bool
-     */
     public function isDeleted(): bool
     {
         return $this->isDeleted;
@@ -222,9 +219,6 @@ class EditableOrderState
         return $this->localizedTemplates;
     }
 
-    /**
-     * @return SplFileInfo|null
-     */
     public function getIcon(): ?SplFileInfo
     {
         return $this->icon;

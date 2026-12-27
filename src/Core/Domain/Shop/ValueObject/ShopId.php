@@ -30,9 +30,6 @@ class ShopId implements ShopIdInterface
         $this->shopId = $shopId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->shopId;

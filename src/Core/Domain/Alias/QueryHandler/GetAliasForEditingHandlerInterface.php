@@ -16,8 +16,6 @@ interface GetAliasForEditingHandlerInterface
 {
     /**
      * @param GetAliasForEditing $query
-     *
-     * @return AliasForEditing
      */
     public function handle(GetAliasForEditing $query): AliasForEditing;
 }

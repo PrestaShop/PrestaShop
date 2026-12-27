@@ -28,9 +28,6 @@ class CombinationImagesCommandsBuilderTest extends AbstractCombinationCommandBui
         $this->assertEquals($expectedCommands, $builtCommands);
     }
 
-    /**
-     * @return Generator
-     */
     public function getExpectedCommands(): Generator
     {
         yield [

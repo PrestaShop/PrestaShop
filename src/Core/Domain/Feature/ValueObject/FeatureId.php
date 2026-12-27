@@ -27,9 +27,6 @@ class FeatureId
         $this->featureId = $featureId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->featureId;

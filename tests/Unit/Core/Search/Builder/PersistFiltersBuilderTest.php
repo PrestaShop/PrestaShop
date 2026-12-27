@@ -104,8 +104,6 @@ class PersistFiltersBuilderTest extends TestCase
     /**
      * @param array $filters
      * @param string $filterId
-     *
-     * @return AdminFilterRepository
      */
     private function buildRepositoryByFilterIdMock(array $filters, string $filterId): AdminFilterRepository
     {
@@ -137,8 +135,6 @@ class PersistFiltersBuilderTest extends TestCase
      * @param array $filters
      * @param string $controller
      * @param string $action
-     *
-     * @return AdminFilterRepository
      */
     private function buildRepositoryByRouteMock(array $filters, string $controller, string $action): AdminFilterRepository
     {
@@ -167,9 +163,6 @@ class PersistFiltersBuilderTest extends TestCase
         return $repositoryMock;
     }
 
-    /**
-     * @return AdminFilterRepository
-     */
     private function buildUnusedRepository(): AdminFilterRepository
     {
         $repositoryMock = $this->getMockBuilder(AdminFilterRepository::class)
@@ -190,9 +183,6 @@ class PersistFiltersBuilderTest extends TestCase
         return $repositoryMock;
     }
 
-    /**
-     * @return ContextEmployeeProviderInterface
-     */
     private function buildEmployeeProviderMock(?int $calledTimes = null): ContextEmployeeProviderInterface
     {
         $employeeProviderMock = $this->getMockBuilder(ContextEmployeeProviderInterface::class)
@@ -209,9 +199,6 @@ class PersistFiltersBuilderTest extends TestCase
         return $employeeProviderMock;
     }
 
-    /**
-     * @return ContextEmployeeProviderInterface
-     */
     private function buildUnusedEmployeeProviderMock(): ContextEmployeeProviderInterface
     {
         $employeeProviderMock = $this->getMockBuilder(ContextEmployeeProviderInterface::class)
@@ -229,8 +216,6 @@ class PersistFiltersBuilderTest extends TestCase
 
     /**
      * @param string $controller
-     *
-     * @return Request
      */
     private function buildRequestMock(string $controller): Request
     {

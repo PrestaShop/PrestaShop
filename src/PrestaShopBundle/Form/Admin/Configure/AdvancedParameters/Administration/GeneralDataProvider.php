@@ -113,8 +113,6 @@ final class GeneralDataProvider implements FormDataProviderInterface
      * The SameSite=None is only working when Secure is settled
      *
      * @param string $sameSite
-     *
-     * @return bool
      */
     protected function validateSameSite(string $sameSite): bool
     {

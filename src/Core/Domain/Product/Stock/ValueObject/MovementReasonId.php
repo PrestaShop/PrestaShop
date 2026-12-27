@@ -40,9 +40,6 @@ class MovementReasonId
         $this->value = $movementReasonId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;

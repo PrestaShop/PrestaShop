@@ -139,57 +139,36 @@ class OrderShippingAddressForViewing
         $this->dni = $dni;
     }
 
-    /**
-     * @return int
-     */
     public function getAddressId(): int
     {
         return $this->addressId;
     }
 
-    /**
-     * @return string
-     */
     public function getFullName(): string
     {
         return sprintf('%s %s', $this->firstName, $this->lastName);
     }
 
-    /**
-     * @return string
-     */
     public function getCompanyName(): string
     {
         return $this->companyName;
     }
 
-    /**
-     * @return string|null
-     */
     public function getVatNumber(): ?string
     {
         return $this->vatNumber;
     }
 
-    /**
-     * @return string
-     */
     public function getAddress1(): string
     {
         return $this->address1;
     }
 
-    /**
-     * @return string
-     */
     public function getAddress2(): string
     {
         return $this->address2;
     }
 
-    /**
-     * @return string
-     */
     public function getCityName(): string
     {
         return $this->cityName;
@@ -197,49 +176,32 @@ class OrderShippingAddressForViewing
 
     /**
      * If null the DNI is not required for the country, else string
-     *
-     * @return string|null
      */
     public function getDni(): ?string
     {
         return $this->dni;
     }
 
-    /**
-     * @return string
-     */
     public function getStateName(): string
     {
         return $this->stateName;
     }
 
-    /**
-     * @return string
-     */
     public function getCountryName(): string
     {
         return $this->countryName;
     }
 
-    /**
-     * @return string
-     */
     public function getPostCode(): string
     {
         return $this->postCode;
     }
 
-    /**
-     * @return string
-     */
     public function getPhoneNumber(): string
     {
         return $this->phoneNumber;
     }
 
-    /**
-     * @return string
-     */
     public function getMobilePhoneNumber(): string
     {
         return $this->mobilePhoneNumber;

@@ -162,8 +162,6 @@ class CatalogPriceRuleType extends AbstractType
 
     /**
      * Prepends 'All groups' option with id of 0 to group choices
-     *
-     * @return array
      */
     private function getModifiedGroupChoices(): array
     {

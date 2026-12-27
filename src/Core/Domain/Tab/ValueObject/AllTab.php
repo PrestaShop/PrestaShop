@@ -12,9 +12,6 @@ class AllTab implements TabIdInterface
 {
     public const ALL_TAB_ID = -1;
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return static::ALL_TAB_ID;

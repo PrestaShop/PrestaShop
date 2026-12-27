@@ -1014,8 +1014,6 @@ class CurrencyCore extends ObjectModel
 
     /**
      * Get default currency Id.
-     *
-     * @return int
      */
     public static function getDefaultCurrencyId(): int
     {

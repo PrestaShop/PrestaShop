@@ -41,8 +41,6 @@ final class SaveSqlRequestSettingsHandler implements SaveSqlRequestSettingsHandl
      * File encodings are saved as integer values in databases.
      *
      * @param SaveSqlRequestSettingsCommand $command
-     *
-     * @return int
      */
     private function getEncodingFileValue(SaveSqlRequestSettingsCommand $command): int
     {

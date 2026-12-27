@@ -35,9 +35,6 @@ class QuerySorting
         $this->sorting = $sorting;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->sorting;

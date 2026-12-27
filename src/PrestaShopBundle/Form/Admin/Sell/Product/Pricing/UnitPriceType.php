@@ -120,8 +120,6 @@ class UnitPriceType extends TranslatorAwareType
      *
      * @param array|null $data
      * @param FormInterface $form
-     *
-     * @return bool
      */
     private function shouldBeDisabled(?array $data, FormInterface $form): bool
     {

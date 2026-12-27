@@ -28,8 +28,6 @@ abstract class AbstractDoctrineQueryBuilder implements DoctrineQueryBuilderInter
      *      '20%' => '20\%'
      *
      * @param string $value
-     *
-     * @return string
      */
     protected function escapePercent(string $value): string
     {

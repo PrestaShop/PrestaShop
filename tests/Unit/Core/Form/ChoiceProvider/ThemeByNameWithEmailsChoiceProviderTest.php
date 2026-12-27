@@ -33,9 +33,6 @@ class ThemeByNameWithEmailsChoiceProviderTest extends ChoiceProviderTestCase
         $this->assertEquals($expectedChoices, $choiceProvider->getChoices());
     }
 
-    /**
-     * @return Generator
-     */
     public function getExpectedChoices(): Generator
     {
         $themeDir = realpath(self::DIR_THEMES);

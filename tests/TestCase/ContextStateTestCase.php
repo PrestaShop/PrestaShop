@@ -34,8 +34,6 @@ abstract class ContextStateTestCase extends TestCase
 
     /**
      * @param array $contextFields
-     *
-     * @return Context
      */
     protected function createContextMock(array $contextFields): Context
     {

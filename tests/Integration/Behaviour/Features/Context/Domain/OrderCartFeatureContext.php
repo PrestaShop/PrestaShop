@@ -109,8 +109,6 @@ class OrderCartFeatureContext extends AbstractDomainFeatureContext
      * - process order link
      *
      * @param CartForOrderCreation\CartSummary $cartSummary
-     *
-     * @return array
      */
     private function convertSummaryToArray(CartForOrderCreation\CartSummary $cartSummary): array
     {

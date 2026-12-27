@@ -81,8 +81,6 @@ class TitleController extends PrestaShopAdminController
      *
      * @param int $titleId
      * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You need permission to edit this.', redirectRoute: 'admin_title_index')]
     public function editAction(

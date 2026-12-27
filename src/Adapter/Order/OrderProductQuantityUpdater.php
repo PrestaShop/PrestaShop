@@ -69,8 +69,6 @@ class OrderProductQuantityUpdater
      * @param OrderInvoice|null $orderInvoice
      * @param bool $updateCart Used when you don't want to update the cart (CartRule removal for example)
      *
-     * @return Order
-     *
      * @throws OrderException
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -246,8 +244,6 @@ class OrderProductQuantityUpdater
      * @param OrderDetail $orderDetail
      * @param int $oldQuantity
      * @param int $newQuantity
-     *
-     * @return CartProductsComparator
      */
     private function updateProductQuantity(
         Cart $cart,

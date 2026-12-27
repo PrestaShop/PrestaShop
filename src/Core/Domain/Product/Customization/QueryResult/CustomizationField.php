@@ -59,17 +59,11 @@ class CustomizationField
         $this->addedByModule = $addedByModule;
     }
 
-    /**
-     * @return int
-     */
     public function getCustomizationFieldId(): int
     {
         return $this->customizationFieldId;
     }
 
-    /**
-     * @return int
-     */
     public function getType(): int
     {
         return $this->type;
@@ -83,17 +77,11 @@ class CustomizationField
         return $this->localizedNames;
     }
 
-    /**
-     * @return bool
-     */
     public function isRequired(): bool
     {
         return $this->required;
     }
 
-    /**
-     * @return bool
-     */
     public function isAddedByModule(): bool
     {
         return $this->addedByModule;

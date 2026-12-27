@@ -158,8 +158,6 @@ class ProductFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $productName
-     *
-     * @return int
      */
     private function getProductIdByName(string $productName): int
     {

@@ -446,8 +446,6 @@ class EmployeeFeatureContext extends AbstractDomainFeatureContext
     /**
      * @param array $testCaseData
      * @param ?string $shopReference
-     *
-     * @return array
      */
     private function mapDataWithSelectedValues(array $testCaseData, ?string $shopReference = null): array
     {

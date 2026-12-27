@@ -16,8 +16,6 @@ interface GetImageSettingsForEditingHandlerInterface
 {
     /**
      * @param GetImageSettingsForEditing $query
-     *
-     * @return EditableImageSettings
      */
     public function handle(GetImageSettingsForEditing $query): EditableImageSettings;
 }

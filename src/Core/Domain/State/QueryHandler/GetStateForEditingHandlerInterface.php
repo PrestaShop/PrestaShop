@@ -16,8 +16,6 @@ interface GetStateForEditingHandlerInterface
 {
     /**
      * @param GetStateForEditing $query
-     *
-     * @return EditableState
      */
     public function handle(GetStateForEditing $query): EditableState;
 }

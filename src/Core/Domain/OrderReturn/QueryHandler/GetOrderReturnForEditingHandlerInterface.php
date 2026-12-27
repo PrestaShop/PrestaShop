@@ -16,8 +16,6 @@ interface GetOrderReturnForEditingHandlerInterface
 {
     /**
      * @param GetOrderReturnForEditing $query
-     *
-     * @return OrderReturnForEditing
      */
     public function handle(GetOrderReturnForEditing $query): OrderReturnForEditing;
 }

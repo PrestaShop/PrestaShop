@@ -211,8 +211,6 @@ class TypedRegexValidator extends ConstraintValidator
      *
      * @param string $value
      * @param bool $allowIframe
-     *
-     * @return bool
      */
     private function validateCleanHTML(string $value, bool $allowIframe): bool
     {

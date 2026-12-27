@@ -203,8 +203,6 @@ class NullDateTime extends DateTimeImmutable
 
     /**
      * @param string $method
-     *
-     * @return RuntimeException
      */
     private static function buildUnusableMethodException(string $method): RuntimeException
     {

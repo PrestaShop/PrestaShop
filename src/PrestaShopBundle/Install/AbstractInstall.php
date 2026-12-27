@@ -85,9 +85,6 @@ abstract class AbstractInstall
         return $this;
     }
 
-    /**
-     * @return PrestaShopLoggerInterface
-     */
     public function getLogger(): PrestaShopLoggerInterface
     {
         if (null === $this->logger) {

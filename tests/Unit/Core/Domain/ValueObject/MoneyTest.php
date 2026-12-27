@@ -19,8 +19,6 @@ class MoneyTest extends TestCase
      * @param string $number
      * @param int $currencyId
      * @param bool $taxIncluded
-     *
-     * @return void
      */
     #[DataProvider('getValidDataForCreatingMoneyClass')]
     public function testItCreatesMoneyClass(
