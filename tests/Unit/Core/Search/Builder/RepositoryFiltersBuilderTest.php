@@ -179,9 +179,9 @@ class RepositoryFiltersBuilderTest extends TestCase
             ->expects($this->once())
             ->method('findByEmployeeAndFilterId')
             ->with(
-                $this->equalTo(1),
-                $this->equalTo(1),
-                $this->equalTo($filterId)
+                1,
+                1,
+                $filterId
             )
             ->willReturn($adminFilterMock)
         ;
@@ -212,10 +212,10 @@ class RepositoryFiltersBuilderTest extends TestCase
             ->expects($this->once())
             ->method('findByEmployeeAndRouteParams')
             ->with(
-                $this->equalTo(1),
-                $this->equalTo(1),
-                $this->equalTo($controller),
-                $this->equalTo($action)
+                1,
+                1,
+                $controller,
+                $action
             )
             ->willReturn($adminFilterMock)
         ;
@@ -299,7 +299,7 @@ class RepositoryFiltersBuilderTest extends TestCase
             ->expects($this->once())
             ->method('get')
             ->with(
-                $this->equalTo('_controller')
+                '_controller'
             )
             ->willReturn($controller)
         ;

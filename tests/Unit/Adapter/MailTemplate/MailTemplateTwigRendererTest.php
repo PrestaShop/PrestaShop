@@ -195,8 +195,8 @@ class MailTemplateTwigRendererTest extends TestCase
             ->expects($this->once())
             ->method('apply')
             ->with(
-                $this->equalTo($initialTemplate),
-                $this->equalTo($expectedVariables)
+                $initialTemplate,
+                $expectedVariables
             )
             ->willReturnCallback(function ($templateContent, array $templateVariables) {
                 return $templateContent . '_transformed_' . $templateVariables['locale'];
@@ -234,8 +234,8 @@ class MailTemplateTwigRendererTest extends TestCase
             ->expects($this->once())
             ->method('render')
             ->with(
-                $this->equalTo($expectedPath),
-                $this->equalTo($expectedVariables)
+                $expectedPath,
+                $expectedVariables
             )
             ->willReturn($generatedTemplate)
         ;
@@ -259,7 +259,7 @@ class MailTemplateTwigRendererTest extends TestCase
             ->expects($this->once())
             ->method('dispatchWithParameters')
             ->with(
-                $this->equalTo(MailTemplateRendererInterface::GET_MAIL_LAYOUT_TRANSFORMATIONS),
+                MailTemplateRendererInterface::GET_MAIL_LAYOUT_TRANSFORMATIONS,
                 $this->callback(function (array $hookParameters) use ($mailLayout, $templateType, $transformationsCount) {
                     $this->assertEquals($mailLayout, $hookParameters['mailLayout']);
                     $this->assertEquals($templateType, $hookParameters['templateType']);
@@ -290,7 +290,7 @@ class MailTemplateTwigRendererTest extends TestCase
             ->method('buildVariables')
             ->with(
                 $this->isInstanceOf(LayoutInterface::class),
-                $this->equalTo($expectedLanguage)
+                $expectedLanguage
             )
             ->willReturn($variables)
         ;

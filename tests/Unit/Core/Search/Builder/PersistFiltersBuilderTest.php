@@ -116,10 +116,10 @@ class PersistFiltersBuilderTest extends TestCase
             ->expects($this->once())
             ->method('createOrUpdateByEmployeeAndFilterId')
             ->with(
-                $this->equalTo(self::EMPLOYEE_ID),
-                $this->equalTo(self::SHOP_ID),
-                $this->equalTo($filters),
-                $this->equalTo($filterId)
+                self::EMPLOYEE_ID,
+                self::SHOP_ID,
+                $filters,
+                $filterId
             )
         ;
 
@@ -147,11 +147,11 @@ class PersistFiltersBuilderTest extends TestCase
             ->expects($this->once())
             ->method('createOrUpdateByEmployeeAndRouteParams')
             ->with(
-                $this->equalTo(self::EMPLOYEE_ID),
-                $this->equalTo(self::SHOP_ID),
-                $this->equalTo($filters),
-                $this->equalTo($controller),
-                $this->equalTo($action)
+                self::EMPLOYEE_ID,
+                self::SHOP_ID,
+                $filters,
+                $controller,
+                $action
             )
         ;
 
@@ -231,7 +231,7 @@ class PersistFiltersBuilderTest extends TestCase
             ->expects($this->once())
             ->method('get')
             ->with(
-                $this->equalTo('_controller')
+                '_controller'
             )
             ->willReturn($controller)
         ;

@@ -274,7 +274,7 @@ class LegacyUrlConverterTest extends TestCase
             ->expects($this->once())
             ->method('fromRequest')
             ->with(
-                $this->equalTo($request)
+                $request
             );
         $router
             ->expects($this->once())
@@ -428,15 +428,15 @@ class LegacyUrlConverterTest extends TestCase
             $mockRouter
                 ->method('generate')
                 ->with(
-                    $this->equalTo($routeName),
-                    $this->equalTo($expectedParameters)
+                    $routeName,
+                    $expectedParameters
                 )
                 ->willReturn($routePath);
         } else {
             $mockRouter
                 ->method('generate')
                 ->with(
-                    $this->equalTo($routeName),
+                    $routeName,
                     $this->anything()
                 )
                 ->willReturn($routePath);

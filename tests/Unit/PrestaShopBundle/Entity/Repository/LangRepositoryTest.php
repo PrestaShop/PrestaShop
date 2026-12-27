@@ -152,7 +152,7 @@ class LangRepositoryTest extends TestCase
             ->expects($this->once())
             ->method('findOneBy')
             ->with(
-                $this->equalTo($expectedCriteria)
+                $expectedCriteria
             )
             ->willReturn($language)
         ;

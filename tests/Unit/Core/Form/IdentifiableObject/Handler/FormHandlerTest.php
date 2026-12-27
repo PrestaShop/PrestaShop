@@ -48,7 +48,7 @@ class FormHandlerTest extends TestCase
             ->willReturn($formFactoryMock);
         $formFactoryMock
             ->method('createNamedBuilder')
-            ->with($this->equalTo('formA'))
+            ->with('formA')
             ->willReturn($namedFormBuilderMock);
 
         $this->handler = new FormHandler(
@@ -100,14 +100,14 @@ class FormHandlerTest extends TestCase
         $this->formBuilderMock->expects($this->once())
             ->method('setData')
             ->with(
-                $this->equalTo(['d' => 'd'])
+                ['d' => 'd']
             );
 
         $this->hookDispatcherMock->expects($this->once())
             ->method('dispatchWithParameters')
             ->with(
-                $this->equalTo('actionAHookForm'),
-                $this->equalTo(['form_builder' => $this->formBuilderMock])
+                'actionAHookForm',
+                ['form_builder' => $this->formBuilderMock]
             );
 
         $formMock = $this->createMock(FormInterface::class);
@@ -124,17 +124,17 @@ class FormHandlerTest extends TestCase
     {
         $this->dataProviderMock
             ->method('setData')
-            ->with($this->equalTo(['x' => 'y']))
+            ->with(['x' => 'y'])
             ->willReturn(['err' => 'or']);
 
         $this->hookDispatcherMock->expects($this->once())
             ->method('dispatchWithParameters')
             ->with(
-                $this->equalTo('actionAHookSave'),
-                $this->equalTo([
+                'actionAHookSave',
+                [
                     'errors' => ['err' => 'or'],
                     'form_data' => ['x' => 'y'],
-                ])
+                ]
             );
 
         $this->handler->save(['x' => 'y']);

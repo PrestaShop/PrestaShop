@@ -82,7 +82,7 @@ class GridPositionUpdaterTest extends TestCase
             ->method('getCurrentPositions')
             ->with(
                 $this->isInstanceOf(PositionDefinitionInterface::class),
-                $this->equalTo(42)
+                42
             )
             ->willReturn([
                 1 => 0,
@@ -94,11 +94,11 @@ class GridPositionUpdaterTest extends TestCase
             ->method('updatePositions')
             ->with(
                 $this->isInstanceOf(PositionDefinitionInterface::class),
-                $this->equalTo([
+                [
                     1 => 0,
                     5 => 2,
                     42 => 1,
-                ])
+                ]
             );
 
         return $updaterMock;
@@ -111,7 +111,7 @@ class GridPositionUpdaterTest extends TestCase
             ->method('getCurrentPositions')
             ->with(
                 $this->isInstanceOf(PositionDefinitionInterface::class),
-                $this->equalTo(42)
+                42
             )
             ->willReturn([
                 1 => 0,
@@ -123,11 +123,11 @@ class GridPositionUpdaterTest extends TestCase
             ->method('updatePositions')
             ->with(
                 $this->isInstanceOf(PositionDefinitionInterface::class),
-                $this->equalTo([
+                [
                     1 => 0,
                     5 => 2,
                     42 => 1,
-                ])
+                ]
             )
             ->willThrowException(new PositionUpdateException(
                 'Could not update #%i',

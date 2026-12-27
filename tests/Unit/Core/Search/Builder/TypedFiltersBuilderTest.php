@@ -159,7 +159,7 @@ class TypedFiltersBuilderTest extends TestCase
         $builderMock
             ->expects(null === $expectedConfig ? $this->never() : $this->once())
             ->method('supports')
-            ->with($this->equalTo(SampleWithoutConstraintFilters::class))
+            ->with(SampleWithoutConstraintFilters::class)
             ->willReturn(false)
         ;
 

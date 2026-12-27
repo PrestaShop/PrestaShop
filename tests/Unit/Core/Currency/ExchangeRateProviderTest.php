@@ -283,7 +283,7 @@ class ExchangeRateProviderTest extends TestCase
         $circuitBreakerMock
             ->expects($this->once())
             ->method('call')
-            ->with($this->equalTo($feedUrl))
+            ->with($feedUrl)
             ->willReturn($feedContent)
         ;
 
