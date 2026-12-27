@@ -30,7 +30,7 @@ class PositiveOrZeroValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return Generator
      */
-    public function getValidValues(): Generator
+    public static function getValidValues(): Generator
     {
         yield ['1'];
         yield ['10.05'];
@@ -57,7 +57,7 @@ class PositiveOrZeroValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return Generator
      */
-    public function getInvalidValues(): Generator
+    public static function getInvalidValues(): Generator
     {
         yield ['-1'];
         yield ['-10.05'];

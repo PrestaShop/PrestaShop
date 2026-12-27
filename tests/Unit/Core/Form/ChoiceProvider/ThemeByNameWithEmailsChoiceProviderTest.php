@@ -36,7 +36,7 @@ class ThemeByNameWithEmailsChoiceProviderTest extends ChoiceProviderTestCase
     /**
      * @return Generator
      */
-    public function getExpectedChoices(): Generator
+    public static function getExpectedChoices(): Generator
     {
         $themeDir = realpath(self::DIR_THEMES);
 

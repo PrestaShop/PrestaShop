@@ -47,7 +47,7 @@ class SSLMiddlewareListenerTest extends TestCase
         $this->assertNull($this->getResponseStatus($listener, $route, false));
     }
 
-    public function getDebugRoutes(): iterable
+    public static function getDebugRoutes(): iterable
     {
         yield ['_wdt'];
         yield ['_profiler'];

@@ -266,7 +266,7 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
     /**
      * @return array[]
      */
-    public function provideInvalidConfiguration(): array
+    public static function provideInvalidConfiguration(): array
     {
         return [
             [UndefinedOptionsException::class, ['does_not_exist' => 'does_not_exist']],
@@ -297,7 +297,7 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
     /**
      * @return array[]
      */
-    public function provideShopConstraints(): array
+    public static function provideShopConstraints(): array
     {
         return [
             [ShopConstraint::shop(self::SHOP_ID)],

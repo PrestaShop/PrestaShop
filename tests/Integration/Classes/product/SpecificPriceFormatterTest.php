@@ -105,7 +105,7 @@ class SpecificPriceFormatterTest extends KernelTestCase
         }
     }
 
-    public function dataProviderSpecificPriceFormatter(): array
+    public static function dataProviderSpecificPriceFormatter(): array
     {
         $specificPrices = [
             0 => [

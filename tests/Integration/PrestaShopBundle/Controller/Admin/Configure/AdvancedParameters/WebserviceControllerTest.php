@@ -58,7 +58,7 @@ class WebserviceControllerTest extends WebTestCase
     /**
      * @return array<array<bool>>
      */
-    public function dataProviderBoolean(): array
+    public static function dataProviderBoolean(): array
     {
         return [
             [

@@ -99,7 +99,7 @@ class OrderSlipCreatorFreeProductTest extends KernelTestCase
         $this->orderSlipCreator->create($this->order, $this->summary($this->aProductGoingBack(12.0), $refundedAmount));
     }
 
-    public function provideRefundedAmountsForAPaidProduct(): iterable
+    public static function provideRefundedAmountsForAPaidProduct(): iterable
     {
         yield 'zero' => [0.0];
         yield 'below zero' => [-2.5];

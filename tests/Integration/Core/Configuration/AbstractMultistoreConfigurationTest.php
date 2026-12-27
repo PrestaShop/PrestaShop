@@ -151,7 +151,7 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
     /**
      * @return array
      */
-    public function provideShopConstraints(): array
+    public static function provideShopConstraints(): array
     {
         return [
             [ShopConstraint::allShops()],
@@ -163,7 +163,7 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
     /**
      * @return iterable
      */
-    public function updateDataProvider(): iterable
+    public static function updateDataProvider(): iterable
     {
         // First test changes the config for all shops which impacts also shop and shopGroup
         yield [

@@ -85,7 +85,7 @@ class ExternalModuleLegacySystemProviderTest extends KernelTestCase
         $this->catalogueVerifier->assertCataloguesMatch($legacyCatalogue, $expected);
     }
 
-    public function provideTestCases()
+    public static function provideTestCases()
     {
         return [
             'French' => [

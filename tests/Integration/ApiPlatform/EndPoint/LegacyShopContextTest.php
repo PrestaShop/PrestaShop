@@ -123,7 +123,7 @@ final class LegacyShopContextTest extends ApiTestCase
         $this->assertEqualsCanonicalizing($contextShopIds, array_values(Shop::getContextListShopID()));
     }
 
-    public function getProtectedEndpoints(): iterable
+    public static function getProtectedEndpoints(): iterable
     {
         yield 'get endpoint' => [
             'GET',

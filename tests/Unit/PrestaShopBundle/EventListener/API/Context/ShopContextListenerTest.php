@@ -101,7 +101,7 @@ class ShopContextListenerTest extends ContextEventListenerTestCase
         $this->assertEquals($expectedShopConstraint, $event->getRequest()->attributes->get('shopConstraint'));
     }
 
-    public function getMultishopRequests(): iterable
+    public static function getMultishopRequests(): iterable
     {
         yield 'access token endpoint uses default shop as fallback, even if no shop context parameter is specified' => [
             new Request([], [], ['_controller' => AccessTokenController::class]),

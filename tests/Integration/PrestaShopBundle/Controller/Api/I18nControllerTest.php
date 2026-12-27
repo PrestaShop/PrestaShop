@@ -24,7 +24,7 @@ class I18nControllerTest extends ApiTestCase
     /**
      * @return array
      */
-    public function getBadListTranslations(): array
+    public static function getBadListTranslations(): array
     {
         return [
             [
@@ -48,7 +48,7 @@ class I18nControllerTest extends ApiTestCase
     /**
      * @return array
      */
-    public function getGoodListTranslations(): array
+    public static function getGoodListTranslations(): array
     {
         return [
             [

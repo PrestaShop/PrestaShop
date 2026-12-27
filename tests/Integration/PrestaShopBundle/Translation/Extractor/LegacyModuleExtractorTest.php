@@ -73,7 +73,7 @@ class LegacyModuleExtractorTest extends KernelTestCase
         return __DIR__ . '/../../../../Resources/modules';
     }
 
-    public function provideTestCases()
+    public static function provideTestCases()
     {
         return [
             'French' => [

@@ -60,7 +60,7 @@ class TinyMceMaxLengthValidatorTest extends ConstraintValidatorTestCase
         );
     }
 
-    public function exceptionsInvalidTinyMceMaxLengthProvider(): array
+    public static function exceptionsInvalidTinyMceMaxLengthProvider(): array
     {
         return [
             [new InvalidArgumentException(), new stdClass()],

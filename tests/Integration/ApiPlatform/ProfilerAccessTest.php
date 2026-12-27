@@ -31,7 +31,7 @@ class ProfilerAccessTest extends ApiTestCase
         self::assertResponseStatusCodeSame(403);
     }
 
-    public function getProfilerUrls(): iterable
+    public static function getProfilerUrls(): iterable
     {
         yield ['/_profiler/latest'];
         yield ['/_profiler/open?file=composer.json'];

@@ -46,7 +46,7 @@ class CommandProcessorTest extends TestCase
         $this->assertSame($commandResult, $payload['secret']);
     }
 
-    public function getScalarCommandResults(): iterable
+    public static function getScalarCommandResults(): iterable
     {
         yield 'non empty string' => ['generated-secret'];
         yield 'non zero int' => [7];

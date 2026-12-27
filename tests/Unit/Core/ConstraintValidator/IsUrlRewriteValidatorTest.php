@@ -94,7 +94,7 @@ class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
         $this->assertNoViolation();
     }
 
-    public function getIncorrectTypeRewriteUrls()
+    public static function getIncorrectTypeRewriteUrls()
     {
         return [
             [
@@ -106,7 +106,7 @@ class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
         ];
     }
 
-    public function getIncorrectRewriteUrls()
+    public static function getIncorrectRewriteUrls()
     {
         return [
             [
@@ -124,7 +124,7 @@ class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
         ];
     }
 
-    public function getCorrectRewriteUrls()
+    public static function getCorrectRewriteUrls()
     {
         return [
             [
@@ -139,7 +139,7 @@ class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
         ];
     }
 
-    public function getCorrectRewriteUlrUsingAscendingChars()
+    public static function getCorrectRewriteUlrUsingAscendingChars()
     {
         return [
             [

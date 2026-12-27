@@ -79,7 +79,7 @@ class FormBuilderModifierTest extends AbstractFormTester
         }
     }
 
-    public function getAddAfterData(): Generator
+    public static function getAddAfterData(): Generator
     {
         yield [
             'type',
@@ -158,7 +158,7 @@ class FormBuilderModifierTest extends AbstractFormTester
         }
     }
 
-    public function getAddBeforeData(): Generator
+    public static function getAddBeforeData(): Generator
     {
         yield [
             'type',

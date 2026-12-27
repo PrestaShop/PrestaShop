@@ -44,7 +44,7 @@ class ProdDebugToolsTest extends TestCase
         }
     }
 
-    public function getKernelClasses(): iterable
+    public static function getKernelClasses(): iterable
     {
         yield [AdminKernel::class];
         yield [AdminAPIKernel::class];

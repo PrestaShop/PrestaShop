@@ -111,7 +111,7 @@ class GetSqlRequestExecutionResultHandlerTest extends KernelTestCase
         );
     }
 
-    public function getSecretColumns(): iterable
+    public static function getSecretColumns(): iterable
     {
         yield 'reset token' => [
             'reset_password_token',
