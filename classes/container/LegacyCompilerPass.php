@@ -27,7 +27,8 @@ class LegacyCompilerPass implements CompilerPassInterface
         ], $container);
 
         $cacheDriver = $container->getParameter('cache.driver');
-        $this->buildCacheDefinition($cacheDriver, $container);
+        $redisDsn = $container->hasParameter('cache.redis_dsn') ? $container->getParameter('cache.redis_dsn') : null;
+        $this->buildCacheDefinition($cacheDriver, $container, is_string($redisDsn) ? $redisDsn : null);
 
         $this->buildSyntheticDefinitions(['shop' => Shop::class, 'employee' => Employee::class], $container);
     }
@@ -46,14 +47,19 @@ class LegacyCompilerPass implements CompilerPassInterface
         }
     }
 
-    private function buildCacheDefinition(string $cacheDriver, ContainerBuilder $container): void
+    private function buildCacheDefinition(string $cacheDriver, ContainerBuilder $container, ?string $redisDsn = null): void
     {
         $container->setDefinition(CacheAdapterFactory::class, new Definition(CacheAdapterFactory::class));
+        $arguments = [$cacheDriver];
+        if ($cacheDriver === 'redis' && $redisDsn !== null) {
+            $arguments[] = $redisDsn;
+        }
+
         $definition = new Definition(AdapterInterface::class);
         $definition
             ->setPublic(true)
             ->setFactory([new Reference(CacheAdapterFactory::class), 'getCacheAdapter'])
-            ->setArguments([$cacheDriver])
+            ->setArguments($arguments)
         ;
 
         $container->setDefinition($cacheDriver, $definition);
