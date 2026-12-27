@@ -30,6 +30,16 @@ class ImageTypeChoiceProvider implements FormChoiceProviderInterface
         return $imageTypes;
     }
 
+    public function getProductChoices(): array
+    {
+        $choices = [];
+        foreach ($this->imageTypeRepository->findBy(['products' => true], ['name' => 'ASC']) as $imageType) {
+            $choices[$imageType->getName()] = $imageType->getId();
+        }
+
+        return $choices;
+    }
+
     public function buildChoicesByTypes(): array
     {
         $imageTypes = ['products' => [], 'categories' => [], 'manufacturers' => [], 'suppliers' => [], 'stores' => []];

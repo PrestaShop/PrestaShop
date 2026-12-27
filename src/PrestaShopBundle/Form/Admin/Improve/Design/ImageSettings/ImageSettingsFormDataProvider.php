@@ -12,6 +12,7 @@ use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Command\EditImageSettingsCommand;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Query\GetImageSettingsForEditing;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\QueryResult\EditableImageSettings;
+use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ValueObject\ProductImageFormatExclusions;
 use PrestaShop\PrestaShop\Core\Form\FormDataProviderInterface;
 
 /**
@@ -35,6 +36,8 @@ final class ImageSettingsFormDataProvider implements FormDataProviderInterface
 
         return [
             'formats' => $settings->getFormats(),
+            'exclude-webp' => $settings->getProductExclusions()->webp,
+            'exclude-avif' => $settings->getProductExclusions()->avif,
             'base-format' => $settings->getBaseFormat(),
             'avif-quality' => $settings->getAvifQuality(),
             'jpeg-quality' => $settings->getJpegQuality(),
@@ -51,6 +54,9 @@ final class ImageSettingsFormDataProvider implements FormDataProviderInterface
     {
         $command = new EditImageSettingsCommand();
         $command->setFormats($data['formats']);
+        if (isset($data['exclude-webp'], $data['exclude-avif'])) {
+            $command->setProductExclusions(new ProductImageFormatExclusions($data['exclude-webp'], $data['exclude-avif']));
+        }
         $command->setBaseFormat($data['base-format']);
         $command->setAvifQuality($data['avif-quality']);
         $command->setJpegQuality($data['jpeg-quality']);

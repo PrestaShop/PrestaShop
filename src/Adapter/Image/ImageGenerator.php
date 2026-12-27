@@ -74,7 +74,9 @@ class ImageGenerator
          *
          * In case of .jpg images, the actual format inside is decided by ImageManager.
          */
-        $configuredImageFormats = $this->imageFormatConfiguration->getGenerationFormats();
+        $configuredImageFormats = $imageType->products
+            ? $this->imageFormatConfiguration->getProductGenerationFormats((int) $imageType->id)
+            : $this->imageFormatConfiguration->getGenerationFormats();
 
         $result = true;
 

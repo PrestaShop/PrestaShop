@@ -180,7 +180,7 @@ class ImageRetriever
          *
          * In case of .jpg images, the actual format inside is decided by ImageManager.
          */
-        $configuredImageFormats = ServiceLocator::get(ImageFormatConfiguration::class)->getGenerationFormats();
+        $formatConfiguration = ServiceLocator::get(ImageFormatConfiguration::class);
 
         // Primary (fake) image name is object rewrite, fallbacks are name and ID
         if (!empty($object->link_rewrite)) {
@@ -213,6 +213,9 @@ class ImageRetriever
             ]);
 
             // Generate each configured thumbnail format
+            $configuredImageFormats = $type === 'products'
+                ? $formatConfiguration->getProductGenerationFormats((int) $image_type['id_image_type'])
+                : $formatConfiguration->getGenerationFormats();
             foreach ($configuredImageFormats as $imageFormat) {
                 // Generate the thumbnail and return its path and dimensions
                 $thumbnail = $this->checkOrGenerateImageType($originalImagePath, $imageFolderPath, $id_image, $image_type, $imageFormat, $sourceImageSizes);
