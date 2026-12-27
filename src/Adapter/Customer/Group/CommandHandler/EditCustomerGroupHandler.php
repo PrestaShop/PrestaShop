@@ -58,7 +58,7 @@ class EditCustomerGroupHandler implements EditCustomerGroupHandlerInterface
 
         $previousShopIds = $this->customerGroupRepository->getAssociatedShopIds((int) $customerGroup->id);
         if (null !== $command->getShopIds()) {
-            $shopIds = array_values(array_unique(array_map(fn (ShopId $shopId) => $shopId->getValue(), $command->getShopIds())));
+            $shopIds = array_values(array_unique(array_map(fn (ShopId $shopId): int => $shopId->getValue(), $command->getShopIds())));
             $this->customerGroupValidator->assertEmployeeCanAccessShops($shopIds);
             $customerGroup->id_shop_list = array_values(array_unique(array_merge($shopIds, $this->getShopIdsHiddenFromEmployee($previousShopIds))));
         } else {

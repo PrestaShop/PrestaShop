@@ -235,7 +235,7 @@ class DiscountFormDataHandler implements FormDataHandlerInterface
                 foreach ($attributes as $attributesByGroup) {
                     $productRules[] = new ProductRule(
                         ProductRuleType::ATTRIBUTES,
-                        array_map(fn (array $attribute) => (int) $attribute['id'], $attributesByGroup['items']),
+                        array_map(fn (array $attribute): int => (int) $attribute['id'], $attributesByGroup['items']),
                     );
                 }
             }
@@ -244,7 +244,7 @@ class DiscountFormDataHandler implements FormDataHandlerInterface
                 foreach ($features as $featuresByGroup) {
                     $productRules[] = new ProductRule(
                         ProductRuleType::FEATURES,
-                        array_map(fn (array $feature) => (int) $feature['id'], $featuresByGroup['items']),
+                        array_map(fn (array $feature): int => (int) $feature['id'], $featuresByGroup['items']),
                     );
                 }
             }

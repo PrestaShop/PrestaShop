@@ -80,7 +80,7 @@ class AttributeRepository extends AbstractMultiShopObjectModelRepository
     {
         $attributeId = $this->addObjectModelToShops(
             $attribute,
-            array_map(fn (int $shopId) => new ShopId((int) $shopId), $attribute->id_shop_list),
+            array_map(fn (int $shopId): ShopId => new ShopId((int) $shopId), $attribute->id_shop_list),
             CannotAddAttributeException::class
         );
 

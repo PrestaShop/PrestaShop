@@ -164,7 +164,7 @@ class ListCommandsAndQueriesCommand extends Command
         // Get resource classes from modules
         $moduleApiResourceScopes = array_filter(
             $this->apiResourceScopesExtractor->getAllApiResourceScopes(),
-            fn ($scope) => !$scope->fromCore()
+            fn ($scope): bool => !$scope->fromCore()
         );
 
         foreach ($moduleApiResourceScopes as $apiResourceScope) {
@@ -252,7 +252,7 @@ class ListCommandsAndQueriesCommand extends Command
 
         // Multiple endpoints - format as method:uri pairs
         $formattedEndpoints = array_map(
-            fn ($endpoint) => $endpoint['method'] . ' ' . $endpoint['uri'],
+            fn ($endpoint): string => $endpoint['method'] . ' ' . $endpoint['uri'],
             $matchingEndpoints
         );
 

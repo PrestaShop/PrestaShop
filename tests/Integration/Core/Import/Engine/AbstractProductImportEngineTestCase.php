@@ -49,6 +49,6 @@ abstract class AbstractProductImportEngineTestCase extends AbstractImportEngineT
     {
         $rows = $this->fetchAll('SELECT id_product FROM {p}product WHERE reference = :reference ORDER BY id_product ASC', ['reference' => $reference]);
 
-        return array_map(static fn (array $row) => (int) $row['id_product'], $rows);
+        return array_map(static fn (array $row): int => (int) $row['id_product'], $rows);
     }
 }

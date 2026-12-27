@@ -393,7 +393,7 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     {
         /** @var BulkCustomerGroupException $lastError */
         $lastError = $this->assertLastErrorIs(BulkCustomerGroupException::class, BulkCustomerGroupException::FAILED_BULK_DELETE);
-        $errorsSummary = implode(' | ', array_map(fn (Throwable $e) => $e::class . ': ' . $e->getMessage(), $lastError->getExceptions()));
+        $errorsSummary = implode(' | ', array_map(fn (Throwable $e): string => $e::class . ': ' . $e->getMessage(), $lastError->getExceptions()));
 
         Assert::assertCount($expectedErrorsCount, $lastError->getExceptions(), $errorsSummary);
         foreach ($lastError->getExceptions() as $exception) {

@@ -27,7 +27,7 @@ class BusinessEntityQueryBuilderTest extends TestCase
     {
         $mock = $this->createMock(Connection::class);
         $mock->method('getDatabasePlatform')->willReturn(new MySQLPlatform());
-        $mock->method('createQueryBuilder')->willReturnCallback(fn () => new QueryBuilder($mock));
+        $mock->method('createQueryBuilder')->willReturnCallback(fn (): QueryBuilder => new QueryBuilder($mock));
 
         return $mock;
     }

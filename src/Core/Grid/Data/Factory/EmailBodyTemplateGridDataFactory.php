@@ -32,7 +32,7 @@ final class EmailBodyTemplateGridDataFactory implements GridDataFactoryInterface
         $templates = $this->applyPagination($templates, $searchCriteria);
 
         $records = array_map(
-            static fn (array $template) => array_merge($template, [
+            static fn (array $template): array => array_merge($template, [
                 'has_html_label' => $template['has_html'] ? '✓' : '✗',
                 'has_txt_label' => $template['has_txt'] ? '✓' : '✗',
                 'source_with_module' => $template['source'] === 'module'
@@ -68,7 +68,7 @@ final class EmailBodyTemplateGridDataFactory implements GridDataFactoryInterface
             $search = strtolower($filters['template_name']);
             $templates = array_filter(
                 $templates,
-                static fn (array $t) => str_contains(strtolower($t['template_name']), $search),
+                static fn (array $t): bool => str_contains(strtolower($t['template_name']), $search),
             );
         }
 
@@ -76,7 +76,7 @@ final class EmailBodyTemplateGridDataFactory implements GridDataFactoryInterface
             $source = $filters['source'];
             $templates = array_filter(
                 $templates,
-                static fn (array $t) => $t['source'] === $source,
+                static fn (array $t): bool => $t['source'] === $source,
             );
         }
 
@@ -84,7 +84,7 @@ final class EmailBodyTemplateGridDataFactory implements GridDataFactoryInterface
             $search = strtolower($filters['module_name']);
             $templates = array_filter(
                 $templates,
-                static fn (array $t) => str_contains(strtolower($t['module_name']), $search),
+                static fn (array $t): bool => str_contains(strtolower($t['module_name']), $search),
             );
         }
 

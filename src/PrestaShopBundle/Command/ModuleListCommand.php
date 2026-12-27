@@ -87,7 +87,7 @@ class ModuleListCommand extends Command
                 $this->describeModuleStatus($module),
             ];
         }
-        usort($rows, static fn (array $a, array $b) => strcasecmp($a[0], $b[0]));
+        usort($rows, static fn (array $a, array $b): int => strcasecmp($a[0], $b[0]));
 
         $table = new Table($output);
         $table->setHeaders(['Name', 'Version', 'Status']);
@@ -115,13 +115,13 @@ class ModuleListCommand extends Command
         return match ($filter) {
             'all' => $this->moduleRepository->getList(),
             'not-installed' => $this->moduleRepository->getList()->filter(
-                static fn (Module $module) => !$module->isInstalled()
+                static fn (Module $module): bool => !$module->isInstalled()
             ),
             'active' => $this->moduleRepository->getInstalledModules()->filter(
-                static fn (Module $module) => $module->isActive()
+                static fn (Module $module): bool => $module->isActive()
             ),
             'disabled' => $this->moduleRepository->getInstalledModules()->filter(
-                static fn (Module $module) => !$module->isActive()
+                static fn (Module $module): bool => !$module->isActive()
             ),
             default => $this->moduleRepository->getInstalledModules(),
         };

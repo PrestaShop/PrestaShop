@@ -278,7 +278,7 @@ class EditCarrierCommand
      */
     public function setAssociatedShopIds(array $associatedShopIds): void
     {
-        $this->associatedShopIds = array_map(fn (int $shopId) => new ShopId($shopId), $associatedShopIds);
+        $this->associatedShopIds = array_map(fn (int $shopId): ShopId => new ShopId($shopId), $associatedShopIds);
     }
 
     public function getZones(): ?array

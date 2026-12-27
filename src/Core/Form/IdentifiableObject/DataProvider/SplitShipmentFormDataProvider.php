@@ -119,8 +119,8 @@ class SplitShipmentFormDataProvider extends ShipmentFormDataProvider
      */
     private function checkFormValidity(array $products): bool
     {
-        $allSelected = array_reduce($products, fn ($carry, $product) => $carry && ($product['selected'] ?? false), true);
-        $allQuantitiesMatch = array_reduce($products, fn ($carry, $product) => $carry && (($product['selected_quantity'] ?? 0) === $product['quantity']), true);
+        $allSelected = array_reduce($products, fn ($carry, $product): bool => $carry && ($product['selected'] ?? false), true);
+        $allQuantitiesMatch = array_reduce($products, fn ($carry, $product): bool => $carry && (($product['selected_quantity'] ?? 0) === $product['quantity']), true);
 
         return !($allSelected && $allQuantitiesMatch);
     }

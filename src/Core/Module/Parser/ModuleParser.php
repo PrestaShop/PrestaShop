@@ -94,7 +94,7 @@ class ModuleParser
         // all the default properties are set)
         $modulesInfos = array_filter(
             self::DEFAULT_MODULE_VALUES,
-            fn ($propertyName) => $this->shouldPropertyBeExtracted($propertyName),
+            fn ($propertyName): bool => $this->shouldPropertyBeExtracted($propertyName),
             ARRAY_FILTER_USE_KEY
         );
 

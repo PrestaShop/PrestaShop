@@ -55,7 +55,7 @@ class AddCarrierCommand
         $this->assertCarrierHasAtLeastOneZone($zones);
         $this->shippingMethod = new ShippingMethod($shippingMethod);
         $this->rangeBehavior = new OutOfRangeBehavior($rangeBehavior);
-        $this->associatedShopIds = array_map(fn (int $shopId) => new ShopId($shopId), $associatedShopIds);
+        $this->associatedShopIds = array_map(fn (int $shopId): ShopId => new ShopId($shopId), $associatedShopIds);
     }
 
     /**

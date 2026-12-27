@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Form\Admin\Type;
 
+use Doctrine\ORM\QueryBuilder;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
 use PrestaShop\PrestaShop\Core\Domain\B2bRole\DefaultRole;
 use PrestaShopBundle\Entity\B2B\B2bRole;
@@ -31,8 +32,8 @@ final class B2bRoleChoiceType extends AbstractType
     {
         $resolver->setDefaults([
             'class' => B2bRole::class,
-            'query_builder' => fn (B2bRoleRepository $repository) => $repository->createByLanguageIdQueryBuilder($this->languageContext->getId()),
-            'choice_label' => fn (B2bRole $role) => $role->translate($this->languageContext->getId())?->getName()
+            'query_builder' => fn (B2bRoleRepository $repository): QueryBuilder => $repository->createByLanguageIdQueryBuilder($this->languageContext->getId()),
+            'choice_label' => fn (B2bRole $role): string => $role->translate($this->languageContext->getId())?->getName()
                 ?? self::humanizeRole($role->getRole()),
         ]);
     }

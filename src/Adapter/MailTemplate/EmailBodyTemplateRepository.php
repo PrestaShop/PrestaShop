@@ -36,7 +36,7 @@ class EmailBodyTemplateRepository
         $templates = array_merge($templates, $this->scanCoreTemplates($locale));
         $templates = array_merge($templates, $this->scanModuleTemplates($locale));
 
-        usort($templates, static fn (array $a, array $b) => strcmp($a['template_name'], $b['template_name']));
+        usort($templates, static fn (array $a, array $b): int => strcmp($a['template_name'], $b['template_name']));
 
         return $templates;
     }

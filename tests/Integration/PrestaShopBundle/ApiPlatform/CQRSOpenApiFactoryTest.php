@@ -1676,7 +1676,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
         $operation = $pathItem->$methodGetter();
         $this->assertNotNull($operation);
 
-        $pathParameters = array_filter($operation->getParameters(), fn ($parameter) => 'path' === $parameter->getIn() && $parameterName === $parameter->getName());
+        $pathParameters = array_filter($operation->getParameters(), fn ($parameter): bool => 'path' === $parameter->getIn() && $parameterName === $parameter->getName());
         $this->assertCount(1, $pathParameters);
         $this->assertEquals(['type' => $expectedType], reset($pathParameters)->getSchema());
     }

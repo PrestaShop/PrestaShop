@@ -28,7 +28,7 @@ class BulkUninstallModuleCommand
         array $modules,
         private readonly bool $deleteFiles = false
     ) {
-        $this->modules = array_map(fn (string $technicalName) => new ModuleTechnicalName($technicalName), $modules);
+        $this->modules = array_map(fn (string $technicalName): ModuleTechnicalName => new ModuleTechnicalName($technicalName), $modules);
     }
 
     /**

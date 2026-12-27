@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Form\Admin\Type;
 
+use Doctrine\ORM\QueryBuilder;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShopBundle\Entity\B2B\BusinessEntity;
 use PrestaShopBundle\Entity\Repository\BusinessEntityRepository;
@@ -33,9 +34,9 @@ final class BusinessEntityChoiceType extends AbstractType
             ->setDefaults([
                 'class' => BusinessEntity::class,
                 'choice_label' => 'name',
-                'shop_ids' => fn (Options $options) => $this->shopContext->isAllShopContext() ? null : $this->shopContext->getAssociatedShopIds(),
+                'shop_ids' => fn (Options $options): ?array => $this->shopContext->isAllShopContext() ? null : $this->shopContext->getAssociatedShopIds(),
                 'query_builder' => static function (Options $options) {
-                    return static fn (BusinessEntityRepository $repository) => $repository->createByShopIdsQueryBuilder($options['shop_ids']);
+                    return static fn (BusinessEntityRepository $repository): QueryBuilder => $repository->createByShopIdsQueryBuilder($options['shop_ids']);
                 },
             ])
             ->setAllowedTypes('shop_ids', ['null', 'int[]']);

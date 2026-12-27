@@ -55,8 +55,8 @@ class CustomerB2bFormDataHandlerTest extends TestCase
     {
         $this->dispatched = [];
         $this->handlers = [
-            AddCustomerCommand::class => static fn () => new CustomerId(10),
-            AddCustomerB2bCommand::class => static fn () => new CustomerB2bId(20),
+            AddCustomerCommand::class => static fn (): CustomerId => new CustomerId(10),
+            AddCustomerB2bCommand::class => static fn (): CustomerB2bId => new CustomerB2bId(20),
             DeleteCustomerCommand::class => static fn () => null,
             SendCustomerWelcomeEmailCommand::class => static fn () => null,
         ];

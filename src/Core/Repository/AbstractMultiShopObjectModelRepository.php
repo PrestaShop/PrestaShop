@@ -265,7 +265,7 @@ class AbstractMultiShopObjectModelRepository extends AbstractObjectModelReposito
         try {
             $rows = Db::getInstance()->executeS($query);
 
-            return array_map(fn (array $row) => (int) $row['id_shop'], $rows);
+            return array_map(fn (array $row): int => (int) $row['id_shop'], $rows);
         } catch (PrestaShopDatabaseException|PrestaShopException) {
             return [];
         }

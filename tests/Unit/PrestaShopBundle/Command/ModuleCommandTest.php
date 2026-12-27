@@ -260,7 +260,7 @@ class ModuleCommandTest extends TestCase
             ->expects($this->once())
             ->method('handle')
             ->with($this->callback(
-                static fn (GetModuleInfos $query) => $query->getTechnicalName()->getValue() === $technicalName
+                static fn (GetModuleInfos $query): bool => $query->getTechnicalName()->getValue() === $technicalName
             ))
             ->willReturn($moduleInfos);
     }
@@ -289,7 +289,7 @@ class ModuleCommandTest extends TestCase
 
         $translator = $this->createMock(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(
-            static fn (string $id, array $parameters = []) => strtr($id, $parameters)
+            static fn (string $id, array $parameters = []): string => strtr($id, $parameters)
         );
 
         $command = new ModuleCommand(

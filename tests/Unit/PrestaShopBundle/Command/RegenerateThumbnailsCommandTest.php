@@ -155,7 +155,7 @@ class RegenerateThumbnailsCommandTest extends TestCase
 
     public static function validImageDomainsProvider(): Generator
     {
-        yield from array_map(static fn (ImageDomain $imageCategory) => [$imageCategory->name => $imageCategory], ImageDomain::cases());
+        yield from array_map(static fn (ImageDomain $imageCategory): array => [$imageCategory->name => $imageCategory], ImageDomain::cases());
     }
 
     public static function invalidImageDomainsProvider(): array

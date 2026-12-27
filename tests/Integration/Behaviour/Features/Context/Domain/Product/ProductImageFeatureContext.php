@@ -335,7 +335,7 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
      */
     public function assertProductHasNoImagesForShops(string $productReference, string $shopReferences): void
     {
-        $shopReferencesList = array_map(fn (string $shopReference) => trim($shopReference), explode(',', $shopReferences));
+        $shopReferencesList = array_map(fn (string $shopReference): string => trim($shopReference), explode(',', $shopReferences));
         foreach ($shopReferencesList as $shopReference) {
             Assert::assertEmpty(
                 $this->getProductImages($productReference, ShopConstraint::shop($this->referenceToId($shopReference))),

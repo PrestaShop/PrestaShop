@@ -43,7 +43,7 @@ class BulkCommandExceptionNormalizer implements NormalizerInterface
             'status' => Response::HTTP_MULTI_STATUS,
             'message' => $bulkException->getMessage(),
             'errors' => array_map(
-                fn (Throwable $e) => [
+                fn (Throwable $e): array => [
                     'type' => get_class($e),
                     'status' => $this->resolveExceptionStatus($e, $exceptionToStatus),
                     'message' => $e->getMessage(),

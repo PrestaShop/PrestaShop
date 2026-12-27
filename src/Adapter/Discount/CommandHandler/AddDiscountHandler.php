@@ -48,9 +48,9 @@ class AddDiscountHandler implements AddDiscountHandlerInterface
 
         $this->discountValidator->validateAssociations(
             $command->getProductConditions(),
-            $command->getCarrierIds() ? array_map(fn (CarrierId $carrierId) => $carrierId->getValue(), $command->getCarrierIds()) : null,
-            $command->getCountryIds() ? array_map(fn (CountryId $countryId) => $countryId->getValue(), $command->getCountryIds()) : null,
-            $command->getCustomerGroupIds() ? array_map(fn (GroupId $groupId) => $groupId->getValue(), $command->getCustomerGroupIds()) : null,
+            $command->getCarrierIds() ? array_map(fn (CarrierId $carrierId): int => $carrierId->getValue(), $command->getCarrierIds()) : null,
+            $command->getCountryIds() ? array_map(fn (CountryId $countryId): int => $countryId->getValue(), $command->getCountryIds()) : null,
+            $command->getCustomerGroupIds() ? array_map(fn (GroupId $groupId): int => $groupId->getValue(), $command->getCustomerGroupIds()) : null,
         );
 
         $discount = $this->discountRepository->add($builtCartRule);
@@ -59,9 +59,9 @@ class AddDiscountHandler implements AddDiscountHandlerInterface
         $this->discountConditionsUpdater->update(
             $newDiscountId,
             $command->getProductConditions(),
-            $command->getCarrierIds() ? array_map(fn (CarrierId $carrierId) => $carrierId->getValue(), $command->getCarrierIds()) : null,
-            $command->getCountryIds() ? array_map(fn (CountryId $countryId) => $countryId->getValue(), $command->getCountryIds()) : null,
-            $command->getCustomerGroupIds() ? array_map(fn (GroupId $groupId) => $groupId->getValue(), $command->getCustomerGroupIds()) : null,
+            $command->getCarrierIds() ? array_map(fn (CarrierId $carrierId): int => $carrierId->getValue(), $command->getCarrierIds()) : null,
+            $command->getCountryIds() ? array_map(fn (CountryId $countryId): int => $countryId->getValue(), $command->getCountryIds()) : null,
+            $command->getCustomerGroupIds() ? array_map(fn (GroupId $groupId): int => $groupId->getValue(), $command->getCustomerGroupIds()) : null,
         );
         $this->discountTypeRepository->setCompatibleTypesForDiscount($newDiscountId->getValue(), $command->getCompatibleDiscountTypeIds() ?? []);
 

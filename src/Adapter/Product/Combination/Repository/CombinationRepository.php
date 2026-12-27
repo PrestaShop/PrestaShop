@@ -293,7 +293,7 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
                 if ($shopConstraint instanceof ShopCollection) {
                     $defaultShopId = null;
                     // Find first shop IDs that is both in the specified list and the valid associated shops
-                    $validShopIds = array_map(fn (ShopId $shopId) => $shopId->getValue(), $associatedShopIds);
+                    $validShopIds = array_map(fn (ShopId $shopId): int => $shopId->getValue(), $associatedShopIds);
                     foreach ($shopConstraint->getShopIds() as $shopId) {
                         if (in_array($shopId->getValue(), $validShopIds)) {
                             $defaultShopId = $shopId;
@@ -856,7 +856,7 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
                 )
                 ->setParameter(
                     'shopIds',
-                    array_map(fn (ShopId $shopId) => $shopId->getValue(), $shopConstraint->getShopIds()),
+                    array_map(fn (ShopId $shopId): int => $shopId->getValue(), $shopConstraint->getShopIds()),
                     ArrayParameterType::INTEGER
                 )
             ;
@@ -963,7 +963,7 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
                 )
                 ->setParameter(
                     'shopIds',
-                    array_map(fn (ShopId $shopId) => $shopId->getValue(), $shopConstraint->getShopIds()),
+                    array_map(fn (ShopId $shopId): int => $shopId->getValue(), $shopConstraint->getShopIds()),
                     ArrayParameterType::INTEGER
                 )
             ;

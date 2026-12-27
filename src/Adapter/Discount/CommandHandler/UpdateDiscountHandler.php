@@ -45,9 +45,9 @@ class UpdateDiscountHandler implements UpdateDiscountCommandHandlerInterface
         $this->discountValidator->validateDiscountPropertiesForType($cartRule, $command->getProductConditions());
         $this->discountValidator->validateAssociations(
             $command->getProductConditions(),
-            $command->getCarrierIds() ? array_map(fn (CarrierId $carrierId) => $carrierId->getValue(), $command->getCarrierIds()) : null,
-            $command->getCountryIds() ? array_map(fn (CountryId $countryId) => $countryId->getValue(), $command->getCountryIds()) : null,
-            $command->getCustomerGroupIds() ? array_map(fn (GroupId $groupId) => $groupId->getValue(), $command->getCustomerGroupIds()) : null,
+            $command->getCarrierIds() ? array_map(fn (CarrierId $carrierId): int => $carrierId->getValue(), $command->getCarrierIds()) : null,
+            $command->getCountryIds() ? array_map(fn (CountryId $countryId): int => $countryId->getValue(), $command->getCountryIds()) : null,
+            $command->getCustomerGroupIds() ? array_map(fn (GroupId $groupId): int => $groupId->getValue(), $command->getCustomerGroupIds()) : null,
         );
 
         $this->discountRepository->partialUpdate(
@@ -60,9 +60,9 @@ class UpdateDiscountHandler implements UpdateDiscountCommandHandlerInterface
             $command->getDiscountId(),
             // If cheapest product or single product is set we remove the product conditions (using empty array)
             $command->getCheapestProduct() || null !== $command->getReductionProductId() ? [] : $command->getProductConditions(),
-            $command->getCarrierIds() !== null ? array_map(fn (CarrierId $carrierId) => $carrierId->getValue(), $command->getCarrierIds()) : null,
-            $command->getCountryIds() !== null ? array_map(fn (CountryId $countryId) => $countryId->getValue(), $command->getCountryIds()) : null,
-            $command->getCustomerGroupIds() !== null ? array_map(fn (GroupId $groupId) => $groupId->getValue(), $command->getCustomerGroupIds()) : null,
+            $command->getCarrierIds() !== null ? array_map(fn (CarrierId $carrierId): int => $carrierId->getValue(), $command->getCarrierIds()) : null,
+            $command->getCountryIds() !== null ? array_map(fn (CountryId $countryId): int => $countryId->getValue(), $command->getCountryIds()) : null,
+            $command->getCustomerGroupIds() !== null ? array_map(fn (GroupId $groupId): int => $groupId->getValue(), $command->getCustomerGroupIds()) : null,
         );
 
         if (null !== $command->getCompatibleDiscountTypeIds()) {

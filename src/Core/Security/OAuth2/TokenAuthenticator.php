@@ -118,7 +118,7 @@ class TokenAuthenticator extends AbstractAuthenticator
 
         // Returns passport purely based on JWT token here, we set a specific loader that returns the
         // user object directly since it was already resolved by our authorization server
-        return new SelfValidatingPassport(new UserBadge($jwtTokenUser->getUserIdentifier(), fn () => $jwtTokenUser));
+        return new SelfValidatingPassport(new UserBadge($jwtTokenUser->getUserIdentifier(), fn (): JwtTokenUser => $jwtTokenUser));
     }
 
     private function findApiClient(JwtTokenUser $jwtTokenUser): ?ApiClient

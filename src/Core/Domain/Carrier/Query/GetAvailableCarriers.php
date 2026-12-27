@@ -80,7 +80,7 @@ class GetAvailableCarriers
     public function getProductIds(): array
     {
         return array_map(
-            fn (ProductQuantity $pq) => $pq->getProductId()->getValue(),
+            fn (ProductQuantity $pq): int => $pq->getProductId()->getValue(),
             $this->productQuantities
         );
     }

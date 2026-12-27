@@ -953,7 +953,7 @@ class CarrierCore extends ObjectModel
 
     public function getAssociatedGroupIds(): array
     {
-        return array_map(fn ($group) => (int) $group['id_group'], $this->getGroups());
+        return array_map(fn ($group): int => (int) $group['id_group'], $this->getGroups());
     }
 
     /**

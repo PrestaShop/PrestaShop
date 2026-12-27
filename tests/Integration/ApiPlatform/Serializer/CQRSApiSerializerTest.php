@@ -681,7 +681,7 @@ class CQRSApiSerializerTest extends KernelTestCase
         } catch (ValidationException $e) {
             $this->assertSame(422, $e->getStatusCode());
             $violations = array_map(
-                fn (ConstraintViolationInterface $violation) => [$violation->getPropertyPath(), $violation->getMessage()],
+                fn (ConstraintViolationInterface $violation): array => [$violation->getPropertyPath(), $violation->getMessage()],
                 iterator_to_array($e->getConstraintViolationList())
             );
             $this->assertSame([
@@ -694,8 +694,8 @@ class CQRSApiSerializerTest extends KernelTestCase
     public function testLocalizedValuesOfSubObjects(): void
     {
         $serializer = self::getContainer()->get(CQRSApiSerializer::class);
-        $byId = fn (string $value) => [self::EN_LANG_ID => $value, self::getFrenchId() => $value . ' fr'];
-        $byLocale = fn (string $value) => ['en-US' => $value, 'fr-FR' => $value . ' fr'];
+        $byId = fn (string $value): array => [self::EN_LANG_ID => $value, self::getFrenchId() => $value . ' fr'];
+        $byLocale = fn (string $value): array => ['en-US' => $value, 'fr-FR' => $value . ' fr'];
 
         // A query result (indexed by language ID) denormalized into the resource is indexed by locale at every level
         $resource = $serializer->denormalize([
