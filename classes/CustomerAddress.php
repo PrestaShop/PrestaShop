@@ -5,8 +5,6 @@
  */
 
 /**
- * Class CustomerAddressCore.
- *
  * Holds address info of a Customer.
  * This class extends AddressCore to be differentiated from other AddressCore objects in DB.
  */

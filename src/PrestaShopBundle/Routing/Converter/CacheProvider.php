@@ -8,9 +8,6 @@ namespace PrestaShopBundle\Routing\Converter;
 
 use Psr\Cache\CacheItemPoolInterface;
 
-/**
- * Class CacheProvider.
- */
 class CacheProvider extends AbstractLegacyRouteProvider implements CacheCleanerInterface
 {
     /**

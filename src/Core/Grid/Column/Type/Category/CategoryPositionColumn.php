@@ -9,9 +9,6 @@ namespace PrestaShop\PrestaShop\Core\Grid\Column\Type\Category;
 use PrestaShop\PrestaShop\Core\Grid\Column\AbstractColumn;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/**
- * Class CategoryPositionColumn.
- */
 final class CategoryPositionColumn extends AbstractColumn
 {
     /**

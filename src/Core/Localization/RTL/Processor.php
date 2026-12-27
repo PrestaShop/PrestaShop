@@ -56,8 +56,6 @@ class Processor
     private $themesDir = '';
 
     /**
-     * Processor constructor.
-     *
      * @param string $adminDir Path to PrestaShop's admin directory
      * @param string $themesDir Path to the FO themes directory
      * @param string[] $defaultModulesToProcess Path to the default modules to process

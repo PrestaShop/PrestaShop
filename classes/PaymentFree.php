@@ -5,7 +5,6 @@
  */
 
 /**
- * Class PaymentFree
  * Simple class to allow free order.
  */
 class PaymentFree extends PaymentModule

@@ -46,8 +46,6 @@ interface ImportRuntimeConfigInterface
     public function getSharedData();
 
     /**
-     * Add a shared data item.
-     *
      * @param string $key
      * @param mixed $value
      */
@@ -82,15 +80,11 @@ interface ImportRuntimeConfigInterface
     public function setNumberOfProcessedRows($number);
 
     /**
-     * Set request size in bytes.
-     *
      * @param int $size
      */
     public function setRequestSizeInBytes($size);
 
     /**
-     * Set post size limit in bytes.
-     *
      * @param int $size
      */
     public function setPostSizeLimitInBytes($size);

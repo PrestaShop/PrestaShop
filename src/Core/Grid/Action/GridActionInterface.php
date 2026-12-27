@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Grid\Action;
 
-/**
- * Interface GridActionInterface.
- */
 interface GridActionInterface
 {
     /**

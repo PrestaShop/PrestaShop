@@ -20,8 +20,6 @@ class GetNotificationLastElements
     private $employeeId;
 
     /**
-     * GetNotificationLastElements constructor.
-     *
      * @param int $employeeId
      *
      * @throws InvalidEmployeeIdException

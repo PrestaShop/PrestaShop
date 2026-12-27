@@ -48,8 +48,6 @@ class Handler implements FormHandlerInterface
     protected $formName;
 
     /**
-     * FormHandler constructor.
-     *
      * @param FormFactoryInterface $formFactory
      * @param HookDispatcherInterface $hookDispatcher
      * @param FormDataProviderInterface $formDataProvider

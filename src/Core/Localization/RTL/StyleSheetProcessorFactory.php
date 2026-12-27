@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Localization\RTL;
 
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 
-/**
- * Class StyleSheetProcessorFactory
- */
 final class StyleSheetProcessorFactory implements StyleSheetProcessorFactoryInterface
 {
     /**

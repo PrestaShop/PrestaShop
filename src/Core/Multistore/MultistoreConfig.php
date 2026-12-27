@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Multistore;
 
-/**
- * Class MultistoreConfig.
- */
 class MultistoreConfig
 {
     /**

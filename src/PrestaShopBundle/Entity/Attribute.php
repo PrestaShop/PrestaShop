@@ -11,8 +11,6 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * Attribute.
- *
  * @ORM\Table(
  *     indexes={@ORM\Index(name="attribute_group", columns={"id_attribute_group"})}
  * )
@@ -66,9 +64,6 @@ class Attribute
      */
     private Collection $attributeLangs;
 
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         $this->shops = new ArrayCollection();
@@ -129,8 +124,6 @@ class Attribute
     }
 
     /**
-     * Get shops.
-     *
      * @return Collection<Shop>
      */
     public function getShops(): Collection

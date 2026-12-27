@@ -12,9 +12,6 @@ use PrestaShop\PrestaShop\Core\Domain\Contact\Command\EditContactCommand;
 use PrestaShop\PrestaShop\Core\Domain\Contact\Exception\ContactConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Contact\Exception\ContactException;
 
-/**
- * Class EditContactCommandTest
- */
 class EditContactCommandTest extends TestCase
 {
     public function testItThrowsAnExceptionOnIncorrectIdPassed()

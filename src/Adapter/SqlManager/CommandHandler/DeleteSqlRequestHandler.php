@@ -16,8 +16,6 @@ use PrestaShopException;
 use RequestSql;
 
 /**
- * Class DeleteSqlRequestHandler.
- *
  * @internal
  */
 #[AsCommandHandler]

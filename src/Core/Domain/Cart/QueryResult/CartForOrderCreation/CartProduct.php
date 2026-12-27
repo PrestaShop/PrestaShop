@@ -77,8 +77,6 @@ class CartProduct
     private $isGift;
 
     /**
-     * CartProduct constructor.
-     *
      * @param int $productId
      * @param int $attributeId
      * @param string $name

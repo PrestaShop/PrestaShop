@@ -59,8 +59,6 @@ final class AttachmentFormDataHandler implements FormDataHandlerInterface
     }
 
     /**
-     * Creates edit attachment command from
-     *
      * @param AttachmentId $attachmentId
      * @param array $data
      *

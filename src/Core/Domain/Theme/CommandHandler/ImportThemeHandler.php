@@ -16,9 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Theme\Exception\ImportedThemeAlreadyExists
 use PrestaShop\PrestaShop\Core\Domain\Theme\ValueObject\ThemeImportSource;
 use PrestaShop\PrestaShop\Core\Domain\Theme\ValueObject\ThemeName;
 
-/**
- * Class ImportThemeHandler
- */
 #[AsCommandHandler]
 final class ImportThemeHandler implements ImportThemeHandlerInterface
 {

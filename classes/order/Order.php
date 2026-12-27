@@ -1002,8 +1002,6 @@ class OrderCore extends ObjectModel
     }
 
     /**
-     * Get customer orders.
-     *
      * @param int $id_customer Customer id
      * @param bool $show_hidden_status Display or not hidden order statuses
      *
@@ -2051,8 +2049,6 @@ class OrderCore extends ObjectModel
     }
 
     /**
-     * Get total paid.
-     *
      * @param Currency $currency currency used for the total paid of the current order
      *
      * @return float amount in the $currency

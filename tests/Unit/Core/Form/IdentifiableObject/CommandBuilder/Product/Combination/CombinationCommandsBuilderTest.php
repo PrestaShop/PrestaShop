@@ -170,8 +170,6 @@ class MultiCommandsBuilder implements CombinationCommandsBuilderInterface
     private $builders;
 
     /**
-     * MultiCommandsBuilder constructor.
-     *
      * @param array $commandBuilders
      */
     public function __construct(array $commandBuilders)

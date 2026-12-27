@@ -138,9 +138,6 @@ class Install extends AbstractInstall
         }
     }
 
-    /**
-     * Generate the settings file.
-     */
     public function generateSettingsFile(
         $database_host,
         $database_user,
@@ -581,8 +578,6 @@ class Install extends AbstractInstall
     }
 
     /**
-     * Install languages.
-     *
      * @param array|null $languages_list
      *
      * @return array Association between ID and iso array(id_lang => iso, ...)

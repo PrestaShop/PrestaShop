@@ -171,8 +171,6 @@ class CategoriesProvider
     }
 
     /**
-     * Find module category.
-     *
      * @param ModuleInterface $installedProduct Installed product
      * @param array $categories Available categories
      */

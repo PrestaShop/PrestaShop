@@ -9,9 +9,6 @@ namespace PrestaShop\PrestaShop\Adapter\Language\RTL;
 use PrestaShop\PrestaShop\Adapter\Language\LanguageDataProvider;
 use PrestaShop\PrestaShop\Core\Language\RTL\InstalledLanguageCheckerInterface;
 
-/**
- * Class InstalledLanguageChecker
- */
 final class InstalledLanguageChecker implements InstalledLanguageCheckerInterface
 {
     /**

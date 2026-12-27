@@ -7,7 +7,6 @@
 namespace PrestaShop\PrestaShop\Core\Trait;
 
 /**
- * Trait DirtyTrait
  * Provides functionality to track modified (dirty) properties of an object.
  * You need to manually call markDirty() method when a property is modified.
  */

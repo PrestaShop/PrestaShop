@@ -10,9 +10,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Security\ValueObject;
 
 use PrestaShop\PrestaShop\Core\Domain\Security\Exception\SessionException;
 
-/**
- * Class EmployeeSessionId
- */
 class EmployeeSessionId
 {
     /**

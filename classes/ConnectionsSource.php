@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class ConnectionsSourceCore.
- */
 class ConnectionsSourceCore extends ObjectModel
 {
     public $id_connections;
@@ -87,8 +83,6 @@ class ConnectionsSourceCore extends ObjectModel
     }
 
     /**
-     * Get Order sources.
-     *
      * @param int $idOrder Order ID
      *
      * @return array|false|mysqli_result|PDOStatement|resource|null

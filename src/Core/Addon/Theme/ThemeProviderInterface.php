@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Addon\Theme;
 
-/**
- * Interface ThemeProviderInterface
- */
 interface ThemeProviderInterface
 {
     /**

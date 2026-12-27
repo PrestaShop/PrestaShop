@@ -29,22 +29,16 @@ class Version
     private $majorVersionString;
 
     /**
-     * Major version.
-     *
      * @var int
      */
     private $majorVersion;
 
     /**
-     * Minor version.
-     *
      * @var int
      */
     private $minorVersion;
 
     /**
-     * Patch version.
-     *
      * @var int
      */
     private $patchVersion;

@@ -26,8 +26,6 @@ interface FormHandlerResultInterface
     public function isSubmitted();
 
     /**
-     * Get identifiable object id
-     *
      * @return int|mixed|null ID of identifiable object or null if it does not exist
      */
     public function getIdentifiableObjectId(): mixed;

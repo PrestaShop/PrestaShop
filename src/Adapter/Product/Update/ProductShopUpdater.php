@@ -32,9 +32,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 use Product;
 
-/**
- * Class ProductShopUpdater
- */
 class ProductShopUpdater
 {
     /**

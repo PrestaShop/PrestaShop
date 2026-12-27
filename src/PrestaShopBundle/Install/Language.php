@@ -41,8 +41,6 @@ class Language
     }
 
     /**
-     * Get name.
-     *
      * @return mixed
      */
     public function getName()
@@ -51,8 +49,6 @@ class Language
     }
 
     /**
-     * Get locale.
-     *
      * @return mixed
      */
     public function getLocale()
@@ -61,8 +57,6 @@ class Language
     }
 
     /**
-     * Get language_code.
-     *
      * @return mixed
      */
     public function getLanguageCode()
@@ -81,8 +75,6 @@ class Language
     }
 
     /**
-     * Get date_format_lite.
-     *
      * @return mixed
      */
     public function getDateFormatLite()
@@ -91,8 +83,6 @@ class Language
     }
 
     /**
-     * Get date_format_full.
-     *
      * @return mixed
      */
     public function getDateFormatFull()

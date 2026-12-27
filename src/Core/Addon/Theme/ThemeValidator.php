@@ -12,8 +12,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class ThemeValidator
 {
     /**
-     * Translator.
-     *
      * @var TranslatorInterface
      */
     private $translator;

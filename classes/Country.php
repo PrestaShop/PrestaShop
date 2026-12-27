@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class CountryCore.
- */
 class CountryCore extends ObjectModel
 {
     /** @var int */
@@ -337,8 +333,6 @@ class CountryCore extends ObjectModel
     }
 
     /**
-     * Get Countries by Zone ID.
-     *
      * @param int $idZone Zone ID
      * @param int $idLang Language ID
      *
@@ -444,8 +438,6 @@ class CountryCore extends ObjectModel
     }
 
     /**
-     * Add module restrictions.
-     *
      * @param array $shops Shops array
      * @param array $countries Countries array
      * @param array $modules Modules array

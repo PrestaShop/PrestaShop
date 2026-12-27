@@ -42,9 +42,6 @@ class CountryType extends AbstractType
      */
     protected $zoneChoiceProvider;
 
-    /**
-     * ZoneType constructor.
-     */
     public function __construct(
         TranslatorInterface $translator,
         bool $isMultistoreEnabled,

@@ -89,8 +89,6 @@ class OrderPreviewInvoiceDetails
     private $dni;
 
     /**
-     * InvoiceDetails constructor.
-     *
      * @param string $firstName
      * @param string $lastName
      * @param string $company

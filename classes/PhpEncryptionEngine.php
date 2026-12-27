@@ -15,8 +15,6 @@ class PhpEncryptionEngineCore
     protected $key;
 
     /**
-     * PhpEncryptionCore constructor.
-     *
      * @param string $hexString A string that only contains hexadecimal characters
      *                          Bother upper and lower case are allowed
      */

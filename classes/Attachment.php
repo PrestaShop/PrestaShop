@@ -6,9 +6,6 @@
 
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
-/**
- * Class AttachmentCore.
- */
 class AttachmentCore extends ObjectModel
 {
     public $file;
@@ -152,8 +149,6 @@ class AttachmentCore extends ObjectModel
     }
 
     /**
-     * Get attachments.
-     *
      * @param int $idLang Language ID
      * @param int $idProduct Product ID
      * @param bool $include Whether the attachments are included or excluded from the Product ID

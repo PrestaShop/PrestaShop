@@ -12,8 +12,6 @@ namespace PrestaShop\PrestaShop\Core\PDF;
 interface PDFTemplateTypeProviderInterface
 {
     /**
-     * Gets PDF template type.
-     *
      * @return string
      */
     public function getPDFTemplateType();

@@ -6,9 +6,6 @@
 
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
-/**
- * Class ConfigurationCore.
- */
 class ConfigurationCore extends ObjectModel
 {
     public $id;
@@ -236,8 +233,6 @@ class ConfigurationCore extends ObjectModel
     }
 
     /**
-     * Get global value.
-     *
      * @param string $key Configuration key
      * @param int|null $idLang Language ID
      *

@@ -12,7 +12,6 @@ namespace PrestaShop\PrestaShop\Core\Form;
 interface FormChoiceAttributeProviderInterface
 {
     /**
-     * Get choices attributes.
      *  return [{choice_value} => [...$attributes]]
      *
      * @return array

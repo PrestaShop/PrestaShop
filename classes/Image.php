@@ -7,9 +7,6 @@
 use PrestaShop\PrestaShop\Core\Exception\InvalidArgumentException;
 use PrestaShop\PrestaShop\Core\Image\ImageFormatConfiguration;
 
-/**
- * Class ImageCore.
- */
 class ImageCore extends ObjectModel
 {
     public $id;
@@ -62,8 +59,6 @@ class ImageCore extends ObjectModel
     protected static $_cacheGetSize = [];
 
     /**
-     * ImageCore constructor.
-     *
      * @param int|null $id
      * @param int|null $idLang
      * @param null $id_shop

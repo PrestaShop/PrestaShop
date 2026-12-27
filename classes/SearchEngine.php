@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class SearchEngineCore.
- */
 class SearchEngineCore extends ObjectModel
 {
     public $server;
@@ -25,8 +21,6 @@ class SearchEngineCore extends ObjectModel
     ];
 
     /**
-     * Get keywords.
-     *
      * @param string $url
      *
      * @return bool|string

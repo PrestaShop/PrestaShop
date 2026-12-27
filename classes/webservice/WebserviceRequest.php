@@ -1069,8 +1069,6 @@ class WebserviceRequestCore
     }
 
     /**
-     * Check HTTP method.
-     *
      * @return bool
      */
     protected function checkHTTPMethod()
@@ -2205,8 +2203,6 @@ class WebserviceRequestCore
     }
 
     /**
-     * Set Object Specific Management
-     *
      * @param mixed $objectSpecificManagement
      */
     public function setObjectSpecificManagement($objectSpecificManagement)

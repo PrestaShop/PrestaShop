@@ -23,8 +23,6 @@ class CancelOrderProductCommand
     private $orderId;
 
     /**
-     * CancelOrderProductCommand constructor.
-     *
      * @param array $cancelledProducts
      * @param int $orderId
      */

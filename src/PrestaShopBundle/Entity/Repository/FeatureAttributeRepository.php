@@ -12,17 +12,12 @@ use PrestaShop\PrestaShop\Core\Context\LanguageContext;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 
 /**
- * FeatureAttributeRepository
- *
  * @deprecated since 9.1 and will be removed in 10.0, this repository don't have to be used anymore. Use instead FeaturesRepository or AttributesRepository directly.
  */
 class FeatureAttributeRepository
 {
     use NormalizeFieldTrait;
 
-    /**
-     * FeatureAttributeRepository constructor.
-     */
     public function __construct(
         private readonly ShopContext $shopContext,
         private readonly LanguageContext $languageContext,

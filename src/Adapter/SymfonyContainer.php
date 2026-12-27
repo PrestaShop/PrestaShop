@@ -11,8 +11,6 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpKernel\KernelInterface;
 
 /**
- * Class SymfonyContainer.
- *
  * This is a TEMPORARY class for quick access to the Symfony Container
  */
 final class SymfonyContainer

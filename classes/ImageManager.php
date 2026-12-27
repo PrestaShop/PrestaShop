@@ -7,8 +7,6 @@
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ValueObject\ImageFitment;
 
 /**
- * Class ImageManagerCore.
- *
  * This class includes functions for image manipulation
  */
 class ImageManagerCore
@@ -547,8 +545,6 @@ class ImageManagerCore
     }
 
     /**
-     * Validate icon upload.
-     *
      * @param array $file Upload $_FILE value
      * @param int $maxFileSize Maximum upload size
      *

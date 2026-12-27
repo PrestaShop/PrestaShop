@@ -647,9 +647,6 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
         $preparer->prepareFromLegacyContext($legacyContext);
     }
 
-    /**
-     * Clears cache
-     */
     private static function clearCache(): void
     {
         Address::resetStaticCache();

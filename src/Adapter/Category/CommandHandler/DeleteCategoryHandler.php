@@ -14,9 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotDeleteRootCategor
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\FailedToDeleteCategoryException;
 
-/**
- * Class DeleteCategoryHandler.
- */
 #[AsCommandHandler]
 final class DeleteCategoryHandler extends AbstractDeleteCategoryHandler implements DeleteCategoryHandlerInterface
 {

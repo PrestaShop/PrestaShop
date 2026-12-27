@@ -41,8 +41,6 @@ class SetUpUrlType extends TranslatorAwareType
     private $doesMainShopUrlExist;
 
     /**
-     * SetUpUrlType constructor.
-     *
      * @param TranslatorInterface $translator
      * @param array $locales
      * @param array $canonicalUrlChoices

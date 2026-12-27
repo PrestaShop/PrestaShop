@@ -25,8 +25,6 @@ class GetShowcaseCardIsClosed
     private $showcaseCard;
 
     /**
-     * GetShowcaseCardIsClosed constructor.
-     *
      * @param int $employeeId
      * @param string $showcaseCardName
      *

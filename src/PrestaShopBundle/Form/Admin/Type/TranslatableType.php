@@ -315,8 +315,6 @@ class TranslatableType extends TranslatorAwareType
     }
 
     /**
-     * Get default locale.
-     *
      * @param array $locales
      *
      * @return array

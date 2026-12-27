@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class UploaderCore.
- */
 class UploaderCore
 {
     public const DEFAULT_MAX_SIZE = 10485760;
@@ -25,8 +21,6 @@ class UploaderCore
     private $_save_path;
 
     /**
-     * UploaderCore constructor.
-     *
      * @param string|null $name
      */
     public function __construct($name = null)

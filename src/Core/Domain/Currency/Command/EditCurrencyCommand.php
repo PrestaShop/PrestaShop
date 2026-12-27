@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Domain\Currency\Command;
 
-/**
- * Class EditCurrencyCommand
- */
 class EditCurrencyCommand extends AbstractEditCurrencyCommand
 {
 }

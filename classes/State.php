@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class StateCore.
- */
 class StateCore extends ObjectModel
 {
     /** @var int Country id which state belongs */

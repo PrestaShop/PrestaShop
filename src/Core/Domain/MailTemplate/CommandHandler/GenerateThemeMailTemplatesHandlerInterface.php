@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\MailTemplate\CommandHandler;
 
 use PrestaShop\PrestaShop\Core\Domain\MailTemplate\Command\GenerateThemeMailTemplatesCommand;
 
-/**
- * Interface GenerateThemeMailTemplatesHandlerInterface
- */
 interface GenerateThemeMailTemplatesHandlerInterface
 {
     /**

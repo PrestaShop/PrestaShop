@@ -345,8 +345,6 @@ final class ProductImportHandler extends AbstractImportHandler
     }
 
     /**
-     * Fetch the product ID.
-     *
      * @param DataRowInterface $dataRow
      * @param array $entityFields
      * @param bool $fetchByReference if true, will fallback to finding the product ID by reference
@@ -752,8 +750,6 @@ final class ProductImportHandler extends AbstractImportHandler
     }
 
     /**
-     * Fix float values.
-     *
      * @param Product $product
      */
     private function fixFloatValues(Product $product)
@@ -1032,8 +1028,6 @@ final class ProductImportHandler extends AbstractImportHandler
     }
 
     /**
-     * Save product images.
-     *
      * @param Product $product
      * @param ImportConfigInterface $importConfig
      */
@@ -1231,8 +1225,6 @@ final class ProductImportHandler extends AbstractImportHandler
     }
 
     /**
-     * Import accessories.
-     *
      * @param ImportRuntimeConfigInterface $runtimeConfig
      */
     private function importAccessories(ImportRuntimeConfigInterface $runtimeConfig)

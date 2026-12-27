@@ -68,8 +68,6 @@ final class MailPreviewVariablesBuilder
     private $orderShipmentService;
 
     /**
-     * MailPreviewVariablesBuilder constructor.
-     *
      * @param ConfigurationInterface $configuration
      * @param LegacyContext $legacyContext
      * @param ContextEmployeeProviderInterface $employeeProvider

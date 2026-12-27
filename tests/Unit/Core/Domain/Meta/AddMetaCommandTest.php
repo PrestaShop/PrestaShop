@@ -11,9 +11,6 @@ use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Command\AddMetaCommand;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\MetaConstraintException;
 
-/**
- * Class AddMetaCommandTest
- */
 class AddMetaCommandTest extends TestCase
 {
     #[DataProvider('getIncorrectPageNames')]

@@ -776,7 +776,6 @@ class OrderInvoiceCore extends ObjectModel
     }
 
     /**
-     * Get global rest to paid
      *    This method will return something different of the method getRestPaid if
      *    there is an other invoice linked to the payments of the current invoice.
      */

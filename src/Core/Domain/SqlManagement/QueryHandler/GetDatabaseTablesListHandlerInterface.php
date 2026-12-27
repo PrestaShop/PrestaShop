@@ -9,9 +9,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\SqlManagement\QueryHandler;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\DatabaseTablesList;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Query\GetDatabaseTablesList;
 
-/**
- * Interface GetDatabaseTablesListHandlerInterface.
- */
 interface GetDatabaseTablesListHandlerInterface
 {
     /**

@@ -40,8 +40,6 @@ class StockRepository extends StockManagementRepository
     private $totalCombinations = [];
 
     /**
-     * StockRepository constructor.
-     *
      * @param ContainerInterface $container
      * @param Connection $connection
      * @param EntityManager $entityManager

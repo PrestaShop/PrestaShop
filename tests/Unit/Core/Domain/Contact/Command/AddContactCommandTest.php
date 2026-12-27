@@ -11,9 +11,6 @@ use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Contact\Command\AddContactCommand;
 use PrestaShop\PrestaShop\Core\Domain\Contact\Exception\ContactConstraintException;
 
-/**
- * Class AddContactCommandTest
- */
 class AddContactCommandTest extends TestCase
 {
     /**

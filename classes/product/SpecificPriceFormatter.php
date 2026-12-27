@@ -39,8 +39,6 @@ class SpecificPriceFormatterCore
     private $displayDiscountPrice;
 
     /**
-     * SpecificPriceFormatter constructor.
-     *
      * @param array $specificPrice
      * @param bool $isTaxIncluded
      * @param Currency $currency

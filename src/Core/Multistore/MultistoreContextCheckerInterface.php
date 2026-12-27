@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Multistore;
 
-/**
- * Interface MultistoreContextCheckerInterface.
- */
 interface MultistoreContextCheckerInterface
 {
     /**

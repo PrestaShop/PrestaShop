@@ -12,8 +12,6 @@ use PrestaShop\PrestaShop\Core\Kpi\KpiInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Class TopCategoryKpi.
- *
  * @internal
  */
 final class TopCategoryKpi implements KpiInterface

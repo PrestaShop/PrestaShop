@@ -9,9 +9,6 @@ namespace PrestaShopBundle\Entity\Repository;
 use Doctrine\DBAL\Connection;
 use PrestaShop\PrestaShop\Core\Repository\RepositoryInterface;
 
-/**
- * Class TimezoneRepository.
- */
 class TimezoneRepository implements RepositoryInterface
 {
     /**

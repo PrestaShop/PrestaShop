@@ -35,8 +35,6 @@ class UrlGenerator implements UrlGeneratorInterface
     private $router;
 
     /**
-     * Constructor.
-     *
      * @param LegacyContext $legacyContext
      * @param Router $router
      */

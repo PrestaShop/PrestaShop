@@ -20,8 +20,6 @@ class ProductAssemblerCore
     private $searchContext;
 
     /**
-     * ProductAssemblerCore constructor.
-     *
      * @param Context $context
      */
     public function __construct(Context $context)
@@ -31,8 +29,6 @@ class ProductAssemblerCore
     }
 
     /**
-     * Add missing product fields.
-     *
      * @param array $rawProduct
      *
      * @return array

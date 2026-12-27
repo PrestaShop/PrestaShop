@@ -16,8 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\ValueObject\SqlRequestId;
 use RequestSql;
 
 /**
- * Class GetSqlRequestForEditingHandler.
- *
  * @internal
  */
 #[AsQueryHandler]

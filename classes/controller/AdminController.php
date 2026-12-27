@@ -4217,8 +4217,6 @@ class AdminControllerCore extends Controller
     }
 
     /**
-     * Set action.
-     *
      * @param string $action
      */
     public function setAction($action)
@@ -4227,8 +4225,6 @@ class AdminControllerCore extends Controller
     }
 
     /**
-     * Set IdObject.
-     *
      * @param int $id_object
      */
     public function setIdObject($id_object)

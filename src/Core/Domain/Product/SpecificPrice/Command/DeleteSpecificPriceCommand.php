@@ -21,8 +21,6 @@ class DeleteSpecificPriceCommand
     protected $specificPriceId;
 
     /**
-     * DeleteSpecificPriceCommand constructor.
-     *
      * @param int $specificPriceId
      */
     public function __construct(int $specificPriceId)

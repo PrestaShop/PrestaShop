@@ -67,8 +67,6 @@ class OrderLazyArray extends AbstractLazyArray
     private $shipmentTotalCalculator;
 
     /**
-     * OrderArray constructor.
-     *
      * @throws AnnotationException
      * @throws ReflectionException
      */

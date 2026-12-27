@@ -10,8 +10,6 @@ use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 use Risk;
 
 /**
- * Class RiskByIdChoiceProvider
- *
  * @internal
  */
 final class RiskByIdChoiceProvider implements FormChoiceProviderInterface

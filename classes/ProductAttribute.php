@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class ProductAttributeCore.
- */
 class ProductAttributeCore extends ObjectModel
 {
     /** @var int Group id which attribute belongs */
@@ -51,8 +47,6 @@ class ProductAttributeCore extends ObjectModel
     ];
 
     /**
-     * AttributeCore constructor.
-     *
      * @param int|null $id Attribute ID
      * @param int|null $idLang Language ID
      * @param int|null $idShop Shop ID

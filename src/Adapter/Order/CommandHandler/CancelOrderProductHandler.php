@@ -47,8 +47,6 @@ final class CancelOrderProductHandler extends AbstractOrderCommandHandler implem
     private $translator;
 
     /**
-     * CancelOrderProductHandler constructor.
-     *
      * @param OrderProductQuantityUpdater $orderProductQuantityUpdater
      * @param LoggerInterface $logger
      * @param TranslatorInterface $translator

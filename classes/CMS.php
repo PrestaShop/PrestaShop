@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class CMSCore.
- */
 class CMSCore extends ObjectModel
 {
     /** @var int|null */
@@ -104,8 +100,6 @@ class CMSCore extends ObjectModel
     }
 
     /**
-     * Get links.
-     *
      * @param int $idLang Language ID
      * @param array|null $selection
      * @param bool $active

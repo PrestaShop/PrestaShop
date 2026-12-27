@@ -12,8 +12,6 @@ namespace PrestaShop\PrestaShop\Core\Meta;
 interface MetaDataProviderInterface
 {
     /**
-     * Gets id by page.
-     *
      * @param string $pageName
      *
      * @return int

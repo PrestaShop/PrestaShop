@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Image;
 
-/**
- * Interface ImageFormatConfigurationInterface.
- */
 interface ImageFormatConfigurationInterface
 {
     /**

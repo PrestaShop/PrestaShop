@@ -27,8 +27,6 @@ final class DefaultMetaPageNameChoiceProvider implements FormChoiceProviderInter
     private $dataProvider;
 
     /**
-     * DefaultPageChoiceProvider constructor.
-     *
      * @param RequestStack $requestStack
      * @param MetaDataProviderInterface $dataProvider
      *
@@ -59,8 +57,6 @@ final class DefaultMetaPageNameChoiceProvider implements FormChoiceProviderInter
     }
 
     /**
-     * Gets current page.
-     *
      * @return string|null
      */
     private function getCurrentPage()

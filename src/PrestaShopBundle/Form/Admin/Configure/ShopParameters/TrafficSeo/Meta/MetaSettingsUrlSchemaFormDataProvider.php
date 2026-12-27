@@ -35,8 +35,6 @@ final class MetaSettingsUrlSchemaFormDataProvider implements FormDataProviderInt
     private $translator;
 
     /**
-     * MetaFormDataProvider constructor.
-     *
      * @param DataConfigurationInterface $urlSchemaDataConfiguration
      * @param TranslatorInterface $translator
      * @param RouteValidator $routeValidator

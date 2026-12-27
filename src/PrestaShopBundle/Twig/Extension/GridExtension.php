@@ -80,8 +80,6 @@ class GridExtension extends AbstractExtension
     }
 
     /**
-     * Render column content.
-     *
      * @param array $record
      * @param array $column
      * @param array $grid
@@ -120,8 +118,6 @@ class GridExtension extends AbstractExtension
     }
 
     /**
-     * Render column header.
-     *
      * @param array $column
      * @param array $grid
      *

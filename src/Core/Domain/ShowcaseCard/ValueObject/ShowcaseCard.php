@@ -79,8 +79,6 @@ class ShowcaseCard
     private $name;
 
     /**
-     * ShowcaseCardName constructor.
-     *
      * @param string $name Showcase card name
      *
      * @throws InvalidShowcaseCardNameException

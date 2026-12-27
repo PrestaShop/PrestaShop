@@ -19,8 +19,6 @@ class GetProductIsEnabled
     private $productId;
 
     /**
-     * GetProductIsEnabled constructor.
-     *
      * @param int $productId
      */
     public function __construct(int $productId)

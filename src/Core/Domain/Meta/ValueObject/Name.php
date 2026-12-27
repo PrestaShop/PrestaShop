@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Meta\ValueObject;
 
 use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\MetaConstraintException;
 
-/**
- * Class Name
- */
 class Name
 {
     /**

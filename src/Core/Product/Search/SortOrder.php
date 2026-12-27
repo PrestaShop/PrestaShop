@@ -32,8 +32,6 @@ class SortOrder
     private $label;
 
     /**
-     * SortOrder constructor.
-     *
      * @param string $entity the SortOrder entity
      * @param string $field the SortOrder field
      * @param string $direction the SortOrder direction

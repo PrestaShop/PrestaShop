@@ -30,8 +30,6 @@ class OrderReturnLazyArray extends AbstractLazyArray
     private $orderReturn;
 
     /**
-     * OrderReturnLazyArray constructor.
-     *
      * @param string $prefix
      * @param Link $link
      * @param array $orderReturn

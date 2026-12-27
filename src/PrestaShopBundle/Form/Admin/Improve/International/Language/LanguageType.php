@@ -33,8 +33,6 @@ class LanguageType extends TranslatorAwareType
     private $isMultistoreFeatureActive;
 
     /**
-     * LanguageType constructor.
-     *
      * @param TranslatorInterface $translator
      * @param array $locales
      * @param bool $isMultistoreFeatureActive

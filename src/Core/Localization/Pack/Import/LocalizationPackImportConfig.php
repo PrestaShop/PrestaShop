@@ -40,8 +40,6 @@ final class LocalizationPackImportConfig implements LocalizationPackImportConfig
     }
 
     /**
-     * Get country ISO code.
-     *
      * @return string
      */
     public function getCountryIsoCode()
@@ -50,8 +48,6 @@ final class LocalizationPackImportConfig implements LocalizationPackImportConfig
     }
 
     /**
-     * Get content to import.
-     *
      * @return array
      */
     public function getContentToImport()

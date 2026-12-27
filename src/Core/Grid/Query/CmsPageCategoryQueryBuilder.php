@@ -86,8 +86,6 @@ final class CmsPageCategoryQueryBuilder extends AbstractDoctrineQueryBuilder
     }
 
     /**
-     * Gets query builder.
-     *
      * @param array $filters
      *
      * @return QueryBuilder

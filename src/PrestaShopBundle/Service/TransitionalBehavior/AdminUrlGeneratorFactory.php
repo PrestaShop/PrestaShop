@@ -24,8 +24,6 @@ class AdminUrlGeneratorFactory
     private $router;
 
     /**
-     * Constructor.
-     *
      * @param Router $router
      */
     public function __construct(Router $router)

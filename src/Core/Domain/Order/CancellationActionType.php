@@ -10,8 +10,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Order;
 
 /**
  * There are different cancellation action types, they are listed in this class
- *
- * Class CancellationActionType
  */
 class CancellationActionType
 {

@@ -188,8 +188,6 @@ class CarrierCore extends ObjectModel
     ];
 
     /**
-     * CarrierCore constructor.
-     *
      * @param int|null $id Carrier ID
      * @param int|null $id_lang Language ID
      */
@@ -882,9 +880,6 @@ class CarrierCore extends ObjectModel
             AND `id_zone` = ' . (int) $id_zone);
     }
 
-    /**
-     * Add zone.
-     */
     public function addZone($id_zone)
     {
         if (Db::getInstance()->execute('
@@ -919,9 +914,6 @@ class CarrierCore extends ObjectModel
         return false;
     }
 
-    /**
-     * Delete zone.
-     */
     public function deleteZone($id_zone)
     {
         if (Db::getInstance()->execute('
@@ -1266,8 +1258,6 @@ class CarrierCore extends ObjectModel
     }
 
     /**
-     * Get range suffix.
-     *
      * @param Currency|null $currency Currency
      *
      * @return string Currency sign in suffix to use for the range
@@ -1327,8 +1317,6 @@ class CarrierCore extends ObjectModel
     }
 
     /**
-     * Set TaxRulesGroup.
-     *
      * @param int $id_tax_rules_group Set the TaxRulesGroup with the given ID
      *                                as this Carrier's TaxRulesGroup
      * @param bool $all_shops True if this should be done for all shops

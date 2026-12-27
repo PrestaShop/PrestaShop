@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Domain\Customer\QueryResult;
 
-/**
- * Class GeneralInformation.
- */
 class GeneralInformation
 {
     /**

@@ -44,8 +44,6 @@ class FoundShop
     private $groupColor;
 
     /**
-     * FoundShop constructor.
-     *
      * @param int $id
      * @param string $color
      * @param string $name

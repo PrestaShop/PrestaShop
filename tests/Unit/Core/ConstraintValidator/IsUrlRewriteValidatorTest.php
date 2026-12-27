@@ -14,9 +14,6 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
-/**
- * Class IsUrlRewriteValidatorTest
- */
 class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
 {
     /**

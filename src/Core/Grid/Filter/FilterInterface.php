@@ -51,8 +51,6 @@ interface FilterInterface
     public function setAssociatedColumn($columnId);
 
     /**
-     * Get associated column.
-     *
      * @return string|null
      */
     public function getAssociatedColumn();

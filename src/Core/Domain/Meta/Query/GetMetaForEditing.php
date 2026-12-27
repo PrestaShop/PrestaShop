@@ -20,8 +20,6 @@ class GetMetaForEditing
     private $metaId;
 
     /**
-     * GetMetaForEditing constructor.
-     *
      * @param int $metaId
      *
      * @throws MetaException

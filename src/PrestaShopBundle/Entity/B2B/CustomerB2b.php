@@ -14,8 +14,6 @@ use PrestaShopBundle\Entity\Enum\CustomerB2bStatus;
 use PrestaShopBundle\Entity\Repository\CustomerB2bRepository;
 
 /**
- * CustomerB2b.
- *
  * @ORM\Table(
  *     indexes={
  *

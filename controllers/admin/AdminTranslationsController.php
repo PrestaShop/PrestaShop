@@ -2862,8 +2862,6 @@ class AdminTranslationsControllerCore extends AdminController
     }
 
     /**
-     * Parse PDF class.
-     *
      * @param string $file_path File to parse
      * @param string $file_type Type of file
      * @param array $lang_array Contains expression in the chosen language

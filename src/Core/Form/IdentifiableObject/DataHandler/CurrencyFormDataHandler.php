@@ -14,9 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\Command\EditCurrencyCommand;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Command\EditUnofficialCurrencyCommand;
 use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\CurrencyId;
 
-/**
- * Class CurrencyFormDataHandler
- */
 final class CurrencyFormDataHandler implements FormDataHandlerInterface
 {
     /**

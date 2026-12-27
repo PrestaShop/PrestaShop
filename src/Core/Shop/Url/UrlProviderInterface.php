@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Shop\Url;
 
-/**
- * Interface UrlProviderInterface
- */
 interface UrlProviderInterface
 {
     /**

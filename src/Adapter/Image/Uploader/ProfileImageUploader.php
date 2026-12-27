@@ -53,8 +53,6 @@ final class ProfileImageUploader extends AbstractImageUploader implements ImageU
     }
 
     /**
-     * Deletes old image
-     *
      * @param int $id
      */
     private function deleteOldImage($id): void

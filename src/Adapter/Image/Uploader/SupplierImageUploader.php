@@ -49,8 +49,6 @@ final class SupplierImageUploader extends AbstractImageUploader implements Image
     }
 
     /**
-     * Deletes old image
-     *
      * @param int $id
      */
     private function deleteOldImage($id)

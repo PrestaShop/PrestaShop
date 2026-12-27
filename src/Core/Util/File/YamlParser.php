@@ -29,8 +29,6 @@ final class YamlParser
     private $useCache;
 
     /**
-     * YamlParser constructor.
-     *
      * @param string $cacheDir
      * @param bool $useCache
      */

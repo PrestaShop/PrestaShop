@@ -190,8 +190,6 @@ class CartCore extends ObjectModel
     private const DEFAULT_ATTRIBUTES_KEYS = ['attributes' => '', 'attributes_small' => ''];
 
     /**
-     * CartCore constructor.
-     *
      * @param int|null $id Cart ID
      *                     null = new Cart
      * @param int|null $idLang Language ID
@@ -256,9 +254,6 @@ class CartCore extends ObjectModel
         $this->_products_with_separated_gifts = null;
     }
 
-    /**
-     * Set Tax calculation method.
-     */
     public function setTaxCalculationMethod()
     {
         $this->_taxCalculationMethod = Group::getPriceDisplayMethod(Group::getCurrent()->id);
@@ -432,8 +427,6 @@ class CartCore extends ObjectModel
     }
 
     /**
-     * Get Cart Rules.
-     *
      * @param int $filter Filter enum:
      *                    - FILTER_ACTION_ALL
      *                    - FILTER_ACTION_SHIPPING
@@ -2636,8 +2629,6 @@ class CartCore extends ObjectModel
     }
 
     /**
-     * Get the gift wrapping price.
-     *
      * @param bool $with_taxes With or without taxes
      * @param int|null $id_address Address ID to use for tax calculation. If null, the method will use the cart's tax address.
      *                             (deprecated - the parameter is not used anywhere in the codebase, and can be removed)
@@ -4457,8 +4448,6 @@ class CartCore extends ObjectModel
     }
 
     /**
-     * Get Cart ID by Order ID.
-     *
      * @param int $id_order Order ID
      *
      * @return int|bool Cart ID, false if not found
@@ -4841,8 +4830,6 @@ class CartCore extends ObjectModel
     }
 
     /**
-     * Duplicate Product.
-     *
      * @param int $id_product Product ID
      * @param int $id_product_attribute Product Attribute ID
      * @param int $id_address_delivery Delivery Address ID

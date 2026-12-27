@@ -42,8 +42,6 @@ class OrderSummary
     private $totalPaid;
 
     /**
-     * OrderForOrderCreation constructor.
-     *
      * @param int $orderId
      * @param string $orderPlacedDate
      * @param string $paymentMethodName

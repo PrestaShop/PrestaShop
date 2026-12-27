@@ -762,8 +762,6 @@ abstract class ControllerCore
     }
 
     /**
-     * Gets a parameter.
-     *
      * @param string $parameterId The parameter name
      *
      * @return mixed The parameter value

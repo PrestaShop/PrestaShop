@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class AliasCore.
- */
 class AliasCore extends ObjectModel
 {
     public $alias;
@@ -27,8 +23,6 @@ class AliasCore extends ObjectModel
     ];
 
     /**
-     * AliasCore constructor.
-     *
      * @param int|null $id Alias ID
      * @param string|null $alias Alias
      * @param string|null $search Search string

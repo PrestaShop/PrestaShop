@@ -523,7 +523,6 @@ class GetProductForEditingHandler implements GetProductForEditingHandlerInterfac
     }
 
     /**
-     * Get virtual product file
      * Legacy object ProductDownload is referred as VirtualProductFile in Core
      *
      * @param Product $product

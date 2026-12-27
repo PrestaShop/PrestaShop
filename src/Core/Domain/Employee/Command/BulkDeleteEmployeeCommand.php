@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Employee\Command;
 
 use PrestaShop\PrestaShop\Core\Domain\Employee\ValueObject\EmployeeId;
 
-/**
- * Class BulkDeleteEmployeeCommand.
- */
 class BulkDeleteEmployeeCommand
 {
     /**

@@ -35,8 +35,6 @@ class GetCatalogPriceRuleListForProduct
     private $offset;
 
     /**
-     * GetCatalogPriceRuleListForProduct constructor.
-     *
      * @param int $productId
      * @param int $langId
      * @param int|null $limit

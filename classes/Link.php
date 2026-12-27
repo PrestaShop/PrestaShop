@@ -371,8 +371,6 @@ class LinkCore
     }
 
     /**
-     * Get add to Cart URL.
-     *
      * @param int $idProduct
      * @param int $idProductAttribute
      *
@@ -1325,8 +1323,6 @@ class LinkCore
     }
 
     /**
-     * Get pagination link.
-     *
      * @param string $type Controller name
      * @param int $idObject
      * @param bool $nb Show nb element per page attribute

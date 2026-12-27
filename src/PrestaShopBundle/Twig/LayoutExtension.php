@@ -23,8 +23,6 @@ use Twig\TwigFunction;
 class LayoutExtension extends AbstractExtension implements GlobalsInterface
 {
     /**
-     * Constructor.
-     *
      * Keeps the Context to look inside language settings.
      *
      * @param LegacyContext $context

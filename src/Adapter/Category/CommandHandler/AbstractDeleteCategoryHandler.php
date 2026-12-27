@@ -16,9 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductId;
 use Product;
 use Shop;
 
-/**
- * Class AbstractDeleteCategoryHandler.
- */
 abstract class AbstractDeleteCategoryHandler
 {
     /**

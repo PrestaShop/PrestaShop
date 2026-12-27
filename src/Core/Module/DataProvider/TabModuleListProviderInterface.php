@@ -12,8 +12,6 @@ namespace PrestaShop\PrestaShop\Core\Module\DataProvider;
 interface TabModuleListProviderInterface
 {
     /**
-     * Get tab modules.
-     *
      * @param string $tabClassName
      *
      * @return array

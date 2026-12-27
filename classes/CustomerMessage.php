@@ -6,9 +6,6 @@
 
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
-/**
- * Class CustomerMessageCore.
- */
 class CustomerMessageCore extends ObjectModel
 {
     public $id;
@@ -114,8 +111,6 @@ class CustomerMessageCore extends ObjectModel
     }
 
     /**
-     * Get total CustomerMessages.
-     *
      * @param string|null $where Additional SQL query
      *
      * @return int Amount of CustomerMessages found

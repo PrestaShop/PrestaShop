@@ -7,9 +7,6 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Domain\OrderState\Exception;
 
-/**
- * Class OrderStateUploadFailedException
- */
 class OrderStateUploadFailedException extends OrderStateException
 {
 }

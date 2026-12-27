@@ -11,8 +11,6 @@ namespace PrestaShopBundle\Entity;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * ShopUrl
- *
  * @ORM\Table(
  *     indexes={@ORM\Index(name="id_shop", columns={"id_shop", "main"})},
  *     uniqueConstraints={

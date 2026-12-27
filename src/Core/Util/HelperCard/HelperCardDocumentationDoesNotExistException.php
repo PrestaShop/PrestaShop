@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Util\HelperCard;
 
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
 
-/**
- * Class HelperCardDocumentationDoesNotExistException
- */
 class HelperCardDocumentationDoesNotExistException extends CoreException
 {
 }

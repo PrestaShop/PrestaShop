@@ -152,8 +152,6 @@ class AppendHooksListForSqlUpgradeFileCommand extends Command
     }
 
     /**
-     * Gets sql upgrade file by PrestaShop version.
-     *
      * @param string $version
      *
      * @return string
@@ -170,8 +168,6 @@ class AppendHooksListForSqlUpgradeFileCommand extends Command
     }
 
     /**
-     * Gets sql insert statement.
-     *
      * @param HookDescription[] $hookDescriptions
      * @param string $prestashopVersion
      *

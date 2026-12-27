@@ -33,8 +33,6 @@ final class WebserviceKeyQueryBuilder extends AbstractDoctrineQueryBuilder
     private $doctrineFilterApplicator;
 
     /**
-     * WebserviceKeyQueryBuilder constructor.
-     *
      * @param Connection $connection
      * @param string $dbPrefix
      * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator

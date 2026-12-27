@@ -29,8 +29,6 @@ class FoundShopGroup
     private $name;
 
     /**
-     * FoundShopGroup constructor.
-     *
      * @param int $id
      * @param string $color
      * @param string $name

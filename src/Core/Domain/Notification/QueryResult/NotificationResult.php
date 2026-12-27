@@ -82,8 +82,6 @@ class NotificationResult
     protected $orderViewUrl;
 
     /**
-     * NotificationResult constructor.
-     *
      * @param int $orderId
      * @param int $customerId
      * @param string $customerName

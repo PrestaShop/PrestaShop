@@ -15,9 +15,6 @@ use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/**
- * Class ShopChoiceTreeType.
- */
 class ShopChoiceTreeType extends AbstractType
 {
     /**

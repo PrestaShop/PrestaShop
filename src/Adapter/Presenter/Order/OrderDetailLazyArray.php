@@ -47,8 +47,6 @@ class OrderDetailLazyArray extends AbstractLazyArray
     private $shipmentRepository;
 
     /**
-     * OrderDetailLazyArray constructor.
-     *
      * @param Order $order
      */
     public function __construct(Order $order, ShipmentRepository $shipmentRepository)

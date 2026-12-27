@@ -13,7 +13,6 @@ use Symfony\Component\HttpKernel\DataCollector\ConfigDataCollector as SymfonyDat
 use Throwable;
 
 /**
- * Class ConfigDataCollector.
  * This class is used to collect some data for the WebProfiler.
  */
 class ConfigDataCollector extends SymfonyDataCollector
@@ -34,17 +33,11 @@ class ConfigDataCollector extends SymfonyDataCollector
         $this->data['app_version'] = $this->version->getSemVersion();
     }
 
-    /**
-     * Get the application name.
-     */
     public function getApplicationName(): string
     {
         return $this->data['app_name'];
     }
 
-    /**
-     * Get the application version.
-     */
     public function getApplicationVersion(): string
     {
         return $this->data['app_version'];

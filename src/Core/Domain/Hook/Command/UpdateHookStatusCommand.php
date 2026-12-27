@@ -23,8 +23,6 @@ class UpdateHookStatusCommand
     private bool $active;
 
     /**
-     * UpdateHookStatusCommand constructor.
-     *
      * @param int $id
      * @param bool $active
      */

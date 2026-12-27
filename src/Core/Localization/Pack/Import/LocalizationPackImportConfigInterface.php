@@ -22,15 +22,11 @@ interface LocalizationPackImportConfigInterface
     public const CONTENT_GROUPS = 'groups';
 
     /**
-     * Get country ISO code.
-     *
      * @return string
      */
     public function getCountryIsoCode();
 
     /**
-     * Get content to import.
-     *
      * @return array
      */
     public function getContentToImport();

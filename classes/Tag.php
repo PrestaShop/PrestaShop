@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class TagCore.
- */
 class TagCore extends ObjectModel
 {
     /** @var int Language id */
@@ -135,8 +131,6 @@ class TagCore extends ObjectModel
     }
 
     /**
-     * Update tag count.
-     *
      * @param array|null $tagList
      */
     public static function updateTagCount($tagList = null)
@@ -173,8 +167,6 @@ class TagCore extends ObjectModel
     }
 
     /**
-     * Get main tags.
-     *
      * @param int $idLang Language ID
      * @param int $nb number
      *
@@ -206,8 +198,6 @@ class TagCore extends ObjectModel
     }
 
     /**
-     * Get Product Tags.
-     *
      * @param int $idProduct Product ID
      *
      * @return array|bool
@@ -230,8 +220,6 @@ class TagCore extends ObjectModel
     }
 
     /**
-     * Get Products.
-     *
      * @param bool $associated
      * @param Context|null $context
      *
@@ -265,8 +253,6 @@ class TagCore extends ObjectModel
     }
 
     /**
-     * Set products.
-     *
      * @param array $array
      *
      * @return bool
@@ -295,8 +281,6 @@ class TagCore extends ObjectModel
     }
 
     /**
-     * Delete tags for product.
-     *
      * @param int $idProduct Product ID
      *
      * @return bool
@@ -322,8 +306,6 @@ class TagCore extends ObjectModel
     }
 
     /**
-     * Deletes product tags.
-     *
      * @param int $idProduct
      * @param int|null $langId if provided, only deletes tags in specific language
      *

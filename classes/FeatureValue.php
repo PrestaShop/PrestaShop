@@ -6,9 +6,6 @@
 
 use PrestaShop\PrestaShop\Core\Domain\Feature\FeatureValueSettings;
 
-/**
- * Class FeatureValueCore.
- */
 class FeatureValueCore extends ObjectModel
 {
     /** @var int Group id which attribute belongs */
@@ -123,8 +120,6 @@ class FeatureValueCore extends ObjectModel
     }
 
     /**
-     * Add FeatureValue from import.
-     *
      * @param int $idFeature
      * @param string $value
      * @param int|null $idProduct

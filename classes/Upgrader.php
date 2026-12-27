@@ -35,8 +35,6 @@ class UpgraderCore
     public $md5;
 
     /**
-     * UpgraderCore constructor.
-     *
      * @param bool $autoload
      */
     public function __construct($autoload = false)
@@ -290,8 +288,6 @@ class UpgraderCore
     }
 
     /**
-     * Compare checksum.
-     *
      * @param string $path
      * @param string $originalSum
      *

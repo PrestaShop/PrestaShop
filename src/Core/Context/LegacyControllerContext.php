@@ -71,8 +71,6 @@ class LegacyControllerContext
     public array $confirmations = [];
 
     /**
-     * Image type
-     *
      * @var string
      */
     public string $imageType = 'jpg';

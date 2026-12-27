@@ -21,8 +21,6 @@ class TestEntityDTO
     private $variables;
 
     /**
-     * Address constructor.
-     *
      * @param int|null $id
      * @param array $variables
      */

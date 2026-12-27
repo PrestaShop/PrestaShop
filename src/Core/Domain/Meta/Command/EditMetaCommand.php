@@ -11,9 +11,6 @@ use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\MetaException;
 use PrestaShop\PrestaShop\Core\Domain\Meta\ValueObject\MetaId;
 use PrestaShop\PrestaShop\Core\Domain\Meta\ValueObject\Name;
 
-/**
- * Class EditMetaCommand
- */
 class EditMetaCommand extends AbstractMetaCommand
 {
     /**

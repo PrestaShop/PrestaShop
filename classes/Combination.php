@@ -7,9 +7,6 @@
 use PrestaShop\PrestaShop\Core\Domain\Combination\CombinationSettings;
 use PrestaShop\PrestaShop\Core\Domain\Product\Stock\ValueObject\OutOfStockType;
 
-/**
- * Class CombinationCore.
- */
 class CombinationCore extends ObjectModel
 {
     /** @var int Product ID */
@@ -164,8 +161,6 @@ class CombinationCore extends ObjectModel
     }
 
     /**
-     * Delete from Supplier.
-     *
      * @param int $idProduct Product ID
      *
      * @return bool
@@ -268,8 +263,6 @@ class CombinationCore extends ObjectModel
     }
 
     /**
-     * Delete associations.
-     *
      * @return bool Indicates whether associations have been successfully deleted
      */
     public function deleteAssociations()

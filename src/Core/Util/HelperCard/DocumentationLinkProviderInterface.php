@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Util\HelperCard;
 
-/**
- * Interface DocumentationLinkProviderInterface
- */
 interface DocumentationLinkProviderInterface
 {
     /**

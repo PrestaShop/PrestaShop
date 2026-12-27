@@ -23,8 +23,6 @@ class PrivateNoteType extends AbstractType
     private $translator;
 
     /**
-     * PrivateNoteType constructor.
-     *
      * @param TranslatorInterface $translator
      */
     public function __construct(TranslatorInterface $translator)

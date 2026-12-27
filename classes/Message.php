@@ -6,9 +6,6 @@
 
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
-/**
- * Class MessageCore.
- */
 class MessageCore extends ObjectModel
 {
     public $id;

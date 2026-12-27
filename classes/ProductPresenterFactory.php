@@ -14,17 +14,12 @@ use PrestaShop\PrestaShop\Adapter\Product\PriceFormatter;
 use PrestaShop\PrestaShop\Adapter\Product\ProductColorsRetriever;
 use PrestaShop\PrestaShop\Core\Product\ProductPresentationSettings;
 
-/**
- * Class ProductPresenterFactoryCore.
- */
 class ProductPresenterFactoryCore
 {
     private $context;
     private $taxConfiguration;
 
     /**
-     * ProductPresenterFactoryCore constructor.
-     *
      * @param Context $context
      * @param TaxConfiguration|null $taxConfiguration
      */
@@ -35,8 +30,6 @@ class ProductPresenterFactoryCore
     }
 
     /**
-     * Get presentation settings.
-     *
      * @return ProductPresentationSettings
      */
     public function getPresentationSettings()
@@ -56,8 +49,6 @@ class ProductPresenterFactoryCore
     }
 
     /**
-     * Get presenter.
-     *
      * @return ProductListingPresenter|ProductPresenter
      */
     public function getPresenter()

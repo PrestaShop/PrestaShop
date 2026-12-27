@@ -17,8 +17,6 @@ class NotificationsResults
     private $notifications = [];
 
     /**
-     * NotificationsResults constructor.
-     *
      * @param NotificationsResult[] $notifications
      */
     public function __construct(array $notifications)

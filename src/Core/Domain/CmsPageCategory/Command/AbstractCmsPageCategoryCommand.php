@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command;
 
 use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Exception\CmsPageCategoryConstraintException;
 
-/**
- * Class AbstractCmsPageCategoryCommand
- */
 abstract class AbstractCmsPageCategoryCommand
 {
     public const CATEGORY_NAME_REGEX_PATTERN = '/^[^<>{}]*$/u';

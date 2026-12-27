@@ -6,9 +6,6 @@
 
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
-/**
- * Class PrestaShopLoggerCore.
- */
 class PrestaShopLoggerCore extends ObjectModel
 {
     /**

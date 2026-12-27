@@ -51,8 +51,6 @@ class DatabaseDump
     private $password;
 
     /**
-     * Database name
-     *
      * @var string
      */
     private $databaseName;

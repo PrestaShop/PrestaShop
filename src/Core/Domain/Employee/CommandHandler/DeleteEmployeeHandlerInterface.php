@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Employee\CommandHandler;
 
 use PrestaShop\PrestaShop\Core\Domain\Employee\Command\DeleteEmployeeCommand;
 
-/**
- * Interface DeleteEmployeeHandlerInterface.
- */
 interface DeleteEmployeeHandlerInterface
 {
     /**

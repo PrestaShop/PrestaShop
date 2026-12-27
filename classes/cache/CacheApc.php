@@ -12,9 +12,6 @@ class CacheApcCore extends Cache
     /** @var bool Whether APCu is enabled */
     public $apcu;
 
-    /**
-     * CacheApcCore constructor.
-     */
     public function __construct()
     {
         if (!extension_loaded('apc') && !extension_loaded('apcu')) {

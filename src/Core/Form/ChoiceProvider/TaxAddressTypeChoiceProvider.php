@@ -25,8 +25,6 @@ final class TaxAddressTypeChoiceProvider implements FormChoiceProviderInterface
     }
 
     /**
-     * Get choices.
-     *
      * @return array
      */
     public function getChoices()

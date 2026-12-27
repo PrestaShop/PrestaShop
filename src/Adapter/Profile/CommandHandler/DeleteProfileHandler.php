@@ -18,8 +18,6 @@ use PrestaShopException;
 use Profile;
 
 /**
- * Class DeleteProfileHandler
- *
  * @internal
  */
 #[AsCommandHandler]

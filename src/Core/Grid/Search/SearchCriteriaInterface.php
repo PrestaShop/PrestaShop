@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Grid\Search;
 
-/**
- * Interface SearchCriteriaInterface.
- */
 interface SearchCriteriaInterface
 {
     /**

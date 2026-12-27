@@ -30,8 +30,6 @@ class HtaccessFileGenerator
     private $multipleViewsConfiguration;
 
     /**
-     * HtaccessFileGenerator constructor.
-     *
      * @param CacheClearerInterface $cacheClearer
      * @param Tools $tools
      * @param bool $multipleViewsConfiguration

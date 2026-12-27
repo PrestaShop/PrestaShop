@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Cache\Clearer;
 
-/**
- * Interface CacheClearerInterface.
- */
 interface CacheClearerInterface
 {
     /**

@@ -10,9 +10,6 @@ use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\IssueStandardRefundCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\VoucherRefundType;
 
-/**
- * Class StandardRefundFormDataHandler
- */
 final class StandardRefundFormDataHandler implements FormDataHandlerInterface
 {
     /**

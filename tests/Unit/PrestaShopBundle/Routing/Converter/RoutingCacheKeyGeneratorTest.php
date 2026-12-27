@@ -10,9 +10,6 @@ use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Routing\Converter\RoutingCacheKeyGenerator;
 use Symfony\Component\Filesystem\Filesystem;
 
-/**
- * Class RoutingCacheKeyGeneratorTest.
- */
 class RoutingCacheKeyGeneratorTest extends TestCase
 {
     /**

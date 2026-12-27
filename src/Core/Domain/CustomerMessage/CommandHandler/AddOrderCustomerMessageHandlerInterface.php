@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\CustomerMessage\CommandHandler;
 
 use PrestaShop\PrestaShop\Core\Domain\CustomerMessage\Command\AddOrderCustomerMessageCommand;
 
-/**
- * Interface AddOrderCustomerMessageHandlerInterface
- */
 interface AddOrderCustomerMessageHandlerInterface
 {
     public function handle(AddOrderCustomerMessageCommand $command);

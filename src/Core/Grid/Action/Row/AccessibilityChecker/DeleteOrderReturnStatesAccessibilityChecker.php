@@ -8,9 +8,6 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Grid\Action\Row\AccessibilityChecker;
 
-/**
- * Class DeleteOrderReturnStatesAccessibilityChecker
- */
 class DeleteOrderReturnStatesAccessibilityChecker implements AccessibilityCheckerInterface
 {
     /**

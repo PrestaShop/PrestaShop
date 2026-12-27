@@ -13,8 +13,6 @@ use Doctrine\ORM\Mapping as ORM;
 use PrestaShopBundle\Entity\Enum\AddressTypeEnum;
 
 /**
- * BusinessEntityAddress.
- *
  * @ORM\Table(
  *     indexes={
  *

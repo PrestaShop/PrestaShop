@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Domain\Category\Exception;
 
-/**
- * Class CategoryConstraintException.
- */
 class CategoryConstraintException extends CategoryException
 {
     /**

@@ -17,8 +17,6 @@ use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\FormInterface;
 
 /**
- * Class MultistoreCheckboxEnabler
- *
  * This class is responsible for enabling multistore checkboxes on BO configuration forms,
  * it is usually called from the MultistoreConfigurationTypeExtension.
  *

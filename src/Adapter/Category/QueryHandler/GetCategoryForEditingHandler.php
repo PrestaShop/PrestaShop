@@ -21,9 +21,6 @@ use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\CategoryId;
 use PrestaShop\PrestaShop\Core\Image\Parser\ImageTagSourceParserInterface;
 use Shop;
 
-/**
- * Class GetCategoryForEditingHandler.
- */
 #[AsQueryHandler]
 final class GetCategoryForEditingHandler implements GetCategoryForEditingHandlerInterface
 {

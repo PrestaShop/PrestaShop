@@ -76,8 +76,6 @@ abstract class AbstractLazyArray implements Iterator, ArrayAccess, Countable, Js
     private ArrayObject $methodCacheResults;
 
     /**
-     * AbstractLazyArray constructor.
-     *
      * @throws ReflectionException
      */
     public function __construct()

@@ -115,9 +115,6 @@ class QuickAccessGenerator
         return $quickAccesses;
     }
 
-    /**
-     * Get tokenized url
-     */
     protected function getTokenizedUrl(string $baseUrl): string
     {
         $separator = strpos($baseUrl, '?') ? '&' : '?';

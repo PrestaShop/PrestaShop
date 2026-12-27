@@ -316,8 +316,6 @@ class Calculator
     }
 
     /**
-     * Calculate row total.
-     *
      * @param CartRow $cartRow
      */
     protected function calculateRowTotal(CartRow $cartRow)

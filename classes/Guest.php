@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class GuestCore.
- */
 class GuestCore extends ObjectModel
 {
     public $id_operating_system;
@@ -101,8 +97,6 @@ class GuestCore extends ObjectModel
     }
 
     /**
-     * Get browser.
-     *
      * @param string $userAgent
      */
     protected function getBrowser($userAgent)
@@ -135,8 +129,6 @@ class GuestCore extends ObjectModel
     }
 
     /**
-     * Get OS.
-     *
      * @param string $userAgent
      */
     protected function getOs($userAgent)
@@ -188,8 +180,6 @@ class GuestCore extends ObjectModel
     }
 
     /**
-     * Merge with Customer.
-     *
      * @param int $idGuest Guest ID
      * @param int $idCustomer Customer ID
      *
@@ -225,8 +215,6 @@ class GuestCore extends ObjectModel
     }
 
     /**
-     * Set new guest.
-     *
      * @param CookieCore $cookie
      */
     public static function setNewGuest($cookie)

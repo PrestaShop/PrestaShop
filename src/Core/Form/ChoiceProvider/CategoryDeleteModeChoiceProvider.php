@@ -10,9 +10,6 @@ use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\CategoryDeleteMode;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * Class CategoryDeleteModeChoiceProvider.
- */
 final class CategoryDeleteModeChoiceProvider implements FormChoiceProviderInterface
 {
     /**

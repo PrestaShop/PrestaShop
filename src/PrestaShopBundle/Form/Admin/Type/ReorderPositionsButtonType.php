@@ -9,9 +9,6 @@ namespace PrestaShopBundle\Form\Admin\Type;
 use Symfony\Component\Form\Extension\Core\Type\ButtonType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-/**
- * Class ReorderPositionsButtonType.
- */
 class ReorderPositionsButtonType extends TranslatorAwareType
 {
     /**

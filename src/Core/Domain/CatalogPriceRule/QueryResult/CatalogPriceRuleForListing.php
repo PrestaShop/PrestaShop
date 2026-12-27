@@ -79,8 +79,6 @@ class CatalogPriceRuleForListing
     private $isTaxIncluded;
 
     /**
-     * CatalogPriceRuleForListing constructor.
-     *
      * @param int $catalogPriceRuleId
      * @param string $catalogPriceRuleName
      * @param int $fromQuantity

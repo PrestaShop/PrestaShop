@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\Security\Command\ClearOutdatedEmployeeSess
 use PrestaShop\PrestaShop\Core\Domain\Security\CommandHandler\ClearOutdatedEmployeeSessionHandlerInterface;
 
 /**
- * Class ClearOutdatedEmployeeSessionHandler
- *
  * @internal
  */
 #[AsCommandHandler]

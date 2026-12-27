@@ -43,8 +43,6 @@ final class SetUpUrlsDataConfiguration extends AbstractMultistoreConfiguration
     private $translator;
 
     /**
-     * SetUpUrlsDataConfiguration constructor.
-     *
      * @param Configuration $configuration
      * @param Context $shopContext
      * @param FeatureInterface $multistoreFeature

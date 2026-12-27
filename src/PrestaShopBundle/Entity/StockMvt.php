@@ -11,8 +11,6 @@ use Doctrine\ORM\Mapping as ORM;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 
 /**
- * StockMvt.
- *
  * @ORM\Table(indexes={@ORM\Index(name="id_stock", columns={"id_stock"}), @ORM\Index(name="id_stock_mvt_reason", columns={"id_stock_mvt_reason"})})
  *
  * @ORM\Entity(repositoryClass="PrestaShopBundle\Entity\Repository\StockMovementRepository")

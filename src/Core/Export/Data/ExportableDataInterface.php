@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Export\Data;
 
-/**
- * Interface ExportableDataInterface.
- */
 interface ExportableDataInterface
 {
     /**

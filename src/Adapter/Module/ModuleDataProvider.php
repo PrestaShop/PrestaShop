@@ -23,15 +23,11 @@ use Validate;
 class ModuleDataProvider
 {
     /**
-     * Logger.
-     *
      * @var LoggerInterface
      */
     private $logger;
 
     /**
-     * Translator.
-     *
      * @var TranslatorInterface
      */
     private $translator;

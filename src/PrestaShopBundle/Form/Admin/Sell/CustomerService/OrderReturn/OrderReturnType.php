@@ -27,8 +27,6 @@ class OrderReturnType extends TranslatorAwareType
     private $stateChoices;
 
     /**
-     * OrderReturnType constructor.
-     *
      * @param TranslatorInterface $translator
      * @param array $locales
      * @param array $stateChoices

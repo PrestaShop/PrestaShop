@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Currency\QueryResult;
 
 use PrestaShop\Decimal\DecimalNumber;
 
-/**
- * Class ExchangeRate
- */
 class ExchangeRate
 {
     /**

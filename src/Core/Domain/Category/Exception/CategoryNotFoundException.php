@@ -9,9 +9,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Category\Exception;
 use Exception;
 use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\CategoryId;
 
-/**
- * Class CategoryNotFoundException.
- */
 class CategoryNotFoundException extends CategoryException
 {
     /**

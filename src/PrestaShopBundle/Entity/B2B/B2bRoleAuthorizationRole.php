@@ -10,8 +10,6 @@ use Doctrine\ORM\Mapping as ORM;
 use PrestaShopBundle\Entity\Employee\AuthorizationRole;
 
 /**
- * B2bRoleAuthorizationRole.
- *
  * @ORM\Table(
  *     indexes={
  *

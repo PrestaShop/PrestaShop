@@ -6,9 +6,6 @@
 
 use PrestaShop\PrestaShop\Core\Domain\Title\ValueObject\Gender as ValueObjectGender;
 
-/**
- * Class GenderCore.
- */
 class GenderCore extends ObjectModel
 {
     public const TYPE_MALE = ValueObjectGender::TYPE_MALE;
@@ -39,8 +36,6 @@ class GenderCore extends ObjectModel
     ];
 
     /**
-     * GenderCore constructor.
-     *
      * @param int|null $id
      * @param int|null $idLang
      * @param int|null $idShop

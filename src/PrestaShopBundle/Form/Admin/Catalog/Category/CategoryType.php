@@ -10,9 +10,6 @@ use PrestaShopBundle\Form\Admin\Type\CategoryChoiceTreeType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/**
- * Class CategoryType.
- */
 class CategoryType extends AbstractCategoryType
 {
     /**

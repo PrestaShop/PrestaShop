@@ -359,8 +359,6 @@ class OrderDetailCore extends ObjectModel
     }
 
     /**
-     * Save the tax calculator.
-     *
      * @deprecated Functionality moved to Order::updateOrderDetailTax
      *             because we need the full order object to do a good job here.
      *             Will no longer be supported after 1.6.1
@@ -494,8 +492,6 @@ class OrderDetailCore extends ObjectModel
     }
 
     /**
-     * Set virtual product information
-     *
      * @param array $product
      */
     protected function setVirtualProductInformation($product)

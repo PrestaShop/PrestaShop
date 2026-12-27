@@ -71,8 +71,6 @@ final class ImportDataFormatter
     }
 
     /**
-     * Create a multilang field.
-     *
      * @param string $field
      *
      * @return array

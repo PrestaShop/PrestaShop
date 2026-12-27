@@ -10,8 +10,6 @@ use Category;
 use PrestaShop\PrestaShop\Core\Grid\Action\Row\AccessibilityChecker\AccessibilityCheckerInterface;
 
 /**
- * Class CategoryForViewAccessibilityChecker.
- *
  * @internal
  */
 final class CategoryForViewAccessibilityChecker implements AccessibilityCheckerInterface

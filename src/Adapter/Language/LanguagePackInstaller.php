@@ -27,8 +27,6 @@ final class LanguagePackInstaller implements LanguagePackInstallerInterface
     private $translator;
 
     /**
-     * LanguagePackInstaller constructor.
-     *
      * @param TranslatorInterface $translator
      * @param Version $version
      */
