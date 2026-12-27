@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Form\Admin\Sell\Product\Details;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
 use PrestaShopBundle\Form\Admin\Sell\Product\Details\DetailsType;
@@ -17,13 +18,12 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class DetailsTypeTest extends TestCase
 {
     /**
-     * @dataProvider providerBuildForm
-     *
      * @param bool $isFeatureEnabled
      * @param array $expectedChildren
      *
      * @return void
      */
+    #[DataProvider('providerBuildForm')]
     public function testBuildForm(bool $isFeatureEnabled, array $expectedChildren): void
     {
         $mockTranslatorInterface = $this

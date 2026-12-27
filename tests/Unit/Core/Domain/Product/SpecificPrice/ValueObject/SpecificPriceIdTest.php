@@ -9,6 +9,7 @@ namespace Tests\Unit\Core\Domain\Product\SpecificPrice\ValueObject;
 
 use Generator;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\Exception\SpecificPriceConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\ValueObject\SpecificPriceId;
@@ -16,10 +17,9 @@ use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\ValueObject\Specific
 class SpecificPriceIdTest extends TestCase
 {
     /**
-     * @dataProvider getValidValues
-     *
      * @param int $value
      */
+    #[DataProvider('getValidValues')]
     public function testItIsSuccessfullyConstructed(int $value): void
     {
         $specificPriceId = new SpecificPriceId($value);
@@ -28,10 +28,9 @@ class SpecificPriceIdTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidValues
-     *
      * @param int $value
      */
+    #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(int $value): void
     {
         $this->expectException(SpecificPriceConstraintException::class);

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Search\Configuration;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Search\Configuration\WeightConfiguration;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
@@ -30,9 +31,7 @@ class WeightConfigurationTest extends AbstractConfigurationTestCase
         'features_weight' => 2,
     ];
 
-    /**
-     * @dataProvider provideShopConstraints
-     */
+    #[DataProvider('provideShopConstraints')]
     public function testGetConfiguration(ShopConstraint $shopConstraint): void
     {
         $configuration = new WeightConfiguration(
@@ -63,10 +62,9 @@ class WeightConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideInvalidConfiguration
-     *
      * @param array<string, mixed> $values
      */
+    #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {
         $configuration = new WeightConfiguration(

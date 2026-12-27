@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Product\Update\Filler;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\Product\Update\Filler\PricesFiller;
@@ -18,15 +19,14 @@ use Product;
 class PricesFillerTest extends ProductFillerTestCase
 {
     /**
-     * @dataProvider getDataToTestUpdatablePropertiesFilling
-     * @dataProvider getDataToTestUnitPriceAndPricePropertiesFilling
-     *
      * @param Product $product
      * @param UpdateProductCommand $command
      * @param array $expectedUpdatableProperties
      * @param bool $ecoTaxEnabled
      * @param Product $expectedProduct
      */
+    #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
+    #[DataProvider('getDataToTestUnitPriceAndPricePropertiesFilling')]
     public function testFillsUpdatableProperties(
         Product $product,
         UpdateProductCommand $command,

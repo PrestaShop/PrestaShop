@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Localization\CLDR;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Localization\CLDR\Currency;
 use PrestaShop\PrestaShop\Core\Localization\CLDR\CurrencyData;
@@ -129,9 +130,7 @@ class CurrencyTest extends TestCase
         $this->cldrCurrency->getSymbol('foobar');
     }
 
-    /**
-     * @dataProvider getEmptyDisplayNames
-     */
+    #[DataProvider('getEmptyDisplayNames')]
     public function testFallbackWhenEmptyDisplayNames($displayNamesData): void
     {
         $currencyData = new CurrencyData();

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Definition;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinition;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyScope;
@@ -34,9 +35,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
     // Construction / invariants
     // -------------------------------------------------------------------------
 
-    /**
-     * @dataProvider invalidSqlIdentifierProvider
-     */
+    #[DataProvider('invalidSqlIdentifierProvider')]
     public function testInvalidEntityNameThrows(string $invalidValue): void
     {
         $this->expectException(InvalidExtraPropertyDefinitionException::class);
@@ -45,9 +44,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
         new ExtraPropertyDefinition(entityName: $invalidValue, propertyName: 'video_link');
     }
 
-    /**
-     * @dataProvider invalidSqlIdentifierProvider
-     */
+    #[DataProvider('invalidSqlIdentifierProvider')]
     public function testInvalidPropertyNameThrows(string $invalidValue): void
     {
         $this->expectException(InvalidExtraPropertyDefinitionException::class);
@@ -79,9 +76,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
         $this->assertSame('field456', (new ExtraPropertyDefinition(entityName: 'product', propertyName: 'field456'))->getPropertyName());
     }
 
-    /**
-     * @dataProvider invalidExplicitIdentifierProvider
-     */
+    #[DataProvider('invalidExplicitIdentifierProvider')]
     public function testInvalidExplicitTableNameOrPrimaryKeyNameIsRejected(?string $tableName, ?string $primaryKeyName): void
     {
         $this->expectException(InvalidExtraPropertyDefinitionException::class);
@@ -216,9 +211,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider unsafeDisplayTextProvider
-     */
+    #[DataProvider('unsafeDisplayTextProvider')]
     public function testLabelWordingThatCouldOpenATagThrows(string $text): void
     {
         $this->expectException(InvalidExtraPropertyDefinitionException::class);
@@ -227,9 +220,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
         new ExtraPropertyDefinition(entityName: 'product', propertyName: 'video_link', labelWording: $text);
     }
 
-    /**
-     * @dataProvider unsafeDisplayTextProvider
-     */
+    #[DataProvider('unsafeDisplayTextProvider')]
     public function testDescriptionWordingThatCouldOpenATagThrows(string $text): void
     {
         $this->expectException(InvalidExtraPropertyDefinitionException::class);
@@ -238,9 +229,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
         new ExtraPropertyDefinition(entityName: 'product', propertyName: 'video_link', descriptionWording: $text);
     }
 
-    /**
-     * @dataProvider unsafeDisplayTextProvider
-     */
+    #[DataProvider('unsafeDisplayTextProvider')]
     public function testEnumValueThatCouldOpenATagThrows(string $text): void
     {
         $this->expectException(InvalidExtraPropertyDefinitionException::class);
@@ -297,9 +286,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
         $this->assertSame("Line one\nline two\ttabbed", $definition->getDescriptionWording());
     }
 
-    /**
-     * @dataProvider invalidTranslationDomainProvider
-     */
+    #[DataProvider('invalidTranslationDomainProvider')]
     public function testMalformedTranslationDomainThrows(string $domain): void
     {
         $this->expectException(InvalidExtraPropertyDefinitionException::class);
@@ -443,9 +430,8 @@ final class ExtraPropertyDefinitionTest extends TestCase
 
     /**
      * The BOOL '0' row pins a historical bug: a naive (string)/(bool) round-trip lost a false default on reload.
-     *
-     * @dataProvider defaultValueRowProvider
      */
+    #[DataProvider('defaultValueRowProvider')]
     public function testDefaultValueIsHydratedWithItsDeclaredType(string $type, ?string $rawDefault, int|float|string|bool|null $expected): void
     {
         $row = array_merge(self::BASE_ROW, ['type' => $type]);
@@ -509,9 +495,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
         $this->assertSame('_core', ExtraPropertyDefinition::CORE_MODULE_KEY);
     }
 
-    /**
-     * @dataProvider extraTableNameProvider
-     */
+    #[DataProvider('extraTableNameProvider')]
     public function testBuildExtraTableName(string $entityName, ExtraPropertyScope $scope, string $expected): void
     {
         $this->assertSame($expected, ExtraPropertyDefinition::buildExtraTableName($entityName, $scope));
@@ -531,9 +515,8 @@ final class ExtraPropertyDefinitionTest extends TestCase
 
     /**
      * Both tables are built from the PHYSICAL table, never the logical entity name.
-     *
-     * @dataProvider scopeTableNameProvider
      */
+    #[DataProvider('scopeTableNameProvider')]
     public function testBaseAndExtraTableNamePerScope(ExtraPropertyScope $scope, string $expectedBaseTable, string $expectedExtraTable): void
     {
         $definition = new ExtraPropertyDefinition(entityName: 'combination', propertyName: 'field', scope: $scope);
@@ -549,9 +532,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
         yield 'shop' => [ExtraPropertyScope::SHOP, 'product_attribute_shop', 'product_attribute_extra_shop'];
     }
 
-    /**
-     * @dataProvider storageColumnNameProvider
-     */
+    #[DataProvider('storageColumnNameProvider')]
     public function testBuildStorageColumnName(?string $moduleName, string $propertyName, string $expected): void
     {
         $this->assertSame($expected, ExtraPropertyDefinition::buildStorageColumnName($moduleName, $propertyName));
@@ -568,9 +549,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider fieldNameProvider
-     */
+    #[DataProvider('fieldNameProvider')]
     public function testGetFieldName(ExtraPropertyDefinition $definition, string $expected): void
     {
         $this->assertSame($expected, $definition->getFieldName());
@@ -606,9 +585,8 @@ final class ExtraPropertyDefinitionTest extends TestCase
     /**
      * getModuleName() is null for every core spelling, getNormalizedModuleKey() is its '_core'-keyed
      * counterpart and isModuleOwned() the boolean view: callers never re-normalize.
-     *
-     * @dataProvider moduleNameNormalizationProvider
      */
+    #[DataProvider('moduleNameNormalizationProvider')]
     public function testModuleNameIsNormalizedAtConstruction(?string $inputModuleName, ?string $expectedModuleName, string $expectedKey, bool $expectedOwned): void
     {
         $definition = new ExtraPropertyDefinition(entityName: 'entity', propertyName: 'field', moduleName: $inputModuleName);
@@ -632,9 +610,8 @@ final class ExtraPropertyDefinitionTest extends TestCase
     /**
      * Resolution: explicit/introspected value, then the entity's own ObjectModel
      * $definition['primary'], then 'id_' + the normalized entity name.
-     *
-     * @dataProvider primaryKeyNameProvider
      */
+    #[DataProvider('primaryKeyNameProvider')]
     public function testGetPrimaryKeyName(string $entityName, string $expected): void
     {
         $definition = new ExtraPropertyDefinition(entityName: $entityName, propertyName: 'field');
@@ -661,9 +638,8 @@ final class ExtraPropertyDefinitionTest extends TestCase
      * Every accepted spelling of an entity converges onto ONE canonical (entityName, tableName) pair.
      * The canonical map runs before class resolution, which keeps the modern ProductAttribute class
      * (the renamed Attribute entity, table `attribute`) from hijacking the combination spellings.
-     *
-     * @dataProvider entityResolutionProvider
      */
+    #[DataProvider('entityResolutionProvider')]
     public function testEntityNameAndTableNameResolution(string $input, string $expectedEntityName, string $expectedTableName): void
     {
         $definition = new ExtraPropertyDefinition(entityName: $input, propertyName: 'field');
@@ -763,9 +739,8 @@ final class ExtraPropertyDefinitionTest extends TestCase
     /**
      * The controller name is the BO permission subject (e.g. grid toggle): security-relevant.
      * A name matching no tab is deny-safe (Access::isGranted() grants nothing for unknown subjects).
-     *
-     * @dataProvider controllerNameProvider
      */
+    #[DataProvider('controllerNameProvider')]
     public function testControllerNameResolution(string $entityName, string $expected): void
     {
         $definition = new ExtraPropertyDefinition(entityName: $entityName, propertyName: 'field');
@@ -863,10 +838,9 @@ final class ExtraPropertyDefinitionTest extends TestCase
     // -------------------------------------------------------------------------
 
     /**
-     * @dataProvider formEntryProvider
-     *
      * @param array{formId: string, mode: 'before'|'after'|null, path: string|null, anchor: string|null} $expected
      */
+    #[DataProvider('formEntryProvider')]
     public function testGetFormEntryDelegatesToTheParser(string $entry, array $expected): void
     {
         $definition = new ExtraPropertyDefinition(
@@ -919,10 +893,9 @@ final class ExtraPropertyDefinitionTest extends TestCase
     }
 
     /**
-     * @dataProvider gridEntryProvider
-     *
      * @param array{gridId: string, columnId: string|null, mode: 'before'|'after'|null} $expected
      */
+    #[DataProvider('gridEntryProvider')]
     public function testGetGridEntryDelegatesToTheParser(string $entry, array $expected): void
     {
         $definition = new ExtraPropertyDefinition(
@@ -1039,9 +1012,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
         $this->assertSame('my_table', $definition->getTableName());
     }
 
-    /**
-     * @dataProvider overrideProvider
-     */
+    #[DataProvider('overrideProvider')]
     public function testWithOverridesReplacesEachConstructorParameter(string $key, mixed $value, string $getter, mixed $expected): void
     {
         $definition = $this->buildFullDefinition();
@@ -1086,9 +1057,8 @@ final class ExtraPropertyDefinitionTest extends TestCase
 
     /**
      * The reason withOverrides() uses array_key_exists() rather than ??: a null override must win.
-     *
-     * @dataProvider nullOverrideProvider
      */
+    #[DataProvider('nullOverrideProvider')]
     public function testWithOverridesCanResetANullableFieldToNull(string $key, string $getter): void
     {
         $definition = $this->buildFullDefinition();
@@ -1138,9 +1108,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
         $this->assertSame('id_product', $definition->getPrimaryKeyName());
     }
 
-    /**
-     * @dataProvider boolCastOverrideProvider
-     */
+    #[DataProvider('boolCastOverrideProvider')]
     public function testWithOverridesCastsBooleanFields(string $key, mixed $value, string $getter, bool $expected): void
     {
         $this->assertSame($expected, $this->buildFullDefinition()->withOverrides([$key => $value])->$getter());
@@ -1233,9 +1201,7 @@ final class ExtraPropertyDefinitionTest extends TestCase
     // API matching / ownership
     // -------------------------------------------------------------------------
 
-    /**
-     * @dataProvider matchesApiProvider
-     */
+    #[DataProvider('matchesApiProvider')]
     public function testMatchesApi(string $uriTemplate, string $method, bool $expected): void
     {
         $definition = new ExtraPropertyDefinition(

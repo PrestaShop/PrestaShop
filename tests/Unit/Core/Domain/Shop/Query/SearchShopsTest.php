@@ -8,15 +8,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\Shop\Query;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\SearchShopException;
 use PrestaShop\PrestaShop\Core\Domain\Shop\Query\SearchShops;
 
 class SearchShopsTest extends TestCase
 {
-    /**
-     * @dataProvider validSearchTermProvider
-     */
+    #[DataProvider('validSearchTermProvider')]
     public function testItAcceptsAValidSearchTerm(string $searchTerm): void
     {
         $query = new SearchShops($searchTerm);
@@ -31,9 +30,7 @@ class SearchShopsTest extends TestCase
         yield 'zero inside a word' => ['Shop 10'];
     }
 
-    /**
-     * @dataProvider emptySearchTermProvider
-     */
+    #[DataProvider('emptySearchTermProvider')]
     public function testItRejectsAnEmptySearchTerm(string $searchTerm): void
     {
         $this->expectException(SearchShopException::class);

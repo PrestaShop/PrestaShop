@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Classes;
 
 use Configuration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tools;
 
@@ -30,9 +31,7 @@ class ToolsPurifyHtml5Test extends TestCase
         }
     }
 
-    /**
-     * @dataProvider provideHtml5Elements
-     */
+    #[DataProvider('provideHtml5Elements')]
     public function testHtml5ElementsSurvivePurification(string $tag, string $html): void
     {
         $purified = Tools::purifyHTML($html);
@@ -80,9 +79,8 @@ class ToolsPurifyHtml5Test extends TestCase
     /**
      * Declaring the elements above must not widen what may be put ON them. Without this, a regression that
      * relaxed attribute handling would still leave every assertion above green.
-     *
-     * @dataProvider provideMarkupThatMustBeSanitized
      */
+    #[DataProvider('provideMarkupThatMustBeSanitized')]
     public function testDeclaringHtml5ElementsDoesNotAllowScriptingAttributes(string $needle, string $html): void
     {
         $purified = Tools::purifyHTML($html);

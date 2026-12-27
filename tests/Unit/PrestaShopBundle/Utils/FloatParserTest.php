@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\PrestaShopBundle\Utils;
 
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Util\ArabicToLatinDigitConverter;
 use PrestaShopBundle\Utils\FloatParser;
@@ -23,9 +24,8 @@ class FloatParserTest extends TestCase
      *
      * @param string $string
      * @param float $expected
-     *
-     * @dataProvider provideValidStrings
      */
+    #[DataProvider('provideValidStrings')]
     public function testItParsesNumbersFromString($string, $expected)
     {
         $this->assertSame($expected, (new FloatParser(new ArabicToLatinDigitConverter()))->fromString($string));
@@ -37,9 +37,8 @@ class FloatParserTest extends TestCase
      * Then an InvalidArgumentException should be thrown
      *
      * @param mixed $value
-     *
-     * @dataProvider provideInvalidValues
      */
+    #[DataProvider('provideInvalidValues')]
     public function testItThrowsExceptionIfNotValid($value)
     {
         $this->expectException(InvalidArgumentException::class);

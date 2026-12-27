@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Form\ChoiceProvider;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Product\Image\Query\GetProductImages;
@@ -29,9 +30,7 @@ class ProductImagesChoiceProviderTest extends TestCase
         $this->assertEmpty($imageChoices);
     }
 
-    /**
-     * @dataProvider getChoicesProvider
-     */
+    #[DataProvider('getChoicesProvider')]
     public function testGetChoices(int $productId, int $defaultShopId, ?int $contextShopId, ShopConstraint $expectedShopConstraint): void
     {
         $queryBus = $this->getMockBuilder(CommandBusInterface::class)

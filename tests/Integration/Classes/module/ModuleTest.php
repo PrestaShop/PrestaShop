@@ -8,6 +8,7 @@ namespace Tests\Integration\Classes\module;
 
 use Cache;
 use Module;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Addon\Module\ModuleManagerBuilder;
 use ReflectionMethod;
@@ -44,10 +45,9 @@ class ModuleTest extends TestCase
     /**
      * Check if html in trans is not escaped by trans method but escaped with htmlspecialchars on parameters
      *
-     * @dataProvider providerModulesOnDisk
-     *
      * @param string $moduleName the module name
      */
+    #[DataProvider('providerModulesOnDisk')]
     public function testTrans(string $moduleName): void
     {
         $module = Module::getInstanceByName($moduleName);
@@ -60,11 +60,9 @@ class ModuleTest extends TestCase
     }
 
     /**
-     * @dataProvider providerModulesOnDisk
-     * Note: improves module list fixtures in order to cancel any override.
-     *
      * @param string $moduleName the module name
      */
+    #[DataProvider('providerModulesOnDisk')]
     public function testDummyGetOverride(string $moduleName): void
     {
         $module = Module::getInstanceByName($moduleName);

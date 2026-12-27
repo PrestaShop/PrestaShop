@@ -6,15 +6,14 @@
 
 namespace Tests\Unit\Core\Domain\Profile\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\ValueObject\ProfileId;
 
 class ProfileIdTest extends TestCase
 {
-    /**
-     * @dataProvider createsProfileWithValidValuesData
-     */
+    #[DataProvider('createsProfileWithValidValuesData')]
     public function testItCreatesProfileWithValidValues($idValue)
     {
         $profileId = new ProfileId($idValue);
@@ -30,9 +29,7 @@ class ProfileIdTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider exceptionThrownWithInvalidValuesData
-     */
+    #[DataProvider('exceptionThrownWithInvalidValuesData')]
     public function testItExceptionThrownWithInvalidValues($profileId)
     {
         $this->expectException(ProfileException::class);

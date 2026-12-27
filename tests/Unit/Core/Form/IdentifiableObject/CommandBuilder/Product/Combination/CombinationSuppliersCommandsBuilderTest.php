@@ -8,17 +8,17 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Form\IdentifiableObject\CommandBuilder\Product\Combination;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Command\UpdateCombinationSuppliersCommand;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Combination\CombinationSuppliersCommandsBuilder;
 
 class CombinationSuppliersCommandsBuilderTest extends AbstractCombinationCommandBuilderTestCase
 {
     /**
-     * @dataProvider getExpectedCommands
-     *
      * @param array $formData
      * @param array $expectedCommands
      */
+    #[DataProvider('getExpectedCommands')]
     public function testBuildCommand(array $formData, array $expectedCommands)
     {
         $builder = new CombinationSuppliersCommandsBuilder();

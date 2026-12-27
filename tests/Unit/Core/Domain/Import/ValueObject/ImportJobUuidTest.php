@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\Import\ValueObject;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Import\Exception\ImportJobConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Import\ValueObject\ImportJobUuid;
@@ -35,9 +36,7 @@ class ImportJobUuidTest extends TestCase
         $this->assertSame('0198f1a4-0b3c-7c21-9a4e-1f2b3c4d5e6f', $uuid->getValue());
     }
 
-    /**
-     * @dataProvider provideMalformedValues
-     */
+    #[DataProvider('provideMalformedValues')]
     public function testItRefusesAnythingThatIsNotAUuid(string $value): void
     {
         $this->expectException(ImportJobConstraintException::class);

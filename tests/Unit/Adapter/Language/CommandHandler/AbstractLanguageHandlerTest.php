@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Language\CommandHandler;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Language\CommandHandler\AbstractLanguageHandler;
 use PrestaShop\PrestaShop\Core\Domain\Language\Exception\CopyingNoPictureException;
@@ -66,9 +67,7 @@ class AbstractLanguageHandlerTest extends TestCase
         $this->removeThumbnails(CopyingNoPictureException::PRODUCT_IMAGE_COPY_ERROR);
     }
 
-    /**
-     * @dataProvider getCopyErrorCodes
-     */
+    #[DataProvider('getCopyErrorCodes')]
     public function testRemovalFailureIsReported(int $errorCode): void
     {
         // A directory at the thumbnail path cannot be unlinked, on Windows or Unix.

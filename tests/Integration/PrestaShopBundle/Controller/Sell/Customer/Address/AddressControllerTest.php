@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\PrestaShopBundle\Controller\Sell\Customer\Address;
 
 use Country;
+use PHPUnit\Framework\Attributes\Depends;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use Symfony\Component\DomCrawler\Crawler;
 use Tests\Integration\Core\Form\IdentifiableObject\Handler\FormHandlerChecker;
@@ -53,12 +54,11 @@ class AddressControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testIndex
-     *
      * @param int $initialEntityCount
      *
      * @return int
      */
+    #[Depends('testIndex')]
     public function testCreate(int $initialEntityCount): int
     {
         $this->client->disableReboot();
@@ -92,12 +92,11 @@ class AddressControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testCreate
-     *
      * @param int $addressId
      *
      * @return int
      */
+    #[Depends('testCreate')]
     public function testEdit(int $addressId): int
     {
         $this->client->disableReboot();
@@ -125,12 +124,11 @@ class AddressControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testEdit
-     *
      * @param int $addressId
      *
      * @return int
      */
+    #[Depends('testEdit')]
     public function testFilters(int $addressId): int
     {
         $gridFilters = [
@@ -156,10 +154,9 @@ class AddressControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @depends testFilters
-     *
      * @param int $addressId
      */
+    #[Depends('testFilters')]
     public function testDelete(int $addressId): void
     {
         $this->client->disableReboot();

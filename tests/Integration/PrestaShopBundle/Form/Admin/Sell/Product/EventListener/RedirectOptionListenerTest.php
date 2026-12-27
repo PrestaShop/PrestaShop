@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\PrestaShopBundle\Form\Admin\Sell\Product\EventListener;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\RedirectType;
 use PrestaShopBundle\Form\Admin\Sell\Product\EventListener\RedirectOptionListener;
 use PrestaShopBundle\Form\Admin\Type\CommonAbstractType;
@@ -32,9 +33,7 @@ class RedirectOptionListenerTest extends FormListenerTestCase
         $this->assertSame($expectedSubscribedEvents, array_keys($subscribedEvents));
     }
 
-    /**
-     * @dataProvider getExpectedOptionsBasedOnData
-     */
+    #[DataProvider('getExpectedOptionsBasedOnData')]
     public function testTargetOptionsBasedOnData(string $redirectionType, array $expectedOptions): void
     {
         $form = $this->createForm(SimpleTargetFormTest::class);

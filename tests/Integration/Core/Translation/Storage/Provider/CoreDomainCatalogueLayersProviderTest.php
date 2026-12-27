@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Core\Translation\Storage\Provider;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Language\LanguageRepositoryInterface;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Extractor\ExtraPropertyTranslationExtractor;
 use PrestaShop\PrestaShop\Core\Translation\Storage\Provider\CoreCatalogueLayersProvider;
@@ -34,9 +35,8 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
 
     /**
      * Test it loads a XLIFF catalogue from the locale's `translations` directory
-     *
-     * @dataProvider getValuesForLoadCatalogueFromXliff
      */
+    #[DataProvider('getValuesForLoadCatalogueFromXliff')]
     public function testItLoadsCatalogueFromXliffFilesInLocaleDirectory(string $domain, array $expectedCatalogue): void
     {
         // load catalogue from translations/fr-FR
@@ -81,9 +81,8 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
 
     /**
      * Test it loads a default catalogue from the `translations` default directory
-     *
-     * @dataProvider getValuesForExtractDefaultCatalogue
      */
+    #[DataProvider('getValuesForExtractDefaultCatalogue')]
     public function testItExtractsDefaultCatalogueFromTranslationsDefaultFiles(string $domain, array $expectedCatalogue): void
     {
         // load catalogue from translations/default
@@ -126,9 +125,7 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @dataProvider getValuesForLoadCatalogueFromDatabase
-     */
+    #[DataProvider('getValuesForLoadCatalogueFromDatabase')]
     public function testItLoadsCustomizedTranslationsFromDatabase(string $domain, array $expectedCatalogue): void
     {
         $databaseContent = [

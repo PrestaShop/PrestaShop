@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\PrestaShopBundle\Api;
 
 use Exception;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Api\QueryParamsCollection;
 use PrestaShopBundle\Api\QueryStockParamsCollection;
@@ -31,11 +32,10 @@ class QueryParamsCollectionTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidPaginationParams
-     *
      * @param int $pageIndex
      * @param int $pageSize
      */
+    #[DataProvider('getInvalidPaginationParams')]
     public function testItShouldRaiseAnExceptionOnInvalidPaginationParams(int $pageIndex, int $pageSize): void
     {
         try {
@@ -74,13 +74,12 @@ class QueryParamsCollectionTest extends TestCase
     }
 
     /**
-     * @dataProvider getQueryParams
-     *
      * @param string $order
      * @param int|string|null $pageIndex
      * @param int|string|null $pageSize
      * @param array $expectedSqlClauses
      */
+    #[DataProvider('getQueryParams')]
     public function testItShouldMakeQueryParamsFromARequest(
         string $order,
         $pageIndex,
@@ -110,13 +109,12 @@ class QueryParamsCollectionTest extends TestCase
     }
 
     /**
-     * @dataProvider getQueryParams
-     *
      * @param string $order
      * @param int|string|null $pageIndex
      * @param int|string|null $pageSize
      * @param array $expectedSqlClauses
      */
+    #[DataProvider('getQueryParams')]
     public function testItShouldMakeQueryParamsWithProductFilterFromARequest(
         string $order,
         $pageIndex,
@@ -198,12 +196,11 @@ class QueryParamsCollectionTest extends TestCase
     }
 
     /**
-     * @dataProvider getFilterParams
-     *
      * @param array $params
      * @param array $expectedSql
      * @param string $message
      */
+    #[DataProvider('getFilterParams')]
     public function testItShouldMakeQueryParamsWithFilterFromARequest(
         array $params,
         array $expectedSql,

@@ -14,6 +14,7 @@ use CustomerAddressForm;
 use CustomerAddressFormatter;
 use CustomerAddressPersister;
 use Language;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Smarty;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -48,9 +49,7 @@ class CustomerAddressFormTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider getPostcodesWithSpaces
-     */
+    #[DataProvider('getPostcodesWithSpaces')]
     public function testSpacesAroundThePostcodeAreRemoved(string $postcode): void
     {
         $this->form->fillWith(['id_country' => $this->country->id, 'postcode' => $postcode]);
@@ -58,9 +57,7 @@ class CustomerAddressFormTest extends TestCase
         $this->assertSame('00-950', $this->form->getField('postcode')->getValue());
     }
 
-    /**
-     * @dataProvider getPostcodesWithSpaces
-     */
+    #[DataProvider('getPostcodesWithSpaces')]
     public function testPostcodeWithSpacesAroundItIsValid(string $postcode): void
     {
         $this->form->fillWith(['id_country' => $this->country->id, 'postcode' => $postcode]);

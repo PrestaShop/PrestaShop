@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Adapter\Product\Update\Filler;
 
 use DateTime;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Product\Update\Filler\StockInformationFiller;
 use PrestaShop\PrestaShop\Core\Domain\Product\Command\UpdateProductCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\Pack\ValueObject\PackStockType;
@@ -16,13 +17,12 @@ use Product;
 class StockInformationFillerTest extends ProductFillerTestCase
 {
     /**
-     * @dataProvider getDataToTestUpdatablePropertiesFilling
-     *
      * @param Product $product
      * @param UpdateProductCommand $command
      * @param array $expectedUpdatableProperties
      * @param Product $expectedProduct
      */
+    #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     public function testFillsUpdatableProperties(
         Product $product,
         UpdateProductCommand $command,

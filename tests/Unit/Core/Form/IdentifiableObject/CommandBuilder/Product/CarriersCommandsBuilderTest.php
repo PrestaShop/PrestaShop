@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Form\IdentifiableObject\CommandBuilder\Product;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Product\Command\SetCarriersCommand;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\CarriersCommandsBuilder;
@@ -15,11 +16,10 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Ca
 class CarriersCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
     /**
-     * @dataProvider getExpectedSingleShopCommands
-     *
      * @param array $formData
      * @param array $expectedCommands
      */
+    #[DataProvider('getExpectedSingleShopCommands')]
     public function testBuildSingleShopCommands(array $formData, array $expectedCommands): void
     {
         $builder = new CarriersCommandsBuilder(self::MODIFY_ALL_SHOPS_PREFIX);
@@ -28,11 +28,10 @@ class CarriersCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
     }
 
     /**
-     * @dataProvider getExpectedMultiShopCommands
-     *
      * @param array $formData
      * @param array $expectedCommands
      */
+    #[DataProvider('getExpectedMultiShopCommands')]
     public function testBuildMultiShopCommands(array $formData, array $expectedCommands): void
     {
         $builder = new CarriersCommandsBuilder(self::MODIFY_ALL_SHOPS_PREFIX);

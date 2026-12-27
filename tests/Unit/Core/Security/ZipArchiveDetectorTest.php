@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Security;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Security\ZipArchiveDetector;
 
@@ -15,9 +16,7 @@ class ZipArchiveDetectorTest extends TestCase
 {
     private const DUMMY_FILES_DIR = __DIR__ . '/../../../Resources/dummyFile/';
 
-    /**
-     * @dataProvider provideFiles
-     */
+    #[DataProvider('provideFiles')]
     public function testIsZipArchive(string $filePath, bool $expected): void
     {
         self::assertSame($expected, (new ZipArchiveDetector())->isZipArchive($filePath));

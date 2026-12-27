@@ -8,18 +8,18 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Form\DataTransformer;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Form\DataTransformer\DefaultEmptyDataTransformer;
 
 class DefaultEmptyDataTransformerTest extends TestCase
 {
     /**
-     * @dataProvider getTransformValues
-     *
      * @param mixed $emptyData
      * @param mixed $inputValue
      * @param mixed $expectedValue
      */
+    #[DataProvider('getTransformValues')]
     public function testTransform($emptyData, $inputValue, $expectedValue): void
     {
         $transformer = new DefaultEmptyDataTransformer($emptyData);
@@ -31,12 +31,11 @@ class DefaultEmptyDataTransformerTest extends TestCase
     }
 
     /**
-     * @dataProvider getTransformValues
-     *
      * @param mixed $emptyData
      * @param mixed $inputValue
      * @param mixed $expectedValue
      */
+    #[DataProvider('getTransformValues')]
     public function testReverseTransform($emptyData, $inputValue, $expectedValue): void
     {
         $transformer = new DefaultEmptyDataTransformer($emptyData);

@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Localization\CLDR;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Localization\CLDR\LocaleData;
 
@@ -28,9 +29,8 @@ class LocaleDataTest extends TestCase
      * @param array|null $decimalPatternsInitial
      * @param array|null $decimalPatternsOverride
      * @param array|null $decimalPatternsExpected
-     *
-     * @dataProvider providerDecimalPatterns
      */
+    #[DataProvider('providerDecimalPatterns')]
     public function testOverrideWithDecimalPatterns(
         ?array $decimalPatternsInitial,
         ?array $decimalPatternsOverride,
@@ -86,9 +86,8 @@ class LocaleDataTest extends TestCase
      * @param array|null $decimalPatternsInitial
      * @param array|null $decimalPatternsOverride
      * @param array|null $decimalPatternsExpected
-     *
-     * @dataProvider providerPercentPatterns
      */
+    #[DataProvider('providerPercentPatterns')]
     public function testOverrideWithPercentPatterns(
         ?array $decimalPatternsInitial,
         ?array $decimalPatternsOverride,

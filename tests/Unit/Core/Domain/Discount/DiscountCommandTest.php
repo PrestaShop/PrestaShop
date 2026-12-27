@@ -6,6 +6,7 @@
 
 namespace Core\Domain\Discount;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Discount\Command\AddDiscountCommand;
 use PrestaShop\PrestaShop\Core\Domain\Discount\Command\UpdateDiscountCommand;
@@ -18,9 +19,7 @@ use PrestaShop\PrestaShop\Core\Domain\Discount\ValueObject\DiscountType;
 
 class DiscountCommandTest extends TestCase
 {
-    /**
-     * @dataProvider getAddProductConditionsData
-     */
+    #[DataProvider('getAddProductConditionsData')]
     public function testAddDiscountProductConditions(array $productConditions, AddDiscountCommand $expectedCommand): void
     {
         $command = new AddDiscountCommand(DiscountType::CART_LEVEL, [1 => 'name']);
@@ -140,9 +139,7 @@ class DiscountCommandTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider getUpdateProductConditionsData
-     */
+    #[DataProvider('getUpdateProductConditionsData')]
     public function testUpdateProductConditions(array $productConditions, UpdateDiscountCommand $expectedCommand): void
     {
         $command = new UpdateDiscountCommand(42);
@@ -262,9 +259,7 @@ class DiscountCommandTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider getInvalidProductConditions
-     */
+    #[DataProvider('getInvalidProductConditions')]
     public function testInvalidAddProductConditions(array $productConditions, string $expectedExceptionMessage): void
     {
         $this->expectException(DiscountConstraintException::class);
@@ -274,9 +269,7 @@ class DiscountCommandTest extends TestCase
         $command->setProductConditions($productConditions);
     }
 
-    /**
-     * @dataProvider getInvalidProductConditions
-     */
+    #[DataProvider('getInvalidProductConditions')]
     public function testInvalidUpdateProductConditions(array $productConditions, string $expectedExceptionMessage): void
     {
         $this->expectException(DiscountConstraintException::class);

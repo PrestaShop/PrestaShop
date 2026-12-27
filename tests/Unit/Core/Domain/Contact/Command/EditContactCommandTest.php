@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Domain\Contact\Command;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Contact\Command\EditContactCommand;
 use PrestaShop\PrestaShop\Core\Domain\Contact\Exception\ContactConstraintException;
@@ -24,10 +25,9 @@ class EditContactCommandTest extends TestCase
     }
 
     /**
-     * @dataProvider getIncorrectTitles
-     *
      * @param array $incorrectTitle
      */
+    #[DataProvider('getIncorrectTitles')]
     public function testItThrowsAnExceptionOnIncorrectTitle(array $incorrectTitle): void
     {
         $this->expectException(ContactConstraintException::class);
@@ -59,9 +59,7 @@ class EditContactCommandTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider getIncorrectShopAssociations
-     */
+    #[DataProvider('getIncorrectShopAssociations')]
     public function testItThrowsAnExceptionOnIncorrectShopAssociation(array $incorrectShopAssociation): void
     {
         $this->expectException(ContactConstraintException::class);

@@ -10,6 +10,7 @@ namespace Tests\Unit\Core\Domain\Product\ValueObject;
 
 use Generator;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Product\Exception\ProductConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\RedirectTarget;
@@ -17,13 +18,12 @@ use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\RedirectTarget;
 class RedirectTargetTest extends TestCase
 {
     /**
-     * @dataProvider getValidDataForCreation
-     *
      * @param int $targetValue
      * @param bool $isNoTarget
      *
      * @throws ProductConstraintException
      */
+    #[DataProvider('getValidDataForCreation')]
     public function testItSuccessfullyCreatesRedirectTarget(int $targetValue, bool $isNoTarget): void
     {
         $redirectTarget = new RedirectTarget($targetValue);
@@ -42,12 +42,11 @@ class RedirectTargetTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidDataForCreation
-     *
      * @param int $targetValue
      *
      * @throws ProductConstraintException
      */
+    #[DataProvider('getInvalidDataForCreation')]
     public function testItThrowsExceptionWhenInvalidRedirectTargetIsProvided(int $targetValue): void
     {
         $this->expectException(ProductConstraintException::class);

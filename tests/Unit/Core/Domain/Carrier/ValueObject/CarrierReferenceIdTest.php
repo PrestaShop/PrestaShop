@@ -8,6 +8,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\Carrier\ValueObject;
 
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Exception\CarrierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\CarrierReferenceId;
@@ -20,9 +21,7 @@ class CarrierReferenceIdTest extends TestCase
         Assert::assertSame(500, $carrierReferenceId->getValue());
     }
 
-    /**
-     * @dataProvider getInvalidValues
-     */
+    #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(int $invalidValue): void
     {
         $this->expectException(CarrierConstraintException::class);

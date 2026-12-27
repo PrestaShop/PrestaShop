@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Carrier;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Carrier\HandlingConfiguration;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
@@ -19,10 +20,9 @@ class HandlingConfigurationTest extends AbstractConfigurationTestCase
     private const SHOP_ID = 42;
 
     /**
-     * @dataProvider provideShopConstraints
-     *
      * @param ShopConstraint $shopConstraint
      */
+    #[DataProvider('provideShopConstraints')]
     public function testGetConfiguration(ShopConstraint $shopConstraint): void
     {
         $HandlingConfiguration = new HandlingConfiguration($this->mockConfiguration, $this->mockShopConfiguration, $this->mockMultistoreFeature);
@@ -53,11 +53,10 @@ class HandlingConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideInvalidConfiguration
-     *
      * @param string $exception
      * @param array $values
      */
+    #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {
         $HandlingConfiguration = new HandlingConfiguration($this->mockConfiguration, $this->mockShopConfiguration, $this->mockMultistoreFeature);

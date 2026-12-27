@@ -7,21 +7,18 @@
 namespace Tests\Unit\Classes;
 
 use Connection;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class ConnectionIsBotTest extends TestCase
 {
-    /**
-     * @dataProvider providesBotUserAgents
-     */
+    #[DataProvider('providesBotUserAgents')]
     public function testIsBotReturnsTrueForBots(string $userAgent): void
     {
         $this->assertTrue(Connection::isBot($userAgent));
     }
 
-    /**
-     * @dataProvider providesHumanUserAgents
-     */
+    #[DataProvider('providesHumanUserAgents')]
     public function testIsBotReturnsFalseForHumans(string $userAgent): void
     {
         $this->assertFalse(Connection::isBot($userAgent));

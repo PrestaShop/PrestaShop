@@ -10,6 +10,7 @@ namespace Tests\Unit\PrestaShopBundle\Form\Validator;
 
 use Exception;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Validate;
 use PrestaShopBundle\Form\Validator\Constraints\TinyMceMaxLength;
 use PrestaShopBundle\Form\Validator\Constraints\TinyMceMaxLengthValidator;
@@ -47,9 +48,8 @@ class TinyMceMaxLengthValidatorTest extends ConstraintValidatorTestCase
     /**
      * @param Exception $expectedException
      * @param mixed $tinyMceMaxLength
-     *
-     * @dataProvider exceptionsInvalidTinyMceMaxLengthProvider
      */
+    #[DataProvider('exceptionsInvalidTinyMceMaxLengthProvider')]
     public function testExceptionsInvalidTinyMceMaxLength(Exception $expectedException, $tinyMceMaxLength): void
     {
         $expectedExceptionClassName = get_class($expectedException);
@@ -77,9 +77,8 @@ class TinyMceMaxLengthValidatorTest extends ConstraintValidatorTestCase
     /**
      * @param string $tinyMceText
      * @param int $tinyMceMaxLength
-     *
-     * @dataProvider validTinyMceMaxLengthProvider
      */
+    #[DataProvider('validTinyMceMaxLengthProvider')]
     public function testValidTinyMceMaxLength(string $tinyMceText, int $tinyMceMaxLength): void
     {
         $constraint = $this->getConstraintInstance($tinyMceMaxLength, 'fakeMessage');
@@ -172,9 +171,8 @@ White Hot Ceramic Mug',
      * @param string $code error code
      * @param string $tinyMceText
      * @param int $tinyMceMaxLength
-     *
-     * @dataProvider invalidTinyMceMaxLengthProvider
      */
+    #[DataProvider('invalidTinyMceMaxLengthProvider')]
     public function testInvalidTinyMceMaxLength(string $code, string $tinyMceText, int $tinyMceMaxLength): void
     {
         $fakeTestMessage = 'fakeMessage';

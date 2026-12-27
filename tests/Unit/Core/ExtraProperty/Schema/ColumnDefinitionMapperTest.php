@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Schema;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinition;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyType;
@@ -15,9 +16,7 @@ use PrestaShop\PrestaShop\Core\ExtraProperty\Schema\ColumnDefinitionMapper;
 
 class ColumnDefinitionMapperTest extends TestCase
 {
-    /**
-     * @dataProvider sqlDefinitionProvider
-     */
+    #[DataProvider('sqlDefinitionProvider')]
     public function testGetSqlDefinition(ExtraPropertyDefinition $options, string $expected): void
     {
         $this->assertSame($expected, ColumnDefinitionMapper::getSqlDefinition($options));
@@ -202,9 +201,7 @@ class ColumnDefinitionMapperTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider enumColumnTypeProvider
-     */
+    #[DataProvider('enumColumnTypeProvider')]
     public function testParseEnumValuesFromSqlColumnType(string $sqlColumnType, ?array $expected): void
     {
         $this->assertSame($expected, ColumnDefinitionMapper::parseEnumValues($sqlColumnType));

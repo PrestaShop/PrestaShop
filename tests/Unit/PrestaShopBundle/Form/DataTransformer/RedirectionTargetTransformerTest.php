@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\PrestaShopBundle\Form\DataTransformer;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\QueryResult\RedirectTargetInformation;
 use PrestaShopBundle\Form\Admin\Sell\Product\DataTransformer\RedirectionTargetTransformer;
@@ -16,11 +17,10 @@ use PrestaShopBundle\Form\Admin\Sell\Product\DataTransformer\RedirectionTargetTr
 class RedirectionTargetTransformerTest extends TestCase
 {
     /**
-     * @dataProvider getTransformValues
-     *
      * @param array|null $input
      * @param array|null $expectedResult
      */
+    #[DataProvider('getTransformValues')]
     public function testTransform(?array $input, ?array $expectedResult): void
     {
         $transformer = new RedirectionTargetTransformer();
@@ -144,11 +144,10 @@ class RedirectionTargetTransformerTest extends TestCase
     }
 
     /**
-     * @dataProvider getReverseTransformValues
-     *
      * @param array|null $input
      * @param array|null $expectedResult
      */
+    #[DataProvider('getReverseTransformValues')]
     public function testReverseTransform(?array $input, ?array $expectedResult): void
     {
         $transformer = new RedirectionTargetTransformer();

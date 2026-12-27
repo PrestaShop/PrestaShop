@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Tax;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Tax\Ecotax\ProductEcotaxResetterInterface;
 use PrestaShop\PrestaShop\Core\Tax\TaxOptionsConfiguration;
@@ -45,10 +46,9 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideShopConstraints
-     *
      * @param ShopConstraint $shopConstraint
      */
+    #[DataProvider('provideShopConstraints')]
     public function testGetConfiguration(ShopConstraint $shopConstraint): void
     {
         $TaxOptionsConfiguration = new TaxOptionsConfiguration($this->mockConfiguration, $this->mockShopConfiguration, $this->mockMultistoreFeature, $this->mockProductEcotaxResetter);
@@ -83,11 +83,10 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideInvalidConfiguration
-     *
      * @param string $exception
      * @param array $values
      */
+    #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {
         $TaxOptionsConfiguration = new TaxOptionsConfiguration($this->mockConfiguration, $this->mockShopConfiguration, $this->mockMultistoreFeature, $this->mockProductEcotaxResetter);

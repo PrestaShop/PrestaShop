@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Domain\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Exception\DomainConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\ValueObject\Email;
@@ -15,9 +16,7 @@ use PrestaShop\PrestaShop\Core\Domain\ValueObject\Email;
  */
 class EmailTest extends TestCase
 {
-    /**
-     * @dataProvider getValidEmailValues
-     */
+    #[DataProvider('getValidEmailValues')]
     public function testItCreatesEmailWithValidValues($validEmail)
     {
         $email = new Email($validEmail);
@@ -25,9 +24,7 @@ class EmailTest extends TestCase
         $this->assertEquals($validEmail, $email->getValue());
     }
 
-    /**
-     * @dataProvider getInvalidEmailValues
-     */
+    #[DataProvider('getInvalidEmailValues')]
     public function testItThrowsExceptionWhenCreatingEmailWithInvalidValue($invalidEmail)
     {
         $this->expectException(DomainConstraintException::class);
@@ -36,9 +33,7 @@ class EmailTest extends TestCase
         new Email($invalidEmail);
     }
 
-    /**
-     * @dataProvider getEmailCompareValues
-     */
+    #[DataProvider('getEmailCompareValues')]
     public function testEmailComparesValuesCorrectly($firstEmail, $secondEmail, $expectedCompareResult)
     {
         $this->assertEquals($expectedCompareResult, (new Email($firstEmail))->isEqualTo(new Email($secondEmail)));

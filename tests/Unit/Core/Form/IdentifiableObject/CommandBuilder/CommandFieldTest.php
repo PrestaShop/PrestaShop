@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Form\IdentifiableObject\CommandBuilder;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Exception\InvalidArgumentException;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\CommandField;
@@ -16,12 +17,11 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\DataField;
 class CommandFieldTest extends TestCase
 {
     /**
-     * @dataProvider getValidParameters
-     *
      * @param string $commandSetter
      * @param array<int, DataField> $dataFields
      * @param bool $isMultiShopField
      */
+    #[DataProvider('getValidParameters')]
     public function testValidConstructors(string $commandSetter, array $dataFields, bool $isMultiShopField): void
     {
         if ($isMultiShopField) {
@@ -54,12 +54,11 @@ class CommandFieldTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidParameters
-     *
      * @param string $commandSetter
      * @param array<int, DataField> $dataFields
      * @param string $expectedException
      */
+    #[DataProvider('getInvalidParameters')]
     public function testInvalidConstructors(string $commandSetter, array $dataFields, string $expectedException): void
     {
         $this->expectException($expectedException);

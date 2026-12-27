@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Form;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyScope;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyType;
@@ -96,9 +97,7 @@ class FormOptionsValidatorTest extends TestCase
         $this->assertStringContainsString('attr', $errors[0]);
     }
 
-    /**
-     * @dataProvider notAFormTypeProvider
-     */
+    #[DataProvider('notAFormTypeProvider')]
     public function testFqcnThatIsNotAFormTypeIsRejected(string $formTypeFqcn): void
     {
         $errors = $this->buildValidator()->validate(

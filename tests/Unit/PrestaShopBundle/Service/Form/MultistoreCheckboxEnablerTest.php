@@ -6,6 +6,7 @@
 
 declare(strict_types=1);
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Configuration as ShopConfiguration;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
@@ -29,11 +30,10 @@ class MultistoreCheckboxEnablerTest extends TypeTestCase
     }
 
     /**
-     * @dataProvider provideShouldAddMultistoreElements
-     *
      * @param bool $isMultistoreUsed
      * @param bool $isAllShopContext
      */
+    #[DataProvider('provideShouldAddMultistoreElements')]
     public function testShouldAddMultistoreElements(bool $isMultistoreUsed, bool $isAllShopContext, bool $expectedValue): void
     {
         $checkboxEnabler = new MultistoreCheckboxEnabler(

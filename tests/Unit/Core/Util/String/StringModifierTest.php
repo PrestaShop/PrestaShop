@@ -7,6 +7,7 @@
 namespace Tests\Unit\Core\Util\String;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Util\String\StringModifier;
 
@@ -26,9 +27,8 @@ class StringModifierTest extends TestCase
      * Square brackets survive the character filter and then collapse to a space, so one at the end of a
      * name became a trailing dash in the friendly URL, while round brackets - dropped outright by the
      * filter - did not. Brackets still separate words, they just no longer dangle.
-     *
-     * @dataProvider getStringsWithBrackets
      */
+    #[DataProvider('getStringsWithBrackets')]
     public function testItDoesNotLeaveASeparatorDanglingInAUrl(string $string, string $expected): void
     {
         $this->assertSame($expected, $this->stringModifier->str2url($string, false));
@@ -79,12 +79,11 @@ class StringModifierTest extends TestCase
     }
 
     /**
-     * @dataProvider getTooLongStringsForEndCutting
-     *
      * @param string $string
      * @param int $length
      * @param string $expectedOutput
      */
+    #[DataProvider('getTooLongStringsForEndCutting')]
     public function testItCutsStringEndIfItIsTooLong(string $string, int $length, string $expectedOutput): void
     {
         $output = $this->stringModifier->cutEnd($string, $length);
@@ -92,11 +91,10 @@ class StringModifierTest extends TestCase
     }
 
     /**
-     * @dataProvider getNotTooLongStringsForEndCutting
-     *
      * @param string $string
      * @param int $length
      */
+    #[DataProvider('getNotTooLongStringsForEndCutting')]
     public function testItDoesNotCutStringEndIfItsNotTooLong(string $string, int $length): void
     {
         $output = $this->stringModifier->cutEnd($string, $length);
@@ -123,9 +121,7 @@ class StringModifierTest extends TestCase
         yield ['good bye cruel world 10.99', 128];
     }
 
-    /**
-     * @dataProvider htmlToTextProvider
-     */
+    #[DataProvider('htmlToTextProvider')]
     public function testHtmlToText(string $input, string $expected): void
     {
         self::assertSame($expected, $this->stringModifier->htmlToText($input));
@@ -169,9 +165,7 @@ class StringModifierTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider str2UrlProvider
-     */
+    #[DataProvider('str2UrlProvider')]
     public function testStr2url(string $input, string $expected, bool $allow_accented_chars): void
     {
         self::assertSame($expected, $this->stringModifier->str2url($input, $allow_accented_chars));
@@ -190,9 +184,7 @@ class StringModifierTest extends TestCase
         yield ['Some text 123 with unicode characters: áéíóú', 'some-text-123-with-unicode-characters-áéíóú', true];
     }
 
-    /**
-     * @dataProvider getTestReplaceAccentedCharactersData
-     */
+    #[DataProvider('getTestReplaceAccentedCharactersData')]
     public function testReplaceAccentedCharacters(string $input, string $expected): void
     {
         self::assertSame($expected, $this->stringModifier->replaceAccentedChars($input));

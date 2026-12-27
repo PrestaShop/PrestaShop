@@ -13,6 +13,7 @@ use Context;
 use Currency;
 use Language;
 use LocalizationPack;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Product\PriceFormatter;
 use PrestaShopBundle\Cache\LocalizationWarmer;
 use SpecificPriceFormatter;
@@ -52,8 +53,6 @@ class SpecificPriceFormatterTest extends KernelTestCase
     }
 
     /**
-     * @dataProvider dataProviderSpecificPriceFormatter
-     *
      * @param float $price
      * @param float $taxRate
      * @param float $ecotaxAmount
@@ -62,6 +61,7 @@ class SpecificPriceFormatterTest extends KernelTestCase
      * @param bool $isTaxIncluded
      * @param array $expected
      */
+    #[DataProvider('dataProviderSpecificPriceFormatter')]
     public function testSpecificPriceFormatter(
         float $price,
         float $taxRate,

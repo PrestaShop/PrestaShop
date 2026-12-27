@@ -11,6 +11,7 @@ namespace Tests\Unit\PrestaShopBundle\Command;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Result;
 use Doctrine\ORM\EntityManager;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Command\UpdateSchemaCommand;
 
@@ -132,9 +133,7 @@ class UpdateSchemaCommandTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider getQueriesForClear
-     */
+    #[DataProvider('getQueriesForClear')]
     public function testClearQueries(string $query, string $expected): void
     {
         $queries = [$query];

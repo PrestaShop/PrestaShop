@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\ConstraintValidator;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\DefaultLanguage;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\DefaultLanguageValidator;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
@@ -46,9 +47,7 @@ class DefaultLanguageValidatorTest extends ConstraintValidatorTestCase
         $this->validator->validate([], new NotBlank());
     }
 
-    /**
-     * @dataProvider getIncorrectTypes
-     */
+    #[DataProvider('getIncorrectTypes')]
     public function testItDetectsIncorrectValueType($incorrectType, bool $expectViolation = false)
     {
         $constraint = new DefaultLanguage();
@@ -87,9 +86,7 @@ class DefaultLanguageValidatorTest extends ConstraintValidatorTestCase
         ];
     }
 
-    /**
-     * @dataProvider getValidValues
-     */
+    #[DataProvider('getValidValues')]
     public function testValidValues(?array $validValue, DefaultLanguage $constraint): void
     {
         $this->validator->validate($validValue, $constraint);
@@ -171,9 +168,7 @@ class DefaultLanguageValidatorTest extends ConstraintValidatorTestCase
         ];
     }
 
-    /**
-     * @dataProvider getIncorrectValues
-     */
+    #[DataProvider('getIncorrectValues')]
     public function testItRaisesViolationWhenDefaultLanguageIsNotPreserved(array $valueWithMissingDefaultLanguage, DefaultLanguage $constraint): void
     {
         $this->validator->validate($valueWithMissingDefaultLanguage, $constraint);

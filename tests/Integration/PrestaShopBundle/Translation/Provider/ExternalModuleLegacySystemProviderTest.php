@@ -6,6 +6,7 @@
 
 namespace Tests\Integration\PrestaShopBundle\Translation\Provider;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShopBundle\Translation\Extractor\LegacyModuleExtractor;
 use PrestaShopBundle\Translation\Provider\ExternalModuleLegacySystemProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -70,9 +71,8 @@ class ExternalModuleLegacySystemProviderTest extends KernelTestCase
     /**
      * @param string $locale
      * @param array $expected
-     *
-     * @dataProvider provideTestCases
      */
+    #[DataProvider('provideTestCases')]
     public function testTranslationsCatalogueIsBuiltFromKeysFoundInSourceAndTranslationsInLegacyFiles(
         $locale,
         array $expected

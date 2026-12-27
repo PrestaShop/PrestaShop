@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Adapter\Image;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Image\ImageValidator;
 use PrestaShop\PrestaShop\Core\Configuration\IniConfiguration;
@@ -32,11 +33,10 @@ class ImageValidatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidMaxUploadSizesForFile
-     *
      * @param string $filePath
      * @param int $maxUploadSize
      */
+    #[DataProvider('getInvalidMaxUploadSizesForFile')]
     public function testItThrowsExceptionWhenFileSizeIsLargerThanMaxUploadSize(string $filePath, int $maxUploadSize)
     {
         $imageValidator = new ImageValidator($maxUploadSize);
@@ -47,14 +47,13 @@ class ImageValidatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getUnsupportedImageTypes
-     *
      * @param string $filePath
      * @param array|null $allowedTypes
      *
      * @throws UploadedImageConstraintException
      * @throws ImageUploadException
      */
+    #[DataProvider('getUnsupportedImageTypes')]
     public function testItThrowsExceptionWhenUnsupportedImageTypeIsProvided(string $filePath, ?array $allowedTypes): void
     {
         $this->expectException(UploadedImageConstraintException::class);
@@ -64,10 +63,9 @@ class ImageValidatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidPathsToAFile
-     *
      * @param string $filePath
      */
+    #[DataProvider('getInvalidPathsToAFile')]
     public function testItThrowsExceptionWhenFileDoesNotExistByProvidedPath(string $filePath): void
     {
         $this->expectException(ImageFileNotFoundException::class);

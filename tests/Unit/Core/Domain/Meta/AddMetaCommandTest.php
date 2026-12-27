@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Domain\Meta;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Command\AddMetaCommand;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\MetaConstraintException;
@@ -15,9 +16,7 @@ use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\MetaConstraintException;
  */
 class AddMetaCommandTest extends TestCase
 {
-    /**
-     * @dataProvider getIncorrectPageNames
-     */
+    #[DataProvider('getIncorrectPageNames')]
     public function testItThrowsAnExceptionOnIncorrectOrMissingPageName($incorrectPageName)
     {
         $this->expectException(MetaConstraintException::class);
@@ -26,9 +25,7 @@ class AddMetaCommandTest extends TestCase
         $command = new AddMetaCommand($incorrectPageName);
     }
 
-    /**
-     * @dataProvider getIncorrectMultiLanguageNames
-     */
+    #[DataProvider('getIncorrectMultiLanguageNames')]
     public function testItThrowsAnExceptionOnIncorrectPageTitle($incorrectNames)
     {
         $this->expectException(MetaConstraintException::class);
@@ -39,9 +36,7 @@ class AddMetaCommandTest extends TestCase
         $command->setLocalisedPageTitle($incorrectNames);
     }
 
-    /**
-     * @dataProvider getIncorrectMultiLanguageNames
-     */
+    #[DataProvider('getIncorrectMultiLanguageNames')]
     public function testItThrowsAnExceptionOnIncorrectPageDescription($incorrectNames)
     {
         $this->expectException(MetaConstraintException::class);

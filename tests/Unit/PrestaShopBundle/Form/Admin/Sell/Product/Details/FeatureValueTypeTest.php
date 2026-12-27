@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Form\Admin\Sell\Product\Details;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\DefaultLanguageValidator;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
@@ -29,9 +30,7 @@ class FeatureValueTypeTest extends TestCase
         ['id_lang' => 2, 'iso_code' => 'fr', 'name' => 'Français', 'active' => true],
     ];
 
-    /**
-     * @dataProvider providesCustomValues
-     */
+    #[DataProvider('providesCustomValues')]
     public function testCustomValueLength(bool $isCustom, array $customValue, bool $expectedValid): void
     {
         $form = $this->buildFormFactory()->create(FeatureValueType::class);

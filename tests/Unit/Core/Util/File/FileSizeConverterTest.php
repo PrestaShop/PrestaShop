@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Util\File;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Util\File\FileSizeConverter;
 
@@ -22,11 +23,10 @@ class FileSizeConverterTest extends TestCase
     }
 
     /**
-     * @dataProvider sizeDataProvider
-     *
      * @param int $bytes
      * @param string $expectedResult
      */
+    #[DataProvider('sizeDataProvider')]
     public function testConvert(int $bytes, string $expectedResult)
     {
         $result = $this->converter->convert($bytes);

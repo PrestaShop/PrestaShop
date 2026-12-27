@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Classes;
 
 use AdminTranslationsController;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopException;
 use ReflectionClass;
@@ -25,9 +26,7 @@ use Validate;
  */
 class AdminTranslationsMailNameTest extends TestCase
 {
-    /**
-     * @dataProvider invalidMailNameProvider
-     */
+    #[DataProvider('invalidMailNameProvider')]
     public function testMailNameEscapingTheMailsDirectoryIsRejected(string $mailName): void
     {
         // Guard the premise: isTplName itself must reject the traversal name.

@@ -6,13 +6,12 @@
 
 namespace PrestaShopBundle\ApiPlatform;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class NormalizationMapperTest extends TestCase
 {
-    /**
-     * @dataProvider getDataToMap
-     */
+    #[DataProvider('getDataToMap')]
     public function testNormalize(array $normalizedData, array $mapping, $expectedData): void
     {
         $normalizer = new NormalizationMapper();

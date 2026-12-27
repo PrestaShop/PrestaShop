@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\Product\Combination\FeatureValue\Command;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Exception\CombinationConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Product\Combination\FeatureValue\Command\SetCombinationFeatureValuesCommand;
@@ -16,11 +17,10 @@ use PrestaShop\PrestaShop\Core\Domain\Product\FeatureValue\Exception\InvalidProd
 class SetCombinationFeatureValuesCommandTest extends TestCase
 {
     /**
-     * @dataProvider getValidInput
-     *
      * @param int $combinationId
      * @param array $featureValues
      */
+    #[DataProvider('getValidInput')]
     public function testValidInput(int $combinationId, array $featureValues)
     {
         $this->expectNotToPerformAssertions();
@@ -28,12 +28,11 @@ class SetCombinationFeatureValuesCommandTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidInput
-     *
      * @param int $combinationId
      * @param array $featureValues
      * @param string $expectedException
      */
+    #[DataProvider('getInvalidInput')]
     public function testInvalidInput(int $combinationId, array $featureValues, string $expectedException)
     {
         $this->expectException($expectedException);

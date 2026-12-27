@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Foundation\IoC;
 
 use Exception;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Foundation\IoC\Container;
 use Tests\Unit\Core\Foundation\IoC\Fixtures\DepBuiltByClosure;
@@ -166,9 +167,7 @@ class ContainerTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider valuesToBind
-     */
+    #[DataProvider('valuesToBind')]
     public function testContainerCanBindValuesDirectly($value)
     {
         $this->container->bind('value', $value);

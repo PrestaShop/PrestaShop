@@ -13,6 +13,7 @@ use Configuration;
 use Context;
 use Customer;
 use Db;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Presenter\Cart\CartPresenter;
 use ReflectionClass;
@@ -60,9 +61,8 @@ class CartPresenterTest extends TestCase
      *
      * @param string $asString
      * @param array $asArray
-     *
-     * @dataProvider providerProductAttributes
      */
+    #[DataProvider('providerProductAttributes')]
     public function testProductAttributesAreProperlyConverted($asString, $asArray)
     {
         $this->assertSame(

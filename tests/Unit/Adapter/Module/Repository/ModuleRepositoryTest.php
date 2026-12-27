@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Module\Repository;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Module\Repository\ModuleRepository;
 
@@ -62,11 +63,10 @@ class ModuleRepositoryTest extends TestCase
     }
 
     /**
-     * @dataProvider dataProviderNativeModules
-     *
      * @param string $moduleName
      * @param bool $isNative
      */
+    #[DataProvider('dataProviderNativeModules')]
     public function testNativeModulesCheckModules(string $moduleName, bool $isNative): void
     {
         if ($isNative) {
@@ -77,10 +77,9 @@ class ModuleRepositoryTest extends TestCase
     }
 
     /**
-     * @dataProvider dataProviderOnlyNativeModules
-     *
      * @param string $moduleName
      */
+    #[DataProvider('dataProviderOnlyNativeModules')]
     public function testNonNativeModulesCheckModules(string $moduleName): void
     {
         self::assertNotContains($moduleName, $this->moduleRepository->getNonNativeModules());

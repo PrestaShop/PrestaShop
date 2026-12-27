@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\ApiPlatform;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagManager;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShopBundle\ApiPlatform\Scopes\ApiResourceScopesExtractor;
@@ -66,9 +67,7 @@ class VersionedEndpointsTest extends ApiTestCase
         }
     }
 
-    /**
-     * @dataProvider getVersionedEndpoints
-     */
+    #[DataProvider('getVersionedEndpoints')]
     public function testVersionedEndpoints(bool $isDebug, bool $forceExperimentalEndpoints, string $endpointUrl, string $endpointScope, bool $expectedAvailable): void
     {
         // Boot kernel with appropriate configuration, exceptionally we force the environment, so we have

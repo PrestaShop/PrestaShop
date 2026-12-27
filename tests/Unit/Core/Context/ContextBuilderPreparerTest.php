@@ -11,6 +11,7 @@ namespace Tests\Unit\Core\Context;
 
 use Context;
 use Language;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
 use PrestaShop\PrestaShop\Core\Context\LanguageContextBuilder;
@@ -52,9 +53,7 @@ class ContextBuilderPreparerTest extends TestCase
         (new ContextBuilderPreparer($this->createMock(LanguageContextBuilder::class), $shopBuilder))->prepareFromLegacyContext($context);
     }
 
-    /**
-     * @dataProvider provideShopContexts
-     */
+    #[DataProvider('provideShopContexts')]
     public function testPrepareShopContext(ShopConstraint $shopConstraint, ?int $shopId, ?int $expectedShopId): void
     {
         $shopBuilder = $this->createMock(ShopContextBuilder::class);

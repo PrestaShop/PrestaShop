@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Entity;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Entity\AdminFilter;
 
@@ -31,9 +32,7 @@ class AdminFilterTest extends TestCase
         $this->assertEmpty($this->emptyFilter['filter_column_active']);
     }
 
-    /**
-     * @dataProvider productFilterProviderByName
-     */
+    #[DataProvider('productFilterProviderByName')]
     public function testSetProductCatalogFilterByName(array $filter, string $expected): void
     {
         $setFilter = (new AdminFilter())

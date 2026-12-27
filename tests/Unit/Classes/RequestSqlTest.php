@@ -6,14 +6,13 @@
 
 namespace Tests\Unit\Classes;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use RequestSql;
 
 class RequestSqlTest extends TestCase
 {
-    /**
-     * @dataProvider provider
-     */
+    #[DataProvider('provider')]
     public function testValidateSql(string $sql, bool $valid): void
     {
         $requestSql = $this->createRequestSqlMock();

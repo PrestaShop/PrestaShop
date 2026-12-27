@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Service\Grid;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Grid\Definition\Factory\GridDefinitionFactoryInterface;
 use PrestaShop\PrestaShop\Core\Grid\Definition\GridDefinitionInterface;
@@ -32,11 +33,10 @@ class ResponseBuilderTest extends TestCase
     private const ERROR_LABEL = 'Field label';
 
     /**
-     * @dataProvider dataProviderBuildSearchResponse
-     *
      * @param array $data
      * @param array $redirectParams
      */
+    #[DataProvider('dataProviderBuildSearchResponse')]
     public function testBuildSearchResponse(array $data, array $redirectParams): void
     {
         $response = $this->buildResponse($data, true);
@@ -51,11 +51,10 @@ class ResponseBuilderTest extends TestCase
     }
 
     /**
-     * @dataProvider dataProviderBuildSearchResponse
-     *
      * @param array $data
      * @param array $redirectParams
      */
+    #[DataProvider('dataProviderBuildSearchResponse')]
     public function testInvalidBuildSearchResponse(array $data, array $redirectParams): void
     {
         // The error message are tested via the mocks

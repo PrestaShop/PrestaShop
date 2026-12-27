@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Localization;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Localization\CLDR\LocaleData;
 use PrestaShop\PrestaShop\Core\Localization\CLDR\Reader;
@@ -30,11 +31,10 @@ class ReaderTest extends TestCase
     }
 
     /**
-     * @dataProvider provideLocaleData
-     *
      * @param string $localeCode
      * @param array $expectedData
      */
+    #[DataProvider('provideLocaleData')]
     public function testReadLocaleData(string $localeCode, array $expectedData): void
     {
         $localeData = $this->reader->readLocaleData($localeCode);

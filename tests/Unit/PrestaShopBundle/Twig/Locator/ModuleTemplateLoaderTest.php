@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Twig\Locator;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Twig\Locator\ModuleTemplateLoader;
 
@@ -62,12 +63,11 @@ class ModuleTemplateLoaderTest extends TestCase
     }
 
     /**
-     * @dataProvider getSourceContextsProvider
-     *
      * @param string $sourceContent the template file content
      * @param string $twigPathAsked the Twig path asked during Twig template rendering
      * @param string $successMessage in case of failure, describe what is expected
      */
+    #[DataProvider('getSourceContextsProvider')]
     public function testGetSourceContext(string $sourceContent, string $twigPathAsked, string $successMessage): void
     {
         $this->assertEquals(

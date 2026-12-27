@@ -10,6 +10,7 @@ namespace Tests\Integration\Adapter;
 
 use Configuration;
 use Db;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Product\Stock\Repository\StockAvailableRepository;
 use PrestaShop\PrestaShop\Adapter\StockManager;
 use PrestaShop\PrestaShop\Core\Domain\OrderState\ValueObject\OrderStateId;
@@ -147,9 +148,8 @@ class StockManagerReservedQuantityUnderflowTest extends KernelTestCase
     /**
      * A shared stock row (id_shop = 0, id_shop_group = group) holds the reservations of the orders of
      * every shop in the group, as StockManager computes them, so they must not be recomputed to 0.
-     *
-     * @dataProvider provideStockScopes
      */
+    #[DataProvider('provideStockScopes')]
     public function testRepositoryRecomputeKeepsTheReservationOfTheStockScope(int $shopId, int $shopGroupId): void
     {
         $db = Db::getInstance();

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Context;
 
 use Doctrine\ORM\NoResultException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Context\Employee;
@@ -29,8 +30,6 @@ class LegacyControllerContextBuilderTest extends TestCase
     use MockConfigurationTrait;
 
     /**
-     * @dataProvider getControllerValues
-     *
      * @param string $controllerName
      * @param string $expectedControllerName
      * @param ?string $className
@@ -38,6 +37,7 @@ class LegacyControllerContextBuilderTest extends TestCase
      * @param string $expectedCurrentIndex
      * @param ?string $redirectionUrl
      */
+    #[DataProvider('getControllerValues')]
     public function testBuild(string $controllerName, string $expectedControllerName, ?string $className, int $multishopContext, string $expectedCurrentIndex, string $expectedTable, ?string $redirectionUrl = null): void
     {
         $builder = new LegacyControllerContextBuilder(

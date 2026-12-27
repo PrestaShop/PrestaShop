@@ -11,15 +11,14 @@ namespace Tests\Unit\Classes\form;
 use AbstractForm;
 use FormField;
 use FormFormatterInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Smarty;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class AbstractFormTest extends TestCase
 {
-    /**
-     * @dataProvider provideSubmittedValues
-     */
+    #[DataProvider('provideSubmittedValues')]
     public function testFillWithNormalizesTextFields(string $type, $value, $expected): void
     {
         $form = $this->getFormWithFormatter(['field' => (new FormField())->setName('field')->setType($type)]);
@@ -77,9 +76,7 @@ class AbstractFormTest extends TestCase
         ]);
     }
 
-    /**
-     * @dataProvider dataProviderValidateMinLength
-     */
+    #[DataProvider('dataProviderValidateMinLength')]
     public function testValidateMinLength(array $fields, array $values, bool $isValidated, array $errors): void
     {
         $form = $this->getMockAbstractForm($fields);

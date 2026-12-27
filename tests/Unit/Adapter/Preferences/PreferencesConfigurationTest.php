@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Preferences;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Configuration;
@@ -196,9 +197,7 @@ class PreferencesConfigurationTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider provideKpiStates
-     */
+    #[DataProvider('provideKpiStates')]
     public function testPersistKpiVisibility(bool $enabled): void
     {
         $this->mockConfiguration->method('getEnum')->willReturn(ShopModeEnum::SHOP_MODE_B2C_ONLY);

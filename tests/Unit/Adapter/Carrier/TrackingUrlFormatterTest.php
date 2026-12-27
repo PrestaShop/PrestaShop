@@ -9,14 +9,13 @@ declare(strict_types=1);
 namespace Tests\Unit\Adapter\Carrier;
 
 use Order;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Carrier\TrackingUrlFormatter;
 
 class TrackingUrlFormatterTest extends TestCase
 {
-    /**
-     * @dataProvider provideTrackingUrls
-     */
+    #[DataProvider('provideTrackingUrls')]
     public function testFormat(?string $trackingUrl, ?string $trackingNumber, string $expected): void
     {
         $order = $this->createMock(Order::class);

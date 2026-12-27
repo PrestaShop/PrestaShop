@@ -8,15 +8,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\ImageSettings\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\InvalidImageFitmentException;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ValueObject\ImageFitment;
 
 class ImageFitmentTest extends TestCase
 {
-    /**
-     * @dataProvider getValidImageFitments
-     */
+    #[DataProvider('getValidImageFitments')]
     public function testValidImageFitment(string $imageFitment): void
     {
         ImageFitment::assertIsValid($imageFitment);

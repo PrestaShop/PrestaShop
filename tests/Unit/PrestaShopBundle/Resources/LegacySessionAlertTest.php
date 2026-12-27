@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\Resources;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
@@ -24,9 +25,7 @@ class LegacySessionAlertTest extends TestCase
     private const TEMPLATE = 'Admin/Component/LegacyLayout/session_alert.html.twig';
     private const LINK = '<a href="https://www.prestashop-project.org">a link</a>';
 
-    /**
-     * @dataProvider getMessageChannels
-     */
+    #[DataProvider('getMessageChannels')]
     public function testTheMessageKeepsItsMarkup(string $channel, mixed $value): void
     {
         $html = $this->render([$channel => $value]);

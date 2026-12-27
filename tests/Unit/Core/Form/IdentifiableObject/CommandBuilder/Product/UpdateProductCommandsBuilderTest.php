@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\IdentifiableObject\CommandBuilder\Product;
 
 use DateTime;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Product\Command\UpdateProductCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\Pack\ValueObject\PackStockType;
 use PrestaShop\PrestaShop\Core\Domain\Product\Stock\ValueObject\LowStockThreshold;
@@ -24,13 +25,12 @@ use PrestaShopBundle\Form\Extension\DisablingSwitchExtension;
 class UpdateProductCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
     /**
-     * @dataProvider getExpectedCommands
-     * @dataProvider getExpectedCommandsMultiShop
-     * @dataProvider getExpectedCommandsForCombinationsTypeProduct
-     *
      * @param array $formData
      * @param array $expectedCommands
      */
+    #[DataProvider('getExpectedCommands')]
+    #[DataProvider('getExpectedCommandsMultiShop')]
+    #[DataProvider('getExpectedCommandsForCombinationsTypeProduct')]
     public function testBuildCommands(array $formData, array $expectedCommands)
     {
         $builder = new UpdateProductCommandsBuilder(self::MODIFY_ALL_SHOPS_PREFIX);

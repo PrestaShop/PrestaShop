@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Classes\Mail;
 
 use Mail;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 
@@ -23,10 +24,9 @@ use ReflectionMethod;
 class MailShopLogoEmbeddingTest extends TestCase
 {
     /**
-     * @dataProvider bodies
-     *
      * @param mixed $templateHtml
      */
+    #[DataProvider('bodies')]
     public function testTheLogoIsAttachedOnlyWhenTheBodyCanShowIt($templateHtml, bool $expected): void
     {
         $method = new ReflectionMethod(Mail::class, 'templateShowsShopLogo');

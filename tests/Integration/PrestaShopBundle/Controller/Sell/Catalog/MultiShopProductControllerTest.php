@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\PrestaShopBundle\Controller\Sell\Catalog;
 
 use Configuration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Product\Command\AddProductCommand;
 use PrestaShop\PrestaShop\Core\Domain\Product\Command\UpdateProductCommand;
@@ -129,9 +130,7 @@ class MultiShopProductControllerTest extends GridControllerTestCase
         ShopResetter::resetShops();
     }
 
-    /**
-     * @dataProvider getMultiShopListParameters
-     */
+    #[DataProvider('getMultiShopListParameters')]
     public function testMultiShopList(array $shopContext, array $listFilters, int $totalCount, array $productsValues): void
     {
         $this->updateShopConstraintTokenAttribute($shopContext);
@@ -286,9 +285,7 @@ class MultiShopProductControllerTest extends GridControllerTestCase
         ];
     }
 
-    /**
-     * @dataProvider getProductShopPreviewsParameters
-     */
+    #[DataProvider('getProductShopPreviewsParameters')]
     public function testProductShopPreviews(array $shopContext, array $listFilters, array $shopPreviews): void
     {
         $this->updateShopConstraintTokenAttribute($shopContext);

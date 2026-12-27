@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\SqlManagement\QueryHandler;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Query\GetSqlRequestSettings;
@@ -17,9 +18,7 @@ use PrestaShop\PrestaShop\Core\Encoding\CharsetEncoding;
 
 class GetSqlRequestSettingsHandlerTest extends TestCase
 {
-    /**
-     * @dataProvider getInvalidConfiguration
-     */
+    #[DataProvider('getInvalidConfiguration')]
     public function testItReturnsCorrectSettings(?int $configuredValue, string $configuredSeparatorValue, string $expectedValue): void
     {
         $configuration = $this->createMock(ConfigurationInterface::class);

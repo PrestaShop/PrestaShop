@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Adapter\File\Validator;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\File\Validator\VirtualProductFileValidator;
 use PrestaShop\PrestaShop\Core\File\Exception\FileNotFoundException;
@@ -18,10 +19,9 @@ use Tests\Resources\DummyFileUploader;
 class VirtualProductFileValidatorTest extends TestCase
 {
     /**
-     * @dataProvider getInvalidPaths
-     *
      * @param string $filePath
      */
+    #[DataProvider('getInvalidPaths')]
     public function testItThrowsExceptionWhenProvidedPathIsNotLeadingToAFile(string $filePath): void
     {
         $this->expectException(FileNotFoundException::class);

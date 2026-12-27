@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Classes;
 
 use Configuration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tools;
 
@@ -27,9 +28,7 @@ class ToolsPurifyHtmlAriaTest extends TestCase
         }
     }
 
-    /**
-     * @dataProvider provideKeptAttributes
-     */
+    #[DataProvider('provideKeptAttributes')]
     public function testAriaAttributesAndHreflangSurvivePurification(string $expected, string $html): void
     {
         $purified = Tools::purifyHTML($html);
@@ -59,9 +58,8 @@ class ToolsPurifyHtmlAriaTest extends TestCase
     /**
      * Keeping these attributes must not widen what else may be put on an element. These cases pass with and
      * without the change, which is what makes them controls.
-     *
-     * @dataProvider provideRemovedMarkup
      */
+    #[DataProvider('provideRemovedMarkup')]
     public function testOtherMarkupIsStillRemoved(string $needle, string $html): void
     {
         $purified = Tools::purifyHTML($html);
@@ -92,9 +90,8 @@ class ToolsPurifyHtmlAriaTest extends TestCase
      * Markup without the new attributes is purified exactly as before the change (expected values recorded on
      * the base branch). Declaring an attribute with a shared type name such as 'Text' would fail the image
      * cases: the purifier would then require the attribute on img and remove every img without it.
-     *
-     * @dataProvider provideUnrelatedMarkup
      */
+    #[DataProvider('provideUnrelatedMarkup')]
     public function testUnrelatedMarkupIsPurifiedAsBefore(string $expected, string $html): void
     {
         $this->assertSame($expected, Tools::purifyHTML($html));

@@ -6,15 +6,14 @@
 
 namespace Tests\Unit\Core\Domain\Currency\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CurrencyConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\Precision;
 
 class CurrencyPrecisionTest extends TestCase
 {
-    /**
-     * @dataProvider getIncorrectPrecision
-     */
+    #[DataProvider('getIncorrectPrecision')]
     public function testItThrowsAnExceptionOnIncorrectIsoCodeRegex($incorrectPrecision)
     {
         $this->expectException(CurrencyConstraintException::class);
@@ -35,9 +34,7 @@ class CurrencyPrecisionTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider getCorrectPrecisions
-     */
+    #[DataProvider('getCorrectPrecisions')]
     public function testItReturnsRightPrecision($correctNumericIsoCode, $expectedValue)
     {
         $precision = new Precision($correctNumericIsoCode);

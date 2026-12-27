@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\OrderReturn\Configuration;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\OrderReturn\Configuration\OrderReturnOptionsConfiguration;
 use PrestaShopBundle\Form\Admin\Sell\CustomerService\OrderReturn\OrderReturnOptionsType;
@@ -26,10 +27,9 @@ class OrderReturnOptionsConfigurationTest extends AbstractConfigurationTestCase
     ];
 
     /**
-     * @dataProvider provideShopConstraints
-     *
      * @param ShopConstraint $shopConstraint
      */
+    #[DataProvider('provideShopConstraints')]
     public function testGetConfiguration(ShopConstraint $shopConstraint): void
     {
         $orderReturnOptionsConfiguration = new OrderReturnOptionsConfiguration(
@@ -75,11 +75,10 @@ class OrderReturnOptionsConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideInvalidConfiguration
-     *
      * @param string $exception
      * @param array $values
      */
+    #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {
         $orderReturnOptionsConfiguration = new OrderReturnOptionsConfiguration(

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\ExtraProperty\Constraint;
 
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\CleanHtml;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\DefaultLanguage;
@@ -367,10 +368,9 @@ final class ExtraPropertyConstraintRendererTest extends TestCase
     }
 
     /**
-     * @dataProvider losslessConstraintProvider
-     *
      * @param list<Constraint> $constraints
      */
+    #[DataProvider('losslessConstraintProvider')]
     public function testConstraintsSurviveTheStorageRoundTrip(array $constraints): void
     {
         $rendered = ExtraPropertyConstraintRenderer::render($constraints);
@@ -456,9 +456,7 @@ final class ExtraPropertyConstraintRendererTest extends TestCase
 
     // -- render(): refusals ------------------------------------------------------------------
 
-    /**
-     * @dataProvider refusedConstraintProvider
-     */
+    #[DataProvider('refusedConstraintProvider')]
     public function testConstraintsThatCannotBeStoredSafelyAreRefused(Constraint $constraint, string $expectedMessage): void
     {
         $this->expectException(InvalidExtraPropertyConstraintException::class);

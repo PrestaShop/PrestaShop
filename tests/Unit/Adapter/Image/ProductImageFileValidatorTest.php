@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Image;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Image\ProductImageFileValidator;
 use PrestaShop\PrestaShop\Core\Configuration\DataConfigurationInterface;
@@ -19,8 +20,6 @@ use Throwable;
 class ProductImageFileValidatorTest extends TestCase
 {
     /**
-     * @dataProvider getInvalidMaxUploadSizesForFile
-     *
      * @param string $filePath
      * @param int $maxPhpIniUploadSize
      * @param int $maxUploadQuotaSize
@@ -28,6 +27,7 @@ class ProductImageFileValidatorTest extends TestCase
      * @throws UploadedImageConstraintException
      * @throws ImageUploadException
      */
+    #[DataProvider('getInvalidMaxUploadSizesForFile')]
     public function testItThrowsExceptionWhenFileSizeIsLargerThanMaxUploadSize(
         string $filePath,
         int $maxPhpIniUploadSize,
@@ -41,12 +41,11 @@ class ProductImageFileValidatorTest extends TestCase
     }
 
     /**
-     * @dataProvider getValidMaxUploadSizesForFile
-     *
      * @param string $filePath
      * @param int $maxPhpIniUploadSize
      * @param int $maxUploadQuotaSize
      */
+    #[DataProvider('getValidMaxUploadSizesForFile')]
     public function testItValidatesImageFileSuccessfully(
         string $filePath,
         int $maxPhpIniUploadSize,

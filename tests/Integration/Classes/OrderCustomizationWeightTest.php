@@ -20,6 +20,7 @@ use Db;
 use ObjectModel;
 use Order;
 use OrderDetail;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductType;
 use Product;
 use ProductAttribute;
@@ -56,10 +57,9 @@ final class OrderCustomizationWeightTest extends SymfonyIntegrationTestCase
     }
 
     /**
-     * @dataProvider getCustomizationWeightCases
-     *
      * @see https://github.com/PrestaShop/PrestaShop/issues/43372
      */
+    #[DataProvider('getCustomizationWeightCases')]
     public function testOrderDetailCountsCustomizationWeightOnce(
         bool $withCombination,
         ?float $customizationWeight,

@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Domain\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\CurrencyId;
@@ -15,14 +16,13 @@ use PrestaShop\PrestaShop\Core\Domain\ValueObject\Money;
 class MoneyTest extends TestCase
 {
     /**
-     * @dataProvider getValidDataForCreatingMoneyClass
-     *
      * @param string $number
      * @param int $currencyId
      * @param bool $taxIncluded
      *
      * @return void
      */
+    #[DataProvider('getValidDataForCreatingMoneyClass')]
     public function testItCreatesMoneyClass(
         string $number,
         int $currencyId,

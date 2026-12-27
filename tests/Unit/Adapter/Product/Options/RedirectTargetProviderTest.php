@@ -10,6 +10,7 @@ namespace Tests\Unit\Adapter\Product\Options;
 
 use Generator;
 use Language;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Category\Repository\CategoryPreviewRepository;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
@@ -30,13 +31,12 @@ class RedirectTargetProviderTest extends TestCase
     private const LANGUAGE_ID = 69;
 
     /**
-     * @dataProvider getRedirectTargetData
-     *
      * @param array|null $mockOptions
      * @param string $redirectType
      * @param int $redirectTargetId
      * @param RedirectTargetInformation|null $expectedTarget
      */
+    #[DataProvider('getRedirectTargetData')]
     public function testGetRedirectTarget(?array $mockOptions, string $redirectType, int $redirectTargetId, ?RedirectTargetInformation $expectedTarget): void
     {
         $provider = new RedirectTargetProvider(

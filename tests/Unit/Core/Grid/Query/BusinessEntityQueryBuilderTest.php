@@ -12,6 +12,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\MySQLPlatform;
 use Doctrine\DBAL\Query\Expression\CompositeExpression;
 use Doctrine\DBAL\Query\QueryBuilder;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Grid\Query\BusinessEntityQueryBuilder;
@@ -128,9 +129,7 @@ class BusinessEntityQueryBuilderTest extends TestCase
         $this->assertSame(Connection::PARAM_INT_ARRAY, $qb->getParameterTypes()['beShopIds']);
     }
 
-    /**
-     * @dataProvider provideTextFilters
-     */
+    #[DataProvider('provideTextFilters')]
     public function testTextFiltersAreParameterizedWithLike(string $filterName, string $value, string $expectedClause): void
     {
         $qb = $this->createQueryBuilder($this->getMockShopContext(true))
@@ -165,9 +164,7 @@ class BusinessEntityQueryBuilderTest extends TestCase
         $this->assertSame('pending', $qb->getParameter('status'));
     }
 
-    /**
-     * @dataProvider provideSortableColumns
-     */
+    #[DataProvider('provideSortableColumns')]
     public function testSortingAppliesWhitelistedColumnInBothDirections(string $orderBy, string $expectedColumn): void
     {
         // The direction has to be asserted too: an ORDER BY frozen on ASC would satisfy a test that
@@ -200,9 +197,7 @@ class BusinessEntityQueryBuilderTest extends TestCase
         $this->assertEmpty($qb->getQueryPart('orderBy'));
     }
 
-    /**
-     * @dataProvider providePercentFilters
-     */
+    #[DataProvider('providePercentFilters')]
     public function testTextFiltersEscapePercentInLikeBinding(string $filterName, string $value, string $expectedParameter): void
     {
         // '%' is escaped to '\%' before being bound, so it is treated as a literal character rather
@@ -225,13 +220,12 @@ class BusinessEntityQueryBuilderTest extends TestCase
      * Pins the whole shape of the search query, not just fragments of it: a stray andWhere(), a lost
      * join or an extra bound parameter cannot slip through an assertEquals on every query part.
      *
-     * @dataProvider dataProviderQueryBuilder
-     *
      * @param array<string, mixed> $filters
      * @param int[] $shopIds
      * @param string[] $expectedWhereParts
      * @param array<string, mixed> $expectedParameters
      */
+    #[DataProvider('dataProviderQueryBuilder')]
     public function testQueryBuild(
         array $filters,
         bool $isAllShopContext,
@@ -250,13 +244,12 @@ class BusinessEntityQueryBuilderTest extends TestCase
      * Same fixtures as testQueryBuild: the count query must filter identically, and never group or
      * sort, or the AC8 total drifts from the listed rows.
      *
-     * @dataProvider dataProviderQueryBuilder
-     *
      * @param array<string, mixed> $filters
      * @param int[] $shopIds
      * @param string[] $expectedWhereParts
      * @param array<string, mixed> $expectedParameters
      */
+    #[DataProvider('dataProviderQueryBuilder')]
     public function testCountQueryBuild(
         array $filters,
         bool $isAllShopContext,

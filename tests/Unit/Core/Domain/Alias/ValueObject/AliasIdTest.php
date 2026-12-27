@@ -10,6 +10,7 @@ namespace Tests\Unit\Core\Domain\Alias\ValueObject;
 
 use Generator;
 use PHPUnit\Framework\Assert;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Alias\Exception\AliasConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Alias\ValueObject\AliasId;
@@ -23,10 +24,9 @@ class AliasIdTest extends TestCase
     }
 
     /**
-     * @dataProvider getInvalidValues
-     *
      * @param int $value
      */
+    #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(int $value): void
     {
         $this->expectException(AliasConstraintException::class);

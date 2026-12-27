@@ -10,6 +10,7 @@ namespace Tests\Unit\PrestaShopBundle\ApiPlatform\Metadata\Resource\Factory;
 
 use ApiPlatform\Metadata\Resource\Factory\AttributesResourceMetadataCollectionFactory;
 use Error;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\ApiPlatform\Metadata\Resource\Factory\UnsupportedApiResourceMetadataCollectionFactoryDecorator;
 use Psr\Log\LoggerInterface;
@@ -21,9 +22,7 @@ use TypeError;
 
 class UnsupportedApiResourceMetadataCollectionFactoryDecoratorTest extends TestCase
 {
-    /**
-     * @dataProvider getUnsupportedResources
-     */
+    #[DataProvider('getUnsupportedResources')]
     public function testUnsupportedResourceIsIgnored(string $resourceClass, string $expectedError): void
     {
         $logger = $this->createMock(LoggerInterface::class);
@@ -39,9 +38,7 @@ class UnsupportedApiResourceMetadataCollectionFactoryDecoratorTest extends TestC
         yield 'operation argument of a newer core' => [FutureArgumentResource::class, 'Unknown named parameter $futureArgument'];
     }
 
-    /**
-     * @dataProvider getInvalidResources
-     */
+    #[DataProvider('getInvalidResources')]
     public function testOtherErrorsAreThrown(string $resourceClass, string $expectedError): void
     {
         $factory = new UnsupportedApiResourceMetadataCollectionFactoryDecorator(new AttributesResourceMetadataCollectionFactory());

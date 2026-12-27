@@ -8,13 +8,14 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Api;
 
+use PHPUnit\Framework\Attributes\DataProvider;
+
 class I18nControllerTest extends ApiTestCase
 {
     /**
-     * @dataProvider getBadListTranslations
-     *
      * @param array $params
      */
+    #[DataProvider('getBadListTranslations')]
     public function testItShouldReturnBadResponseWhenRequestingListOfTranslations(array $params): void
     {
         $this->assertBadRequest('api_i18n_translations_list', $params);
@@ -36,10 +37,9 @@ class I18nControllerTest extends ApiTestCase
     }
 
     /**
-     * @dataProvider getGoodListTranslations
-     *
      * @param array $params
      */
+    #[DataProvider('getGoodListTranslations')]
     public function testItShouldReturnOkResponseWhenRequestingListOfTranslations(array $params): void
     {
         $this->assertOkRequest('api_i18n_translations_list', $params);

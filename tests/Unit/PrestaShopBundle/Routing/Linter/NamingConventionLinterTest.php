@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\PrestaShopBundle\Routing\Linter;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Routing\Linter\Exception\ControllerNotFoundException;
 use PrestaShopBundle\Routing\Linter\Exception\NamingConventionException;
@@ -26,9 +27,7 @@ class NamingConventionLinterTest extends TestCase
         $this->namingConventionLinter = new NamingConventionLinter();
     }
 
-    /**
-     * @dataProvider getRoutesThatFollowNamingConventions
-     */
+    #[DataProvider('getRoutesThatFollowNamingConventions')]
     public function testLinterPassesWhenRouteAndControllerFollowNamingConventions($routeName, Route $route)
     {
         $this->expectNotToPerformAssertions();
@@ -36,9 +35,7 @@ class NamingConventionLinterTest extends TestCase
         $this->namingConventionLinter->lint($routeName, $route);
     }
 
-    /**
-     * @dataProvider getRoutesThatDoNotFollowNamingConventions
-     */
+    #[DataProvider('getRoutesThatDoNotFollowNamingConventions')]
     public function testLinterThrowsExceptionWhenRouteAndControllerDoesNotFollowNamingConventions($routeName, Route $route)
     {
         $this->expectException(NamingConventionException::class);
@@ -46,9 +43,7 @@ class NamingConventionLinterTest extends TestCase
         $this->namingConventionLinter->lint($routeName, $route);
     }
 
-    /**
-     * @dataProvider getRoutesThatDoNotFollowSymfonyConventions
-     */
+    #[DataProvider('getRoutesThatDoNotFollowSymfonyConventions')]
     public function testLinterThrowsExceptionWhenControllerDoesNotFollowSymfonyConventions($routeName, Route $route)
     {
         $this->expectException(SymfonyControllerConventionException::class);
@@ -56,9 +51,7 @@ class NamingConventionLinterTest extends TestCase
         $this->namingConventionLinter->lint($routeName, $route);
     }
 
-    /**
-     * @dataProvider getRoutesThatUseControllerNotFound
-     */
+    #[DataProvider('getRoutesThatUseControllerNotFound')]
     public function testLinterThrowsExceptionWhenControllerIsNotFound($routeName, Route $route)
     {
         $this->expectException(ControllerNotFoundException::class);

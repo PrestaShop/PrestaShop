@@ -8,17 +8,17 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\ChoiceProvider;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\PackStockTypeChoiceProvider;
 
 class PackStockTypeChoiceProviderTest extends ChoiceProviderTestCase
 {
     /**
-     * @dataProvider getExpectedChoices
-     *
      * @param int $defaultPackStockType
      * @param array $expectedChoices
      */
+    #[DataProvider('getExpectedChoices')]
     public function testItProvidesChoicesAsExpected(int $defaultPackStockType, array $expectedChoices): void
     {
         $mock = $this->createMock(ShopConfigurationInterface::class);

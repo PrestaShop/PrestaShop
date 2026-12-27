@@ -8,20 +8,20 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Form;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Form\FormChoiceFormatter;
 
 class FormChoiceFormatterTest extends TestCase
 {
     /**
-     * @dataProvider getFormOptionsToFormat
-     *
      * @param array $rawOptions
      * @param string $idKey
      * @param string $nameKey
      * @param bool $sortByName
      * @param array $expectedFormattedChoices
      */
+    #[DataProvider('getFormOptionsToFormat')]
     public function testFormatFormChoices(array $rawOptions, string $idKey, string $nameKey, bool $sortByName, array $expectedFormattedChoices): void
     {
         $returnedFormattedChoices = FormChoiceFormatter::formatFormChoices($rawOptions, $idKey, $nameKey, $sortByName);

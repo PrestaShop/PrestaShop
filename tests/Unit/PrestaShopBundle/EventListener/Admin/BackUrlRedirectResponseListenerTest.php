@@ -8,6 +8,7 @@ namespace Tests\Unit\PrestaShopBundle\EventListener\Admin;
 
 use Context;
 use Employee;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Core\Util\Url\BackUrlProvider;
@@ -135,9 +136,7 @@ class BackUrlRedirectResponseListenerTest extends TestCase
         $this->assertEquals($expectedUrl, $actual->getTargetUrl());
     }
 
-    /**
-     * @dataProvider getBackUrlsToTest
-     */
+    #[DataProvider('getBackUrlsToTest')]
     public function testBackUrlUpdates(Request $currentRequest, string $redirectTarget, string $backUrl, string $expectedTarget)
     {
         $legacyContextMock = $this->getLegacyContextMock();
@@ -255,9 +254,7 @@ class BackUrlRedirectResponseListenerTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider getRelativeBackUrlsToTest
-     */
+    #[DataProvider('getRelativeBackUrlsToTest')]
     public function testRelativeBackUrlIsResolvedAgainstAdminFolder(string $backUrl, string $expectedTarget): void
     {
         $this->testBackUrlUpdates(

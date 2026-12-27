@@ -10,14 +10,13 @@ declare(strict_types=1);
 namespace Tests\Unit\Classes;
 
 use DispatcherCore;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 class DispatcherTest extends TestCase
 {
-    /**
-     * @dataProvider createUrlProvider
-     */
+    #[DataProvider('createUrlProvider')]
     public function testCreateUrl(string $routeName, string $rule, array $params, bool $useRoutes, string $expectedUrl): void
     {
         // Create an isolated dispatcher without loading shop configuration
@@ -86,9 +85,7 @@ class DispatcherTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider validateRouteProvider
-     */
+    #[DataProvider('validateRouteProvider')]
     public function testValidateRoute($routeId, $rule, $defaultRoutes, $expectedResult, $expectedErrors)
     {
         $dispatcher = DispatcherCore::getInstance();

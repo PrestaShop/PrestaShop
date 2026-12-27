@@ -11,6 +11,7 @@ namespace Tests\Unit\Core\Form\IdentifiableObject\DataProvider;
 use Currency;
 use Generator;
 use Order;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Currency\CurrencyDataProvider;
 use PrestaShop\PrestaShop\Adapter\Order\Repository\OrderRepository;
@@ -22,9 +23,7 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider\EditProductF
 
 class OrderProductFormDataProviderTest extends TestCase
 {
-    /**
-     * @dataProvider getProviderClasses
-     */
+    #[DataProvider('getProviderClasses')]
     public function testCurrencyIsReadFromTheOrderWithoutBuildingTheOrderView(string $providerClass): void
     {
         $order = $this->createMock(Order::class);

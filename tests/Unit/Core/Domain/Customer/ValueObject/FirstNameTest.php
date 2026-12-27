@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Core\Domain\Customer\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\FirstName;
@@ -22,9 +23,7 @@ class FirstNameTest extends TestCase
         new FirstName($veryLongFirstName);
     }
 
-    /**
-     * @dataProvider getInvalidFirstNames
-     */
+    #[DataProvider('getInvalidFirstNames')]
     public function testItThrowsExceptionWhenInvalidFirstNameIsSupplied($invalidFirstName)
     {
         $this->expectException(CustomerConstraintException::class);
@@ -33,9 +32,7 @@ class FirstNameTest extends TestCase
         new FirstName($invalidFirstName);
     }
 
-    /**
-     * @dataProvider getValidFirstNames
-     */
+    #[DataProvider('getValidFirstNames')]
     public function testItCreatesFirstNameWithValid($validFirstName)
     {
         $firstName = new FirstName($validFirstName);

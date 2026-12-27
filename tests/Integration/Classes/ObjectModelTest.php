@@ -11,6 +11,8 @@ namespace Tests\Integration\Classes;
 use Configuration;
 use Db;
 use Language;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Install\SqlLoader;
 use ReflectionException;
@@ -153,9 +155,7 @@ class ObjectModelTest extends TestCase
         $this->assertSame($localizedNames, $savedObject->name);
     }
 
-    /**
-     * @depends testAdd
-     */
+    #[Depends('testAdd')]
     public function testUpdate(): void
     {
         $quantity = 42;
@@ -208,15 +208,13 @@ class ObjectModelTest extends TestCase
     }
 
     /**
-     * @depends testUpdate
-     *
-     * @dataProvider getPartialUpdates
-     *
      * @param array $initialProperties
      * @param array $updatedProperties
      * @param array $fieldsToUpdate
      * @param array $expectedProperties
      */
+    #[DataProvider('getPartialUpdates')]
+    #[Depends('testUpdate')]
     public function testPartialUpdate(array $initialProperties, array $updatedProperties, array $fieldsToUpdate, array $expectedProperties): void
     {
         // First create the initial object in DB
@@ -366,15 +364,13 @@ class ObjectModelTest extends TestCase
     }
 
     /**
-     * @depends testPartialUpdate
-     *
-     * @dataProvider getMultiShopValues
-     *
      * @param array $initialProperties
      * @param array $initialShops
      * @param array $multiShopValues
      * @param array $expectedMultiShopValues
      */
+    #[DataProvider('getMultiShopValues')]
+    #[Depends('testPartialUpdate')]
     public function testMultiShopUpdate(array $initialProperties, array $initialShops, array $multiShopValues, array $expectedMultiShopValues): void
     {
         // First create the initial object
@@ -483,16 +479,14 @@ class ObjectModelTest extends TestCase
     }
 
     /**
-     * @depends testMultiShopUpdate
-     *
-     * @dataProvider getPartialMultiShopValues
-     *
      * @param array $initialProperties
      * @param array $initialShops
      * @param array $multiShopValues
      * @param array $multiShopFieldsToUpdate
      * @param array $expectedMultiShopValues
      */
+    #[DataProvider('getPartialMultiShopValues')]
+    #[Depends('testMultiShopUpdate')]
     public function testPartialMultiShopUpdate(
         array $initialProperties,
         array $initialShops,

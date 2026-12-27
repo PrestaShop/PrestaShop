@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Import\Engine;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Import\Engine\EntityImporter\Product\ProductRowValueTrait;
 use PrestaShop\PrestaShop\Core\Import\Engine\ValueParser;
@@ -15,10 +16,9 @@ use PrestaShop\PrestaShop\Core\Import\Engine\ValueParser;
 class ProductRowValueTraitTest extends TestCase
 {
     /**
-     * @dataProvider providesRowValues
-     *
      * @param array<string, string> $row
      */
+    #[DataProvider('providesRowValues')]
     public function testHasValueOnlySkipsUnmappedAndBlankCells(array $row, bool $expected): void
     {
         $this->assertSame($expected, $this->buildUser()->exposedHasValue($row, 'field'));
@@ -39,10 +39,9 @@ class ProductRowValueTraitTest extends TestCase
     }
 
     /**
-     * @dataProvider providesVirtualCells
-     *
      * @param array<string, string> $row
      */
+    #[DataProvider('providesVirtualCells')]
     public function testIsVirtualRequiresAnExplicitTruthyCell(array $row, bool $expected): void
     {
         $this->assertSame($expected, $this->buildUser()->exposedIsVirtual($row));

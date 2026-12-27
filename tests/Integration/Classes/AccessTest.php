@@ -9,6 +9,7 @@ namespace Tests\Integration\Classes;
 use Access;
 use Db;
 use Language;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tab;
 
@@ -66,9 +67,7 @@ class AccessTest extends TestCase
         $this->assertEquals('AdminClassNameTestChild', $routeSlugs[0]['class_name']);
     }
 
-    /**
-     * @dataProvider providerSluggifyTab
-     */
+    #[DataProvider('providerSluggifyTab')]
     public function testSluggifyTab(string $expected, array $tab, string $authorization): void
     {
         $this->assertEquals(

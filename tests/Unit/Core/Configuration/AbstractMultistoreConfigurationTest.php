@@ -6,6 +6,7 @@
 
 declare(strict_types=1);
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PrestaShop\PrestaShop\Adapter\Configuration as ShopConfiguration;
 use PrestaShop\PrestaShop\Adapter\Shop\Context as ShopContext;
@@ -18,13 +19,12 @@ use Tests\TestCase\AbstractConfigurationTestCase;
 class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
 {
     /**
-     * @dataProvider provideForGetShopConstraint
-     *
      * @param bool $isAllShopContext
      * @param int $shopGroupId
      * @param int $shopId
      * @param bool $isExpectedResultNull
      */
+    #[DataProvider('provideForGetShopConstraint')]
     public function testGetShopConstraint(bool $isAllShopContext, int $shopGroupId, int $shopId, bool $isExpectedResultNull): void
     {
         $abstractMultistoreConfiguration = $this->getTestableClass($isAllShopContext, null, true, $shopGroupId, $shopId);
@@ -59,13 +59,12 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
     }
 
     /**
-     * @dataProvider provideForUpdateConfigurationValue
-     *
      * @param string $fieldName
      * @param array $inputValues
      * @param bool $isMultistoreUsed
      * @param string|null $expectedMethodToBeCalled
      */
+    #[DataProvider('provideForUpdateConfigurationValue')]
     public function testUpdateConfigurationValue(string $fieldName, array $inputValues, bool $isMultistoreUsed, ?string $expectedMethodToBeCalled): void
     {
         // this will test that inside the `UpdateConfigurationValue` method, the right update method will be called depending on situation

@@ -6,6 +6,7 @@
 
 namespace Tests\Unit\Classes;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use ReflectionParameter;
@@ -106,9 +107,7 @@ class ToolsTest extends TestCase
         yield ['1234\5678', '1234\5678'];
     }
 
-    /**
-     * @dataProvider providerValueStripsNullCharsFromReturnedStrings
-     */
+    #[DataProvider('providerValueStripsNullCharsFromReturnedStrings')]
     public function testGetValueStripsNullCharsFromReturnedStrings(string $rawString, string $cleanedString): void
     {
         /*
@@ -140,9 +139,7 @@ class ToolsTest extends TestCase
         yield ['dontexists', false];
     }
 
-    /**
-     * @dataProvider providerDirectories
-     */
+    #[DataProvider('providerDirectories')]
     public function testGetDirectories(string $path, bool $haveFiles): void
     {
         $res1 = Tools::getDirectoriesWithGlob($path);
@@ -242,9 +239,7 @@ class ToolsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider providerSpreadAmount
-     */
+    #[DataProvider('providerSpreadAmount')]
     public function testSpreadAmount(array $expectedRows, float $amount, int $precision, array $rows, string $column): void
     {
         Tools::spreadAmount($amount, $precision, $rows, $column);
@@ -333,9 +328,7 @@ class ToolsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider providerToCamelCase
-     */
+    #[DataProvider('providerToCamelCase')]
     public function testToCamelCase(string $source, string $expected, bool $firstCharUpperCase): void
     {
         $actual = Tools::toCamelCase($source, $firstCharUpperCase);
@@ -351,9 +344,7 @@ class ToolsTest extends TestCase
         yield ['e', 'o', 'feed', 2, 'feod'];
     }
 
-    /**
-     * @dataProvider providerStrReplaceFirst
-     */
+    #[DataProvider('providerStrReplaceFirst')]
     public function testStrReplaceFirst(string $search, string $replace, string $subject, int $cur, string $expected): void
     {
         $this->assertEquals($expected, Tools::StrReplaceFirst($search, $replace, $subject, $cur));
@@ -393,9 +384,8 @@ class ToolsTest extends TestCase
     /**
      * @param string $url
      * @param string $expectedDomain
-     *
-     * @dataProvider providerExtractHost
      */
+    #[DataProvider('providerExtractHost')]
     public function testExtractUrlDomain(string $url, string $expectedDomain): void
     {
         $this->assertSame($expectedDomain, Tools::extractHost($url));
@@ -417,9 +407,7 @@ class ToolsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider providerRoundHelper
-     */
+    #[DataProvider('providerRoundHelper')]
     public function testRoundHelper(float $expectedResult, float $value, int $mode): void
     {
         $this->assertSame($expectedResult, Tools::round_helper($value, $mode));
@@ -457,9 +445,7 @@ class ToolsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider providerPsRound
-     */
+    #[DataProvider('providerPsRound')]
     public function testPsRound(float $expectedResult, float $value, int $precision, int $mode): void
     {
         $this->assertSame($expectedResult, Tools::ps_round($value, $precision, $mode));
@@ -477,9 +463,7 @@ class ToolsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider providerFloorF
-     */
+    #[DataProvider('providerFloorF')]
     public function testFloorf(float $expectedResult, float $value, int $precision): void
     {
         $this->assertSame($expectedResult, Tools::floorf($value, $precision));
@@ -495,9 +479,7 @@ class ToolsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider providerCeilF
-     */
+    #[DataProvider('providerCeilF')]
     public function testCeilf(float $expectedResult, float $value, int $precision): void
     {
         $this->assertSame($expectedResult, Tools::ceilf($value, $precision));
@@ -506,9 +488,8 @@ class ToolsTest extends TestCase
     /**
      * @param string $expectedPassword
      * @param mixed $passwordGenerated
-     *
-     * @dataProvider passwordGenProvider
      */
+    #[DataProvider('passwordGenProvider')]
     public function testPasswdGen(string $expectedPassword, $passwordGenerated): void
     {
         $message = 'The password generated ' . $passwordGenerated . ' no match with ' . $expectedPassword;
@@ -547,9 +528,8 @@ class ToolsTest extends TestCase
     /**
      * @param bool|null $useSsl
      * @param string $expectedReturn
-     *
-     * @dataProvider providerGetProtocol
      */
+    #[DataProvider('providerGetProtocol')]
     public function testGetProtocol(?bool $useSsl, string $expectedReturn): void
     {
         $this->assertSame(Tools::getProtocol($useSsl), $expectedReturn);
@@ -568,9 +548,8 @@ class ToolsTest extends TestCase
      * @param int $expectedReturn
      * @param array{"price_tmp": float} $a
      * @param array{"price_tmp": float} $b
-     *
-     * @dataProvider providerCmpPriceAsc
      */
+    #[DataProvider('providerCmpPriceAsc')]
     public function testCmpPriceAsc(int $expectedReturn, $a, $b): void
     {
         $this->assertSame($expectedReturn, cmpPriceAsc($a, $b));
@@ -587,9 +566,8 @@ class ToolsTest extends TestCase
      * @param int $expectedReturn
      * @param array{"price_tmp": float} $a
      * @param array{"price_tmp": float} $b
-     *
-     * @dataProvider providerCmpPriceDesc
      */
+    #[DataProvider('providerCmpPriceDesc')]
     public function testCmpPriceDesc(int $expectedReturn, $a, $b): void
     {
         $this->assertSame($expectedReturn, cmpPriceDesc($a, $b));
@@ -605,9 +583,8 @@ class ToolsTest extends TestCase
     /**
      * @param string $expected
      * @param string $chars
-     *
-     * @dataProvider providerReplaceAccentedChars
      */
+    #[DataProvider('providerReplaceAccentedChars')]
     public function testReplaceAccentedChars(string $expected, string $chars): void
     {
         $this->assertSame(str_repeat($expected, mb_strlen($chars)), Tools::replaceAccentedChars($chars));
@@ -734,9 +711,8 @@ class ToolsTest extends TestCase
      * @param string $insertedArrayKey Key of the inserted array
      * @param array $insertedArrayData Which data insert to new array?
      * @param string $key Where to insert the new array?
-     *
-     * @dataProvider providerArrayInsertElementAfterKey
      */
+    #[DataProvider('providerArrayInsertElementAfterKey')]
     public function testArrayInsertElementAfterKey(array $expectedResult, array $originalArray, string $insertedArrayKey, array $insertedArrayData, string $key): void
     {
         $this->assertSame($expectedResult, Tools::arrayInsertElementAfterKey($originalArray, $key, $insertedArrayKey, $insertedArrayData));
@@ -817,9 +793,8 @@ class ToolsTest extends TestCase
      * This test verifies the rewrite rules to be written in the .htaccess file against the expected url segments
      *
      * @see Tools::generateHtaccess
-     *
-     * @dataProvider provideHtaccessRules
      */
+    #[DataProvider('provideHtaccessRules')]
     public function testHtaccessRewriteRules(string $rule, string $replacement, array $testCases)
     {
         $rule = "~$rule~";
@@ -1137,9 +1112,7 @@ class ToolsTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider providerIsPublicIp
-     */
+    #[DataProvider('providerIsPublicIp')]
     public function testIsPublicIp(bool $expected, string $ip): void
     {
         $this->assertSame($expected, Tools::isPublicIp($ip));
@@ -1163,9 +1136,8 @@ class ToolsTest extends TestCase
     /**
      * An IP literal is validated directly, without any DNS lookup, and is refused
      * whenever it is not publicly routable.
-     *
-     * @dataProvider providerResolvePublicIpsOnLiteral
      */
+    #[DataProvider('providerResolvePublicIpsOnLiteral')]
     public function testResolvePublicIpsOnLiteral(bool $expectedPublic, string $ip): void
     {
         $this->assertSame(
@@ -1201,9 +1173,7 @@ class ToolsTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider providerUntrustedUrlScheme
-     */
+    #[DataProvider('providerUntrustedUrlScheme')]
     public function testIsUntrustedUrlSchemeAllowed(bool $expected, string $scheme): void
     {
         $this->assertSame($expected, Tools::isUntrustedUrlSchemeAllowed($scheme));

@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\ExtraProperty;
 
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinition;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyScope;
@@ -27,9 +28,7 @@ use PrestaShop\PrestaShop\Core\ExtraProperty\Value\ExtraPropertyValueCaster;
  */
 class ExtraPropertyValueCasterTest extends TestCase
 {
-    /**
-     * @dataProvider castFromDbProvider
-     */
+    #[DataProvider('castFromDbProvider')]
     public function testCastFromDb(ExtraPropertyType $type, mixed $rawValue, bool $nullable, mixed $expected): void
     {
         $this->assertSame($expected, ExtraPropertyValueCaster::castFromDb($type, $rawValue, $nullable));
@@ -54,9 +53,7 @@ class ExtraPropertyValueCasterTest extends TestCase
         yield 'json null on nullable column stays null' => [ExtraPropertyType::JSON, null, true, null];
     }
 
-    /**
-     * @dataProvider castForDbProvider
-     */
+    #[DataProvider('castForDbProvider')]
     public function testCastForDb(ExtraPropertyDefinition $definition, mixed $value, mixed $expected): void
     {
         $this->assertSame($expected, ExtraPropertyValueCaster::castForDb($definition, $value));
@@ -92,9 +89,7 @@ class ExtraPropertyValueCasterTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider castDefaultValueForDbProvider
-     */
+    #[DataProvider('castDefaultValueForDbProvider')]
     public function testCastDefaultValueForDb(ExtraPropertyType $type, int|float|string|bool|null $value, ?string $expected): void
     {
         $this->assertSame($expected, ExtraPropertyValueCaster::castDefaultValueForDb($type, $value));
@@ -113,9 +108,7 @@ class ExtraPropertyValueCasterTest extends TestCase
         yield 'null stays null' => [ExtraPropertyType::STRING, null, null];
     }
 
-    /**
-     * @dataProvider castDefaultValueFromDbProvider
-     */
+    #[DataProvider('castDefaultValueFromDbProvider')]
     public function testCastDefaultValueFromDb(ExtraPropertyType $type, string $rawValue, int|float|string|bool $expected): void
     {
         $this->assertSame($expected, ExtraPropertyValueCaster::castDefaultValueFromDb($type, $rawValue));

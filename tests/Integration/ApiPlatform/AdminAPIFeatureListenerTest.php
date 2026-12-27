@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\ApiPlatform;
 
+use PHPUnit\Framework\Attributes\Depends;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagManager;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShop\PrestaShop\Core\Multistore\MultistoreConfig;
@@ -81,10 +82,9 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
     }
 
     /**
-     * @depends testAPIIsProtectedByDefault
-     *
      * @return string
      */
+    #[Depends('testAPIIsProtectedByDefault')]
     public function testGetBearerTokenWhenAdminAPIIsEnabled(): string
     {
         $bearerToken = $this->getBearerToken();
@@ -100,12 +100,11 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
     }
 
     /**
-     * @depends testGetBearerTokenWhenAdminAPIIsEnabled
-     *
      * @param string $bearerToken
      *
      * @return string
      */
+    #[Depends('testGetBearerTokenWhenAdminAPIIsEnabled')]
     public function testAccessTokenNotFoundAfterDisablingAdminAPI(string $bearerToken): string
     {
         // Disable the Admin API feature, we can't even get a token now
@@ -130,12 +129,11 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
     }
 
     /**
-     * @depends testAccessTokenNotFoundAfterDisablingAdminAPI
-     *
      * @param string $bearerToken
      *
      * @return string
      */
+    #[Depends('testAccessTokenNotFoundAfterDisablingAdminAPI')]
     public function testAdminAPIFeatureDisabled(string $bearerToken): string
     {
         // Endpoint is also no longer accessible
@@ -150,12 +148,11 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
     }
 
     /**
-     * @depends testAdminAPIFeatureDisabled
-     *
      * @param string $bearerToken
      *
      * @return string
      */
+    #[Depends('testAdminAPIFeatureDisabled')]
     public function testAdminAPIFeatureMultistoreEnabled(string $bearerToken): string
     {
         // Multistore enabled but it is not enough
@@ -176,12 +173,11 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
     }
 
     /**
-     * @depends testAdminAPIFeatureMultistoreEnabled
-     *
      * @param string $bearerToken
      *
      * @return string
      */
+    #[Depends('testAdminAPIFeatureMultistoreEnabled')]
     public function testAdminAPIFeatureMultistoreSuccess(string $bearerToken): string
     {
         // Enabled feature flag dedicated for authorization in multistore along with Admin API configuration
@@ -200,12 +196,11 @@ class AdminAPIFeatureListenerTest extends ApiTestCase
     }
 
     /**
-     * @depends testAdminAPIFeatureMultistoreSuccess
-     *
      * @param string $bearerToken
      *
      * @return string
      */
+    #[Depends('testAdminAPIFeatureMultistoreSuccess')]
     public function testAdminAPIWhenMultistoreEnabledButNotDedicatedFeatureFlag(string $bearerToken): string
     {
         // Admin API enabled, but not with multistore specific feature flag

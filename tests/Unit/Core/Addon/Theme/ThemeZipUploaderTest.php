@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Addon\Theme;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Addon\Theme\Exception\ThemeUploadException;
 use PrestaShop\PrestaShop\Core\Addon\Theme\ThemeZipUploader;
@@ -18,9 +19,7 @@ class ThemeZipUploaderTest extends TestCase
 {
     private const DUMMY_FILES_DIR = __DIR__ . '/../../../../Resources/dummyFile/';
 
-    /**
-     * @dataProvider provideZipArchives
-     */
+    #[DataProvider('provideZipArchives')]
     public function testUploadAcceptsZipArchive(string $fileName): void
     {
         // Not a real HTTP upload, so the move fails: reaching it proves the archive was accepted
@@ -37,9 +36,7 @@ class ThemeZipUploaderTest extends TestCase
         yield 'zip archive detected as Microsoft OOXML' => ['ooxml_detected_module.zip'];
     }
 
-    /**
-     * @dataProvider provideOtherFiles
-     */
+    #[DataProvider('provideOtherFiles')]
     public function testUploadRejectsFileThatIsNotZipArchive(string $fileName): void
     {
         $this->expectException(ThemeUploadException::class);

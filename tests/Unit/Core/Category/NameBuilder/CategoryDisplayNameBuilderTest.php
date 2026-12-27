@@ -7,6 +7,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Category\NameBuilder;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Category\Repository\CategoryRepository;
 use PrestaShop\PrestaShop\Core\Category\NameBuilder\CategoryDisplayNameBuilder;
@@ -17,13 +18,12 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 class CategoryDisplayNameBuilderTest extends TestCase
 {
     /**
-     * @dataProvider getDataForTestBuildsDisplayNames
-     *
      * @param CategoryDisplayNameBuilder $builder
      * @param string $categoryName
      * @param int $categoryId
      * @param string $expectedResult
      */
+    #[DataProvider('getDataForTestBuildsDisplayNames')]
     public function testBuildsDisplayNames(
         CategoryDisplayNameBuilder $builder,
         string $categoryName,

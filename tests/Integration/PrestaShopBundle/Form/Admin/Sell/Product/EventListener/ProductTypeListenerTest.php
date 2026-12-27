@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Form\Admin\Sell\Product\EventListener;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PrestaShop\PrestaShop\Adapter\Hook\HookInformationProvider;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductType;
@@ -32,12 +33,11 @@ class ProductTypeListenerTest extends FormListenerTestCase
     }
 
     /**
-     * @dataProvider getFormTypeExpectationsBasedOnProductType
-     *
      * @param string $productType
      * @param string $formTypeName
      * @param bool $shouldExist
      */
+    #[DataProvider('getFormTypeExpectationsBasedOnProductType')]
     public function testFormTypeExistsInFormDependingOnProductType(string $productType, string $formTypeName, bool $shouldExist): void
     {
         $form = $this->createForm(TestProductFormType::class);
@@ -100,11 +100,10 @@ class ProductTypeListenerTest extends FormListenerTestCase
      * request (PRE_SET_DATA and PRE_SUBMIT) so we must be sure that it doesn't create error because of fields no
      * present any more
      *
-     * @dataProvider getFormTypeSwitching
-     *
      * @param string $initialProductType
      * @param string $newProductType
      */
+    #[DataProvider('getFormTypeSwitching')]
     public function testFormTypeSwitching(string $initialProductType, string $newProductType): void
     {
         $form = $this->createForm(TestProductFormType::class);
@@ -129,12 +128,11 @@ class ProductTypeListenerTest extends FormListenerTestCase
     }
 
     /**
-     * @dataProvider getStockMovements
-     *
      * @param string $productType
      * @param array $movementsData
      * @param bool $shouldExist
      */
+    #[DataProvider('getStockMovements')]
     public function testStockMovementsRemovedBasedOnItsContent(string $productType, array $movementsData, bool $shouldExist): void
     {
         $formData = [
@@ -176,11 +174,10 @@ class ProductTypeListenerTest extends FormListenerTestCase
     }
 
     /**
-     * @dataProvider getVirtualData
-     *
      * @param array $formData
      * @param bool $ecotaxExpected
      */
+    #[DataProvider('getVirtualData')]
     public function testEcotaxForVirtualProduct(array $formData, bool $ecotaxExpected): void
     {
         $form = $this->createForm(TestProductFormType::class, [], $formData);
@@ -235,13 +232,12 @@ class ProductTypeListenerTest extends FormListenerTestCase
     }
 
     /**
-     * @dataProvider getExpectedSuppliers
-     *
      * @param string $formType
      * @param array $suppliers
      * @param bool $suppliersExpected
      * @param bool $productSuppliersExpected
      */
+    #[DataProvider('getExpectedSuppliers')]
     public function testSuppliers(string $formType, array $suppliers, bool $suppliersExpected, bool $productSuppliersExpected): void
     {
         $form = $this->createForm(TestProductFormType::class, ['suppliers' => $suppliers]);
@@ -267,10 +263,9 @@ class ProductTypeListenerTest extends FormListenerTestCase
     }
 
     /**
-     * @dataProvider getProductTypes
-     *
      * @param string $productType
      */
+    #[DataProvider('getProductTypes')]
     public function testExtraModules(string $productType): void
     {
         $form = $this->createForm(TestProductFormType::class);

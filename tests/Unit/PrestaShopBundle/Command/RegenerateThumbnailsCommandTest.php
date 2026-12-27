@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\PrestaShopBundle\Command;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
@@ -74,9 +75,7 @@ class RegenerateThumbnailsCommandTest extends TestCase
         $this->assertSame(Command::SUCCESS, $exitCode);
     }
 
-    /**
-     * @dataProvider validImageDomainsProvider
-     */
+    #[DataProvider('validImageDomainsProvider')]
     public function testAllValidImageDomains(ImageDomain $imageCategory): void
     {
         $this->commandBus->expects($this->once())->method('handle');
@@ -99,9 +98,7 @@ class RegenerateThumbnailsCommandTest extends TestCase
         $this->assertSame(Command::FAILURE, $exitCode);
     }
 
-    /**
-     * @dataProvider invalidImageDomainsProvider
-     */
+    #[DataProvider('invalidImageDomainsProvider')]
     public function testInvalidImageTypes($imageType): void
     {
         $this->commandBus->expects($this->never())->method('handle');
@@ -129,9 +126,7 @@ class RegenerateThumbnailsCommandTest extends TestCase
         $this->assertSame(Command::SUCCESS, $exitCode);
     }
 
-    /**
-     * @dataProvider invalidImageCasingProvider
-     */
+    #[DataProvider('invalidImageCasingProvider')]
     public function testInvalidCasingOrWhitespaceForImage(string $image): void
     {
         $this->commandBus->expects($this->never())->method('handle');

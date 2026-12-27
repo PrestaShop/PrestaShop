@@ -7,15 +7,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Translations;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\EntityTranslation\DataLangFactory;
 use PrestaShopBundle\Translation\TranslatorInterface;
 
 class DataLangFactoryTest extends TestCase
 {
-    /**
-     * @dataProvider provideTableNames
-     */
+    #[DataProvider('provideTableNames')]
     public function testItCreatesClassNamesFromTableNames(string $databasePrefix, string $tableName, string $expected)
     {
         $factory = new DataLangFactory(

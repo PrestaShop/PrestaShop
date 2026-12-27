@@ -8,6 +8,7 @@ namespace Tests\Unit\Core\FeatureFlag\Layer;
 
 use Generator;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\FeatureFlag\Layer\EnvLayer;
 
@@ -78,9 +79,7 @@ class EnvLayerTest extends TestCase
         $this->assertFalse($layer->canBeUsed(self::FEATURE_FLAG_TEST));
     }
 
-    /**
-     * @dataProvider provideEnabledValues
-     */
+    #[DataProvider('provideEnabledValues')]
     public function testIsEnabled(string $enabledValue)
     {
         $this->setEnv($enabledValue);
@@ -88,9 +87,7 @@ class EnvLayerTest extends TestCase
         $this->assertTrue($layer->isEnabled(self::FEATURE_FLAG_TEST));
     }
 
-    /**
-     * @dataProvider provideDisabledValues
-     */
+    #[DataProvider('provideDisabledValues')]
     public function testIsDisabled(string $disabledValue)
     {
         $this->setEnv($disabledValue);

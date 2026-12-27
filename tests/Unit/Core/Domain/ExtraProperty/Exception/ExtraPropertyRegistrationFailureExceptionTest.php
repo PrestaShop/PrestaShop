@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\ExtraProperty\Exception;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\ExtraProperty\Exception\ExtraPropertyRegistrationFailureException;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Exception\ExtraPropertyException;
@@ -20,9 +21,7 @@ use PrestaShop\PrestaShop\Core\ExtraProperty\Exception\ExtraPropertyRegistryExce
  */
 class ExtraPropertyRegistrationFailureExceptionTest extends TestCase
 {
-    /**
-     * @dataProvider coreExceptionProvider
-     */
+    #[DataProvider('coreExceptionProvider')]
     public function testFromCoreExceptionMapsTheReasonCodeAndKeepsThePrevious(ExtraPropertyException $coreException, int $expectedCode): void
     {
         $exception = ExtraPropertyRegistrationFailureException::fromCoreException($coreException, 'Failed to register.');

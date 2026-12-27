@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Domain\Import\Command;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Import\Command\StartImportJobCommand;
 use PrestaShop\PrestaShop\Core\Domain\Import\Exception\ImportJobConstraintException;
@@ -87,10 +88,9 @@ class StartImportJobCommandTest extends TestCase
     }
 
     /**
-     * @dataProvider provideInvalidConfigurations
-     *
      * @param array<string, mixed> $overrides
      */
+    #[DataProvider('provideInvalidConfigurations')]
     public function testItRefusesAnInvalidConfiguration(array $overrides, int $expectedCode): void
     {
         $this->expectException(ImportJobConstraintException::class);

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\PrestaShopBundle\DependencyInjection;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\DependencyInjection\CacheAdapterFactory;
 use Symfony\Component\Cache\Adapter\ApcuAdapter;
@@ -26,9 +27,7 @@ class CacheAdapterFactoryTest extends TestCase
         $this->cacheAdapterFactory = new CacheAdapterFactory();
     }
 
-    /**
-     * @dataProvider getAdapterClassesForDriver
-     */
+    #[DataProvider('getAdapterClassesForDriver')]
     public function testReturnValue(string $driver, string $expectedClass): void
     {
         if (

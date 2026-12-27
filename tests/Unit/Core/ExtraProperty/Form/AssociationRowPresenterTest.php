@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\ExtraProperty\Form;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Form\AssociationRowPresenter;
 
@@ -30,10 +31,9 @@ class AssociationRowPresenterTest extends TestCase
     }
 
     /**
-     * @dataProvider formRowsProvider
-     *
      * @param list<array{form_id: string, path: string, mode: string}> $expected
      */
+    #[DataProvider('formRowsProvider')]
     public function testFormRows(?string $raw, array $expected): void
     {
         $this->assertSame($expected, AssociationRowPresenter::formRows($raw));
@@ -75,10 +75,9 @@ class AssociationRowPresenterTest extends TestCase
     }
 
     /**
-     * @dataProvider gridRowsProvider
-     *
      * @param list<array{grid_id: string, column_id: string, mode: string}> $expected
      */
+    #[DataProvider('gridRowsProvider')]
     public function testGridRows(?string $raw, array $expected): void
     {
         $this->assertSame($expected, AssociationRowPresenter::gridRows($raw));
@@ -113,10 +112,9 @@ class AssociationRowPresenterTest extends TestCase
     }
 
     /**
-     * @dataProvider apiRowsProvider
-     *
      * @param list<array{uri: string, methods: string}> $expected
      */
+    #[DataProvider('apiRowsProvider')]
     public function testApiRows(?string $raw, array $expected): void
     {
         $this->assertSame($expected, AssociationRowPresenter::apiRows($raw));
