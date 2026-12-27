@@ -210,7 +210,7 @@ class MailTemplateTwigRendererTest extends TestCase
                 $this->equalTo($initialTemplate),
                 $this->equalTo($expectedVariables)
             )
-            ->will($this->returnCallback(function ($templateContent, array $templateVariables) {
+            ->will($this->returnCallback(function ($templateContent, array $templateVariables): string {
                 return $templateContent . '_transformed_' . $templateVariables['locale'];
             }))
         ;
@@ -276,7 +276,7 @@ class MailTemplateTwigRendererTest extends TestCase
             ->method('dispatchWithParameters')
             ->with(
                 $this->equalTo(MailTemplateRendererInterface::GET_MAIL_LAYOUT_TRANSFORMATIONS),
-                $this->callback(function (array $hookParameters) use ($mailLayout, $templateType, $transformationsCount) {
+                $this->callback(function (array $hookParameters) use ($mailLayout, $templateType, $transformationsCount): bool {
                     $this->assertEquals($mailLayout, $hookParameters['mailLayout']);
                     $this->assertEquals($templateType, $hookParameters['templateType']);
                     $this->assertInstanceOf(TransformationCollectionInterface::class, $hookParameters['layoutTransformations']);

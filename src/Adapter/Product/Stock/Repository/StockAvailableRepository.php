@@ -300,7 +300,7 @@ class StockAvailableRepository extends AbstractMultiShopObjectModelRepository
             ->setParameter('combinationId', $combinationId->getValue())
         ;
 
-        return array_map(static function (array $stock) {
+        return array_map(static function (array $stock): StockId {
             return new StockId((int) $stock['id_stock_available']);
         }, $qb->executeQuery()->fetchAllAssociative());
     }

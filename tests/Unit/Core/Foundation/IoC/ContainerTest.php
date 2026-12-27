@@ -29,7 +29,7 @@ class ContainerTest extends TestCase
 
     public function testBindByClosure()
     {
-        $this->container->bind('foo', function () {
+        $this->container->bind('foo', function (): string {
             return 'FOO';
         });
 
@@ -46,7 +46,7 @@ class ContainerTest extends TestCase
 
     public function testBindByClosureInstanceNotSharedByDefault()
     {
-        $this->container->bind('different', function () {
+        $this->container->bind('different', function (): Dummy {
             return new Dummy();
         });
 
@@ -58,7 +58,7 @@ class ContainerTest extends TestCase
 
     public function testBindByClosureInstanceSharedIfExplicitelyRequired()
     {
-        $this->container->bind('same', function () {
+        $this->container->bind('same', function (): Dummy {
             return new Dummy();
         }, true);
 
@@ -144,7 +144,7 @@ class ContainerTest extends TestCase
     {
         $this->container->bind(
             'Tests\Unit\Core\Foundation\IoC\Fixtures\DepBuiltByClosure',
-            function () {
+            function (): DepBuiltByClosure {
                 return new DepBuiltByClosure(42);
             }
         );

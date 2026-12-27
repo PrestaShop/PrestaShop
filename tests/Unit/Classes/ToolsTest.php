@@ -1127,7 +1127,7 @@ class ToolsTest extends TestCase
     {
         return array_filter(
             $this->providerIsPublicIp(),
-            function (array $case) {
+            function (array $case): bool {
                 return (bool) filter_var($case[1], FILTER_VALIDATE_IP);
             }
         );
@@ -1215,7 +1215,7 @@ class ToolsTest extends TestCase
         $this->assertSame(2, $copy->getNumberOfRequiredParameters());
         $this->assertSame(
             ['source', 'destination', 'stream_context'],
-            array_map(function (ReflectionParameter $p) {
+            array_map(function (ReflectionParameter $p): string {
                 return $p->getName();
             }, $copy->getParameters())
         );

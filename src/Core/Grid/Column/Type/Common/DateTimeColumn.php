@@ -58,7 +58,7 @@ final class DateTimeColumn extends AbstractColumn
             ->setAllowedTypes('clickable', 'bool')
             ->setNormalizer(
                 'format',
-                function (Options $options, $value) {
+                function (Options $options, $value): string {
                     return strtr($value, self::FORMAT_NORMALIZATION_MAP);
                 }
             );

@@ -53,8 +53,8 @@ class ChangeOrdersStatusType extends AbstractType
                 static function ($orderIds) {
                     return $orderIds;
                 },
-                static function (array $orderIds) {
-                    return array_map(static function ($orderId) {
+                static function (array $orderIds): array {
+                    return array_map(static function ($orderId): int {
                         return (int) $orderId;
                     }, $orderIds);
                 }

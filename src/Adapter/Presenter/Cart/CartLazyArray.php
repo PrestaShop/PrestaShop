@@ -314,7 +314,7 @@ class CartLazyArray extends AbstractLazyArray
 
         $discounts = $this->cart->getDiscounts();
         $customerId = $this->cart->id_customer;
-        $discounts = array_filter($discounts, function ($discount) use ($cartRulesIds, $customerId) {
+        $discounts = array_filter($discounts, function ($discount) use ($cartRulesIds, $customerId): bool {
             $voucherCustomerId = (int) $discount['id_customer'];
             $voucherIsRestrictedToASingleCustomer = ($voucherCustomerId !== 0);
             $voucherIsEmptyCode = empty($discount['code']);

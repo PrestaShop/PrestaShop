@@ -149,7 +149,7 @@ class AttachmentRepository extends AbstractObjectModelRepository
      */
     private function addLocalizedValues(array $results): array
     {
-        $attachmentIds = array_map(function (array $result) {
+        $attachmentIds = array_map(function (array $result): int {
             return (int) $result['id_attachment'];
         }, $results);
 

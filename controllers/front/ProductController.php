@@ -1124,7 +1124,7 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
             if (!Product::isAvailableWhenOutOfStock($this->product->out_of_stock)) {
                 $availableProductAttributes = array_filter(
                     $productCombinations,
-                    function ($elem) {
+                    function ($elem): bool {
                         return $elem['quantity'] > 0;
                     }
                 );
@@ -1134,7 +1134,7 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
             $availableProductAttribute = array_filter(
                 $availableProductAttributes,
-                function ($elem) use ($checkedIdProductAttribute) {
+                function ($elem) use ($checkedIdProductAttribute): bool {
                     return $elem['id_product_attribute'] == $checkedIdProductAttribute;
                 }
             );
@@ -1145,7 +1145,7 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
                     // first lets get information of the selected combination.
                     $checkProductAttribute = array_filter(
                         $productCombinations,
-                        function ($elem) use ($checkedIdProductAttribute) {
+                        function ($elem) use ($checkedIdProductAttribute): bool {
                             return $elem['id_product_attribute'] == $checkedIdProductAttribute || (!$checkedIdProductAttribute && $elem['default_on']);
                         }
                     );
@@ -1155,7 +1155,7 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
                         foreach ($checkProductAttribute as $key => $attribute) {
                             $alternativeAttribute = array_filter(
                                 $availableProductAttributes,
-                                function ($elem) use ($attribute) {
+                                function ($elem) use ($attribute): bool {
                                     return $elem['id_attribute'] == $attribute['id_attribute'] && !$elem['is_color_group'];
                                 }
                             );
@@ -1166,7 +1166,7 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
                         if (count($alternativeProductAttribute)) {
                             // if alternative combination is found, order the list by quantity to use the one with more stock.
-                            usort($alternativeProductAttribute, function ($a, $b) {
+                            usort($alternativeProductAttribute, function ($a, $b): int {
                                 if ($a['quantity'] == $b['quantity']) {
                                     return 0;
                                 }

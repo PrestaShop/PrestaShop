@@ -1831,7 +1831,7 @@ abstract class ModuleCore implements ModuleInterface
             }
         }
 
-        usort($module_list, function ($a, $b) {
+        usort($module_list, function ($a, $b): int {
             return strnatcasecmp($a->displayName, $b->displayName);
         });
         if ($errors) {

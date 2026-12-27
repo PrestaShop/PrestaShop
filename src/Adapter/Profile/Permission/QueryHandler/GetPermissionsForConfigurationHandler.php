@@ -227,7 +227,7 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
             // Allow only whitelisted elements
             $permissions[$profile['id']] = array_filter(
                 Profile::getProfileAccesses($profile['id']),
-                function ($item) {
+                function ($item): bool {
                     return in_array($item['id_tab'], $this->whitelist);
                 }
             );
@@ -339,7 +339,7 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
         foreach ($profiles as $profile) {
             $profilePermissionsForModules[$profile['id']] = Module::getModulesAccessesByIdProfile($profile['id']);
 
-            uasort($profilePermissionsForModules[$profile['id']], function ($a, $b) {
+            uasort($profilePermissionsForModules[$profile['id']], function ($a, $b): int {
                 // For the reference https://github.com/PrestaShop/PrestaShop/pull/12428/files#r267703322
                 $a['name'] = $a['name'] ?? '';
                 $b['name'] = $b['name'] ?? '';

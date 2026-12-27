@@ -46,7 +46,7 @@ class EntityLinkBuilderFactoryTest extends TestCase
 
         $builderMock
             ->method('canBuild')
-            ->willReturnCallback(function ($entity) use ($managedEntities) {
+            ->willReturnCallback(function ($entity) use ($managedEntities): bool {
                 return in_array($entity, $managedEntities);
             })
         ;

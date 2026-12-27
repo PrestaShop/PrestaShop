@@ -39,7 +39,7 @@ final class GetLanguageForEditingHandler implements GetLanguageForEditingHandler
             $language->date_format_full,
             (bool) $language->is_rtl,
             (bool) $language->active,
-            array_map(function ($shopId) { return (int) $shopId; }, $language->getAssociatedShops())
+            array_map(function ($shopId): int { return (int) $shopId; }, $language->getAssociatedShops())
         );
     }
 

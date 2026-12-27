@@ -160,7 +160,7 @@ class PricesFillerTest extends ProductFillerTestCase
         ;
         $numberExtractor
             ->method('extract')
-            ->willReturnCallback(function (Product $product, string $propertyPath) {
+            ->willReturnCallback(function (Product $product, string $propertyPath): DecimalNumber {
                 return new DecimalNumber((string) $product->{$propertyPath});
             })
         ;

@@ -247,7 +247,7 @@ class ModuleParser
     protected function getModuleMethods(array $statements): array
     {
         /** @var Node\Stmt\ClassMethod[] $classMethods */
-        $classMethods = $this->nodeFinder->find($statements, static function (Node $node) {
+        $classMethods = $this->nodeFinder->find($statements, static function (Node $node): bool {
             return $node instanceof Node\Stmt\ClassMethod;
         });
 
@@ -315,7 +315,7 @@ class ModuleParser
         $classAliases = [];
 
         // Get aliases based on use statements
-        $useNodes = $this->nodeFinder->find($statements, static function (Node $node) {
+        $useNodes = $this->nodeFinder->find($statements, static function (Node $node): bool {
             return $node instanceof Node\Stmt\UseUse;
         });
         /** @var Node\Stmt\UseUse $useStatement */
@@ -346,7 +346,7 @@ class ModuleParser
     protected function getModuleConstants(array $statements, array $classAliases): array
     {
         // Get aliases based on module class name
-        $classConstNodes = $this->nodeFinder->find($statements, static function (Node $node) {
+        $classConstNodes = $this->nodeFinder->find($statements, static function (Node $node): bool {
             return $node instanceof Node\Stmt\ClassConst;
         });
         if (empty($classConstNodes)) {
@@ -354,7 +354,7 @@ class ModuleParser
         }
 
         /** @var Node\Const_[] $constNodes */
-        $constNodes = $this->nodeFinder->find($statements, static function (Node $node) {
+        $constNodes = $this->nodeFinder->find($statements, static function (Node $node): bool {
             return $node instanceof Node\Const_;
         });
         if (empty($constNodes)) {

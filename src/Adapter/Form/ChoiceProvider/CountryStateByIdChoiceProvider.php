@@ -68,7 +68,7 @@ final class CountryStateByIdChoiceProvider implements ConfigurableFormChoiceProv
      */
     private function allowIdCountryGreaterThanZero(OptionsResolver $resolver)
     {
-        $resolver->setAllowedValues('id_country', function ($value) {
+        $resolver->setAllowedValues('id_country', function ($value): bool {
             return 0 < $value;
         });
     }

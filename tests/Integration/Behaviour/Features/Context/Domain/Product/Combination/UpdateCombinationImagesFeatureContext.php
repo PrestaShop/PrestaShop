@@ -23,7 +23,7 @@ class UpdateCombinationImagesFeatureContext extends AbstractCombinationFeatureCo
      */
     public function associateCombinationImages(array $imageReferences, string $combinationReference): void
     {
-        $imageIds = array_map(function (string $imageReference) {
+        $imageIds = array_map(function (string $imageReference): int {
             return (int) $this->getSharedStorage()->get($imageReference);
         }, $imageReferences);
 

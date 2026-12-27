@@ -265,7 +265,7 @@ class FolderThemeCatalogTest extends TestCase
             ->method('dispatchWithParameters')
             ->with(
                 $this->equalTo(ThemeCatalogInterface::LIST_MAIL_THEMES_HOOK),
-                $this->callback(function (array $parameters) use ($layoutsCount) {
+                $this->callback(function (array $parameters) use ($layoutsCount): bool {
                     $this->assertInstanceOf(ThemeCollectionInterface::class, $parameters['mailThemes']);
                     /** @var ThemeInterface $theme */
                     $theme = $parameters['mailThemes'][0];

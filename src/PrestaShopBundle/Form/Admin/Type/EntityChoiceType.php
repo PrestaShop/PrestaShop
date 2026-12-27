@@ -30,7 +30,7 @@ final class EntityChoiceType extends AbstractType
                 'input' => 'entity',
             ])
             ->setAllowedValues('input', ['entity', 'id'])
-            ->setNormalizer('input', static function (Options $options, string $value) {
+            ->setNormalizer('input', static function (Options $options, string $value): string {
                 if ('id' !== $value || !$options['multiple']) {
                     return $value;
                 }

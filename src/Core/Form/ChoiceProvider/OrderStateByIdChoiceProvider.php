@@ -75,7 +75,7 @@ final class OrderStateByIdChoiceProvider implements FormChoiceProviderInterface,
 
         // Filters on non-deleted order state
         // or deleted & active order state
-        $orderStates = array_filter($orderStates, function (array $item) use ($options) {
+        $orderStates = array_filter($orderStates, function (array $item) use ($options): bool {
             if ($item['deleted'] == 1) {
                 if (isset($options['include_deleted']) && !$options['include_deleted']) {
                     return false;
@@ -125,7 +125,7 @@ final class OrderStateByIdChoiceProvider implements FormChoiceProviderInterface,
      */
     protected function updateOrderStatesNames(array $orderStates): array
     {
-        return array_map(function (array $item) {
+        return array_map(function (array $item): array {
             $item['name'] .= $item['deleted'] == 1 ? ' ' . $this->translator->trans('(deleted)', [], 'Admin.Global') : '';
 
             return $item;

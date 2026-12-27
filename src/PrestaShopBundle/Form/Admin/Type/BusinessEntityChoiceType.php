@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Form\Admin\Type;
 
+use Closure;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShopBundle\Entity\B2B\BusinessEntity;
 use PrestaShopBundle\Entity\Repository\BusinessEntityRepository;
@@ -34,7 +35,7 @@ final class BusinessEntityChoiceType extends AbstractType
                 'class' => BusinessEntity::class,
                 'choice_label' => 'name',
                 'shop_ids' => fn (Options $options) => $this->shopContext->isAllShopContext() ? null : $this->shopContext->getAssociatedShopIds(),
-                'query_builder' => static function (Options $options) {
+                'query_builder' => static function (Options $options): Closure {
                     return static fn (BusinessEntityRepository $repository) => $repository->createByShopIdsQueryBuilder($options['shop_ids']);
                 },
             ])

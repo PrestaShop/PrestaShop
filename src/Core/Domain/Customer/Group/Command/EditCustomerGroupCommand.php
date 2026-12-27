@@ -123,7 +123,7 @@ class EditCustomerGroupCommand
      */
     public function setShopIds(array $shopIds): self
     {
-        $this->shopIds = array_map(function (int $shopId) {
+        $this->shopIds = array_map(function (int $shopId): ShopId {
             return new ShopId($shopId);
         }, $shopIds);
 

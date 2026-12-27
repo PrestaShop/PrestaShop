@@ -164,7 +164,7 @@ class CartPresenter implements PresenterInterface
                 }
             }
 
-            usort($customizations, function (array $a, array $b) {
+            usort($customizations, function (array $a, array $b): int {
                 if (
                     $a['quantity'] > $b['quantity']
                     || count($a['fields']) > count($b['fields'])

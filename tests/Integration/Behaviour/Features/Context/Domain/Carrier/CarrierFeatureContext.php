@@ -453,7 +453,7 @@ class CarrierFeatureContext extends AbstractDomainFeatureContext
             new GetAvailableCarriers($productQuantities, $this->referenceToId($address), $currentCarrierId)
         );
 
-        $actualAvailable = array_map(function ($carrierSummary) {
+        $actualAvailable = array_map(function ($carrierSummary): array {
             return ['name' => $carrierSummary->getName()];
         }, $carriersResult->getAvailableCarriers());
 

@@ -67,7 +67,7 @@ class DemoModeEnabledListener
 
         $url = $this->router->generate($demoRestricted->getRedirectRoute(), $routeParametersToKeep);
 
-        $event->setController(function () use ($url) {
+        $event->setController(function () use ($url): RedirectResponse {
             return new RedirectResponse($url);
         });
     }

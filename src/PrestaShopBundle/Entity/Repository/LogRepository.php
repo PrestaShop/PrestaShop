@@ -95,10 +95,10 @@ class LogRepository implements RepositoryInterface
     {
         $employeeTable = $this->databasePrefix . 'employee';
         $queryBuilder = $this->connection->createQueryBuilder();
-        $wheres = array_filter($filters['filters'], function ($value) {
+        $wheres = array_filter($filters['filters'], function ($value): bool {
             return !empty($value);
         });
-        $scalarFilters = array_filter($wheres, function ($key) {
+        $scalarFilters = array_filter($wheres, function ($key): bool {
             return !in_array($key, ['date_from', 'date_to', 'employee'], true);
         }, ARRAY_FILTER_USE_KEY);
 

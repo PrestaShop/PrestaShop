@@ -1079,7 +1079,7 @@ class CartRuleCore extends ObjectModel
             // Use DiscountApplicationService to determine which discounts to apply and their priority order
             $existingCartRuleIds = array_filter(
                 array_column($otherCartRules, 'id_cart_rule'),
-                function ($id) {
+                function ($id): bool {
                     return $id != $this->id;
                 }
             );

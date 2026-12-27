@@ -183,7 +183,7 @@ class SchemaSynchronizer implements OpenApiSchemaAdapterInterface
 
             if (!empty($properties)) {
                 return array_values(array_unique(array_merge(
-                    array_filter($properties, function ($property) {
+                    array_filter($properties, function ($property): bool {
                         return !in_array($property, ['@context', '@id', '@type']);
                     }),
                     $this->getConstructorParameters($resourceClass)

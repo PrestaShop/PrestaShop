@@ -41,7 +41,7 @@ class OrderShipmentCreator
             $shipment->setShippedAt(null);
             $shipment->setCancelledAt(null);
 
-            $productWeight = array_map(function ($product) {
+            $productWeight = array_map(function ($product): int|float {
                 return $product['weight'] * $product['quantity'];
             }, $products['product_list']);
 

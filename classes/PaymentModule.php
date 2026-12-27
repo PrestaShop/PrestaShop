@@ -1250,7 +1250,7 @@ abstract class PaymentModuleCore extends Module
         $physicalProductsByCarrier = [];
 
         foreach ($productsByCarrier as $carrierId => $products) {
-            $filteredProducts = array_filter($products['product_list'], function (array $product) {
+            $filteredProducts = array_filter($products['product_list'], function (array $product): bool {
                 return !$product['is_virtual'];
             });
 

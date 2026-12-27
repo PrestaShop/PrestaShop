@@ -29,7 +29,7 @@ $yamlParametersFilepath = $configDirectory . '/parameters.yml';
 
 $filesystem = new Filesystem();
 
-$exportPhpConfigFile = function ($config, $destination) use ($filesystem) {
+$exportPhpConfigFile = function ($config, $destination) use ($filesystem): bool {
     try {
         $filesystem->dumpFile($destination, '<?php return '.var_export($config, true).';'."\n");
     } catch (IOException $e) {

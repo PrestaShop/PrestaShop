@@ -6,6 +6,7 @@
 
 namespace PrestaShopBundle\Entity;
 
+use Closure;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -192,8 +193,8 @@ class AdminFilter
      */
     public static function sanitizeFilterParameters(array $filter): mixed
     {
-        $filterMinMax = function ($filter) {
-            return function ($subject) use ($filter) {
+        $filterMinMax = function ($filter): Closure {
+            return function ($subject) use ($filter): string {
                 $operator = null;
 
                 if (str_contains($subject, '<=')) {

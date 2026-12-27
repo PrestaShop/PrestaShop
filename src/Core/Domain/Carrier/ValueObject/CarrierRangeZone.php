@@ -83,7 +83,7 @@ class CarrierRangeZone
         $min = 0;
 
         // First, we need to sort by range from
-        usort($ranges, function ($a, $b) {
+        usort($ranges, function ($a, $b): int {
             return $a['range_from'] <=> $b['range_from'];
         });
 

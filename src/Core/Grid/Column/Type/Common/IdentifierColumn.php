@@ -43,7 +43,7 @@ final class IdentifierColumn extends AbstractColumn
             ->setAllowedTypes('with_bulk_field', 'bool')
             ->setAllowedTypes('bulk_field', ['string', 'null'])
             ->setAllowedTypes('clickable', 'bool')
-            ->setAllowedValues('preview', function ($previewColumn) {
+            ->setAllowedValues('preview', function ($previewColumn): bool {
                 return $previewColumn instanceof PreviewColumn || $previewColumn === null;
             })
         ;

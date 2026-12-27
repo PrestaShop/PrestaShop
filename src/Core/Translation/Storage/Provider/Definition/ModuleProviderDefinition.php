@@ -49,7 +49,7 @@ class ModuleProviderDefinition extends AbstractCoreProviderDefinition
      */
     public function getFilenameFilters(): array
     {
-        return array_map(function (string $filenameFilter) {
+        return array_map(function (string $filenameFilter): string {
             return sprintf($filenameFilter, preg_quote(DomainHelper::buildModuleBaseDomain($this->moduleName)));
         }, self::FILENAME_FILTERS_REGEX);
     }
@@ -59,7 +59,7 @@ class ModuleProviderDefinition extends AbstractCoreProviderDefinition
      */
     public function getTranslationDomains(): array
     {
-        return array_map(function (string $translationDomain) {
+        return array_map(function (string $translationDomain): string {
             return sprintf($translationDomain, preg_quote(DomainHelper::buildModuleBaseDomain($this->moduleName)));
         }, self::TRANSLATION_DOMAINS_REGEX);
     }

@@ -37,7 +37,7 @@ class SplitShipmentType extends AbstractType
 
         $selectedProducts = array_filter(
             $options['data']['products'],
-            function ($product) {
+            function ($product): bool {
                 return !empty($product['selected']);
             }
         );

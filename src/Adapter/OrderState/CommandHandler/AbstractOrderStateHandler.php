@@ -40,7 +40,7 @@ abstract class AbstractOrderStateHandler
         $haveMissingTemplates = (
             empty($orderState->template)
             || !is_array($orderState->template)
-            || count($orderState->template) != count(array_filter($orderState->template, function ($v) {
+            || count($orderState->template) != count(array_filter($orderState->template, function ($v): bool {
                 return (bool) strlen($v);
             }))
         );

@@ -52,7 +52,7 @@ class CheckoutPersonalInformationStepCore extends AbstractCheckoutStep
             $this->registerForm->fillWith($requestParameters);
             $hookResult = array_reduce(
                 Hook::exec('actionSubmitAccountBefore', [], null, true),
-                function ($carry, $item) {
+                function ($carry, $item): bool {
                     return $carry && $item;
                 },
                 true

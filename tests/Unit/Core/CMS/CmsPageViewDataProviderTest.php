@@ -37,7 +37,7 @@ class CmsPageViewDataProviderTest extends TestCase
         $queryBus = $this->createMock(CommandBusInterface::class);
         // The root has nothing above it, so the parent must not even be looked up
         $queryBus->method('handle')->willReturnCallback(
-            function ($query) {
+            function ($query): Breadcrumb {
                 $this->assertNotInstanceOf(GetCmsPageParentCategoryIdForRedirection::class, $query);
 
                 return new Breadcrumb([]);
@@ -55,7 +55,7 @@ class CmsPageViewDataProviderTest extends TestCase
         // The breadcrumb still answers, only the parent lookup fails: a listing that can be
         // drawn must not lose its back link over it
         $queryBus->method('handle')->willReturnCallback(
-            function ($query) {
+            function ($query): Breadcrumb {
                 if ($query instanceof GetCmsPageParentCategoryIdForRedirection) {
                     throw new CmsPageCategoryException('parent is unreachable');
                 }

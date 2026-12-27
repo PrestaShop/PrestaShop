@@ -162,7 +162,7 @@ abstract class AdminStatsTabControllerCore extends AdminController
         $moduleList = Hook::getHookModuleExecList('displayAdminStatsModules');
         if (true === is_array($moduleList)) {
             return array_map(
-                function ($moduleArray) {
+                function ($moduleArray): array {
                     return ['name' => $moduleArray['module']];
                 },
                 $moduleList

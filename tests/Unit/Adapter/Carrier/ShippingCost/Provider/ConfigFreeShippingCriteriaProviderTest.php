@@ -57,7 +57,7 @@ class ConfigFreeShippingCriteriaProviderTest extends TestCase
     {
         $context = $this->createContext(2, 5); // currencyId = 2, zoneId = 5
 
-        $this->configuration->method('get')->willReturnCallback(function ($key) {
+        $this->configuration->method('get')->willReturnCallback(function ($key): string|false {
             if ($key === 'PS_SHIPPING_FREE_PRICE') {
                 return '100.00';
             }
@@ -139,7 +139,7 @@ class ConfigFreeShippingCriteriaProviderTest extends TestCase
     {
         $context = $this->createContext(2, 5);
 
-        $this->configuration->method('get')->willReturnCallback(function ($key) {
+        $this->configuration->method('get')->willReturnCallback(function ($key): string|false {
             if ($key === 'PS_SHIPPING_FREE_PRICE') {
                 return '100.00';
             }

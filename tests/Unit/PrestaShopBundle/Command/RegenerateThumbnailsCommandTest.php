@@ -39,7 +39,7 @@ class RegenerateThumbnailsCommandTest extends TestCase
         $this->commandBus->expects($this->once())
             ->method('handle')
             ->with(
-                $this->callback(function (DomainRegenerateThumbnailsCommand $command) use ($imageType) {
+                $this->callback(function (DomainRegenerateThumbnailsCommand $command) use ($imageType): bool {
                     return $command->getImage() === ImageDomain::PRODUCTS->value
                         && $command->getImageTypeId() === $imageType
                         && $command->erasePreviousImages() === true;
@@ -60,7 +60,7 @@ class RegenerateThumbnailsCommandTest extends TestCase
         $this->commandBus->expects($this->once())
             ->method('handle')
             ->with(
-                $this->callback(function (DomainRegenerateThumbnailsCommand $command) use ($imageType) {
+                $this->callback(function (DomainRegenerateThumbnailsCommand $command) use ($imageType): bool {
                     return $command->getImage() === ImageDomain::PRODUCTS->value
                         && $command->getImageTypeId() === $imageType
                         && $command->erasePreviousImages() === true;
@@ -115,7 +115,7 @@ class RegenerateThumbnailsCommandTest extends TestCase
     {
         $this->commandBus->expects($this->once())
             ->method('handle')
-            ->with($this->callback(function (DomainRegenerateThumbnailsCommand $command) {
+            ->with($this->callback(function (DomainRegenerateThumbnailsCommand $command): bool {
                 return $command->erasePreviousImages() === false;
             }));
 

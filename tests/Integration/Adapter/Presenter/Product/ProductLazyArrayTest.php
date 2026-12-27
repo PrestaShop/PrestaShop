@@ -265,7 +265,7 @@ class ProductLazyArrayTest extends TestCase
         // We will need to fake Prestashop default labels set in configuration
         $this->mockConfiguration
             ->method('get')
-            ->willReturnCallback(function (string $key) use ($language) {
+            ->willReturnCallback(function (string $key) use ($language): array|bool {
                 if ('PS_LABEL_OOS_PRODUCTS_BOD' === $key) {
                     return [
                         $language->id => self::CONFIGURATION_NOT_AVAILABLE_LABEL,
@@ -394,7 +394,7 @@ class ProductLazyArrayTest extends TestCase
 
         $this->mockConfiguration
             ->method('get')
-            ->willReturnCallback(function (string $key) use ($language) {
+            ->willReturnCallback(function (string $key) use ($language): array|bool {
                 if ('PS_LABEL_DELIVERY_TIME_AVAILABLE' === $key) {
                     return [
                         $language->id => self::PRODUCT_DELIVERY_TIME_AVAILABLE,
@@ -1048,7 +1048,7 @@ class ProductLazyArrayTest extends TestCase
 
         $this->mockConfiguration
             ->method('getBoolean')
-            ->willReturnCallback(function (string $key) use ($configOrderOutOfStock) {
+            ->willReturnCallback(function (string $key) use ($configOrderOutOfStock): bool {
                 if ($key === 'PS_ORDER_OUT_OF_STOCK') {
                     return $configOrderOutOfStock;
                 }
@@ -1058,7 +1058,7 @@ class ProductLazyArrayTest extends TestCase
         ;
         $this->mockConfiguration
             ->method('get')
-            ->willReturnCallback(function (string $key) use ($language) {
+            ->willReturnCallback(function (string $key) use ($language): array|bool {
                 if ($key === 'PS_LABEL_OOS_PRODUCTS_BOD') {
                     return [
                         $language->id => 'Out-of-Stock',

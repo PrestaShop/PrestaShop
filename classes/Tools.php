@@ -3129,7 +3129,7 @@ exit;
             return [];
         }
 
-        $directoryList = array_map(function ($path) {
+        $directoryList = array_map(function ($path): string {
             return substr($path, strrpos($path, '/') + 1);
         }, $directoryList);
 
@@ -4250,7 +4250,7 @@ exit;
             return;
         }
 
-        $sort_function = function ($a, $b) use ($column) {
+        $sort_function = function ($a, $b) use ($column): int {
             return $b[$column] > $a[$column] ? 1 : -1;
         };
 

@@ -126,7 +126,7 @@ class ProductSupplierUpdater
             // Loop through all combinations to check if they have a matching association if not it will need to be created
             foreach ($combinationIds as $combinationId) {
                 // Search matching association by combination, if none is found the association is missing
-                $matchingAssociations = array_filter($supplierAssociations, function (ProductSupplierAssociation $association) use ($combinationId) {
+                $matchingAssociations = array_filter($supplierAssociations, function (ProductSupplierAssociation $association) use ($combinationId): bool {
                     return $association->getCombinationId()->getValue() === $combinationId->getValue();
                 });
 

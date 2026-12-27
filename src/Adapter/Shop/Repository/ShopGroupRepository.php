@@ -116,7 +116,7 @@ class ShopGroupRepository extends AbstractObjectModelRepository
      */
     public function getShopsFromGroup(ShopGroupId $shopGroupId): array
     {
-        return array_map(static function (array $shop) {
+        return array_map(static function (array $shop): ShopId {
             return new ShopId((int) $shop['id_shop']);
         }, $this->connection
             ->createQueryBuilder()

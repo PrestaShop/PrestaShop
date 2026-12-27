@@ -76,7 +76,7 @@ class ImageRetriever
         $images = array_map(function (array $image) use (
             $productInstance,
             $imageToCombinations
-        ) {
+        ): array {
             // Now let's fetch extra information about thumbnail sizes etc. and add this information.
             $finalImage = array_merge(
                 $image,
@@ -248,7 +248,7 @@ class ImageRetriever
         }
 
         // Sort thumbnails by size
-        uasort($urls, function (array $a, array $b) {
+        uasort($urls, function (array $a, array $b): int {
             return $a['width'] * $a['height'] > $b['width'] * $b['height'] ? 1 : -1;
         });
 
@@ -480,7 +480,7 @@ class ImageRetriever
             }
         }
 
-        uasort($urls, function (array $a, array $b) {
+        uasort($urls, function (array $a, array $b): int {
             return $a['width'] * $a['height'] > $b['width'] * $b['height'] ? 1 : -1;
         });
 

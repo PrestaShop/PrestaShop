@@ -101,7 +101,7 @@ final class GridPresenter implements GridPresenterInterface
 
             // If the required filter is not set the position column is not displayed
             if (null !== $requiredFilter && empty($searchCriteria->getFilters()[$requiredFilter])) {
-                $columns = array_filter($columns, function (array $column) use ($positionColumn) {
+                $columns = array_filter($columns, function (array $column) use ($positionColumn): bool {
                     return $column['id'] !== $positionColumn->getId();
                 });
             } elseif (strtolower($positionColumn->getId()) == strtolower($searchCriteria->getOrderBy())) {

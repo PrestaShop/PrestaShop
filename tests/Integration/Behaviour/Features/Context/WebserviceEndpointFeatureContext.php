@@ -238,7 +238,7 @@ class WebserviceEndpointFeatureContext extends AbstractPrestaShopFeatureContext
      */
     public function assertWebserviceError(int $errorCode, string $errorMessage): void
     {
-        $errors = $this->lastOutput->filter('prestashop > errors > error')->each(function ($item) {
+        $errors = $this->lastOutput->filter('prestashop > errors > error')->each(function ($item): array {
             return [
                 'code' => (int) $item->filter('code')->text(),
                 'message' => $item->filter('message')->text(),
@@ -260,7 +260,7 @@ class WebserviceEndpointFeatureContext extends AbstractPrestaShopFeatureContext
      */
     public function assertWebserviceErrorCode(int $errorCode): void
     {
-        $errors = $this->lastOutput->filter('prestashop > errors > error')->each(function ($item) {
+        $errors = $this->lastOutput->filter('prestashop > errors > error')->each(function ($item): int {
             return (int) $item->filter('code')->text();
         });
 

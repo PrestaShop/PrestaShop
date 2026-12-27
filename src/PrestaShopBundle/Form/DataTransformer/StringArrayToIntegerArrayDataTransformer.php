@@ -32,7 +32,7 @@ final class StringArrayToIntegerArrayDataTransformer implements DataTransformerI
             return $value;
         }
 
-        return array_map(function ($item) {
+        return array_map(function ($item): int {
             return (int) $item;
         }, $value);
     }

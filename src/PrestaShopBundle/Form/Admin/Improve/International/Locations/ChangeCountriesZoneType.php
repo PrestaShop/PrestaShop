@@ -41,8 +41,8 @@ final class ChangeCountriesZoneType extends AbstractType
                 static function ($countryIds) {
                     return $countryIds;
                 },
-                static function (array $countryIds) {
-                    return array_map(static function ($countryId) {
+                static function (array $countryIds): array {
+                    return array_map(static function ($countryId): int {
                         return (int) $countryId;
                     }, $countryIds);
                 }

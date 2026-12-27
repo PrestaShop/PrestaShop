@@ -92,7 +92,7 @@ class Hashing
         $this->hashMethods = [
             'bcrypt' => [
                 'option' => [],
-                'hash' => function ($passwd, $staticSalt, $option) {
+                'hash' => function ($passwd, $staticSalt, $option): string {
                     /* @phpstan-ignore-next-line */
                     return password_hash($passwd, PASSWORD_BCRYPT);
                 },
@@ -114,10 +114,10 @@ class Hashing
             ],
             'md5' => [
                 'option' => [],
-                'hash' => function ($passwd, $staticSalt, $option) {
+                'hash' => function ($passwd, $staticSalt, $option): string {
                     return md5($staticSalt . $passwd);
                 },
-                'verify' => function ($passwd, $hash, $staticSalt) {
+                'verify' => function ($passwd, $hash, $staticSalt): bool {
                     return md5($staticSalt . $passwd) === $hash;
                 },
             ],

@@ -166,7 +166,7 @@ class CustomizationFieldRepository extends AbstractMultiShopObjectModelRepositor
             $qb->andWhere('cf.is_deleted = 0');
         }
 
-        return array_map(static function (array $customizationFieldId) {
+        return array_map(static function (array $customizationFieldId): CustomizationFieldId {
             return new CustomizationFieldId((int) $customizationFieldId['id_customization_field']);
         }, $qb->executeQuery()->fetchAllAssociative());
     }

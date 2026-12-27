@@ -209,7 +209,7 @@ class CsvResponse extends StreamedResponse
      */
     private function sanitizeRow(array $row): array
     {
-        return array_map(function ($value) {
+        return array_map(function ($value): string {
             if ($value === null) {
                 return '';
             }

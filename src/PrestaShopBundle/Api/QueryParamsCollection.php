@@ -161,14 +161,14 @@ abstract class QueryParamsCollection
      */
     protected function parseFilterParamsArray(array $queryParams, array $allParameters): array
     {
-        $filters = array_filter(array_keys($allParameters), function ($filter) {
+        $filters = array_filter(array_keys($allParameters), function ($filter): bool {
             return in_array($filter, $this->getValidFilterParams());
         });
 
         $filterParams = [];
         array_walk($filters, function ($filter) use ($allParameters, &$filterParams): void {
             if (is_array($allParameters[$filter])) {
-                $allParameters[$filter] = array_filter($allParameters[$filter], function ($value) {
+                $allParameters[$filter] = array_filter($allParameters[$filter], function ($value): bool {
                     return is_int($value) || (is_string($value) && strlen(trim($value)) > 0);
                 });
             }
@@ -380,7 +380,7 @@ abstract class QueryParamsCollection
             return $filters;
         }
 
-        $placeholders = array_map(function ($index) use ($column) {
+        $placeholders = array_map(function ($index) use ($column): string {
             return ':' . $column . '_' . $index;
         }, array_keys($value));
 
@@ -707,7 +707,7 @@ abstract class QueryParamsCollection
             $this->queryParams['filter']['keywords'] = (array) $this->queryParams['filter']['keywords'];
         }
 
-        $parts = array_map(function ($index) {
+        $parts = array_map(function ($index): string {
             $fields = [
                 '{supplier_name}',
                 '{product_reference}',
@@ -723,7 +723,7 @@ abstract class QueryParamsCollection
                 '{combination_name}',
             ];
 
-            $conditions = array_map(function ($field) use ($index) {
+            $conditions = array_map(function ($field) use ($index): string {
                 return sprintf('%s LIKE :keyword_%d', $field, $index);
             }, $fields);
 

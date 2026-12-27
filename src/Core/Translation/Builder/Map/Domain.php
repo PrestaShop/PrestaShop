@@ -72,7 +72,7 @@ class Domain
 
     public function getMissingTranslationsCount(): int
     {
-        $missingTranslations = array_filter($this->messages, function (Message $message) {
+        $missingTranslations = array_filter($this->messages, function (Message $message): bool {
             return !$message->isTranslated();
         });
 
