@@ -464,10 +464,10 @@ class LegacyUrlConverterTest extends TestCase
         $mockRouter
             ->method('generate')
             ->willReturnCallback(function ($routeName) use ($routeCollection) {
-                    $route = $routeCollection->get($routeName);
+                $route = $routeCollection->get($routeName);
 
-                    return null !== $route ? $route->getPath() : null;
-                });
+                return null !== $route ? $route->getPath() : null;
+            });
 
         return $mockRouter;
     }
