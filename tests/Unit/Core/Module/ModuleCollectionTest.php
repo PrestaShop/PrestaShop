@@ -72,19 +72,19 @@ class ModuleCollectionTest extends TestCase
 
     public function testArrayAccess(): void
     {
-        $this->assertTrue(isset($this->moduleCollection[0]));
-        $this->assertFalse(isset($this->moduleCollection[2]));
+        $this->assertArrayHasKey(0, $this->moduleCollection);
+        $this->assertArrayNotHasKey(2, $this->moduleCollection);
 
         $this->assertNotEmpty($this->moduleCollection[0]);
         $this->assertEmpty($this->moduleCollection[2]);
 
         unset($this->moduleCollection[1]);
-        $this->assertFalse(isset($this->moduleCollection[1]));
+        $this->assertArrayNotHasKey(1, $this->moduleCollection);
 
         $this->moduleCollection[] = $this->createMock(Module::class);
         $this->moduleCollection[] = $this->createMock(Module::class);
         $this->assertCount(3, $this->moduleCollection);
-        $this->assertTrue(isset($this->moduleCollection[3]));
+        $this->assertArrayHasKey(3, $this->moduleCollection);
 
         $this->expectException(PrestaShopException::class);
         $this->moduleCollection[] = new stdClass();
