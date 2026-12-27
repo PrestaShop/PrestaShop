@@ -180,7 +180,6 @@ class PositionUpdateFactoryTest extends TestCase
             $this->assertNull($caughtException);
         } else {
             $this->assertInstanceOf(PositionDataException::class, $caughtException);
-            $this->assertInstanceOf(PositionDataException::class, $caughtException);
             $this->assertEquals($expectedErrorKey, $caughtException->getKey());
             $this->assertEquals('Admin.Notifications.Failure', $caughtException->getDomain());
             if (null !== $expectedErrorParameters) {

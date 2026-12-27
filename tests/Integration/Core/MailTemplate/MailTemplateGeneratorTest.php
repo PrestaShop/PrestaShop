@@ -104,7 +104,6 @@ class MailTemplateGeneratorTest extends TestCase
             $caughtException = $e;
         }
         $this->assertInstanceOf(FileNotFoundException::class, $caughtException);
-        $this->assertInstanceOf(FileNotFoundException::class, $caughtException);
         $expectedMessage = sprintf(
             'Invalid core output folder "%s"',
             $fakeFolder
@@ -129,7 +128,6 @@ class MailTemplateGeneratorTest extends TestCase
         } catch (FileNotFoundException $e) {
             $caughtException = $e;
         }
-        $this->assertInstanceOf(FileNotFoundException::class, $caughtException);
         $this->assertInstanceOf(FileNotFoundException::class, $caughtException);
         $expectedMessage = sprintf(
             'Invalid modules output folder "%s"',

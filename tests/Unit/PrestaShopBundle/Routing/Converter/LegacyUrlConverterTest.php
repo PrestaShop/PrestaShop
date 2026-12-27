@@ -315,7 +315,6 @@ class LegacyUrlConverterTest extends TestCase
             $caughtException = $e;
         }
         $this->assertInstanceOf(RouteNotFoundException::class, $caughtException);
-        $this->assertInstanceOf(RouteNotFoundException::class, $caughtException);
         $this->assertSame('Could not find a route matching for legacy controller: AdminModules', $caughtException->getMessage());
     }
 
@@ -334,7 +333,6 @@ class LegacyUrlConverterTest extends TestCase
         } catch (RouteNotFoundException $e) {
             $caughtException = $e;
         }
-        $this->assertInstanceOf(RouteNotFoundException::class, $caughtException);
         $this->assertInstanceOf(RouteNotFoundException::class, $caughtException);
         $this->assertSame('Could not find a route matching for legacy action: AdminProducts:configure', $caughtException->getMessage());
     }
