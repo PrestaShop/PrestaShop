@@ -27,7 +27,7 @@ class DefaultEmptyDataTransformerTest extends TestCase
         // Assert the values are equal
         $this->assertEquals($expectedValue, $transformedValue);
         // Additional test for strict equality (even type)
-        $this->assertTrue($expectedValue === $transformedValue);
+        $this->assertSame($expectedValue, $transformedValue);
     }
 
     /**
@@ -43,7 +43,7 @@ class DefaultEmptyDataTransformerTest extends TestCase
         // Assert the values are equal
         $this->assertEquals($expectedValue, $reverseTransformedValue);
         // Additional test for strict equality (even type)
-        $this->assertTrue($expectedValue === $reverseTransformedValue);
+        $this->assertSame($expectedValue, $reverseTransformedValue);
     }
 
     public function testViewEmptyData(): void
@@ -51,21 +51,21 @@ class DefaultEmptyDataTransformerTest extends TestCase
         $transformer = new DefaultEmptyDataTransformer(0);
         $transformedValue = $transformer->transform(null);
         $this->assertEquals(0, $transformedValue);
-        $this->assertTrue(0 === $transformedValue);
+        $this->assertSame(0, $transformedValue);
 
         $reverseTransformedValue = $transformer->reverseTransform(null);
         $this->assertEquals(0, $reverseTransformedValue);
-        $this->assertTrue(0 === $reverseTransformedValue);
+        $this->assertSame(0, $reverseTransformedValue);
 
         // With extra view empty data now
         $transformer = new DefaultEmptyDataTransformer(0, null);
         $transformedValue = $transformer->transform(null);
         $this->assertEquals(null, $transformedValue);
-        $this->assertTrue(null === $transformedValue);
+        $this->assertNull($transformedValue);
 
         $reverseTransformedValue = $transformer->reverseTransform(null);
         $this->assertEquals(0, $reverseTransformedValue);
-        $this->assertTrue(0 === $reverseTransformedValue);
+        $this->assertSame(0, $reverseTransformedValue);
     }
 
     public static function getTransformValues()
