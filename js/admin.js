@@ -1336,9 +1336,15 @@ function refreshKpiContent($content, name, force)
       }
 
       if (jsonData.value != null) {
-        // AdminStats returns the infinity entity for a rate with no recorded visits.
-        $content.find('.value').text(jsonData.value === '&infin;' ? '\u221e' : jsonData.value);
-        $content.closest('[data-original-title]').attr('data-original-title', jsonData.tooltip);
+        // AdminStats appends a percent sign for conversion rates only.
+        var value = jsonData.value;
+        if (value === '&infin;' || value === '&infin;%') {
+          value = value.replace('&infin;', '\u221e');
+        }
+        $content.find('.value').text(value);
+        // A null tooltip removes data-original-title. Locate the host by its stable toggle.
+        $content.closest('[data-toggle="tooltip"], [data-toggle="pstooltip"]')
+          .attr('data-original-title', jsonData.tooltip);
       }
 
       var drawChart = window['set_d3_' + name];
