@@ -13,9 +13,13 @@ use Context;
 use Employee;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Tests\Integration\Utility\ContextMockerTrait;
 
 class AdminSearchControllerCoreTest extends KernelTestCase
 {
+    // The tested controller registers itself, without a container, as the context controller of later test classes
+    use ContextMockerTrait;
+
     /**
      * @param string $query
      * @param array $result
