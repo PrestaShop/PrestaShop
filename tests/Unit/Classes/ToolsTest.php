@@ -1264,4 +1264,12 @@ class ToolsTest extends TestCase
             @unlink($fileName);
         }
     }
+
+    public function testCheckPhpVersionReturnsTheVersionWithoutDistributionSuffix(): void
+    {
+        $version = Tools::checkPhpVersion();
+
+        $this->assertStringStartsWith($version, PHP_VERSION);
+        $this->assertStringNotContainsString('-', $version);
+    }
 }
