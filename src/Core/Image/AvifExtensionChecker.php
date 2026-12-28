@@ -24,7 +24,6 @@ class AvifExtensionChecker
         }
 
         $this->isAvailable = extension_loaded('gd') /* @phpstan-ignore-line */
-            && version_compare(PHP_VERSION, '8.1') >= 0
             && function_exists('imageavif')
             && is_callable('imageavif'); /* @phpstan-ignore-line */
 
