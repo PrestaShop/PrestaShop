@@ -1,0 +1,49 @@
+{#
+ # For the full copyright and license information, please view the
+ # docs/licenses/LICENSE.txt file that was distributed with this source code.
+ #}
+{% embed '@PrestaShop/Admin/Helpers/bootstrap_popup.html.twig' with {
+  id: 'thumbnail-regeneration-progress',
+  title: 'Regenerate thumbnails'|trans({}, 'Admin.Design.Feature'),
+  closable: false,
+  progressbar: {
+    id: 'thumbnail-regeneration-progress-bar',
+    label: 'Preparing images...'|trans({}, 'Admin.Design.Notification'),
+  },
+  actions: [
+    {type: 'button', label: 'Stop'|trans({}, 'Admin.Actions'), class: 'btn btn-outline-danger js-stop-thumbnail-regeneration'},
+    {type: 'button', label: 'Close'|trans({}, 'Admin.Actions'), class: 'btn btn-outline-secondary js-close-thumbnail-regeneration d-none'},
+  ],
+} %}
+  {% block content %}
+    <div class="modal-body js-thumbnail-labels"
+      data-domain-labels="{{ {
+        categories: 'Categories'|trans({}, 'Admin.Global'),
+        manufacturers: 'Brands'|trans({}, 'Admin.Global'),
+        suppliers: 'Suppliers'|trans({}, 'Admin.Global'),
+        products: 'Products'|trans({}, 'Admin.Global'),
+        stores: 'Stores'|trans({}, 'Admin.Global'),
+      }|json_encode|e('html_attr') }}"
+      data-phase-labels="{{ {
+        prepare: 'Preparing images...'|trans({}, 'Admin.Design.Notification'),
+        delete_root: 'Deleting previous thumbnails...'|trans({}, 'Admin.Design.Notification'),
+        delete_products: 'Deleting previous product thumbnails...'|trans({}, 'Admin.Design.Notification'),
+        generate: 'Generating thumbnails...'|trans({}, 'Admin.Design.Notification'),
+        watermark: 'Applying watermarks...'|trans({}, 'Admin.Design.Notification'),
+        placeholders: 'Generating placeholder images...'|trans({}, 'Admin.Design.Notification'),
+      }|json_encode|e('html_attr') }}"
+      data-success="{{ 'The thumbnails were successfully regenerated.'|trans({}, 'Admin.Notifications.Success') }}"
+      data-cancelled="{{ 'Thumbnail regeneration stopped. Changes already made have been kept.'|trans({}, 'Admin.Design.Notification') }}"
+      data-stopping="{{ 'Waiting for the current batch to finish before stopping...'|trans({}, 'Admin.Design.Notification') }}"
+    >
+      <p class="js-thumbnail-phase" aria-live="polite"></p>
+      <div class="alert js-thumbnail-status d-none" role="status" aria-live="polite" style="white-space: pre-line"></div>
+      <p class="text-muted mb-0">
+        {{ 'The counter shows the current phase. Product image totals may change during regeneration.'|trans({}, 'Admin.Design.Help') }}
+      </p>
+      <p class="text-muted mb-0">
+        {{ 'After thumbnails are erased, they remain unavailable until regenerated. If deletion is interrupted, generating only missing images may leave old thumbnails unchanged.'|trans({}, 'Admin.Design.Help') }}
+      </p>
+    </div>
+  {% endblock %}
+{% endembed %}

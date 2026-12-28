@@ -2,6 +2,32 @@ services:
   _defaults:
     public: true
 
+  # Shared by BO and CLI, outside environment caches and their clearers.
+  prestashop.adapter.image.thumbnail_regeneration.cache:
+    class: Symfony\Component\Cache\Adapter\FilesystemAdapter
+    arguments:
+      - 'thumbnail_regeneration'
+      - 0
+      - '%kernel.project_dir%/var/cache/thumbnail_regeneration/state'
+
+  prestashop.adapter.image.thumbnail_regeneration.lock_store:
+    class: Symfony\Component\Lock\Store\FlockStore
+    arguments:
+      - '%kernel.project_dir%/var/cache/thumbnail_regeneration/locks'
+
+  prestashop.adapter.image.thumbnail_regeneration.lock_factory:
+    class: Symfony\Component\Lock\LockFactory
+    arguments:
+      - '@prestashop.adapter.image.thumbnail_regeneration.lock_store'
+
+  PrestaShop\PrestaShop\Adapter\Image\ThumbnailRegenerationStorage:
+    arguments:
+      - '@prestashop.adapter.image.thumbnail_regeneration.cache'
+      - '@prestashop.adapter.image.thumbnail_regeneration.lock_factory'
+
+  PrestaShop\PrestaShop\Adapter\Image\ThumbnailRegenerationProcessor:
+    autowire: true
+
   prestashop.adapter.image.uploader.category_cover_image_uploader:
     class: 'PrestaShop\PrestaShop\Adapter\Image\Uploader\CategoryCoverImageUploader'
     arguments:

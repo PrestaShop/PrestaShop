@@ -282,6 +282,13 @@ class ImageSettingsController extends PrestaShopAdminController
         try {
             $regenThumbnailsForm = $this->createForm(RegenerateThumbnailsType::class);
             $regenThumbnailsForm->handleRequest($request);
+
+            if (!$regenThumbnailsForm->isSubmitted() || !$regenThumbnailsForm->isValid()) {
+                $this->addFlashFormErrors($regenThumbnailsForm, true);
+
+                return $this->redirectToRoute('admin_image_settings_index');
+            }
+
             $rawImageTypeId = (int) $regenThumbnailsForm->get('image-type')->getData();
             $imageTypeId = 0 !== $rawImageTypeId ? (new ImageTypeId($rawImageTypeId))->getValue() : 0;
             $imageDomain = ImageDomain::from((string) $regenThumbnailsForm->get('image')->getData());

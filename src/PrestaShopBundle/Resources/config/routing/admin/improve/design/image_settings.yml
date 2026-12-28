@@ -32,6 +32,33 @@ admin_image_settings_regenerate_thumbnails:
     _legacy_controller: AdminImages
     _legacy_link: AdminImages
 
+admin_image_settings_thumbnail_regeneration_start:
+  path: /regenerate-thumbnails/start
+  methods: [ POST ]
+  defaults:
+    _controller: 'PrestaShopBundle\Controller\Admin\Improve\Design\ThumbnailRegenerationController::startThumbnailRegenerationAction'
+    _legacy_controller: AdminImages
+    _legacy_link: null
+    _format: json
+
+admin_image_settings_thumbnail_regeneration_batch:
+  path: /regenerate-thumbnails/batch
+  methods: [ POST ]
+  defaults:
+    _controller: 'PrestaShopBundle\Controller\Admin\Improve\Design\ThumbnailRegenerationController::regenerateThumbnailsBatchAction'
+    _legacy_controller: AdminImages
+    _legacy_link: null
+    _format: json
+
+admin_image_settings_thumbnail_regeneration_cancel:
+  path: /regenerate-thumbnails/cancel
+  methods: [ POST ]
+  defaults:
+    _controller: 'PrestaShopBundle\Controller\Admin\Improve\Design\ThumbnailRegenerationController::cancelThumbnailRegenerationAction'
+    _legacy_controller: AdminImages
+    _legacy_link: null
+    _format: json
+
 admin_image_settings_create:
   path: /new
   methods: [ GET, POST ]

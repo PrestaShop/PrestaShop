@@ -6,16 +6,23 @@
 
 namespace Tests\Core\Domain\ImageSettings\CommandHandler;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
+use PrestaShop\PrestaShop\Adapter\Image\ThumbnailRegenerationStorage;
 use PrestaShop\PrestaShop\Adapter\ImageThumbnailsRegenerator;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Command\RegenerateThumbnailsCommand;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\CommandHandler\RegenerateThumbnailsHandler;
+use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\ImageNotDeletedException;
+use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\RegenerateThumbnailsException;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\RegenerateThumbnailsTimeoutException;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Exception\RegenerateThumbnailsWriteException;
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ImageDomain;
 use PrestaShop\PrestaShop\Core\Language\LanguageRepositoryInterface;
 use PrestaShopBundle\Entity\Repository\ImageTypeRepository;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Lock\LockFactory;
+use Symfony\Component\Lock\Store\InMemoryStore;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class RegenerateThumbnailsHandlerTest extends TestCase
@@ -79,6 +86,7 @@ class RegenerateThumbnailsHandlerTest extends TestCase
         $command = new RegenerateThumbnailsCommand(ImageDomain::CATEGORIES->value, 0, false);
 
         $this->expectException(RegenerateThumbnailsWriteException::class);
+        $this->expectExceptionMessage('write_error');
 
         $this->handler->handle($command);
     }
@@ -109,5 +117,67 @@ class RegenerateThumbnailsHandlerTest extends TestCase
         $this->handler->handle($command);
 
         $this->addToAssertionCount(1); // Assert no exceptions were thrown
+    }
+
+    #[DataProvider('provideDeletionFailures')]
+    public function testFailedDeletionStopsBeforeGeneration(?ImageNotDeletedException $deletionException): void
+    {
+        $this->languageRepository->method('findAll')->willReturn([]);
+        $this->imageTypeRepository->method('findBy')->willReturn([]);
+        $deletion = $this->imageThumbnailsRegenerator->expects($this->once())
+            ->method('deletePreviousImages');
+
+        if ($deletionException === null) {
+            $deletion->willReturn(false);
+        } else {
+            $deletion->willThrowException($deletionException);
+        }
+
+        $this->imageThumbnailsRegenerator->expects($this->never())->method('regenerateNewImages');
+        $this->translator->expects($this->once())->method('trans')
+            ->with(
+                'Cannot write images for this type: %1$s. Please check the %2$s folder\'s writing permissions.',
+                [ImageDomain::CATEGORIES->value, _PS_CAT_IMG_DIR_],
+                'Admin.Design.Notification'
+            )
+            ->willReturn('Translated write error');
+
+        try {
+            $this->handler->handle(new RegenerateThumbnailsCommand(ImageDomain::CATEGORIES->value, 0, true));
+            self::fail('A failed deletion must stop regeneration.');
+        } catch (RegenerateThumbnailsWriteException $e) {
+            self::assertSame('Translated write error', $e->getMessage());
+            self::assertSame($deletionException, $e->getPrevious());
+        }
+    }
+
+    public static function provideDeletionFailures(): iterable
+    {
+        yield 'false result' => [null];
+        yield 'deletion exception' => [new ImageNotDeletedException('Unable to delete thumbnail')];
+    }
+
+    public function testReservedBatchRunPreventsSynchronousRegeneration(): void
+    {
+        $storage = new ThumbnailRegenerationStorage(new ArrayAdapter(), new LockFactory(new InMemoryStore()));
+        $lock = $storage->acquire();
+        try {
+            $storage->start('request', 1, [], []);
+        } finally {
+            $lock->release();
+        }
+        $handler = new RegenerateThumbnailsHandler(
+            $this->translator,
+            $this->imageTypeRepository,
+            $this->languageRepository,
+            $this->imageThumbnailsRegenerator,
+            $storage,
+        );
+        $this->languageRepository->expects(self::never())->method('findAll');
+        $this->imageThumbnailsRegenerator->expects(self::never())->method('regenerateNewImages');
+        $this->expectException(RegenerateThumbnailsException::class);
+        $this->expectExceptionCode(RegenerateThumbnailsException::PROCESS_ALREADY_RUNNING);
+
+        $handler->handle(new RegenerateThumbnailsCommand(ImageDomain::CATEGORIES->value, 0, false));
     }
 }

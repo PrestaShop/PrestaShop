@@ -4,7 +4,20 @@
  #}
 {% form_theme regenThumbnailsForm '@PrestaShop/Admin/TwigTemplateForm/prestashop_ui_kit.html.twig' %}
 
-{{ form_start(regenThumbnailsForm, {action: path('admin_image_settings_regenerate_thumbnails')}) }}
+{{ form_start(regenThumbnailsForm, {
+  action: path('admin_image_settings_regenerate_thumbnails'),
+  attr: {
+    'data-start-url': path('admin_image_settings_thumbnail_regeneration_start'),
+    'data-batch-url': path('admin_image_settings_thumbnail_regeneration_batch'),
+    'data-cancel-url': path('admin_image_settings_thumbnail_regeneration_cancel'),
+    'data-token': csrf_token('thumbnail_regeneration'),
+    'data-technical-error': 'Unable to communicate with the server. The regeneration may still be running. Wait 15 minutes before starting a new regeneration.'|trans({}, 'Admin.Design.Notification'),
+    'data-cancel-title': 'Stop previous thumbnail regeneration'|trans({}, 'Admin.Design.Feature'),
+    'data-cancel-message': 'A previous thumbnail regeneration belongs to you. Stop it? Changes already made will be kept. You will need to start a new regeneration manually. If a batch is still running, stopping may be temporarily unavailable.'|trans({}, 'Admin.Design.Notification'),
+    'data-cancel-keep': 'Close'|trans({}, 'Admin.Actions'),
+    'data-cancel-apply': 'Stop'|trans({}, 'Admin.Actions'),
+  },
+}) }}
   <div class="card">
     <h3 class="card-header">
       <i class="material-icons">image</i>
@@ -25,7 +38,7 @@
     <div class="card-footer clearfix">
       <div class="d-inline-flex float-right">
         <button
-          class="btn btn-primary btn-confirm-form"
+          class="btn btn-primary"
           id="regenerate-thumbnails-button"
           data-confirm-message="{{ 'Regenerate thumbnails for the selected images? With the "erase" option enabled, the previously selected thumbnails will be deleted.'|trans({}, 'Admin.Design.Notification') }}"
           data-confirm-title="{{ 'Regenerate thumbnails'|trans({}, 'Admin.Design.Feature') }}"
