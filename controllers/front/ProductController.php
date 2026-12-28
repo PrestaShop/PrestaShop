@@ -1101,7 +1101,13 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
         // Try to retrieve default associated product combination id
         if (0 === $idProductAttribute) {
-            $idProductAttribute = (int) Product::getDefaultAttribute($this->product->id);
+            $idProductAttribute = (int) Product::getDefaultAttribute(
+                $this->product->id,
+                (int) (
+                    Product::isFirstAvailableCombinationPreselected()
+                    && !Product::isAvailableWhenOutOfStock($this->product->out_of_stock)
+                )
+            );
         }
 
         return $this->tryToGetAvailableIdProductAttribute($idProductAttribute);

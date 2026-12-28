@@ -1042,10 +1042,21 @@ class ProductCore extends ObjectModel
     }
 
     /**
+     * Should the first available combination be preselected when the default one is out of stock?
+     *
+     * @return bool
+     */
+    public static function isFirstAvailableCombinationPreselected(): bool
+    {
+        return Configuration::get('PS_COMBINATION_PRESELECTION') === 'first_available';
+    }
+
+    /**
      * Get the default attribute for a product.
      *
      * @param int $id_product Product ID
-     * @param int $minimum_quantity Minimal quantity there should be in stock of the combination
+     * @param int $minimum_quantity Minimal quantity there should be in stock of the combination. If it's set,
+     *                              the stock must also cover the minimal quantity of the combination itself
      * @param bool $reset Force reload new values and not use cache
      *
      * @return int Attributes list
@@ -1086,7 +1097,7 @@ class ProductCore extends ObjectModel
                 ' . Shop::addSqlAssociation('product_attribute', 'pa') . '
                 ' . ($minimum_quantity > 0 ? Product::sqlStock('pa', 'pa') : '') .
                 ' WHERE product_attribute_shop.default_on = 1 '
-                . ($minimum_quantity > 0 ? ' AND IFNULL(stock.quantity, 0) >= ' . (int) $minimum_quantity : '') .
+                . ($minimum_quantity > 0 ? ' AND IFNULL(stock.quantity, 0) >= GREATEST(' . (int) $minimum_quantity . ', product_attribute_shop.minimal_quantity)' : '') .
                 ' AND pa.id_product = ' . (int) $id_product;
         $result = (int) Db::getInstance()->getValue($sql);
 
@@ -1097,7 +1108,15 @@ class ProductCore extends ObjectModel
                     ' . Shop::addSqlAssociation('product_attribute', 'pa') . '
                     ' . ($minimum_quantity > 0 ? Product::sqlStock('pa', 'pa') : '') .
                     ' WHERE pa.id_product = ' . (int) $id_product
-                    . ($minimum_quantity > 0 ? ' AND IFNULL(stock.quantity, 0) >= ' . (int) $minimum_quantity : '');
+                    . ($minimum_quantity > 0 ? ' AND IFNULL(stock.quantity, 0) >= GREATEST(' . (int) $minimum_quantity . ', product_attribute_shop.minimal_quantity)' : '')
+                    // Follow the position of the attributes, as displayed to the customer
+                    . ' ORDER BY (
+                        SELECT GROUP_CONCAT(LPAD(a.position, 10, "0") ORDER BY ag.position, ag.id_attribute_group)
+                        FROM ' . _DB_PREFIX_ . 'product_attribute_combination pac
+                        INNER JOIN ' . _DB_PREFIX_ . 'attribute a ON a.id_attribute = pac.id_attribute
+                        INNER JOIN ' . _DB_PREFIX_ . 'attribute_group ag ON ag.id_attribute_group = a.id_attribute_group
+                        WHERE pac.id_product_attribute = pa.id_product_attribute
+                    ), pa.id_product_attribute';
 
             $result = (int) Db::getInstance()->getValue($sql);
         }
@@ -5482,7 +5501,8 @@ class ProductCore extends ObjectModel
                 // may be shown (PS_DISP_UNAVAILABLE_ATTR on, or the product is still sold when out
                 // of stock). Otherwise resolve an availability-aware default so a listing does not
                 // surface an out-of-stock default combination — mirroring the product page. (#41558)
-                $ipa_default = (Configuration::get('PS_DISP_UNAVAILABLE_ATTR') || $row['allow_oosp']) && isset($row['cache_default_attribute'])
+                // The same applies when the first available combination has to be preselected.
+                $ipa_default = ($row['allow_oosp'] || (Configuration::get('PS_DISP_UNAVAILABLE_ATTR') && !static::isFirstAvailableCombinationPreselected())) && isset($row['cache_default_attribute'])
                     ? $row['cache_default_attribute']
                     : Product::getDefaultAttribute($row['id_product'], (int) !$row['allow_oosp'])
             )
