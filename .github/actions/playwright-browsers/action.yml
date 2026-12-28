@@ -15,15 +15,13 @@ runs:
   steps:
     # Each Playwright version requires its own browser builds
     - name: Get Playwright version
-      if: github.repository == 'PrestaShop/PrestaShop'
       id: version
       shell: bash
       working-directory: ${{ inputs.DIRECTORY }}
       run: echo "version=$(npx playwright --version | cut -d' ' -f2)" >> $GITHUB_OUTPUT
 
     - name: Cache Playwright browser
-      if: github.repository == 'PrestaShop/PrestaShop'
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ~/.cache/ms-playwright
         key: ${{ runner.os }}-playwright-${{ steps.version.outputs.version }}-${{ inputs.BROWSER }}
