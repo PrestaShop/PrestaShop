@@ -7,12 +7,17 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Translation;
 
+use Symfony\Component\Translation\TranslatorBagInterface;
+use Symfony\Contracts\Translation\LocaleAwareInterface;
 use Symfony\Contracts\Translation\TranslatorInterface as SymfonyTranslatorInterface;
 
 /**
- * Interface for PrestaShop translators
+ * Interface for PrestaShop translators.
+ *
+ * The container decorates the translator in debug mode, so the core relies on this interface and not on
+ * a concrete class.
  */
-interface TranslatorInterface extends SymfonyTranslatorInterface
+interface TranslatorInterface extends SymfonyTranslatorInterface, LocaleAwareInterface, TranslatorBagInterface
 {
     /**
      * Performs a reverse search in the catalogue and returns the translation key if found.
