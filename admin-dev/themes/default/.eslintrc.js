@@ -14,9 +14,6 @@ module.exports = {
     navigator: false,
     window: true,
   },
-  parserOptions: {
-    parser: 'babel-eslint',
-  },
   extends: [
     'airbnb-base',
   ],
