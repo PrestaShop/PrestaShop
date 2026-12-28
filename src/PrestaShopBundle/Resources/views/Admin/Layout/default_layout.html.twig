@@ -34,20 +34,23 @@
       <a id="header_logo" class="logo float-left" href="{{ ps.defaultTabLink }}"></a>
       <span id="shop_version">{{ ps.version }}</span>
 
-      {{ component('QuickAccess') }}
+      {% set canSearch = is_granted('read', 'AdminSearch') %}
+      {{ component('QuickAccess', canSearch ? {} : {class: 'd-flex flex-grow-1'}) }}
 
-      <div class="component component-search" id="header-search-container">
-        <div class="component-search-body">
-          <div class="component-search-top">
-            {{ component('SearchForm') }}
-            <button class="component-search-cancel d-none">
-              {{ 'Cancel'|trans({}, 'Admin.Actions') }}
-            </button>
+      {% if canSearch %}
+        <div class="component component-search" id="header-search-container">
+          <div class="component-search-body">
+            <div class="component-search-top">
+              {{ component('SearchForm') }}
+              <button class="component-search-cancel d-none">
+                {{ 'Cancel'|trans({}, 'Admin.Actions') }}
+              </button>
+            </div>
+            {{ component('MobileQuickAccess') }}
           </div>
-          {{ component('MobileQuickAccess') }}
+          <div class="component-search-background d-none"></div>
         </div>
-        <div class="component-search-background d-none"></div>
-      </div>
+      {% endif %}
 
       {% if ps.debugMode|default(false) %}
         <div class="component hide-mobile-sm" id="header-debug-mode-container">

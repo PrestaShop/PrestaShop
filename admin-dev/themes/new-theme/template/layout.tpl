@@ -25,21 +25,23 @@
       <a id="header_logo" class="logo float-left" href="{$default_tab_link|escape:'html':'UTF-8'}"></a>
       <span id="shop_version">{$ps_version}</span>
 
-      <div class="component" id="quick-access-container">
+      <div class="component{if empty($show_header_search)} d-flex flex-grow-1{/if}" id="quick-access-container">
           {include file="components/layout/quick_access.tpl"}
       </div>
-      <div class="component component-search" id="header-search-container">
-        <div class="component-search-body">
-          <div class="component-search-top">
-              {include file="components/layout/search_form.tpl"}
-            <button class="component-search-cancel d-none">{l|escape s='Cancel' d='Admin.Actions'}</button>
+      {if !empty($show_header_search)}
+        <div class="component component-search" id="header-search-container">
+          <div class="component-search-body">
+            <div class="component-search-top">
+                {include file="components/layout/search_form.tpl"}
+              <button class="component-search-cancel d-none">{l|escape s='Cancel' d='Admin.Actions'}</button>
+            </div>
+
+              {include file="components/layout/mobile_quickaccess.tpl"}
           </div>
 
-            {include file="components/layout/mobile_quickaccess.tpl"}
+          <div class="component-search-background d-none"></div>
         </div>
-
-        <div class="component-search-background d-none"></div>
-      </div>
+      {/if}
 
       {if isset($debug_mode) && $debug_mode == true}
         <div class="component hide-mobile-sm" id="header-debug-mode-container">

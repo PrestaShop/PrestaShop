@@ -143,6 +143,7 @@
     <access id="access_4_38" id_profile="Translator" id_authorization_role="TAB_SHOPPARAMETERS_DELETE"/>
     <access id="access_4_39" id_profile="Translator" id_authorization_role="TAB_ADMINSEARCHCONF_CREATE"/>
     <access id="access_4_40" id_profile="Translator" id_authorization_role="TAB_ADMINSEARCHCONF_READ"/>
+    <access id="access_4_47" id_profile="Translator" id_authorization_role="TAB_ADMINSEARCH_READ"/>
     <access id="access_4_41" id_profile="Translator" id_authorization_role="TAB_ADMINSEARCHCONF_UPDATE"/>
     <access id="access_4_42" id_profile="Translator" id_authorization_role="TAB_ADMINSEARCHCONF_DELETE"/>
     <access id="access_4_43" id_profile="Translator" id_authorization_role="TAB_ADMINLOCALIZATION_CREATE"/>
@@ -153,6 +154,7 @@
     <!--<access id="access_5_4"   id_profile="Salesman"      id_authorization_role="Combinations_generator" view="1" add="1" edit="1" delete="1"/>-->
     <access id="access_5_1"   id_profile="Salesman"      id_authorization_role="TAB_ADMINPARENTSEARCHCONF_READ"/>
     <access id="access_5_87" id_profile="Salesman" id_authorization_role="TAB_ADMINSEARCHCONF_READ"/>
+    <access id="access_5_90" id_profile="Salesman" id_authorization_role="TAB_ADMINSEARCH_READ"/>
     <access id="access_5_2"   id_profile="Salesman"      id_authorization_role="TAB_ADMINCATALOG_CREATE"/>
     <access id="access_5_3"   id_profile="Salesman"      id_authorization_role="TAB_ADMINCATALOG_READ"/>
     <access id="access_5_4"   id_profile="Salesman"      id_authorization_role="TAB_ADMINCATALOG_UPDATE"/>
