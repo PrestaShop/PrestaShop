@@ -11,6 +11,7 @@ use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Adapter\Module\Module;
 use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
+use PrestaShop\PrestaShop\Core\Module\FrozenModuleRegistry;
 use PrestaShop\PrestaShop\Core\Module\ModuleCollection;
 use PrestaShop\PrestaShop\Core\Module\ModuleRepository;
 use Symfony\Component\Console\Command\Command;
@@ -21,13 +22,17 @@ use Symfony\Component\Console\Output\OutputInterface;
 
 class ModuleListCommand extends Command
 {
+    private readonly FrozenModuleRegistry $frozenModuleRegistry;
+
     public function __construct(
         protected readonly LegacyContext $context,
         protected readonly ContextBuilderPreparer $contextBuilderPreparer,
         protected readonly Configuration $configuration,
         protected readonly ModuleRepository $moduleRepository,
+        ?FrozenModuleRegistry $frozenModuleRegistry = null,
     ) {
         parent::__construct();
+        $this->frozenModuleRegistry = $frozenModuleRegistry ?? new FrozenModuleRegistry(_PS_ROOT_DIR_);
     }
 
     protected function configure(): void
@@ -130,9 +135,11 @@ class ModuleListCommand extends Command
     private function describeModuleStatus(Module $module): string
     {
         if (!$module->isInstalled()) {
-            return 'Not installed';
+            $status = 'Not installed';
+        } else {
+            $status = $module->isActive() ? 'Enabled' : 'Disabled';
         }
 
-        return $module->isActive() ? 'Enabled' : 'Disabled';
+        return $this->frozenModuleRegistry->isFrozen((string) $module->get('name')) ? $status . ', frozen' : $status;
     }
 }

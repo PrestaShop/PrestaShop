@@ -16,11 +16,15 @@ use PrestaShop\PrestaShop\Adapter\HookManager;
 use PrestaShop\PrestaShop\Adapter\Module\AdminModuleDataProvider;
 use PrestaShop\PrestaShop\Adapter\Module\Module;
 use PrestaShop\PrestaShop\Adapter\Module\ModuleDataProvider;
+use PrestaShop\PrestaShop\Core\Domain\Module\Exception\FrozenModuleException;
+use PrestaShop\PrestaShop\Core\Module\FrozenModuleRegistry;
 use PrestaShop\PrestaShop\Core\Module\ModuleManager;
 use PrestaShop\PrestaShop\Core\Module\ModuleRepository;
 use PrestaShop\PrestaShop\Core\Module\SourceHandler\SourceHandlerFactory;
+use PrestaShop\PrestaShop\Core\Module\SourceHandler\SourceHandlerInterface;
 use PrestaShopBundle\Event\ModuleManagementEvent;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Translation\Loader\XliffFileLoader;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -29,6 +33,9 @@ class ModuleManagerTest extends TestCase
     public const INSTALLED_MODULE_NAME = 'installed';
     public const UNINSTALLED_MODULE_NAME = 'uninstalled';
     public const INSTALLED_THEN_UNINSTALLED_MODULE_NAME = 'installed_uninstalled';
+    public const FROZEN_MODULE_NAME = 'frozen';
+    public const FROZEN_MODULE_NOT_ON_DISK_NAME = 'frozen_not_on_disk';
+    private const ARCHIVE = '/tmp/module.zip';
 
     /** @var ModuleManager */
     private $moduleManager;
@@ -45,8 +52,16 @@ class ModuleManagerTest extends TestCase
     /** @var EventDispatcherInterface&MockObject */
     private $eventDispatcher;
 
+    /** @var SourceHandlerFactory&MockObject */
+    private $sourceHandlerFactory;
+
+    /** @var HookManager&MockObject */
+    private $hookManager;
+
     /** @var bool */
     private $onUninstallResult = true;
+
+    private string $projectDir;
 
     public function setUp(): void
     {
@@ -62,24 +77,38 @@ class ModuleManagerTest extends TestCase
         $this->moduleRepository->method('getModule')->willReturn($this->module);
 
         $this->eventDispatcher = $this->createMock(EventDispatcherInterface::class);
+        $this->sourceHandlerFactory = $this->createMock(SourceHandlerFactory::class);
+        $this->hookManager = $this->createMock(HookManager::class);
+
+        $this->projectDir = sys_get_temp_dir() . '/' . uniqid('module_manager_test_', true);
+        (new Filesystem())->dumpFile(
+            $this->projectDir . '/' . FrozenModuleRegistry::FILE_PATH,
+            json_encode(['modules' => [self::FROZEN_MODULE_NAME, self::FROZEN_MODULE_NOT_ON_DISK_NAME]])
+        );
 
         $this->moduleManager = $this->getMockBuilder(ModuleManager::class)
             ->setConstructorArgs([
                 $this->moduleRepository,
                 $this->getModuleDataProviderMock(),
                 $adminModuleDataProvider,
-                $this->createMock(SourceHandlerFactory::class),
+                $this->sourceHandlerFactory,
                 $translatorMock,
                 $this->eventDispatcher,
-                $this->createMock(HookManager::class),
+                $this->hookManager,
                 _PS_MODULE_DIR_,
                 new XliffFileLoader(),
                 null,
+                new FrozenModuleRegistry($this->projectDir),
             ])
             ->onlyMethods(['upgradeMigration'])
             ->getMock()
         ;
         $this->moduleManager->method('upgradeMigration')->willReturn(true);
+    }
+
+    protected function tearDown(): void
+    {
+        (new Filesystem())->remove($this->projectDir);
     }
 
     public function testInstall(): void
@@ -143,6 +172,58 @@ class ModuleManagerTest extends TestCase
         $this->expectException(Exception::class);
         $this->expectExceptionMessage('The module %module% must be installed first');
         $this->moduleManager->upgrade(self::UNINSTALLED_MODULE_NAME);
+    }
+
+    public function testUpgradeOfFrozenModuleIsRefusedBeforeTheArchiveIsExtracted(): void
+    {
+        $this->sourceHandlerFactory->expects($this->never())->method('getHandler');
+        $this->hookManager->expects($this->never())->method('exec');
+
+        $this->expectException(FrozenModuleException::class);
+        $this->moduleManager->upgrade(self::FROZEN_MODULE_NAME, self::ARCHIVE);
+    }
+
+    public function testInstallFromArchiveOfFrozenModuleOnDiskIsRefused(): void
+    {
+        $this->sourceHandlerFactory->expects($this->never())->method('getHandler');
+
+        $this->expectException(FrozenModuleException::class);
+        $this->moduleManager->install(self::FROZEN_MODULE_NAME, self::ARCHIVE);
+    }
+
+    public function testInstallFromArchiveOfFrozenModuleNotOnDiskIsAllowed(): void
+    {
+        $handler = $this->createMock(SourceHandlerInterface::class);
+        $handler->expects($this->once())->method('handle')->with(self::ARCHIVE);
+        $this->sourceHandlerFactory->method('getHandler')->willReturn($handler);
+
+        $this->assertTrue($this->moduleManager->install(self::FROZEN_MODULE_NOT_ON_DISK_NAME, self::ARCHIVE));
+    }
+
+    public function testInstallOfFrozenModuleAlreadyOnDiskIsAllowed(): void
+    {
+        $this->assertTrue($this->moduleManager->install(self::FROZEN_MODULE_NAME));
+    }
+
+    public function testUploadOfFrozenModuleIsRefusedBeforeTheArchiveIsExtracted(): void
+    {
+        $handler = $this->createMock(SourceHandlerInterface::class);
+        $handler->method('getModuleName')->willReturn(self::FROZEN_MODULE_NAME);
+        $handler->expects($this->never())->method('handle');
+        $this->sourceHandlerFactory->method('getHandler')->willReturn($handler);
+
+        $this->expectException(FrozenModuleException::class);
+        $this->moduleManager->upload(self::ARCHIVE);
+    }
+
+    public function testUploadOfModuleNotFrozen(): void
+    {
+        $handler = $this->createMock(SourceHandlerInterface::class);
+        $handler->method('getModuleName')->willReturn(self::INSTALLED_MODULE_NAME);
+        $handler->expects($this->once())->method('handle')->with(self::ARCHIVE);
+        $this->sourceHandlerFactory->method('getHandler')->willReturn($handler);
+
+        $this->assertSame(self::INSTALLED_MODULE_NAME, $this->moduleManager->upload(self::ARCHIVE));
     }
 
     public function testReset(): void
@@ -270,7 +351,9 @@ class ModuleManagerTest extends TestCase
             ])
         ;
 
-        $moduleDataProvider->method('isOnDisk')->willReturn(true);
+        $moduleDataProvider->method('isOnDisk')->willReturnCallback(
+            static fn (string $name): bool => $name !== self::FROZEN_MODULE_NOT_ON_DISK_NAME
+        );
 
         return $moduleDataProvider;
     }

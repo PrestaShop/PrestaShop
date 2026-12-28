@@ -11,6 +11,7 @@ services:
       - '@translator'
       - "@=service('prestashop.adapter.legacy.context').getContext().employee"
       - '@PrestaShop\PrestaShop\Core\Context\ApiClientContext'
+      - '@PrestaShop\PrestaShop\Core\Module\FrozenModuleRegistry'
     calls:
       - [ setRouter, [ '@router' ] ]
     decorates: PrestaShopBundle\Service\DataProvider\Admin\ModuleInterface

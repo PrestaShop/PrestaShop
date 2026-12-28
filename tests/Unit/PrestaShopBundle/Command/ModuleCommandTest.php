@@ -21,6 +21,7 @@ use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
 use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Module\Query\GetModuleInfos;
 use PrestaShop\PrestaShop\Core\Domain\Module\QueryResult\ModuleInfos;
+use PrestaShop\PrestaShop\Core\Module\FrozenModuleRegistry;
 use PrestaShop\PrestaShop\Core\Module\ModuleManager;
 use PrestaShop\PrestaShop\Core\Module\SourceHandler\ZipSourceHandler;
 use PrestaShopBundle\Command\ModuleCommand;
@@ -162,6 +163,49 @@ class ModuleCommandTest extends TestCase
         $this->assertFileExists($zipPath);
     }
 
+    public function testUpgradesAFrozenModuleFromZipWithoutUnfreezingIt(): void
+    {
+        $zipPath = $this->createModuleZip('mymodule');
+        (new FrozenModuleRegistry($this->workDir))->freeze(['mymodule']);
+        $this->hookManager->method('getHookedModuleIds')->willReturn([]);
+
+        $registry = new FrozenModuleRegistry($this->workDir);
+        $this->tester = $this->createTester(null, $registry);
+        $this->moduleManager
+            ->expects($this->once())
+            ->method('upgrade')
+            ->with('mymodule', $zipPath)
+            ->willReturnCallback(function () use ($registry): bool {
+                $this->assertFalse($registry->isFrozen('mymodule'));
+
+                return true;
+            });
+
+        $exitCode = $this->tester->execute(['action' => 'upgrade', 'module name' => 'mymodule', '--from-zip' => $zipPath]);
+
+        $this->assertSame(Command::SUCCESS, $exitCode);
+        $this->assertStringContainsString('The module mymodule is frozen: its files are replaced by the given archive', $this->tester->getDisplay());
+        $this->assertTrue((new FrozenModuleRegistry($this->workDir))->isFrozen('mymodule'));
+    }
+
+    public function testAFrozenModuleStaysFrozenWithoutZip(): void
+    {
+        $registry = new FrozenModuleRegistry($this->workDir);
+        $registry->freeze(['mymodule']);
+        $this->tester = $this->createTester(null, $registry);
+        $this->moduleManager
+            ->expects($this->once())
+            ->method('upgrade')
+            ->with('mymodule')
+            ->willReturnCallback(function () use ($registry): bool {
+                $this->assertTrue($registry->isFrozen('mymodule'));
+
+                return true;
+            });
+
+        $this->tester->execute(['action' => 'upgrade', 'module name' => 'mymodule']);
+    }
+
     public function testUpgradesFromRemoteZipAndRemovesTheDownload(): void
     {
         $zipContent = file_get_contents($this->createModuleZip('mymodule'));
@@ -276,7 +320,7 @@ class ModuleCommandTest extends TestCase
         return $zipPath;
     }
 
-    private function createTester(?HttpClientInterface $httpClient = null): CommandTester
+    private function createTester(?HttpClientInterface $httpClient = null, ?FrozenModuleRegistry $frozenModuleRegistry = null): CommandTester
     {
         $legacyContext = $this->createMock(LegacyContext::class);
         $context = $this->createMock(Context::class);
@@ -303,6 +347,7 @@ class ModuleCommandTest extends TestCase
             new ZipSourceHandler($this->workDir . '/modules', $translator),
             $httpClient ?? new MockHttpClient(),
             $this->hookManager,
+            $frozenModuleRegistry ?? new FrozenModuleRegistry($this->workDir),
         );
         // The command relies on the "formatter" helper provided by the default helper set.
         $command->setApplication(new Application());

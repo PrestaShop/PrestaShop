@@ -59,6 +59,17 @@
             {% if module.attributes.urls.upgrade is defined %}
                 <span class="badge badge-success my-1">{{ 'Upgrade available'|trans({}, 'Admin.Modules.Feature') }}</span>
             {% endif %}
+            {% if module.attributes.is_frozen|default(false) %}
+                <span
+                  class="badge badge-info my-1 module-badge-frozen"
+                  data-toggle="pstooltip"
+                  data-placement="top"
+                  title="{{ 'This module is listed in %file%: it cannot be upgraded or replaced until it is removed from that file.'|trans({'%file%': 'app/config/frozen_modules.json'}, 'Admin.Modules.Feature') }}"
+                >{{ 'Frozen'|trans({}, 'Admin.Modules.Feature') }}</span>
+                {% if module.attributes.frozen_upgrade_available|default(false) %}
+                    <span class="badge badge-warning my-1">{{ 'Upgrade available'|trans({}, 'Admin.Modules.Feature') }}</span>
+                {% endif %}
+            {% endif %}
           </div>
         </div>
         <div class="col-md-8 col-lg-7 scroll-300">

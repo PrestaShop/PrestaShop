@@ -18,6 +18,7 @@ use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Module\Query\GetModuleInfos;
 use PrestaShop\PrestaShop\Core\Domain\Module\QueryResult\ModuleInfos;
 use PrestaShop\PrestaShop\Core\Module\Exception\ModuleErrorException;
+use PrestaShop\PrestaShop\Core\Module\FrozenModuleRegistry;
 use PrestaShop\PrestaShop\Core\Module\ModuleManager;
 use PrestaShop\PrestaShop\Core\Module\SourceHandler\ZipSourceHandler;
 use Symfony\Component\Console\Command\Command;
@@ -67,6 +68,8 @@ class ModuleCommand extends Command
      */
     protected $output;
 
+    private readonly FrozenModuleRegistry $frozenModuleRegistry;
+
     public function __construct(
         protected readonly TranslatorInterface $translator,
         protected readonly LegacyContext $context,
@@ -78,8 +81,10 @@ class ModuleCommand extends Command
         protected readonly ZipSourceHandler $zipSourceHandler,
         protected readonly HttpClientInterface $httpClient,
         protected readonly HookManager $hookManager,
+        ?FrozenModuleRegistry $frozenModuleRegistry = null,
     ) {
         parent::__construct();
+        $this->frozenModuleRegistry = $frozenModuleRegistry ?? new FrozenModuleRegistry(_PS_ROOT_DIR_);
     }
 
     protected function configure()
@@ -222,6 +227,19 @@ class ModuleCommand extends Command
             foreach ($this->hookManager->getHookedModuleIds($hookName) as $moduleId) {
                 $this->hookManager->disableHooksForModule($moduleId);
             }
+        }
+
+        // An archive given on the command line is a deliberate choice, and the only source left (see above)
+        if ($this->frozenModuleRegistry->isFrozen($moduleName)) {
+            $this->frozenModuleRegistry->allowReplacementInCurrentProcess($moduleName);
+            $this->displayMessage(
+                $this->translator->trans(
+                    'The module %module% is frozen: its files are replaced by the given archive, and it stays listed in %file%.',
+                    ['%module%' => $moduleName, '%file%' => FrozenModuleRegistry::FILE_PATH],
+                    'Admin.Modules.Notification'
+                ),
+                'comment'
+            );
         }
 
         return $zipPath;
