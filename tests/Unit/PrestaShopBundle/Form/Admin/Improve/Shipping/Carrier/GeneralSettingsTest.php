@@ -11,10 +11,12 @@ namespace Tests\Unit\PrestaShopBundle\Form\Admin\Improve\Shipping\Carrier;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Group\GroupDataProvider;
 use PrestaShop\PrestaShop\Core\Configuration\UploadSizeConfigurationInterface;
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
 use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\GroupByIdChoiceProvider;
 use PrestaShopBundle\Form\Admin\Improve\Shipping\Carrier\GeneralSettings;
 use Symfony\Component\Form\Extension\HttpFoundation\HttpFoundationExtension;
 use Symfony\Component\Form\Extension\Validator\ValidatorExtension;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
@@ -35,13 +37,7 @@ final class GeneralSettingsTest extends TypeTestCase
     public function testLogoUpload(string $fixture, string $filename, int $error, bool $valid): void
     {
         // Build the logo field with the carrier form's upload constraints.
-        $groups = $this->createStub(GroupDataProvider::class);
-        $groups->method('getGroups')->willReturn([]);
-        $uploadSizeConfiguration = $this->createStub(UploadSizeConfigurationInterface::class);
-        $uploadSizeConfiguration->method('getMaxUploadSizeInBytes')->willReturn(8 * 1024 * 1024);
-        $settings = new GeneralSettings(new IdentityTranslator(), [], new GroupByIdChoiceProvider($groups, 1), $uploadSizeConfiguration);
-        $settings->buildForm($this->builder, []);
-        $logo = $this->builder->get('logo')->getForm();
+        $logo = $this->buildField('logo');
 
         // Submit the logo as a file in the POST request.
         $file = new UploadedFile(_PS_ROOT_DIR_ . '/tests/Resources/dummyFile/' . $fixture, $filename, null, $error, true);
@@ -62,5 +58,65 @@ final class GeneralSettingsTest extends TypeTestCase
             'invalid image contents' => ['test_text_file.txt', 'logo.png', UPLOAD_ERR_OK, false],
             'PHP upload limit exceeded' => ['logo.jpg', 'logo.jpg', UPLOAD_ERR_INI_SIZE, false],
         ];
+    }
+
+    public function testDeliveryTypeOffersTheFourValuesInOrder(): void
+    {
+        $choices = $this->buildField('delivery_type')->createView()->vars['choices'];
+
+        self::assertSame([
+            'unspecified' => 'Unspecified',
+            'home_delivery' => 'Home delivery',
+            'store_pickup' => 'Store pickup',
+            'pickup_point' => 'Pickup point (relay or locker)',
+        ], array_column($choices, 'label', 'value'));
+    }
+
+    #[DataProvider('deliveryTypeProvider')]
+    public function testDeliveryTypeAcceptsEachValue(string $value): void
+    {
+        $deliveryType = $this->buildField('delivery_type');
+        $deliveryType->submit($value);
+
+        self::assertTrue($deliveryType->isValid());
+        self::assertSame($value, $deliveryType->getData());
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function deliveryTypeProvider(): iterable
+    {
+        foreach (DeliveryType::AVAILABLE_VALUES as $value) {
+            yield $value => [$value];
+        }
+    }
+
+    public function testDeliveryTypeRejectsUnknownValue(): void
+    {
+        $deliveryType = $this->buildField('delivery_type');
+        $deliveryType->submit('bogus');
+
+        self::assertFalse($deliveryType->isValid());
+    }
+
+    public function testDeliveryTypeRejectsEmptyValue(): void
+    {
+        $deliveryType = $this->buildField('delivery_type');
+        $deliveryType->submit(null);
+
+        self::assertFalse($deliveryType->isValid());
+    }
+
+    private function buildField(string $name): FormInterface
+    {
+        $groups = $this->createStub(GroupDataProvider::class);
+        $groups->method('getGroups')->willReturn([]);
+        $uploadSizeConfiguration = $this->createStub(UploadSizeConfigurationInterface::class);
+        $uploadSizeConfiguration->method('getMaxUploadSizeInBytes')->willReturn(8 * 1024 * 1024);
+        $settings = new GeneralSettings(new IdentityTranslator(), [], new GroupByIdChoiceProvider($groups, 1), $uploadSizeConfiguration);
+        $settings->buildForm($this->builder, []);
+
+        return $this->builder->get($name)->getForm();
     }
 }

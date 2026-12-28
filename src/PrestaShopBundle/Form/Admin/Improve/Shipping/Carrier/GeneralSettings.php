@@ -11,16 +11,19 @@ use PrestaShop\PrestaShop\Adapter\Carrier\TrackingUrlFormatter;
 use PrestaShop\PrestaShop\Core\Configuration\UploadSizeConfigurationInterface;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\CleanHtml;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\DefaultLanguage;
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
 use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\GroupByIdChoiceProvider;
 use PrestaShopBundle\Form\Admin\Type\ImagePreviewType;
 use PrestaShopBundle\Form\Admin\Type\Material\MaterialChoiceTableType;
 use PrestaShopBundle\Form\Admin\Type\SwitchType;
 use PrestaShopBundle\Form\Admin\Type\TranslatableType;
 use PrestaShopBundle\Form\Admin\Type\TranslatorAwareType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Validator\Constraints\Choice;
 use Symfony\Component\Validator\Constraints\File;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Range;
@@ -74,6 +77,25 @@ class GeneralSettings extends TranslatorAwareType
                             'message' => $this->trans('%s is invalid.', 'Admin.Notifications.Error'),
                         ]),
                     ],
+                ],
+            ])
+            ->add('delivery_type', ChoiceType::class, [
+                'label' => $this->trans('Delivery type', 'Admin.Shipping.Feature'),
+                'help' => $this->trans('Tells the checkout and the modules how the customer gets an order with this carrier. Select "Unspecified" if no other type fits. Existing carriers stay on "Unspecified" until you change them.', 'Admin.Shipping.Help'),
+                'required' => true,
+                'choices' => [
+                    $this->trans('Unspecified', 'Admin.Shipping.Feature') => DeliveryType::UNSPECIFIED,
+                    $this->trans('Home delivery', 'Admin.Shipping.Feature') => DeliveryType::HOME_DELIVERY,
+                    $this->trans('Store pickup', 'Admin.Shipping.Feature') => DeliveryType::STORE_PICKUP,
+                    $this->trans('Pickup point (relay or locker)', 'Admin.Shipping.Feature') => DeliveryType::PICKUP_POINT,
+                ],
+                'constraints' => [
+                    new NotBlank([
+                        'message' => $this->trans('This field cannot be empty.', 'Admin.Notifications.Error'),
+                    ]),
+                    new Choice([
+                        'choices' => DeliveryType::AVAILABLE_VALUES,
+                    ]),
                 ],
             ])
             ->add('active', SwitchType::class, [

@@ -16,6 +16,7 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\Query\GetCarrierForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Query\GetCarrierRanges;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\QueryResult\CarrierRangesCollection;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\QueryResult\EditableCarrier;
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\ShippingMethod;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 
@@ -47,6 +48,7 @@ class CarrierFormDataProvider implements FormDataProviderInterface
                 'associated_shops' => $carrier->getAssociatedShopIds(),
                 'logo_preview' => $carrier->getLogoPath(),
                 'tracking_url' => $carrier->getTrackingUrl(),
+                'delivery_type' => $carrier->getDeliveryType(),
             ],
             'shipping_settings' => [
                 'has_additional_handling_fee' => $carrier->hasAdditionalHandlingFee(),
@@ -75,6 +77,7 @@ class CarrierFormDataProvider implements FormDataProviderInterface
                 'grade' => 0,
                 'associated_shops' => $this->shopContext->getAssociatedShopIds(),
                 'group_access' => $this->groupDataProvider->getAllGroupIds(),
+                'delivery_type' => DeliveryType::UNSPECIFIED,
             ],
             'shipping_settings' => [
                 'has_additional_handling_fee' => false,
