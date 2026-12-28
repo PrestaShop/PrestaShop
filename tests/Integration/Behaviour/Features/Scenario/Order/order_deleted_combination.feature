@@ -71,7 +71,13 @@ Feature: Edit an order whose combination was removed from the catalogue
       | Country       | United States               |
       | State         | Alabama                     |
       | Postal code   | 12345                       |
+    And product "Deleted Combination Product" in order "bo_order1" has following details:
+      | product_exists_in_catalog     | 1 |
+      | combination_exists_in_catalog | 1 |
     When I delete combination "combination1" of product "Deleted Combination Product" from catalogue
-    And I change order "bo_order1" shipping address to "deleted-combination-address"
+    Then product "Deleted Combination Product" in order "bo_order1" has following details:
+      | product_exists_in_catalog     | 1 |
+      | combination_exists_in_catalog | 0 |
+    When I change order "bo_order1" shipping address to "deleted-combination-address"
     Then order "bo_order1" should have following details:
       | total_products | 20.00 |
