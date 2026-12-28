@@ -26,7 +26,6 @@ use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Cache\Adapter\NullAdapter;
 use Symfony\Component\Config\ConfigCache;
 use Symfony\Component\Config\FileLocator;
-use Symfony\Component\Config\Resource\FileExistenceResource;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -214,11 +213,7 @@ class ContainerBuilder
         $loader->load($servicesPath);
 
         // Backends of the storages chosen by the shop (ADR 0026), loaded by the Symfony kernels too
-        $storageConfigPath = _PS_ROOT_DIR_ . '/' . StorageProjectConfig::PATH;
-        $container->addResource(new FileExistenceResource($storageConfigPath));
-        if (is_file($storageConfigPath)) {
-            $loader->load($storageConfigPath);
-        }
+        StorageProjectConfig::load($container, _PS_ROOT_DIR_);
     }
 
     /**

@@ -1,5 +1,7 @@
 # Public files of the modules (ADR 0026 and 0027), written through the "modules_public" storage, which
 # accepts the static types below only. Keep both lists in sync with the storage configuration.
+# A name with an executable extension before its own, such as "x.php.png", is denied: Apache runs it with
+# the handler of ".php" when the server maps it with AddHandler.
 
 # Apache 2.2
 <IfModule !mod_authz_core.c>
@@ -8,6 +10,10 @@
     <Files ~ "(?i)^.*\.(avi|avif|bmp|css|csv|flv|gif|ico|jpeg|jpg|js|json|mov|mp4|mpeg|mpg|pdf|png|svg|tiff|txt|webm|webp|wma|woff|woff2|xlsx|xml)$">
         Allow from all
     </Files>
+    <FilesMatch "(?i)\.(asp|aspx|cgi|jsp|phar|php[0-9]?|phps|pht|phtml|pl|py|shtml)\.">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
 </IfModule>
 
 # Apache 2.4
@@ -16,6 +22,9 @@
     <Files ~ "(?i)^.*\.(avi|avif|bmp|css|csv|flv|gif|ico|jpeg|jpg|js|json|mov|mp4|mpeg|mpg|pdf|png|svg|tiff|txt|webm|webp|wma|woff|woff2|xlsx|xml)$">
         Require all granted
     </Files>
+    <FilesMatch "(?i)\.(asp|aspx|cgi|jsp|phar|php[0-9]?|phps|pht|phtml|pl|py|shtml)\.">
+        Require all denied
+    </FilesMatch>
 </IfModule>
 
 <IfModule mod_headers.c>

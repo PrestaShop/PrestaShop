@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Command;
 
+use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
 use PrestaShop\PrestaShop\Core\Storage\Exception\StorageException;
 use PrestaShop\PrestaShop\Core\Storage\Exception\StorageFileTypeNotAllowedException;
@@ -82,8 +83,14 @@ final class StorageCopyCommand extends Command
 
             return self::FAILURE;
         }
-        if ($source->usesFilesystem($filesystem)) {
-            $io->error(sprintf('Storage "%s" already uses "%s": run the copy before switching app/config/storage.yml.', $storageName, $targetId));
+        try {
+            if ($this->sharesLocation($source, $filesystem)) {
+                $io->error(sprintf('Storage "%s" already stores its files where "%s" does: run the copy before switching app/config/storage.yml, and roll back to another location.', $storageName, $targetId));
+
+                return self::FAILURE;
+            }
+        } catch (FilesystemException|StorageException $e) {
+            $io->error(sprintf('"%s" could not be written: %s', $targetId, $e->getMessage()));
 
             return self::FAILURE;
         }
@@ -134,6 +141,21 @@ final class StorageCopyCommand extends Command
         $io->success(sprintf('%d file(s) copied, %d already up to date, %d skipped.', $copied, $unchanged, count($skipped)));
 
         return self::SUCCESS;
+    }
+
+    /**
+     * A file copied onto itself would be emptied. Another service may point to the same location, such as
+     * a local filesystem on the directory of the storage, hence a probe file rather than an identity check.
+     */
+    private function sharesLocation(StorageInterface $source, FilesystemOperator $target): bool
+    {
+        $probe = sprintf('.storage-copy-probe-%s', bin2hex(random_bytes(8)));
+        $target->write($probe, '');
+        try {
+            return $source->fileExists($probe);
+        } finally {
+            $target->delete($probe);
+        }
     }
 
     private function isUpToDate(StorageInterface $source, StorageInterface $target, string $path): bool

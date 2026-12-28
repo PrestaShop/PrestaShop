@@ -49,7 +49,7 @@ final class ShopPublicUrlGenerator implements PublicUrlGeneratorInterface
         $shopUrl = $this->getShopUrl($shopId);
         $isSecure = (bool) $this->configuration->get('PS_SSL_ENABLED', false, ShopConstraint::shop($shopId));
 
-        $uri = $shopUrl['physical_uri'] . $webPath . implode('/', array_map('rawurlencode', explode('/', $path)));
+        $uri = $shopUrl['physical_uri'] . $webPath . $path;
         $host = Tools::hasMediaServer() ? Tools::getMediaServer($uri) : ($isSecure ? $shopUrl['domain_ssl'] : $shopUrl['domain']);
 
         return ($isSecure ? 'https://' : 'http://') . $host . $uri;

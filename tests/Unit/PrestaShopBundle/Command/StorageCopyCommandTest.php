@@ -13,7 +13,6 @@ use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
 use League\Flysystem\UnableToListContents;
 use League\Flysystem\Visibility;
 use PHPUnit\Framework\TestCase;
-use PrestaShop\PrestaShop\Core\Storage\PublicUrlGeneratorInterface;
 use PrestaShopBundle\Command\StorageCopyCommand;
 use PrestaShopBundle\Storage\FlysystemPublicStorage;
 use PrestaShopBundle\Storage\FlysystemStorage;
@@ -38,19 +37,16 @@ class StorageCopyCommandTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->imagesFilesystem = new Filesystem(new InMemoryFilesystemAdapter());
-        $this->images = new FlysystemPublicStorage(
-            $this->imagesFilesystem,
-            ['jpg'],
-            'img/',
-            fn () => $this->createMock(PublicUrlGeneratorInterface::class)
-        );
+        $imagesAdapter = new InMemoryFilesystemAdapter();
+        $this->imagesFilesystem = new Filesystem($imagesAdapter);
+        $this->images = new FlysystemPublicStorage($this->imagesFilesystem, ['jpg']);
         $this->downloads = new FlysystemStorage(new Filesystem(new InMemoryFilesystemAdapter()));
         $this->target = new Filesystem(new InMemoryFilesystemAdapter(), ['visibility' => Visibility::PUBLIC]);
 
         $container = new Container();
         $container->set('target', $this->target);
         $container->set('images_filesystem', $this->imagesFilesystem);
+        $container->set('same_location', new Filesystem($imagesAdapter));
         $container->set('not_a_filesystem', new stdClass());
 
         $registry = new StorageRegistry(
@@ -97,7 +93,17 @@ class StorageCopyCommandTest extends TestCase
         $this->images->write('p/1/1.jpg', 'image');
 
         $this->assertSame(Command::FAILURE, $this->tester->execute(['storage' => 'images', 'target' => 'images_filesystem', '--only-missing' => true]));
-        $this->assertStringContainsString('already uses', $this->tester->getDisplay());
+        $this->assertStringContainsString('already stores its files', $this->tester->getDisplay());
+    }
+
+    public function testCopyingAStorageOntoAnotherFilesystemOfItsLocationFails(): void
+    {
+        $this->images->write('p/1/1.jpg', 'image');
+
+        $this->assertSame(Command::FAILURE, $this->tester->execute(['storage' => 'images', 'target' => 'same_location']));
+        $this->assertStringContainsString('already stores its files', $this->tester->getDisplay());
+        $this->assertSame('image', $this->images->read('p/1/1.jpg'));
+        $this->assertSame(['p/1/1.jpg'], iterator_to_array($this->images->listFiles('', true), false), 'The probe file is deleted.');
     }
 
     public function testAListingFailureIsReported(): void

@@ -85,10 +85,17 @@ jobs:
         if: steps.assets.outputs.cache-hit != 'true'
         run: make assets
 
+      # S3-compatible server for the storage contract tests (ADR 0026)
+      - name: Start S3 server
+        run: |
+          docker run -d --name s3mock -p 127.0.0.1:9090:9090 adobe/s3mock:5.2.3
+          timeout 60 bash -c 'until curl -s -o /dev/null http://127.0.0.1:9090; do sleep 1; done'
+
       - name: Run integration-tests
         run: composer run-script integration-tests --timeout=0
         env:
           SYMFONY_DEPRECATIONS_HELPER: disabled
+          STORAGE_TEST_S3_ENDPOINT: http://127.0.0.1:9090
 
       - name: Test git versionned files unchanged
         if: ${{ !startsWith(matrix.php, '8.') }}  # composer.lock changes when updating phpunit version

@@ -4,9 +4,10 @@
 # there the "prestashop.filesystem.<name>" services of the storages to move. The others stay on the local
 # disk. The storages are: images, uploads, downloads, modules_private, modules_public.
 #
-# - The S3 adapter (league/flysystem-async-aws-s3) ships with PrestaShop. Another adapter installed with
-#   composer is removed by the next upgrade, which replaces vendor/: install it again before clearing the
-#   cache, or the shop stops working.
+# - Only the local adapter ships with PrestaShop. Another backend needs a module shipping its Flysystem
+#   adapter in its own vendor/ (league/flysystem-async-aws-s3 for S3), loaded even when the module is
+#   disabled. Never install an adapter in the vendor/ of PrestaShop, which upgrades replace: the shop
+#   would stop working. Do not uninstall that module while a storage uses it.
 # - Credentials come from environment variables, read with %env()%, never written in this file.
 # - The containers are compiled: clear the cache on every node after changing this file.
 #
@@ -16,7 +17,9 @@
 #   php bin/console prestashop:storage:copy images prestashop.filesystem.s3_images --only-missing
 #   (uncomment the alias of the storage below, clear the cache on every node, maintenance mode off)
 # The command never deletes the source, but the local disk no longer receives the new files after the
-# switch. Rolling back copies them back first, to a local filesystem such as "local_images" below:
+# switch. Rolling back copies them back first, in the same two passes, to a local filesystem such as
+# "local_images" below:
+#   php bin/console prestashop:storage:copy images prestashop.filesystem.local_images --only-missing
 #   (maintenance mode)
 #   php bin/console prestashop:storage:copy images prestashop.filesystem.local_images --only-missing
 #   (comment the alias again, clear the cache on every node, maintenance mode off)
@@ -37,7 +40,8 @@
 #   write and delete in the buckets of production.
 
 services:
-  # # S3 or any S3-compatible storage (Cloudflare R2, OVHcloud, Scaleway, MinIO, ...)
+  # # S3 or any S3-compatible storage (Cloudflare R2, OVHcloud, Scaleway, MinIO, ...), with the adapter of
+  # # a module (league/flysystem-async-aws-s3)
   # prestashop.s3_client:
   #   class: AsyncAws\S3\S3Client
   #   arguments:
@@ -52,7 +56,8 @@ services:
   #   class: PrestaShopBundle\Storage\BucketOwnerEnforcedVisibilityConverter
   #
   # # Images, in the public bucket served through a CDN, under the prefix "img": "public_url" is the URL
-  # # the files are served at. Public so that prestashop:storage:copy can reach it.
+  # # the files are served at, required by "images" and "modules_public", whose URLs fail without it.
+  # # Public so that prestashop:storage:copy can reach it.
   # prestashop.filesystem.s3_images:
   #   class: League\Flysystem\Filesystem
   #   public: true
@@ -80,7 +85,7 @@ services:
   #           $prefix: 'download'
   #           $visibility: '@prestashop.s3_bucket_owner_enforced'
   #
-  # # Customer uploads, on another server over SFTP (composer require league/flysystem-sftp-v3, see above)
+  # # Customer uploads, on another server over SFTP, with the adapter of a module (league/flysystem-sftp-v3)
   # prestashop.filesystem.sftp_uploads:
   #   class: League\Flysystem\Filesystem
   #   public: true

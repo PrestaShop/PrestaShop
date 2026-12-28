@@ -6,18 +6,19 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\PrestaShopBundle\Storage\Contract;
+namespace Tests\Integration\PrestaShopBundle\Storage\Contract;
 
 use AsyncAws\S3\S3Client;
 use League\Flysystem\AsyncAwsS3\AsyncAwsS3Adapter;
 use League\Flysystem\Filesystem;
 use League\Flysystem\FilesystemOperator;
+use Tests\Unit\PrestaShopBundle\Storage\Contract\AbstractStorageContractTestCase;
 
 /**
  * An S3-compatible object storage, s3mock in the CI. Skipped unless STORAGE_TEST_S3_ENDPOINT is set, for instance:
  *
  *   docker run -d -p 127.0.0.1:9090:9090 adobe/s3mock:5.2.3
- *   STORAGE_TEST_S3_ENDPOINT=http://127.0.0.1:9090 composer unit-tests
+ *   STORAGE_TEST_S3_ENDPOINT=http://127.0.0.1:9090 vendor/bin/phpunit -c tests/Integration/phpunit.xml tests/Integration/PrestaShopBundle/Storage
  *
  * Each test works under its own prefix of the bucket.
  */

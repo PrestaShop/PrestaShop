@@ -14,14 +14,14 @@ use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Storage\Exception\StorageFileNotFoundException;
 use PrestaShop\PrestaShop\Core\Storage\Exception\StorageFileTypeNotAllowedException;
 use PrestaShop\PrestaShop\Core\Storage\Exception\StorageOperationException;
-use PrestaShop\PrestaShop\Core\Storage\PublicUrlGeneratorInterface;
 use PrestaShop\PrestaShop\Core\Storage\StorageInterface;
 use PrestaShopBundle\Storage\FlysystemPublicStorage;
 use PrestaShopBundle\Storage\FlysystemStorage;
 
 /**
  * The behavior table of ADR 0026, section 1: one test per row, run against every backend by the
- * subclasses, so that a module tested on the local disk behaves the same on a bucket.
+ * subclasses, so that a module tested on the local disk behaves the same on a bucket. The local disk
+ * and S3 ones, which need a real disk or a server, are integration tests.
  */
 abstract class AbstractStorageContractTestCase extends TestCase
 {
@@ -34,12 +34,7 @@ abstract class AbstractStorageContractTestCase extends TestCase
 
     protected function createPublicStorage(): FlysystemPublicStorage
     {
-        return new FlysystemPublicStorage(
-            $this->createFilesystem(),
-            ['png', 'svg', 'txt'],
-            'files/',
-            fn (): PublicUrlGeneratorInterface => $this->createMock(PublicUrlGeneratorInterface::class),
-        );
+        return new FlysystemPublicStorage($this->createFilesystem(), ['png', 'svg', 'txt']);
     }
 
     /**
@@ -113,6 +108,24 @@ abstract class AbstractStorageContractTestCase extends TestCase
         $storage->move('file.txt', './file.txt');
 
         $this->assertSame('content', $storage->read('file.txt'));
+    }
+
+    public function testCopyingAFileOntoItselfKeepsIt(): void
+    {
+        $storage = $this->createStorage();
+        $storage->write('dir/file.txt', 'content');
+
+        $storage->copy('dir/file.txt', 'dir//./file.txt');
+
+        $this->assertSame('content', $storage->read('dir/file.txt'));
+    }
+
+    public function testCopyingAMissingFileOntoItselfFails(): void
+    {
+        $storage = $this->createStorage();
+
+        $this->expectException(StorageFileNotFoundException::class);
+        $storage->copy('missing.txt', './missing.txt');
     }
 
     /**
@@ -240,11 +253,13 @@ abstract class AbstractStorageContractTestCase extends TestCase
         $storage = $this->createPublicStorage();
         $storage->write('image.PNG', 'content');
         $storage->write('drawing.svg', '<svg/>');
+        $storage->write('photo.1.php-logo.png', 'content');
 
         $this->assertTrue($storage->fileExists('image.PNG'));
         $this->assertTrue($storage->fileExists('drawing.svg'));
+        $this->assertTrue($storage->fileExists('photo.1.php-logo.png'));
 
-        foreach (['page.html', 'script.php', 'no-extension'] as $path) {
+        foreach (['page.html', 'script.php', 'no-extension', 'shell.php.png', 'dir/shell.PHTML.jpeg.png'] as $path) {
             try {
                 $storage->write($path, 'content');
                 $this->fail(sprintf('"%s" should have been refused.', $path));

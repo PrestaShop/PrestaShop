@@ -39,7 +39,7 @@ class ShopPublicUrlGeneratorTest extends TestCase
     {
         $generator = $this->createGenerator(fn () => $this->createShopContext(2), [2 => true]);
 
-        $this->assertSame('https://second.test/second/files/modules/my_module/feed%20fr.xml', $generator->generate('files/modules/', 'my_module/feed fr.xml'));
+        $this->assertSame('https://second.test/second/files/modules/my_module/feed%20fr.xml', $generator->generate('files/modules/', 'my_module/feed%20fr.xml'));
     }
 
     public function testTheDefaultShopIsUsedWithoutSingleShopInContext(): void

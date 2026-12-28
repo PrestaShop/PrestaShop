@@ -17,7 +17,7 @@ interface PublicUrlGeneratorInterface
 {
     /**
      * @param string $webPath path of the storage root under the shop URL, such as "img/"
-     * @param string $path path of the file, relative to the storage root
+     * @param string $path URL-encoded path of the file, relative to the storage root
      */
     public function generate(string $webPath, string $path, ?int $shopId = null): string;
 }

@@ -8,14 +8,11 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Storage;
 
-use Closure;
 use League\Flysystem\FilesystemException;
 use League\Flysystem\FilesystemOperator;
-use League\Flysystem\UnableToGeneratePublicUrl;
 use PrestaShop\PrestaShop\Core\Storage\Exception\StorageFileTypeNotAllowedException;
 use PrestaShop\PrestaShop\Core\Storage\Exception\StorageOperationException;
 use PrestaShop\PrestaShop\Core\Storage\PublicStorageInterface;
-use PrestaShop\PrestaShop\Core\Storage\PublicUrlGeneratorInterface;
 
 /**
  * Public storage: its files are served as-is, by the web server on the local disk, or by a bucket
@@ -23,61 +20,52 @@ use PrestaShop\PrestaShop\Core\Storage\PublicUrlGeneratorInterface;
  * allow list of static types is checked when writing, and an SVG is sent as an attachment so that
  * opening it directly never runs its scripts.
  *
- * The URL comes from the Flysystem filesystem when it is configured with one ("public_url", or an
- * adapter generating it), and is built from the shop otherwise, which is the case of the local disk.
+ * The URL comes from the Flysystem filesystem: its "public_url" option on a bucket or a CDN, the shop
+ * URL on the local disk (ShopFilesystemPublicUrlGenerator). A filesystem without one is an error.
  * Whether a bucket serves the files is its configuration: a "visibility: public" default of the
  * filesystem, giving each file a public ACL, or a bucket policy when ACLs are disabled.
  */
 final class FlysystemPublicStorage extends AbstractFlysystemStorage implements PublicStorageInterface
 {
-    private ?bool $filesystemHasPublicUrl = null;
+    /**
+     * Run by a web server mapping a handler to the extension wherever it is in the name, as Apache does
+     * with "AddHandler": "x.php.png" would run as PHP
+     */
+    private const EXECUTABLE_EXTENSIONS = ['asp', 'aspx', 'cgi', 'jsp', 'phar', 'php', 'php3', 'php4', 'php5', 'php7', 'php8', 'phps', 'pht', 'phtml', 'pl', 'py', 'shtml'];
 
     /**
      * @param string[] $allowedExtensions
-     * @param Closure(): PublicUrlGeneratorInterface $shopUrlGenerator
      */
     public function __construct(
         FilesystemOperator $filesystem,
         private readonly array $allowedExtensions,
-        private readonly string $webPath,
-        private readonly Closure $shopUrlGenerator,
     ) {
         parent::__construct($filesystem);
-    }
-
-    public function __clone()
-    {
-        $this->filesystemHasPublicUrl = null;
     }
 
     public function publicUrl(string $path, ?int $shopId = null): string
     {
         $path = $this->normalize($path);
 
-        if ($this->filesystemHasPublicUrl !== false) {
-            try {
-                // Flysystem joins the path as is: a "#", "?" or space would break the URL
-                $url = $this->filesystem->publicUrl(implode('/', array_map(rawurlencode(...), explode('/', $path))));
-                $this->filesystemHasPublicUrl = true;
-
-                return $url;
-            } catch (UnableToGeneratePublicUrl $e) {
-                if ($this->filesystemHasPublicUrl === true) {
-                    throw new StorageOperationException(sprintf('Unable to generate the URL of file "%s".', $path), 0, $e);
-                }
-                $this->filesystemHasPublicUrl = false;
-            } catch (FilesystemException $e) {
-                throw new StorageOperationException(sprintf('Unable to generate the URL of file "%s".', $path), 0, $e);
-            }
+        try {
+            // Flysystem joins the path as is: a "#", "?" or space would break the URL
+            return $this->filesystem->publicUrl(
+                implode('/', array_map(rawurlencode(...), explode('/', $path))),
+                [ShopFilesystemPublicUrlGenerator::SHOP_ID => $shopId]
+            );
+        } catch (FilesystemException $e) {
+            throw new StorageOperationException(sprintf('Unable to generate the URL of file "%s", is the filesystem of the storage configured with a "public_url"?', $path), 0, $e);
         }
-
-        return ($this->shopUrlGenerator)()->generate($this->webPath, $path, $shopId);
     }
 
     protected function assertWritable(string $path): void
     {
         if (!in_array(StorageFileType::extension($path), $this->allowedExtensions, true)) {
             throw new StorageFileTypeNotAllowedException(sprintf('File "%s" is not of a static type this public storage accepts.', $path));
+        }
+        $innerExtensions = array_slice(explode('.', strtolower(basename($path))), 1, -1);
+        if (array_intersect($innerExtensions, self::EXECUTABLE_EXTENSIONS)) {
+            throw new StorageFileTypeNotAllowedException(sprintf('File "%s" has an executable extension before its own, which a web server may run.', $path));
         }
     }
 

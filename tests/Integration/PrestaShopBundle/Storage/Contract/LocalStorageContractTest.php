@@ -6,7 +6,7 @@
 
 declare(strict_types=1);
 
-namespace Tests\Unit\PrestaShopBundle\Storage\Contract;
+namespace Tests\Integration\PrestaShopBundle\Storage\Contract;
 
 use League\Flysystem\Filesystem;
 use League\Flysystem\FilesystemOperator;
@@ -15,6 +15,7 @@ use League\Flysystem\UnixVisibility\PortableVisibilityConverter;
 use PrestaShop\PrestaShop\Core\Storage\Exception\StorageFileNotFoundException;
 use PrestaShop\PrestaShop\Core\Storage\Exception\StorageOperationException;
 use Symfony\Component\Filesystem\Filesystem as SymfonyFilesystem;
+use Tests\Unit\PrestaShopBundle\Storage\Contract\AbstractStorageContractTestCase;
 
 /**
  * The local disk, configured as in storage.yml.

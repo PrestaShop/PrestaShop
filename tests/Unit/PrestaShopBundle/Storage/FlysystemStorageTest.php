@@ -12,9 +12,11 @@ use League\Flysystem\Filesystem;
 use League\Flysystem\InMemory\InMemoryFilesystemAdapter;
 use League\Flysystem\Visibility;
 use PHPUnit\Framework\TestCase;
+use PrestaShop\PrestaShop\Core\Storage\Exception\StorageOperationException;
 use PrestaShop\PrestaShop\Core\Storage\PublicUrlGeneratorInterface;
 use PrestaShopBundle\Storage\FlysystemPublicStorage;
 use PrestaShopBundle\Storage\FlysystemStorage;
+use PrestaShopBundle\Storage\ShopFilesystemPublicUrlGenerator;
 
 class FlysystemStorageTest extends TestCase
 {
@@ -23,7 +25,7 @@ class FlysystemStorageTest extends TestCase
         $private = new Filesystem(new InMemoryFilesystemAdapter(Visibility::PRIVATE));
         $public = new Filesystem(new InMemoryFilesystemAdapter(Visibility::PRIVATE), ['visibility' => Visibility::PUBLIC]);
         $storage = new FlysystemStorage($private);
-        $publicStorage = new FlysystemPublicStorage($public, ['png'], 'img/', fn () => $this->createMock(PublicUrlGeneratorInterface::class));
+        $publicStorage = new FlysystemPublicStorage($public, ['png']);
 
         $storage->write('file.txt', 'content');
         $storage->copy('file.txt', 'copy.txt');
@@ -35,32 +37,47 @@ class FlysystemStorageTest extends TestCase
         $this->assertSame(Visibility::PUBLIC, $public->visibility('moved.png'));
     }
 
-    public function testPublicUrlIsBuiltFromTheShopWhenTheFilesystemHasNone(): void
+    public function testPublicUrlOfTheLocalDiskIsBuiltFromTheShop(): void
     {
         $generator = $this->createMock(PublicUrlGeneratorInterface::class);
-        $generator->expects($this->exactly(2))
+        $generator->expects($this->exactly(3))
             ->method('generate')
             ->willReturnCallback(fn (string $webPath, string $path, ?int $shopId) => sprintf('https://shop%d.test/%s%s', $shopId ?? 1, $webPath, $path));
-        $storage = new FlysystemPublicStorage(new Filesystem(new InMemoryFilesystemAdapter()), ['png'], 'img/', fn () => $generator);
+        $filesystem = new Filesystem(
+            new InMemoryFilesystemAdapter(),
+            publicUrlGenerator: new ShopFilesystemPublicUrlGenerator('img/', fn () => $generator)
+        );
+        $storage = new FlysystemPublicStorage($filesystem, ['png']);
 
         $this->assertSame('https://shop1.test/img/p/1/1.png', $storage->publicUrl('/p/1/1.png'));
         $this->assertSame('https://shop2.test/img/p/1/1.png', $storage->publicUrl('p/1/1.png', 2));
+        $this->assertSame('https://shop1.test/img/feed%231%20%3F.png', $storage->publicUrl('feed#1 ?.png'));
     }
 
-    public function testPublicUrlComesFromTheFilesystemWhenItHasOneWhateverTheShop(): void
+    public function testPublicUrlComesFromTheFilesystemWhateverTheShop(): void
     {
         $filesystem = new Filesystem(new InMemoryFilesystemAdapter(), ['public_url' => 'https://cdn.test/img']);
-        $storage = new FlysystemPublicStorage($filesystem, ['png'], 'img/', function (): PublicUrlGeneratorInterface {
-            $this->fail('The shop URL must not be used when the filesystem has a public URL.');
-        });
+        $storage = new FlysystemPublicStorage($filesystem, ['png']);
 
         $this->assertSame('https://cdn.test/img/p/1/1.png', $storage->publicUrl('p/1/1.png', 2));
         $this->assertSame('https://cdn.test/img/feed%231%20%3F.png', $storage->publicUrl('feed#1 ?.png'));
     }
 
+    /**
+     * A bucket configured without "public_url" must not get the URL of a file the shop does not have
+     */
+    public function testPublicUrlFailsWhenTheFilesystemHasNone(): void
+    {
+        $storage = new FlysystemPublicStorage(new Filesystem(new InMemoryFilesystemAdapter()), ['png']);
+
+        $this->expectException(StorageOperationException::class);
+        $this->expectExceptionMessage('public_url');
+        $storage->publicUrl('p/1/1.png');
+    }
+
     public function testWithFilesystemKeepsTheRulesOfTheStorage(): void
     {
-        $storage = new FlysystemPublicStorage(new Filesystem(new InMemoryFilesystemAdapter()), ['png'], 'img/', fn () => $this->createMock(PublicUrlGeneratorInterface::class));
+        $storage = new FlysystemPublicStorage(new Filesystem(new InMemoryFilesystemAdapter()), ['png']);
         $target = new Filesystem(new InMemoryFilesystemAdapter(), ['public_url' => 'https://cdn.test']);
 
         $copy = $storage->withFilesystem($target);

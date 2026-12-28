@@ -43,13 +43,21 @@ services:
   prestashop.filesystem.images:
     class: League\Flysystem\Filesystem
     arguments:
-      - !service
+      $adapter: !service
           class: League\Flysystem\Local\LocalFilesystemAdapter
           arguments:
             $location: '%prestashop.img_dir%'
             $visibility: '@prestashop.filesystem.local_visibility'
             $linkHandling: !php/const League\Flysystem\Local\LocalFilesystemAdapter::DISALLOW_LINKS
             $lazyRootCreation: true
+      $publicUrlGenerator: '@prestashop.filesystem.images.public_url_generator'
+
+  # URL of a file of the local disk, served by the shop
+  prestashop.filesystem.images.public_url_generator:
+    class: PrestaShopBundle\Storage\ShopFilesystemPublicUrlGenerator
+    arguments:
+      $webPath: 'img/'
+      $shopUrlGenerator: !service_closure '@PrestaShop\PrestaShop\Adapter\Storage\ShopPublicUrlGenerator'
 
   prestashop.filesystem.modules_private:
     class: League\Flysystem\Filesystem
@@ -65,13 +73,21 @@ services:
   prestashop.filesystem.modules_public:
     class: League\Flysystem\Filesystem
     arguments:
-      - !service
+      $adapter: !service
           class: League\Flysystem\Local\LocalFilesystemAdapter
           arguments:
             $location: '%prestashop.modules_public_dir%'
             $visibility: '@prestashop.filesystem.local_visibility'
             $linkHandling: !php/const League\Flysystem\Local\LocalFilesystemAdapter::DISALLOW_LINKS
             $lazyRootCreation: true
+      $publicUrlGenerator: '@prestashop.filesystem.modules_public.public_url_generator'
+
+  # URL of a file of the local disk, served by the shop
+  prestashop.filesystem.modules_public.public_url_generator:
+    class: PrestaShopBundle\Storage\ShopFilesystemPublicUrlGenerator
+    arguments:
+      $webPath: 'files/modules/'
+      $shopUrlGenerator: !service_closure '@PrestaShop\PrestaShop\Adapter\Storage\ShopPublicUrlGenerator'
 
   prestashop.filesystem.uploads:
     class: League\Flysystem\Filesystem
@@ -106,8 +122,6 @@ services:
     arguments:
       $filesystem: '@prestashop.filesystem.images'
       $allowedExtensions: '%prestashop.storage.images.allowed_extensions%'
-      $webPath: 'img/'
-      $shopUrlGenerator: !service_closure '@PrestaShop\PrestaShop\Adapter\Storage\ShopPublicUrlGenerator'
     tags:
       - { name: prestashop.storage, storage_name: images }
 
@@ -124,8 +138,6 @@ services:
     arguments:
       $filesystem: '@prestashop.filesystem.modules_public'
       $allowedExtensions: '%prestashop.storage.modules_public.allowed_extensions%'
-      $webPath: 'files/modules/'
-      $shopUrlGenerator: !service_closure '@PrestaShop\PrestaShop\Adapter\Storage\ShopPublicUrlGenerator'
     tags:
       - { name: prestashop.storage, storage_name: modules_public }
 

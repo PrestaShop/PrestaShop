@@ -45,11 +45,6 @@ abstract class AbstractFlysystemStorage implements StorageInterface
         return $storage;
     }
 
-    public function usesFilesystem(FilesystemOperator $filesystem): bool
-    {
-        return $this->filesystem === $filesystem;
-    }
-
     /**
      * Flysystem options of a write, which differ between public and private storages.
      *
@@ -71,6 +66,12 @@ abstract class AbstractFlysystemStorage implements StorageInterface
     public function copy(string $source, string $destination): void
     {
         $normalizedDestination = $this->normalize($destination);
+        // Writing a file onto itself would empty it before reading it
+        if ($this->normalize($source) === $normalizedDestination) {
+            $this->assertFileExists($source);
+
+            return;
+        }
         $this->assertWritable($normalizedDestination);
         $stream = $this->readStream($source);
         try {
@@ -153,14 +154,19 @@ abstract class AbstractFlysystemStorage implements StorageInterface
     public function move(string $source, string $destination): void
     {
         if ($this->normalize($source) === $this->normalize($destination)) {
-            if (!$this->fileExists($source)) {
-                throw new StorageFileNotFoundException(sprintf('File "%s" does not exist.', $source));
-            }
+            $this->assertFileExists($source);
 
             return;
         }
         $this->copy($source, $destination);
         $this->delete($source);
+    }
+
+    private function assertFileExists(string $path): void
+    {
+        if (!$this->fileExists($path)) {
+            throw new StorageFileNotFoundException(sprintf('File "%s" does not exist.', $path));
+        }
     }
 
     public function read(string $path): string

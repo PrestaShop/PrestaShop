@@ -136,13 +136,7 @@ abstract class AppKernel extends Kernel
         $loader->load($this->getKernelConfigPath());
 
         // Backends of the storages chosen by the shop (ADR 0026), loaded by the legacy front-office container too
-        $storageConfigPath = $this->getProjectDir() . '/' . StorageProjectConfig::PATH;
-        $loader->load(function (ContainerBuilder $container) use ($storageConfigPath) {
-            $container->addResource(new FileExistenceResource($storageConfigPath));
-        });
-        if (is_file($storageConfigPath)) {
-            $loader->load($storageConfigPath);
-        }
+        $loader->load(fn (ContainerBuilder $container) => StorageProjectConfig::load($container, $this->getProjectDir()));
 
         $presentModules = $this->getModuleRepository()->getPresentModules();
         // We only load translations of present modules (so their wording is usable during installation)

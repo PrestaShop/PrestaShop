@@ -16,6 +16,9 @@ use League\Flysystem\Visibility;
  * For an S3 bucket with ACLs disabled ("bucket owner enforced", the AWS default since 2023), where a
  * bucket policy decides what is public. The Flysystem adapter sends an ACL with every write, and such a
  * bucket refuses any ACL but "bucket-owner-full-control".
+ *
+ * Its interface comes with the S3 adapter, shipped by the module providing it, not by the core: this class
+ * is only loaded when app/config/storage.yml uses it.
  */
 final class BucketOwnerEnforcedVisibilityConverter implements VisibilityConverter
 {
