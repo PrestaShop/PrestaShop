@@ -13,16 +13,20 @@ use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetBusinessEntityForEditing;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\EditableBusinessEntity;
+use PrestaShopBundle\Entity\Enum\AddressTypeEnum;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityAddressType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityGeneralInformationType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityIdentifierType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityType;
 
+/**
+ * @phpstan-import-type AddressValue from EditableBusinessEntity
+ */
 final class BusinessEntityFormDataProvider implements FormDataProviderInterface
 {
-    public const DEFAULT_BILLING_ADDRESS_INDEX = 1;
-    public const DEFAULT_SHIPPING_ADDRESS_INDEX = 0;
+    private const DEFAULT_BILLING_ADDRESS_INDEX = 1;
+    private const DEFAULT_SHIPPING_ADDRESS_INDEX = 0;
 
     /**
      * @todo Hardcoded default customer group. The configurable default (wired through Configuration)
@@ -49,6 +53,14 @@ final class BusinessEntityFormDataProvider implements FormDataProviderInterface
     {
         /** @var EditableBusinessEntity $editableBusinessEntity */
         $editableBusinessEntity = $this->queryBus->handle(new GetBusinessEntityForEditing((int) $id));
+        $billingAddressValues = $this->filterAddressValues(
+            $editableBusinessEntity->getAddressValues(),
+            AddressTypeEnum::billingTypes()
+        );
+        $shippingAddressValues = $this->filterAddressValues(
+            $editableBusinessEntity->getAddressValues(),
+            AddressTypeEnum::separateShippingTypes()
+        );
 
         return [
             BusinessEntityType::GENERAL_INFORMATION => [
@@ -67,13 +79,79 @@ final class BusinessEntityFormDataProvider implements FormDataProviderInterface
                     $editableBusinessEntity->getIdentifierValues()
                 ),
             ],
-            BusinessEntityType::BILLING_ADDRESS_TYPE => [],
-            BusinessEntityType::SHIPPING_ADDRESS_TYPE => [],
-            BusinessEntityType::BILLING_ADDRESS_AS_SHIPPING_ADDRESS => true,
-            BusinessEntityType::DEFAULT_BILLING_ADDRESS => self::DEFAULT_BILLING_ADDRESS_INDEX,
-            BusinessEntityType::DEFAULT_SHIPPING_ADDRESS => self::DEFAULT_SHIPPING_ADDRESS_INDEX,
+            BusinessEntityType::BILLING_ADDRESS_TYPE => $this->buildLinkedAddressesData($billingAddressValues),
+            BusinessEntityType::SHIPPING_ADDRESS_TYPE => $this->buildLinkedAddressesData($shippingAddressValues),
+            BusinessEntityType::BILLING_ADDRESS_AS_SHIPPING_ADDRESS => $this->usesBillingAddressAsShippingAddress($billingAddressValues, $shippingAddressValues),
+            BusinessEntityType::DEFAULT_BILLING_ADDRESS => $this->findDefaultAddressIndex($billingAddressValues),
+            BusinessEntityType::DEFAULT_SHIPPING_ADDRESS => $this->findDefaultAddressIndex($shippingAddressValues),
             BusinessEntityType::SHOP_ID => $editableBusinessEntity->getShopId(),
         ];
+    }
+
+    /**
+     * @param array<int, AddressValue> $addressValues
+     * @param array<AddressTypeEnum> $addressTypes
+     *
+     * @return list<AddressValue>
+     */
+    private function filterAddressValues(array $addressValues, array $addressTypes): array
+    {
+        $filteredAddressValues = [];
+        foreach ($addressValues as $addressValue) {
+            if (in_array($addressValue['address_type'], $addressTypes, true)) {
+                $filteredAddressValues[] = $addressValue;
+            }
+        }
+
+        return $filteredAddressValues;
+    }
+
+    /**
+     * @param list<AddressValue> $addressValues
+     *
+     * @return list<array<string, int>>
+     */
+    private function buildLinkedAddressesData(array $addressValues): array
+    {
+        $linkedAddressesData = [];
+        foreach ($addressValues as $addressValue) {
+            $linkedAddressesData[] = [BusinessEntityAddressType::FIELD_ADDRESS_ID => $addressValue['id_address']];
+        }
+
+        return $linkedAddressesData;
+    }
+
+    /**
+     * @param list<AddressValue> $billingAddressValues
+     * @param list<AddressValue> $shippingAddressValues
+     */
+    private function usesBillingAddressAsShippingAddress(array $billingAddressValues, array $shippingAddressValues): bool
+    {
+        $defaultAddressValue = $billingAddressValues[$this->findDefaultAddressIndex($billingAddressValues)] ?? null;
+
+        return null !== $defaultAddressValue
+            && AddressTypeEnum::BOTH === $defaultAddressValue['address_type']
+            && ($defaultAddressValue['is_default'] || [] === $shippingAddressValues);
+    }
+
+    /**
+     * @param list<AddressValue> $addressValues
+     */
+    private function findDefaultAddressIndex(array $addressValues): int
+    {
+        foreach ($addressValues as $index => $addressValue) {
+            if ($addressValue['is_default']) {
+                return $index;
+            }
+        }
+
+        foreach ($addressValues as $index => $addressValue) {
+            if (AddressTypeEnum::BOTH !== $addressValue['address_type']) {
+                return $index;
+            }
+        }
+
+        return 0;
     }
 
     /**

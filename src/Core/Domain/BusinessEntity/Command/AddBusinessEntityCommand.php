@@ -12,27 +12,39 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\CommandHandler\AddBusinessE
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityBillingAddressConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIdentifierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\AbstractBusinessEntityAddress;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityAddressCollection;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierCollection;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityShippingAddress;
+use PrestaShop\PrestaShop\Core\Domain\Country\Exception\CountryConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\State\Exception\StateConstraintException;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 
 /**
  * Class AddBusinessEntityCommand is used to add a new business entity.
  *
  * @see AddBusinessEntityHandlerInterface
+ *
+ * @phpstan-import-type NewAddressData from AbstractBusinessEntityAddress
  */
 class AddBusinessEntityCommand
 {
     private readonly BusinessEntityIdentifierCollection $identifiers;
 
     /**
-     * @param array<BusinessEntityBillingAddress> $billingAddresses
-     * @param array<BusinessEntityShippingAddress> $shippingAddresses
+     * @var BusinessEntityAddressCollection<BusinessEntityBillingAddress, BusinessEntityShippingAddress>
+     */
+    private readonly BusinessEntityAddressCollection $addresses;
+
+    /**
+     * @param array<NewAddressData> $billingAddresses
+     * @param array<NewAddressData> $shippingAddresses
      * @param array<array{businessIdentifierId: int, value: string}> $identifiers
      *
      * @throws BusinessEntityBillingAddressConstraintException
      * @throws BusinessEntityIdentifierConstraintException
+     * @throws CountryConstraintException
+     * @throws StateConstraintException
      */
     public function __construct(
         private readonly string $name,
@@ -42,12 +54,29 @@ class AddBusinessEntityCommand
         private readonly BusinessEntityStatus $status,
         private readonly int $shopId,
         private readonly int $customerGroupId,
-        private readonly bool $billingAddressAsShippingAddress,
-        private readonly array $billingAddresses,
-        private readonly array $shippingAddresses,
+        bool $billingAddressAsShippingAddress,
+        array $billingAddresses,
+        array $shippingAddresses,
         array $identifiers,
     ) {
-        $this->assertBusinessEntityAddressAreConsistent();
+        if ([] === $billingAddresses) {
+            throw new BusinessEntityBillingAddressConstraintException(
+                code: BusinessEntityBillingAddressConstraintException::MISSING_BILLING_ADDRESS
+            );
+        }
+
+        $this->addresses = new BusinessEntityAddressCollection(
+            $billingAddressAsShippingAddress,
+            array_map(BusinessEntityBillingAddress::fromArray(...), array_values($billingAddresses)),
+            array_map(BusinessEntityShippingAddress::fromArray(...), array_values($shippingAddresses)),
+        );
+
+        if (!$billingAddressAsShippingAddress && [] === $shippingAddresses) {
+            throw new BusinessEntityBillingAddressConstraintException(
+                code: BusinessEntityBillingAddressConstraintException::MISSING_SHIPPING_ADDRESS
+            );
+        }
+
         $this->identifiers = new BusinessEntityIdentifierCollection($identifiers);
     }
 
@@ -87,87 +116,15 @@ class AddBusinessEntityCommand
     }
 
     /**
-     * @return array<BusinessEntityBillingAddress>
+     * @return BusinessEntityAddressCollection<BusinessEntityBillingAddress, BusinessEntityShippingAddress>
      */
-    public function getBillingAddresses(): array
+    public function getAddresses(): BusinessEntityAddressCollection
     {
-        return $this->billingAddresses;
-    }
-
-    /**
-     * @return array<BusinessEntityShippingAddress>
-     */
-    public function getShippingAddresses(): array
-    {
-        return $this->shippingAddresses;
+        return $this->addresses;
     }
 
     public function getIdentifiers(): BusinessEntityIdentifierCollection
     {
         return $this->identifiers;
-    }
-
-    public function isBillingAddressAsShippingAddress(): bool
-    {
-        return $this->billingAddressAsShippingAddress;
-    }
-
-    /**
-     * @throws BusinessEntityBillingAddressConstraintException
-     */
-    private function assertBusinessEntityAddressAreConsistent(): void
-    {
-        if (!count($this->getBillingAddresses())) {
-            throw new BusinessEntityBillingAddressConstraintException(
-                code: BusinessEntityBillingAddressConstraintException::MISSING_BILLING_ADDRESS
-            );
-        }
-
-        $defaultBillingAddressCount = $this->countDefaultAddresses($this->getBillingAddresses());
-        if (0 === $defaultBillingAddressCount) {
-            throw new BusinessEntityBillingAddressConstraintException(
-                code: BusinessEntityBillingAddressConstraintException::MISSING_DEFAULT_BILLING_ADDRESS
-            );
-        }
-        if ($defaultBillingAddressCount > 1) {
-            throw new BusinessEntityBillingAddressConstraintException(
-                code: BusinessEntityBillingAddressConstraintException::MULTIPLE_DEFAULT_BILLING_ADDRESSES
-            );
-        }
-
-        if (!$this->isBillingAddressAsShippingAddress()) {
-            if (!count($this->getShippingAddresses())) {
-                throw new BusinessEntityBillingAddressConstraintException(
-                    code: BusinessEntityBillingAddressConstraintException::MISSING_SHIPPING_ADDRESS
-                );
-            }
-
-            $defaultShippingAddressCount = $this->countDefaultAddresses($this->getShippingAddresses());
-            if (0 === $defaultShippingAddressCount) {
-                throw new BusinessEntityBillingAddressConstraintException(
-                    code: BusinessEntityBillingAddressConstraintException::MISSING_DEFAULT_SHIPPING_ADDRESS
-                );
-            }
-            if ($defaultShippingAddressCount > 1) {
-                throw new BusinessEntityBillingAddressConstraintException(
-                    code: BusinessEntityBillingAddressConstraintException::MULTIPLE_DEFAULT_SHIPPING_ADDRESSES
-                );
-            }
-        }
-    }
-
-    /**
-     * @param array<AbstractBusinessEntityAddress> $addresses
-     */
-    private function countDefaultAddresses(array $addresses): int
-    {
-        $count = 0;
-        foreach ($addresses as $address) {
-            if ($address->isDefault()) {
-                ++$count;
-            }
-        }
-
-        return $count;
     }
 }

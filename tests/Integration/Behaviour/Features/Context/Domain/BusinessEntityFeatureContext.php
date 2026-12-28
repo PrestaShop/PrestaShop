@@ -18,8 +18,11 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\AddBusinessEntityCo
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\BulkDeleteBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\DeleteBusinessEntityCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\EditBusinessEntityCommand;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\SetBusinessEntityAddressesCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\SetBusinessEntityIdentifiersCommand;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BulkDeleteBusinessEntityException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityAddressNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityBillingAddressConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityIdentifierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityNotFoundException;
@@ -32,9 +35,8 @@ use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\AddressForViewi
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\BusinessEntityForViewing;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\DuplicateBusinessIdentifier;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\EditableBusinessEntity;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\AbstractBusinessEntityAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityId;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityShippingAddress;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShopBundle\Entity\B2B\B2bRole;
 use PrestaShopBundle\Entity\B2B\BusinessEntity;
@@ -49,6 +51,9 @@ use Tests\Integration\Behaviour\Features\Context\CommonFeatureContext;
 use Tests\Integration\Behaviour\Features\Context\Util\PrimitiveUtils;
 use Validate;
 
+/**
+ * @phpstan-import-type NewAddressData from AbstractBusinessEntityAddress
+ */
 class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
 {
     private const DEFAULT_SHOP_ID = 1;
@@ -98,18 +103,7 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
     public function businessEntityHasFollowingBillingAddresses(TableNode $table): void
     {
         foreach ($table->getHash() as $row) {
-            $this->billingAddresses[] = new BusinessEntityBillingAddress(
-                $row['alias'],
-                $row['address1'],
-                $row['address2'] ?? null,
-                $row['city'],
-                $row['postcode'],
-                (int) $row['country_id'],
-                (bool) $row['is_default'],
-                isset($row['state_id']) ? (int) $row['state_id'] : null,
-                $row['phone'] ?? null,
-                $row['phone_mobile'] ?? null
-            );
+            $this->billingAddresses[] = $this->buildAddress($row);
         }
     }
 
@@ -119,18 +113,7 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
     public function businessEntityHasFollowingShippingAddresses(TableNode $table): void
     {
         foreach ($table->getHash() as $row) {
-            $this->shippingAddresses[] = new BusinessEntityShippingAddress(
-                $row['alias'],
-                $row['address1'],
-                $row['address2'] ?? null,
-                $row['city'],
-                $row['postcode'],
-                (int) $row['country_id'],
-                (bool) $row['is_default'],
-                isset($row['state_id']) ? (int) $row['state_id'] : null,
-                $row['phone'] ?? null,
-                $row['phone_mobile'] ?? null
-            );
+            $this->shippingAddresses[] = $this->buildAddress($row);
         }
     }
 
@@ -269,6 +252,15 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @Then the address with alias :alias for business entity :name should have identification number :dni
+     */
+    public function addressWithAliasShouldHaveIdentificationNumber(string $alias, string $name, string $dni): void
+    {
+        $businessEntityAddress = $this->getBusinessEntityAddressByAlias($name, $alias);
+        Assert::assertSame($dni, (new Address($businessEntityAddress->getAddressId()))->dni);
+    }
+
+    /**
      * @When the address with alias :alias for business entity :name is soft deleted
      */
     public function softDeleteAddressWithAlias(string $alias, string $name): void
@@ -317,6 +309,12 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
         }
         if (isset($data['customer_group_name'])) {
             Assert::assertSame($data['customer_group_name'], $viewed->getCustomerGroupName());
+        }
+        if (isset($data['missing_invoice_address'])) {
+            Assert::assertSame((bool) $data['missing_invoice_address'], $viewed->isMissingInvoiceAddress());
+        }
+        if (isset($data['missing_default_delivery_address'])) {
+            Assert::assertSame((bool) $data['missing_default_delivery_address'], $viewed->isMissingDefaultDeliveryAddress());
         }
     }
 
@@ -431,7 +429,7 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
             self::DEFAULT_SHOP_ID,
             self::DEFAULT_CUSTOMER_GROUP_ID,
             true,
-            [new BusinessEntityBillingAddress('Billing', '1 Main St', null, 'Paris', '75001', self::DEFAULT_COUNTRY_ID, true, null)],
+            [['alias' => 'Billing', 'address1' => '1 Main St', 'city' => 'Paris', 'postcode' => '75001', 'countryId' => self::DEFAULT_COUNTRY_ID, 'default' => true]],
             [],
             [$this->buildIdentifier(self::DEFAULT_BUSINESS_IDENTIFIER_LABEL, self::DEFAULT_BUSINESS_IDENTIFIER_VALUE)]
         );
@@ -545,6 +543,197 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
         ksort($actual);
 
         Assert::assertSame($expected, $actual);
+    }
+
+    /**
+     * @When I edit the addresses of the business entity :name using the billing address as shipping address:
+     */
+    public function iEditTheAddressesUsingTheBillingAddressAsShippingAddress(string $name, TableNode $table): void
+    {
+        $this->editAddresses($name, true, $table);
+    }
+
+    /**
+     * @When I edit the addresses of the business entity :name with separate shipping addresses:
+     */
+    public function iEditTheAddressesWithSeparateShippingAddresses(string $name, TableNode $table): void
+    {
+        $this->editAddresses($name, false, $table);
+    }
+
+    /**
+     * @When I edit the addresses of the business entity with id :businessEntityId
+     */
+    public function iEditTheAddressesOfTheBusinessEntityWithId(int $businessEntityId): void
+    {
+        try {
+            $this->getCommandBus()->handle(
+                new SetBusinessEntityAddressesCommand(
+                    $businessEntityId,
+                    true,
+                    [$this->buildAddress([
+                        'alias' => 'Missing',
+                        'address1' => '1 Missing St',
+                        'city' => 'Paris',
+                        'postcode' => '75001',
+                        'country_id' => (string) self::DEFAULT_COUNTRY_ID,
+                        'is_default' => '1',
+                    ])],
+                    [],
+                    ShopConstraint::shop(self::DEFAULT_SHOP_ID)
+                )
+            );
+        } catch (BusinessEntityException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @Then the business entity :name should have the following addresses:
+     */
+    public function businessEntityShouldHaveTheFollowingAddresses(string $name, TableNode $table): void
+    {
+        $actual = [];
+        foreach ($this->getBusinessEntityByName($name)->getBusinessEntityAddresses() as $businessEntityAddress) {
+            $address = new Address($businessEntityAddress->getAddressId());
+            $actual[] = [$address->alias, $businessEntityAddress->getAddressType()->value, $businessEntityAddress->isDefault()];
+        }
+
+        $this->assertSameAddresses($table, $actual);
+    }
+
+    /**
+     * @Then the address with alias :alias should still exist
+     */
+    public function addressWithAliasShouldStillExist(string $alias): void
+    {
+        Assert::assertSame(
+            ['0'],
+            $this->getDeletedFlagsOfAddressesWithAlias($alias),
+            sprintf('Expected exactly one address with alias "%s", not deleted', $alias)
+        );
+    }
+
+    /**
+     * @Then no address with alias :alias should exist
+     */
+    public function noAddressWithAliasShouldExist(string $alias): void
+    {
+        Assert::assertSame([], $this->getDeletedFlagsOfAddressesWithAlias($alias), sprintf('Expected no address with alias "%s"', $alias));
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function getDeletedFlagsOfAddressesWithAlias(string $alias): array
+    {
+        $deletedFlags = $this->getContainer()->get('doctrine.orm.entity_manager')->getConnection()->createQueryBuilder()
+            ->select('a.deleted')
+            ->from(_DB_PREFIX_ . 'address', 'a')
+            ->where('a.alias = :alias')
+            ->setParameter('alias', $alias)
+            ->orderBy('a.id_address', 'ASC')
+            ->executeQuery()
+            ->fetchFirstColumn();
+
+        return array_map('strval', $deletedFlags);
+    }
+
+    /**
+     * @Then I should get an error that the address is not linked to the business entity
+     */
+    public function assertLastErrorIsAddressNotLinked(): void
+    {
+        $this->assertLastErrorIs(BusinessEntityAddressNotFoundException::class);
+    }
+
+    /**
+     * @Then I should get an error that only one default billing address is allowed
+     */
+    public function assertLastErrorIsMultipleDefaultBillingAddresses(): void
+    {
+        $this->assertLastErrorIs(
+            BusinessEntityBillingAddressConstraintException::class,
+            BusinessEntityBillingAddressConstraintException::MULTIPLE_DEFAULT_BILLING_ADDRESSES
+        );
+    }
+
+    /**
+     * @Then I should get an error that only one default shipping address is allowed
+     */
+    public function assertLastErrorIsMultipleDefaultShippingAddresses(): void
+    {
+        $this->assertLastErrorIs(
+            BusinessEntityBillingAddressConstraintException::class,
+            BusinessEntityBillingAddressConstraintException::MULTIPLE_DEFAULT_SHIPPING_ADDRESSES
+        );
+    }
+
+    private function editAddresses(string $name, bool $billingAddressAsShippingAddress, TableNode $table): void
+    {
+        $billingAddresses = [];
+        $shippingAddresses = [];
+        foreach ($table->getColumnsHash() as $row) {
+            $address = $this->buildSubmittedAddress($name, $row);
+            if ('billing' === $row['side']) {
+                $billingAddresses[] = $address;
+            } else {
+                $shippingAddresses[] = $address;
+            }
+        }
+
+        try {
+            $this->getCommandBus()->handle(
+                new SetBusinessEntityAddressesCommand(
+                    $this->getBusinessEntityByName($name)->getId(),
+                    $billingAddressAsShippingAddress,
+                    $billingAddresses,
+                    $shippingAddresses,
+                    ShopConstraint::shop(self::DEFAULT_SHOP_ID)
+                )
+            );
+        } catch (BusinessEntityException $e) {
+            $this->setLastException($e);
+        }
+    }
+
+    /**
+     * @param array<string, string> $row
+     *
+     * @return NewAddressData|array{addressId: int, default: bool}
+     */
+    private function buildSubmittedAddress(string $name, array $row): array
+    {
+        if ('' === $row['address1']) {
+            return [
+                'addressId' => $this->getBusinessEntityAddressByAlias(($row['owner'] ?? '') ?: $name, $row['alias'])->getAddressId(),
+                'default' => (bool) $row['is_default'],
+            ];
+        }
+
+        return $this->buildAddress($row);
+    }
+
+    /**
+     * @param array<string, string> $row
+     *
+     * @return NewAddressData
+     */
+    private function buildAddress(array $row): array
+    {
+        return [
+            'alias' => $row['alias'],
+            'address1' => $row['address1'],
+            'address2' => $row['address2'] ?? null,
+            'city' => $row['city'],
+            'postcode' => $row['postcode'],
+            'countryId' => (int) $row['country_id'],
+            'default' => (bool) $row['is_default'],
+            'stateId' => isset($row['state_id']) ? (int) $row['state_id'] : null,
+            'phone' => $row['phone'] ?? null,
+            'phoneMobile' => $row['phone_mobile'] ?? null,
+            'dni' => $row['dni'] ?? null,
+        ];
     }
 
     /**
@@ -828,6 +1017,25 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
+     * @Then the business entity :name should be editable with the following addresses:
+     */
+    public function businessEntityShouldBeEditableWithAddresses(string $name, TableNode $table): void
+    {
+        /** @var EditableBusinessEntity $editableBusinessEntity */
+        $editableBusinessEntity = $this->getQueryBus()->handle(
+            new GetBusinessEntityForEditing($this->getBusinessEntityByName($name)->getId())
+        );
+
+        $actual = [];
+        foreach ($editableBusinessEntity->getAddressValues() as $addressValue) {
+            $address = new Address($addressValue['id_address']);
+            $actual[] = [$address->alias, $addressValue['address_type']->value, $addressValue['is_default']];
+        }
+
+        $this->assertSameAddresses($table, $actual);
+    }
+
+    /**
      * Back-dates updated_at through DQL so the refresh performed by the edit becomes measurable:
      * the column has second precision, so creating and editing within the same second would make a
      * comparison against created_at non-deterministic. DQL also bypasses the PreUpdate callback,
@@ -860,6 +1068,27 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
             $this->getBusinessEntityByName($name)->getUpdatedAt(),
             'The updated_at timestamp was not refreshed by the edit.'
         );
+    }
+
+    /**
+     * @Then the address change of the business entity :name should be logged
+     */
+    public function assertAddressChangeIsLogged(string $name): void
+    {
+        $logCount = $this->getContainer()->get('doctrine.orm.entity_manager')->getConnection()
+            ->createQueryBuilder()
+            ->select('COUNT(*)')
+            ->from(_DB_PREFIX_ . 'log', 'l')
+            ->where('l.object_type = :objectType')
+            ->andWhere('l.object_id = :objectId')
+            ->andWhere('l.message LIKE :message')
+            ->setParameter('objectType', 'BusinessEntity')
+            ->setParameter('objectId', $this->getBusinessEntityByName($name)->getId())
+            ->setParameter('message', 'Business entity updated successfully {"addresses":%')
+            ->executeQuery()
+            ->fetchOne();
+
+        Assert::assertSame(1, (int) $logCount);
     }
 
     /**
@@ -1051,5 +1280,21 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
         }
 
         Assert::fail(sprintf('Address with alias "%s" not found for business entity "%s"', $alias, $businessEntityName));
+    }
+
+    /**
+     * @param array<array{string, string, bool}> $actual
+     */
+    private function assertSameAddresses(TableNode $table, array $actual): void
+    {
+        $expected = [];
+        foreach ($table->getColumnsHash() as $row) {
+            $expected[] = [$row['alias'], $row['type'], PrimitiveUtils::castStringBooleanIntoBoolean($row['is_default'])];
+        }
+
+        sort($expected);
+        sort($actual);
+
+        Assert::assertSame($expected, $actual);
     }
 }

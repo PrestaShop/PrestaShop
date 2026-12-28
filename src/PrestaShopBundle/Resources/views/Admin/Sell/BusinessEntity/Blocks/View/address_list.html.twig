@@ -19,14 +19,12 @@
           <div class="business-entity-view-address__title">
             <strong>{{ address.alias ?: 'Address'|trans({}, 'Admin.Global') }}</strong>
             {% if address.default %}
-              <span class="badge business-entity-view-address__default-badge">
+              <span class="badge business-entity-address__default-badge">
                 {{ 'Default'|trans({}, 'Admin.Global') }}
               </span>
             {% endif %}
           </div>
-          {% for line in address.formattedAddress|split('\n') %}
-            <p class="mb-0">{{ line }}</p>
-          {% endfor %}
+          {{ include('@PrestaShop/Admin/Sell/BusinessEntity/Blocks/formatted_address.html.twig') }}
         </div>
       {% endfor %}
     {% endif %}

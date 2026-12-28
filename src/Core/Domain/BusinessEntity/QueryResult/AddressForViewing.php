@@ -18,6 +18,7 @@ class AddressForViewing
         private readonly string $formattedAddress,
         private readonly AddressTypeEnum $addressType,
         private readonly bool $isDefault,
+        private readonly int $countryId,
     ) {
     }
 
@@ -44,5 +45,10 @@ class AddressForViewing
     public function isDefault(): bool
     {
         return $this->isDefault;
+    }
+
+    public function getCountryId(): int
+    {
+        return $this->countryId;
     }
 }

@@ -23,6 +23,24 @@ Feature: Manage business entities
     And the business entity "Test Business Entity" should have 1 address
     And the address with alias "Billing" for business entity "Test Business Entity" should have type "both" and be default
 
+  Scenario: A shipping address submitted at creation is not the default one while the billing address is used for shipping
+    Given there is a business entity with the following details:
+      | name                | Created Shared Entity |
+      | legal_name          | Created Shared SAS    |
+      | status              | active                |
+      | billing_as_shipping | 1                     |
+    And the business entity has the following billing addresses:
+      | alias               | address1  | city  | postcode | country_id | is_default |
+      | Created Shared Head | 1 Head St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following shipping addresses:
+      | alias               | address1  | city | postcode | country_id | is_default |
+      | Created Shared Dock | 9 Dock St | Caen | 14000    | 8          | 1          |
+    When I add the business entity
+    Then the business entity "Created Shared Entity" should have the following addresses:
+      | alias               | type     | is_default |
+      | Created Shared Head | both     | 1          |
+      | Created Shared Dock | delivery | 0          |
+
   Scenario: Add a new business entity with separate billing and shipping addresses
     Given there is a business entity with the following details:
       | name                         | Separate Addresses Entity |
@@ -127,7 +145,7 @@ Feature: Manage business entities
     And the business entity "Shared Address Entity" should have the following view properties:
       | addresses_count | 1 |
 
-  Scenario: A soft-deleted address is no longer exposed by the business entity view
+  Scenario: A soft-deleted address is no longer exposed by the business entity view and edit form
     Given there is a business entity with the following details:
       | name                | Deleted Address Entity |
       | legal_name          | Deleted Legal Name     |
@@ -147,7 +165,99 @@ Feature: Manage business entities
     Then the business entity "Deleted Address Entity" should have 1 billing address
     And the business entity "Deleted Address Entity" should have 1 shipping address
     And the business entity "Deleted Address Entity" should have the following view properties:
-      | addresses_count | 2 |
+      | addresses_count                  | 2 |
+      | missing_invoice_address          | 0 |
+      | missing_default_delivery_address | 0 |
+    And the business entity "Deleted Address Entity" should be editable with the following addresses:
+      | alias    | type     | is_default |
+      | Billing  | invoice  | 1          |
+      | Shipping | delivery | 1          |
+
+  Scenario: A business entity left without billing or default shipping address is reported as such
+    Given there is a business entity with the following details:
+      | name                | Orphan Entity |
+      | legal_name          | Orphan SAS    |
+      | delivery_authorized | 1             |
+      | status              | active        |
+      | billing_as_shipping | 0             |
+    And the business entity has the following billing addresses:
+      | alias       | address1  | city  | postcode | country_id | is_default |
+      | Orphan Head | 1 Head St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following shipping addresses:
+      | alias       | address1  | city | postcode | country_id | is_default |
+      | Orphan Dock | 9 Dock St | Caen | 14000    | 8          | 1          |
+    And I add the business entity
+    When the address with alias "Orphan Head" for business entity "Orphan Entity" is soft deleted
+    And the address with alias "Orphan Dock" for business entity "Orphan Entity" is soft deleted
+    Then the business entity "Orphan Entity" should have the following view properties:
+      | missing_invoice_address          | 1 |
+      | missing_default_delivery_address | 1 |
+
+  Scenario: A business entity without shipping address only misses its default delivery address
+    Given there is a business entity with the following details:
+      | name                | Undelivered Entity |
+      | legal_name          | Undelivered SAS    |
+      | delivery_authorized | 1                  |
+      | status              | active             |
+      | billing_as_shipping | 0                  |
+    And the business entity has the following billing addresses:
+      | alias            | address1  | city  | postcode | country_id | is_default |
+      | Undelivered Head | 1 Head St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following shipping addresses:
+      | alias            | address1  | city | postcode | country_id | is_default |
+      | Undelivered Dock | 9 Dock St | Caen | 14000    | 8          | 1          |
+    And I add the business entity
+    When I edit the addresses of the business entity "Undelivered Entity" with separate shipping addresses:
+      | side     | alias            | address1 | city | postcode | country_id | is_default |
+      | billing  | Undelivered Head |          |      |          |            | 1          |
+    Then the business entity "Undelivered Entity" should have the following view properties:
+      | missing_invoice_address          | 0 |
+      | missing_default_delivery_address | 1 |
+
+  Scenario: A business entity without billing address only misses its invoice address
+    Given there is a business entity with the following details:
+      | name                | Uninvoiced Entity |
+      | legal_name          | Uninvoiced SAS    |
+      | delivery_authorized | 1                 |
+      | status              | active            |
+      | billing_as_shipping | 0                 |
+    And the business entity has the following billing addresses:
+      | alias           | address1  | city  | postcode | country_id | is_default |
+      | Uninvoiced Head | 1 Head St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following shipping addresses:
+      | alias           | address1  | city | postcode | country_id | is_default |
+      | Uninvoiced Dock | 9 Dock St | Caen | 14000    | 8          | 1          |
+    And I add the business entity
+    When I edit the addresses of the business entity "Uninvoiced Entity" with separate shipping addresses:
+      | side     | alias           | address1 | city | postcode | country_id | is_default |
+      | shipping | Uninvoiced Dock |          |      |          |            | 1          |
+    Then the business entity "Uninvoiced Entity" should have the following view properties:
+      | missing_invoice_address          | 1 |
+      | missing_default_delivery_address | 0 |
+
+  Scenario: Saving the addresses of a business entity unlinks the soft-deleted ones
+    Given there is a business entity with the following details:
+      | name                | Cleaned Entity |
+      | legal_name          | Cleaned SAS    |
+      | status              | active         |
+      | billing_as_shipping | 0              |
+    And the business entity has the following billing addresses:
+      | alias            | address1      | city | postcode | country_id | is_default |
+      | Cleaned Head     | 1 Kept St     | Lyon | 69001    | 8          | 1          |
+      | Cleaned Obsolete | 2 Obsolete St | Lyon | 69002    | 8          | 0          |
+    And the business entity has the following shipping addresses:
+      | alias            | address1      | city | postcode | country_id | is_default |
+      | Cleaned Dock     | 9 Dock St     | Caen | 14000    | 8          | 1          |
+    And I add the business entity
+    And the address with alias "Cleaned Obsolete" for business entity "Cleaned Entity" is soft deleted
+    When I edit the addresses of the business entity "Cleaned Entity" with separate shipping addresses:
+      | side     | alias        | address1 | city | postcode | country_id | is_default |
+      | billing  | Cleaned Head |          |      |          |            | 1          |
+      | shipping | Cleaned Dock |          |      |          |            | 1          |
+    Then the business entity "Cleaned Entity" should have the following addresses:
+      | alias        | type     | is_default |
+      | Cleaned Head | invoice  | 1          |
+      | Cleaned Dock | delivery | 1          |
 
   Scenario: The default address is listed first whatever the creation order
     Given there is a business entity with the following details:
@@ -777,3 +887,237 @@ Feature: Manage business entities
       | label      | value          |
       | SIRET      | FR40404040404  |
       | VAT number | 12345678900099 |
+
+  Scenario: Editing the addresses links new ones, retypes kept ones and unlinks the others without deleting them
+    Given there is a business entity with the following details:
+      | name                | Relocated Entity |
+      | legal_name          | Relocated SAS    |
+      | status              | active           |
+      | billing_as_shipping | 0                |
+    And the business entity has the following billing addresses:
+      | alias               | address1     | city  | postcode | country_id | is_default |
+      | Relocated Head      | 1 Head St    | Paris | 75001    | 8          | 1          |
+      | Relocated Annex     | 2 Annex St   | Paris | 75002    | 8          | 0          |
+    And the business entity has the following shipping addresses:
+      | alias               | address1     | city  | postcode | country_id | is_default |
+      | Relocated Depot     | 3 Depot St   | Lyon  | 69001    | 8          | 1          |
+    And I add the business entity
+    And the business entity "Relocated Entity" was last updated an hour ago
+    When I edit the addresses of the business entity "Relocated Entity" using the billing address as shipping address:
+      | side    | alias            | address1    | city  | postcode | country_id | is_default |
+      | billing | Relocated Head   |             |       |          |            | 1          |
+      | billing | Relocated Branch | 4 Branch St | Lille | 59000    | 8          | 0          |
+    Then the business entity "Relocated Entity" should have the following addresses:
+      | alias            | type    | is_default |
+      | Relocated Head   | both    | 1          |
+      | Relocated Branch | invoice | 0          |
+    And the address with alias "Relocated Annex" should still exist
+    And the address with alias "Relocated Depot" should still exist
+    And the business entity "Relocated Entity" should have a refreshed updated_at
+    And the address change of the business entity "Relocated Entity" should be logged
+
+  Scenario: Separating the shipping addresses again turns the shared address back into a billing address
+    Given there is a business entity with the following details:
+      | name                | Split Entity |
+      | legal_name          | Split SAS    |
+      | status              | active       |
+      | billing_as_shipping | 1            |
+    And the business entity has the following billing addresses:
+      | alias      | address1  | city  | postcode | country_id | is_default |
+      | Split Head | 1 Head St | Paris | 75001    | 8          | 1          |
+    And I add the business entity
+    When I edit the addresses of the business entity "Split Entity" with separate shipping addresses:
+      | side     | alias      | address1  | city | postcode | country_id | is_default |
+      | billing  | Split Head |           |      |          |            | 1          |
+      | shipping | Split Dock | 9 Dock St | Caen | 14000    | 8          | 1          |
+    Then the business entity "Split Entity" should have the following addresses:
+      | alias      | type     | is_default |
+      | Split Head | invoice  | 1          |
+      | Split Dock | delivery | 1          |
+
+  Scenario: Setting another shipping address as default unsets the previous one
+    Given there is a business entity with the following details:
+      | name                | Moved Default Entity |
+      | legal_name          | Moved Default SAS    |
+      | status              | active               |
+      | billing_as_shipping | 0                    |
+    And the business entity has the following billing addresses:
+      | alias              | address1  | city  | postcode | country_id | is_default |
+      | Moved Default Head | 1 Head St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following shipping addresses:
+      | alias               | address1   | city  | postcode | country_id | is_default |
+      | Moved Default North | 1 North St | Lille | 59000    | 8          | 1          |
+      | Moved Default South | 1 South St | Nice  | 06000    | 8          | 0          |
+    And I add the business entity
+    When I edit the addresses of the business entity "Moved Default Entity" with separate shipping addresses:
+      | side     | alias               | address1 | city | postcode | country_id | is_default |
+      | billing  | Moved Default Head  |          |      |          |            | 1          |
+      | shipping | Moved Default North |          |      |          |            | 0          |
+      | shipping | Moved Default South |          |      |          |            | 1          |
+    Then the business entity "Moved Default Entity" should have the following addresses:
+      | alias               | type     | is_default |
+      | Moved Default Head  | invoice  | 1          |
+      | Moved Default North | delivery | 0          |
+      | Moved Default South | delivery | 1          |
+
+  Scenario: A shipping address is never the default one while the billing address is used for shipping
+    Given there is a business entity with the following details:
+      | name                | Shared Default Entity |
+      | legal_name          | Shared Default SAS    |
+      | status              | active                |
+      | billing_as_shipping | 0                     |
+    And the business entity has the following billing addresses:
+      | alias               | address1  | city  | postcode | country_id | is_default |
+      | Shared Default Head | 1 Head St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following shipping addresses:
+      | alias               | address1  | city  | postcode | country_id | is_default |
+      | Shared Default Dock | 9 Dock St | Caen  | 14000    | 8          | 1          |
+    And I add the business entity
+    When I edit the addresses of the business entity "Shared Default Entity" using the billing address as shipping address:
+      | side     | alias               | address1 | city | postcode | country_id | is_default |
+      | billing  | Shared Default Head |          |      |          |            | 1          |
+      | shipping | Shared Default Dock |          |      |          |            | 1          |
+    Then the business entity "Shared Default Entity" should have the following addresses:
+      | alias               | type     | is_default |
+      | Shared Default Head | both     | 1          |
+      | Shared Default Dock | delivery | 0          |
+
+  Scenario: Setting another billing address as default moves the shipping role to it while the billing address is used for shipping
+    Given there is a business entity with the following details:
+      | name                | Moved Both Entity |
+      | legal_name          | Moved Both SAS    |
+      | status              | active            |
+      | billing_as_shipping | 1                 |
+    And the business entity has the following billing addresses:
+      | alias            | address1   | city  | postcode | country_id | is_default |
+      | Moved Both Head  | 1 Head St  | Paris | 75001    | 8          | 1          |
+      | Moved Both Annex | 2 Annex St | Paris | 75002    | 8          | 0          |
+    And I add the business entity
+    When I edit the addresses of the business entity "Moved Both Entity" using the billing address as shipping address:
+      | side    | alias            | address1 | city | postcode | country_id | is_default |
+      | billing | Moved Both Head  |          |      |          |            | 0          |
+      | billing | Moved Both Annex |          |      |          |            | 1          |
+    Then the business entity "Moved Both Entity" should have the following addresses:
+      | alias            | type    | is_default |
+      | Moved Both Head  | invoice | 0          |
+      | Moved Both Annex | both    | 1          |
+
+  Scenario: Editing the addresses of a business entity that does not exist raises a not found error
+    When I edit the addresses of the business entity with id 999999
+    Then I should get an error that the business entity was not found
+
+  Scenario: A business entity cannot have two default billing addresses
+    Given there is a business entity with the following details:
+      | name                | Two Defaults Entity |
+      | legal_name          | Two Defaults SAS    |
+      | status              | active              |
+      | billing_as_shipping | 1                   |
+    And the business entity has the following billing addresses:
+      | alias             | address1  | city  | postcode | country_id | is_default |
+      | Two Defaults Head | 1 Head St | Paris | 75001    | 8          | 1          |
+    And I add the business entity
+    When I edit the addresses of the business entity "Two Defaults Entity" using the billing address as shipping address:
+      | side    | alias             | address1    | city  | postcode | country_id | is_default |
+      | billing | Two Defaults Head |             |       |          |            | 1          |
+      | billing | Two Defaults New  | 4 Branch St | Lille | 59000    | 8          | 1          |
+    Then I should get an error that only one default billing address is allowed
+    And the business entity "Two Defaults Entity" should have the following addresses:
+      | alias             | type | is_default |
+      | Two Defaults Head | both | 1          |
+
+  Scenario: A business entity cannot have two default shipping addresses
+    Given there is a business entity with the following details:
+      | name                | Two Docks Entity |
+      | legal_name          | Two Docks SAS    |
+      | status              | active           |
+      | billing_as_shipping | 0                |
+    And the business entity has the following billing addresses:
+      | alias          | address1  | city  | postcode | country_id | is_default |
+      | Two Docks Head | 1 Head St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following shipping addresses:
+      | alias          | address1  | city | postcode | country_id | is_default |
+      | Two Docks Dock | 9 Dock St | Caen | 14000    | 8          | 1          |
+    And I add the business entity
+    When I edit the addresses of the business entity "Two Docks Entity" with separate shipping addresses:
+      | side     | alias          | address1    | city  | postcode | country_id | is_default |
+      | billing  | Two Docks Head |             |       |          |            | 1          |
+      | shipping | Two Docks Dock |             |       |          |            | 1          |
+      | shipping | Two Docks New  | 4 Branch St | Lille | 59000    | 8          | 1          |
+    Then I should get an error that only one default shipping address is allowed
+    And the business entity "Two Docks Entity" should have the following addresses:
+      | alias          | type     | is_default |
+      | Two Docks Head | invoice  | 1          |
+      | Two Docks Dock | delivery | 1          |
+    And no address with alias "Two Docks New" should exist
+
+  Scenario: The identification number of an address is stored and kept when the address is submitted again
+    Given there is a business entity with the following details:
+      | name                | Iberian Entity     |
+      | legal_name          | Iberian Entity SAS |
+      | status              | active             |
+      | billing_as_shipping | 1                  |
+    And the business entity has the following billing addresses:
+      | alias  | address1      | city   | postcode | country_id | is_default | dni       |
+      | Madrid | Calle Mayor 1 | Madrid | 28001    | 6          | 1          | 12345678A |
+    And I add the business entity
+    When I edit the addresses of the business entity "Iberian Entity" using the billing address as shipping address:
+      | side    | alias     | address1 | city      | postcode | country_id | is_default | dni       |
+      | billing | Madrid    |          |           |          |            | 1          |           |
+      | billing | Barcelona | Rambla 2 | Barcelona | 08002    | 6          | 0          | 87654321B |
+    Then the address with alias "Madrid" for business entity "Iberian Entity" should have identification number "12345678A"
+    And the address with alias "Barcelona" for business entity "Iberian Entity" should have identification number "87654321B"
+
+  Scenario: A delivery address cannot be resubmitted as a billing address
+    Given there is a business entity with the following details:
+      | name                | Wrong Side Entity |
+      | legal_name          | Wrong Side SAS    |
+      | status              | active            |
+      | billing_as_shipping | 0                 |
+    And the business entity has the following billing addresses:
+      | alias           | address1  | city  | postcode | country_id | is_default |
+      | Wrong Side Head | 1 Head St | Paris | 75001    | 8          | 1          |
+    And the business entity has the following shipping addresses:
+      | alias           | address1  | city  | postcode | country_id | is_default |
+      | Wrong Side Dock | 9 Dock St | Caen  | 14000    | 8          | 1          |
+    And I add the business entity
+    When I edit the addresses of the business entity "Wrong Side Entity" using the billing address as shipping address:
+      | side    | alias            | address1   | city  | postcode | country_id | is_default |
+      | billing | Wrong Side Annex | 3 Annex St | Paris | 75003    | 8          | 0          |
+      | billing | Wrong Side Dock  |            |       |          |            | 1          |
+    Then I should get an error that the address is not linked to the business entity
+    And the business entity "Wrong Side Entity" should have the following addresses:
+      | alias           | type     | is_default |
+      | Wrong Side Head | invoice  | 1          |
+      | Wrong Side Dock | delivery | 1          |
+    And no address with alias "Wrong Side Annex" should exist
+
+  Scenario: An address linked to another business entity cannot be linked
+    Given there is a business entity with the following details:
+      | name                | Owner Entity |
+      | legal_name          | Owner SAS    |
+      | status              | active       |
+      | billing_as_shipping | 1            |
+    And the business entity has the following billing addresses:
+      | alias      | address1  | city  | postcode | country_id | is_default |
+      | Owner Head | 1 Head St | Paris | 75001    | 8          | 1          |
+    And I add the business entity
+    And there is a business entity with the following details:
+      | name                | Borrower Entity |
+      | legal_name          | Borrower SAS    |
+      | status              | active          |
+      | billing_as_shipping | 1               |
+    And the business entity has the following billing addresses:
+      | alias         | address1  | city | postcode | country_id | is_default |
+      | Borrower Head | 2 Head St | Lyon | 69001    | 8          | 1          |
+    And I add the business entity
+    When I edit the addresses of the business entity "Borrower Entity" using the billing address as shipping address:
+      | side    | alias         | owner        | address1 | city | postcode | country_id | is_default |
+      | billing | Borrower Head |              |          |      |          |            | 1          |
+      | billing | Owner Head    | Owner Entity |          |      |          |            | 0          |
+    Then I should get an error that the address is not linked to the business entity
+    And the business entity "Borrower Entity" should have the following addresses:
+      | alias         | type | is_default |
+      | Borrower Head | both | 1          |
+    And the business entity "Owner Entity" should have the following addresses:
+      | alias      | type | is_default |
+      | Owner Head | both | 1          |

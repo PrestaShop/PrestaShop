@@ -93,7 +93,12 @@ class BusinessEntity
     private DateTime $updatedAt;
 
     /**
-     * @ORM\OneToMany(targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntityAddress", mappedBy="businessEntity", cascade={"persist"})
+     * @ORM\OneToMany(
+     *     targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntityAddress",
+     *     mappedBy="businessEntity",
+     *     cascade={"persist"},
+     *     orphanRemoval=true
+     * )
      *
      * @var Collection<BusinessEntityAddress>
      */
@@ -279,6 +284,27 @@ class BusinessEntity
         $this->businessEntityAddresses->removeElement($businessEntityAddress);
 
         return $this;
+    }
+
+    /**
+     * @return array<int, array{id_address: int, address_type: string, is_default: bool}>
+     */
+    public function getAddressValues(): array
+    {
+        $addressValues = [];
+        foreach ($this->businessEntityAddresses as $businessEntityAddress) {
+            $addressValues[] = [
+                'id_address' => $businessEntityAddress->getAddressId(),
+                'address_type' => $businessEntityAddress->getAddressType()->value,
+                'is_default' => $businessEntityAddress->isDefault(),
+            ];
+        }
+        usort(
+            $addressValues,
+            static fn (array $left, array $right): int => [$left['id_address'], $left['address_type']] <=> [$right['id_address'], $right['address_type']]
+        );
+
+        return $addressValues;
     }
 
     /**

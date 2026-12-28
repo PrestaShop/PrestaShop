@@ -141,4 +141,24 @@ class BusinessEntityForViewing
     {
         return $this->addressesCount;
     }
+
+    public function isMissingInvoiceAddress(): bool
+    {
+        return [] === $this->invoiceAddresses;
+    }
+
+    public function isMissingDefaultDeliveryAddress(): bool
+    {
+        if (!$this->deliveryAuthorized) {
+            return false;
+        }
+
+        foreach ($this->deliveryAddresses as $deliveryAddress) {
+            if ($deliveryAddress->isDefault()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
 }

@@ -8,15 +8,20 @@ declare(strict_types=1);
 namespace Tests\Integration\PrestaShopBundle\Controller\Sell\BusinessEntity;
 
 use DateTime;
+use Exception;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Depends;
 use PrestaShop\PrestaShop\Adapter\LegacyLogger;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Command\AddBusinessEntityCommand;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityAddressNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessIdentifierNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotDeleteBusinessEntityException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\CannotUpdateBusinessEntityException;
+use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\UnableToCreateBusinessEntityAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetBusinessEntityForEditing;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\QueryResult\EditableBusinessEntity;
-use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityBillingAddress;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\ValueObject\BusinessEntityIdentifierData;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Handler\FormHandlerInterface;
 use PrestaShopBundle\Controller\Admin\Sell\BusinessEntity\BusinessEntitiesController;
@@ -27,6 +32,7 @@ use PrestaShopBundle\Entity\B2B\BusinessIdentifier;
 use PrestaShopBundle\Entity\B2B\CustomerB2b;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 use PrestaShopBundle\Entity\Enum\CustomerB2bStatus;
+use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\BusinessEntityType;
 use PrestaShopBundle\Form\Admin\Sell\BusinessEntity\EditBusinessEntityStatusType;
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
 use PrestaShopBundle\Security\Attribute\DemoRestricted;
@@ -178,33 +184,85 @@ class BusinessEntityControllerTest extends GridControllerTestCase
     }
 
     #[Depends('testIndex')]
-    public function testAFailedWriteLeavesTheEditPageInsteadOfRedisplayingIt(): void
+    #[DataProvider('provideUnrecoverableEditFailures')]
+    public function testAnUnrecoverableFailureReloadsTheEditPage(Exception $failure, string $expectedMessage): void
+    {
+        $this->submitAnEditFailingWith($failure);
+
+        $this->assertResponseRedirects($this->router->generate(
+            'admin_business_entities_edit',
+            ['businessEntityId' => self::$activeBusinessEntityId]
+        ));
+        $this->assertContains($expectedMessage, $this->flashes()['error'] ?? []);
+    }
+
+    #[Depends('testIndex')]
+    public function testAnEntityDeletedWhileBeingEditedRedirectsToTheListing(): void
+    {
+        $this->submitAnEditFailingWith(new BusinessEntityNotFoundException());
+
+        $this->assertResponseRedirects($this->router->generate('admin_business_entities_list'));
+        $this->assertContains('The object cannot be loaded (or found).', $this->flashes()['error'] ?? []);
+    }
+
+    /**
+     * @return iterable<string, array{Exception, string}>
+     */
+    public static function provideUnrecoverableEditFailures(): iterable
+    {
+        yield 'failed write' => [
+            new CannotUpdateBusinessEntityException('Could not update business entity'),
+            'An error occurred while updating the business entity.',
+        ];
+        yield 'address not linked to the entity' => [
+            new BusinessEntityAddressNotFoundException(),
+            'The selected address is not linked to this business entity.',
+        ];
+        yield 'unknown business identifier type' => [
+            new BusinessIdentifierNotFoundException(),
+            'The selected business ID could not be found.',
+        ];
+    }
+
+    #[Depends('testIndex')]
+    public function testAFailedAddressCreationRedisplaysTheEditPage(): void
+    {
+        $this->submitAnEditFailingWith(new UnableToCreateBusinessEntityAddress());
+
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString(
+            'An error occurred while creating the address.',
+            (string) $this->client->getResponse()->getContent()
+        );
+    }
+
+    #[Depends('testIndex')]
+    public function testTheEditPageAcceptsAnEmptyBillingList(): void
     {
         $this->client->disableReboot();
 
-        $formHandler = $this->createMock(FormHandlerInterface::class);
-        $formHandler->method('handleFor')->willThrowException(
-            new CannotUpdateBusinessEntityException('Could not update business entity')
+        $businessEntityId = self::createBusinessEntity(
+            $this->client->getContainer()->get('prestashop.core.command_bus'),
+            'Unbilled company',
+            'Unbilled legal name',
+            BusinessEntityStatus::ACTIVE
         );
+        $editUrl = $this->generateEditUrl($businessEntityId);
 
-        self::$kernel->getContainer()->set(
-            'prestashop.core.form.identifiable_object.business_entity_form_handler',
-            $formHandler
-        );
+        $values = $this->getFormByButton(
+            $this->client->request('GET', $editUrl),
+            self::SAVE_BUTTON_SELECTOR
+        )->getPhpValues();
+        $values['business_entity'][BusinessEntityType::SECTION_SHIPPING_ADDRESSES][BusinessEntityType::BILLING_ADDRESS_AS_SHIPPING_ADDRESS] = '0';
+        unset($values['business_entity'][BusinessEntityType::SECTION_BILLING_ADDRESSES][BusinessEntityType::BILLING_ADDRESS_TYPE]);
 
-        $this->client->request('POST', $this->generateEditUrl(self::$activeBusinessEntityId));
+        $this->client->request('POST', $editUrl, $values);
 
-        $this->assertResponseRedirects($this->router->generate('admin_business_entities_list'));
-
-        /** @var Session $session */
-        $session = $this->client->getRequest()->getSession();
-        $messages = $session->getFlashBag()->all();
-        $this->assertArrayHasKey('error', $messages);
-        $this->assertContains(
-            'An error occurred while updating the business entity.',
-            $messages['error'],
-            print_r($messages['error'], true)
-        );
+        $this->assertResponseRedirects($this->router->generate(
+            'admin_business_entities_view',
+            ['businessEntityId' => $businessEntityId]
+        ));
+        $this->assertSame([], $this->fetchAddressLinks($businessEntityId));
     }
 
     #[Depends('testEditPageIsPrefilled')]
@@ -279,6 +337,41 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         $this->assertSame('', $formValues[$this->fieldName('external_ref')]);
 
         $this->restoreActiveBusinessEntity($editUrl);
+    }
+
+    private function submitAnEditFailingWith(Exception $failure): void
+    {
+        $this->client->disableReboot();
+
+        $formHandler = $this->createMock(FormHandlerInterface::class);
+        $formHandler->method('handleFor')->willThrowException($failure);
+
+        self::$kernel->getContainer()->set(
+            'prestashop.core.form.identifiable_object.business_entity_form_handler',
+            $formHandler
+        );
+
+        $this->client->request('POST', $this->generateEditUrl(self::$activeBusinessEntityId));
+    }
+
+    /**
+     * @return list<array{address_type: string, is_default: int}>
+     */
+    private function fetchAddressLinks(int $businessEntityId): array
+    {
+        $rows = $this->client->getContainer()->get('doctrine.dbal.default_connection')->createQueryBuilder()
+            ->select('bea.address_type', 'bea.is_default')
+            ->from(_DB_PREFIX_ . 'business_entity_address', 'bea')
+            ->where('bea.id_business_entity = :businessEntityId')
+            ->setParameter('businessEntityId', $businessEntityId)
+            ->orderBy('bea.id_business_entity_address', 'ASC')
+            ->executeQuery()
+            ->fetchAllAssociative();
+
+        return array_map(
+            static fn (array $row): array => ['address_type' => (string) $row['address_type'], 'is_default' => (int) $row['is_default']],
+            $rows
+        );
     }
 
     /**
@@ -1358,6 +1451,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
                         BusinessEntityStatus::ACTIVE,
                         1,
                         self::DEFAULT_SHOP_ID,
+                        [],
                         []
                     );
                 }
@@ -1389,16 +1483,14 @@ class BusinessEntityControllerTest extends GridControllerTestCase
             self::DEFAULT_CUSTOMER_GROUP_ID,
             true,
             [
-                new BusinessEntityBillingAddress(
-                    'Billing',
-                    '123 Main St',
-                    null,
-                    'Paris',
-                    '75001',
-                    self::DEFAULT_COUNTRY_ID,
-                    true,
-                    null
-                ),
+                [
+                    'alias' => 'Billing',
+                    'address1' => '123 Main St',
+                    'city' => 'Paris',
+                    'postcode' => '75001',
+                    'countryId' => self::DEFAULT_COUNTRY_ID,
+                    'default' => true,
+                ],
             ],
             [],
             [

@@ -35,16 +35,14 @@ class AddBusinessEntityCommandTest extends TestCase
     {
         $this->expectNotToPerformAssertions();
 
-        $billingAddress = new BusinessEntityBillingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
+        $billingAddress = [
+            'alias' => self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
+            'address1' => self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
+            'city' => self::DEFAULT_BUSINESS_ENTITY_CITY,
+            'postcode' => self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
+            'countryId' => 8,
+            'default' => true,
+        ];
 
         new AddBusinessEntityCommand(
             self::DEFAULT_BUSINESS_ENTITY_NAME,
@@ -63,26 +61,22 @@ class AddBusinessEntityCommandTest extends TestCase
 
     public function testItExposesAllConstructorParamsViaGetters(): void
     {
-        $billingAddress = new BusinessEntityBillingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
-        $shippingAddress = new BusinessEntityShippingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_SHIPPING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
+        $billingAddress = [
+            'alias' => self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
+            'address1' => self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
+            'city' => self::DEFAULT_BUSINESS_ENTITY_CITY,
+            'postcode' => self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
+            'countryId' => 8,
+            'default' => true,
+        ];
+        $shippingAddress = [
+            'alias' => self::DEFAULT_BUSINESS_ENTITY_ALIAS_SHIPPING,
+            'address1' => self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
+            'city' => self::DEFAULT_BUSINESS_ENTITY_CITY,
+            'postcode' => self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
+            'countryId' => 8,
+            'default' => true,
+        ];
 
         $command = new AddBusinessEntityCommand(
             self::DEFAULT_BUSINESS_ENTITY_NAME,
@@ -105,36 +99,32 @@ class AddBusinessEntityCommandTest extends TestCase
         $this->assertSame(BusinessEntityStatus::ACTIVE, $command->getStatus());
         $this->assertSame(self::DEFAULT_BUSINESS_ENTITY_SHOP_ID, $command->getShopId());
         $this->assertSame(self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID, $command->getCustomerGroupId());
-        $this->assertFalse($command->isBillingAddressAsShippingAddress());
-        $this->assertSame([$billingAddress], $command->getBillingAddresses());
-        $this->assertSame([$shippingAddress], $command->getShippingAddresses());
+        $this->assertFalse($command->getAddresses()->isBillingAddressAsShippingAddress());
+        $this->assertEquals([BusinessEntityBillingAddress::fromArray($billingAddress)], $command->getAddresses()->getBillingAddresses());
+        $this->assertEquals([BusinessEntityShippingAddress::fromArray($shippingAddress)], $command->getAddresses()->getShippingAddresses());
     }
 
     public function testItWorksWithSeparateAddresses(): void
     {
         $this->expectNotToPerformAssertions();
 
-        $billingAddress = new BusinessEntityBillingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
+        $billingAddress = [
+            'alias' => self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
+            'address1' => self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
+            'city' => self::DEFAULT_BUSINESS_ENTITY_CITY,
+            'postcode' => self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
+            'countryId' => 8,
+            'default' => true,
+        ];
 
-        $shippingAddress = new BusinessEntityShippingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_SHIPPING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
+        $shippingAddress = [
+            'alias' => self::DEFAULT_BUSINESS_ENTITY_ALIAS_SHIPPING,
+            'address1' => self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
+            'city' => self::DEFAULT_BUSINESS_ENTITY_CITY,
+            'postcode' => self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
+            'countryId' => 8,
+            'default' => true,
+        ];
 
         new AddBusinessEntityCommand(
             self::DEFAULT_BUSINESS_ENTITY_NAME,
@@ -171,21 +161,19 @@ class AddBusinessEntityCommandTest extends TestCase
         );
     }
 
-    public function testItThrowsExceptionWhenDefaultBillingAddressIsMissing(): void
+    public function testItThrowsExceptionWhenBillingAddressIsMissingWithSeparateShippingAddress(): void
     {
-        $billingAddress = new BusinessEntityBillingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            false,
-            null
-        );
+        $shippingAddress = [
+            'alias' => self::DEFAULT_BUSINESS_ENTITY_ALIAS_SHIPPING,
+            'address1' => self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
+            'city' => self::DEFAULT_BUSINESS_ENTITY_CITY,
+            'postcode' => self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
+            'countryId' => 8,
+            'default' => true,
+        ];
 
         $this->expectException(BusinessEntityBillingAddressConstraintException::class);
-        $this->expectExceptionCode(BusinessEntityBillingAddressConstraintException::MISSING_DEFAULT_BILLING_ADDRESS);
+        $this->expectExceptionCode(BusinessEntityBillingAddressConstraintException::MISSING_BILLING_ADDRESS);
 
         new AddBusinessEntityCommand(
             self::DEFAULT_BUSINESS_ENTITY_NAME,
@@ -195,25 +183,23 @@ class AddBusinessEntityCommandTest extends TestCase
             BusinessEntityStatus::ACTIVE,
             self::DEFAULT_BUSINESS_ENTITY_SHOP_ID,
             self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
-            true,
-            [$billingAddress],
+            false,
             [],
+            [$shippingAddress],
             [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
         );
     }
 
     public function testItThrowsExceptionWhenShippingAddressIsMissingAndNotBillingAsShipping(): void
     {
-        $billingAddress = new BusinessEntityBillingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
+        $billingAddress = [
+            'alias' => self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
+            'address1' => self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
+            'city' => self::DEFAULT_BUSINESS_ENTITY_CITY,
+            'postcode' => self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
+            'countryId' => 8,
+            'default' => true,
+        ];
 
         $this->expectException(BusinessEntityBillingAddressConstraintException::class);
         $this->expectExceptionCode(BusinessEntityBillingAddressConstraintException::MISSING_SHIPPING_ADDRESS);
@@ -229,140 +215,6 @@ class AddBusinessEntityCommandTest extends TestCase
             false,
             [$billingAddress],
             [],
-            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
-        );
-    }
-
-    public function testItThrowsExceptionWhenDefaultShippingAddressIsMissing(): void
-    {
-        $billingAddress = new BusinessEntityBillingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
-
-        $shippingAddress = new BusinessEntityShippingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_SHIPPING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            false,
-            null
-        );
-
-        $this->expectException(BusinessEntityBillingAddressConstraintException::class);
-        $this->expectExceptionCode(BusinessEntityBillingAddressConstraintException::MISSING_DEFAULT_SHIPPING_ADDRESS);
-
-        new AddBusinessEntityCommand(
-            self::DEFAULT_BUSINESS_ENTITY_NAME,
-            self::DEFAULT_BUSINESS_ENTITY_LEGAL_NAME,
-            self::DEFAULT_BUSINESS_ENTITY_EXTERNAL_REF,
-            true,
-            BusinessEntityStatus::ACTIVE,
-            self::DEFAULT_BUSINESS_ENTITY_SHOP_ID,
-            self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
-            false,
-            [$billingAddress],
-            [$shippingAddress],
-            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
-        );
-    }
-
-    public function testItThrowsExceptionWhenMultipleDefaultBillingAddresses(): void
-    {
-        $firstDefaultBillingAddress = new BusinessEntityBillingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
-        $secondDefaultBillingAddress = new BusinessEntityBillingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
-
-        $this->expectException(BusinessEntityBillingAddressConstraintException::class);
-        $this->expectExceptionCode(BusinessEntityBillingAddressConstraintException::MULTIPLE_DEFAULT_BILLING_ADDRESSES);
-
-        new AddBusinessEntityCommand(
-            self::DEFAULT_BUSINESS_ENTITY_NAME,
-            self::DEFAULT_BUSINESS_ENTITY_LEGAL_NAME,
-            self::DEFAULT_BUSINESS_ENTITY_EXTERNAL_REF,
-            true,
-            BusinessEntityStatus::ACTIVE,
-            self::DEFAULT_BUSINESS_ENTITY_SHOP_ID,
-            self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
-            true,
-            [$firstDefaultBillingAddress, $secondDefaultBillingAddress],
-            [],
-            [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
-        );
-    }
-
-    public function testItThrowsExceptionWhenMultipleDefaultShippingAddresses(): void
-    {
-        $billingAddress = new BusinessEntityBillingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
-        $firstDefaultShippingAddress = new BusinessEntityShippingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_SHIPPING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
-        $secondDefaultShippingAddress = new BusinessEntityShippingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_SHIPPING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
-
-        $this->expectException(BusinessEntityBillingAddressConstraintException::class);
-        $this->expectExceptionCode(BusinessEntityBillingAddressConstraintException::MULTIPLE_DEFAULT_SHIPPING_ADDRESSES);
-
-        new AddBusinessEntityCommand(
-            self::DEFAULT_BUSINESS_ENTITY_NAME,
-            self::DEFAULT_BUSINESS_ENTITY_LEGAL_NAME,
-            self::DEFAULT_BUSINESS_ENTITY_EXTERNAL_REF,
-            true,
-            BusinessEntityStatus::ACTIVE,
-            self::DEFAULT_BUSINESS_ENTITY_SHOP_ID,
-            self::DEFAULT_BUSINESS_ENTITY_CUSTOMER_GROUP_ID,
-            false,
-            [$billingAddress],
-            [$firstDefaultShippingAddress, $secondDefaultShippingAddress],
             [['businessIdentifierId' => self::DEFAULT_BUSINESS_IDENTIFIER_ID, 'value' => self::DEFAULT_BUSINESS_IDENTIFIER_VALUE]]
         );
     }
@@ -403,16 +255,14 @@ class AddBusinessEntityCommandTest extends TestCase
      */
     private function createCommandWithIdentifiers(array $identifiers): AddBusinessEntityCommand
     {
-        $billingAddress = new BusinessEntityBillingAddress(
-            self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
-            self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
-            null,
-            self::DEFAULT_BUSINESS_ENTITY_CITY,
-            self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
-            8,
-            true,
-            null
-        );
+        $billingAddress = [
+            'alias' => self::DEFAULT_BUSINESS_ENTITY_ALIAS_BILLING,
+            'address1' => self::DEFAULT_BUSINESS_ENTITY_ADDRESS1,
+            'city' => self::DEFAULT_BUSINESS_ENTITY_CITY,
+            'postcode' => self::DEFAULT_BUSINESS_ENTITY_POSTCODE,
+            'countryId' => 8,
+            'default' => true,
+        ];
 
         return new AddBusinessEntityCommand(
             self::DEFAULT_BUSINESS_ENTITY_NAME,

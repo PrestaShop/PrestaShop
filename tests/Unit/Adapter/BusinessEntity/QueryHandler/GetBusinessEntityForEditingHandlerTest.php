@@ -10,10 +10,13 @@ namespace Tests\Unit\Adapter\BusinessEntity\QueryHandler;
 
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\BusinessEntity\QueryHandler\GetBusinessEntityForEditingHandler;
+use PrestaShop\PrestaShop\Adapter\BusinessEntity\Repository\BusinessEntityAddressRepository;
+use PrestaShop\PrestaShop\Adapter\BusinessEntity\Repository\BusinessEntityAddressRow;
 use PrestaShop\PrestaShop\Core\Context\ShopContext;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Exception\BusinessEntityNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\BusinessEntity\Query\GetBusinessEntityForEditing;
 use PrestaShopBundle\Entity\B2B\BusinessEntity;
+use PrestaShopBundle\Entity\Enum\AddressTypeEnum;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 use PrestaShopBundle\Entity\Repository\BusinessEntityRepository;
 
@@ -42,7 +45,13 @@ class GetBusinessEntityForEditingHandlerTest extends TestCase
             ->with(10, [2])
             ->willReturn($entity);
 
-        $handler = new GetBusinessEntityForEditingHandler($repository, $shopContext);
+        $addressRepository = $this->createMock(BusinessEntityAddressRepository::class);
+        $addressRepository->expects($this->once())
+            ->method('getAddresses')
+            ->with(10)
+            ->willReturn([new BusinessEntityAddressRow(9, 'Head office', AddressTypeEnum::BOTH, true, 8)]);
+
+        $handler = new GetBusinessEntityForEditingHandler($repository, $addressRepository, $shopContext);
         $editable = $handler->handle(new GetBusinessEntityForEditing(10));
 
         $this->assertSame(10, $editable->getBusinessEntityId());
@@ -54,6 +63,7 @@ class GetBusinessEntityForEditingHandlerTest extends TestCase
         $this->assertSame(5, $editable->getCustomerGroupId());
         $this->assertSame(2, $editable->getShopId());
         $this->assertSame([4 => 'FR12345678901'], $editable->getIdentifierValues());
+        $this->assertSame([['id_address' => 9, 'address_type' => AddressTypeEnum::BOTH, 'is_default' => true]], $editable->getAddressValues());
     }
 
     public function testItDoesNotScopeByShopInAllShopContext(): void
@@ -71,7 +81,7 @@ class GetBusinessEntityForEditingHandlerTest extends TestCase
             ->with(10, null)
             ->willReturn($entity);
 
-        $handler = new GetBusinessEntityForEditingHandler($repository, $shopContext);
+        $handler = new GetBusinessEntityForEditingHandler($repository, $this->createMock(BusinessEntityAddressRepository::class), $shopContext);
         $handler->handle(new GetBusinessEntityForEditing(10));
     }
 
@@ -84,7 +94,7 @@ class GetBusinessEntityForEditingHandlerTest extends TestCase
         $repository = $this->createMock(BusinessEntityRepository::class);
         $repository->method('findById')->willReturn(null);
 
-        $handler = new GetBusinessEntityForEditingHandler($repository, $shopContext);
+        $handler = new GetBusinessEntityForEditingHandler($repository, $this->createMock(BusinessEntityAddressRepository::class), $shopContext);
 
         $this->expectException(BusinessEntityNotFoundException::class);
 
