@@ -136,36 +136,7 @@ class BusinessEntityAddressType extends TranslatorAwareType
                     ]),
                 ],
             ])
-            ->add(self::FIELD_POSTCODE, TextType::class, [
-                'required' => false, // Manage by AddressZipCode and CountryPostcodeRequiredToggler object in FO
-                'label' => $this->trans('Zip/Postal code', 'Admin.Global'),
-                'empty_data' => '',
-                'constraints' => [
-                    new AddressZipCode([
-                        'id_country' => $countryId,
-                        'required' => false,
-                    ]),
-                    new CleanHtml(),
-                    new TypedRegex([
-                        'type' => TypedRegex::TYPE_POST_CODE,
-                    ]),
-                    new Length([
-                        'max' => AddressConstraint::MAX_POSTCODE_LENGTH,
-                        'maxMessage' => $this->trans(
-                            'This field cannot be longer than %limit% characters',
-                            'Admin.Notifications.Error',
-                            ['%limit%' => AddressConstraint::MAX_POSTCODE_LENGTH]
-                        ),
-                    ]),
-                ],
-                'attr' => [
-                    'class' => 'js-address-postcode-select',
-                    'autocomplete' => 'postal-code',
-                ],
-                'label_attr' => [
-                    'class' => 'js-address-postcode-label',
-                ],
-            ])
+            ->add(self::FIELD_POSTCODE, TextType::class, $this->getPostcodeFieldOptions($countryId))
             ->add(self::FIELD_CITY, TextType::class, [
                 'label' => $this->trans('City', 'Admin.Global'),
                 'required' => true,
@@ -252,17 +223,19 @@ class BusinessEntityAddressType extends TranslatorAwareType
             ])
         ;
 
-        $rebuildStateChoices = function (FormEvent $event): void {
+        $rebuildCountryDependentFields = function (FormEvent $event): void {
             $data = $event->getData();
             $countryId = !empty($data[self::FIELD_COUNTRY_ID])
                 ? (int) $data[self::FIELD_COUNTRY_ID]
                 : $this->contextCountryId;
 
             $event->getForm()->add(self::FIELD_STATE_ID, ChoiceType::class, $this->getStateFieldOptions($countryId));
+            // The zip code is checked against the address's own country, not the shop's default one
+            $event->getForm()->add(self::FIELD_POSTCODE, TextType::class, $this->getPostcodeFieldOptions($countryId));
         };
 
-        $builder->addEventListener(FormEvents::POST_SET_DATA, $rebuildStateChoices);
-        $builder->addEventListener(FormEvents::PRE_SUBMIT, $rebuildStateChoices);
+        $builder->addEventListener(FormEvents::POST_SET_DATA, $rebuildCountryDependentFields);
+        $builder->addEventListener(FormEvents::PRE_SUBMIT, $rebuildCountryDependentFields);
     }
 
     /**
@@ -288,6 +261,43 @@ class BusinessEntityAddressType extends TranslatorAwareType
                 'visible' => !empty($stateChoices),
                 'class' => 'js-address-state-select',
                 'autocomplete' => 'address-level1',
+            ],
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function getPostcodeFieldOptions(int $countryId): array
+    {
+        return [
+            'required' => false, // Manage by AddressZipCode and CountryPostcodeRequiredToggler object in FO
+            'label' => $this->trans('Zip/Postal code', 'Admin.Global'),
+            'empty_data' => '',
+            'constraints' => [
+                new AddressZipCode([
+                    'id_country' => $countryId,
+                    'required' => false,
+                ]),
+                new CleanHtml(),
+                new TypedRegex([
+                    'type' => TypedRegex::TYPE_POST_CODE,
+                ]),
+                new Length([
+                    'max' => AddressConstraint::MAX_POSTCODE_LENGTH,
+                    'maxMessage' => $this->trans(
+                        'This field cannot be longer than %limit% characters',
+                        'Admin.Notifications.Error',
+                        ['%limit%' => AddressConstraint::MAX_POSTCODE_LENGTH]
+                    ),
+                ]),
+            ],
+            'attr' => [
+                'class' => 'js-address-postcode-select',
+                'autocomplete' => 'postal-code',
+            ],
+            'label_attr' => [
+                'class' => 'js-address-postcode-label',
             ],
         ];
     }
