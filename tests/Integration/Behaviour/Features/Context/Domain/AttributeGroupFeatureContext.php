@@ -461,13 +461,13 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
             $attributeGroupNames = $attributeGroup->getLocalizedNames();
             foreach ($attributeGroupsDatum['name'] as $langId => $name) {
-                Assert::assertArrayHasKey($langId, $attributeGroupNames);
+                Assert::assertTrue(isset($attributeGroupNames[$langId]));
                 Assert::assertEquals($name, $attributeGroupNames[$langId]);
             }
 
             $attributeGroupPublicNames = $attributeGroup->getLocalizedPublicNames();
             foreach ($attributeGroupsDatum['public_name'] as $langId => $publicName) {
-                Assert::assertArrayHasKey($langId, $attributeGroupPublicNames);
+                Assert::assertTrue(isset($attributeGroupPublicNames[$langId]));
                 Assert::assertEquals($publicName, $attributeGroupPublicNames[$langId]);
             }
 
@@ -520,7 +520,7 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
 
             $attributeNames = $attribute->getLocalizedNames();
             foreach ($attributesDatum['name'] as $langId => $name) {
-                Assert::assertArrayHasKey($langId, $attributeNames);
+                Assert::assertTrue(isset($attributeNames[$langId]));
                 Assert::assertEquals($name, $attributeNames[$langId], 'Unexpected name');
             }
 

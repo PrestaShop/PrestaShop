@@ -95,12 +95,12 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
 
             $attachmentNames = $matchingAttachment->getLocalizedNames();
             foreach ($expectedAttachment['name'] as $langId => $name) {
-                Assert::assertArrayHasKey($langId, $attachmentNames);
+                Assert::assertTrue(isset($attachmentNames[$langId]));
                 Assert::assertEquals($name, $attachmentNames[$langId]);
             }
             $attachmentDescriptions = $matchingAttachment->getLocalizedDescriptions();
             foreach ($expectedAttachment['description'] as $langId => $description) {
-                Assert::assertArrayHasKey($langId, $attachmentDescriptions);
+                Assert::assertTrue(isset($attachmentDescriptions[$langId]));
                 Assert::assertEquals($description, $attachmentDescriptions[$langId]);
             }
 
