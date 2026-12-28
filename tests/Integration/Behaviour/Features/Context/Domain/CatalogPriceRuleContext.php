@@ -18,6 +18,7 @@ use Language;
 use PHPUnit\Framework\Assert;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\AddCatalogPriceRuleCommand;
+use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\DeleteCatalogPriceRuleCommand;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\EditCatalogPriceRuleCommand;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CatalogPriceRuleConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Exception\CatalogPriceRuleException;
@@ -81,6 +82,15 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
             if (isset($dataRows['to'])) {
                 $command->setDateTimeTo($dataRows['to']);
             }
+            if (isset($dataRows['from quantity'])) {
+                $command->setFromQuantity((int) $dataRows['from quantity']);
+            }
+            if (isset($dataRows['price'])) {
+                $command->setPrice((float) $dataRows['price']);
+            }
+            if (isset($dataRows['reduction type'], $dataRows['reduction value'])) {
+                $command->setReduction($dataRows['reduction type'], $dataRows['reduction value']);
+            }
 
             $this->getCommandBus()->handle($command);
         } catch (CatalogPriceRuleException|DomainConstraintException $e) {
@@ -97,6 +107,22 @@ class CatalogPriceRuleContext extends AbstractDomainFeatureContext
             CatalogPriceRuleConstraintException::class,
             CatalogPriceRuleConstraintException::INVALID_DATE_RANGE
         );
+    }
+
+    /**
+     * @When I delete catalog price rule :catalogPriceRuleReference
+     *
+     * @param string $catalogPriceRuleReference
+     */
+    public function deleteCatalogPriceRule(string $catalogPriceRuleReference): void
+    {
+        try {
+            $this->getCommandBus()->handle(
+                new DeleteCatalogPriceRuleCommand($this->getSharedStorage()->get($catalogPriceRuleReference))
+            );
+        } catch (CatalogPriceRuleException $e) {
+            $this->setLastException($e);
+        }
     }
 
     /**
