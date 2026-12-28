@@ -9,6 +9,7 @@ declare(strict_types=1);
 use PrestaShop\PrestaShop\Core\File\Exception\FileUploadException;
 use PrestaShop\PrestaShop\Core\File\Exception\MaximumSizeExceededException;
 use PrestaShop\PrestaShop\Core\File\FileUploader;
+use PrestaShop\PrestaShop\Core\Http\ContentDisposition;
 use Symfony\Component\HttpFoundation\File\File;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -101,7 +102,7 @@ class WebserviceSpecificManagementAttachmentsCore implements WebserviceSpecificM
             // if displayFile is set, present the file (download)
             $this->getObjectOutput()->setHeaderParams('Content-Type', $this->displayFile['mime']);
             $this->getObjectOutput()->setHeaderParams('Content-Length', $this->displayFile['file_size']);
-            $this->getObjectOutput()->setHeaderParams('Content-Disposition', 'attachment; filename="' . utf8_decode($this->displayFile['file_name']) . '"');
+            $this->getObjectOutput()->setHeaderParams('Content-Disposition', ContentDisposition::attachment((string) $this->displayFile['file_name']));
 
             return file_get_contents($this->displayFile['file']);
         }
