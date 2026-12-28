@@ -664,6 +664,19 @@ $(function()
     toggleMultishopDefaultValue(v, key.substr(24, len - 25));
   });
 
+  $(document).on('change', 'input[name="checkme"][data-check-all-name]', function () {
+    if (this.form) {
+      checkDelBoxes(this.form, this.dataset.checkAllName, this.checked);
+    }
+  });
+
+  $(document).on('click', '.js-toggle-required-fields', function () {
+    var $panel = $(this).nextAll('.requiredFieldsParameters').first();
+    $panel.stop(true, true);
+    $(this).attr('aria-expanded', String(!$panel.is(':visible')));
+    $panel.slideToggle('slow');
+  });
+
   $(document).on('keyup change', '.copy2friendlyUrl', function(e){
     if (!isArrowKey(e))
       return copy2friendlyURL();
