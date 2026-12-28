@@ -25,13 +25,14 @@ class InternationalizedDomainNameConverter
         }
 
         if (defined('INTL_IDNA_VARIANT_UTS46')) {
-            return $parts[0] . '@' . idn_to_utf8($parts[1], 0, INTL_IDNA_VARIANT_UTS46);
+            $domain = idn_to_utf8($parts[1], 0, INTL_IDNA_VARIANT_UTS46);
+        } elseif (defined('INTL_IDNA_VARIANT_2003')) {
+            $domain = idn_to_utf8($parts[1], 0, INTL_IDNA_VARIANT_2003);
+        } else {
+            $domain = idn_to_utf8($parts[1]);
         }
 
-        if (defined('INTL_IDNA_VARIANT_2003')) {
-            return $parts[0] . '@' . idn_to_utf8($parts[1], 0, INTL_IDNA_VARIANT_2003);
-        }
-
-        return $parts[0] . '@' . idn_to_utf8($parts[1]);
+        // Some valid domains can't be converted, e.g. with hyphens in the third and fourth position (ab--cd.com)
+        return $domain === false ? $email : $parts[0] . '@' . $domain;
     }
 }
