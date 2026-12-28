@@ -16,7 +16,7 @@ use League\Flysystem\FilesystemOperator;
 /**
  * An S3-compatible object storage, s3mock in the CI. Skipped unless STORAGE_TEST_S3_ENDPOINT is set, for instance:
  *
- *   docker run -d -p 9090:9090 adobe/s3mock:5.2.3
+ *   docker run -d -p 127.0.0.1:9090:9090 adobe/s3mock:5.2.3
  *   STORAGE_TEST_S3_ENDPOINT=http://127.0.0.1:9090 composer unit-tests
  *
  * Each test works under its own prefix of the bucket.
@@ -39,8 +39,8 @@ class S3StorageContractTest extends AbstractStorageContractTestCase
         self::$client = new S3Client([
             'endpoint' => $endpoint,
             'region' => getenv('STORAGE_TEST_S3_REGION') ?: 'us-east-1',
-            'accessKeyId' => getenv('STORAGE_TEST_S3_ACCESS_KEY') ?: 'minioadmin',
-            'accessKeySecret' => getenv('STORAGE_TEST_S3_SECRET_KEY') ?: 'minioadmin',
+            'accessKeyId' => getenv('STORAGE_TEST_S3_ACCESS_KEY') ?: 'test',
+            'accessKeySecret' => getenv('STORAGE_TEST_S3_SECRET_KEY') ?: 'test',
             'pathStyleEndpoint' => true,
         ]);
         if (!self::$client->bucketExists(['Bucket' => self::BUCKET])->isSuccess()) {
