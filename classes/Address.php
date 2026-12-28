@@ -4,6 +4,9 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+use PrestaShop\PrestaShop\Adapter\Address\AddressExtraPropertiesCopier;
+use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressException;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Value\ExtraPropertyWriterInterface;
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
 /**
@@ -11,6 +14,23 @@ use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
  */
 class AddressCore extends ObjectModel
 {
+    /**
+     * Kept outside the public bag so properties hidden in the front office stay private.
+     *
+     * @var array{copier: AddressExtraPropertiesCopier, values: array<string, array<string, mixed>>}|null
+     */
+    private ?array $extraPropertiesDuplication = null;
+
+    /**
+     * The inserted row ID before AddAfter hooks can change the object.
+     */
+    private ?int $persistedReplacementId = null;
+
+    /**
+     * Only the outer save owns a prepared duplication snapshot.
+     */
+    private int $extraPropertiesSaveDepth = 0;
+
     /** @var int Customer ID which address belongs to */
     public $id_customer = null;
 
@@ -173,16 +193,122 @@ class AddressCore extends ObjectModel
      */
     public function add($autodate = true, $null_values = false)
     {
-        if (!parent::add($autodate, $null_values)) {
+        ++$this->extraPropertiesSaveDepth;
+        try {
+            if (!parent::add($autodate, $null_values)) {
+                return false;
+            }
+
+            if (Validate::isUnsignedId($this->id_customer)) {
+                Customer::resetAddressCache($this->id_customer, $this->id);
+            }
+
+            // Update the cache
+            static::$addressExists[$this->id] = true;
+
+            return true;
+        } finally {
+            if (1 === $this->extraPropertiesSaveDepth) {
+                $this->extraPropertiesDuplication = null;
+            }
+            --$this->extraPropertiesSaveDepth;
+        }
+    }
+
+    /**
+     * Save a replacement for an address used by an order.
+     *
+     * @throws AddressException
+     */
+    public function saveAsReplacement(AddressExtraPropertiesCopier $copier, bool $reactivate = false): bool
+    {
+        $originalId = $this->id;
+        $originalAddressId = $this->id_address;
+        $originalDeleted = $this->deleted;
+
+        $this->prepareExtraPropertiesForDuplication($copier);
+        $this->id = $this->id_address = null;
+        if ($reactivate) {
+            $this->deleted = false;
+        }
+
+        $saved = false;
+        try {
+            $saved = (bool) $this->save();
+        } finally {
+            $replacementId = $this->persistedReplacementId;
+            $this->persistedReplacementId = null;
+            if (!$saved) {
+                $this->id = $originalId;
+                $this->id_address = $originalAddressId;
+                $this->deleted = $originalDeleted;
+
+                // Save has finished running AddAfter hooks. Remove only the new address.
+                if (null !== $replacementId && $replacementId !== (int) $originalId) {
+                    if (!(new Address($replacementId))->delete()) {
+                        throw new AddressException(sprintf('Unable to remove failed address replacement "%d".', $replacementId));
+                    }
+                }
+            }
+        }
+
+        return $saved;
+    }
+
+    /**
+     * Snapshot stored values before the caller resets the id to duplicate a used address.
+     *
+     * @throws AddressException
+     */
+    public function prepareExtraPropertiesForDuplication(AddressExtraPropertiesCopier $copier): void
+    {
+        if (0 !== $this->extraPropertiesSaveDepth) {
+            throw new AddressException('Cannot prepare address duplication during an active save.');
+        }
+
+        $this->extraPropertiesDuplication = null;
+        $this->persistedReplacementId = null;
+        $values = $copier->read((int) $this->id);
+        $this->extraPropertiesDuplication = ['copier' => $copier, 'values' => $values];
+    }
+
+    /**
+     * Complete the copy before AddAfter hooks, preserving changes made before persistence.
+     */
+    protected function persistExtraProperties(): bool
+    {
+        $duplication = null;
+        if (1 === $this->extraPropertiesSaveDepth) {
+            $duplication = $this->extraPropertiesDuplication;
+            // Consume before calling parent: nested saves must never replay the snapshot.
+            $this->extraPropertiesDuplication = null;
+        }
+
+        if (null !== $duplication && (int) $this->id > 0) {
+            $this->persistedReplacementId = (int) $this->id;
+        }
+
+        if (!parent::persistExtraProperties()) {
             return false;
         }
 
-        if (Validate::isUnsignedId($this->id_customer)) {
-            Customer::resetAddressCache($this->id_customer, $this->id);
+        if (null !== $duplication && [] !== $duplication['values']) {
+            try {
+                $modifiedValues = $this->extra_properties_bag?->getModifiedValues() ?? [];
+                $saveShopConstraint = [] !== $modifiedValues && null !== static::findService(ExtraPropertyWriterInterface::class)
+                    ? $this->resolveExtraPropertiesShopConstraint()
+                    : null;
+                $duplication['copier']->copy(
+                    (int) $this->id,
+                    $duplication['values'],
+                    $modifiedValues,
+                    $saveShopConstraint
+                );
+            } catch (AddressException) {
+                // Like native persistence failures, report failure without skipping AddAfter hooks.
+                return false;
+            }
         }
-
-        // Update the cache
-        static::$addressExists[$this->id] = true;
 
         return true;
     }
@@ -192,28 +318,36 @@ class AddressCore extends ObjectModel
      */
     public function update($null_values = false)
     {
-        // Empty related caches
-        if (isset(self::$_idCountries[$this->id])) {
-            unset(self::$_idCountries[$this->id]);
-        }
-        if (isset(self::$_idZones[$this->id])) {
-            unset(self::$_idZones[$this->id]);
-        }
+        ++$this->extraPropertiesSaveDepth;
+        try {
+            // Empty related caches
+            if (isset(self::$_idCountries[$this->id])) {
+                unset(self::$_idCountries[$this->id]);
+            }
+            if (isset(self::$_idZones[$this->id])) {
+                unset(self::$_idZones[$this->id]);
+            }
 
-        // Update the cache
-        // This is probably not correct, because it should be true only if the address is NOT flagged as deleted
-        static::$addressExists[$this->id] = true;
+            // Update the cache
+            // This is probably not correct, because it should be true only if the address is NOT flagged as deleted
+            static::$addressExists[$this->id] = true;
 
-        if (Validate::isUnsignedId($this->id_customer)) {
-            Customer::resetAddressCache($this->id_customer, $this->id);
+            if (Validate::isUnsignedId($this->id_customer)) {
+                Customer::resetAddressCache($this->id_customer, $this->id);
+            }
+
+            /* Skip the required fields */
+            if ($this->isUsed()) {
+                self::$fieldsRequiredDatabase['Address'] = [];
+            }
+
+            return parent::update($null_values);
+        } finally {
+            if (1 === $this->extraPropertiesSaveDepth) {
+                $this->extraPropertiesDuplication = null;
+            }
+            --$this->extraPropertiesSaveDepth;
         }
-
-        /* Skip the required fields */
-        if ($this->isUsed()) {
-            self::$fieldsRequiredDatabase['Address'] = [];
-        }
-
-        return parent::update($null_values);
     }
 
     /**

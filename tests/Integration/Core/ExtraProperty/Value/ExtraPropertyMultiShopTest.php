@@ -10,7 +10,9 @@ namespace Tests\Integration\Core\ExtraProperty\Value;
 
 use Configuration;
 use Contact;
+use Context;
 use Db;
+use PrestaShop\PrestaShop\Adapter\Address\AddressExtraPropertiesCopier;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinition;
@@ -263,6 +265,57 @@ class ExtraPropertyMultiShopTest extends KernelTestCase
 
         $values = self::$reader->getExtraProperties('contact', 'id_contact', self::SHARED_LANG_CONTACT_ID, self::DEFAULT_LANG_ID, ShopConstraint::shop(self::$thirdShopId));
         $this->assertSame('Shared title', $values[self::MODULE]['ms_contact_lang']);
+    }
+
+    public function testAddressCopyPreservesCommonValuesRestrictedToAnotherShop(): void
+    {
+        $definition = new ExtraPropertyDefinition(
+            'address', 'other_shop', moduleName: self::MODULE, associatedShopIds: [self::$secondShopId]
+        );
+        self::$registry->register($definition);
+        $connection = self::getContainer()->get('doctrine.dbal.default_connection');
+        $context = Context::getContext();
+        $originalShop = $context->shop;
+        $originalShopContext = Shop::getContext();
+        $originalContextId = $originalShopContext === Shop::CONTEXT_SHOP ? Shop::getContextShopID() : Shop::getContextShopGroupID();
+        $addressIds = [];
+        try {
+            // Allocate above both real addresses and orphan extra rows; never reuse fixture keys.
+            $sourceId = 1 + max(
+                (int) $connection->fetchOne('SELECT MAX(id_address) FROM ' . _DB_PREFIX_ . 'address'),
+                (int) $connection->fetchOne('SELECT MAX(id_address) FROM ' . _DB_PREFIX_ . 'address_extra')
+            );
+            $targetId = $sourceId + 1;
+            $addressIds = [$sourceId, $targetId];
+            $context->shop = new Shop(self::DEFAULT_SHOP_ID);
+            Shop::setContext(Shop::CONTEXT_SHOP, self::DEFAULT_SHOP_ID);
+            self::$writer->writeAll('address', 'id_address', $sourceId, [
+                self::MODULE => ['other_shop' => 'restricted value'],
+            ], ShopConstraint::shop(self::$secondShopId));
+
+            $unavailable = self::$reader->getExtraProperties('address', 'id_address', $sourceId, null, ShopConstraint::shop(self::DEFAULT_SHOP_ID));
+            $this->assertArrayNotHasKey(self::MODULE, $unavailable);
+            $copier = self::getContainer()->get(AddressExtraPropertiesCopier::class);
+            $values = $copier->read($sourceId);
+            $this->assertSame('restricted value', $values[self::MODULE]['other_shop']);
+            $copier->copy($targetId, $values, []);
+
+            foreach ($addressIds as $addressId) {
+                $stored = self::$reader->getExtraProperties('address', 'id_address', $addressId, null, ShopConstraint::shop(self::$secondShopId));
+                $this->assertSame('restricted value', $stored[self::MODULE]['other_shop']);
+                $this->assertSame(1, $this->countRows('address_extra', 'id_address', $addressId));
+            }
+        } finally {
+            $context->shop = $originalShop;
+            Shop::setContext($originalShopContext, $originalContextId);
+            try {
+                foreach ($addressIds as $addressId) {
+                    $connection->delete(_DB_PREFIX_ . 'address_extra', ['id_address' => $addressId]);
+                }
+            } finally {
+                self::$registry->unregister($definition, true);
+            }
+        }
     }
 
     public function testPartialObjectModelDeleteRemovesOnlyTheDeletedShopsRows(): void
