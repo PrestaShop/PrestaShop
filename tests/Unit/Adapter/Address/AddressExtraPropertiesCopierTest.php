@@ -19,6 +19,7 @@ use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinition;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionCollection;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionRepositoryInterface;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionShopFilterInterface;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertySqlIndex;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyType;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Value\ExtraPropertyWriterInterface;
 use Psr\Log\LoggerInterface;
@@ -66,6 +67,22 @@ final class AddressExtraPropertiesCopierTest extends TestCase
         ], $this->copier->read(12));
     }
 
+    public function testReadPreservesEncodedJson(): void
+    {
+        $this->prepareRead(new ExtraPropertyDefinitionCollection([
+            new ExtraPropertyDefinition('address', 'json_string', type: ExtraPropertyType::JSON),
+            new ExtraPropertyDefinition('address', 'json_object', type: ExtraPropertyType::JSON),
+        ]));
+        $this->connection->method('fetchAssociative')->willReturn([
+            'json_string' => '"hello"',
+            'json_object' => '{}',
+        ]);
+
+        $this->assertSame([
+            '_core' => ['json_string' => '"hello"', 'json_object' => '{}'],
+        ], $this->copier->read(12));
+    }
+
     public function testReadDoesNotQueryStorageWhenNoDefinitionsAreAvailable(): void
     {
         $this->prepareRead(ExtraPropertyDefinitionCollection::empty());
@@ -104,13 +121,23 @@ final class AddressExtraPropertiesCopierTest extends TestCase
             'copytest' => ['changed' => 'old', 'hidden' => 'private'],
             '_core' => ['note' => 'core value'],
         ];
-        $modified = ['copytest' => ['changed' => $explicitValue]];
+        $modified = ['copytest' => ['changed' => $explicitValue, 'hidden' => 'skipped edit']];
+        $constraint = ShopConstraint::shop(1);
+        $changed = new ExtraPropertyDefinition('address', 'changed', moduleName: 'copytest');
+        $hidden = new ExtraPropertyDefinition('address', 'hidden', moduleName: 'copytest', associatedShopIds: [2]);
+        $note = new ExtraPropertyDefinition('address', 'note');
+        $definitions = new ExtraPropertyDefinitionCollection([$changed, $hidden, $note]);
+        $this->repository->method('getAllDefinitions')->willReturn($definitions);
+        $this->filter->expects($this->once())
+            ->method('filterByShopConstraint')
+            ->with($this->equalTo($definitions), $constraint)
+            ->willReturn(new ExtraPropertyDefinitionCollection([$changed, $note]));
         $this->writer->expects($this->once())->method('writeAll')->with('address', 'id_address', 42, [
             'copytest' => ['hidden' => 'private'],
             '_core' => ['note' => 'core value'],
         ], ShopConstraint::allShops());
 
-        $this->copier->copy(42, $original, $modified);
+        $this->copier->copy(42, $original, $modified, $constraint);
 
         $this->assertSame('old', $original['copytest']['changed']);
         $this->assertSame($explicitValue, $modified['copytest']['changed']);
@@ -125,6 +152,11 @@ final class AddressExtraPropertiesCopierTest extends TestCase
 
     public function testCopyPreservesStoredFalseEmptyAndNullValues(): void
     {
+        $this->repository->method('getAllDefinitions')->willReturn(new ExtraPropertyDefinitionCollection([
+            new ExtraPropertyDefinition('address', 'flag', type: ExtraPropertyType::BOOL, moduleName: 'copytest'),
+            new ExtraPropertyDefinition('address', 'note', moduleName: 'copytest'),
+            new ExtraPropertyDefinition('address', 'nullable', moduleName: 'copytest'),
+        ]));
         $original = ['copytest' => ['flag' => false, 'note' => '', 'nullable' => null]];
         $this->writer->expects($this->once())->method('writeAll')
             ->with('address', 'id_address', 42, $original, ShopConstraint::allShops());
@@ -134,14 +166,30 @@ final class AddressExtraPropertiesCopierTest extends TestCase
 
     public function testCopyDoesNotWriteWhenThereIsNothingToPreserve(): void
     {
+        $this->prepareRead(new ExtraPropertyDefinitionCollection([new ExtraPropertyDefinition('address', 'note')]));
         $this->writer->expects($this->never())->method('writeAll');
 
         $this->copier->copy(42, [], []);
-        $this->copier->copy(42, ['_core' => ['note' => 'old']], ['_core' => ['note' => null]]);
+        $this->copier->copy(42, ['_core' => ['note' => 'old']], ['_core' => ['note' => null]], ShopConstraint::allShops());
+    }
+
+    public function testCopyRejectsAnUnchangedUniqueValueBeforeWriting(): void
+    {
+        $this->repository->method('getAllDefinitions')->willReturn(new ExtraPropertyDefinitionCollection([
+            new ExtraPropertyDefinition('address', 'reference', sqlIndex: ExtraPropertySqlIndex::UNIQUE),
+        ]));
+        $this->writer->expects($this->never())->method('writeAll');
+
+        $this->expectException(AddressException::class);
+        $this->expectExceptionMessage('Cannot copy unique address extra property "reference".');
+        $this->copier->copy(42, ['_core' => ['reference' => 'REF-12']], []);
     }
 
     public function testCopyPropagatesDatabaseFailures(): void
     {
+        $this->repository->method('getAllDefinitions')->willReturn(new ExtraPropertyDefinitionCollection([
+            new ExtraPropertyDefinition('address', 'note'),
+        ]));
         $this->writer->method('writeAll')->willThrowException(new DBALException('Write failed'));
         $this->logger->expects($this->once())->method('error')->willThrowException(new RuntimeException('Logger unavailable'));
         $this->expectException(AddressException::class);

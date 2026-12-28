@@ -15,6 +15,8 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionRepositoryInterface;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionShopFilterInterface;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyScope;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertySqlIndex;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyType;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Value\ExtraPropertyValueCaster;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Value\ExtraPropertyWriterInterface;
 use Psr\Log\LoggerInterface;
@@ -72,11 +74,10 @@ final class AddressExtraPropertiesCopier
 
             $values = [];
             foreach ($definitions as $definition) {
-                $values[$definition->getNormalizedModuleKey()][$definition->getPropertyName()] = ExtraPropertyValueCaster::castFromDb(
-                    $definition->getType(),
-                    $row[$definition->getStorageColumnName()],
-                    $definition->isNullable()
-                );
+                $storedValue = $row[$definition->getStorageColumnName()];
+                $values[$definition->getNormalizedModuleKey()][$definition->getPropertyName()] = ExtraPropertyType::JSON === $definition->getType()
+                    ? $storedValue
+                    : ExtraPropertyValueCaster::castFromDb($definition->getType(), $storedValue, $definition->isNullable());
             }
 
             return $values;
@@ -88,28 +89,54 @@ final class AddressExtraPropertiesCopier
 
     /**
      * Copy during persistence, before AddAfter hooks, after native dirty fields were saved.
-     * Exclude explicit changes, including false, empty strings and null.
+     * Exclude changes accepted by the native writer under the save's shop constraint.
      *
      * @param array<string, array<string, mixed>> $originalValues
      * @param array<string, array<string, mixed>> $modifiedValues
      *
      * @throws AddressException
      */
-    public function copy(int $newAddressId, array $originalValues, array $modifiedValues): void
-    {
-        $values = [];
-        foreach ($originalValues as $moduleName => $properties) {
-            $unchanged = array_diff_key($properties, $modifiedValues[$moduleName] ?? []);
-            if ([] !== $unchanged) {
-                $values[$moduleName] = $unchanged;
-            }
-        }
-        if ([] === $values) {
+    public function copy(
+        int $newAddressId,
+        array $originalValues,
+        array $modifiedValues,
+        ?ShopConstraint $saveShopConstraint = null,
+    ): void {
+        if ([] === $originalValues) {
             return;
         }
 
         try {
-            $this->writer->writeAll('address', 'id_address', $newAddressId, $values, ShopConstraint::allShops());
+            $definitions = $this->repository->getAllDefinitions()->filterByTableName('address')->filterByScope(ExtraPropertyScope::COMMON);
+            $values = $originalValues;
+            if (null !== $saveShopConstraint && [] !== $modifiedValues) {
+                $writableDefinitions = $this->definitionShopFilter->filterByShopConstraint($definitions, $saveShopConstraint);
+                foreach ($writableDefinitions as $definition) {
+                    $moduleKey = $definition->getNormalizedModuleKey();
+                    $property = $definition->getPropertyName();
+                    if (!array_key_exists($property, $modifiedValues[$moduleKey] ?? [])) {
+                        continue;
+                    }
+                    $value = ExtraPropertyValueCaster::castForDb($definition, $modifiedValues[$moduleKey][$property]);
+                    if (null !== $value || $definition->isNullable()) {
+                        unset($values[$moduleKey][$property]);
+                    }
+                }
+                $values = array_filter($values);
+            }
+
+            foreach ($definitions as $definition) {
+                if (ExtraPropertySqlIndex::UNIQUE === $definition->getSqlIndex()
+                    && isset($values[$definition->getNormalizedModuleKey()][$definition->getPropertyName()])
+                ) {
+                    // The original still owns the unique value. An upsert could update its row.
+                    throw new AddressException(sprintf('Cannot copy unique address extra property "%s".', $definition->getStorageColumnName()));
+                }
+            }
+
+            if ([] !== $values) {
+                $this->writer->writeAll('address', 'id_address', $newAddressId, $values, ShopConstraint::allShops());
+            }
         } catch (DBALException $exception) {
             $this->logFailure('Unable to copy address extra properties.', $newAddressId, $exception);
             throw new AddressException(sprintf('Unable to copy extra properties to address "%d".', $newAddressId), 0, $exception);

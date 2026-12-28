@@ -191,13 +191,19 @@ final class CustomerAddressPersisterTest extends SymfonyIntegrationTestCase
         $this->assertSame($this->originalAddressId, (int) $this->cart->id_address_delivery);
         $this->assertSame($this->originalAddressId, (int) $this->cart->id_address_invoice);
         $this->assertOriginalOrderStillUsesTheOriginalAddress();
-        if ($failureStage === 'read') {
-            $this->assertSame($this->originalAddressId, (int) $address->id);
-            $this->assertSame($originalCount, (int) $this->connection->fetchOne('SELECT COUNT(*) FROM ' . _DB_PREFIX_ . 'address'));
-        } else {
-            // The failed copy must not remain pending on a later save of this instance.
-            $this->assertTrue((bool) $address->save());
-        }
+        $this->assertSame($this->originalAddressId, (int) $address->id);
+        $this->assertSame($originalCount, (int) $this->connection->fetchOne('SELECT COUNT(*) FROM ' . _DB_PREFIX_ . 'address'));
+
+        // Retry through the persister on the same instance, rebuilding the snapshot.
+        $this->persister = new CustomerAddressPersister(
+            Context::getContext()->customer,
+            $this->cart,
+            'address-copy-token',
+            $container->get(AddressExtraPropertiesCopier::class)
+        );
+        $this->assertTrue($this->persister->save($address, 'address-copy-token'));
+        $this->assertNotSame($this->originalAddressId, (int) $address->id);
+        $this->assertSame($originalValues, $this->readStoredValues((int) $address->id));
     }
 
     public function testHooksSeeTheCopyAndTheirChangesSurviveNestedSavesAndOverrides(): void
@@ -338,10 +344,20 @@ final class CustomerAddressPersisterTest extends SymfonyIntegrationTestCase
     {
         $this->installHookModule();
         $afterCalls = 0;
-        AddressCopyTestHooks::$afterAdd = static function (Address $address) use (&$afterCalls): void {
-            ++$afterCalls;
-        };
+        $replacementId = null;
         $container = $this->client->getContainer();
+        $nativeWriter = $container->get(ExtraPropertyWriterInterface::class);
+        AddressCopyTestHooks::$afterAdd = static function (Address $address) use (&$afterCalls, &$replacementId, $nativeWriter): void {
+            ++$afterCalls;
+            $replacementId = (int) $address->id;
+            $nativeWriter->writeAll(
+                'address',
+                'id_address',
+                $replacementId,
+                ['addresscopytest' => ['note' => 'written by AddAfter']],
+                ShopConstraint::allShops()
+            );
+        };
         $writer = $this->createMock(ExtraPropertyWriterInterface::class);
         $writer->expects($this->once())->method('writeAll')->willThrowException(new DBALException('Copy failed'));
         $copier = new AddressExtraPropertiesCopier(
@@ -358,6 +374,13 @@ final class CustomerAddressPersisterTest extends SymfonyIntegrationTestCase
             $this->fail('Copy failure must be reported to the back office.');
         } catch (CannotAddAddressException) {
             $this->assertSame(1, $afterCalls);
+            $this->assertNotNull($replacementId);
+            foreach (['address', 'address_extra'] as $table) {
+                $this->assertFalse($this->connection->fetchOne(
+                    'SELECT id_address FROM ' . _DB_PREFIX_ . $table . ' WHERE id_address = :id',
+                    ['id' => $replacementId]
+                ));
+            }
             $this->assertSame(0, (int) $this->connection->fetchOne(
                 'SELECT deleted FROM ' . _DB_PREFIX_ . 'address WHERE id_address = :id',
                 ['id' => $this->originalAddressId]

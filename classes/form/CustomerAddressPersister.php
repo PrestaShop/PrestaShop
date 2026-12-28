@@ -7,6 +7,7 @@
 use PrestaShop\PrestaShop\Adapter\Address\AddressExtraPropertiesCopier;
 use PrestaShop\PrestaShop\Adapter\ContainerFinder;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressException;
+use PrestaShop\PrestaShop\Core\Exception\ContainerNotFoundException;
 
 class CustomerAddressPersisterCore
 {
@@ -132,15 +133,10 @@ class CustomerAddressPersisterCore
         $oldAddress = new Address($address->id);
 
         try {
-            $address->prepareExtraPropertiesForDuplication($this->getExtraPropertiesCopier());
-
-            // Reset the ID to create a new address
-            $address->id = $address->id_address = null;
-
-            if (!$address->save()) {
+            if (!$address->saveAsReplacement($this->getExtraPropertiesCopier())) {
                 return false;
             }
-        } catch (AddressException) {
+        } catch (AddressException|ContainerNotFoundException) {
             return false;
         }
 

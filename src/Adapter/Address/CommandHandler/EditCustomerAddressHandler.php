@@ -22,6 +22,7 @@ use PrestaShop\PrestaShop\Core\Domain\Address\Exception\CannotAddAddressExceptio
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\CannotUpdateAddressException;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\DeleteAddressException;
 use PrestaShop\PrestaShop\Core\Domain\Address\ValueObject\AddressId;
+use PrestaShop\PrestaShop\Core\Exception\ContainerNotFoundException;
 use PrestaShopException;
 
 /**
@@ -53,17 +54,14 @@ final class EditCustomerAddressHandler extends AbstractAddressHandler implements
                 $copyAddress = new Address($editedAddress->id);
 
                 // Keep direct instantiation without arguments compatible with existing callers.
-                $extraPropertiesCopier = $this->extraPropertiesCopier
-                    ?? (new ContainerFinder(Context::getContext()))->getContainer()->get(AddressExtraPropertiesCopier::class);
-                $editedAddress->prepareExtraPropertiesForDuplication($extraPropertiesCopier);
+                try {
+                    $extraPropertiesCopier = $this->extraPropertiesCopier
+                        ?? (new ContainerFinder(Context::getContext()))->getContainer()->get(AddressExtraPropertiesCopier::class);
+                } catch (ContainerNotFoundException $exception) {
+                    throw new AddressException('Cannot duplicate address extra properties without a container.', 0, $exception);
+                }
 
-                // Reset ID to force recreating a new address
-                $editedAddress->id = $editedAddress->id_address = null;
-
-                // We consider this address as necessarily NOT deleted, in case you were editing a deleted address
-                // from an order then the newly edited address should not be deleted, so that you can select it
-                $editedAddress->deleted = false;
-                if (false === $editedAddress->save()) {
+                if (!$editedAddress->saveAsReplacement($extraPropertiesCopier, reactivate: true)) {
                     throw new CannotAddAddressException(sprintf('Failed to add new address "%s"', $command->getAddress()));
                 }
 

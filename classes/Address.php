@@ -6,6 +6,7 @@
 
 use PrestaShop\PrestaShop\Adapter\Address\AddressExtraPropertiesCopier;
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressException;
+use PrestaShop\PrestaShop\Core\ExtraProperty\Value\ExtraPropertyWriterInterface;
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
 /**
@@ -19,6 +20,11 @@ class AddressCore extends ObjectModel
      * @var array{copier: AddressExtraPropertiesCopier, values: array<string, array<string, mixed>>}|null
      */
     private ?array $extraPropertiesDuplication = null;
+
+    /**
+     * The inserted row ID before AddAfter hooks can change the object.
+     */
+    private ?int $persistedReplacementId = null;
 
     /**
      * Only the outer save owns a prepared duplication snapshot.
@@ -210,6 +216,46 @@ class AddressCore extends ObjectModel
     }
 
     /**
+     * Save a replacement for an address used by an order.
+     *
+     * @throws AddressException
+     */
+    public function saveAsReplacement(AddressExtraPropertiesCopier $copier, bool $reactivate = false): bool
+    {
+        $originalId = $this->id;
+        $originalAddressId = $this->id_address;
+        $originalDeleted = $this->deleted;
+
+        $this->prepareExtraPropertiesForDuplication($copier);
+        $this->id = $this->id_address = null;
+        if ($reactivate) {
+            $this->deleted = false;
+        }
+
+        $saved = false;
+        try {
+            $saved = (bool) $this->save();
+        } finally {
+            $replacementId = $this->persistedReplacementId;
+            $this->persistedReplacementId = null;
+            if (!$saved) {
+                $this->id = $originalId;
+                $this->id_address = $originalAddressId;
+                $this->deleted = $originalDeleted;
+
+                // Save has finished running AddAfter hooks. Remove only the new address.
+                if (null !== $replacementId && $replacementId !== (int) $originalId) {
+                    if (!(new Address($replacementId))->delete()) {
+                        throw new AddressException(sprintf('Unable to remove failed address replacement "%d".', $replacementId));
+                    }
+                }
+            }
+        }
+
+        return $saved;
+    }
+
+    /**
      * Snapshot stored values before the caller resets the id to duplicate a used address.
      *
      * @throws AddressException
@@ -221,6 +267,7 @@ class AddressCore extends ObjectModel
         }
 
         $this->extraPropertiesDuplication = null;
+        $this->persistedReplacementId = null;
         $values = $copier->read((int) $this->id);
         $this->extraPropertiesDuplication = ['copier' => $copier, 'values' => $values];
     }
@@ -237,16 +284,25 @@ class AddressCore extends ObjectModel
             $this->extraPropertiesDuplication = null;
         }
 
+        if (null !== $duplication && (int) $this->id > 0) {
+            $this->persistedReplacementId = (int) $this->id;
+        }
+
         if (!parent::persistExtraProperties()) {
             return false;
         }
 
-        if (null !== $duplication) {
+        if (null !== $duplication && [] !== $duplication['values']) {
             try {
+                $modifiedValues = $this->extra_properties_bag?->getModifiedValues() ?? [];
+                $saveShopConstraint = [] !== $modifiedValues && null !== static::findService(ExtraPropertyWriterInterface::class)
+                    ? $this->resolveExtraPropertiesShopConstraint()
+                    : null;
                 $duplication['copier']->copy(
                     (int) $this->id,
                     $duplication['values'],
-                    $this->extra_properties->getModifiedValues()
+                    $modifiedValues,
+                    $saveShopConstraint
                 );
             } catch (AddressException) {
                 // Like native persistence failures, report failure without skipping AddAfter hooks.
