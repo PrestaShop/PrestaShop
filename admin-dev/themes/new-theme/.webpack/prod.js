@@ -13,6 +13,7 @@ function prodConfig() {
     mode: 'production',
     stats: 'minimal',
     optimization: {
+      ...common.optimization,
       minimize: true,
       minimizer: [
         new TerserPlugin({
