@@ -90,6 +90,11 @@ class OrderProductForViewing implements JsonSerializable
     private $unitPriceTaxInclRaw;
 
     /**
+     * @var string|null
+     */
+    private $unitPriceOtherTaxMethod;
+
+    /**
      * @var string
      */
     private $taxRate;
@@ -212,7 +217,8 @@ class OrderProductForViewing implements JsonSerializable
         ?OrderProductCustomizationsForViewing $customizations = null,
         string $mpn = '',
         array $shipmentIds = [],
-        ?int $quantityInStockAtOrder = null
+        ?int $quantityInStockAtOrder = null,
+        ?string $unitPriceOtherTaxMethod = null
     ) {
         $this->id = $id;
         $this->combinationId = $combinationId;
@@ -242,6 +248,7 @@ class OrderProductForViewing implements JsonSerializable
         $this->mpn = $mpn;
         $this->shipmentIds = $shipmentIds;
         $this->quantityInStockAtOrder = $quantityInStockAtOrder;
+        $this->unitPriceOtherTaxMethod = $unitPriceOtherTaxMethod;
     }
 
     /**
@@ -534,6 +541,17 @@ class OrderProductForViewing implements JsonSerializable
     public function getMpn(): string
     {
         return $this->mpn;
+    }
+
+    /**
+     * Same unit price as getUnitPrice(), expressed in the tax method the order does not
+     * display. Null when there is no counterpart to show, as for pack contents.
+     *
+     * @return string|null
+     */
+    public function getUnitPriceOtherTaxMethod(): ?string
+    {
+        return $this->unitPriceOtherTaxMethod;
     }
 
     /**
