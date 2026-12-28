@@ -30,7 +30,8 @@
 #   prefix per storage would let anyone download a virtual product or a customer upload.
 # - What a bucket serves is its configuration, never decided by PrestaShop. With ACLs disabled ("bucket
 #   owner enforced", the AWS default), a bucket policy makes the public bucket readable and the adapter
-#   needs the "bucket_owner_enforced" visibility converter below. With ACLs enabled, the filesystems of the
+#   needs a visibility converter sending no ACL but "bucket-owner-full-control", shipped by the module of
+#   the adapter ("bucket_owner_enforced" below). With ACLs enabled, the filesystems of the
 #   public bucket get the "visibility: public" option, which gives each file a public ACL.
 # - The CDN in front of the public bucket adds the headers "X-Content-Type-Options: nosniff" and
 #   "Content-Security-Policy: sandbox", which a bucket does not keep per file.
@@ -51,9 +52,10 @@ services:
   #       accessKeySecret: '%env(STORAGE_S3_SECRET_KEY)%'
   #       pathStyleEndpoint: true
   #
-  # # For buckets with ACLs disabled: remove it, and the "visibility" arguments using it, otherwise
+  # # For buckets with ACLs disabled, the visibility converter of the module shipping the S3 adapter:
+  # # remove it, and the "visibility" arguments using it, otherwise
   # prestashop.s3_bucket_owner_enforced:
-  #   class: PrestaShopBundle\Storage\BucketOwnerEnforcedVisibilityConverter
+  #   class: MyS3Module\Storage\BucketOwnerEnforcedVisibilityConverter
   #
   # # Images, in the public bucket served through a CDN, under the prefix "img": "public_url" is the URL
   # # the files are served at, required by "images" and "modules_public", whose URLs fail without it.
