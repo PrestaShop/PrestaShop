@@ -160,7 +160,7 @@ class CombineCompressCacheConfiguration implements DataConfigurationInterface
 
         if ($cacheJS !== $currentCacheJS) {
             $jsCacheVersion = $this->configuration->get('PS_CCCJS_VERSION') + 1;
-            $this->configuration->set('PS_CCCCSS_VERSION', $jsCacheVersion);
+            $this->configuration->set('PS_CCCJS_VERSION', $jsCacheVersion);
             $this->configuration->set('PS_JS_THEME_CACHE', $cacheJS);
         }
     }
