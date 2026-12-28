@@ -213,7 +213,8 @@ module.exports = {
     zone: './js/pages/zone',
   },
   output: {
-    publicPath: '',
+    // Resolve lazy-loaded chunks next to the bundle that requests them, whatever the admin folder name
+    publicPath: 'auto',
     path: path.resolve(__dirname, '../public'),
     filename: '[name].bundle.js',
     libraryTarget: 'window',
