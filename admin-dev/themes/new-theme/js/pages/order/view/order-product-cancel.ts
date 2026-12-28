@@ -3,8 +3,10 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+import BigNumber from 'bignumber.js';
 import Router from '@components/router';
 import OrderViewPageMap from '@pages/order/OrderViewPageMap';
+import sumRefundLines, {RefundLine} from '@pages/order/view/refund-amount';
 import {NumberFormatter} from '@app/cldr';
 
 const {$} = window;
@@ -186,14 +188,13 @@ export default class OrderProductCancel {
     }
   }
 
-  getRefundAmount(): number {
-    let totalAmount = 0;
+  getRefundAmount(): BigNumber {
+    const lines: RefundLine[] = [];
 
     if (this.useAmountInputs) {
       $(OrderViewPageMap.cancelProduct.inputs.amount).each((index, amount) => {
         const input = <HTMLInputElement>amount;
-        const floatValue = parseFloat(input.value);
-        totalAmount += !Number.isNaN(floatValue) ? floatValue : 0;
+        lines.push({price: parseFloat(input.value), quantity: 1});
       });
     } else {
       $(OrderViewPageMap.cancelProduct.inputs.quantity).each((index, quantity) => {
@@ -201,11 +202,11 @@ export default class OrderProductCancel {
         const priceFieldName = this.isTaxIncluded ? 'productPriceTaxIncl' : 'productPriceTaxExcl';
         const productUnitPrice = parseFloat($quantityInput.data(priceFieldName));
         const productQuantity = parseInt(<string>$quantityInput.val(), 10);
-        totalAmount += productQuantity * productUnitPrice;
+        lines.push({price: productUnitPrice, quantity: productQuantity});
       });
     }
 
-    return totalAmount;
+    return sumRefundLines(lines);
   }
 
   updateVoucherRefund(): void {
@@ -213,9 +214,9 @@ export default class OrderProductCancel {
 
     this.updateVoucherRefundTypeLabel(
       $(OrderViewPageMap.cancelProduct.radios.voucherRefundType.productPrices),
-      refundAmount,
+      refundAmount.toNumber(),
     );
-    const refundVoucherExcluded = refundAmount - this.discountsAmount;
+    const refundVoucherExcluded = refundAmount.minus(this.discountsAmount).toNumber();
     this.updateVoucherRefundTypeLabel(
       $(OrderViewPageMap.cancelProduct.radios.voucherRefundType.productPricesVoucherExcluded),
       refundVoucherExcluded,
