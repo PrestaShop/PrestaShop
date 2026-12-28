@@ -33,6 +33,8 @@ Post-condition:
 describe('BO - Orders : Bulk open on new tab', async () => {
   let browserContext: BrowserContext;
   let page: Page;
+  let firstOrderPage: Page;
+  let secondOrderPage: Page;
 
   const firstCustomerData: FakerCustomer = new FakerCustomer();
   const secondCustomerData: FakerCustomer = new FakerCustomer();
@@ -110,7 +112,27 @@ describe('BO - Orders : Bulk open on new tab', async () => {
     it('should click on \'Open in new tabs\' with bulk actions', async function () {
       await testContext.addContextItem(this, 'testIdentifier', 'bulkOpenInNewTabs', baseContext);
 
-      page = await boOrdersPage.bulkOpenInNewTabs(page, false, [1, 2]);
+      const secondOrderId = await boOrdersPage.getOrderIDNumber(page, 1);
+      const firstOrderId = await boOrdersPage.getOrderIDNumber(page, 2);
+      const findOrderPage = (orderId: number): Page => {
+        const orderPage = browserContext.pages().find((tab: Page) => tab.url().includes(`/orders/${orderId}/view`));
+
+        if (!orderPage) {
+          throw new Error(`The order ${orderId} is not opened in a new tab`);
+        }
+
+        return orderPage;
+      };
+
+      // The tabs are listed in the order the shop answers them, which changes from one run to another
+      await Promise.all([
+        browserContext.waitForEvent('page', {predicate: () => browserContext.pages().length === 3}),
+        boOrdersPage.bulkOpenInNewTabs(page, false, [1, 2]),
+      ]);
+      secondOrderPage = findOrderPage(secondOrderId);
+      firstOrderPage = findOrderPage(firstOrderId);
+      await Promise.all([secondOrderPage.waitForLoadState(), firstOrderPage.waitForLoadState()]);
+      page = secondOrderPage;
 
       const pageTitle = await boOrdersViewBlockCustomersPage.getPageTitle(page);
       expect(pageTitle).to.contains(boOrdersViewBlockCustomersPage.pageTitle);
@@ -129,7 +151,8 @@ describe('BO - Orders : Bulk open on new tab', async () => {
     it('should close the tab and check that the second order page is opened', async function () {
       await testContext.addContextItem(this, 'testIdentifier', 'closeFirstOrderPage', baseContext);
 
-      page = await boOrdersViewBlockCustomersPage.closePage(browserContext, page, 1);
+      await boOrdersViewBlockCustomersPage.closePage(browserContext, page);
+      page = firstOrderPage;
 
       const pageTitle = await boOrdersViewBlockCustomersPage.getPageTitle(page);
       expect(pageTitle).to.contains(boOrdersViewBlockCustomersPage.pageTitle);

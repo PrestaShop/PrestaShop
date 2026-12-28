@@ -68,8 +68,8 @@ runs:
       run: COMPOSER_PROCESS_TIMEOUT=600 composer install --ansi --prefer-dist --no-interaction --no-progress
       shell: bash
 
-    # The container only builds the assets that are missing
     - name: Cache built assets
+      id: assets
       if: inputs.DISABLE_MAKE != 'true'
       uses: ./.github/actions/cache-built-assets
       with:
@@ -80,7 +80,8 @@ runs:
     - name: Build and Run shop with docker (wait for ${{ env.URL_PING }})
       shell: bash
       env:
-        DISABLE_MAKE: ${{ (inputs.DISABLE_MAKE == 'true') && '1' || '0' }}
+        # Once the assets are restored, the container has nothing to make: it would only install Node and Composer
+        DISABLE_MAKE: ${{ (inputs.DISABLE_MAKE == 'true' || steps.assets.outputs.cache-hit == 'true') && '1' || '0' }}
         PS_ENABLE_SSL: ${{ (inputs.ENABLE_SSL == 'true') && '1' || '0' }}
         PS_INSTALL_AUTO: ${{ (inputs.INSTALL_AUTO == 'true') && '1' || '0' }}
         PS_USE_DOCKER_MAILDEV: 0

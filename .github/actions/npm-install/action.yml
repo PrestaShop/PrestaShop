@@ -1,5 +1,5 @@
 name: Install npm dependencies
-description: Restores the node_modules folder of a package, or installs it with npm ci and saves it at the end of the job
+description: Restores the node_modules folder of a package, or installs it with npm ci and saves it
 
 inputs:
   DIRECTORY:
@@ -12,7 +12,6 @@ runs:
     # npm ci also checks that package.json and package-lock.json match, so both are part of the key, as is the .npmrc configuring it, if any.
     # The cache version depends on the path spelling too ("./tests/UI/" or "tests/UI"), so it is normalized.
     - name: Compute node_modules cache key
-      if: github.repository == 'PrestaShop/PrestaShop'
       id: key
       shell: bash
       working-directory: ${{ inputs.DIRECTORY }}
@@ -20,10 +19,11 @@ runs:
         echo "key=${{ runner.os }}-node_modules-$(node -v)-$(cat package.json package-lock.json $(ls .npmrc 2>/dev/null) | sha256sum | cut -c1-40)" >> $GITHUB_OUTPUT
         echo "path=$(realpath -m --relative-to="$GITHUB_WORKSPACE" node_modules)" >> $GITHUB_OUTPUT
 
-    - name: Cache node_modules
-      if: github.repository == 'PrestaShop/PrestaShop'
+    # Not actions/cache: it saves at the end of the job, where a nested action no longer reads the outputs
+    # of its steps, so the path was empty (https://github.com/actions/runner/issues/2030)
+    - name: Restore node_modules
       id: cache
-      uses: actions/cache@v5
+      uses: actions/cache/restore@v6
       with:
         path: ${{ steps.key.outputs.path }}
         key: ${{ steps.key.outputs.key }}
@@ -33,3 +33,10 @@ runs:
       shell: bash
       working-directory: ${{ inputs.DIRECTORY }}
       run: npm ci
+
+    - name: Save node_modules
+      if: steps.cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v6
+      with:
+        path: ${{ steps.key.outputs.path }}
+        key: ${{ steps.key.outputs.key }}

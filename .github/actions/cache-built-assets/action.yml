@@ -20,7 +20,6 @@ runs:
     # Built assets only depend on the sources of the themes, from git or from the composer.lock references of the
     # themes installed by Composer, and on the build tooling
     - name: Compute built assets cache key
-      if: github.repository == 'PrestaShop/PrestaShop'
       id: key
       shell: bash
       working-directory: ${{ inputs.PRESTASHOP_DIR }}
@@ -29,9 +28,8 @@ runs:
         echo "key=${{ runner.os }}-assets-node${{ inputs.NODE_VERSION || '$(node -v)' }}-$(echo "$sources" | sha256sum | cut -c1-40)" >> $GITHUB_OUTPUT
 
     - name: Cache built assets
-      if: github.repository == 'PrestaShop/PrestaShop'
       id: cache
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: |
           ${{ inputs.PRESTASHOP_DIR }}/admin-dev/themes/default/public

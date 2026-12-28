@@ -4,7 +4,7 @@ import {expect} from 'chai';
 // Import commonTests
 import deleteCacheTest from '@commonTests/BO/advancedParameters/cache';
 import {deleteCustomerTest} from '@commonTests/BO/customers/customer';
-import {createAccountTest} from '@commonTests/FO/hummingbird/account';
+import {createAccountTest} from '@commonTests/FO/classic/account';
 import {enableTheme, disableTheme} from '@commonTests/BO/design/hummingbird';
 
 import {
@@ -64,11 +64,11 @@ describe('FO - Header and Footer : Check links in footer page', async () => {
   const currentYear: string = today.getFullYear().toString();
   const createCustomerData: FakerCustomer = new FakerCustomer();
 
-  // Pre-condition: Create new account on FO
-  createAccountTest(createCustomerData, `${baseContext}_preTest_0`);
-
   // Pre-condition : Enable the theme classic
   enableTheme('classic', `${baseContext}_preTest_1`);
+
+  // Pre-condition: Create new account on FO
+  createAccountTest(createCustomerData, `${baseContext}_preTest_0`);
 
   // Pre-condition: Delete cache
   deleteCacheTest(`${baseContext}_preTest_2`);

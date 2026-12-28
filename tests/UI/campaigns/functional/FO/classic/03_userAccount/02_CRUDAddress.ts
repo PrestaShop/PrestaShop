@@ -3,7 +3,7 @@ import {expect} from 'chai';
 
 import deleteCacheTest from '@commonTests/BO/advancedParameters/cache';
 import {deleteCustomerTest} from '@commonTests/BO/customers/customer';
-import {createAccountTest} from '@commonTests/FO/hummingbird/account';
+import {createAccountTest} from '@commonTests/FO/classic/account';
 import {enableTheme, disableTheme} from '@commonTests/BO/design/hummingbird';
 
 import {
@@ -56,11 +56,11 @@ describe('FO - Account : CRUD address', async () => {
   // Pre-condition: Delete cache
   deleteCacheTest(`${baseContext}_preTest_0`);
 
-  // Pre-condition
-  createAccountTest(newCustomerData, `${baseContext}_preTest_1`);
-
   // Pre-condition : Enable the theme classic
   enableTheme('classic', `${baseContext}_preTest_2`);
+
+  // Pre-condition
+  createAccountTest(newCustomerData, `${baseContext}_preTest_1`);
 
   before(async function () {
     browserContext = await utilsPlaywright.createBrowserContext(this.browser);
