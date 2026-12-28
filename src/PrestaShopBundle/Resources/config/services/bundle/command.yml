@@ -131,3 +131,10 @@ services:
     autowire: true
     tags:
       - 'console.command'
+
+  PrestaShopBundle\Command\StorageCopyCommand:
+    arguments:
+      - '@PrestaShop\PrestaShop\Core\Storage\StorageRegistryInterface'
+      - '@service_container'
+    tags:
+      - 'console.command'

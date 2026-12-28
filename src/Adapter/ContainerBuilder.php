@@ -18,8 +18,10 @@ use PrestaShop\PrestaShop\Adapter\Module\Repository\CachedModuleRepository;
 use PrestaShop\PrestaShop\Adapter\Module\Repository\ModuleRepository;
 use PrestaShop\PrestaShop\Core\EnvironmentInterface;
 use PrestaShopBundle\DependencyInjection\Compiler\LoadServicesFromModulesPass;
+use PrestaShopBundle\DependencyInjection\Compiler\StorageCollectorPass;
 use PrestaShopBundle\Exception\ServiceContainerException;
 use PrestaShopBundle\PrestaShopBundle;
+use PrestaShopBundle\Storage\StorageProjectConfig;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Cache\Adapter\NullAdapter;
 use Symfony\Component\Config\ConfigCache;
@@ -159,6 +161,7 @@ class ContainerBuilder
 
         $container->addCompilerPass(new LoadServicesFromModulesPass($this->containerName), PassConfig::TYPE_BEFORE_OPTIMIZATION, PrestaShopBundle::LOAD_MODULE_SERVICES_PASS_PRIORITY);
         $container->addCompilerPass(new LegacyCompilerPass());
+        $container->addCompilerPass(new StorageCollectorPass());
 
         // Build extensions
         $builderExtensions = [
@@ -208,6 +211,9 @@ class ContainerBuilder
             $this->environment->getName()
         );
         $loader->load($servicesPath);
+
+        // Backends of the storages chosen by the shop (ADR 0026), loaded by the Symfony kernels too
+        StorageProjectConfig::load($container, _PS_ROOT_DIR_);
     }
 
     /**

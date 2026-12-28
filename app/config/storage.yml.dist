@@ -1,0 +1,117 @@
+# Backends of the storages (ADR 0026).
+#
+# Copy this file to app/config/storage.yml, which is not versioned and is kept by upgrades, and redefine
+# there the "prestashop.filesystem.<name>" services of the storages to move. The others stay on the local
+# disk. The storages are: images, uploads, downloads, modules_private, modules_public.
+#
+# - Only the local adapter ships with PrestaShop. Another backend needs a module shipping its Flysystem
+#   adapter in its own vendor/ (league/flysystem-async-aws-s3 for S3), loaded even when the module is
+#   disabled. Never install an adapter in the vendor/ of PrestaShop, which upgrades replace: the shop
+#   would stop working. Do not uninstall that module while a storage uses it.
+# - Credentials come from environment variables, read with %env()%, never written in this file.
+# - The containers are compiled: clear the cache on every node after changing this file.
+#
+# Moving a storage, both copies being made before the switch, while the storage still reads the local disk:
+#   php bin/console prestashop:storage:copy images prestashop.filesystem.s3_images
+#   (maintenance mode)
+#   php bin/console prestashop:storage:copy images prestashop.filesystem.s3_images --only-missing
+#   (uncomment the alias of the storage below, clear the cache on every node, maintenance mode off)
+# The command never deletes the source, but the local disk no longer receives the new files after the
+# switch. Rolling back copies them back first, in the same two passes, to a local filesystem such as
+# "local_images" below:
+#   php bin/console prestashop:storage:copy images prestashop.filesystem.local_images --only-missing
+#   (maintenance mode)
+#   php bin/console prestashop:storage:copy images prestashop.filesystem.local_images --only-missing
+#   (comment the alias again, clear the cache on every node, maintenance mode off)
+#
+# Security, as the rules of img/.htaccess and files/.htaccess do not apply to a bucket:
+# - Use two buckets. "images" and "modules_public" go to a public one; "uploads", "downloads" and
+#   "modules_private" to a private one, which nothing can read without credentials. A public bucket with a
+#   prefix per storage would let anyone download a virtual product or a customer upload.
+# - What a bucket serves is its configuration, never decided by PrestaShop. With ACLs disabled ("bucket
+#   owner enforced", the AWS default), a bucket policy makes the public bucket readable and the adapter
+#   needs a visibility converter sending no ACL but "bucket-owner-full-control", shipped by the module of
+#   the adapter ("bucket_owner_enforced" below). With ACLs enabled, the filesystems of the
+#   public bucket get the "visibility: public" option, which gives each file a public ACL.
+# - The CDN in front of the public bucket adds the headers "X-Content-Type-Options: nosniff" and
+#   "Content-Security-Policy: sandbox", which a bucket does not keep per file.
+# - Enable versioning or replication on both buckets: the core still deletes and overwrites files there,
+#   and a host backup does not hold them any more.
+# - A copy of the shop (staging, preproduction) gets its own buckets: with this file unchanged, it would
+#   write and delete in the buckets of production.
+
+services:
+  # # S3 or any S3-compatible storage (Cloudflare R2, OVHcloud, Scaleway, MinIO, ...), with the adapter of
+  # # a module (league/flysystem-async-aws-s3)
+  # prestashop.s3_client:
+  #   class: AsyncAws\S3\S3Client
+  #   arguments:
+  #     - region: '%env(STORAGE_S3_REGION)%'
+  #       endpoint: '%env(STORAGE_S3_ENDPOINT)%'
+  #       accessKeyId: '%env(STORAGE_S3_ACCESS_KEY)%'
+  #       accessKeySecret: '%env(STORAGE_S3_SECRET_KEY)%'
+  #       pathStyleEndpoint: true
+  #
+  # # For buckets with ACLs disabled, the visibility converter of the module shipping the S3 adapter:
+  # # remove it, and the "visibility" arguments using it, otherwise
+  # prestashop.s3_bucket_owner_enforced:
+  #   class: MyS3Module\Storage\BucketOwnerEnforcedVisibilityConverter
+  #
+  # # Images, in the public bucket served through a CDN, under the prefix "img": "public_url" is the URL
+  # # the files are served at, required by "images" and "modules_public", whose URLs fail without it.
+  # # Public so that prestashop:storage:copy can reach it.
+  # prestashop.filesystem.s3_images:
+  #   class: League\Flysystem\Filesystem
+  #   public: true
+  #   arguments:
+  #     - !service
+  #         class: League\Flysystem\AsyncAwsS3\AsyncAwsS3Adapter
+  #         arguments:
+  #           $client: '@prestashop.s3_client'
+  #           $bucket: '%env(STORAGE_S3_PUBLIC_BUCKET)%'
+  #           $prefix: 'img'
+  #           $visibility: '@prestashop.s3_bucket_owner_enforced'
+  #     # With ACLs enabled instead: { public_url: '%env(STORAGE_CDN_URL)%/img', visibility: public }
+  #     - { public_url: '%env(STORAGE_CDN_URL)%/img' }
+  #
+  # # Virtual products, in the private bucket, which nothing reads without credentials
+  # prestashop.filesystem.s3_downloads:
+  #   class: League\Flysystem\Filesystem
+  #   public: true
+  #   arguments:
+  #     - !service
+  #         class: League\Flysystem\AsyncAwsS3\AsyncAwsS3Adapter
+  #         arguments:
+  #           $client: '@prestashop.s3_client'
+  #           $bucket: '%env(STORAGE_S3_PRIVATE_BUCKET)%'
+  #           $prefix: 'download'
+  #           $visibility: '@prestashop.s3_bucket_owner_enforced'
+  #
+  # # Customer uploads, on another server over SFTP, with the adapter of a module (league/flysystem-sftp-v3)
+  # prestashop.filesystem.sftp_uploads:
+  #   class: League\Flysystem\Filesystem
+  #   public: true
+  #   arguments:
+  #     - !service
+  #         class: League\Flysystem\PhpseclibV3\SftpAdapter
+  #         arguments:
+  #           - !service
+  #               class: League\Flysystem\PhpseclibV3\SftpConnectionProvider
+  #               arguments: ['%env(STORAGE_SFTP_HOST)%', '%env(STORAGE_SFTP_USER)%', '%env(STORAGE_SFTP_PASSWORD)%']
+  #           - '/var/www/shared/upload'
+  #
+  # # The local directory of the images, to copy the files back when rolling back
+  # prestashop.filesystem.local_images:
+  #   class: League\Flysystem\Filesystem
+  #   public: true
+  #   arguments:
+  #     - !service
+  #         class: League\Flysystem\Local\LocalFilesystemAdapter
+  #         arguments:
+  #           $location: '%prestashop.img_dir%'
+  #           $visibility: '@prestashop.filesystem.local_visibility'
+  #
+  # # Switch, once the files are copied: each storage uses the filesystem above
+  # prestashop.filesystem.images: '@prestashop.filesystem.s3_images'
+  # prestashop.filesystem.downloads: '@prestashop.filesystem.s3_downloads'
+  # prestashop.filesystem.uploads: '@prestashop.filesystem.sftp_uploads'

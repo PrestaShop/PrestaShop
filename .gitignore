@@ -30,6 +30,11 @@ npm-debug.log.*
 !/download/.htaccess
 !/download/index.php
 
+# Public files of the modules
+/files/*
+!/files/.htaccess
+!/files/index.php
+
 # Images
 /img/*
 !/img/.htaccess
@@ -201,6 +206,7 @@ themes/default-bootstrap/modules/*/mails/*
 /app/Resources/geoip/GeoLite2-City.mmdb
 /app/config/parameters.yml
 /app/config/parameters.php
+/app/config/storage.yml
 /build/
 /phpunit.xml
 /var/*
