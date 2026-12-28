@@ -180,7 +180,7 @@ final class EditLanguageHandler extends AbstractLanguageHandler implements EditL
         if (null !== $command->getIsoCode()
             && $language->iso_code !== $command->getIsoCode()->getValue()
         ) {
-            $language->moveToIso($command->getLanguageId()->getValue());
+            $language->moveToIso($command->getIsoCode()->getValue());
         }
     }
 
