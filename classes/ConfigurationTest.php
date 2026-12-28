@@ -51,11 +51,9 @@ class ConfigurationTestCore
                 'rename', 'file_exists', 'unlink', 'rmdir', 'mkdir',
                 'getcwd', 'chdir', 'chmod',
             ],
-            'phpversion' => false,
             'apache_mod_rewrite' => false,
             'curl' => false,
             'gd' => false,
-            'json' => false,
             'pdo_mysql' => false,
             'config_dir' => 'config',
             'files' => false,
@@ -80,7 +78,6 @@ class ConfigurationTestCore
     public static function getDefaultTestsOp()
     {
         return [
-            'new_phpversion' => false,
             'gz' => false,
             'mbstring' => false,
             'dom' => false,
@@ -117,6 +114,9 @@ class ConfigurationTestCore
         return 'fail';
     }
 
+    /**
+     * @deprecated since 9.3.0, PrestaShop cannot run on a PHP version below its minimum
+     */
     public static function test_phpversion()
     {
         return version_compare(PHP_VERSION, '7.1.3', '>=');
@@ -132,6 +132,9 @@ class ConfigurationTestCore
         return in_array('mod_rewrite', apache_get_modules());
     }
 
+    /**
+     * @deprecated since 9.3.0, PrestaShop cannot run on a PHP version below its minimum
+     */
     public static function test_new_phpversion()
     {
         return static::test_phpversion();
@@ -139,7 +142,7 @@ class ConfigurationTestCore
 
     public static function test_mysql_support()
     {
-        return extension_loaded('mysql') || extension_loaded('mysqli') || extension_loaded('pdo_mysql');
+        return extension_loaded('mysqli') || extension_loaded('pdo_mysql');
     }
 
     public static function test_intl()
@@ -196,6 +199,9 @@ class ConfigurationTestCore
         return false;
     }
 
+    /**
+     * @deprecated since 9.3.0, the JSON extension is always enabled since PHP 8.0
+     */
     public static function test_json()
     {
         return extension_loaded('json');

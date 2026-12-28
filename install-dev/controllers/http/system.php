@@ -68,12 +68,10 @@ class InstallControllerHttpSystem extends InstallControllerHttp implements HttpC
                     'title' => $this->translator->trans('Required PHP parameters', [], 'Install'),
                     'success' => 1,
                     'checks' => [
-                        'phpversion' => $this->translator->trans('PHP %version% or later is not enabled', ['%version%' => _PS_INSTALL_MINIMUM_PHP_VERSION_], 'Install'),
                         'upload' => $this->translator->trans('Cannot upload files', [], 'Install'),
                         'system' => $this->translator->trans('Cannot create new files and folders', [], 'Install'),
                         'curl' => $this->translator->trans('cURL extension is not enabled', [], 'Install'),
                         'gd' => $this->translator->trans('GD library is not installed', [], 'Install'),
-                        'json' => $this->translator->trans('JSON extension is not loaded', [], 'Install'),
                         'openssl' => $this->translator->trans('PHP OpenSSL extension is not loaded', [], 'Install'),
                         'openssl_key_generation' => $this->translator->trans('Unable to generate private keys using openssl_pkey_new. Check your OpenSSL configuration, especially the path to openssl.cafile.', [], 'Install'),
                         'pdo_mysql' => $this->translator->trans('PDO MySQL extension is not loaded', [], 'Install'),
