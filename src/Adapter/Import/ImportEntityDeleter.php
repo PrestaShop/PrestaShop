@@ -6,6 +6,7 @@
 
 namespace PrestaShop\PrestaShop\Adapter\Import;
 
+use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Core\Image\Deleter\ImageFileDeleterInterface;
@@ -153,23 +154,14 @@ final class ImportEntityDeleter implements ImportEntityDeleterInterface
             $this->configuration->getInt('PS_ROOT_CATEGORY'),
         ];
 
-        $this->connection->executeQuery(
-            "DELETE FROM {$this->dbPrefix}category WHERE id_category NOT IN (?)",
-            [$protectedCategoriesIds],
-            [Connection::PARAM_INT_ARRAY]
-        );
-
-        $this->connection->executeQuery(
-            "DELETE FROM {$this->dbPrefix}category_lang WHERE id_category NOT IN (?)",
-            [$protectedCategoriesIds],
-            [Connection::PARAM_INT_ARRAY]
-        );
-
-        $this->connection->executeQuery(
-            "DELETE FROM {$this->dbPrefix}category_shop WHERE id_category NOT IN (?)",
-            [$protectedCategoriesIds],
-            [Connection::PARAM_INT_ARRAY]
-        );
+        foreach (['category', 'category_lang', 'category_shop'] as $table) {
+            $this->connection->createQueryBuilder()
+                ->delete($this->dbPrefix . $table)
+                ->where('id_category NOT IN (:protectedCategoriesIds)')
+                ->setParameter('protectedCategoriesIds', $protectedCategoriesIds, ArrayParameterType::INTEGER)
+                ->executeStatement()
+            ;
+        }
 
         $this->connection->executeQuery("ALTER TABLE {$this->dbPrefix}category AUTO_INCREMENT = 3");
 
@@ -246,9 +238,11 @@ final class ImportEntityDeleter implements ImportEntityDeleterInterface
         ];
 
         $this->truncateTables($truncateTables);
-        $this->connection->executeQuery(
-            "DELETE FROM `{$this->dbPrefix}stock_available` WHERE id_product_attribute != 0"
-        );
+        $this->connection->createQueryBuilder()
+            ->delete($this->dbPrefix . 'stock_available')
+            ->where('id_product_attribute != 0')
+            ->executeStatement()
+        ;
     }
 
     /**
@@ -275,7 +269,7 @@ final class ImportEntityDeleter implements ImportEntityDeleterInterface
     private function truncateTablesIfExist(array $tables)
     {
         foreach ($tables as $table) {
-            $tableExists = $this->connection->getSchemaManager()->tablesExist(
+            $tableExists = $this->connection->createSchemaManager()->tablesExist(
                 [
                     "{$this->dbPrefix}{$table}",
                 ]

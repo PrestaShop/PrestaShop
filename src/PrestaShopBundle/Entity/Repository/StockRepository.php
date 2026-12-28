@@ -7,8 +7,8 @@
 namespace PrestaShopBundle\Entity\Repository;
 
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManager;
-use PDO;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\ImageManager;
 use PrestaShop\PrestaShop\Adapter\LegacyContext as ContextAdapter;
@@ -343,14 +343,14 @@ class StockRepository extends StockManagementRepository
     private function getTotalCombinations(array $row)
     {
         if (!isset($this->totalCombinations[$row['product_id']])) {
-            $query = 'SELECT COUNT(*) total_combinations
-                        FROM ' . $this->tablePrefix . 'product_attribute pa
-                        WHERE id_product=:id_product';
-            $statement = $this->connection->prepare($query);
-            $statement->bindValue('id_product', (int) $row['product_id'], PDO::PARAM_INT);
-            $result = $statement->executeQuery();
-            $this->totalCombinations[$row['product_id']] = $result->fetchOne();
-            $result->free();
+            $this->totalCombinations[$row['product_id']] = $this->connection->createQueryBuilder()
+                ->select('COUNT(*)')
+                ->from($this->tablePrefix . 'product_attribute', 'pa')
+                ->where('pa.id_product = :id_product')
+                ->setParameter('id_product', (int) $row['product_id'], ParameterType::INTEGER)
+                ->executeQuery()
+                ->fetchOne()
+            ;
         }
 
         return $this->totalCombinations[$row['product_id']];

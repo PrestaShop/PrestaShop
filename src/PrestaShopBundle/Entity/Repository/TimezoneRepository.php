@@ -41,8 +41,11 @@ class TimezoneRepository implements RepositoryInterface
      */
     public function findAll()
     {
-        $statement = $this->connection->query("SELECT t.* FROM $this->timezoneTable t");
-
-        return $statement->fetchAll();
+        return $this->connection->createQueryBuilder()
+            ->select('t.*')
+            ->from($this->timezoneTable, 't')
+            ->executeQuery()
+            ->fetchAllAssociative()
+        ;
     }
 }

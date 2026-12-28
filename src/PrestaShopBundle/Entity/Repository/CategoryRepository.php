@@ -88,26 +88,27 @@ class CategoryRepository
      */
     public function getCategories($tree = false)
     {
-        $query = str_replace(
-            '{table_prefix}',
-            $this->tablePrefix,
-            'SELECT
-            c.id_category, c.id_parent, c.active, c.position, cl.name
-            FROM {table_prefix}category c
-            INNER JOIN {table_prefix}category_lang cl ON (cl.id_category = c.id_category AND cl.id_lang = :language_id AND cl.id_shop = :shop_id)
-            INNER JOIN {table_prefix}category_shop cs ON (cs.id_category = c.id_category AND cs.id_shop = :shop_id)
-            ORDER BY c.id_parent ASC
-        '
-        );
-
-        $statement = $this->connection->prepare($query);
-
-        $statement->bindValue('language_id', $this->languageId);
-        $statement->bindValue('shop_id', $this->shopId);
-
-        $result = $statement->executeQuery();
-
-        $rows = $result->fetchAllAssociative();
+        $rows = $this->connection->createQueryBuilder()
+            ->select('c.id_category', 'c.id_parent', 'c.active', 'c.position', 'cl.name')
+            ->from($this->tablePrefix . 'category', 'c')
+            ->innerJoin(
+                'c',
+                $this->tablePrefix . 'category_lang',
+                'cl',
+                'cl.id_category = c.id_category AND cl.id_lang = :language_id AND cl.id_shop = :shop_id'
+            )
+            ->innerJoin(
+                'c',
+                $this->tablePrefix . 'category_shop',
+                'cs',
+                'cs.id_category = c.id_category AND cs.id_shop = :shop_id'
+            )
+            ->orderBy('c.id_parent', 'ASC')
+            ->setParameter('language_id', $this->languageId)
+            ->setParameter('shop_id', $this->shopId)
+            ->executeQuery()
+            ->fetchAllAssociative()
+        ;
         $rows = $this->castNumericToInt($rows);
 
         if (true === $tree && !empty($rows)) {
