@@ -698,6 +698,7 @@ default:
         - "%paths.base%/Features/Scenario/CustomerService"
       contexts:
         - Tests\Integration\Behaviour\Features\Context\CommonFeatureContext
+        - Tests\Integration\Behaviour\Features\Context\Configuration\EmailConfigurationFeatureContext
         - Tests\Integration\Behaviour\Features\Context\Domain\CustomerServiceFeatureContext
     alias:
       paths:

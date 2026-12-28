@@ -25,6 +25,7 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeNotFoundExcepti
 use RuntimeException;
 use Tests\Integration\Behaviour\Features\Context\SharedStorage;
 use Tests\Integration\Behaviour\Features\Context\Util\NoExceptionAlthoughExpectedException;
+use Tests\Resources\DummyFileUploader;
 use Tools;
 
 class CustomerServiceFeatureContext extends AbstractDomainFeatureContext
@@ -142,6 +143,53 @@ class CustomerServiceFeatureContext extends AbstractDomainFeatureContext
         } catch (CustomerServiceException|EmployeeNotFoundException $e) {
             $this->setLastException($e);
         }
+    }
+
+    /**
+     * @When I respond to customer thread :threadReference with the file :dummyFileName and following properties:
+     */
+    public function respondToCustomerThreadWithFile(string $threadReference, string $dummyFileName, TableNode $table): void
+    {
+        $data = $table->getRowsHash();
+        /** @var CustomerThread $customerThread */
+        $customerThread = SharedStorage::getStorage()->get($threadReference);
+
+        $command = new ReplyToCustomerThreadCommand((int) $customerThread->id, $data['reply_message']);
+        $command->setAttachment(DummyFileUploader::upload($dummyFileName), $dummyFileName, 'text/plain');
+
+        // Same second as the previous message otherwise, and the latest message could not be told apart
+        sleep(1);
+        $this->getCommandBus()->handle($command);
+    }
+
+    /**
+     * @Then the reply :replyMessage to customer thread :threadReference should be emailed with the file :dummyFileName
+     */
+    public function assertReplyEmailedWithFile(string $replyMessage, string $threadReference, string $dummyFileName): void
+    {
+        /** @var CustomerThread $customerThread */
+        $customerThread = SharedStorage::getStorage()->get($threadReference);
+
+        // Earlier replies of the feature are in the mailbox too, polled until the expected one arrives
+        $deadline = microtime(true) + 5;
+        while (true) {
+            $replyEmails = array_values(array_filter(
+                $this->getMailDevClient()->getAllEmails(),
+                static fn (array $email): bool => str_contains($email['text'], $replyMessage)
+            ));
+            if (!empty($replyEmails) || microtime(true) >= $deadline) {
+                break;
+            }
+            usleep(200000);
+        }
+
+        Assert::assertCount(1, $replyEmails, sprintf('Expected one email with the reply "%s".', $replyMessage));
+        Assert::assertSame($customerThread->email, $replyEmails[0]['to'][0]['address']);
+        Assert::assertCount(1, $replyEmails[0]['attachments'] ?? []);
+        $attachment = $replyEmails[0]['attachments'][0];
+        Assert::assertSame($dummyFileName, $attachment['fileName']);
+        Assert::assertStringStartsWith('text/plain', $attachment['contentType']);
+        Assert::assertSame(md5_file(DummyFileUploader::getDummyFilePath($dummyFileName)), $attachment['checksum']);
     }
 
     /**

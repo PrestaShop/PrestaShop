@@ -8,6 +8,7 @@ namespace PrestaShopBundle\Form\Admin\Sell\CustomerService;
 
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\CleanHtml;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Validator\Constraints\NotBlank;
@@ -52,6 +53,10 @@ class ReplyToCustomerThreadType extends AbstractType
                         ),
                     ]),
                 ],
+            ])
+            ->add('reply_attachment', FileType::class, [
+                'label' => $this->translator->trans('Attachment', [], 'Admin.Catalog.Feature'),
+                'required' => false,
             ])
         ;
     }

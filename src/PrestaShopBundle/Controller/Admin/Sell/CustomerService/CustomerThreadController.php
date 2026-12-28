@@ -28,6 +28,7 @@ use PrestaShopBundle\Form\Admin\CustomerService\CustomerThread\ForwardCustomerTh
 use PrestaShopBundle\Form\Admin\Sell\CustomerService\ReplyToCustomerThreadType;
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -137,9 +138,17 @@ class CustomerThreadController extends PrestaShopAdminController
         $data = $replyToCustomerThreadForm->getData();
 
         try {
-            $this->dispatchCommand(
-                new ReplyToCustomerThreadCommand((int) $customerThreadId, $data['reply_message'])
-            );
+            $command = new ReplyToCustomerThreadCommand((int) $customerThreadId, $data['reply_message']);
+
+            if ($data['reply_attachment'] instanceof UploadedFile) {
+                $command->setAttachment(
+                    $data['reply_attachment']->getPathname(),
+                    $data['reply_attachment']->getClientOriginalName(),
+                    $data['reply_attachment']->getMimeType() ?? 'application/octet-stream'
+                );
+            }
+
+            $this->dispatchCommand($command);
 
             $this->addFlash(
                 'success',
@@ -353,6 +362,11 @@ class CustomerThreadController extends PrestaShopAdminController
                     'Comment is not valid.',
                     [],
                     'Admin.International.Notification'
+                ),
+                CustomerServiceException::INVALID_REPLY_ATTACHMENT => $this->trans(
+                    'An error occurred during the file upload process.',
+                    [],
+                    'Admin.Notifications.Error'
                 ),
             ],
         ];

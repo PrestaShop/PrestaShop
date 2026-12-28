@@ -19,6 +19,7 @@ use PrestaShop\PrestaShop\Core\Domain\CustomerService\Command\ReplyToCustomerThr
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\Exception\CustomerServiceException;
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\Exception\CustomerThreadNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\ValueObject\CustomerThreadStatus;
+use PrestaShop\PrestaShop\Core\Domain\CustomerService\ValueObject\ReplyAttachment;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeNotFoundException;
 use ShopUrl;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -70,6 +71,7 @@ class ReplyToCustomerThreadHandler implements ReplyToCustomerThreadHandlerInterf
         }
 
         $employeeId = $this->getReplyingEmployeeId($command);
+        $fileAttachment = $this->readAttachment($command->getAttachment());
 
         ShopUrl::cacheMainDomainForShop((int) $customerThread->id_shop);
 
@@ -79,7 +81,7 @@ class ReplyToCustomerThreadHandler implements ReplyToCustomerThreadHandlerInterf
             $employeeId
         );
 
-        $replyWasSent = $this->sendReplyEmail($customerThread, $customerMessage);
+        $replyWasSent = $this->sendReplyEmail($customerThread, $customerMessage, $fileAttachment);
 
         if ($replyWasSent) {
             $customerThread->status = CustomerThreadStatus::CLOSED;
@@ -111,6 +113,31 @@ class ReplyToCustomerThreadHandler implements ReplyToCustomerThreadHandlerInterf
     }
 
     /**
+     * Read before the message is saved, so an unreadable file does not leave a reply that was never emailed
+     *
+     * @return array{content: string, name: string, mime: string}|null
+     *
+     * @throws CustomerServiceException
+     */
+    private function readAttachment(?ReplyAttachment $attachment): ?array
+    {
+        if (null === $attachment) {
+            return null;
+        }
+
+        $content = is_file($attachment->getPathName()) ? file_get_contents($attachment->getPathName()) : false;
+        if (false === $content) {
+            throw new CustomerServiceException(sprintf('Reply attachment "%s" cannot be read.', $attachment->getOriginalName()), CustomerServiceException::INVALID_REPLY_ATTACHMENT);
+        }
+
+        return [
+            'content' => $content,
+            'name' => $attachment->getOriginalName(),
+            'mime' => $attachment->getMimeType(),
+        ];
+    }
+
+    /**
      * @param CustomerThread $customerThread
      * @param string $replyMessage
      *
@@ -138,10 +165,11 @@ class ReplyToCustomerThreadHandler implements ReplyToCustomerThreadHandlerInterf
     /**
      * @param CustomerThread $customerThread
      * @param CustomerMessage $customerMessage
+     * @param array{content: string, name: string, mime: string}|null $fileAttachment
      *
      * @return bool
      */
-    private function sendReplyEmail(CustomerThread $customerThread, CustomerMessage $customerMessage)
+    private function sendReplyEmail(CustomerThread $customerThread, CustomerMessage $customerMessage, ?array $fileAttachment)
     {
         $customer = new Customer($customerThread->id_customer);
 
@@ -184,7 +212,7 @@ class ReplyToCustomerThreadHandler implements ReplyToCustomerThreadHandlerInterf
             null,
             $fromEmail,
             $fromName,
-            null,
+            $fileAttachment,
             null,
             _PS_MAIL_DIR_,
             true,
