@@ -22,9 +22,12 @@
     # The type comes from the extension, never from the content
     Header set X-Content-Type-Options "nosniff"
 
+    # A file opened directly never runs scripts or forms on the shop origin
+    Header set Content-Security-Policy "sandbox"
+
     # Prevent SVG files from rendering on the shop origin when opened directly
     <FilesMatch "(?i)\.svg$">
-        Header set Content-Security-Policy "script-src 'none'"
+        Header set Content-Security-Policy "sandbox; script-src 'none'"
         Header set Content-Disposition "attachment"
     </FilesMatch>
 </IfModule>
