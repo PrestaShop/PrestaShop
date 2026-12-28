@@ -10,12 +10,12 @@ namespace PrestaShop\PrestaShop\Adapter\Product\QueryHandler;
 
 use Address;
 use Cart;
-use Configuration;
 use Currency;
 use Order;
 use PrestaShop\PrestaShop\Adapter\ContextStateManager;
 use PrestaShop\PrestaShop\Adapter\Currency\CurrencyDataProvider;
 use PrestaShop\PrestaShop\Adapter\Order\AbstractOrderHandler;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Adapter\Tools;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsQueryHandler;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CurrencyNotFoundException;
@@ -72,7 +72,8 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
         LocaleInterface $contextLocale,
         Tools $tools,
         CurrencyDataProvider $currencyDataProvider,
-        ContextStateManager $contextStateManager
+        ContextStateManager $contextStateManager,
+        private readonly TaxationResolver $taxationResolver,
     ) {
         $this->contextLangId = $contextLangId;
         $this->contextLocale = $contextLocale;
@@ -129,7 +130,7 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
         $order = $address = null;
         if (null !== $query->getOrderId()) {
             $order = $this->getOrder($query->getOrderId());
-            $orderAddressId = $order->{Configuration::get('PS_TAX_ADDRESS_TYPE', null, null, $order->id_shop)};
+            $orderAddressId = $this->taxationResolver->getAddressId((int) $order->id_address_delivery, (int) $order->id_address_invoice, (int) $order->id_shop);
             $address = new Address($orderAddressId);
         }
 
@@ -302,7 +303,7 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
             false,
             $order->id_customer,
             $order->id_cart,
-            $order->{Configuration::get('PS_TAX_ADDRESS_TYPE', null, null, $order->id_shop)}
+            $this->taxationResolver->getAddressId((int) $order->id_address_delivery, (int) $order->id_address_invoice, (int) $order->id_shop)
         );
     }
 }

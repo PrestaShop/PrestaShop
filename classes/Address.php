@@ -4,6 +4,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
 /**
@@ -561,34 +563,15 @@ class AddressCore extends ObjectModel
                 $address->id_state = (int) $context->customer->id_state;
                 $address->postcode = $context->customer->postcode;
             /*
-             * Case 3 - There is already a country set in the context and it's not the shop country.
-             * This is pretty common if you either use geolocation modules or let the user select his country
-             * via a custom country selector on the front office.
-             */
-            } elseif ((int) $context->country->id && ((int) $context->country->id != Configuration::get('PS_SHOP_COUNTRY_ID'))) {
-                $address = new Address();
-                $address->id_country = (int) $context->country->id;
-                $address->id_state = 0;
-                $address->postcode = '0';
-            /*
-             * Case 4 - If there is no country in the context, or the country is the same, we use the shop country.
-             * We also assign the state and postcode if available.
-             */
-            } elseif ((int) Configuration::get('PS_SHOP_COUNTRY_ID')) {
-                // set the default address
-                $address = new Address();
-                $address->id_country = (int) Configuration::get('PS_SHOP_COUNTRY_ID');
-                $address->id_state = (int) Configuration::get('PS_SHOP_STATE_ID');
-                $address->postcode = Configuration::get('PS_SHOP_CODE');
-            /*
-             * Case 5 - As a last resort, we just use the default country. It will most likely be the shop country anyway.
+             * Case 3 - No address: the country of the context (geolocation modules, country selector),
+             * else the shop address, else the default country.
              */
             } else {
-                // set the default address
+                $taxation = ServiceLocator::get(TaxationResolver::class)->resolveWithoutAddress((int) $context->country->id);
                 $address = new Address();
-                $address->id_country = (int) Configuration::get('PS_COUNTRY_DEFAULT');
-                $address->id_state = 0;
-                $address->postcode = '0';
+                $address->id_country = $taxation->countryId;
+                $address->id_state = $taxation->stateId;
+                $address->postcode = $taxation->postcode;
             }
 
             // Store it in cache, so we don't have to re-initialize it again

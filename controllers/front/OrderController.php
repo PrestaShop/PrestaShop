@@ -6,7 +6,9 @@
 
 use PrestaShop\PrestaShop\Adapter\Order\Checkout\CheckoutProcessProviderResolver;
 use PrestaShop\PrestaShop\Adapter\Product\PriceFormatter;
+use PrestaShop\PrestaShop\Adapter\ServiceLocator;
 use PrestaShop\PrestaShop\Adapter\Shipment\DeliveryOptionsProvider;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Checkout\TermsAndConditions;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface;
@@ -433,9 +435,9 @@ class OrderControllerCore extends FrontController
                 ->setGiftAllowed((bool) Configuration::get('PS_GIFT_WRAPPING'))
                 ->setIncludeTaxes(
                     !Product::getTaxCalculationMethod((int) $this->context->cart->id_customer)
-                    && (int) Configuration::get('PS_TAX')
+                    && ServiceLocator::get(TaxationResolver::class)->isTaxEnabled()
                 )
-                ->setDisplayTaxesLabel(Configuration::get('PS_TAX'))
+                ->setDisplayTaxesLabel(ServiceLocator::get(TaxationResolver::class)->isTaxEnabled())
                 ->setGiftCost(
                     $this->context->cart->getGiftWrappingPrice(
                         $checkoutDeliveryStep->getIncludeTaxes()

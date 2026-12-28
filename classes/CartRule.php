@@ -6,6 +6,8 @@
 
 use PrestaShop\PrestaShop\Adapter\ContainerFinder;
 use PrestaShop\PrestaShop\Adapter\Discount\Application\DiscountApplicationService;
+use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Domain\Discount\DiscountSettings;
 use PrestaShop\PrestaShop\Core\Domain\Discount\ValueObject\DiscountType;
 use PrestaShop\PrestaShop\Core\Domain\Product\ProductCustomizabilitySettings;
@@ -1499,7 +1501,7 @@ class CartRuleCore extends ObjectModel
 
         $cartId = (int) $context->cart->id;
         if (!array_key_exists($cartId, static::$cartAmountCache)) {
-            if (!Configuration::get('PS_TAX')) {
+            if (!ServiceLocator::get(TaxationResolver::class)->isTaxEnabled()) {
                 static::$cartAmountCache[$cartId]['te'] = $context->cart->getOrderTotal(false, Cart::ONLY_PRODUCTS);
                 static::$cartAmountCache[$cartId]['ti'] = static::$cartAmountCache[$cartId]['te'];
             } else {

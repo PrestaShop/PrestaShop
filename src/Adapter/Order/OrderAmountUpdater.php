@@ -25,6 +25,7 @@ use PrestaShop\PrestaShop\Adapter\Cart\Comparator\CartProductsComparator;
 use PrestaShop\PrestaShop\Adapter\Cart\Comparator\CartProductUpdate;
 use PrestaShop\PrestaShop\Adapter\ContextStateManager;
 use PrestaShop\PrestaShop\Adapter\Order\Refund\OrderProductRemover;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Cart\CartRuleData;
 use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderException;
@@ -79,7 +80,8 @@ class OrderAmountUpdater
         ShopConfigurationInterface $shopConfiguration,
         ContextStateManager $contextStateManager,
         OrderDetailUpdater $orderDetailUpdater,
-        OrderProductRemover $orderProductRemover
+        OrderProductRemover $orderProductRemover,
+        private readonly TaxationResolver $taxationResolver,
     ) {
         $this->shopConfiguration = $shopConfiguration;
         $this->contextStateManager = $contextStateManager;
@@ -332,7 +334,7 @@ class OrderAmountUpdater
         if (!$cart->isVirtualCart() && !empty($order->id_carrier)) {
             $carrier = new Carrier((int) $order->id_carrier, (int) $cart->id_lang);
             if (Validate::isLoadedObject($carrier)) {
-                $taxAddressId = (int) $order->{$this->getOrderConfiguration('PS_TAX_ADDRESS_TYPE', $order)};
+                $taxAddressId = $this->taxationResolver->getAddressId((int) $order->id_address_delivery, (int) $order->id_address_invoice, (int) $order->id_shop);
                 $order->carrier_tax_rate = $carrier->getTaxesRate(new Address($taxAddressId));
             }
         }

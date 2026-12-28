@@ -30,6 +30,7 @@ services:
       - '@PrestaShop\PrestaShop\Adapter\Order\Repository\OrderDetailRepository'
       - '@PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface'
       - '@PrestaShop\PrestaShop\Adapter\Shipment\ShipmentProductAssigner'
+      - '@PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver'
 
   PrestaShop\PrestaShop\Adapter\Order\OrderStatusUpdater:
     autowire: true
@@ -146,6 +147,7 @@ services:
     arguments:
       - '@prestashop.adapter.legacy.configuration'
       - '@translator'
+      - '@PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver'
 
   prestashop.adapter.order.refund.voucher_generator:
     class: PrestaShop\PrestaShop\Adapter\Order\Refund\VoucherGenerator
@@ -235,6 +237,7 @@ services:
       - '@prestashop.adapter.context_state_manager'
       - '@prestashop.adapter.order.order_detail.updater'
       - '@prestashop.adapter.order.product.remover'
+      - '@PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver'
 
   prestashop.adapter.order.product_quantity.updater:
     class: PrestaShop\PrestaShop\Adapter\Order\OrderProductQuantityUpdater
@@ -248,6 +251,7 @@ services:
     arguments:
       - '@prestashop.adapter.context_state_manager'
       - '@prestashop.adapter.legacy.configuration'
+      - '@PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver'
 
   prestashop.adapter.order.command_handler.set_internal_order_note_handler:
     class: PrestaShop\PrestaShop\Adapter\Order\CommandHandler\SetInternalOrderNoteHandler

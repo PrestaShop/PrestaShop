@@ -10,6 +10,8 @@ services:
   prestashop.adapter.legacy.configuration:
     alias: PrestaShop\PrestaShop\Adapter\Configuration
 
+  PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver: ~
+
   PrestaShop\PrestaShop\Adapter\Tools: ~
 
   prestashop.adapter.tools:

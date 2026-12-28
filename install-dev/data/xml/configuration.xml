@@ -257,6 +257,9 @@
   <configuration id="PS_TAX_DISPLAY" name="PS_TAX_DISPLAY">
     <value>0</value>
   </configuration>
+  <configuration id="PS_TAX_FORCE_SHOP_COUNTRY" name="PS_TAX_FORCE_SHOP_COUNTRY">
+    <value>0</value>
+  </configuration>
   <configuration id="PS_SMARTY_FORCE_COMPILE" name="PS_SMARTY_FORCE_COMPILE">
     <value>1</value>
   </configuration>

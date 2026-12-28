@@ -64,6 +64,7 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
                     ['PS_TAX', false, $shopConstraint, true],
                     ['PS_TAX_DISPLAY', false, $shopConstraint, true],
                     ['PS_TAX_ADDRESS_TYPE', null, $shopConstraint, self::TAX_ADDRESS_TYPE],
+                    ['PS_TAX_FORCE_SHOP_COUNTRY', false, $shopConstraint, true],
                     ['PS_USE_ECOTAX', false, $shopConstraint, true],
                     ['PS_ECOTAX_TAX_RULES_GROUP_ID', 0, $shopConstraint, self::ECOTAX_TAX_RULES_GROUP_ID],
                 ]
@@ -75,6 +76,7 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
                 'enable_tax' => true,
                 'display_tax_in_cart' => true,
                 'tax_address_type' => self::TAX_ADDRESS_TYPE,
+                'force_tax_in_shop_country' => true,
                 'use_eco_tax' => true,
                 'eco_tax_rule_group' => self::ECOTAX_TAX_RULES_GROUP_ID,
             ],
@@ -108,6 +110,7 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
                 'display_tax_in_cart' => true,
                 'use_eco_tax' => true,
                 'tax_address_type' => self::TAX_ADDRESS_TYPE,
+                'force_tax_in_shop_country' => true,
                 'eco_tax_rule_group' => self::ECOTAX_TAX_RULES_GROUP_ID,
             ]],
             [InvalidOptionsException::class, [
@@ -115,6 +118,7 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
                 'display_tax_in_cart' => 'wrong_type',
                 'use_eco_tax' => true,
                 'tax_address_type' => self::TAX_ADDRESS_TYPE,
+                'force_tax_in_shop_country' => true,
                 'eco_tax_rule_group' => self::ECOTAX_TAX_RULES_GROUP_ID,
             ]],
             [InvalidOptionsException::class, [
@@ -122,6 +126,7 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
                 'display_tax_in_cart' => true,
                 'use_eco_tax' => 'wrong_type',
                 'tax_address_type' => self::TAX_ADDRESS_TYPE,
+                'force_tax_in_shop_country' => true,
                 'eco_tax_rule_group' => 3,
             ]],
             [InvalidOptionsException::class, [
@@ -129,6 +134,7 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
                 'display_tax_in_cart' => true,
                 'use_eco_tax' => true,
                 'tax_address_type' => true,
+                'force_tax_in_shop_country' => true,
                 'eco_tax_rule_group' => self::ECOTAX_TAX_RULES_GROUP_ID,
             ]],
             [InvalidOptionsException::class, [
@@ -136,6 +142,7 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
                 'display_tax_in_cart' => true,
                 'use_eco_tax' => true,
                 'tax_address_type' => self::TAX_ADDRESS_TYPE,
+                'force_tax_in_shop_country' => true,
                 'eco_tax_rule_group' => 'wrong_type',
             ]],
         ];
@@ -149,6 +156,7 @@ class TaxOptionsConfigurationTest extends AbstractConfigurationTestCase
             'enable_tax' => true,
             'display_tax_in_cart' => true,
             'tax_address_type' => self::TAX_ADDRESS_TYPE,
+            'force_tax_in_shop_country' => true,
             'use_eco_tax' => true,
             'eco_tax_rule_group' => self::ECOTAX_TAX_RULES_GROUP_ID,
         ]);

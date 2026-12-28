@@ -312,7 +312,7 @@ abstract class PaymentModuleCore extends Module
         ShopUrl::resetMainDomainCache();
         $id_currency = $currency_special ? (int) $currency_special : (int) $this->context->cart->id_currency;
         $this->context->currency = new Currency((int) $id_currency, null, (int) $this->context->shop->id);
-        if (Configuration::get('PS_TAX_ADDRESS_TYPE') == 'id_address_delivery') {
+        if ($this->context->cart->isTaxBasedOnDeliveryAddress()) {
             $context_country = $this->context->country;
         }
 
@@ -495,7 +495,7 @@ abstract class PaymentModuleCore extends Module
             $this->orderIdsUsingCartRuleQuantities = array_map(static fn (Order $order): int => (int) $order->id, $order_list);
         }
         // The country can only change if the address used for the calculation is the delivery address, and if multi-shipping is activated
-        if (Configuration::get('PS_TAX_ADDRESS_TYPE') == 'id_address_delivery' && isset($context_country)) {
+        if (isset($context_country)) {
             $this->context->country = $context_country;
         }
 
@@ -904,7 +904,7 @@ abstract class PaymentModuleCore extends Module
 
         $computingPrecision = Context::getContext()->getComputingPrecision();
 
-        if (Configuration::get('PS_TAX_ADDRESS_TYPE') == 'id_address_delivery') {
+        if ($cart->isTaxBasedOnDeliveryAddress()) {
             $address = new Address((int) $addressId);
             $context->country = new Country((int) $address->id_country, (int) $cart->id_lang);
             if (!$context->country->active) {
@@ -963,7 +963,7 @@ abstract class PaymentModuleCore extends Module
         $order->total_discounts = $order->total_discounts_tax_incl;
 
         if (null !== $carrier && Validate::isLoadedObject($carrier)) {
-            $order->carrier_tax_rate = $carrier->getTaxesRate(new Address((int) $cart->{Configuration::get('PS_TAX_ADDRESS_TYPE')}));
+            $order->carrier_tax_rate = $carrier->getTaxesRate(new Address((int) $cart->getTaxAddressId()));
         }
 
         if (!$this->isFeatureFlagIsEnabledForMultiShipment()) {

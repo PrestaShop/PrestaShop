@@ -11,6 +11,7 @@ namespace PrestaShop\PrestaShop\Adapter\Carrier\ShippingCost\Calculator;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Adapter\Configuration as AdapterConfiguration;
 use PrestaShop\PrestaShop\Adapter\Currency\Repository\CurrencyRepository;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ShippingCost\Calculator\ShippingCostCalculatorInterface;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ShippingCost\Provider\ShippingTaxRateProviderInterface;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ShippingCost\ShippingCostPriceInterface;
@@ -24,6 +25,7 @@ class TaxCalculator implements ShippingCostCalculatorInterface
         private readonly ShippingTaxRateProviderInterface $taxRateProvider,
         private readonly CurrencyRepository $currencyRepository,
         private readonly RoundingServiceInterface $roundingService,
+        private readonly TaxationResolver $taxationResolver,
     ) {
     }
 
@@ -51,7 +53,7 @@ class TaxCalculator implements ShippingCostCalculatorInterface
         $taxIncluded = $cost;
 
         if (
-            $this->configuration->get('PS_TAX')
+            $this->taxationResolver->isTaxEnabled()
             && $addressId !== null
             && !$this->configuration->get('PS_ATCP_SHIPWRAP')
         ) {

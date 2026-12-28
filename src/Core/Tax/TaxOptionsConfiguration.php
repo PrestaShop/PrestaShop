@@ -18,7 +18,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  */
 final class TaxOptionsConfiguration extends AbstractMultistoreConfiguration
 {
-    private const CONFIGURATION_FIELDS = ['enable_tax', 'display_tax_in_cart', 'tax_address_type', 'use_eco_tax', 'eco_tax_rule_group'];
+    private const CONFIGURATION_FIELDS = ['enable_tax', 'display_tax_in_cart', 'tax_address_type', 'force_tax_in_shop_country', 'use_eco_tax', 'eco_tax_rule_group'];
 
     /**
      * @var ProductEcotaxResetterInterface
@@ -49,6 +49,7 @@ final class TaxOptionsConfiguration extends AbstractMultistoreConfiguration
             'enable_tax' => (bool) $this->configuration->get('PS_TAX', false, $shopConstraint),
             'display_tax_in_cart' => (bool) $this->configuration->get('PS_TAX_DISPLAY', false, $shopConstraint),
             'tax_address_type' => $this->configuration->get('PS_TAX_ADDRESS_TYPE', null, $shopConstraint),
+            'force_tax_in_shop_country' => (bool) $this->configuration->get('PS_TAX_FORCE_SHOP_COUNTRY', false, $shopConstraint),
             'use_eco_tax' => (bool) $this->configuration->get('PS_USE_ECOTAX', false, $shopConstraint),
             'eco_tax_rule_group' => (int) $this->configuration->get('PS_ECOTAX_TAX_RULES_GROUP_ID', 0, $shopConstraint),
         ];
@@ -65,6 +66,7 @@ final class TaxOptionsConfiguration extends AbstractMultistoreConfiguration
             $this->updateConfigurationValue('PS_TAX', 'enable_tax', $configuration, $shopConstraint);
             $this->updateConfigurationValue('PS_TAX_DISPLAY', 'display_tax_in_cart', $configuration, $shopConstraint);
             $this->updateConfigurationValue('PS_TAX_ADDRESS_TYPE', 'tax_address_type', $configuration, $shopConstraint);
+            $this->updateConfigurationValue('PS_TAX_FORCE_SHOP_COUNTRY', 'force_tax_in_shop_country', $configuration, $shopConstraint);
             $this->updateEcotax($configuration['use_eco_tax'], $configuration);
 
             if ($configuration['use_eco_tax'] && isset($configuration['eco_tax_rule_group'])) {
@@ -91,6 +93,7 @@ final class TaxOptionsConfiguration extends AbstractMultistoreConfiguration
             ->setAllowedTypes('enable_tax', 'bool')
             ->setAllowedTypes('display_tax_in_cart', 'bool')
             ->setAllowedTypes('tax_address_type', ['string', 'null'])
+            ->setAllowedTypes('force_tax_in_shop_country', 'bool')
             ->setAllowedTypes('use_eco_tax', 'bool')
             ->setAllowedTypes('eco_tax_rule_group', 'int');
     }

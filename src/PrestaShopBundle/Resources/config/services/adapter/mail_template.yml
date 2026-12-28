@@ -36,6 +36,7 @@ services:
       - "@prestashop.core.localization.locale.context_locale"
       - "@translator"
       - '@PrestaShop\PrestaShop\Adapter\Shipment\OrderShipmentService'
+      - '@PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver'
 
   prestashop.adapter.mail_template.preview_variables_builder:
     alias: 'PrestaShop\PrestaShop\Adapter\MailTemplate\MailPreviewVariablesBuilder'

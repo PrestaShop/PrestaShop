@@ -3,6 +3,10 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
+
+use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
+
 class TaxCore extends ObjectModel
 {
     public const TAX_DEFAULT_PRECISION = 3;
@@ -133,11 +137,11 @@ class TaxCore extends ObjectModel
      *
      * @return bool
      *
-     * @deprecated since 9.0, please use Configuration::get('PS_TAX') directly
+     * @deprecated since 9.0, use TaxationResolver::isTaxEnabled() instead
      */
     public static function excludeTaxeOption()
     {
-        return !Configuration::get('PS_TAX');
+        return !ServiceLocator::get(TaxationResolver::class)->isTaxEnabled();
     }
 
     /**

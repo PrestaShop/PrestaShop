@@ -13,6 +13,7 @@ use PrestaShop\PrestaShop\Adapter\Discount\Repository\DiscountTypeRepository;
 use PrestaShop\PrestaShop\Adapter\Group\GroupDataProvider;
 use PrestaShop\PrestaShop\Adapter\Product\PriceCalculator;
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
 use PrestaShop\PrestaShop\Core\Cart\Calculator;
 use PrestaShop\PrestaShop\Core\Cart\CartRow;
 use PrestaShop\PrestaShop\Core\Cart\CartRuleData;
@@ -517,7 +518,7 @@ class CartCore extends ObjectModel
         // set base cart total values, they will be updated and used for percentage cart rules (because percentage cart rules
         // are applied to the cart total's value after previously applied cart rules)
         $virtual_context->virtualTotalTaxExcluded = $virtual_context->cart->getOrderTotal(false, self::ONLY_PRODUCTS);
-        if (!Configuration::get('PS_TAX')) {
+        if (!ServiceLocator::get(TaxationResolver::class)->isTaxEnabled()) {
             $virtual_context->virtualTotalTaxIncluded = $virtual_context->virtualTotalTaxExcluded;
         } else {
             $virtual_context->virtualTotalTaxIncluded = $virtual_context->cart->getOrderTotal(true, self::ONLY_PRODUCTS);
@@ -984,11 +985,7 @@ class CartCore extends ObjectModel
             $row['weight'] += $customization_weight;
         }
 
-        if (Configuration::get('PS_TAX_ADDRESS_TYPE') == 'id_address_invoice') {
-            $address_id = (int) $this->id_address_invoice;
-        } else {
-            $address_id = (int) $this->id_address_delivery;
-        }
+        $address_id = $this->getTaxAddressId();
         if (!Address::addressExists($address_id, true)) {
             $address_id = null;
         }
@@ -2283,7 +2280,7 @@ class CartCore extends ObjectModel
 
         // If taxes are disabled in configuration, we calculate everything without taxes,
         // even if $withTaxes was passed as true
-        if (!Configuration::get('PS_TAX')) {
+        if (!ServiceLocator::get(TaxationResolver::class)->isTaxEnabled()) {
             $withTaxes = false;
         }
 
@@ -2573,14 +2570,8 @@ class CartCore extends ObjectModel
      */
     public function getProductAddressId($product = null)
     {
-        $taxAddressType = $this->configuration->get('PS_TAX_ADDRESS_TYPE');
-        if ($taxAddressType == 'id_address_invoice') {
-            $addressId = (int) $this->id_address_invoice;
-        } else {
-            $addressId = (int) $this->id_address_delivery;
-        }
+        $addressId = $this->getTaxAddressId();
 
-        // Get delivery address of the product from the cart
         if (!$this->addressFactory->addressExists($addressId, true)) {
             $addressId = null;
         }
@@ -2596,14 +2587,16 @@ class CartCore extends ObjectModel
      */
     public function getTaxAddressId()
     {
-        $taxAddressType = $this->configuration->get('PS_TAX_ADDRESS_TYPE');
-        if (Validate::isLoadedObject($this) && !empty($taxAddressType)) {
-            $addressId = $this->$taxAddressType;
-        } else {
-            $addressId = $this->id_address_delivery;
-        }
+        return $this->isTaxBasedOnDeliveryAddress() ? (int) $this->id_address_delivery : (int) $this->id_address_invoice;
+    }
 
-        return $addressId;
+    /**
+     * @return bool
+     */
+    public function isTaxBasedOnDeliveryAddress()
+    {
+        return !Validate::isLoadedObject($this)
+            || ServiceLocator::get(TaxationResolver::class)->isBasedOnDeliveryAddress((int) $this->id_address_delivery);
     }
 
     /**
@@ -2668,7 +2661,7 @@ class CartCore extends ObjectModel
                 if (!isset($address[$cacheKey])) {
                     // If no address ID was provided, we use the cart tax address ID
                     if ($id_address === null) {
-                        $id_address = (int) $this->{Configuration::get('PS_TAX_ADDRESS_TYPE')};
+                        $id_address = (int) $this->getTaxAddressId();
                     }
 
                     /*
@@ -3695,11 +3688,7 @@ class CartCore extends ObjectModel
         }
 
         // Initialize addresses to use and check if the address exists
-        if (Configuration::get('PS_TAX_ADDRESS_TYPE') == 'id_address_invoice') {
-            $address_id = (int) $this->id_address_invoice;
-        } else {
-            $address_id = (int) $this->id_address_delivery;
-        }
+        $address_id = $this->getTaxAddressId();
         if (!Address::addressExists($address_id, true)) {
             $address_id = null;
         }
@@ -3885,7 +3874,7 @@ class CartCore extends ObjectModel
         }
 
         // Select carrier tax
-        if ($use_tax && Configuration::get('PS_TAX')) {
+        if ($use_tax && ServiceLocator::get(TaxationResolver::class)->isTaxEnabled()) {
             $address = Address::initialize((int) $address_id);
 
             if (Configuration::get('PS_ATCP_SHIPWRAP')) {
@@ -5132,11 +5121,7 @@ class CartCore extends ObjectModel
      */
     public function getTaxCountry(): Country
     {
-        $taxAddressType = Configuration::get('PS_TAX_ADDRESS_TYPE');
-        $taxAddressId = property_exists($this, $taxAddressType) ? $this->{$taxAddressType} : $this->id_address_delivery;
-        $taxAddress = new Address($taxAddressId);
-
-        return new Country($taxAddress->id_country);
+        return new Country(ServiceLocator::get(TaxationResolver::class)->resolveForAddress((int) $this->getTaxAddressId())->countryId);
     }
 
     /**

@@ -3,6 +3,10 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
+
+use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Adapter\Tax\TaxationResolver;
+
 class WebserviceRequestCore
 {
     public const HTTP_GET = 1;
@@ -398,7 +402,7 @@ class WebserviceRequestCore
             $id_currency = (int) (isset($value['currency']) ? $value['currency'] : Currency::getDefaultCurrencyId());
             $id_group = (int) (isset($value['group']) ? $value['group'] : (int) Configuration::get('PS_CUSTOMER_GROUP'));
             $quantity = (int) (isset($value['quantity']) ? $value['quantity'] : 1);
-            $use_tax = (bool) (isset($value['use_tax']) ? $value['use_tax'] : Configuration::get('PS_TAX'));
+            $use_tax = (bool) (isset($value['use_tax']) ? $value['use_tax'] : ServiceLocator::get(TaxationResolver::class)->isTaxEnabled());
             $decimals = (int) (isset($value['decimals']) ? $value['decimals'] : Configuration::get('PS_PRICE_ROUND_MODE'));
             $id_product_attribute = (int) (isset($value['product_attribute']) ? $value['product_attribute'] : null);
             $only_reduc = (bool) (isset($value['only_reduction']) ? $value['only_reduction'] : false);

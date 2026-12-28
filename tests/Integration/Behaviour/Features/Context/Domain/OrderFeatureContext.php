@@ -2083,7 +2083,7 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     private function getProductTaxCalculator(int $orderId, int $productId): TaxCalculator
     {
         $order = new Order($orderId);
-        $taxAddress = new Address($order->{Configuration::get('PS_TAX_ADDRESS_TYPE', null, null, $order->id_shop)});
+        $taxAddress = new Address($order->getTaxAddressId());
         $taxManager = TaxManagerFactory::getManager($taxAddress, Product::getIdTaxRulesGroupByIdProduct((int) $productId, Context::getContext()));
 
         return $taxManager->getTaxCalculator();
