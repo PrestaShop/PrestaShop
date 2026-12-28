@@ -66,7 +66,36 @@ class EmployeeFeatureContext extends AbstractDomainFeatureContext
         $testCaseData = $table->getRowsHash();
 
         $data = $this->mapDataWithSelectedValues($testCaseData, $shopReference);
+        $this->addEmployee($employeeReference, $data);
+    }
 
+    /**
+     * @When I add new employee :employeeReference to shop :shopReference setting the unknown :field id :id with the following details:
+     */
+    public function addEmployeeWithUnknownReference(string $employeeReference, string $shopReference, string $field, int $id, TableNode $table): void
+    {
+        $data = $this->mapDataWithSelectedValues($table->getRowsHash(), $shopReference);
+        match ($field) {
+            'default page' => $data['defaultPageId'] = $id,
+            'language' => $data['languageId'] = $id,
+            'profile' => $data['profileId'] = $id,
+            'shop' => $data['shopAssociation'] = [$id],
+            default => throw new RuntimeException('Field not handled'),
+        };
+
+        $this->addEmployee($employeeReference, $data);
+    }
+
+    /**
+     * @Then there is no employee with email :employeeEmail
+     */
+    public function assertNoEmployeeWithEmail(string $employeeEmail): void
+    {
+        Assert::assertFalse(Employee::employeeExists($employeeEmail));
+    }
+
+    private function addEmployee(string $employeeReference, array $data): void
+    {
         try {
             /** @var EmployeeId $employeeIdObject */
             $employeeIdObject = $this->getCommandBus()->handle(new AddEmployeeCommand(
@@ -86,7 +115,7 @@ class EmployeeFeatureContext extends AbstractDomainFeatureContext
             ));
 
             SharedStorage::getStorage()->set($employeeReference, $employeeIdObject->getValue());
-        } catch (EmployeeException $e) {
+        } catch (EmployeeException|LanguageNotFoundException|ProfileNotFoundException|ShopNotFoundException|TabNotFoundException $e) {
             $this->setLastException($e);
         }
     }
@@ -230,7 +259,11 @@ class EmployeeFeatureContext extends AbstractDomainFeatureContext
      */
     public function bulkDeleteEmployee(string $employeeReferences): void
     {
-        $this->getCommandBus()->handle(new BulkDeleteEmployeeCommand($this->referencesToIds($employeeReferences)));
+        try {
+            $this->getCommandBus()->handle(new BulkDeleteEmployeeCommand($this->referencesToIds($employeeReferences)));
+        } catch (EmployeeException $e) {
+            $this->setLastException($e);
+        }
     }
 
     /**
@@ -360,7 +393,11 @@ class EmployeeFeatureContext extends AbstractDomainFeatureContext
      */
     public function bulkToggleEmployeeStatus(bool $enable, string $employeeReferences): void
     {
-        $this->getCommandBus()->handle(new BulkUpdateEmployeeStatusCommand($this->referencesToIds($employeeReferences), $enable));
+        try {
+            $this->getCommandBus()->handle(new BulkUpdateEmployeeStatusCommand($this->referencesToIds($employeeReferences), $enable));
+        } catch (EmployeeException $e) {
+            $this->setLastException($e);
+        }
     }
 
     /**
