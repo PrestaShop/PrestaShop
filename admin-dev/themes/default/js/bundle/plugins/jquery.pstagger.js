@@ -47,14 +47,14 @@
 
   const bindValidationInputEvent = function () {
     // Validate input whenever validateKeyCode is pressed
-    pstaggerInput.keypress((event) => {
+    pstaggerInput.on('keypress', (event) => {
       if (event.keyCode == validateKeyCode) {
         tagsList = [];
         processInput();
       }
     });
     // If focusout of input, display tagsWrapper if not empty or leave input as is
-    pstaggerInput.focusout((event) => {
+    pstaggerInput.on('focusout', (event) => {
       // Necessarry to avoid race condition when focusout input because we want to reset :-)
       if ($(`.${immutableConfig.clearAllSpanClass}:hover`).length) {
         return false;
@@ -99,7 +99,7 @@
     } else {
       $(`.${immutableConfig.tagsWrapperClass}`).css('display', 'none');
       $(`.${immutableConfig.tagInputWrapperClass}`).css('display', 'block');
-      pstaggerInput.focus();
+      pstaggerInput.trigger('focus');
     }
     // Call the callback ! (if one)
     if (config.onTagsChanged !== null) {
@@ -162,7 +162,7 @@
       if ($(`.${immutableConfig.tagInputWrapperClass}`).is(':hidden') && closingCrossClicked === null) {
         $(`.${immutableConfig.tagsWrapperClass}`).css('display', 'none');
         $(`.${immutableConfig.tagInputWrapperClass}`).css('display', 'block');
-        pstaggerInput.focus();
+        pstaggerInput.trigger('focus');
       }
     });
   };
@@ -170,7 +170,7 @@
   var bindResetTagsEvent = function () {
     // Use delegate since we bind it before we insert the html in the DOM
     const _this = this;
-    $(document).delegate(`.${immutableConfig.clearAllSpanClass}`, 'click', () => {
+    $(document).on('click', `.${immutableConfig.clearAllSpanClass}`, () => {
       resetTags(true);
     });
   };
@@ -181,7 +181,7 @@
     pstaggerInput.val('');
     $(`.${immutableConfig.tagsWrapperClass}`).css('display', 'none');
     $(`.${immutableConfig.tagInputWrapperClass}`).css('display', 'block');
-    pstaggerInput.focus();
+    pstaggerInput.trigger('focus');
     // Empty existing Tags
     $(`.${immutableConfig.tagClass}`).remove();
     // Call the callback if one !
@@ -191,7 +191,7 @@
   };
 
   const bindClosingCrossEvent = function () {
-    $(document).delegate(`.${immutableConfig.closingCrossClass}`, 'click', function (event) {
+    $(document).on('click', `.${immutableConfig.closingCrossClass}`, function (event) {
       const thisTagWrapper = $(this).parent();
       const clickedTagIndex = thisTagWrapper.index();
       // Iterate through tags to reconstruct new pstaggerInput value
