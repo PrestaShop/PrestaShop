@@ -127,6 +127,7 @@ class CarrierValidator extends AbstractObjectModelValidator
         $this->validateObjectModelProperty($carrier, 'is_free', CarrierConstraintException::class, CarrierConstraintException::INVALID_IS_FREE);
         $this->validateObjectModelProperty($carrier, 'shipping_method', CarrierConstraintException::class, CarrierConstraintException::INVALID_SHIPPING_METHOD);
         $this->validateObjectModelProperty($carrier, 'range_behavior', CarrierConstraintException::class, CarrierConstraintException::INVALID_RANGE_BEHAVIOR);
+        $this->validateObjectModelProperty($carrier, 'delivery_type', CarrierConstraintException::class, CarrierConstraintException::INVALID_DELIVERY_TYPE);
 
         // A Carrier cannot be both shipping handling and free
         if ($carrier->shipping_handling && $carrier->is_free) {

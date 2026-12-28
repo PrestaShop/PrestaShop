@@ -105,6 +105,7 @@ class CarrierFeatureContext extends AbstractDomainFeatureContext
                 $zoneIds,
                 $associatedShops,
                 isset($properties['position']) ? (int) $properties['position'] : null,
+                $properties['deliveryType'] ?? null,
             );
 
             if (isset($tmpLogo)) {
@@ -250,6 +251,10 @@ class CarrierFeatureContext extends AbstractDomainFeatureContext
             $command->setRangeBehavior($this->convertOutOfRangeBehaviorToInt($properties['rangeBehavior']));
         }
 
+        if (isset($properties['deliveryType'])) {
+            $command->setDeliveryType($properties['deliveryType']);
+        }
+
         $newCarrierId = $this->getCommandBus()->handle($command);
 
         if (isset($tmpLogo)) {
@@ -350,6 +355,10 @@ class CarrierFeatureContext extends AbstractDomainFeatureContext
                 $this->convertOutOfRangeBehaviorToInt($data['rangeBehavior']),
                 $carrier->getRangeBehavior()
             );
+        }
+
+        if (isset($data['deliveryType'])) {
+            Assert::assertSame($data['deliveryType'], $carrier->getDeliveryType());
         }
 
         if (isset($data['associatedShops'])) {
@@ -534,7 +543,10 @@ class CarrierFeatureContext extends AbstractDomainFeatureContext
         array $zones,
         array $associatedShops,
         ?int $position,
+        ?string $deliveryType,
     ): CarrierId {
+        // The delivery type is only passed when the scenario gives one, so that the default of the command is tested
+        $optionalArguments = null !== $deliveryType ? [$deliveryType] : [];
         $command = new AddCarrierCommand(
             $name,
             $delay,
@@ -553,6 +565,7 @@ class CarrierFeatureContext extends AbstractDomainFeatureContext
             $max_depth,
             $max_weight,
             $logoPathName,
+            ...$optionalArguments,
         );
 
         if (null !== $position) {

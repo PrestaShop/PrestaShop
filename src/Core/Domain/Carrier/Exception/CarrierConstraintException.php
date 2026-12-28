@@ -132,4 +132,9 @@ class CarrierConstraintException extends CarrierException
      * Thrown when a product quantity of an availability search is missing or not strictly positive
      */
     public const INVALID_PRODUCT_QUANTITY = 230;
+
+    /**
+     * Thrown when carrier delivery type is not one of the available values
+     */
+    public const INVALID_DELIVERY_TYPE = 240;
 }

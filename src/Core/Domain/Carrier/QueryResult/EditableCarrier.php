@@ -8,11 +8,16 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Domain\Carrier\QueryResult;
 
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
+
 /**
  * Stores carrier data that's needed for editing.
  */
 class EditableCarrier
 {
+    /**
+     * @param value-of<DeliveryType::AVAILABLE_VALUES> $deliveryType
+     */
     public function __construct(
         private int $carrierId,
         private string $name,
@@ -36,6 +41,7 @@ class EditableCarrier
         private array $zones,
         private ?string $logoPath = null,
         private int $ordersCount = 0,
+        private string $deliveryType = DeliveryType::UNSPECIFIED,
     ) {
     }
 
@@ -148,5 +154,13 @@ class EditableCarrier
     public function getOrdersCount(): int
     {
         return $this->ordersCount;
+    }
+
+    /**
+     * @return value-of<DeliveryType::AVAILABLE_VALUES>
+     */
+    public function getDeliveryType(): string
+    {
+        return $this->deliveryType;
     }
 }

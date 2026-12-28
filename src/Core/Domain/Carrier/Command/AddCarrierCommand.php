@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Core\Domain\Carrier\Command;
 
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Exception\CarrierConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\OutOfRangeBehavior;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\ShippingMethod;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
@@ -20,6 +21,7 @@ class AddCarrierCommand
 {
     private ShippingMethod $shippingMethod;
     private OutOfRangeBehavior $rangeBehavior;
+    private DeliveryType $deliveryType;
 
     /**
      * @var ShopId[]
@@ -29,6 +31,8 @@ class AddCarrierCommand
     private ?int $position = null;
 
     /**
+     * @param value-of<DeliveryType::AVAILABLE_VALUES> $deliveryType
+     *
      * @throws CarrierConstraintException
      */
     public function __construct(
@@ -50,11 +54,13 @@ class AddCarrierCommand
         private int $max_height = 0,
         private int $max_depth = 0,
         private float $max_weight = 0,
-        private ?string $logoPathName = null
+        private ?string $logoPathName = null,
+        string $deliveryType = DeliveryType::UNSPECIFIED,
     ) {
         $this->assertCarrierHasAtLeastOneZone($zones);
         $this->shippingMethod = new ShippingMethod($shippingMethod);
         $this->rangeBehavior = new OutOfRangeBehavior($rangeBehavior);
+        $this->deliveryType = new DeliveryType($deliveryType);
         $this->associatedShopIds = array_map(fn (int $shopId) => new ShopId($shopId), $associatedShopIds);
     }
 
@@ -155,6 +161,11 @@ class AddCarrierCommand
     public function getRangeBehavior(): OutOfRangeBehavior
     {
         return $this->rangeBehavior;
+    }
+
+    public function getDeliveryType(): DeliveryType
+    {
+        return $this->deliveryType;
     }
 
     /**

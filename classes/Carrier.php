@@ -5,6 +5,7 @@
  */
 use PrestaShop\PrestaShop\Adapter\ContainerFinder;
 use PrestaShop\PrestaShop\Adapter\ServiceLocator;
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\OutOfRangeBehavior;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface;
@@ -97,6 +98,9 @@ class CarrierCore extends ObjectModel
     /** @var int Shipping cost calculation method: by weight or by price or free */
     public $shipping_method = self::SHIPPING_METHOD_PRICE;
 
+    /** @var value-of<DeliveryType::AVAILABLE_VALUES> How the customer gets the order: at home, in a store or at a pickup point */
+    public $delivery_type = DeliveryType::UNSPECIFIED;
+
     /**
      * @var bool If true, an external module, if defined, will be asked to provide the shipping cost,
      *           otherwise the shipping cost will be calculated by the core.
@@ -150,6 +154,7 @@ class CarrierCore extends ObjectModel
             'shipping_external' => ['type' => self::TYPE_BOOL],
             'range_behavior' => ['type' => self::TYPE_BOOL, 'validate' => 'isBool'],
             'shipping_method' => ['type' => self::TYPE_INT, 'validate' => 'isUnsignedInt'],
+            'delivery_type' => ['type' => self::TYPE_STRING, 'validate' => 'isGenericName', 'size' => 16, 'values' => DeliveryType::AVAILABLE_VALUES, 'default' => DeliveryType::UNSPECIFIED],
             'max_width' => ['type' => self::TYPE_INT, 'validate' => 'isUnsignedInt'],
             'max_height' => ['type' => self::TYPE_INT, 'validate' => 'isUnsignedInt'],
             'max_depth' => ['type' => self::TYPE_INT, 'validate' => 'isUnsignedInt'],

@@ -63,6 +63,7 @@ class AddCarrierHandler implements AddCarrierHandlerInterface
         $carrier->range_behavior = (bool) $command
             ->getRangeBehavior()
             ->getValue();
+        $carrier->delivery_type = $command->getDeliveryType()->getValue();
 
         $this->carrierValidator->validate($carrier);
         $this->carrierValidator->validateGroupsExist(
