@@ -22,6 +22,7 @@ final class CarrierQueryBuilder extends AbstractDoctrineQueryBuilder
         'id_reference',
         'name',
         'delay',
+        'delivery_type',
         'active',
         'is_free',
         'position',
@@ -70,7 +71,7 @@ final class CarrierQueryBuilder extends AbstractDoctrineQueryBuilder
     public function getSearchQueryBuilder(SearchCriteriaInterface $searchCriteria)
     {
         $qb = $this->getCarrierQueryBuilder($searchCriteria)
-            ->select('c.id_carrier, c.id_reference, c.name, cl.delay, c.active, c.is_free, c.position, c.external_module_name')
+            ->select('c.id_carrier, c.id_reference, c.name, cl.delay, c.delivery_type, c.active, c.is_free, c.position, c.external_module_name')
             ->groupBy('c.id_carrier');
 
         $this->searchCriteriaApplicator

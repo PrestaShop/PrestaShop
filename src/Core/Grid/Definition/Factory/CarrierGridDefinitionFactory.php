@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Core\Grid\Definition\Factory;
 
 use Doctrine\DBAL\Connection;
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
 use PrestaShop\PrestaShop\Core\Grid\Action\Bulk\BulkActionCollection;
 use PrestaShop\PrestaShop\Core\Grid\Action\Bulk\Type\SubmitBulkAction;
 use PrestaShop\PrestaShop\Core\Grid\Action\GridActionCollection;
@@ -29,6 +30,7 @@ use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
 use PrestaShopBundle\Form\Admin\Type\ReorderPositionsButtonType;
 use PrestaShopBundle\Form\Admin\Type\SearchAndResetType;
 use PrestaShopBundle\Form\Admin\Type\YesAndNoChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 
 /**
@@ -138,6 +140,13 @@ class CarrierGridDefinitionFactory extends AbstractGridDefinitionFactory
                     ])
             )
             ->add(
+                (new DataColumn('delivery_type'))
+                    ->setName($this->trans('Delivery type', [], 'Admin.Shipping.Feature'))
+                    ->setOptions([
+                        'field' => 'delivery_type_name',
+                    ])
+            )
+            ->add(
                 (new ToggleColumn('active'))
                     ->setName($this->trans('Status', [], 'Admin.Global'))
                     ->setOptions([
@@ -235,6 +244,23 @@ class CarrierGridDefinitionFactory extends AbstractGridDefinitionFactory
                 (new Filter('delay', TextType::class))
                     ->setAssociatedColumn('delay')
                     ->setTypeOptions([
+                        'required' => false,
+                    ])
+            )
+            ->add(
+                (new Filter('delivery_type', ChoiceType::class))
+                    ->setAssociatedColumn('delivery_type')
+                    ->setTypeOptions([
+                        'placeholder' => $this->trans('All', [], 'Admin.Global'),
+                        'choices' => [
+                            $this->trans('Unspecified', [], 'Admin.Shipping.Feature') => DeliveryType::UNSPECIFIED,
+                            $this->trans('Home delivery', [], 'Admin.Shipping.Feature') => DeliveryType::HOME_DELIVERY,
+                            $this->trans('Store pickup', [], 'Admin.Shipping.Feature') => DeliveryType::STORE_PICKUP,
+                            $this->trans('Pickup point (relay or locker)', [], 'Admin.Shipping.Feature') => DeliveryType::PICKUP_POINT,
+                        ],
+                        'choice_translation_domain' => false,
+                        'expanded' => false,
+                        'multiple' => false,
                         'required' => false,
                     ])
             )
