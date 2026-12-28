@@ -27,15 +27,21 @@ class CartDeliveryOption
     private $carrierDelay;
 
     /**
+     * @var string
+     */
+    private $extraContent;
+
+    /**
      * @param int $carrierId
      * @param string $carrierName
      * @param string $carrierDelay
      */
-    public function __construct(int $carrierId, string $carrierName, string $carrierDelay)
+    public function __construct(int $carrierId, string $carrierName, string $carrierDelay, string $extraContent = '')
     {
         $this->carrierId = $carrierId;
         $this->carrierName = $carrierName;
         $this->carrierDelay = $carrierDelay;
+        $this->extraContent = $extraContent;
     }
 
     /**
@@ -60,5 +66,13 @@ class CartDeliveryOption
     public function getCarrierDelay(): string
     {
         return $this->carrierDelay;
+    }
+
+    /**
+     * Markup the carrier's module returned on displayCarrierExtraContent, empty when there is none.
+     */
+    public function getExtraContent(): string
+    {
+        return $this->extraContent;
     }
 }
