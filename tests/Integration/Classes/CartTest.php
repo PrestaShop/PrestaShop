@@ -630,4 +630,40 @@ class CartTest extends KernelTestCase
         $this->assertSame($otherCarrierId, (int) $cart->id_carrier);
         $this->assertFalse(self::hasCartRule($cart, $cartRule), 'The cart rule should be removed with another carrier');
     }
+
+    public function testDeleteRemovesOnlyTheCustomizationsOfTheCart(): void
+    {
+        $product = self::makeProduct('Customized product', 10, self::getIdTaxRulesGroup(20));
+        $deletedCart = self::makeCart();
+        $otherCart = self::makeCart();
+        $deletedCustomizationId = self::makeCustomization($deletedCart, $product);
+        $otherCustomizationId = self::makeCustomization($otherCart, $product);
+
+        $this->assertTrue((bool) $deletedCart->delete());
+
+        $this->assertSame(0, self::countCustomizationRows('customization', $deletedCustomizationId));
+        $this->assertSame(0, self::countCustomizationRows('customized_data', $deletedCustomizationId));
+        $this->assertSame(1, self::countCustomizationRows('customization', $otherCustomizationId));
+        $this->assertSame(2, self::countCustomizationRows('customized_data', $otherCustomizationId));
+    }
+
+    private static function makeCustomization(Cart $cart, Product $product): int
+    {
+        $customizationId = 0;
+        foreach ([1, 2] as $index) {
+            $customizationId = (int) $cart->_addCustomization($product->id, 0, $index, Product::CUSTOMIZE_TEXTFIELD, 'Text ' . $index, 0, true);
+        }
+        self::assertSame(1, self::countCustomizationRows('customization', $customizationId));
+        self::assertSame(2, self::countCustomizationRows('customized_data', $customizationId));
+
+        return $customizationId;
+    }
+
+    private static function countCustomizationRows(string $table, int $customizationId): int
+    {
+        return (int) Db::getInstance()->getValue(
+            'SELECT COUNT(*) FROM `' . _DB_PREFIX_ . $table . '` WHERE `id_customization` = ' . $customizationId,
+            false
+        );
+    }
 }
