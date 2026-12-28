@@ -8,8 +8,10 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\EventListener\Admin\Context;
 
-use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Context\CountryContextBuilder;
+use PrestaShop\PrestaShop\Core\Context\ShopContext;
+use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
@@ -20,13 +22,19 @@ use Symfony\Component\HttpKernel\KernelEvents;
 class CountryContextSubscriber implements EventSubscriberInterface
 {
     /**
+     * Priority lower than ShopContextSubscriber so that ShopContext is correctly initialized
+     */
+    public const KERNEL_REQUEST_PRIORITY = ShopContextSubscriber::KERNEL_REQUEST_PRIORITY - 1;
+
+    /**
      * Priority higher than Symfony router listener (which is 32)
      */
     public const BEFORE_ROUTER_PRIORITY = 33;
 
     public function __construct(
         private readonly CountryContextBuilder $countryContextBuilder,
-        private readonly ConfigurationInterface $configuration,
+        private readonly ShopConfigurationInterface $configuration,
+        private readonly ShopContext $shopContext,
     ) {
     }
 
@@ -35,6 +43,7 @@ class CountryContextSubscriber implements EventSubscriberInterface
         return [
             KernelEvents::REQUEST => [
                 ['onKernelRequest', self::BEFORE_ROUTER_PRIORITY],
+                ['initShopCountryContext', self::KERNEL_REQUEST_PRIORITY],
             ],
         ];
     }
@@ -46,5 +55,16 @@ class CountryContextSubscriber implements EventSubscriberInterface
         }
 
         $this->countryContextBuilder->setCountryId((int) $this->configuration->get('PS_COUNTRY_DEFAULT'));
+    }
+
+    public function initShopCountryContext(RequestEvent $event): void
+    {
+        if (!$event->isMainRequest()) {
+            return;
+        }
+
+        $this->countryContextBuilder->setCountryId(
+            (int) $this->configuration->get('PS_COUNTRY_DEFAULT', null, ShopConstraint::shop($this->shopContext->getId()))
+        );
     }
 }
