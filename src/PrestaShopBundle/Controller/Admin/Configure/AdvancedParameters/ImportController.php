@@ -188,6 +188,7 @@ class ImportController extends PrestaShopAdminController
         ImportDirectory $importDirectory,
     ): RedirectResponse|BinaryFileResponse {
         if ($filename = $request->query->get('filename')) {
+            $filename = basename($filename);
             $response = new BinaryFileResponse($importDirectory . $filename);
             $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, $filename);
 

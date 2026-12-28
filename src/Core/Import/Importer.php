@@ -80,7 +80,7 @@ final class Importer implements ImporterInterface
     ) {
         $this->setUp($importHandler, $importConfig, $runtimeConfig);
 
-        $importFile = new SplFileInfo($this->importDir . $importConfig->getFileName());
+        $importFile = new SplFileInfo($this->importDir . basename((string) $importConfig->getFileName()));
 
         // Current row index
         $rowIndex = 0;

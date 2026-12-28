@@ -41,7 +41,7 @@ final class SampleFileProvider implements SampleFileProviderInterface
               DIRECTORY_SEPARATOR;
 
         try {
-            $sampleFile = new File($path . $sampleFileName . '.csv');
+            $sampleFile = new File($path . basename($sampleFileName) . '.csv');
         } catch (FileNotFoundException) {
             return null;
         }
