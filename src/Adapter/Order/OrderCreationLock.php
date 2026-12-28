@@ -12,7 +12,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
 
 /**
- * Serializes order creation for one cart across concurrent requests.
+ * Serializes order creation for one cart and reserves generated references across carts.
  *
  * "Has an order already been placed with this cart?" followed by the INSERT is a check-then-act
  * sequence: without exclusion, N concurrent checkouts of the same cart all pass the check and
@@ -21,6 +21,9 @@ use Doctrine\DBAL\ParameterType;
  */
 final class OrderCreationLock
 {
+    /** @var array<int, string> Reference lock names indexed by cart ID */
+    private array $referenceLocks = [];
+
     public function __construct(
         private readonly Connection $connection,
         private readonly string $dbPrefix,
@@ -44,9 +47,54 @@ final class OrderCreationLock
         return (int) $result === 1;
     }
 
+    /**
+     * Reserves one unused reference for all orders created while the cart lock is held.
+     */
+    public function reserveReference(int $cartId, string $reference): bool
+    {
+        // Scope the lock to the orders table and fit long references into MySQL's 64-character limit
+        $lockName = 'order_reference_' . md5($this->connection->getDatabase() . $this->dbPrefix . ':' . mb_strtoupper(rtrim($reference)));
+
+        // Named locks are reentrant on the same connection
+        if (isset($this->referenceLocks[$cartId])) {
+            return $this->referenceLocks[$cartId] === $lockName;
+        }
+
+        // Try another candidate immediately if another cart is creating an order with this reference
+        if (in_array($lockName, $this->referenceLocks, true) || (int) $this->connection->fetchOne('SELECT GET_LOCK(?, 0)', [$lockName]) !== 1) {
+            return false;
+        }
+
+        // Check the orders table while holding the lock and release it on a collision or query failure
+        $available = false;
+        try {
+            $available = false === $this->connection->fetchOne('SELECT 1 FROM `' . $this->dbPrefix . 'orders` WHERE `reference` = ? LIMIT 1', [$reference]);
+            if ($available) {
+                $this->referenceLocks[$cartId] = $lockName;
+            }
+
+            return $available;
+        } finally {
+            if (!$available) {
+                $this->connection->executeQuery('SELECT RELEASE_LOCK(?)', [$lockName]);
+            }
+        }
+    }
+
+    /**
+     * Releases the cart and its generated reference after checkout succeeds or fails.
+     */
     public function release(int $cartId): void
     {
-        $this->connection->executeQuery('SELECT RELEASE_LOCK(?)', [$this->lockName($cartId)]);
+        // Release the cart even if releasing the reference fails
+        try {
+            if (isset($this->referenceLocks[$cartId])) {
+                $this->connection->executeQuery('SELECT RELEASE_LOCK(?)', [$this->referenceLocks[$cartId]]);
+                unset($this->referenceLocks[$cartId]);
+            }
+        } finally {
+            $this->connection->executeQuery('SELECT RELEASE_LOCK(?)', [$this->lockName($cartId)]);
+        }
     }
 
     /**

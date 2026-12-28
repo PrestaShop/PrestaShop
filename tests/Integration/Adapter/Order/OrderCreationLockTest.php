@@ -77,6 +77,39 @@ class OrderCreationLockTest extends KernelTestCase
         self::assertTrue($this->secondWorker->acquire(self::CART_ID));
     }
 
+    public function testConcurrentCartsCannotReserveTheSameReference(): void
+    {
+        // Two checkouts can hold their own cart locks at the same time
+        self::assertTrue($this->firstWorker->acquire(self::CART_ID));
+        self::assertTrue($this->secondWorker->acquire(self::OTHER_CART_ID));
+
+        // Split orders share the reservation and a competing cart can retry with a different value
+        self::assertTrue($this->firstWorker->reserveReference(self::CART_ID, '1234'));
+        self::assertTrue($this->firstWorker->reserveReference(self::CART_ID, '1234'));
+        self::assertFalse($this->secondWorker->reserveReference(self::OTHER_CART_ID, '1234'));
+        self::assertTrue($this->secondWorker->reserveReference(self::OTHER_CART_ID, '5678'));
+    }
+
+    public function testUnusedReferenceIsAvailableAfterCartRelease(): void
+    {
+        // End checkout before an order is inserted
+        self::assertTrue($this->firstWorker->acquire(self::CART_ID));
+        self::assertTrue($this->firstWorker->reserveReference(self::CART_ID, '1234'));
+        $this->firstWorker->release(self::CART_ID);
+
+        // A different cart can now reserve the same reference
+        self::assertTrue($this->secondWorker->acquire(self::OTHER_CART_ID));
+        self::assertTrue($this->secondWorker->reserveReference(self::OTHER_CART_ID, '1234'));
+    }
+
+    public function testExistingOrderReferenceIsRejected(): void
+    {
+        // A generator can supply a reference that is already stored in the orders table
+        self::assertTrue($this->firstWorker->acquire(self::CART_ID));
+        self::assertFalse($this->firstWorker->reserveReference(self::CART_ID, (new Order(1))->reference));
+        self::assertTrue($this->firstWorker->reserveReference(self::CART_ID, '1234'));
+    }
+
     public function testValidateOrderIsRefusedWhileCartIsLocked(): void
     {
         self::assertTrue($this->secondWorker->acquire(self::CART_ID));

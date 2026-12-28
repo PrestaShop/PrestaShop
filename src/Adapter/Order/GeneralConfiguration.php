@@ -7,6 +7,7 @@
 namespace PrestaShop\PrestaShop\Adapter\Order;
 
 use PrestaShop\PrestaShop\Core\Configuration\AbstractMultistoreConfiguration;
+use PrestaShop\PrestaShop\Core\Domain\Order\OrderReferenceFormat;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
@@ -26,6 +27,7 @@ class GeneralConfiguration extends AbstractMultistoreConfiguration
         'allow_delayed_shipping',
         'enable_tos',
         'tos_cms_id',
+        'order_reference_format',
         'enable_backorder_status',
     ];
 
@@ -45,6 +47,7 @@ class GeneralConfiguration extends AbstractMultistoreConfiguration
             'allow_delayed_shipping' => (bool) $this->configuration->get('PS_SHIP_WHEN_AVAILABLE', false, $shopConstraint),
             'enable_tos' => (bool) $this->configuration->get('PS_CONDITIONS', false, $shopConstraint),
             'tos_cms_id' => (int) $this->configuration->get('PS_CONDITIONS_CMS_ID', 0, $shopConstraint),
+            'order_reference_format' => $this->configuration->get('PS_ORDER_REFERENCE_FORMAT', OrderReferenceFormat::DEFAULT_FORMAT, $shopConstraint),
             'enable_backorder_status' => (bool) $this->configuration->get('PS_ENABLE_BACKORDER_STATUS', false, $shopConstraint),
         ];
     }
@@ -65,6 +68,7 @@ class GeneralConfiguration extends AbstractMultistoreConfiguration
             $this->updateConfigurationValue('PS_SHIP_WHEN_AVAILABLE', 'allow_delayed_shipping', $configuration, $shopConstraint);
             $this->updateConfigurationValue('PS_CONDITIONS', 'enable_tos', $configuration, $shopConstraint);
             $this->updateConfigurationValue('PS_CONDITIONS_CMS_ID', 'tos_cms_id', $configuration, $shopConstraint);
+            $this->updateConfigurationValue('PS_ORDER_REFERENCE_FORMAT', 'order_reference_format', $configuration, $shopConstraint);
             $this->updateConfigurationValue('PS_ENABLE_BACKORDER_STATUS', 'enable_backorder_status', $configuration, $shopConstraint);
         }
 
@@ -86,6 +90,7 @@ class GeneralConfiguration extends AbstractMultistoreConfiguration
             ->setAllowedTypes('allow_delayed_shipping', 'bool')
             ->setAllowedTypes('enable_tos', 'bool')
             ->setAllowedTypes('tos_cms_id', 'int')
+            ->setAllowedTypes('order_reference_format', 'string')
             ->setAllowedTypes('enable_backorder_status', 'bool');
 
         return $resolver;

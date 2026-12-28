@@ -9,6 +9,7 @@ namespace PrestaShopBundle\Form\Admin\Configure\ShopParameters\OrderPreferences;
 
 use PrestaShop\PrestaShop\Adapter\CMS\CMSDataProvider;
 use PrestaShop\PrestaShop\Adapter\Order\GeneralConfiguration;
+use PrestaShop\PrestaShop\Core\Domain\Order\OrderReferenceFormat;
 use PrestaShop\PrestaShop\Core\Form\FormDataProviderInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -87,6 +88,11 @@ class OrderPreferencesGeneralFormDataProvider implements FormDataProviderInterfa
                 [],
                 'Admin.Shopparameters.Feature'
             );
+        }
+
+        // Validate the format before saving the order settings.
+        if (array_key_exists('order_reference_format', $data) && !OrderReferenceFormat::isValid((string) $data['order_reference_format'])) {
+            $errors[] = $this->translator->trans('Use up to 255 characters: digits, YYYY, YY, MM, DD, N or L. Include at least four N or L characters in total.', [], 'Admin.Shopparameters.Notification');
         }
 
         // If TOS option is enabled - check if the selected CMS page is valid
