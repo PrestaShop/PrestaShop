@@ -6,13 +6,15 @@
 
 namespace PrestaShop\PrestaShop\Core\Domain\Cart\QueryResult;
 
+use LogicException;
+
 /**
- * Holds the totals of a cart shown in the carts grids (the full total and the products-only total).
+ * Holds displayed cart totals. A products-only query intentionally omits the full total.
  */
 class CartTotalForViewing
 {
     /**
-     * @var float
+     * @var float|null
      */
     private $total;
 
@@ -22,7 +24,7 @@ class CartTotalForViewing
     private $totalProducts;
 
     /**
-     * @param float $total
+     * @param float|null $total Null only when the full total was not requested
      * @param float $totalProducts
      */
     public function __construct($total, $totalProducts)
@@ -36,6 +38,10 @@ class CartTotalForViewing
      */
     public function getTotal()
     {
+        if ($this->total === null) {
+            throw new LogicException('Full cart total was not requested.');
+        }
+
         return $this->total;
     }
 

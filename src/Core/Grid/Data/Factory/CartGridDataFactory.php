@@ -74,7 +74,7 @@ class CartGridDataFactory implements GridDataFactoryInterface
      */
     private function setRecordData(array $record): array
     {
-        $cartTotal = $this->queryBus->handle(new GetCartTotalForViewing((int) $record['id_cart']));
+        $cartTotal = $this->queryBus->handle(new GetCartTotalForViewing((int) $record['id_cart'], true));
         $record['cart_total'] = $this->locale->formatPrice(
             $cartTotal->getTotalProducts(),
             $this->currencyContext->getIsoCode()

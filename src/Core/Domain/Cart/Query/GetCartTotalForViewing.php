@@ -19,12 +19,21 @@ class GetCartTotalForViewing
      */
     private $cartId;
 
+    private bool $productsOnly;
+
     /**
      * @param int $cartId
+     * @param bool $productsOnly Skip the unused full total for the main carts grid
      */
-    public function __construct($cartId)
+    public function __construct($cartId, bool $productsOnly = false)
     {
         $this->cartId = new CartId($cartId);
+        $this->productsOnly = $productsOnly;
+    }
+
+    public function isProductsOnly(): bool
+    {
+        return $this->productsOnly;
     }
 
     /**

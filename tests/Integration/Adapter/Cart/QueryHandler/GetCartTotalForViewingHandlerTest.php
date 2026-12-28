@@ -39,6 +39,7 @@ class GetCartTotalForViewingHandlerTest extends KernelTestCase
 
             $fullView = $queryBus->handle(new GetCartForViewing($cartId))->getCartSummary();
             $light = $queryBus->handle(new GetCartTotalForViewing($cartId));
+            $productsOnly = $queryBus->handle(new GetCartTotalForViewing($cartId, true));
 
             $this->assertSame(
                 (float) $fullView['total'],
@@ -49,6 +50,11 @@ class GetCartTotalForViewingHandlerTest extends KernelTestCase
                 (float) $fullView['total_products'],
                 (float) $light->getTotalProducts(),
                 sprintf('Products total mismatch for cart %d', $cartId)
+            );
+            $this->assertSame(
+                $light->getTotalProducts(),
+                $productsOnly->getTotalProducts(),
+                sprintf('Products-only total mismatch for cart %d', $cartId)
             );
             ++$compared;
         }
