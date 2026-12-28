@@ -100,8 +100,12 @@ class TranslatorLanguageLoader
             $this->loadModuleTranslations($translator, $activeModuleName, $activeModulePath, $locale, $withDB);
         }
 
-        if ($clearCatalogue && method_exists($translator, 'clearLanguage')) {
-            $translator->clearLanguage($locale);
+        if ($clearCatalogue) {
+            if (method_exists($translator, 'reloadLanguage')) {
+                $translator->reloadLanguage($locale);
+            } elseif (method_exists($translator, 'clearLanguage')) {
+                $translator->clearLanguage($locale);
+            }
         }
 
         // The label/description wordings declared in the extra property registry (by the core or by

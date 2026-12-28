@@ -11,7 +11,9 @@ namespace Tests\Unit\PrestaShopBundle\Translation;
 use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Translation\TranslatorComponent;
 use Symfony\Component\Config\Resource\FileResource;
+use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Translation\Exception\NotFoundResourceException;
+use Symfony\Component\Translation\Loader\ArrayLoader;
 use Symfony\Component\Translation\Loader\LoaderInterface;
 use Symfony\Component\Translation\MessageCatalogue;
 
@@ -57,6 +59,32 @@ class TranslatorComponentTest extends TestCase
 
         $this->assertSame([], $databaseLoader->loadedLocales, 'A locale without file resources must stay empty, the translator built for it loads the database itself');
         $this->assertSame('db 1', $translator->trans('key1', [], 'Domain1', self::LOCALE));
+    }
+
+    public function testRecoveringAnEmptyCataloguePersistsTranslationsForTheNextTranslator(): void
+    {
+        $cacheDirectory = sys_get_temp_dir() . '/prestashop-translation-recovery-' . bin2hex(random_bytes(8));
+        $filesystem = new Filesystem();
+
+        try {
+            $translator = new TranslatorComponent(self::LOCALE, null, $cacheDirectory);
+            $this->assertSame([], $translator->getCatalogue(self::LOCALE)->all());
+
+            // Context removes the empty compiled catalogue before registering the resources.
+            $emptyCacheFiles = glob($cacheDirectory . '/catalogue.' . self::LOCALE . '.*.php');
+            $this->assertNotEmpty($emptyCacheFiles);
+            $filesystem->remove($emptyCacheFiles);
+            $translator->clearLanguage(self::LOCALE);
+            $translator->addLoader('array', new ArrayLoader());
+            $translator->addResource('array', ['key' => 'translated message'], self::LOCALE);
+
+            $this->assertSame('translated message', $translator->trans('key'));
+
+            $nextTranslator = new TranslatorComponent(self::LOCALE, null, $cacheDirectory);
+            $this->assertSame('translated message', $nextTranslator->trans('key'));
+        } finally {
+            $filesystem->remove($cacheDirectory);
+        }
     }
 
     private function createTranslator(LoaderInterface $databaseLoader): TranslatorComponent

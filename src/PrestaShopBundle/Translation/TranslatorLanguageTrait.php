@@ -71,6 +71,14 @@ trait TranslatorLanguageTrait
     public function clearLanguage($locale)
     {
         unset($this->catalogues[$locale]);
+    }
+
+    /**
+     * Rebuilds the catalogue from registered resources on its next access.
+     */
+    public function reloadLanguage(string $locale): void
+    {
+        $this->clearLanguage($locale);
         $this->invalidatedLocales[$locale] = true;
     }
 }
