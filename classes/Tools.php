@@ -1388,9 +1388,8 @@ class ToolsCore
         if (Tools::strlen($str) <= $max_length) {
             return $str;
         }
-        $str = utf8_decode($str);
 
-        return utf8_encode(substr($str, 0, $max_length - Tools::strlen($suffix)) . $suffix);
+        return Tools::substr($str, 0, $max_length - Tools::strlen($suffix)) . $suffix;
     }
 
     /* Copied from CakePHP String utility file */
