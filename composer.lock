@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a626fa66801448e9d5ece51d670d4631",
+    "content-hash": "1af796e945f2db605826233b2a91e1ae",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -5335,16 +5335,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "dev-sf-migration-customer-group-form",
+            "version": "dev-feat/carrier-delivery-type",
             "source": {
                 "type": "git",
-                "url": "https://github.com/pbalcerzak/ps_apiresources.git",
-                "reference": "fb8247c5208a10dee8cf6079435c1e07627874cc"
+                "url": "https://github.com/ga-devfront/ps_apiresources",
+                "reference": "27edffa67b7d2025928bc1e497ba7fd83fdfb146"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pbalcerzak/ps_apiresources/zipball/fb8247c5208a10dee8cf6079435c1e07627874cc",
-                "reference": "fb8247c5208a10dee8cf6079435c1e07627874cc",
+                "url": "https://api.github.com/repos/ga-devfront/ps_apiresources/zipball/27edffa67b7d2025928bc1e497ba7fd83fdfb146",
+                "reference": "27edffa67b7d2025928bc1e497ba7fd83fdfb146",
                 "shasum": ""
             },
             "require": {
@@ -5427,10 +5427,7 @@
             ],
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
-            "support": {
-                "source": "https://github.com/pbalcerzak/ps_apiresources/tree/sf-migration-customer-group-form"
-            },
-            "time": "2026-12-23T14:14:02+00:00"
+            "time": "2026-12-28T18:24:59+00:00"
         },
         {
             "name": "prestashop/ps_banner",
