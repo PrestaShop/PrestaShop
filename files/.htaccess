@@ -1,0 +1,30 @@
+# Public files of the modules (ADR 0026 and 0027), written through the "modules_public" storage, which
+# accepts the static types below only. Keep both lists in sync with the storage configuration.
+
+# Apache 2.2
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+    <Files ~ "(?i)^.*\.(avi|avif|bmp|css|csv|flv|gif|ico|jpeg|jpg|js|json|mov|mp4|mpeg|mpg|pdf|png|svg|tiff|txt|webm|webp|wma|woff|woff2|xlsx|xml)$">
+        Allow from all
+    </Files>
+</IfModule>
+
+# Apache 2.4
+<IfModule mod_authz_core.c>
+    Require all denied
+    <Files ~ "(?i)^.*\.(avi|avif|bmp|css|csv|flv|gif|ico|jpeg|jpg|js|json|mov|mp4|mpeg|mpg|pdf|png|svg|tiff|txt|webm|webp|wma|woff|woff2|xlsx|xml)$">
+        Require all granted
+    </Files>
+</IfModule>
+
+<IfModule mod_headers.c>
+    # The type comes from the extension, never from the content
+    Header set X-Content-Type-Options "nosniff"
+
+    # Prevent SVG files from rendering on the shop origin when opened directly
+    <FilesMatch "(?i)\.svg$">
+        Header set Content-Security-Policy "script-src 'none'"
+        Header set Content-Disposition "attachment"
+    </FilesMatch>
+</IfModule>

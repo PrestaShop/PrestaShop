@@ -10,6 +10,7 @@ use PrestaShop\PrestaShop\Adapter\SymfonyContainer;
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
 use PrestaShop\PrestaShop\Core\Version;
 use PrestaShop\TranslationToolsBundle\TranslationToolsBundle;
+use PrestaShopBundle\Storage\StorageProjectConfig;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Cache\Adapter\NullAdapter;
 use Symfony\Component\Config\Loader\LoaderInterface;
@@ -133,6 +134,15 @@ abstract class AppKernel extends Kernel
     public function registerContainerConfiguration(LoaderInterface $loader)
     {
         $loader->load($this->getKernelConfigPath());
+
+        // Backends of the storages chosen by the shop (ADR 0026), loaded by the legacy front-office container too
+        $storageConfigPath = $this->getProjectDir() . '/' . StorageProjectConfig::PATH;
+        $loader->load(function (ContainerBuilder $container) use ($storageConfigPath) {
+            $container->addResource(new FileExistenceResource($storageConfigPath));
+        });
+        if (is_file($storageConfigPath)) {
+            $loader->load($storageConfigPath);
+        }
 
         $presentModules = $this->getModuleRepository()->getPresentModules();
         // We only load translations of present modules (so their wording is usable during installation)

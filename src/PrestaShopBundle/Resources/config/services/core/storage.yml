@@ -1,0 +1,152 @@
+# Storages of ADR 0026, one per location. This file is loaded by the Symfony kernels (services/core/*.yml)
+# and imported by config/services/common.yml for the legacy front-office container, so that every storage
+# is defined once for all containers.
+#
+# A shop moves a storage to another backend by redefining its "prestashop.filesystem.<name>" service in
+# app/config/storage.yml (see app/config/storage.yml.dist), never by editing this file.
+parameters:
+  prestashop.img_dir: !php/const _PS_IMG_DIR_
+  prestashop.upload_dir: !php/const _PS_UPLOAD_DIR_
+  prestashop.download_dir: !php/const _PS_DOWNLOAD_DIR_
+  prestashop.modules_private_dir: '%kernel.project_dir%/var/modules'
+  prestashop.modules_public_dir: '%kernel.project_dir%/files/modules'
+
+  # Static types the public storages accept, as img/.htaccess and files/.htaccess (ADR 0027) serve them
+  prestashop.storage.images.allowed_extensions: [avi, avif, bmp, flv, gif, ico, jpeg, jpg, mov, mp4, mpeg, mpg, pdf, png, svg, tiff, webm, webp, wma]
+  prestashop.storage.modules_public.allowed_extensions: [avi, avif, bmp, css, csv, flv, gif, ico, jpeg, jpg, js, json, mov, mp4, mpeg, mpg, pdf, png, svg, tiff, txt, webm, webp, wma, woff, woff2, xlsx, xml]
+
+services:
+  _defaults:
+    public: false
+
+  # Directories are created 0755, as PrestaShop has always done. Files are created as by the native PHP
+  # functions, following the umask, and their permissions are never changed afterwards: no visibility
+  # is set on the local filesystems, so writing a file owned by another user keeps working.
+  prestashop.filesystem.local_visibility:
+    class: League\Flysystem\UnixVisibility\PortableVisibilityConverter
+    arguments: [0o644, 0o644, 0o755, 0o755, 'public']
+
+  # The local filesystems below refuse to list a symbolic link, which Flysystem does not follow, rather
+  # than leaving its files out of the listing, and create their root on the first write, not when the
+  # container builds them
+  prestashop.filesystem.downloads:
+    class: League\Flysystem\Filesystem
+    arguments:
+      - !service
+          class: League\Flysystem\Local\LocalFilesystemAdapter
+          arguments:
+            $location: '%prestashop.download_dir%'
+            $visibility: '@prestashop.filesystem.local_visibility'
+            $linkHandling: !php/const League\Flysystem\Local\LocalFilesystemAdapter::DISALLOW_LINKS
+            $lazyRootCreation: true
+
+  prestashop.filesystem.images:
+    class: League\Flysystem\Filesystem
+    arguments:
+      - !service
+          class: League\Flysystem\Local\LocalFilesystemAdapter
+          arguments:
+            $location: '%prestashop.img_dir%'
+            $visibility: '@prestashop.filesystem.local_visibility'
+            $linkHandling: !php/const League\Flysystem\Local\LocalFilesystemAdapter::DISALLOW_LINKS
+            $lazyRootCreation: true
+
+  prestashop.filesystem.modules_private:
+    class: League\Flysystem\Filesystem
+    arguments:
+      - !service
+          class: League\Flysystem\Local\LocalFilesystemAdapter
+          arguments:
+            $location: '%prestashop.modules_private_dir%'
+            $visibility: '@prestashop.filesystem.local_visibility'
+            $linkHandling: !php/const League\Flysystem\Local\LocalFilesystemAdapter::DISALLOW_LINKS
+            $lazyRootCreation: true
+
+  prestashop.filesystem.modules_public:
+    class: League\Flysystem\Filesystem
+    arguments:
+      - !service
+          class: League\Flysystem\Local\LocalFilesystemAdapter
+          arguments:
+            $location: '%prestashop.modules_public_dir%'
+            $visibility: '@prestashop.filesystem.local_visibility'
+            $linkHandling: !php/const League\Flysystem\Local\LocalFilesystemAdapter::DISALLOW_LINKS
+            $lazyRootCreation: true
+
+  prestashop.filesystem.uploads:
+    class: League\Flysystem\Filesystem
+    arguments:
+      - !service
+          class: League\Flysystem\Local\LocalFilesystemAdapter
+          arguments:
+            $location: '%prestashop.upload_dir%'
+            $visibility: '@prestashop.filesystem.local_visibility'
+            $linkHandling: !php/const League\Flysystem\Local\LocalFilesystemAdapter::DISALLOW_LINKS
+            $lazyRootCreation: true
+
+  PrestaShop\PrestaShop\Adapter\Storage\ShopPublicUrlGenerator:
+    arguments:
+      $connection: '@doctrine.dbal.default_connection'
+      $dbPrefix: '%database_prefix%'
+      $configuration: '@PrestaShop\PrestaShop\Adapter\Configuration'
+      # Null in the legacy front-office container, which has no ShopContext: the legacy context is used there
+      $shopContext: !service_closure '@?PrestaShop\PrestaShop\Core\Context\ShopContext'
+
+  # Public so that legacy code reaches them through ContainerFinder
+  prestashop.storage.downloads:
+    class: PrestaShopBundle\Storage\FlysystemStorage
+    public: true
+    arguments: ['@prestashop.filesystem.downloads']
+    tags:
+      - { name: prestashop.storage, storage_name: downloads }
+
+  prestashop.storage.images:
+    class: PrestaShopBundle\Storage\FlysystemPublicStorage
+    public: true
+    arguments:
+      $filesystem: '@prestashop.filesystem.images'
+      $allowedExtensions: '%prestashop.storage.images.allowed_extensions%'
+      $webPath: 'img/'
+      $shopUrlGenerator: !service_closure '@PrestaShop\PrestaShop\Adapter\Storage\ShopPublicUrlGenerator'
+    tags:
+      - { name: prestashop.storage, storage_name: images }
+
+  prestashop.storage.modules_private:
+    class: PrestaShopBundle\Storage\FlysystemStorage
+    public: true
+    arguments: ['@prestashop.filesystem.modules_private']
+    tags:
+      - { name: prestashop.storage, storage_name: modules_private }
+
+  prestashop.storage.modules_public:
+    class: PrestaShopBundle\Storage\FlysystemPublicStorage
+    public: true
+    arguments:
+      $filesystem: '@prestashop.filesystem.modules_public'
+      $allowedExtensions: '%prestashop.storage.modules_public.allowed_extensions%'
+      $webPath: 'files/modules/'
+      $shopUrlGenerator: !service_closure '@PrestaShop\PrestaShop\Adapter\Storage\ShopPublicUrlGenerator'
+    tags:
+      - { name: prestashop.storage, storage_name: modules_public }
+
+  prestashop.storage.uploads:
+    class: PrestaShopBundle\Storage\FlysystemStorage
+    public: true
+    arguments: ['@prestashop.filesystem.uploads']
+    tags:
+      - { name: prestashop.storage, storage_name: uploads }
+
+  PrestaShop\PrestaShop\Core\Storage\StorageRegistryInterface:
+    class: PrestaShopBundle\Storage\StorageRegistry
+    public: true
+    # Filled with every tagged storage by StorageCollectorPass
+    arguments:
+      $storages: !service_locator {}
+      $names: []
+
+  # Named autowiring: a service gets a storage by the name and the type of its argument
+  PrestaShop\PrestaShop\Core\Storage\StorageInterface $downloadsStorage: '@prestashop.storage.downloads'
+  PrestaShop\PrestaShop\Core\Storage\PublicStorageInterface $imagesStorage: '@prestashop.storage.images'
+  PrestaShop\PrestaShop\Core\Storage\StorageInterface $modulesPrivateStorage: '@prestashop.storage.modules_private'
+  PrestaShop\PrestaShop\Core\Storage\PublicStorageInterface $modulesPublicStorage: '@prestashop.storage.modules_public'
+  PrestaShop\PrestaShop\Core\Storage\StorageInterface $uploadsStorage: '@prestashop.storage.uploads'
