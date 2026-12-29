@@ -85,8 +85,7 @@ abstract class AbstractModuleActionCommand extends AbstractModuleCommand
             return Command::INVALID;
         }
 
-        // Upgrade scripts declare global functions. ZIP sources also disable competing hooks for the current process.
-        if (count($moduleNames) > 1 && ($action === 'upgrade' || $zipSources !== [])) {
+        if (count($moduleNames) > 1 && $this->requiresIsolation($action, $moduleNames, $zipSources !== [])) {
             if ($this->moduleActionProcess === null) {
                 throw new LogicException('A process runner is required for isolated module actions.');
             }
@@ -97,7 +96,7 @@ abstract class AbstractModuleActionCommand extends AbstractModuleCommand
         $hasErrors = false;
 
         if ($skipOverrides) {
-            $disableModuleOriginalValue = $this->configuration->get('PS_DISABLE_MODULE_OVERRIDES');
+            $disableModuleOriginalValue = $this->configuration->get('PS_DISABLE_MODULE_OVERRIDES', null, $this->shopContext->getShopConstraint());
             $this->configuration->setTemporary('PS_DISABLE_MODULE_OVERRIDES', 1);
         }
 
@@ -143,6 +142,28 @@ abstract class AbstractModuleActionCommand extends AbstractModuleCommand
         }
 
         return $hasErrors ? Command::FAILURE : Command::SUCCESS;
+    }
+
+    /**
+     * @param list<string> $moduleNames
+     */
+    private function requiresIsolation(string $action, array $moduleNames, bool $hasZipSources): bool
+    {
+        // Upgrade scripts declare global functions. ZIP sources also disable competing hooks for the current process.
+        if ($action === 'upgrade' || $hasZipSources) {
+            return true;
+        }
+
+        if ($action === 'install') {
+            // Installing an already installed module delegates to its upgrade.
+            foreach ($moduleNames as $moduleName) {
+                if ($this->moduleManager->isInstalled($moduleName)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /**

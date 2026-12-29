@@ -34,9 +34,9 @@ final class ModuleActionProcess
      * The parent schedules a single Symfony cache clear for the batch.
      *
      * @param list<string> $modules
-     * @param array<string, string> $zipSources ZIP sources keyed by module name
+     * @param array<string, string> $moduleFiles ZIP sources or configuration files keyed by module name
      */
-    public function run(string $command, array $modules, array $zipSources, InputInterface $input, OutputInterface $output): int
+    public function run(string $command, array $modules, array $moduleFiles, InputInterface $input, OutputInterface $output, string $fileOption = 'from-zip'): int
     {
         $errorOutput = $output instanceof ConsoleOutputInterface ? $output->getErrorOutput() : $output;
         $errorStyle = new SymfonyStyle($input, $errorOutput);
@@ -48,38 +48,36 @@ final class ModuleActionProcess
 
         $arguments = $this->getProcessArguments($command, $input, $output);
         $status = Command::SUCCESS;
-        try {
-            foreach ($modules as $module) {
-                $moduleArguments = $arguments;
-                if (isset($zipSources[$module])) {
-                    // Pass the module prefix so the child sees exactly the same mapping, even for paths containing colons.
-                    $moduleArguments[] = '--from-zip=' . $module . ':' . $zipSources[$module];
-                }
+        // Take the locks before any child changes module files. The cache is rebuilt at parent shutdown.
+        $this->cacheClearer->clear();
 
-                try {
-                    $process = new Process(
-                        [...$moduleArguments, '--', $module],
-                        env: [SymfonyCacheClearer::DEFER_CLEAR_ENV => '1'],
-                        timeout: null,
-                    );
-                    $exitCode = $process->run(static function (string $type, string $buffer) use ($output, $errorOutput): void {
-                        ($type === Process::ERR ? $errorOutput : $output)->write($buffer, false, OutputInterface::OUTPUT_RAW);
-                    });
-                    if ($exitCode !== 0) {
-                        $status = Command::FAILURE;
-                    }
-                } catch (ExceptionInterface $e) {
-                    $status = Command::FAILURE;
-                    $errorStyle->error($this->translator->trans('Cannot run %command% for module %module%. %error_details%', [
-                        '%command%' => $command,
-                        '%module%' => $module,
-                        '%error_details%' => $e->getMessage(),
-                    ], 'Admin.Modules.Notification'));
-                }
+        foreach ($modules as $module) {
+            $moduleArguments = $arguments;
+            if (isset($moduleFiles[$module])) {
+                // Pass the module prefix so the child sees exactly the same mapping, even for paths containing colons.
+                $moduleArguments[] = '--' . $fileOption . '=' . $module . ':' . $moduleFiles[$module];
             }
-        } finally {
-            // Schedule one clear after the parent has finished using the container, even after partial success.
-            $this->cacheClearer->clear();
+
+            try {
+                $process = new Process(
+                    [...$moduleArguments, '--', $module],
+                    env: [SymfonyCacheClearer::DEFER_CLEAR_ENV => '1'],
+                    timeout: null,
+                );
+                $exitCode = $process->run(static function (string $type, string $buffer) use ($output, $errorOutput): void {
+                    ($type === Process::ERR ? $errorOutput : $output)->write($buffer, false, OutputInterface::OUTPUT_RAW);
+                });
+                if ($exitCode !== 0) {
+                    $status = Command::FAILURE;
+                }
+            } catch (ExceptionInterface $e) {
+                $status = Command::FAILURE;
+                $errorStyle->error($this->translator->trans('Cannot run %command% for module %module%. %error_details%', [
+                    '%command%' => $command,
+                    '%module%' => $module,
+                    '%error_details%' => $e->getMessage(),
+                ], 'Admin.Modules.Notification'));
+            }
         }
 
         return $status;

@@ -78,7 +78,7 @@ abstract class AbstractModuleCommand extends Command
         }
 
         // We must initialize the language context because ModuleRepository depends on it for its cache key
-        $this->contextBuilderPreparer->prepareLanguageId((int) $this->configuration->get('PS_LANG_DEFAULT'));
+        $this->contextBuilderPreparer->prepareLanguageId((int) $this->configuration->get('PS_LANG_DEFAULT', null, $this->shopContext->getShopConstraint()));
 
         return true;
     }

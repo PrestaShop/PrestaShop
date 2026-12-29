@@ -17,8 +17,10 @@ use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Adapter\LegacyContextLoader;
 use PrestaShop\PrestaShop\Adapter\Module\Configuration\ModuleSelfConfigurator;
 use PrestaShop\PrestaShop\Adapter\Shop\Context as ShopContext;
+use PrestaShop\PrestaShop\Core\Cache\Clearer\CacheClearerInterface;
 use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
 use PrestaShopBundle\Command\ConfigureModuleCommand;
+use PrestaShopBundle\Service\Command\ModuleActionProcess;
 use ReflectionClass;
 use RuntimeException;
 use Symfony\Component\Console\Command\Command;
@@ -26,6 +28,7 @@ use Symfony\Component\Console\Helper\FormatterHelper;
 use Symfony\Component\Console\Helper\HelperSet;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Tester\CommandTester;
+use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ConfigureModuleCommandTest extends TestCase
@@ -81,23 +84,6 @@ class ConfigureModuleCommandTest extends TestCase
         ]));
     }
 
-    public function testBulkFileMapping(): void
-    {
-        $configurator = $this->configurator();
-        $configurator->expects($this->exactly(2))->method('module');
-        $configurator->expects($this->exactly(2))->method('file');
-        $configurator->method('validate')->willReturn([]);
-        $configurator->method('configure')->willReturn(true);
-
-        $tester = $this->tester($configurator);
-        $this->assertSame(Command::SUCCESS, $tester->execute([
-            'modules' => ['first', 'second'],
-            '--config-file' => ['first:/tmp/first.yml', 'second:/tmp/second.yml'],
-        ]));
-        $this->assertStringContainsString('first', $tester->getDisplay());
-        $this->assertStringContainsString('second', $tester->getDisplay());
-    }
-
     /** @dataProvider invalidFilesProvider */
     public function testInvalidFileOptions(array $modules, array $files, string $expectedMessage): void
     {
@@ -120,20 +106,16 @@ class ConfigureModuleCommandTest extends TestCase
         yield 'duplicate module' => [['first', 'second'], ['first:/tmp/one.yml', 'first:/tmp/two.yml'], 'already been provided'];
     }
 
-    public function testValidationFailureIdentifiesModuleAndContinues(): void
+    public function testValidationFailureIdentifiesModule(): void
     {
         $configurator = $this->configurator();
-        $counter = 0;
-        $configurator->method('validate')->willReturnCallback(static function () use (&$counter): array {
-            return ++$counter === 1 ? ['invalid setting'] : [];
-        });
-        $configurator->method('configure')->willReturn(true);
+        $configurator->method('validate')->willReturn(['invalid setting']);
+        $configurator->expects($this->never())->method('configure');
 
         $tester = $this->tester($configurator);
-        $this->assertSame(Command::FAILURE, $tester->execute(['modules' => ['broken', 'working']]));
+        $this->assertSame(Command::FAILURE, $tester->execute(['modules' => ['broken']]));
         $this->assertStringContainsString('failed for module broken', $tester->getDisplay());
         $this->assertStringContainsString('invalid setting', $tester->getDisplay());
-        $this->assertStringContainsString('applied to module working', $tester->getDisplay());
     }
 
     public function testConfigureFailureReturnsFailure(): void
@@ -146,96 +128,49 @@ class ConfigureModuleCommandTest extends TestCase
         $this->assertStringContainsString('Cannot configure module broken', $tester->getDisplay());
     }
 
-    public function testExceptionIdentifiesModuleAndContinues(): void
+    public function testExceptionIdentifiesModule(): void
     {
         $configurator = $this->configurator();
-        $counter = 0;
-        $configurator->method('validate')->willReturnCallback(static function () use (&$counter): array {
-            if (++$counter === 1) {
-                throw new RuntimeException('test exception');
+        $configurator->method('validate')->willThrowException(new RuntimeException('test exception'));
+        $tester = $this->tester($configurator);
+        $this->assertSame(Command::FAILURE, $tester->execute(['modules' => ['broken']]));
+        $this->assertStringContainsString('Cannot configure module broken', $tester->getDisplay());
+    }
+
+    public function testBulkConfigurationIsolatesIdenticalPhpClassesAndContinuesAfterAFailure(): void
+    {
+        $filesystem = new Filesystem();
+        $scratch = $filesystem->tempnam(sys_get_temp_dir(), 'ps_configure_');
+        $directory = $scratch . '_fixtures';
+        try {
+            foreach (['first', 'last'] as $name) {
+                $filesystem->dumpFile($directory . '/' . $name . '/config.yml', "php:\n  - file: BulkQaSetup.php\n");
+                $filesystem->dumpFile($directory . '/' . $name . '/BulkQaSetup.php', sprintf(
+                    '<?php class BulkQaSetup { public function run($module, array $params): void { echo "%s executed for " . $module->get("name") . PHP_EOL; } }',
+                    $name
+                ));
             }
 
-            return [];
-        });
-        $configurator->method('configure')->willReturn(true);
-        $tester = $this->tester($configurator);
-        $this->assertSame(Command::FAILURE, $tester->execute(['modules' => ['broken', 'working']]));
-        $this->assertStringContainsString('Cannot configure module broken', $tester->getDisplay());
-        $this->assertStringContainsString('applied to module working', $tester->getDisplay());
-    }
-
-    public function testBulkConfigurationWithoutFiles(): void
-    {
-        $configurator = $this->configurator();
-        $seen = [];
-        $configurator->method('module')->willReturnCallback(static function (string $module) use (&$seen): void {
-            $seen[] = $module;
-        });
-        $configurator->expects($this->never())->method('file');
-        $configurator->method('validate')->willReturn([]);
-        $configurator->method('configure')->willReturn(true);
-
-        $tester = $this->tester($configurator);
-        $this->assertSame(Command::SUCCESS, $tester->execute(['modules' => ['first', 'second']]));
-        $this->assertSame(['first', 'second'], $seen);
-    }
-
-    public function testBulkConfigurationWithPartialFileMapping(): void
-    {
-        $configurator = $this->configurator();
-        $seenModules = [];
-        $seenFiles = [];
-        $configurator->method('module')->willReturnCallback(static function (string $module) use (&$seenModules): void {
-            $seenModules[] = $module;
-        });
-        $configurator->method('file')->willReturnCallback(static function (string $file) use (&$seenFiles): void {
-            $seenFiles[] = $file;
-        });
-        $configurator->method('validate')->willReturn([]);
-        $configurator->method('configure')->willReturn(true);
-
-        $tester = $this->tester($configurator);
-        $this->assertSame(Command::SUCCESS, $tester->execute([
-            'modules' => ['first', 'second'],
-            '--config-file' => ['first:/tmp/first.yml'],
-        ]));
-        $this->assertSame(['first', 'second'], $seenModules);
-        $this->assertSame(['/tmp/first.yml'], $seenFiles);
-    }
-
-    public function testBulkConfigurationKeepsModuleFileMappingsSeparated(): void
-    {
-        $configurator = $this->configurator();
-        $seenModules = [];
-        $seenFiles = [];
-        $configurator->method('module')->willReturnCallback(static function (string $module) use (&$seenModules): void {
-            $seenModules[] = $module;
-        });
-        $configurator->method('file')->willReturnCallback(static function (string $file) use (&$seenFiles): void {
-            $seenFiles[] = $file;
-        });
-        $configurator->method('validate')->willReturn([]);
-        $configurator->method('configure')->willReturn(true);
-
-        $tester = $this->tester($configurator);
-        $this->assertSame(Command::SUCCESS, $tester->execute([
-            'modules' => ['first', 'second'],
-            '--config-file' => ['first:/tmp/first.yml', 'second:/tmp/second.yml'],
-        ]));
-        $this->assertSame(['first', 'second'], $seenModules);
-        $this->assertSame(['/tmp/first.yml', '/tmp/second.yml'], $seenFiles);
-    }
-
-    public function testBulkSuccessMessagesIdentifyEachModule(): void
-    {
-        $configurator = $this->configurator();
-        $configurator->method('validate')->willReturn([]);
-        $configurator->method('configure')->willReturn(true);
-
-        $tester = $this->tester($configurator);
-        $this->assertSame(Command::SUCCESS, $tester->execute(['modules' => ['first', 'second']]));
-        $this->assertStringContainsString('Configuration successfully applied to module first.', $tester->getDisplay());
-        $this->assertStringContainsString('Configuration successfully applied to module second.', $tester->getDisplay());
+            $configurator = $this->configurator();
+            $configurator->expects($this->never())->method('module');
+            $command = $this->command($configurator);
+            $command->addOption('id_shop_group', null, InputOption::VALUE_OPTIONAL);
+            $tester = new CommandTester($command);
+            $this->assertSame(Command::FAILURE, $tester->execute([
+                'modules' => ['first', 'broken', 'last', 'default'],
+                '--config-file' => ['last:' . $directory . '/last/config.yml', 'broken:' . $directory . '/missing.yml', 'first:' . $directory . '/first/config.yml'],
+                '--id_shop_group' => 2,
+            ], ['capture_stderr_separately' => true]));
+            $this->assertSame(
+                "first executed for first\nConfiguration successfully applied to module first.\n"
+                . "last executed for last\nConfiguration successfully applied to module last.\n"
+                . "Configuration successfully applied to module default.\n",
+                $tester->getDisplay(true)
+            );
+            $this->assertStringContainsString('Cannot configure module broken.', $tester->getErrorOutput());
+        } finally {
+            $filesystem->remove([$scratch, $directory]);
+        }
     }
 
     private function configurator(): ModuleSelfConfigurator&MockObject
@@ -259,7 +194,8 @@ class ConfigureModuleCommandTest extends TestCase
         ?LegacyContextLoader $legacyContextLoader = null,
     ): ConfigureModuleCommand {
         [$translator, $context, $preparer, $configuration, $defaultShopContext, $defaultLegacyContextLoader] = $this->dependencies();
-        $command = new ConfigureModuleCommand($translator, $context, $preparer, $configuration, $shopContext ?? $defaultShopContext, $legacyContextLoader ?? $defaultLegacyContextLoader, $configurator);
+        $process = new ModuleActionProcess(__DIR__ . '/Fixtures/module-configure-console.php', $this->createMock(CacheClearerInterface::class), $translator);
+        $command = new ConfigureModuleCommand($translator, $context, $preparer, $configuration, $shopContext ?? $defaultShopContext, $legacyContextLoader ?? $defaultLegacyContextLoader, $configurator, $process);
         $command->setHelperSet(new HelperSet([new FormatterHelper()]));
 
         return $command;

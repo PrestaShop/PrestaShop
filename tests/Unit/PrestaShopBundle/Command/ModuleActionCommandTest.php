@@ -17,6 +17,7 @@ use PrestaShop\PrestaShop\Adapter\LegacyContextLoader;
 use PrestaShop\PrestaShop\Adapter\Shop\Context as ShopContext;
 use PrestaShop\PrestaShop\Core\Cache\Clearer\CacheClearerInterface;
 use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
+use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Module\ModuleManager;
 use PrestaShopBundle\Command\DeleteModuleCommand;
 use PrestaShopBundle\Command\DisableModuleCommand;
@@ -77,6 +78,13 @@ class ModuleActionCommandTest extends TestCase
     {
         [$translator, $context, $preparer, $configuration, $shopContext, $legacyContextLoader] = $this->dependencies();
         $shopContext->expects($this->never())->method('setAllContext');
+        $constraint = $option === 'id_shop' ? ShopConstraint::shop(2) : ShopConstraint::shopGroup(2);
+        $shopContext->method('getShopConstraint')->willReturn($constraint);
+        $configuration->expects($this->exactly(2))->method('get')->with(
+            $this->logicalOr('PS_LANG_DEFAULT', 'PS_DISABLE_MODULE_OVERRIDES'),
+            null,
+            $this->identicalTo($constraint),
+        );
         $manager = $this->getMockBuilder(ModuleManager::class)->disableOriginalConstructor()->getMock();
         $manager->method('install')->willReturn(true);
 
@@ -84,7 +92,7 @@ class ModuleActionCommandTest extends TestCase
         $command->addOption($option, null, InputOption::VALUE_OPTIONAL);
         $tester = $this->createCommandTester($command);
 
-        $this->assertSame(Command::SUCCESS, $tester->execute(['modules' => ['first'], '--' . $option => 2]));
+        $this->assertSame(Command::SUCCESS, $tester->execute(['modules' => ['first'], '--' . $option => 2, '--skip-overrides' => true]));
     }
 
     public static function explicitShopContextOptionsProvider(): iterable
@@ -228,14 +236,17 @@ class ModuleActionCommandTest extends TestCase
         yield 'delete' => [DeleteModuleCommand::class, 'delete'];
     }
 
-    public function testBulkUpgradeRunsEachModuleInASeparateProcessAndContinuesAfterAFailure(): void
+    /**
+     * @dataProvider zipCommandClasses
+     */
+    public function testBulkUpgradeRunsEachModuleInASeparateProcessAndContinuesAfterAFailure(string $commandClass): void
     {
         [$translator, $context, $preparer, $configuration, $shopContext, $legacyContextLoader] = $this->dependencies();
         $manager = $this->createMock(ModuleManager::class);
+        $manager->expects($this->never())->method('install');
         $manager->expects($this->never())->method('upgrade');
         $cacheClearer = $this->createMock(CacheClearerInterface::class);
-        $cacheClearer->expects($this->once())->method('clear');
-        $command = new UpgradeModuleCommand(
+        $command = new $commandClass(
             $translator,
             $context,
             $preparer,
@@ -246,9 +257,18 @@ class ModuleActionCommandTest extends TestCase
             moduleActionProcess: new ModuleActionProcess(__DIR__ . '/Fixtures/module-upgrade-console.php', $cacheClearer, $translator),
         );
         $tester = $this->createCommandTester($command);
+        $cacheClearer->expects($this->once())->method('clear')->willReturnCallback(function () use ($tester): void {
+            $this->assertSame('', $tester->getDisplay());
+        });
+        $input = ['modules' => ['first', 'broken', 'last'], '--skip-overrides' => true];
+        if ($commandClass === InstallModuleCommand::class) {
+            $manager->expects($this->exactly(2))->method('isInstalled')->willReturnMap([['first', false], ['broken', true]]);
+            $command->addOption('id_shop_group', null, InputOption::VALUE_OPTIONAL);
+            $input['--id_shop_group'] = '2';
+        }
 
         $this->assertSame(Command::FAILURE, $tester->execute(
-            ['modules' => ['first', 'broken', 'last'], '--skip-overrides' => true],
+            $input,
             ['capture_stderr_separately' => true],
         ));
         $this->assertSame("first upgraded\nlast upgraded\n", $tester->getDisplay(true));

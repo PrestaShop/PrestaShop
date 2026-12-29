@@ -14,6 +14,7 @@ use PrestaShop\PrestaShop\Adapter\LegacyContextLoader;
 use PrestaShop\PrestaShop\Adapter\Module\Configuration\ModuleSelfConfigurator;
 use PrestaShop\PrestaShop\Adapter\Shop\Context as ShopContext;
 use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
+use PrestaShopBundle\Service\Command\ModuleActionProcess;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -34,6 +35,7 @@ final class ConfigureModuleCommand extends AbstractModuleCommand
         #[Autowire(service: 'prestashop.adapter.legacy_context_loader')]
         LegacyContextLoader $legacyContextLoader,
         private readonly ModuleSelfConfigurator $moduleSelfConfigurator,
+        private readonly ModuleActionProcess $moduleActionProcess,
     ) {
         parent::__construct($translator, $context, $contextBuilderPreparer, $configuration, $shopContext, $legacyContextLoader);
     }
@@ -74,29 +76,29 @@ final class ConfigureModuleCommand extends AbstractModuleCommand
             return Command::INVALID;
         }
 
-        $hasErrors = false;
-        foreach ($moduleNames as $moduleName) {
-            try {
-                if (!$this->configureModule($moduleName, $configFiles[$moduleName] ?? null)) {
-                    $hasErrors = true;
-                }
-            } catch (Throwable $e) {
-                $hasErrors = true;
-                $this->displayMessage(
-                    $this->translator->trans(
-                        'Cannot configure module %module%. %error_details%',
-                        [
-                            '%module%' => $moduleName,
-                            '%error_details%' => $e->getMessage(),
-                        ],
-                        'Admin.Modules.Notification'
-                    ),
-                    'error'
-                );
-            }
+        if (count($moduleNames) > 1) {
+            // PHP configuration files can declare the same global class in different modules.
+            return $this->moduleActionProcess->run((string) $this->getName(), $moduleNames, $configFiles, $input, $output, 'config-file');
         }
 
-        return $hasErrors ? Command::FAILURE : Command::SUCCESS;
+        $moduleName = $moduleNames[0];
+        try {
+            return $this->configureModule($moduleName, $configFiles[$moduleName] ?? null) ? Command::SUCCESS : Command::FAILURE;
+        } catch (Throwable $e) {
+            $this->displayMessage(
+                $this->translator->trans(
+                    'Cannot configure module %module%. %error_details%',
+                    [
+                        '%module%' => $moduleName,
+                        '%error_details%' => $e->getMessage(),
+                    ],
+                    'Admin.Modules.Notification'
+                ),
+                'error'
+            );
+
+            return Command::FAILURE;
+        }
     }
 
     /**
@@ -188,8 +190,7 @@ final class ConfigureModuleCommand extends AbstractModuleCommand
     private function configureModule(string $moduleName, ?string $filePath): bool
     {
         // ModuleSelfConfigurator keeps the selected module and config file as internal state.
-        // Use a fresh clone for each module so a config file discovered or assigned for one
-        // module cannot leak into the next one in a bulk operation.
+        // Keep this command reusable when it is invoked more than once in the same process.
         $moduleSelfConfigurator = clone $this->moduleSelfConfigurator;
         $moduleSelfConfigurator->module($moduleName);
         if ($filePath !== null) {
