@@ -82,8 +82,9 @@ class CountryFormDataHandler implements FormDataHandlerInterface
             $editCountryCommand->setAddressFormat($data['address_format']);
         }
 
-        if (null !== $data['zip_code_format']) {
-            $editCountryCommand->setZipCodeFormat($data['zip_code_format']);
+        // An empty format clears the pattern when ZIP codes are required. The browser omits the disabled field otherwise.
+        if ($data['need_zip_code'] || null !== $data['zip_code_format']) {
+            $editCountryCommand->setZipCodeFormat($data['zip_code_format'] ?? '');
         }
 
         if (null !== $data['default_currency']) {

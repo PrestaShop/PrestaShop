@@ -147,7 +147,8 @@ class EditCountryCommand
 
     public function setZipCodeFormat(?string $zipCodeFormat): EditCountryCommand
     {
-        $this->zipCodeFormat = $zipCodeFormat ? new CountryZipCodeFormat($zipCodeFormat) : null;
+        // An empty string clears the format, while null leaves it unchanged.
+        $this->zipCodeFormat = null !== $zipCodeFormat ? new CountryZipCodeFormat($zipCodeFormat) : null;
 
         return $this;
     }
