@@ -1696,8 +1696,25 @@ class ToolsCore
             default:
                 // PHP rounding mode is Prestashop rounding mode - 1, see config/defines.inc.php
                 /* @phpstan-ignore-next-line */
-                return round($value, $precision, $round_mode - 1);
+                return round(self::removeFloatNoise((float) $value, (int) $precision), $precision, $round_mode - 1);
         }
+    }
+
+    /**
+     * Rounds a value to the 15 significant digits a float can hold reliably, before it is rounded to the shop precision.
+     *
+     * 5.0 * 1.055 gives 5.2749999999999995 instead of 5.275. round() corrected this itself until PHP 8.3,
+     * since PHP 8.4 it rounds the exact value it receives, one cent too low here.
+     */
+    private static function removeFloatNoise(float $value, int $precision): float
+    {
+        if ($value === 0.0 || !is_finite($value)) {
+            return $value;
+        }
+
+        $reliablePrecision = 14 - (int) floor(log10(abs($value)));
+
+        return $reliablePrecision > $precision ? round($value, $reliablePrecision) : $value;
     }
 
     /**
