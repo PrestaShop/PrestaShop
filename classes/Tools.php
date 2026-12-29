@@ -3711,7 +3711,7 @@ exit;
                 $apache_module_list = apache_get_modules();
             }
 
-            // we need strpos (example, evasive can be evasive20)
+            // Use partial matching (e.g. evasive can be evasive20)
             foreach ($apache_module_list as $module) {
                 if (str_contains($module, $name)) {
                     return true;
