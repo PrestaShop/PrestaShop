@@ -1280,7 +1280,7 @@ abstract class PaymentModuleCore extends Module
                 $voucher->quantity_per_user = 1;
                 if ($voucher->add()) {
                     // If the voucher has conditions, they are now copied to the new voucher
-                    CartRule::copyConditions($cartRule->id, $voucher->id);
+                    CartRule::copyConditions($cartRule->id, (int) $voucher->id);
                     $orderLanguage = new Language((int) $order->id_lang);
 
                     $params = [
