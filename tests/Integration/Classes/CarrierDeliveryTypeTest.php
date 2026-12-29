@@ -84,7 +84,7 @@ class CarrierDeliveryTypeTest extends KernelTestCase
     public static function getInvalidValues(): iterable
     {
         yield 'unknown value' => ['relay'];
-        yield 'wrong case' => ['Home_Delivery'];
+        yield 'wrong case' => ['Address_Delivery'];
     }
 
     /**

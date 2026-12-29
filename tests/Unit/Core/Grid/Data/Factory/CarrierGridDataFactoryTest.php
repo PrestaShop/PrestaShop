@@ -31,7 +31,7 @@ class CarrierGridDataFactoryTest extends TestCase
         // The translator stub adds the brackets, so a raw value or an untranslated wording fails.
         $this->assertSame([
             'unspecified' => '[Unspecified]',
-            'home_delivery' => '[Home delivery]',
+            'address_delivery' => '[Address delivery]',
             'store_pickup' => '[Store pickup]',
             'pickup_point' => '[Pickup point (relay, locker, post office or carrier depot)]',
         ], $names);

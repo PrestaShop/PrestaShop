@@ -24,7 +24,7 @@ class DeliveryTypeTest extends TestCase
     public static function getValidValues(): iterable
     {
         yield 'unspecified' => ['unspecified'];
-        yield 'home delivery' => ['home_delivery'];
+        yield 'address delivery' => ['address_delivery'];
         yield 'store pickup' => ['store_pickup'];
         yield 'pickup point' => ['pickup_point'];
     }
@@ -41,9 +41,9 @@ class DeliveryTypeTest extends TestCase
     public static function getInvalidValues(): iterable
     {
         yield 'empty string' => [''];
-        yield 'wrong case' => ['Home_Delivery'];
-        yield 'space instead of underscore' => ['home delivery'];
-        yield 'leading space' => [' home_delivery'];
+        yield 'wrong case' => ['Address_Delivery'];
+        yield 'space instead of underscore' => ['address delivery'];
+        yield 'leading space' => [' address_delivery'];
         yield 'partial value' => ['pickup'];
         yield 'relay' => ['relay'];
         yield 'locker' => ['locker'];
@@ -52,7 +52,7 @@ class DeliveryTypeTest extends TestCase
     public function testAvailableValuesKeepTheEnumOrder(): void
     {
         $this->assertSame(
-            ['unspecified', 'home_delivery', 'store_pickup', 'pickup_point'],
+            ['unspecified', 'address_delivery', 'store_pickup', 'pickup_point'],
             DeliveryType::AVAILABLE_VALUES
         );
     }

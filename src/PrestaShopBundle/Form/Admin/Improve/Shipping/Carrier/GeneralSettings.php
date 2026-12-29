@@ -81,11 +81,11 @@ class GeneralSettings extends TranslatorAwareType
             ])
             ->add('delivery_type', ChoiceType::class, [
                 'label' => $this->trans('Delivery type', 'Admin.Shipping.Feature'),
-                'help' => $this->trans('Tells the checkout and the modules where the customer gets an order with this carrier. "Home delivery" is the address that the customer gives. "Store pickup" is one of your own locations. "Pickup point" is a third-party location. Select "Unspecified" if no other type fits. Existing carriers stay on "Unspecified" until you change them.', 'Admin.Shipping.Help'),
+                'help' => $this->trans('Tells the checkout and the modules where the customer gets an order with this carrier. "Address delivery" is the address that the customer gives. "Store pickup" is one of your own locations. "Pickup point" is a third-party location. Select "Unspecified" if no other type fits. Existing carriers stay on "Unspecified" until you change them.', 'Admin.Shipping.Help'),
                 'required' => true,
                 'choices' => [
                     $this->trans('Unspecified', 'Admin.Shipping.Feature') => DeliveryType::UNSPECIFIED,
-                    $this->trans('Home delivery', 'Admin.Shipping.Feature') => DeliveryType::HOME_DELIVERY,
+                    $this->trans('Address delivery', 'Admin.Shipping.Feature') => DeliveryType::ADDRESS_DELIVERY,
                     $this->trans('Store pickup', 'Admin.Shipping.Feature') => DeliveryType::STORE_PICKUP,
                     $this->trans('Pickup point (relay, locker, post office or carrier depot)', 'Admin.Shipping.Feature') => DeliveryType::PICKUP_POINT,
                 ],

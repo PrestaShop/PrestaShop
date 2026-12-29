@@ -66,7 +66,7 @@ final class GeneralSettingsTest extends TypeTestCase
 
         self::assertSame([
             'unspecified' => 'Unspecified',
-            'home_delivery' => 'Home delivery',
+            'address_delivery' => 'Address delivery',
             'store_pickup' => 'Store pickup',
             'pickup_point' => 'Pickup point (relay, locker, post office or carrier depot)',
         ], array_column($choices, 'label', 'value'));

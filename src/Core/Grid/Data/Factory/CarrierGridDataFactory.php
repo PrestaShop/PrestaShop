@@ -105,7 +105,7 @@ class CarrierGridDataFactory implements GridDataFactoryInterface
     {
         $deliveryTypeNames = [
             DeliveryType::UNSPECIFIED => $this->translator->trans('Unspecified', [], 'Admin.Shipping.Feature'),
-            DeliveryType::HOME_DELIVERY => $this->translator->trans('Home delivery', [], 'Admin.Shipping.Feature'),
+            DeliveryType::ADDRESS_DELIVERY => $this->translator->trans('Address delivery', [], 'Admin.Shipping.Feature'),
             DeliveryType::STORE_PICKUP => $this->translator->trans('Store pickup', [], 'Admin.Shipping.Feature'),
             DeliveryType::PICKUP_POINT => $this->translator->trans('Pickup point (relay, locker, post office or carrier depot)', [], 'Admin.Shipping.Feature'),
         ];

@@ -826,11 +826,11 @@ Feature: Carrier management
       | zones            | zone1       |
       | deliveryType     | unspecified |
     When I create carrier "carrier2" with specified properties:
-      | name             | Carrier 2     |
-      | shippingHandling | false         |
-      | isFree           | true          |
-      | zones            | zone1         |
-      | deliveryType     | home_delivery |
+      | name             | Carrier 2        |
+      | shippingHandling | false            |
+      | isFree           | true             |
+      | zones            | zone1            |
+      | deliveryType     | address_delivery |
     When I create carrier "carrier3" with specified properties:
       | name             | Carrier 3    |
       | shippingHandling | false        |
@@ -846,7 +846,7 @@ Feature: Carrier management
     Then carrier "carrier1" should have the following properties:
       | deliveryType | unspecified |
     Then carrier "carrier2" should have the following properties:
-      | deliveryType | home_delivery |
+      | deliveryType | address_delivery |
     Then carrier "carrier3" should have the following properties:
       | deliveryType | store_pickup |
     Then carrier "carrier4" should have the following properties:
@@ -863,11 +863,11 @@ Feature: Carrier management
 
   Scenario: Partially editing carrier with delivery type
     When I create carrier "carrier1" with specified properties:
-      | name             | Carrier 1     |
-      | shippingHandling | false         |
-      | isFree           | true          |
-      | zones            | zone1         |
-      | deliveryType     | home_delivery |
+      | name             | Carrier 1        |
+      | shippingHandling | false            |
+      | isFree           | true             |
+      | zones            | zone1            |
+      | deliveryType     | address_delivery |
     When I edit carrier "carrier1" with specified properties:
       | deliveryType | store_pickup |
     Then carrier "carrier1" should have the following properties:
@@ -904,13 +904,13 @@ Feature: Carrier management
     When I update order "bo_order1" Tracking number to "TEST1234" and Carrier to "carrier1"
     Then order "bo_order1" has Tracking number "TEST1234"
     When I edit carrier "carrier1" with specified properties I get a new carrier referenced as "newCarrier1":
-      | deliveryType | home_delivery |
+      | deliveryType | address_delivery |
     Then carrier "carrier1" should have the following properties:
       | deliveryType | pickup_point |
       | ordersCount  | 1            |
     Then carrier "newCarrier1" should have the following properties:
-      | deliveryType | home_delivery |
-      | ordersCount  | 0             |
+      | deliveryType | address_delivery |
+      | ordersCount  | 0                |
 
   Scenario: New version of a carrier with an order linked keeps its delivery type
     Given email sending is disabled
@@ -956,13 +956,13 @@ Feature: Carrier management
 
   Scenario: Partially editing carrier with invalid delivery type
     When I create carrier "carrier1" with specified properties:
-      | name             | Carrier 1     |
-      | shippingHandling | false         |
-      | isFree           | true          |
-      | zones            | zone1         |
-      | deliveryType     | home_delivery |
+      | name             | Carrier 1        |
+      | shippingHandling | false            |
+      | isFree           | true             |
+      | zones            | zone1            |
+      | deliveryType     | address_delivery |
     When I edit carrier "carrier1" with specified properties:
-      | deliveryType | Home_Delivery |
+      | deliveryType | Address_Delivery |
     Then carrier should throw an error with error code "INVALID_DELIVERY_TYPE"
     Then carrier "carrier1" should have the following properties:
-      | deliveryType | home_delivery |
+      | deliveryType | address_delivery |

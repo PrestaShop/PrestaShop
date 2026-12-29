@@ -13,7 +13,7 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\Exception\CarrierConstraintExcepti
 /**
  * Tells where the customer gets an order shipped with a carrier
  *
- * It does not tell whether an address is needed: an invoice needs one for every type.
+ * It does not tell whether an address is needed: the invoice needs one, and a carrier can need one for a pickup too.
  */
 final class DeliveryType
 {
@@ -25,7 +25,7 @@ final class DeliveryType
     /**
      * Delivered to the address that the customer gives, by a carrier or by the merchant
      */
-    public const HOME_DELIVERY = 'home_delivery';
+    public const ADDRESS_DELIVERY = 'address_delivery';
 
     /**
      * Collected at a location of the merchant: store, showroom or warehouse
@@ -42,7 +42,7 @@ final class DeliveryType
      */
     public const AVAILABLE_VALUES = [
         self::UNSPECIFIED,
-        self::HOME_DELIVERY,
+        self::ADDRESS_DELIVERY,
         self::STORE_PICKUP,
         self::PICKUP_POINT,
     ];
