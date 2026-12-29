@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Integration\Core\Grid\Query;
 
 use Doctrine\DBAL\Connection;
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
 use PrestaShop\PrestaShop\Core\Grid\Query\CarrierQueryBuilder;
 use PrestaShop\PrestaShop\Core\Grid\Query\DoctrineSearchCriteriaApplicator;
 use PrestaShop\PrestaShop\Core\Grid\Search\SearchCriteria;
@@ -101,6 +102,54 @@ class CarrierQueryBuilderTest extends KernelTestCase
             (int) $rows[0]['id_reference'],
             'The filtered row does not carry the reference it was selected by.'
         );
+    }
+
+    public function testTheGridExposesAndFiltersTheDeliveryType(): void
+    {
+        $carrierIds = array_keys($this->referencesByCarrierId());
+        self::assertGreaterThan(
+            1,
+            count($carrierIds),
+            'Fewer than two carriers exist, so filtering could not be told apart from not filtering.'
+        );
+        $pickupPointCarrierId = $carrierIds[0];
+
+        $this->connection->beginTransaction();
+        try {
+            $this->connection->update(
+                $this->dbPrefix . 'carrier',
+                ['delivery_type' => DeliveryType::PICKUP_POINT],
+                ['id_carrier' => $pickupPointCarrierId]
+            );
+
+            $deliveryTypes = $this->fetchDeliveryTypes([]);
+            self::assertCount(count($carrierIds), $deliveryTypes);
+            self::assertSame(DeliveryType::PICKUP_POINT, $deliveryTypes[$pickupPointCarrierId]);
+            self::assertEmpty(array_diff($deliveryTypes, DeliveryType::AVAILABLE_VALUES));
+
+            self::assertSame(
+                [$pickupPointCarrierId => DeliveryType::PICKUP_POINT],
+                $this->fetchDeliveryTypes(['delivery_type' => DeliveryType::PICKUP_POINT])
+            );
+            self::assertSame(
+                array_diff_key($deliveryTypes, [$pickupPointCarrierId => true]),
+                $this->fetchDeliveryTypes(['delivery_type' => DeliveryType::UNSPECIFIED])
+            );
+        } finally {
+            $this->connection->rollBack();
+        }
+    }
+
+    /**
+     * @param array<string, mixed> $filters
+     *
+     * @return array<int, string> id_carrier => delivery_type
+     */
+    private function fetchDeliveryTypes(array $filters): array
+    {
+        $rows = $this->fetchRows($this->createSearchCriteria($filters, 'id_carrier', 'ASC', 50, 0));
+
+        return array_column($rows, 'delivery_type', 'id_carrier');
     }
 
     /**

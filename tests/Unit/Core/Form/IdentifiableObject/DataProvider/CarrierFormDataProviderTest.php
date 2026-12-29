@@ -17,6 +17,7 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\Query\GetCarrierForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Query\GetCarrierRanges;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\QueryResult\CarrierRangesCollection;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\QueryResult\EditableCarrier;
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\OutOfRangeBehavior;
 use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider\CarrierFormDataProvider;
 
@@ -57,6 +58,8 @@ class CarrierFormDataProviderTest extends TestCase
                         [1, 3],
                         [1, 2],
                         '/img/c/45.jkg',
+                        0,
+                        DeliveryType::PICKUP_POINT,
                     );
                 }
 
@@ -124,6 +127,7 @@ class CarrierFormDataProviderTest extends TestCase
                 'logo_preview' => '/img/c/45.jkg',
                 'tracking_url' => 'http://track.to',
                 'associated_shops' => [1, 3],
+                'delivery_type' => 'pickup_point',
             ],
             'shipping_settings' => [
                 'has_additional_handling_fee' => false,
@@ -184,6 +188,7 @@ class CarrierFormDataProviderTest extends TestCase
                 'grade' => 0,
                 'associated_shops' => [2, 4],
                 'group_access' => [1, 2, 3],
+                'delivery_type' => 'unspecified',
             ],
             'shipping_settings' => [
                 'has_additional_handling_fee' => false,

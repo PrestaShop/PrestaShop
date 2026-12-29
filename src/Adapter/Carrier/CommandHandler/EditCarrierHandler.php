@@ -103,6 +103,10 @@ class EditCarrierHandler implements EditCarrierHandlerInterface
             $newCarrier->range_behavior = (bool) $command->getRangeBehavior()->getValue();
         }
 
+        if (null !== $command->getDeliveryType()) {
+            $newCarrier->delivery_type = $command->getDeliveryType()->getValue();
+        }
+
         $this->carrierValidator->validate($newCarrier);
         if ($command->getAssociatedGroupIds()) {
             $this->carrierValidator->validateGroupsExist($command->getAssociatedGroupIds());

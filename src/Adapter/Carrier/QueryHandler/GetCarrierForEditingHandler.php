@@ -11,6 +11,7 @@ use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsQueryHandler;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Query\GetCarrierForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\QueryHandler\GetCarrierForEditingHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\QueryResult\EditableCarrier;
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
 
 /**
  * Handles query which gets carrier
@@ -58,6 +59,8 @@ final class GetCarrierForEditingHandler implements GetCarrierForEditingHandlerIn
             $zones,
             $logoPath,
             $this->carrierRepository->getOrdersCount($query->getCarrierId()),
+            // Without the strict SQL mode, MySQL stores an empty string when a raw query writes an unknown ENUM value
+            ((string) $carrier->delivery_type) ?: DeliveryType::UNSPECIFIED,
         );
     }
 }

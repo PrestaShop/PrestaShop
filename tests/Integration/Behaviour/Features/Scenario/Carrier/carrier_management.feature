@@ -817,3 +817,152 @@ Feature: Carrier management
     When I edit carrier "carrier1" with specified properties:
       | zones     |     |
     Then carrier should throw an error with error code "INVALID_ZONE_MISSING"
+
+  Scenario: Adding new Carrier with each delivery type
+    When I create carrier "carrier1" with specified properties:
+      | name             | Carrier 1   |
+      | shippingHandling | false       |
+      | isFree           | true        |
+      | zones            | zone1       |
+      | deliveryType     | unspecified |
+    When I create carrier "carrier2" with specified properties:
+      | name             | Carrier 2        |
+      | shippingHandling | false            |
+      | isFree           | true             |
+      | zones            | zone1            |
+      | deliveryType     | address_delivery |
+    When I create carrier "carrier3" with specified properties:
+      | name             | Carrier 3    |
+      | shippingHandling | false        |
+      | isFree           | true         |
+      | zones            | zone1        |
+      | deliveryType     | store_pickup |
+    When I create carrier "carrier4" with specified properties:
+      | name             | Carrier 4    |
+      | shippingHandling | false        |
+      | isFree           | true         |
+      | zones            | zone1        |
+      | deliveryType     | pickup_point |
+    Then carrier "carrier1" should have the following properties:
+      | deliveryType | unspecified |
+    Then carrier "carrier2" should have the following properties:
+      | deliveryType | address_delivery |
+    Then carrier "carrier3" should have the following properties:
+      | deliveryType | store_pickup |
+    Then carrier "carrier4" should have the following properties:
+      | deliveryType | pickup_point |
+
+  Scenario: Adding new Carrier without a delivery type
+    When I create carrier "carrier1" with specified properties:
+      | name             | Carrier 1 |
+      | shippingHandling | false     |
+      | isFree           | true      |
+      | zones            | zone1     |
+    Then carrier "carrier1" should have the following properties:
+      | deliveryType | unspecified |
+
+  Scenario: Partially editing carrier with delivery type
+    When I create carrier "carrier1" with specified properties:
+      | name             | Carrier 1        |
+      | shippingHandling | false            |
+      | isFree           | true             |
+      | zones            | zone1            |
+      | deliveryType     | address_delivery |
+    When I edit carrier "carrier1" with specified properties:
+      | deliveryType | store_pickup |
+    Then carrier "carrier1" should have the following properties:
+      | name         | Carrier 1    |
+      | deliveryType | store_pickup |
+    When I edit carrier "carrier1" with specified properties:
+      | name | Carrier 1 new |
+    Then carrier "carrier1" should have the following properties:
+      | name         | Carrier 1 new |
+      | deliveryType | store_pickup  |
+
+  Scenario: Editing the delivery type of a carrier with an order linked
+    Given email sending is disabled
+    Given the current currency is "USD"
+    And country "US" is enabled
+    And the module "dummy_payment" is installed
+    And I am logged in as "test@prestashop.com" employee
+    And there is customer "testCustomer" with email "pub@prestashop.com"
+    And customer "testCustomer" has address in "US" country
+    And I create an empty cart "dummy_cart" for customer "testCustomer"
+    And I select "US" address as delivery and invoice address for customer "testCustomer" in cart "dummy_cart"
+    And I add 2 products "Mug The best is yet to come" to the cart "dummy_cart"
+    And I add order "bo_order1" with the following details:
+      | cart                | dummy_cart                 |
+      | message             | test                       |
+      | payment module name | dummy_payment              |
+      | status              | Awaiting bank wire payment |
+    When I create carrier "carrier1" with specified properties:
+      | name             | Carrier 1    |
+      | shippingHandling | false        |
+      | isFree           | true         |
+      | zones            | zone1        |
+      | deliveryType     | pickup_point |
+    When I update order "bo_order1" Tracking number to "TEST1234" and Carrier to "carrier1"
+    Then order "bo_order1" has Tracking number "TEST1234"
+    When I edit carrier "carrier1" with specified properties I get a new carrier referenced as "newCarrier1":
+      | deliveryType | address_delivery |
+    Then carrier "carrier1" should have the following properties:
+      | deliveryType | pickup_point |
+      | ordersCount  | 1            |
+    Then carrier "newCarrier1" should have the following properties:
+      | deliveryType | address_delivery |
+      | ordersCount  | 0                |
+
+  Scenario: New version of a carrier with an order linked keeps its delivery type
+    Given email sending is disabled
+    Given the current currency is "USD"
+    And country "US" is enabled
+    And the module "dummy_payment" is installed
+    And I am logged in as "test@prestashop.com" employee
+    And there is customer "testCustomer" with email "pub@prestashop.com"
+    And customer "testCustomer" has address in "US" country
+    And I create an empty cart "dummy_cart" for customer "testCustomer"
+    And I select "US" address as delivery and invoice address for customer "testCustomer" in cart "dummy_cart"
+    And I add 2 products "Mug The best is yet to come" to the cart "dummy_cart"
+    And I add order "bo_order1" with the following details:
+      | cart                | dummy_cart                 |
+      | message             | test                       |
+      | payment module name | dummy_payment              |
+      | status              | Awaiting bank wire payment |
+    When I create carrier "carrier1" with specified properties:
+      | name             | Carrier 1    |
+      | shippingHandling | false        |
+      | isFree           | true         |
+      | zones            | zone1        |
+      | deliveryType     | pickup_point |
+    When I update order "bo_order1" Tracking number to "TEST1234" and Carrier to "carrier1"
+    Then order "bo_order1" has Tracking number "TEST1234"
+    When I edit carrier "carrier1" with specified properties I get a new carrier referenced as "newCarrier1":
+      | name | Carrier 1 new |
+    Then carrier "carrier1" should have the following properties:
+      | name         | Carrier 1    |
+      | deliveryType | pickup_point |
+    Then carrier "newCarrier1" should have the following properties:
+      | name         | Carrier 1 new |
+      | deliveryType | pickup_point  |
+
+  Scenario: Add a new carrier with an invalid delivery type
+    When I create carrier "carrier1" with specified properties:
+      | name             | Carrier 1 |
+      | shippingHandling | false     |
+      | isFree           | true      |
+      | zones            | zone1     |
+      | deliveryType     | home      |
+    Then carrier should throw an error with error code "INVALID_DELIVERY_TYPE"
+
+  Scenario: Partially editing carrier with invalid delivery type
+    When I create carrier "carrier1" with specified properties:
+      | name             | Carrier 1        |
+      | shippingHandling | false            |
+      | isFree           | true             |
+      | zones            | zone1            |
+      | deliveryType     | address_delivery |
+    When I edit carrier "carrier1" with specified properties:
+      | deliveryType | Address_Delivery |
+    Then carrier should throw an error with error code "INVALID_DELIVERY_TYPE"
+    Then carrier "carrier1" should have the following properties:
+      | deliveryType | address_delivery |

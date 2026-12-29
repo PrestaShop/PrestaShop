@@ -96,6 +96,7 @@ CREATE TABLE `PREFIX_carrier` (
   `need_range` tinyint(1) unsigned NOT NULL DEFAULT '0',
   `external_module_name` varchar(64) DEFAULT NULL,
   `shipping_method` int(2) NOT NULL DEFAULT '0',
+  `delivery_type` ENUM('unspecified', 'address_delivery', 'store_pickup', 'pickup_point') NOT NULL DEFAULT 'unspecified',
   `position` int(10) unsigned NOT NULL DEFAULT '0',
   `max_width` int(10) DEFAULT '0',
   `max_height` int(10) DEFAULT '0',

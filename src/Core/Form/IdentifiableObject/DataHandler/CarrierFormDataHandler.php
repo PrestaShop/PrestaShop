@@ -12,6 +12,7 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\Command\EditCarrierCommand;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Command\SetCarrierRangesCommand;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Command\SetCarrierTaxRuleGroupCommand;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\CarrierId;
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
@@ -51,6 +52,7 @@ class CarrierFormDataHandler implements FormDataHandlerInterface
             $data['size_weight_settings']['max_depth'] ?? 0,
             $data['size_weight_settings']['max_weight'] ?? 0,
             $logoPath,
+            $data['general_settings']['delivery_type'] ?? DeliveryType::UNSPECIFIED,
         ));
 
         // Then, we need to add ranges for this carrier
@@ -92,6 +94,11 @@ class CarrierFormDataHandler implements FormDataHandlerInterface
         $logo = $data['general_settings']['logo'];
         if ($logo instanceof UploadedFile) {
             $command->setLogoPathName($logo->getPathname());
+        }
+
+        // A module can remove the field from the form, the stored delivery type must then stay as it is
+        if (isset($data['general_settings']['delivery_type'])) {
+            $command->setDeliveryType($data['general_settings']['delivery_type']);
         }
 
         /** @var CarrierId $carrierId */

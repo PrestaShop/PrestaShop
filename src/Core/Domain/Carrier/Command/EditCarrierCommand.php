@@ -10,6 +10,7 @@ namespace PrestaShop\PrestaShop\Core\Domain\Carrier\Command;
 
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Exception\CarrierConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\CarrierId;
+use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\DeliveryType;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\OutOfRangeBehavior;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\ShippingMethod;
 use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\ShopException;
@@ -39,6 +40,7 @@ class EditCarrierCommand
     private ?ShippingMethod $shippingMethod;
     private ?int $idTaxRuleGroup;
     private ?OutOfRangeBehavior $rangeBehavior;
+    private ?DeliveryType $deliveryType;
     /** @var int[] */
     private ?array $zones;
 
@@ -260,6 +262,23 @@ class EditCarrierCommand
     public function setRangeBehavior(int $rangeBehavior): self
     {
         $this->rangeBehavior = new OutOfRangeBehavior($rangeBehavior);
+
+        return $this;
+    }
+
+    public function getDeliveryType(): ?DeliveryType
+    {
+        return $this->deliveryType ?? null;
+    }
+
+    /**
+     * @param value-of<DeliveryType::AVAILABLE_VALUES> $deliveryType
+     *
+     * @throws CarrierConstraintException
+     */
+    public function setDeliveryType(string $deliveryType): self
+    {
+        $this->deliveryType = new DeliveryType($deliveryType);
 
         return $this;
     }
