@@ -101,22 +101,13 @@ abstract class AdminStatsTabControllerCore extends AdminController
     {
         $tpl = $this->createTemplate('engines.tpl');
 
-        $autoclean_period = [
-            'never' => $this->trans('Never', [], 'Admin.Global'),
-            'week' => $this->trans('Week', [], 'Admin.Global'),
-            'month' => $this->trans('Month', [], 'Admin.Global'),
-            'year' => $this->trans('Year', [], 'Admin.Global'),
-        ];
-
         $tpl->assign([
             'current' => self::$currentIndex,
             'token' => $this->token,
             'graph_engine' => Configuration::get('PS_STATS_RENDER'),
             'grid_engine' => Configuration::get('PS_STATS_GRID_RENDER'),
-            'auto_clean' => Configuration::get('PS_STATS_OLD_CONNECT_AUTO_CLEAN'),
             'array_graph_engines' => ModuleGraphEngine::getGraphEngines(),
             'array_grid_engines' => ModuleGridEngine::getGridEngines(),
-            'array_auto_clean' => $autoclean_period,
         ]);
 
         return $tpl->fetch();
@@ -213,7 +204,6 @@ abstract class AdminStatsTabControllerCore extends AdminController
                 self::$currentIndex .= '&module=' . Tools::getValue('module');
                 Configuration::updateValue('PS_STATS_RENDER', Tools::getValue('PS_STATS_RENDER', Configuration::get('PS_STATS_RENDER')));
                 Configuration::updateValue('PS_STATS_GRID_RENDER', Tools::getValue('PS_STATS_GRID_RENDER', Configuration::get('PS_STATS_GRID_RENDER')));
-                Configuration::updateValue('PS_STATS_OLD_CONNECT_AUTO_CLEAN', Tools::getValue('PS_STATS_OLD_CONNECT_AUTO_CLEAN', Configuration::get('PS_STATS_OLD_CONNECT_AUTO_CLEAN')));
             } else {
                 $this->errors[] = $this->trans('You do not have permission to edit this.', [], 'Admin.Notifications.Error');
             }

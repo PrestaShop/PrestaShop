@@ -167,9 +167,6 @@ class ConnectionCore extends ObjectModel
 				ORDER BY `date_add` DESC';
         $result = Db::getInstance()->getRow($sql, false);
         if (empty($result['id_guest']) && (int) $cookie->id_guest) {
-            // The old connections details are removed from the database in order to spare some memory
-            Connection::cleanConnectionsPages();
-
             $referer = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '';
             $arrayUrl = parse_url($referer);
             if (!isset($arrayUrl['host']) || preg_replace('/^www./', '', $arrayUrl['host']) == preg_replace('/^www./', '', Tools::getHttpHost(false, false))) {
@@ -222,9 +219,16 @@ class ConnectionCore extends ObjectModel
 
     /**
      * Clean connections page.
+     *
+     * @deprecated Since 9.3 and will be removed in 10.0, it is not called on a new connection anymore
      */
     public static function cleanConnectionsPages()
     {
+        @trigger_error(sprintf(
+            '%s is deprecated since 9.3 and will be removed in 10.0.',
+            __METHOD__
+        ), E_USER_DEPRECATED);
+
         $period = Configuration::get('PS_STATS_OLD_CONNECT_AUTO_CLEAN');
 
         if ($period === 'week') {

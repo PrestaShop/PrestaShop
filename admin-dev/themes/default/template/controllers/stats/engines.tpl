@@ -33,15 +33,6 @@
 				{/if}
 			</div>
 
-			<div class="form-group">
-				<label for="engine_auto_clean">{l s='Auto-clean period'}</label>
-				<select name="PS_STATS_OLD_CONNECT_AUTO_CLEAN" id="engine_auto_clean">
-					{foreach $array_auto_clean as $k => $value}
-						<option value="{$k}" {if $k == $auto_clean}selected="selected"{/if}>{$value}</option>
-					{/foreach}
-				</select>
-			</div>
-
 			<p>
 				<input type="submit" value="{l s='Save' d='Admin.Actions'}" name="submitSettings" id="submitSettings" class="btn btn-default" />
 			</p>
