@@ -17,6 +17,7 @@ use PrestaShop\PrestaShop\Adapter\Shop\Context as ShopContext;
 use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
 use PrestaShop\PrestaShop\Core\Module\ModuleManager;
 use PrestaShopBundle\Service\Command\ModuleActionProcess;
+use PrestaShopBundle\Service\Command\ModuleZipSource;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -37,6 +38,7 @@ abstract class AbstractModuleActionCommand extends AbstractModuleCommand
         #[Autowire(service: 'prestashop.adapter.legacy_context_loader')]
         LegacyContextLoader $legacyContextLoader,
         protected readonly ModuleManager $moduleManager,
+        private readonly ?ModuleZipSource $moduleZipSource = null,
         private readonly ?ModuleActionProcess $moduleActionProcess = null,
     ) {
         parent::__construct($translator, $context, $contextBuilderPreparer, $configuration, $shopContext, $legacyContextLoader);
@@ -62,6 +64,10 @@ abstract class AbstractModuleActionCommand extends AbstractModuleCommand
                 InputOption::VALUE_NONE,
                 'Skip installing/uninstalling module overrides'
             );
+
+        if (in_array($action, ['install', 'upgrade'], true)) {
+            $this->addOption('from-zip', null, InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Use a local ZIP archive or an HTTP(S) URL. For multiple modules, repeat --from-zip=module:archive for each module with a ZIP source.');
+        }
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -73,14 +79,19 @@ abstract class AbstractModuleActionCommand extends AbstractModuleCommand
         $skipOverrides = (bool) $input->getOption('skip-overrides');
         $moduleNames = $input->getArgument('modules');
         $action = $this->getAction();
+        $zipOptions = $input->hasOption('from-zip') ? (array) $input->getOption('from-zip') : [];
+        $zipSources = $this->parseZipSources($moduleNames, $zipOptions);
+        if ($zipSources === null) {
+            return Command::INVALID;
+        }
 
-        // Upgrade scripts declare global functions based only on the version.
-        if (count($moduleNames) > 1 && $action === 'upgrade') {
+        // Upgrade scripts declare global functions. ZIP sources also disable competing hooks for the current process.
+        if (count($moduleNames) > 1 && ($action === 'upgrade' || $zipSources !== [])) {
             if ($this->moduleActionProcess === null) {
                 throw new LogicException('A process runner is required for isolated module actions.');
             }
 
-            return $this->moduleActionProcess->run((string) $this->getName(), $moduleNames, $input, $output);
+            return $this->moduleActionProcess->run((string) $this->getName(), $moduleNames, $zipSources, $input, $output);
         }
 
         $hasErrors = false;
@@ -92,10 +103,18 @@ abstract class AbstractModuleActionCommand extends AbstractModuleCommand
 
         try {
             foreach ($moduleNames as $moduleName) {
+                $zipSource = $zipSources[$moduleName] ?? null;
+                $zipPath = null;
                 try {
+                    if ($zipSource !== null) {
+                        if ($this->moduleZipSource === null) {
+                            throw new LogicException('A ZIP source service is required for --from-zip.');
+                        }
+                        $zipPath = $this->moduleZipSource->prepare($zipSource, $moduleName);
+                    }
                     // A failing module must not prevent the remaining modules
                     // in a bulk action from being processed.
-                    if (!$this->executeModuleAction($action, $moduleName)) {
+                    if (!$this->executeModuleAction($action, $moduleName, $zipPath)) {
                         $hasErrors = true;
                     }
                 } catch (Throwable $e) {
@@ -113,6 +132,8 @@ abstract class AbstractModuleActionCommand extends AbstractModuleCommand
                         ),
                         'error'
                     );
+                } finally {
+                    ModuleZipSource::cleanup($zipSource, $zipPath);
                 }
             }
         } finally {
@@ -124,9 +145,44 @@ abstract class AbstractModuleActionCommand extends AbstractModuleCommand
         return $hasErrors ? Command::FAILURE : Command::SUCCESS;
     }
 
-    private function executeModuleAction(string $action, string $moduleName): bool
+    /**
+     * @param list<string> $modules
+     * @param list<string> $options
+     *
+     * @return array<string, string>|null
+     */
+    private function parseZipSources(array $modules, array $options): ?array
     {
-        if ($this->moduleManager->{$action}($moduleName)) {
+        if (count($modules) === 1 && count($options) === 1 && $options[0] !== '' && !str_starts_with($options[0], $modules[0] . ':')) {
+            return [$modules[0] => $options[0]];
+        }
+
+        $sources = [];
+        foreach ($options as $option) {
+            [$module, $source] = array_pad(explode(':', $option, 2), 2, '');
+            if (!in_array($module, $modules, true) || $source === '') {
+                $this->displayMessage($this->translator->trans('Invalid --from-zip value. Use --from-zip=module:archive for a requested module.', [], 'Admin.Modules.Notification'), 'error');
+
+                return null;
+            }
+            if (isset($sources[$module])) {
+                $this->displayMessage($this->translator->trans('A ZIP archive has already been provided for module "%module%".', ['%module%' => $module], 'Admin.Modules.Notification'), 'error');
+
+                return null;
+            }
+            $sources[$module] = $source;
+        }
+
+        return $sources;
+    }
+
+    private function executeModuleAction(string $action, string $moduleName, ?string $zipPath): bool
+    {
+        $succeeded = $zipPath === null
+            ? $this->moduleManager->{$action}($moduleName)
+            : $this->moduleManager->{$action}($moduleName, $zipPath);
+
+        if ($succeeded) {
             $this->displayMessage(
                 $this->translator->trans(
                     '%action% action on module %module% succeeded.',

@@ -36,7 +36,7 @@ final class ModuleActionProcess
      * @param list<string> $modules
      * @param array<string, string> $zipSources ZIP sources keyed by module name
      */
-    public function run(string $command, array $modules, InputInterface $input, OutputInterface $output): int
+    public function run(string $command, array $modules, array $zipSources, InputInterface $input, OutputInterface $output): int
     {
         $errorOutput = $output instanceof ConsoleOutputInterface ? $output->getErrorOutput() : $output;
         $errorStyle = new SymfonyStyle($input, $errorOutput);
@@ -50,9 +50,15 @@ final class ModuleActionProcess
         $status = Command::SUCCESS;
         try {
             foreach ($modules as $module) {
+                $moduleArguments = $arguments;
+                if (isset($zipSources[$module])) {
+                    // Pass the module prefix so the child sees exactly the same mapping, even for paths containing colons.
+                    $moduleArguments[] = '--from-zip=' . $module . ':' . $zipSources[$module];
+                }
+
                 try {
                     $process = new Process(
-                        [...$arguments, '--', $module],
+                        [...$moduleArguments, '--', $module],
                         env: [SymfonyCacheClearer::DEFER_CLEAR_ENV => '1'],
                         timeout: null,
                     );
@@ -92,6 +98,11 @@ final class ModuleActionProcess
             '--env=' . $input->getParameterOption(['--env', '-e'], getenv('SYMFONY_ENV') ?: 'dev', true),
             '--app-id=' . $input->getParameterOption('--app-id', getenv('APP_ID') ?: 'admin', true),
         ];
+        foreach (['id_shop', 'id_shop_group'] as $option) {
+            if ($input->hasOption($option) && $input->getOption($option) !== null) {
+                $arguments[] = '--' . $option . '=' . $input->getOption($option);
+            }
+        }
         foreach (['no-debug', 'skip-overrides'] as $option) {
             if ($input->hasOption($option) && $input->getOption($option)) {
                 $arguments[] = '--' . $option;

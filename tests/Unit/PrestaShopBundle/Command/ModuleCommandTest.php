@@ -15,7 +15,9 @@ use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\HookManager;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
+use PrestaShop\PrestaShop\Adapter\LegacyContextLoader;
 use PrestaShop\PrestaShop\Adapter\Module\Configuration\ModuleSelfConfigurator;
+use PrestaShop\PrestaShop\Adapter\Shop\Context as ShopContext;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
 use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
@@ -23,7 +25,10 @@ use PrestaShop\PrestaShop\Core\Domain\Module\Query\GetModuleInfos;
 use PrestaShop\PrestaShop\Core\Domain\Module\QueryResult\ModuleInfos;
 use PrestaShop\PrestaShop\Core\Module\ModuleManager;
 use PrestaShop\PrestaShop\Core\Module\SourceHandler\ZipSourceHandler;
+use PrestaShopBundle\Command\InstallModuleCommand;
 use PrestaShopBundle\Command\ModuleCommand;
+use PrestaShopBundle\Command\UpgradeModuleCommand;
+use PrestaShopBundle\Service\Command\ModuleZipSource;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
@@ -130,7 +135,10 @@ class ModuleCommandTest extends TestCase
         $this->assertStringContainsString('Unknown module action', $this->tester->getDisplay());
     }
 
-    public function testInstallsFromLocalZipAndDisablesOtherModuleSources(): void
+    /**
+     * @dataProvider commandVariants
+     */
+    public function testInstallsFromLocalZipAndDisablesOtherModuleSources(bool $dedicated): void
     {
         $zipPath = $this->createModuleZip('mymodule');
 
@@ -156,33 +164,74 @@ class ModuleCommandTest extends TestCase
                 return true;
             });
 
-        $exitCode = $this->tester->execute(['action' => 'install', 'module name' => 'mymodule', '--from-zip' => $zipPath]);
+        $exitCode = $dedicated
+            ? $this->createTester(action: 'install')->execute(['modules' => ['mymodule'], '--from-zip' => $zipPath])
+            : $this->tester->execute(['action' => 'install', 'module name' => 'mymodule', '--from-zip' => $zipPath]);
 
         $this->assertSame(Command::SUCCESS, $exitCode);
         $this->assertFileExists($zipPath);
     }
 
-    public function testUpgradesFromRemoteZipAndRemovesTheDownload(): void
+    /**
+     * @dataProvider remoteZipCases
+     */
+    public function testUpgradesFromRemoteZipAndRemovesTheDownload(bool $dedicated, bool $upgraded): void
     {
         $zipContent = file_get_contents($this->createModuleZip('mymodule'));
-        $tester = $this->createTester(new MockHttpClient(new MockResponse($zipContent, ['http_code' => 200])));
+        $tester = $this->createTester(new MockHttpClient(new MockResponse($zipContent, ['http_code' => 200])), $dedicated ? 'upgrade' : null);
 
         $downloadedPath = null;
         $this->moduleManager
             ->expects($this->once())
             ->method('upgrade')
             ->with('mymodule', $this->isType('string'))
-            ->willReturnCallback(function (string $name, string $source) use (&$downloadedPath, $zipContent): bool {
+            ->willReturnCallback(function (string $name, string $source) use (&$downloadedPath, $zipContent, $upgraded): bool {
                 $downloadedPath = $source;
                 $this->assertSame($zipContent, file_get_contents($source));
 
-                return true;
+                return $upgraded;
             });
 
-        $exitCode = $tester->execute(['action' => 'upgrade', 'module name' => 'mymodule', '--from-zip' => 'https://example.com/mymodule.zip']);
+        $arguments = $dedicated ? ['modules' => ['mymodule']] : ['action' => 'upgrade', 'module name' => 'mymodule'];
+        $url = 'https://example.com/mymodule.zip';
+        $exitCode = $tester->execute($arguments + ['--from-zip' => $dedicated ? [$url] : $url]);
 
-        $this->assertSame(Command::SUCCESS, $exitCode);
+        $this->assertSame($upgraded ? Command::SUCCESS : Command::FAILURE, $exitCode);
         $this->assertFileDoesNotExist($downloadedPath);
+    }
+
+    public static function commandVariants(): iterable
+    {
+        yield 'legacy' => [false];
+        yield 'dedicated' => [true];
+    }
+
+    public static function remoteZipCases(): iterable
+    {
+        yield 'legacy success' => [false, true];
+        yield 'dedicated success' => [true, true];
+        yield 'dedicated failure' => [true, false];
+    }
+
+    /**
+     * @dataProvider invalidBulkZipSources
+     */
+    public function testDedicatedCommandRejectsInvalidBulkZipSources(array $sources, string $message): void
+    {
+        $this->moduleManager->expects($this->never())->method('install');
+        $this->hookManager->expects($this->never())->method('getHookedModuleIds');
+        $tester = $this->createTester(action: 'install');
+
+        $this->assertSame(Command::INVALID, $tester->execute(['modules' => ['first', 'second'], '--from-zip' => $sources]));
+        $this->assertStringContainsString($message, $tester->getDisplay());
+    }
+
+    public static function invalidBulkZipSources(): iterable
+    {
+        yield 'missing name' => [['unused.zip'], 'module:archive'];
+        yield 'unknown module' => [['unknown:unused.zip'], 'module:archive'];
+        yield 'missing source' => [['first:'], 'module:archive'];
+        yield 'duplicate module' => [['first:one.zip', 'first:two.zip'], 'already been provided'];
     }
 
     public function testFailsWhenTheDownloadFails(): void
@@ -276,7 +325,7 @@ class ModuleCommandTest extends TestCase
         return $zipPath;
     }
 
-    private function createTester(?HttpClientInterface $httpClient = null): CommandTester
+    private function createTester(?HttpClientInterface $httpClient = null, ?string $action = null): CommandTester
     {
         $legacyContext = $this->createMock(LegacyContext::class);
         $context = $this->createMock(Context::class);
@@ -292,21 +341,44 @@ class ModuleCommandTest extends TestCase
             static fn (string $id, array $parameters = []) => strtr($id, $parameters)
         );
 
-        $command = new ModuleCommand(
-            $translator,
-            $legacyContext,
-            $this->createMock(ModuleSelfConfigurator::class),
-            $this->moduleManager,
-            $this->createMock(ContextBuilderPreparer::class),
-            $configuration,
-            $this->queryBus,
-            new ZipSourceHandler($this->workDir . '/modules', $translator),
-            $httpClient ?? new MockHttpClient(),
-            $this->hookManager,
-        );
+        $zipHandler = new ZipSourceHandler($this->workDir . '/modules', $translator);
+        $httpClient ??= new MockHttpClient();
+        $contextBuilderPreparer = $this->createMock(ContextBuilderPreparer::class);
+        $command = match ($action) {
+            'install', 'upgrade' => $this->createDedicatedCommand($action, [
+                $translator,
+                $legacyContext,
+                $contextBuilderPreparer,
+                $configuration,
+                $this->createMock(ShopContext::class),
+                $this->createMock(LegacyContextLoader::class),
+                $this->moduleManager,
+            ], new ModuleZipSource($zipHandler, $httpClient, $this->hookManager, $translator)),
+            default => new ModuleCommand(
+                $translator,
+                $legacyContext,
+                $this->createMock(ModuleSelfConfigurator::class),
+                $this->moduleManager,
+                $contextBuilderPreparer,
+                $configuration,
+                $this->queryBus,
+                $zipHandler,
+                $httpClient,
+                $this->hookManager,
+            ),
+        };
         // The command relies on the "formatter" helper provided by the default helper set.
         $command->setApplication(new Application());
 
         return new CommandTester($command);
+    }
+
+    private function createDedicatedCommand(string $action, array $arguments, ModuleZipSource $source): Command
+    {
+        if ($action === 'install') {
+            return new InstallModuleCommand(...[...$arguments, $source]);
+        }
+
+        return new UpgradeModuleCommand(...[...$arguments, $source]);
     }
 }

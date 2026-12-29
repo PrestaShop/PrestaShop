@@ -50,6 +50,9 @@ services:
     tags:
       - 'console.command'
 
+  PrestaShopBundle\Service\Command\ModuleZipSource:
+    autowire: true
+
   PrestaShopBundle\Service\Command\ModuleActionProcess:
     autowire: true
     arguments:

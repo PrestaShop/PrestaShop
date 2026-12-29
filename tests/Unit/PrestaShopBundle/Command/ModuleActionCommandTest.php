@@ -255,6 +255,53 @@ class ModuleActionCommandTest extends TestCase
         $this->assertSame('broken upgrade failed', trim($tester->getErrorOutput()));
     }
 
+    /**
+     * @dataProvider zipCommandClasses
+     */
+    public function testBulkZipSourcesAreMatchedByModuleName(string $commandClass): void
+    {
+        [$translator, $context, $preparer, $configuration, $shopContext, $legacyContextLoader] = $this->dependencies();
+        $manager = $this->createMock(ModuleManager::class);
+        $manager->expects($this->never())->method('install');
+        $manager->expects($this->never())->method('upgrade');
+        $cacheClearer = $this->createMock(CacheClearerInterface::class);
+        $cacheClearer->expects($this->once())->method('clear');
+        $command = new $commandClass(
+            $translator,
+            $context,
+            $preparer,
+            $configuration,
+            $shopContext,
+            $legacyContextLoader,
+            $manager,
+            moduleActionProcess: new ModuleActionProcess(__DIR__ . '/Fixtures/module-upgrade-console.php', $cacheClearer, $translator),
+        );
+        $tester = $this->createCommandTester($command);
+
+        $input = [
+            'modules' => ['first', 'ordinary', 'last'],
+            '--from-zip' => ['last:https://example.com/last.zip', 'first:D:/my archives/first.zip'],
+            '--skip-overrides' => true,
+        ];
+        if ($commandClass === InstallModuleCommand::class) {
+            $command->addOption('id_shop_group', null, InputOption::VALUE_OPTIONAL);
+            $shopContext->expects($this->never())->method('setAllContext');
+            $input['--id_shop_group'] = '2';
+        }
+
+        $this->assertSame(Command::SUCCESS, $tester->execute($input));
+        $this->assertSame(
+            "first upgraded from D:/my archives/first.zip\nordinary upgraded\nlast upgraded from https://example.com/last.zip\n",
+            $tester->getDisplay(true)
+        );
+    }
+
+    public static function zipCommandClasses(): iterable
+    {
+        yield 'install' => [InstallModuleCommand::class];
+        yield 'upgrade' => [UpgradeModuleCommand::class];
+    }
+
     public function testBulkActionSuccess(): void
     {
         [$translator, $context, $preparer, $configuration, $shopContext, $legacyContextLoader] = $this->dependencies();
