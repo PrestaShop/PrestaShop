@@ -37,7 +37,12 @@
 </div>
 {else}
 <div class="form-group">
-	<div class="col-sm-6">
+	<div class="col-sm-6 js-simple-uploader"
+		{if isset($multiple) && isset($max_files)}
+			data-remaining-files="{$max_files - ($files|count)}"
+			data-limit-message="{l s='You can upload a maximum of %s files' sprintf=[$max_files]}"
+		{/if}
+	>
 		<input id="{$id|escape:'html':'UTF-8'}" type="file" name="{$name|escape:'html':'UTF-8'}{if isset ($multiple) && $multiple}[]{/if}"{if isset($multiple) && $multiple} multiple="multiple"{/if} class="hide" />
 		<div class="dummyfile input-group">
 			<span class="input-group-addon"><i class="icon-file"></i></span>
@@ -56,65 +61,4 @@
 		</div>
 	</div>
 </div>
-<script type="text/javascript">
-{if isset($multiple) && isset($max_files)}
-	var {$id|escape:'html':'UTF-8'}_max_files = {$max_files - ($files|count)};
-{/if}
-
-	$(function(){
-		$('#{$id|escape:'html':'UTF-8'}-selectbutton').on('click', function(e) {
-			$('#{$id|escape:'html':'UTF-8'}').trigger('click');
-		});
-
-		$('#{$id|escape:'html':'UTF-8'}-name').on('click', function(e) {
-			$('#{$id|escape:'html':'UTF-8'}').trigger('click');
-		});
-
-		$('#{$id|escape:'html':'UTF-8'}-name').on('dragenter', function(e) {
-			e.stopPropagation();
-			e.preventDefault();
-		});
-
-		$('#{$id|escape:'html':'UTF-8'}-name').on('dragover', function(e) {
-			e.stopPropagation();
-			e.preventDefault();
-		});
-
-		$('#{$id|escape:'html':'UTF-8'}-name').on('drop', function(e) {
-			e.preventDefault();
-			var files = e.originalEvent.dataTransfer.files;
-			$('#{$id|escape:'html':'UTF-8'}')[0].files = files;
-			$(this).val(files[0].name);
-		});
-
-		$('#{$id|escape:'html':'UTF-8'}').on('change', function(e) {
-			if ($(this)[0].files !== undefined)
-			{
-				var files = $(this)[0].files;
-				var name  = '';
-
-				$.each(files, function(index, value) {
-					name += value.name+', ';
-				});
-
-				$('#{$id|escape:'html':'UTF-8'}-name').val(name.slice(0, -2));
-			}
-			else // Internet Explorer 9 Compatibility
-			{
-				var name = $(this).val().split(/[\\/]/);
-				$('#{$id|escape:'html':'UTF-8'}-name').val(name[name.length-1]);
-			}
-		});
-
-		if (typeof {$id|escape:'html':'UTF-8'}_max_files !== 'undefined')
-		{
-			$('#{$id|escape:'html':'UTF-8'}').closest('form').on('submit', function(e) {
-				if ($('#{$id|escape:'html':'UTF-8'}')[0].files.length > {$id|escape:'html':'UTF-8'}_max_files) {
-					e.preventDefault();
-					alert('{l s='You can upload a maximum of %s files' sprintf=[$max_files]}');
-				}
-			});
-		}
-	});
-</script>
 {/if}
