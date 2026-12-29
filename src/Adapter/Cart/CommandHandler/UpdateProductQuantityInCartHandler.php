@@ -54,6 +54,7 @@ final class UpdateProductQuantityInCartHandler extends AbstractCartHandler imple
     {
         $cart = $this->getCart($command->getCartId());
         $this->contextStateManager
+            ->saveCurrentContext()
             ->setCart($cart)
             ->setShop(new Shop($cart->id_shop))
         ;

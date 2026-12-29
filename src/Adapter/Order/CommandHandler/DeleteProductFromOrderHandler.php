@@ -71,6 +71,7 @@ final class DeleteProductFromOrderHandler extends AbstractOrderCommandHandler im
         $cart = new Cart($order->id_cart);
 
         $this->contextStateManager
+            ->saveCurrentContext()
             ->setCart($cart)
             ->setCurrency(new Currency($order->id_currency))
             ->setCustomer(new Customer($order->id_customer))

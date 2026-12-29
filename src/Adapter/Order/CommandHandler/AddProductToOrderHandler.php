@@ -129,14 +129,15 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
         $combinationId = null !== $combination ? (int) $combination->id : 0;
 
         $this->contextStateManager
+            ->saveCurrentContext()
             ->setCurrency(new Currency($order->id_currency))
             ->setCustomer(new Customer($order->id_customer))
             ->setCart($cart)
             ->setShop(new Shop($order->id_shop))
         ;
 
-        $this->computingPrecision = $this->getPrecisionFromCart($cart);
         try {
+            $this->computingPrecision = $this->getPrecisionFromCart($cart);
             $this->checkProductInStock($product, $command, (int) $order->id_shop);
 
             $cartComparator = new CartProductsComparator($cart);

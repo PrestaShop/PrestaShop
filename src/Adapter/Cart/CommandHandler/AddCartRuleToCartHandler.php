@@ -49,6 +49,7 @@ final class AddCartRuleToCartHandler extends AbstractCartHandler implements AddC
         $cartRule = new CartRule($command->getCartRuleId()->getValue());
 
         $this->contextStateManager
+            ->saveCurrentContext()
             ->setCart($cart)
             ->setCurrency(new Currency($cart->id_currency))
             ->setLanguage($cart->getAssociatedLanguage())
@@ -56,30 +57,26 @@ final class AddCartRuleToCartHandler extends AbstractCartHandler implements AddC
             ->setShop(new Shop($cart->id_shop))
         ;
 
-        $errorMessage = $this->validateCartRule($cartRule, $cart);
+        try {
+            $errorMessage = $this->validateCartRule($cartRule, $cart);
 
-        if ($errorMessage) {
+            if ($errorMessage) {
+                throw new CartRuleValidityException($errorMessage);
+            }
+
+            $addResult = $cart->addCartRule($cartRule->id);
+
+            // addCartRule() can return: true (success), false (failure), or string (error message)
+            if (is_string($addResult)) {
+                throw new CartRuleValidityException($addResult);
+            }
+
+            if (!$addResult) {
+                throw new CartException('Failed to add cart rule to cart.');
+            }
+        } finally {
             $this->contextStateManager->restorePreviousContext();
-
-            throw new CartRuleValidityException($errorMessage);
         }
-
-        $addResult = $cart->addCartRule($cartRule->id);
-
-        // addCartRule() can return: true (success), false (failure), or string (error message)
-        if (is_string($addResult)) {
-            $this->contextStateManager->restorePreviousContext();
-
-            throw new CartRuleValidityException($addResult);
-        }
-
-        if (!$addResult) {
-            $this->contextStateManager->restorePreviousContext();
-
-            throw new CartException('Failed to add cart rule to cart.');
-        }
-
-        $this->contextStateManager->restorePreviousContext();
     }
 
     /**

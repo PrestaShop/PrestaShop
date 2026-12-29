@@ -56,11 +56,11 @@ final class UpdateProductInOrderHandler extends AbstractOrderCommandHandler impl
      */
     public function handle(UpdateProductInOrderCommand $command)
     {
+        $order = $this->getOrder($command->getOrderId());
+
+        $this->setOrderContext($this->contextStateManager, $order);
+
         try {
-            $order = $this->getOrder($command->getOrderId());
-
-            $this->setOrderContext($this->contextStateManager, $order);
-
             $orderDetail = new OrderDetail($command->getOrderDetailId());
             $orderInvoice = null;
             if (!empty($command->getOrderInvoiceId())) {

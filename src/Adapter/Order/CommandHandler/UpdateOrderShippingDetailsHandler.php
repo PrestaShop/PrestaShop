@@ -58,6 +58,7 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
         $oldTrackingNumber = $order->getShippingNumber();
 
         $this->contextStateManager
+            ->saveCurrentContext()
             ->setLanguage(new Language($order->id_lang));
 
         try {

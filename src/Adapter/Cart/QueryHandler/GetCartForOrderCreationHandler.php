@@ -96,6 +96,7 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
         $language = $cart->getAssociatedLanguage();
 
         $this->contextStateManager
+            ->saveCurrentContext()
             ->setCart($cart)
             ->setCurrency($currency)
             ->setLanguage($language)

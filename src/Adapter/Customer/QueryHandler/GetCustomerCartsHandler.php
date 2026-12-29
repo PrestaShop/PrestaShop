@@ -72,7 +72,10 @@ final class GetCustomerCartsHandler extends AbstractCustomerHandler implements G
 
             // The product prices of the total are computed for the context cart, which is not set outside the
             // front office (e.g. Admin API, where no employee is in the context either)
-            $this->contextStateManager->setCart($cart);
+            $this->contextStateManager
+                ->saveCurrentContext()
+                ->setCart($cart)
+            ;
             try {
                 $orderTotal = $cart->getOrderTotal();
             } finally {
