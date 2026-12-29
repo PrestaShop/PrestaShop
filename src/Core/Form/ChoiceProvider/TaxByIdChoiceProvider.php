@@ -28,12 +28,14 @@ final class TaxByIdChoiceProvider implements FormChoiceProviderInterface
      */
     public function getChoices(): array
     {
+        // Taxes kept for order history can still be marked as active.
         $qb = $this->connection->createQueryBuilder();
         $qb
             ->select('t.id_tax', 'tl.name', 't.rate')
             ->from($this->dbPrefix . 'tax', 't')
             ->innerJoin('t', $this->dbPrefix . 'tax_lang', 'tl', 't.id_tax = tl.id_tax AND tl.id_lang = :langId')
             ->where('t.active = 1')
+            ->andWhere('t.deleted = 0')
             ->setParameter('langId', $this->langId)
             ->orderBy('tl.name', 'ASC')
         ;
