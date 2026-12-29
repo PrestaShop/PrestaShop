@@ -15,6 +15,7 @@ use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Adapter\LegacyContextLoader;
 use PrestaShop\PrestaShop\Adapter\Shop\Context as ShopContext;
+use PrestaShop\PrestaShop\Core\Cache\Clearer\CacheClearerInterface;
 use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
 use PrestaShop\PrestaShop\Core\Module\ModuleManager;
 use PrestaShopBundle\Command\DeleteModuleCommand;
@@ -24,6 +25,7 @@ use PrestaShopBundle\Command\InstallModuleCommand;
 use PrestaShopBundle\Command\ResetModuleCommand;
 use PrestaShopBundle\Command\UninstallModuleCommand;
 use PrestaShopBundle\Command\UpgradeModuleCommand;
+use PrestaShopBundle\Service\Command\ModuleActionProcess;
 use ReflectionClass;
 use RuntimeException;
 use Symfony\Component\Console\Command\Command;
@@ -224,6 +226,33 @@ class ModuleActionCommandTest extends TestCase
         yield 'reset' => [ResetModuleCommand::class, 'reset'];
         yield 'upgrade' => [UpgradeModuleCommand::class, 'upgrade'];
         yield 'delete' => [DeleteModuleCommand::class, 'delete'];
+    }
+
+    public function testBulkUpgradeRunsEachModuleInASeparateProcessAndContinuesAfterAFailure(): void
+    {
+        [$translator, $context, $preparer, $configuration, $shopContext, $legacyContextLoader] = $this->dependencies();
+        $manager = $this->createMock(ModuleManager::class);
+        $manager->expects($this->never())->method('upgrade');
+        $cacheClearer = $this->createMock(CacheClearerInterface::class);
+        $cacheClearer->expects($this->once())->method('clear');
+        $command = new UpgradeModuleCommand(
+            $translator,
+            $context,
+            $preparer,
+            $configuration,
+            $shopContext,
+            $legacyContextLoader,
+            $manager,
+            moduleActionProcess: new ModuleActionProcess(__DIR__ . '/Fixtures/module-upgrade-console.php', $cacheClearer, $translator),
+        );
+        $tester = $this->createCommandTester($command);
+
+        $this->assertSame(Command::FAILURE, $tester->execute(
+            ['modules' => ['first', 'broken', 'last'], '--skip-overrides' => true],
+            ['capture_stderr_separately' => true],
+        ));
+        $this->assertSame("first upgraded\nlast upgraded\n", $tester->getDisplay(true));
+        $this->assertSame('broken upgrade failed', trim($tester->getErrorOutput()));
     }
 
     public function testBulkActionSuccess(): void

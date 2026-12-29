@@ -53,11 +53,11 @@ class ModuleDataUpdater
 
             if (LegacyModule::initUpgradeModule($module)) {
                 $legacy_instance = LegacyModule::getInstanceByName($name);
-                $legacy_instance->runUpgradeModule();
+                $upgrade = $legacy_instance->runUpgradeModule();
 
-                LegacyModule::upgradeModuleVersion($name, $module->version);
-
-                return !count($legacy_instance->getErrors());
+                return !empty($upgrade['success'])
+                    && !count($legacy_instance->getErrors())
+                    && LegacyModule::upgradeModuleVersion($name, $module->version);
             } elseif (LegacyModule::getUpgradeStatus($name)) {
                 return true;
             }

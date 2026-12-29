@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Command;
 
+use LogicException;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Adapter\LegacyContextLoader;
@@ -15,6 +16,7 @@ use PrestaShop\PrestaShop\Adapter\Module\AdminModuleDataProvider;
 use PrestaShop\PrestaShop\Adapter\Shop\Context as ShopContext;
 use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
 use PrestaShop\PrestaShop\Core\Module\ModuleManager;
+use PrestaShopBundle\Service\Command\ModuleActionProcess;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -35,6 +37,7 @@ abstract class AbstractModuleActionCommand extends AbstractModuleCommand
         #[Autowire(service: 'prestashop.adapter.legacy_context_loader')]
         LegacyContextLoader $legacyContextLoader,
         protected readonly ModuleManager $moduleManager,
+        private readonly ?ModuleActionProcess $moduleActionProcess = null,
     ) {
         parent::__construct($translator, $context, $contextBuilderPreparer, $configuration, $shopContext, $legacyContextLoader);
     }
@@ -70,6 +73,16 @@ abstract class AbstractModuleActionCommand extends AbstractModuleCommand
         $skipOverrides = (bool) $input->getOption('skip-overrides');
         $moduleNames = $input->getArgument('modules');
         $action = $this->getAction();
+
+        // Upgrade scripts declare global functions based only on the version.
+        if (count($moduleNames) > 1 && $action === 'upgrade') {
+            if ($this->moduleActionProcess === null) {
+                throw new LogicException('A process runner is required for isolated module actions.');
+            }
+
+            return $this->moduleActionProcess->run((string) $this->getName(), $moduleNames, $input, $output);
+        }
+
         $hasErrors = false;
 
         if ($skipOverrides) {

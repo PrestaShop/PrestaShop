@@ -56,6 +56,8 @@ final class SymfonyCacheClearer implements CacheClearerInterface
 {
     use SafeLoggerTrait;
 
+    public const DEFER_CLEAR_ENV = 'PS_DEFER_SYMFONY_CACHE_CLEAR';
+
     private const ENVIRONMENTS = ['prod', 'dev'];
 
     private const APPLICATION_KERNEL_CLASSES = [AdminKernel::class, AdminAPIKernel::class, FrontKernel::class];
@@ -75,6 +77,11 @@ final class SymfonyCacheClearer implements CacheClearerInterface
      */
     public function clear()
     {
+        // The parent of an isolated module action clears the shared cache at its own shutdown.
+        if (PHP_SAPI === 'cli' && getenv(self::DEFER_CLEAR_ENV) === '1') {
+            return;
+        }
+
         /* @var AppKernel */
         global $kernel;
         if (!$kernel) {

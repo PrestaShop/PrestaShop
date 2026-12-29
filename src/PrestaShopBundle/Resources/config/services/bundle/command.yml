@@ -50,6 +50,12 @@ services:
     tags:
       - 'console.command'
 
+  PrestaShopBundle\Service\Command\ModuleActionProcess:
+    autowire: true
+    arguments:
+      $consolePath: '%kernel.project_dir%/bin/console'
+      $cacheClearer: '@prestashop.adapter.cache.clearer.symfony_cache_clearer'
+
   PrestaShopBundle\Command\ModuleListCommand:
     autowire: true
     tags:
