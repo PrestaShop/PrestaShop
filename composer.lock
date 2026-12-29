@@ -5339,12 +5339,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ga-devfront/ps_apiresources",
-                "reference": "27edffa67b7d2025928bc1e497ba7fd83fdfb146"
+                "reference": "4d93744161c93cae0c7d9bcfe745c45e384fa241"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ga-devfront/ps_apiresources/zipball/27edffa67b7d2025928bc1e497ba7fd83fdfb146",
-                "reference": "27edffa67b7d2025928bc1e497ba7fd83fdfb146",
+                "url": "https://api.github.com/repos/ga-devfront/ps_apiresources/zipball/4d93744161c93cae0c7d9bcfe745c45e384fa241",
+                "reference": "4d93744161c93cae0c7d9bcfe745c45e384fa241",
                 "shasum": ""
             },
             "require": {
@@ -5427,7 +5427,7 @@
             ],
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
-            "time": "2026-12-28T18:24:59+00:00"
+            "time": "2026-12-29T10:02:57+00:00"
         },
         {
             "name": "prestashop/ps_banner",
