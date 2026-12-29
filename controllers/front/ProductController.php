@@ -1551,7 +1551,7 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
             ];
         } elseif (!empty($this->context->shop->name)) {
             $structuredData['product']['brand'] = [
-                '@type' => 'Organization',
+                '@type' => 'Brand',
                 'name' => $this->context->shop->name,
             ];
         }
