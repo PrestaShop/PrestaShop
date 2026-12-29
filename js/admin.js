@@ -664,6 +664,16 @@ $(function()
     toggleMultishopDefaultValue(v, key.substr(24, len - 25));
   });
 
+  $(document).on('click', 'a.js-refresh-list', function(e){
+    e.preventDefault();
+    window.location.reload();
+  });
+
+  $(document).on('keyup', 'input[data-update-friendly-url="1"]', function(e){
+    if (!isArrowKey(e))
+      updateFriendlyURL();
+  });
+  
   $(document).on('keyup change', '.copy2friendlyUrl', function(e){
     if (!isArrowKey(e))
       return copy2friendlyURL();
