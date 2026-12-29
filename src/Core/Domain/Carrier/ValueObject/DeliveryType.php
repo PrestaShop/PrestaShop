@@ -11,27 +11,29 @@ namespace PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Exception\CarrierConstraintException;
 
 /**
- * Tells how the customer gets an order shipped with a carrier
+ * Tells where the customer gets an order shipped with a carrier
+ *
+ * It does not tell whether an address is needed: an invoice needs one for every type.
  */
 final class DeliveryType
 {
     /**
-     * The merchant did not say how the carrier delivers
+     * The merchant did not choose a type
      */
     public const UNSPECIFIED = 'unspecified';
 
     /**
-     * The carrier delivers to the address of the customer
+     * Delivered to the address that the customer gives, by a carrier or by the merchant
      */
     public const HOME_DELIVERY = 'home_delivery';
 
     /**
-     * The customer collects the order in a store of the merchant
+     * Collected at a location of the merchant: store, showroom or warehouse
      */
     public const STORE_PICKUP = 'store_pickup';
 
     /**
-     * The customer collects the order at a third-party point, such as a relay or a locker
+     * Collected at a third-party location: relay point, locker, post office or carrier depot
      */
     public const PICKUP_POINT = 'pickup_point';
 

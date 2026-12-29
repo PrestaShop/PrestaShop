@@ -68,7 +68,7 @@ final class GeneralSettingsTest extends TypeTestCase
             'unspecified' => 'Unspecified',
             'home_delivery' => 'Home delivery',
             'store_pickup' => 'Store pickup',
-            'pickup_point' => 'Pickup point (relay or locker)',
+            'pickup_point' => 'Pickup point (relay, locker, post office or carrier depot)',
         ], array_column($choices, 'label', 'value'));
     }
 

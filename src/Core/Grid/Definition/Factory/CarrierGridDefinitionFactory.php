@@ -256,7 +256,7 @@ class CarrierGridDefinitionFactory extends AbstractGridDefinitionFactory
                             $this->trans('Unspecified', [], 'Admin.Shipping.Feature') => DeliveryType::UNSPECIFIED,
                             $this->trans('Home delivery', [], 'Admin.Shipping.Feature') => DeliveryType::HOME_DELIVERY,
                             $this->trans('Store pickup', [], 'Admin.Shipping.Feature') => DeliveryType::STORE_PICKUP,
-                            $this->trans('Pickup point (relay or locker)', [], 'Admin.Shipping.Feature') => DeliveryType::PICKUP_POINT,
+                            $this->trans('Pickup point (relay, locker, post office or carrier depot)', [], 'Admin.Shipping.Feature') => DeliveryType::PICKUP_POINT,
                         ],
                         'choice_translation_domain' => false,
                         'expanded' => false,
