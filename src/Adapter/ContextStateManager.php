@@ -307,6 +307,7 @@ class ContextStateManager
                 case 'shopContext':
                     $this->contextFieldsStack[$currentStashIndex]['shop'] = $this->getContext()->shop;
                     $this->contextFieldsStack[$currentStashIndex]['shopContext'] = Shop::getContext();
+                    $this->contextFieldsStack[$currentStashIndex]['shopGroupId'] = Shop::getContextShopGroupID();
                     break;
                 case 'currentIndex':
                     $this->contextFieldsStack[$currentStashIndex]['currentIndex'] = AdminController::$currentIndex;
@@ -370,9 +371,13 @@ class ContextStateManager
         $shopId = $shop instanceof Shop ? $shop->id : null;
         $shopContext = $this->contextFieldsStack[$currentStashIndex]['shopContext'];
         if (null !== $shopContext) {
-            Shop::setContext($shopContext, $shopId);
+            $shopGroupId = $this->contextFieldsStack[$currentStashIndex]['shopGroupId'];
+            Shop::setContext($shopContext, Shop::CONTEXT_GROUP === $shopContext ? $shopGroupId : $shopId);
         }
-        unset($this->contextFieldsStack[$currentStashIndex]['shopContext']);
+        unset(
+            $this->contextFieldsStack[$currentStashIndex]['shopContext'],
+            $this->contextFieldsStack[$currentStashIndex]['shopGroupId']
+        );
     }
 
     /**
