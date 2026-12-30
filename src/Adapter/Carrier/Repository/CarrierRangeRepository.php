@@ -161,7 +161,7 @@ class CarrierRangeRepository
                 ->where('id_carrier = :carrierId')
                 ->andWhere(
                     'id_' . $rangeTable . ' NOT IN
-                    (SELECT id_' . $rangeTable . ' FROM ' . $this->dbPrefix . 'delivery WHERE id_carrier = :carrierId)'
+                    (SELECT id_' . $rangeTable . ' FROM ' . $this->dbPrefix . 'delivery WHERE id_carrier = :carrierId AND id_' . $rangeTable . ' IS NOT NULL)'
                 )
                 ->setParameter('carrierId', $carrierId->getValue())
                 ->executeQuery();

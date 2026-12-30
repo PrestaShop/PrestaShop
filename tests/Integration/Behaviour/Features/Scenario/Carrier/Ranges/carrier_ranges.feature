@@ -172,3 +172,91 @@ Feature: Carrier ranges
       | id_zone | range_from | range_to | range_price |
       | zone1   | 0         | -100      | 10          |
     Then carrier should throw an error with error code "INVALID_RANGE_NEGATIVE"
+
+  Scenario: Updating price ranges removes the previous ones when a shop has its own delivery price by weight
+    Given I create carrier "carrier1" with specified properties:
+      | name             | Carrier 1                          |
+      | shippingMethod   | price                              |
+      | zones            | zone1, zone2                       |
+    And I create carrier "carrier2" with specified properties:
+      | name             | Carrier 2                          |
+      | shippingMethod   | price                              |
+      | zones            | zone1, zone2                       |
+    And I set ranges for carrier "carrier2" with specified properties for all shops:
+      | id_zone | range_from | range_to | range_price |
+      | zone1   | 0          | 100      | 30          |
+      | zone2   | 100        | 200      | 40          |
+    And I save the ranges and delivery prices in database of carrier "carrier2" as "carrier2_snapshot"
+    And carrier "carrier1" has a delivery price "shop1_delivery" of 7 for shop "shop1" in zone "zone1" with a weight range from 0 to 5
+    And I set ranges for carrier "carrier1" with specified properties for all shops:
+      | id_zone | range_from | range_to | range_price |
+      | zone1   | 0          | 50       | 5           |
+    When I set ranges for carrier "carrier1" with specified properties for all shops:
+      | id_zone | range_from | range_to | range_price |
+      | zone1   | 0          | 100      | 10          |
+      | zone1   | 100        | 200      | 20          |
+    Then carrier "carrier1" should have exactly the following price ranges in database:
+      | range_from | range_to |
+      | 0          | 100      |
+      | 100        | 200      |
+    When I set ranges for carrier "carrier1" with specified properties for all shops:
+      | id_zone | range_from | range_to | range_price |
+      | zone1   | 0          | 100      | 15          |
+      | zone1   | 100        | 200      | 25          |
+    Then carrier "carrier1" should have exactly the following price ranges in database:
+      | range_from | range_to |
+      | 0          | 100      |
+      | 100        | 200      |
+    And carrier "carrier1" should have exactly the following weight ranges in database:
+      | range_from | range_to |
+      | 0          | 5        |
+    And carrier "carrier1" should have exactly the following delivery prices for all shops in database:
+      | id_zone | range_from | range_to | range_price |
+      | zone1   | 0          | 100      | 15          |
+      | zone1   | 100        | 200      | 25          |
+    And delivery price "shop1_delivery" and its range should be unchanged in database
+    And the ranges and delivery prices in database of carrier "carrier2" should be identical to "carrier2_snapshot"
+
+  Scenario: Updating weight ranges removes the previous ones when a shop has its own delivery price by price
+    Given I create carrier "carrier1" with specified properties:
+      | name             | Carrier 1                          |
+      | shippingMethod   | weight                             |
+      | zones            | zone1, zone2                       |
+    And I create carrier "carrier2" with specified properties:
+      | name             | Carrier 2                          |
+      | shippingMethod   | weight                             |
+      | zones            | zone1, zone2                       |
+    And I set ranges for carrier "carrier2" with specified properties for all shops:
+      | id_zone | range_from | range_to | range_price |
+      | zone1   | 0          | 100      | 30          |
+      | zone2   | 100        | 200      | 40          |
+    And I save the ranges and delivery prices in database of carrier "carrier2" as "carrier2_snapshot"
+    And carrier "carrier1" has a delivery price "shop1_delivery" of 7 for shop "shop1" in zone "zone1" with a price range from 0 to 5
+    And I set ranges for carrier "carrier1" with specified properties for all shops:
+      | id_zone | range_from | range_to | range_price |
+      | zone1   | 0          | 50       | 5           |
+    When I set ranges for carrier "carrier1" with specified properties for all shops:
+      | id_zone | range_from | range_to | range_price |
+      | zone1   | 0          | 100      | 10          |
+      | zone1   | 100        | 200      | 20          |
+    Then carrier "carrier1" should have exactly the following weight ranges in database:
+      | range_from | range_to |
+      | 0          | 100      |
+      | 100        | 200      |
+    When I set ranges for carrier "carrier1" with specified properties for all shops:
+      | id_zone | range_from | range_to | range_price |
+      | zone1   | 0          | 100      | 15          |
+      | zone1   | 100        | 200      | 25          |
+    Then carrier "carrier1" should have exactly the following weight ranges in database:
+      | range_from | range_to |
+      | 0          | 100      |
+      | 100        | 200      |
+    And carrier "carrier1" should have exactly the following price ranges in database:
+      | range_from | range_to |
+      | 0          | 5        |
+    And carrier "carrier1" should have exactly the following delivery prices for all shops in database:
+      | id_zone | range_from | range_to | range_price |
+      | zone1   | 0          | 100      | 15          |
+      | zone1   | 100        | 200      | 25          |
+    And delivery price "shop1_delivery" and its range should be unchanged in database
+    And the ranges and delivery prices in database of carrier "carrier2" should be identical to "carrier2_snapshot"
