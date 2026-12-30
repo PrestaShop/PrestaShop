@@ -37,7 +37,7 @@ describe('FO - Login : Login in FO', async () => {
     it('should open the shop page', async function () {
       await testContext.addContextItem(this, 'testIdentifier', 'goToShopFO', baseContext);
 
-      await foHummingbirdHomePage.goTo(page, global.FO.URL);
+      await foHummingbirdHomePage.goTo(page, `${global.FO.URL}?ref=A%26B`);
 
       const result = await foHummingbirdHomePage.isHomePage(page);
       expect(result).to.eq(true);
@@ -103,6 +103,9 @@ describe('FO - Login : Login in FO', async () => {
 
       const result = await foHummingbirdHomePage.isHomePage(page);
       expect(result).to.eq(true);
+
+      const returnUrl = new URL(page.url());
+      expect(returnUrl.searchParams.get('ref')).to.equal('A&B');
     });
   });
 });
