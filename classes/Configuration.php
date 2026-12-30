@@ -468,8 +468,8 @@ class ConfigurationCore extends ObjectModel
                 } else {
                     // Update multi lang
                     $sql = 'UPDATE ' . Db::quoteIdentifier(_DB_PREFIX_ . self::$definition['table'] . '_lang') . ' cl
-                            SET cl.value = \'' . pSQL($value, $html) . '\',
-                                cl.date_upd = NOW()
+                            SET value = \'' . pSQL($value, $html) . '\',
+                                date_upd = NOW()
                             WHERE cl.id_lang = ' . (int) $lang . '
                                 AND cl.' . self::$definition['primary'] . ' = (
                                     SELECT c.' . self::$definition['primary'] . '
