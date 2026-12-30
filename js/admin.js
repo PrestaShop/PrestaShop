@@ -732,6 +732,30 @@ $(function()
     }
   });
 
+  // Register once, even when several HelperList footers share the same page.
+  $(document).on('click', '.js-helper-list-pagination', function(event) {
+    // An older template override may already have handled this click.
+    if (event.isDefaultPrevented()) {
+      return;
+    }
+    event.preventDefault();
+
+    var form = this.closest('form');
+    if (!form || $(this).parent().hasClass('disabled')) {
+      return;
+    }
+
+    var listId = this.dataset.listId;
+    var isPageSize = this.hasAttribute('data-items');
+    var field = form.elements.namedItem(isPageSize ? listId + '_pagination' : 'submitFilter' + listId);
+    if (!field) {
+      return;
+    }
+
+    field.value = isPageSize ? this.dataset.items : this.dataset.page;
+    $(form).trigger('submit');
+  });
+
   // if count errors
   $('#hideError').on('click', function(e)
   {
