@@ -65,6 +65,11 @@ services:
       - '@translator'
       - '@prestashop.adapter.pdf.generator.delivery_slip'
 
+  prestashop.adapter.pdf.delivery_slips_by_date_pdf_generator:
+    class: PrestaShop\PrestaShop\Adapter\PDF\DeliverySlipsByDatePdfGenerator
+    arguments:
+      - '@prestashop.adapter.pdf.generator.delivery_slip'
+
   prestashop.adapter.pdf.shipment_delivery_slip_pdf_generator:
     class: PrestaShop\PrestaShop\Adapter\PDF\ShipmentDeliverySlipPdfGenerator
     arguments:

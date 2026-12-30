@@ -97,6 +97,7 @@ class LegacyLinkLinterCommand extends Command
         'admin_orders_delete_product',
         'admin_orders_display_customization_image',
         'admin_orders_duplicate_cart',
+        'admin_orders_generate_credit_slip_pdf',
         'admin_orders_generate_delivery_slip_pdf',
         'admin_orders_generate_invoice',
         'admin_orders_generate_invoice_pdf',

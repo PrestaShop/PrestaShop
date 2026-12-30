@@ -8,6 +8,9 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Sell\Order;
 
+use DateTime;
+use Order;
+use OrderInvoice;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Routing\Router;
@@ -183,5 +186,53 @@ class DeliveryControllerTest extends WebTestCase
             $session->getFlashBag()->all()
         );
         $this->assertStringContainsString('/sell/orders/delivery-slips/?_token', $response->getTargetUrl());
+    }
+
+    public function testPdfActionWithDeliveredInvoiceReturnsThePdf(): void
+    {
+        $today = (new DateTime())->format('Y-m-d');
+        $orderInvoice = $this->createDeliveredInvoice($today);
+
+        try {
+            $token = $this->tokenManager->getToken('slip_pdf_form');
+            $this->client->request(
+                'POST',
+                $this->router->generate('admin_order_delivery_slip_pdf'),
+                [
+                    'slip_pdf_form' => [
+                        'date_from' => $today,
+                        'date_to' => $today,
+                        '_token' => $token->getValue(),
+                    ],
+                ]
+            );
+
+            $response = $this->client->getResponse();
+            $this->assertSame(Response::HTTP_OK, $response->getStatusCode());
+            $this->assertSame('application/pdf', $response->headers->get('Content-Type'));
+            $this->assertStringStartsWith('%PDF-', (string) $response->getContent());
+        } finally {
+            $orderInvoice->delete();
+        }
+    }
+
+    private function createDeliveredInvoice(string $deliveryDate): OrderInvoice
+    {
+        $order = new Order(1);
+
+        $orderInvoice = new OrderInvoice();
+        $orderInvoice->id_order = (int) $order->id;
+        $orderInvoice->number = 999999;
+        $orderInvoice->delivery_number = 999999;
+        $orderInvoice->delivery_date = $deliveryDate . ' 12:00:00';
+        $orderInvoice->total_paid_tax_excl = (float) $order->total_paid_tax_excl;
+        $orderInvoice->total_paid_tax_incl = (float) $order->total_paid_tax_incl;
+        $orderInvoice->total_products = (float) $order->total_products;
+        $orderInvoice->total_products_wt = (float) $order->total_products_wt;
+        $orderInvoice->total_shipping_tax_excl = (float) $order->total_shipping_tax_excl;
+        $orderInvoice->total_shipping_tax_incl = (float) $order->total_shipping_tax_incl;
+        $orderInvoice->add();
+
+        return $orderInvoice;
     }
 }

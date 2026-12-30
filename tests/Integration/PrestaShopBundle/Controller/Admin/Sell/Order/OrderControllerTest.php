@@ -10,6 +10,7 @@ namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Sell\Order;
 
 use DateTime;
 use Order;
+use OrderSlip;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShopBundle\Entity\Repository\ShipmentRepository;
 use PrestaShopBundle\Entity\Shipment;
@@ -17,6 +18,7 @@ use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Routing\Router;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Csrf\CsrfTokenManager;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
@@ -150,6 +152,34 @@ class OrderControllerTest extends WebTestCase
         }
     }
 
+    public function testGenerateCreditSlipPdfReturnsThePdf(): void
+    {
+        $orderSlip = $this->createOrderSlip();
+
+        try {
+            $this->client->request(
+                'GET',
+                $this->router->generate('admin_orders_generate_credit_slip_pdf', ['creditSlipId' => $orderSlip->id])
+            );
+
+            $this->assertPdfResponse($this->client->getResponse());
+        } finally {
+            $orderSlip->delete();
+        }
+    }
+
+    public function testGenerateCreditSlipPdfRedirectsWhenTheCreditSlipDoesNotExist(): void
+    {
+        $this->client->request(
+            'GET',
+            $this->router->generate('admin_orders_generate_credit_slip_pdf', ['creditSlipId' => 999999])
+        );
+
+        $response = $this->client->getResponse();
+        $this->assertInstanceOf(RedirectResponse::class, $response);
+        $this->assertSame(parse_url($this->router->generate('admin_orders_index'), PHP_URL_PATH), parse_url($response->getTargetUrl(), PHP_URL_PATH));
+    }
+
     private function assertPdfResponse(Response $response): void
     {
         $this->assertSame(Response::HTTP_OK, $response->getStatusCode());
@@ -183,6 +213,26 @@ class OrderControllerTest extends WebTestCase
     {
         self::$kernel->getContainer()->get('doctrine.dbal.default_connection')
             ->delete(_DB_PREFIX_ . 'shipment', ['id_shipment' => $shipment->getId()]);
+    }
+
+    private function createOrderSlip(): OrderSlip
+    {
+        $order = new Order(1);
+
+        $orderSlip = new OrderSlip();
+        $orderSlip->id_customer = (int) $order->id_customer;
+        $orderSlip->id_order = (int) $order->id;
+        $orderSlip->conversion_rate = (float) $order->conversion_rate;
+        $orderSlip->total_products_tax_excl = 0.0;
+        $orderSlip->total_products_tax_incl = 0.0;
+        $orderSlip->total_shipping_tax_excl = (float) $order->total_shipping_tax_excl;
+        $orderSlip->total_shipping_tax_incl = (float) $order->total_shipping_tax_incl;
+        $orderSlip->amount = 0.0;
+        $orderSlip->shipping_cost = true;
+        $orderSlip->partial = 0;
+        $orderSlip->add();
+
+        return $orderSlip;
     }
 
     private function getShipmentRepository(): ShipmentRepository

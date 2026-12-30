@@ -6,12 +6,13 @@
 
 namespace PrestaShopBundle\Controller\Admin\Sell\Order;
 
-use PrestaShop\PrestaShop\Adapter\LegacyContext;
+use PrestaShop\PrestaShop\Adapter\PDF\DeliverySlipsByDatePdfGenerator;
 use PrestaShop\PrestaShop\Core\Form\FormHandlerInterface;
 use PrestaShopBundle\Controller\Admin\PrestaShopAdminController;
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\Form;
+use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -70,14 +71,14 @@ class DeliveryController extends PrestaShopAdminController
      *
      * @param Request $request
      *
-     * @return RedirectResponse
+     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('update', request.get('_legacy_controller')) || is_granted('create', request.get('_legacy_controller')) || is_granted('delete', request.get('_legacy_controller'))", message: 'Access denied.')]
     public function generatePdfAction(
         Request $request,
         #[Autowire(service: 'prestashop.adapter.order.delivery.slip.pdf.form_handler')] FormHandlerInterface $formHandler,
-        LegacyContext $legacyContext
-    ) {
+        #[Autowire(service: 'prestashop.adapter.pdf.delivery_slips_by_date_pdf_generator')] DeliverySlipsByDatePdfGenerator $pdfGenerator,
+    ): Response {
         /** @var Form $form */
         $form = $formHandler->getForm();
 
@@ -85,19 +86,17 @@ class DeliveryController extends PrestaShopAdminController
         if ($form->isSubmitted() && $form->isValid()) {
             $errors = $formHandler->save($form->getData());
             if (empty($errors)) {
-                $pdf = $form->getData();
+                $dateRange = $form->getData();
+                $generatedPdf = $pdfGenerator->generatePDFForResponse($dateRange['date_from'], $dateRange['date_to']);
 
-                return $this->redirect(
-                    $legacyContext->getAdminLink(
-                        'AdminPdf',
-                        true,
-                        [
-                            'date_from' => $pdf['date_from'],
-                            'date_to' => $pdf['date_to'],
-                            'submitAction' => 'generateDeliverySlipsPDF',
-                        ]
-                    )
-                );
+                $response = new Response($generatedPdf->getContent());
+                $response->headers->set('Content-Type', 'application/pdf');
+                $response->headers->set('Content-Disposition', HeaderUtils::makeDisposition(
+                    HeaderUtils::DISPOSITION_ATTACHMENT,
+                    $generatedPdf->getFileName()
+                ));
+
+                return $response;
             }
         }
 
