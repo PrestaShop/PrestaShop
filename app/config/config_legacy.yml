@@ -8,7 +8,7 @@ doctrine:
     mappings:
       # In front container we must define the mapping manually because PrestaShopBundle cannot do it
       PrestaShopBundle\Entity:
-        type: annotation
+        type: attribute
         dir: "%kernel.project_dir%/src/PrestaShopBundle/Entity"
         is_bundle: false
-        prefix: PrestaShop
+        prefix: PrestaShopBundle\Entity

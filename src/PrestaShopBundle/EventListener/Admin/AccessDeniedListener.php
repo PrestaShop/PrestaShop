@@ -7,7 +7,6 @@
 namespace PrestaShopBundle\EventListener\Admin;
 
 use Doctrine\Common\Annotations\Reader;
-use PrestaShopBundle\Security\Annotation\AdminSecurity as AdminSecurityAnnotation;
 use PrestaShopBundle\Security\Attribute\AdminSecurity as AdminSecurityAttribute;
 use ReflectionClass;
 use ReflectionMethod;
@@ -73,7 +72,7 @@ class AccessDeniedListener
         }
 
         // annotation management
-        $annotation = $this->annotationReader->getMethodAnnotation($reflectionMethod, AdminSecurityAnnotation::class);
+        $annotation = DeprecatedAdminSecurityAnnotationReader::read($this->annotationReader, $reflectionMethod);
 
         if ($annotation != null) {
             $event->allowCustomResponseCode();

@@ -15,67 +15,38 @@ use PrestaShopBundle\Entity\Repository\CustomerB2bRepository;
 
 /**
  * CustomerB2b.
- *
- * @ORM\Table(
- *     indexes={
- *
- *         @ORM\Index(name="customer_b2b_customer_idx", columns={"id_customer"})
- *     },
- *     uniqueConstraints={
- *
- *         @ORM\UniqueConstraint(name="uniq_customer_b2b_customer", columns={"id_customer"})
- *     }
- * )
- *
- * @ORM\HasLifecycleCallbacks
- *
- * @ORM\Entity(repositoryClass=CustomerB2bRepository::class)
  */
+#[ORM\Table]
+#[ORM\Index(name: 'customer_b2b_customer_idx', columns: ['id_customer'])]
+#[ORM\UniqueConstraint(name: 'uniq_customer_b2b_customer', columns: ['id_customer'])]
+#[ORM\HasLifecycleCallbacks]
+#[ORM\Entity(repositoryClass: CustomerB2bRepository::class)]
 class CustomerB2b
 {
-    /**
-     * @ORM\Id
-     *
-     * @ORM\Column(name="id_customer_b2b", type="integer", options={"unsigned"=true})
-     *
-     * @ORM\GeneratedValue(strategy="AUTO")
-     */
+    #[ORM\Id]
+    #[ORM\Column(name: 'id_customer_b2b', type: 'integer', options: ['unsigned' => true])]
+    #[ORM\GeneratedValue(strategy: 'AUTO')]
     private ?int $id = null;
 
-    /**
-     * @ORM\Column(name="id_customer", type="integer", options={"unsigned"=true})
-     */
+    #[ORM\Column(name: 'id_customer', type: 'integer', options: ['unsigned' => true])]
     private int $idCustomer;
 
-    /**
-     * @ORM\Column(name="status", enumType=CustomerB2bStatus::class, options={"default"="pending"})
-     */
+    #[ORM\Column(name: 'status', enumType: CustomerB2bStatus::class, options: ['default' => 'pending'])]
     private CustomerB2bStatus $status;
 
-    /**
-     * @ORM\Column(name="external_ref", type="string", length=255, nullable=true)
-     */
+    #[ORM\Column(name: 'external_ref', type: 'string', length: 255, nullable: true)]
     private ?string $externalRef = null;
 
-    /**
-     * @ORM\Column(name="created_at", type="datetime")
-     */
+    #[ORM\Column(name: 'created_at', type: 'datetime')]
     private DateTime $createdAt;
 
-    /**
-     * @ORM\Column(name="updated_at", type="datetime")
-     */
+    #[ORM\Column(name: 'updated_at', type: 'datetime')]
     private DateTime $updatedAt;
 
     /**
-     * @ORM\OneToMany(
-     *     targetEntity="PrestaShopBundle\Entity\B2B\BusinessEntityCustomerB2b",
-     *     mappedBy="customerB2b",
-     *     cascade={"persist"}
-     * )
-     *
      * @var Collection<int, BusinessEntityCustomerB2b>
      */
+    #[ORM\OneToMany(targetEntity: BusinessEntityCustomerB2b::class, mappedBy: 'customerB2b', cascade: ['persist'])]
     private Collection $businessEntityCustomerB2bs;
 
     public function __construct()
@@ -174,11 +145,8 @@ class CustomerB2b
         return $this;
     }
 
-    /**
-     * @ORM\PrePersist
-     *
-     * @ORM\PreUpdate
-     */
+    #[ORM\PrePersist]
+    #[ORM\PreUpdate]
     public function updateTimestamps(): void
     {
         $this->updatedAt = new DateTime();

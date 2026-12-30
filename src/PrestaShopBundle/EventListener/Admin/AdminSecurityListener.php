@@ -7,7 +7,6 @@
 namespace PrestaShopBundle\EventListener\Admin;
 
 use Doctrine\Common\Annotations\Reader;
-use PrestaShopBundle\Security\Annotation\AdminSecurity as AdminSecurityAnnotation;
 use PrestaShopBundle\Security\Attribute\AdminSecurity as AdminSecurityAttribute;
 use ReflectionException;
 use ReflectionObject;
@@ -62,7 +61,7 @@ class AdminSecurityListener
         }
 
         // annotation management
-        $annotation = $this->annotationReader->getMethodAnnotation($reflectionMethod, AdminSecurityAnnotation::class);
+        $annotation = DeprecatedAdminSecurityAnnotationReader::read($this->annotationReader, $reflectionMethod);
 
         if ($annotation != null) {
             trigger_deprecation('prestashop/prestashop', '9.0', 'AdminSecurity annotation is deprecated, use attribute instead.');

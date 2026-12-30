@@ -11,34 +11,21 @@ namespace PrestaShopBundle\Entity\B2B;
 use Doctrine\ORM\Mapping as ORM;
 use PrestaShopBundle\Entity\Lang;
 
-/**
- * @ORM\Table()
- *
- * @ORM\Entity()
- */
+#[ORM\Table]
+#[ORM\Entity]
 class B2bRoleLang
 {
-    /**
-     * @ORM\Id
-     *
-     * @ORM\ManyToOne(targetEntity=B2bRole::class, inversedBy="translations")
-     *
-     * @ORM\JoinColumn(name="id_role", referencedColumnName="id_role", nullable=false, options={"unsigned"=true})
-     */
+    #[ORM\JoinColumn(name: 'id_role', referencedColumnName: 'id_role', nullable: false, options: ['unsigned' => true])]
+    #[ORM\Id]
+    #[ORM\ManyToOne(targetEntity: B2bRole::class, inversedBy: 'translations')]
     private B2bRole $role;
 
-    /**
-     * @ORM\Id
-     *
-     * @ORM\ManyToOne(targetEntity=Lang::class)
-     *
-     * @ORM\JoinColumn(name="id_lang", referencedColumnName="id_lang", nullable=false)
-     */
+    #[ORM\JoinColumn(name: 'id_lang', referencedColumnName: 'id_lang', nullable: false)]
+    #[ORM\Id]
+    #[ORM\ManyToOne(targetEntity: Lang::class)]
     private Lang $language;
 
-    /**
-     * @ORM\Column(type="string", length=128)
-     */
+    #[ORM\Column(type: 'string', length: 128)]
     private string $name;
 
     public function __construct(Lang $language, string $name)
