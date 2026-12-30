@@ -8,13 +8,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Kpi\Refresh;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Kpi\Refresh\ProductsPerCategoryKpiRefreshProvider;
 
 class ProductsPerCategoryKpiRefreshProviderTest extends AbstractKpiRefreshProviderTestCase
 {
-    /**
-     * @dataProvider provideCounters
-     */
+    #[DataProvider('provideCounters')]
     public function testGetValueDividesProductsByCategories(int $products, int $categories, string $expectedValue): void
     {
         $this->statsRepository->method('getProductActivationCounters')->willReturn(['disabled' => 0, 'total' => $products]);

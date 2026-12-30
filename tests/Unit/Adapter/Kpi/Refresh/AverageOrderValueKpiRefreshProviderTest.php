@@ -8,15 +8,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Kpi\Refresh;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Kpi\Refresh\AverageOrderValueKpiRefreshProvider;
 use PrestaShop\PrestaShop\Core\Currency\CurrencyDataProviderInterface;
 use PrestaShop\PrestaShop\Core\Localization\LocaleInterface;
 
 class AverageOrderValueKpiRefreshProviderTest extends AbstractKpiRefreshProviderTestCase
 {
-    /**
-     * @dataProvider provideCounters
-     */
+    #[DataProvider('provideCounters')]
     public function testGetValueFormatsTheAverageAmount(array $counters, float $expectedAmount): void
     {
         $this->statsRepository->method('getAverageOrderValueCounters')->willReturn($counters);

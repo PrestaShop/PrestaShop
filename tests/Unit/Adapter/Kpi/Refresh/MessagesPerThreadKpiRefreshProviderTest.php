@@ -8,13 +8,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Kpi\Refresh;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Kpi\Refresh\MessagesPerThreadKpiRefreshProvider;
 
 class MessagesPerThreadKpiRefreshProviderTest extends AbstractKpiRefreshProviderTestCase
 {
-    /**
-     * @dataProvider provideCounts
-     */
+    #[DataProvider('provideCounts')]
     public function testGetValueAveragesTheMessagesOfClosedThreads(array $counts, string $expectedValue): void
     {
         $this->statsRepository->method('getMessageCountsPerClosedThread')->willReturn($counts);

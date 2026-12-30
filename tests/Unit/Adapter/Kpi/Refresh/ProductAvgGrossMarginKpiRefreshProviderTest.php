@@ -8,13 +8,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Kpi\Refresh;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Kpi\Refresh\ProductAvgGrossMarginKpiRefreshProvider;
 
 class ProductAvgGrossMarginKpiRefreshProviderTest extends AbstractKpiRefreshProviderTestCase
 {
-    /**
-     * @dataProvider provideMargins
-     */
+    #[DataProvider('provideMargins')]
     public function testGetValueReturnsTheMarginAsPercentage(float $margin, string $expectedValue): void
     {
         $this->statsRepository->method('getProductAverageGrossMargin')->willReturn($margin);

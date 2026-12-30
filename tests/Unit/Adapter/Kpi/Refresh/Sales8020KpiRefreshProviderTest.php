@@ -8,13 +8,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Kpi\Refresh;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Kpi\Refresh\Sales8020KpiRefreshProvider;
 
 class Sales8020KpiRefreshProviderTest extends AbstractKpiRefreshProviderTestCase
 {
-    /**
-     * @dataProvider provideCounters
-     */
+    #[DataProvider('provideCounters')]
     public function testGetValueReturnsTheShareOfTheCatalogSold(int $distinctProducts, int $totalProducts, string $expectedPercent): void
     {
         $this->statsRepository->method('countDistinctProductsSold')->willReturn($distinctProducts);

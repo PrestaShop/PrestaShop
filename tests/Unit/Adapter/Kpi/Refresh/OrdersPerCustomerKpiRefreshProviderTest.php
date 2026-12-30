@@ -8,13 +8,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Kpi\Refresh;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Kpi\Refresh\OrdersPerCustomerKpiRefreshProvider;
 
 class OrdersPerCustomerKpiRefreshProviderTest extends AbstractKpiRefreshProviderTestCase
 {
-    /**
-     * @dataProvider provideCounters
-     */
+    #[DataProvider('provideCounters')]
     public function testGetValueDividesValidOrdersByActiveCustomers(int $customers, int $orders, string $expectedValue): void
     {
         $this->statsRepository->method('countActiveCustomers')->willReturn($customers);

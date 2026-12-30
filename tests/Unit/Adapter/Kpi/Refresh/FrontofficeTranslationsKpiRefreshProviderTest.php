@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Kpi\Refresh;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Kpi\Refresh\FrontofficeTranslationsKpiRefreshProvider;
 use PrestaShop\PrestaShop\Adapter\Language\LanguageDataProvider;
 use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
@@ -15,9 +16,7 @@ use PrestaShop\PrestaShop\Core\Addon\Theme\ThemeRepository;
 
 class FrontofficeTranslationsKpiRefreshProviderTest extends AbstractKpiRefreshProviderTestCase
 {
-    /**
-     * @dataProvider provideCounters
-     */
+    #[DataProvider('provideCounters')]
     public function testGetValueSumsTheProgressOfEveryThemeAndLanguage(array $counters, string $expectedValue): void
     {
         $this->kpiConfiguration->method('get')->willReturnCallback(static fn ($key) => $counters[$key] ?? null);

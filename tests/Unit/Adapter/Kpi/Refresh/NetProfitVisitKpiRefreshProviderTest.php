@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Kpi\Refresh;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Kpi\Refresh\NetProfitVisitKpiRefreshProvider;
@@ -73,9 +74,7 @@ class NetProfitVisitKpiRefreshProviderTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider provideOrders
-     */
+    #[DataProvider('provideOrders')]
     public function testGetValueWithOrdersSubtractsFeesReadFromShopConfiguration(array $order, float $expectedNetProfitPerVisit): void
     {
         $this->statsRepository->method('countVisits')->willReturn(100);

@@ -8,13 +8,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Kpi\Refresh;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Kpi\Refresh\AvgCustomerAgeKpiRefreshProvider;
 
 class AvgCustomerAgeKpiRefreshProviderTest extends AbstractKpiRefreshProviderTestCase
 {
-    /**
-     * @dataProvider provideAverageAges
-     */
+    #[DataProvider('provideAverageAges')]
     public function testGetValueRoundsTheAgeInYearsAndCachesItPerLanguage(float $averageAgeInDays, string $expectedValue): void
     {
         $this->statsRepository->expects($this->once())

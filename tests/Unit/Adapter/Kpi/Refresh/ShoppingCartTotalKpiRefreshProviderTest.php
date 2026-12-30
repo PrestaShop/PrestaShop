@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Kpi\Refresh;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Kpi\Refresh\ShoppingCartTotalKpiRefreshProvider;
 use PrestaShop\PrestaShop\Core\Kpi\Refresh\Exception\KpiValueUnavailableException;
@@ -15,9 +16,7 @@ use PrestaShop\PrestaShop\Core\Localization\LocaleInterface;
 
 class ShoppingCartTotalKpiRefreshProviderTest extends TestCase
 {
-    /**
-     * @dataProvider provideInvalidParameters
-     */
+    #[DataProvider('provideInvalidParameters')]
     public function testGetValueWithoutCartIsUnavailable(array $requestParameters): void
     {
         $provider = new ShoppingCartTotalKpiRefreshProvider($this->createMock(LocaleInterface::class));

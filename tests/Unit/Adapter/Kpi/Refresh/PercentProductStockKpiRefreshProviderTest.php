@@ -8,13 +8,12 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\Kpi\Refresh;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Kpi\Refresh\PercentProductStockKpiRefreshProvider;
 
 class PercentProductStockKpiRefreshProviderTest extends AbstractKpiRefreshProviderTestCase
 {
-    /**
-     * @dataProvider provideCounters
-     */
+    #[DataProvider('provideCounters')]
     public function testGetValueReturnsThePercentageOfProductsInStock(array $counters, string $expectedValue): void
     {
         $this->statsRepository->method('getProductStockCounters')->with(self::SHOP_IDS)->willReturn($counters);
