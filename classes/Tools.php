@@ -511,9 +511,21 @@ class ToolsCore
      */
     public static function urlBelongsToShop($url)
     {
-        $urlHost = Tools::extractHost($url);
+        if (!is_string($url)) {
+            return false;
+        }
 
-        return empty($urlHost) || $urlHost === Tools::getServerName();
+        // Browsers read a backslash as a slash, so "/\host" is as protocol-relative as "//host"
+        $parsed = parse_url(str_replace('\\', '/', $url));
+        if (!is_array($parsed)) {
+            return false;
+        }
+        if (empty($parsed['host'])) {
+            // A relative URL is ours, a scheme without a host ("javascript:") is not
+            return empty($parsed['scheme']);
+        }
+
+        return $parsed['host'] === Tools::getServerName();
     }
 
     /**
