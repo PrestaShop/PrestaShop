@@ -402,13 +402,13 @@ module.exports = {
         generator: {
           filename: '[hash][ext]',
         },
-        exclude: /MaterialIcons-Regular\.(woff2?|ttf)$/,
+        exclude: /material-symbols-outlined[^/]*\.woff2$/,
       },
       {
-        test: /MaterialIcons-Regular\.(woff2?|ttf)$/,
+        test: /material-symbols-outlined[^/]*\.woff2$/,
         type: 'asset/resource',
         generator: {
-          filename: '[hash].preload.[ext]',
+          filename: '[hash].preload[ext]',
         },
       },
     ],
