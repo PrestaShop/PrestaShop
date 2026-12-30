@@ -323,6 +323,86 @@ class OrderDetailCore extends ObjectModel
     }
 
     /**
+     * Records a limited download while preserving incrementDownload() overrides.
+     *
+     * @throws PrestaShopException if the download cannot be recorded safely
+     */
+    public static function claimLimitedDownload(int $id_order_detail, int $max_downloads): bool
+    {
+        if ($max_downloads <= 0) {
+            throw new InvalidArgumentException('The download limit must be greater than zero.');
+        }
+
+        $db = Db::getInstance();
+        $connection = $db->getLink();
+        if (!$connection instanceof PDO && !$connection instanceof mysqli) {
+            throw new PrestaShopException('Unsupported database connection.');
+        }
+
+        // The connection-scoped mutex also protects MyISAM and leaves module transactions alone.
+        $lockName = 'ps-download-' . substr(hash('sha256', _DB_NAME_ . ':' . _DB_PREFIX_ . ':' . $id_order_detail), 0, 52);
+        if (self::executeDownloadLockQuery($connection, 'SELECT GET_LOCK(\'' . $lockName . '\', 5)') !== 1) {
+            throw new PrestaShopException('Could not lock the download counter.');
+        }
+
+        $failure = null;
+
+        try {
+            $rows = $db->executeS(
+                'SELECT download_nb FROM `' . _DB_PREFIX_ . 'order_detail`
+                 WHERE id_order_detail = ' . $id_order_detail . ' FOR UPDATE',
+                true,
+                false
+            );
+            if ($db->getLink() !== $connection || $rows === false) {
+                throw new PrestaShopException('Could not read the download counter.');
+            }
+            if (!$rows || (int) $rows[0]['download_nb'] >= $max_downloads) {
+                return false;
+            }
+
+            if ($rows[0]['download_nb'] === null) {
+                if (!$db->execute(
+                    'UPDATE `' . _DB_PREFIX_ . 'order_detail` SET download_nb = 0
+                     WHERE id_order_detail = ' . $id_order_detail . ' AND download_nb IS NULL'
+                ) || $db->getLink() !== $connection) {
+                    throw new PrestaShopException('Could not initialize the download counter.');
+                }
+            }
+
+            // Only an explicit false is a failure: overrides that return nothing kept working before.
+            if (static::incrementDownload($id_order_detail) === false || $db->getLink() !== $connection) {
+                throw new PrestaShopException('Could not record the download.');
+            }
+
+            return true;
+        } catch (Throwable $exception) {
+            $failure = $exception;
+            throw $exception;
+        } finally {
+            try {
+                if (self::executeDownloadLockQuery($connection, 'SELECT RELEASE_LOCK(\'' . $lockName . '\')') !== 1) {
+                    throw new PrestaShopException('Could not release the download lock.');
+                }
+            } catch (PDOException|mysqli_sql_exception|PrestaShopException $cleanupException) {
+                if ($failure === null) {
+                    throw $cleanupException;
+                }
+            }
+        }
+    }
+
+    private static function executeDownloadLockQuery(PDO|mysqli $connection, string $query): int
+    {
+        $result = $connection->query($query);
+        if ($result === false) {
+            throw new PrestaShopException('Could not execute the download lock query.');
+        }
+
+        return (int) ($result instanceof PDOStatement ? $result->fetchColumn() : $result->fetch_row()[0]);
+    }
+
+    /**
      * Returns the tax calculator associated to this order detail.
      *
      * @return TaxCalculator
