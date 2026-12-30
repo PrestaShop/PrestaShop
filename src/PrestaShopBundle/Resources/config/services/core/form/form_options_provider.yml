@@ -17,3 +17,9 @@ services:
     autowire: true
 
   PrestaShop\PrestaShop\Core\Form\IdentifiableObject\OptionProvider\ExtraPropertyDefinitionFormOptionsProvider: ~
+
+  PrestaShop\PrestaShop\Core\Form\IdentifiableObject\OptionProvider\ProfilePermissionsFormOptionsProvider:
+    arguments:
+      - '@prestashop.core.query_bus'
+      - '@PrestaShop\PrestaShop\Core\Context\EmployeeContext'
+      - '@PrestaShop\PrestaShop\Adapter\Profile\Permission\PermissionLabelsProvider'

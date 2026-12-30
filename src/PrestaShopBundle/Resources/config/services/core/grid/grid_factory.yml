@@ -184,6 +184,14 @@ services:
       - '@prestashop.core.grid.filter.form_factory'
       - '@prestashop.core.hook.dispatcher'
 
+  prestashop.core.grid.factory.profile_permission:
+    class: 'PrestaShop\PrestaShop\Core\Grid\GridFactory'
+    arguments:
+      - '@prestashop.core.grid.definition.factory.profile_permission'
+      - '@prestashop.core.grid.data_factory.profile_permission'
+      - '@prestashop.core.grid.filter.form_factory'
+      - '@prestashop.core.hook.dispatcher'
+
   prestashop.core.grid.factory.cms_page_category:
     class: 'PrestaShop\PrestaShop\Core\Grid\GridFactory'
     arguments:

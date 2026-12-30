@@ -115,6 +115,14 @@ services:
       - 'PrestaShopBundle\Form\Admin\Configure\AdvancedParameters\Profile\ProfileType'
       - '@prestashop.core.form.identifiable_object.data_provider.profile_form_data_provider'
 
+  prestashop.core.form.identifiable_object.builder.profile_permissions_form_builder:
+    class: 'PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilder'
+    factory: [ '@prestashop.core.form.builder.form_builder_factory', 'create' ]
+    arguments:
+      - 'PrestaShopBundle\Form\Admin\Configure\AdvancedParameters\Permission\ProfilePermissionsType'
+      - '@prestashop.core.form.identifiable_object.data_provider.profile_permissions_form_data_provider'
+      - '@PrestaShop\PrestaShop\Core\Form\IdentifiableObject\OptionProvider\ProfilePermissionsFormOptionsProvider'
+
   prestashop.core.form.identifiable_object.builder.cms_page_form_builder:
     class: 'PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilder'
     factory: [ '@prestashop.core.form.builder.form_builder_factory', 'create' ]

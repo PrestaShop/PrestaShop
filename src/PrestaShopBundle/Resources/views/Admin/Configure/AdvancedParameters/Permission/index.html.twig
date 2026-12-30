@@ -6,27 +6,14 @@
 
 {% block content %}
   {{ include('@PrestaShop/Admin/Common/multistore-infotip.html.twig') }}
-
-  {% set employeeProfileId = configurablePermissions.employeeProfileId %}
-  {% set profilePermissionsForModules = configurablePermissions.profilePermissionsForModules %}
-
-  <div class="row justify-content-center">
-    <div class="col-lg-2">
-      {{ include('@PrestaShop/Admin/Configure/AdvancedParameters/Permission/Blocks/profile_tabs.html.twig') }}
-    </div>
-    <div class="col-lg-10">
-      {{ include('@PrestaShop/Admin/Configure/AdvancedParameters/Permission/Blocks/profile_tab_contents.html.twig') }}
-    </div>
-  </div>
-{% endblock %}
-
-{% block stylesheets %}
-  {{ parent() }}
-  <link rel="stylesheet" href="{{ asset('themes/new-theme/public/permissions' ~ rtl_suffix ~ '.css') }}" type="text/css" media="all">
+  {% block permissions_list_panel %}
+    {{ include('@PrestaShop/Admin/Common/Grid/grid_panel.html.twig', {grid: grid}) }}
+  {% endblock %}
 {% endblock %}
 
 {% block javascripts %}
   {{ parent() }}
 
   <script src="{{ asset('themes/new-theme/public/permission.bundle.js') }}"></script>
+  <script src="{{ asset('themes/default/js/bundle/pagination.js') }}"></script>
 {% endblock %}

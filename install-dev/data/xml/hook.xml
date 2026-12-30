@@ -5948,5 +5948,45 @@
       <title>Modify order confirmation product and discount lists</title>
       <description>Allows modules to modify the product and discount lists before the order confirmation email is rendered at checkout or resent from the Back Office.</description>
     </hook>
+    <hook id="actionProfilePermissionGridDefinitionModifier">
+      <name>actionProfilePermissionGridDefinitionModifier</name>
+      <title>Modify profile permission grid definition</title>
+      <description>This hook allows to alter profile permission grid columns, actions and filters</description>
+    </hook>
+    <hook id="actionProfilePermissionGridQueryBuilderModifier">
+      <name>actionProfilePermissionGridQueryBuilderModifier</name>
+      <title>Modify profile permission grid query builder</title>
+      <description>This hook allows to alter Doctrine query builder for profile permission grid</description>
+    </hook>
+    <hook id="actionProfilePermissionGridDataModifier">
+      <name>actionProfilePermissionGridDataModifier</name>
+      <title>Modify profile permission grid data</title>
+      <description>This hook allows to modify profile permission grid data</description>
+    </hook>
+    <hook id="actionProfilePermissionGridFilterFormModifier">
+      <name>actionProfilePermissionGridFilterFormModifier</name>
+      <title>Modify profile permission grid filters</title>
+      <description>This hook allows to modify filters for profile permission grid</description>
+    </hook>
+    <hook id="actionProfilePermissionGridPresenterModifier">
+      <name>actionProfilePermissionGridPresenterModifier</name>
+      <title>Modify profile permission grid template data</title>
+      <description>This hook allows to modify data which is about to be used in template for profile permission grid</description>
+    </hook>
+    <hook id="actionProfilePermissionsFormBuilderModifier">
+      <name>actionProfilePermissionsFormBuilderModifier</name>
+      <title>Modify profile permissions identifiable object form</title>
+      <description>This hook allows to modify profile permissions identifiable object forms content by modifying form builder data or FormBuilder itself</description>
+    </hook>
+    <hook id="actionBeforeUpdateProfilePermissionsFormHandler">
+      <name>actionBeforeUpdateProfilePermissionsFormHandler</name>
+      <title>Modify profile permissions identifiable object data before updating it</title>
+      <description>This hook allows to modify profile permissions identifiable object forms data before it was updated</description>
+    </hook>
+    <hook id="actionAfterUpdateProfilePermissionsFormHandler">
+      <name>actionAfterUpdateProfilePermissionsFormHandler</name>
+      <title>Modify profile permissions identifiable object data after updating it</title>
+      <description>This hook allows to modify profile permissions identifiable object forms data after it was updated</description>
+    </hook>
   </entities>
 </entity_hook>

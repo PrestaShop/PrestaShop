@@ -1,0 +1,46 @@
+{#
+ # For the full copyright and license information, please view the
+ # docs/licenses/LICENSE.txt file that was distributed with this source code.
+ #}
+{% extends '@PrestaShop/Admin/layout.html.twig' %}
+
+{% block content %}
+  {{ include('@PrestaShop/Admin/Common/multistore-infotip.html.twig') }}
+  {% if permissionsForm is null %}
+    <div class="alert alert-info" role="alert">
+      <p class="alert-text">{{ 'Administrator permissions cannot be modified.'|trans({}, 'Admin.Advparameters.Notification') }}</p>
+    </div>
+    <a href="{{ path('admin_permissions_index') }}" class="btn btn-outline-secondary">
+      {{ 'Back to list'|trans({}, 'Admin.Actions') }}
+    </a>
+  {% else %}
+    {{ form_start(permissionsForm, {attr: {class: 'js-permissions-form'}}) }}
+      {{ form_errors(permissionsForm) }}
+      <div class="row">
+        <div class="col-xl-6">
+          {{ form_widget(permissionsForm.tab_permissions) }}
+        </div>
+        <div class="col-xl-6">
+          {{ form_widget(permissionsForm.module_permissions) }}
+        </div>
+      </div>
+      {{ form_rest(permissionsForm) }}
+      <div class="card">
+        <div class="card-footer">
+          <a href="{{ path('admin_permissions_index') }}" class="btn btn-outline-secondary">
+            {{ 'Cancel'|trans({}, 'Admin.Actions') }}
+          </a>
+          <button type="submit" class="btn btn-primary float-right" id="save-button">
+            {{ 'Save'|trans({}, 'Admin.Actions') }}
+          </button>
+        </div>
+      </div>
+    {{ form_end(permissionsForm) }}
+  {% endif %}
+{% endblock %}
+
+{% block javascripts %}
+  {{ parent() }}
+
+  <script src="{{ asset('themes/new-theme/public/permission_form.bundle.js') }}"></script>
+{% endblock %}
