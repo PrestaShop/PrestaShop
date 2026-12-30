@@ -41,48 +41,60 @@ class ImageFormatConfiguration implements ImageFormatConfigurationInterface
         }
 
         // We will start with the base format, that will be generated no matter what
-        $this->formatsToGenerate = [self::DEFAULT_IMAGE_FORMAT];
+        $formats = [self::DEFAULT_IMAGE_FORMAT];
 
         // If it is enabled, we check for configured formats.
         $configuration = $this->configuration->get(self::IMAGE_FORMAT_CONFIGURATION_KEY);
-        if (!empty($configuration)) {
+        if (is_string($configuration) && '' !== $configuration) {
             foreach (explode(self::SEPARATOR, $configuration) as $format) {
-                if (in_array($format, self::SUPPORTED_FORMATS) && !in_array($format, $this->formatsToGenerate)) {
-                    $this->formatsToGenerate[] = $format;
+                $format = trim($format);
+                if (in_array($format, self::SUPPORTED_FORMATS, true) && !in_array($format, $formats, true)) {
+                    $formats[] = $format;
                 }
             }
         }
+
+        $this->formatsToGenerate = $formats;
 
         return $this->formatsToGenerate;
     }
 
     public function addGenerationFormat(string $format): void
     {
-        if (!in_array($format, self::SUPPORTED_FORMATS)) {
+        if (!in_array($format, self::SUPPORTED_FORMATS, true)) {
             throw new ImageFormatConfigurationException(sprintf('Image format %s unknown or not supported', $format));
         }
 
         $formats = $this->getGenerationFormats();
-        if (!in_array($format, $formats)) {
+        if (!in_array($format, $formats, true)) {
             $formats[] = $format;
         }
 
         $this->configuration->set(self::IMAGE_FORMAT_CONFIGURATION_KEY, implode(self::SEPARATOR, $formats));
+        $this->formatsToGenerate = $formats;
     }
 
     public function setListOfGenerationFormats(array $formatList): void
     {
+        $validatedFormats = [];
         foreach ($formatList as $format) {
-            if (!in_array($format, self::SUPPORTED_FORMATS)) {
-                throw new ImageFormatConfigurationException(sprintf('Image format %s unknown or not supported', $format));
+            if (!is_string($format) || !in_array($format, self::SUPPORTED_FORMATS, true)) {
+                $invalidFormat = is_string($format) ? $format : get_debug_type($format);
+
+                throw new ImageFormatConfigurationException(sprintf('Image format %s unknown or not supported', $invalidFormat));
+            }
+
+            if (!in_array($format, $validatedFormats, true)) {
+                $validatedFormats[] = $format;
             }
         }
 
-        $this->configuration->set(self::IMAGE_FORMAT_CONFIGURATION_KEY, implode(self::SEPARATOR, $formatList));
+        $this->configuration->set(self::IMAGE_FORMAT_CONFIGURATION_KEY, implode(self::SEPARATOR, $validatedFormats));
+        $this->formatsToGenerate = array_values(array_unique([self::DEFAULT_IMAGE_FORMAT, ...$validatedFormats], SORT_STRING));
     }
 
     public function isGenerationFormatSet(string $format): bool
     {
-        return in_array($format, $this->getGenerationFormats());
+        return in_array($format, $this->getGenerationFormats(), true);
     }
 }
