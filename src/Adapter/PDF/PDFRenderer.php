@@ -21,7 +21,7 @@ use PrestaShop\PrestaShop\Core\PDF\PDFRendererInterface;
  * the requested type (one document = one page group), and PDF assembly to a
  * fresh {@see PDFRendererEngineFactoryInterface}-created engine.
  */
-class PDFRenderer implements PDFRendererInterface
+final class PDFRenderer implements PDFRendererInterface
 {
     /**
      * @var array<string, mixed>

@@ -4,6 +4,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace PrestaShop\PrestaShop\Core\PDF;
 
 /**
@@ -24,7 +26,7 @@ interface PDFRendererInterface
     /**
      * @param bool $display true: send the PDF to the browser for download; false: return the raw bytes only
      *
-     * @return string raw PDF bytes, in both display modes
+     * @return string raw PDF bytes, or an empty string once sent to the browser
      */
     public function render(bool $display = true): string;
 

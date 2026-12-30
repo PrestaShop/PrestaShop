@@ -20,7 +20,7 @@ use TCPDF;
  *
  * @see \PDFGeneratorCore the legacy equivalent this replaces
  */
-class PDFRendererTCPDF extends TCPDF implements PDFRendererEngineInterface
+final class PDFRendererTCPDF extends TCPDF implements PDFRendererEngineInterface
 {
     public const DEFAULT_FONT = 'helvetica';
 
