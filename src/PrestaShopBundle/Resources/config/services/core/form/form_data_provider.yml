@@ -99,6 +99,9 @@ services:
       - '@prestashop.core.query_bus'
       - '@=service("prestashop.adapter.employee.avatar_provider").getDefaultAvatarUrl()'
 
+  prestashop.core.form.identifiable_object.data_provider.profile_permissions_form_data_provider:
+    class: 'PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider\ProfilePermissionsFormDataProvider'
+
   prestashop.core.form.identifiable_object.data_provider.cms_page_form_data_provider:
     class: 'PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataProvider\CmsPageFormDataProvider'
     arguments:

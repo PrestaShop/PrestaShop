@@ -548,10 +548,9 @@
 - BulkDeleteProfileCommand
 - DeleteProfileCommand
 - EditProfileCommand
-- UpdateModulePermissionsCommand  [Permission]
-- UpdateTabPermissionsCommand  [Permission]
+- UpdateProfilePermissionsCommand  [Permission]
 ### Queries
-- GetPermissionsForConfiguration  [Permission]
+- GetProfilePermissions  [Permission]
 - GetProfileForEditing
 
 ## QuickAccess

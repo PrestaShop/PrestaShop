@@ -7,20 +7,26 @@ admin_permissions_index:
     _legacy_link: AdminAccess
     _legacy_feature_flag: permission
 
-admin_permissions_update_tab_permissions:
-  path: /update/permissions/tab
+admin_permissions_search:
+  path: /
   methods: POST
   defaults:
-    _controller: 'PrestaShopBundle\Controller\Admin\Configure\AdvancedParameters\PermissionController::updateTabPermissionsAction'
+    _controller: 'PrestaShopBundle\Controller\Admin\CommonController::searchGridAction'
+    gridDefinitionFactoryServiceId: prestashop.core.grid.definition.factory.profile_permission
+    redirectRoute: admin_permissions_index
     _legacy_controller: AdminAccess
-    _legacy_link: AdminAccess:updateAccess
+    _legacy_link: AdminAccess:submitFilterprofile_permission
     _legacy_feature_flag: permission
 
-admin_permissions_update_module_permissions:
-  path: /update/permissions/module
-  methods: POST
+admin_permissions_edit:
+  path: /{profileId}/edit
+  methods: [ GET, POST ]
   defaults:
-    _controller: 'PrestaShopBundle\Controller\Admin\Configure\AdvancedParameters\PermissionController::updateModulePermissionsAction'
+    _controller: 'PrestaShopBundle\Controller\Admin\Configure\AdvancedParameters\PermissionController::editAction'
     _legacy_controller: AdminAccess
-    _legacy_link: AdminAccess:updateModuleAccess
+    _legacy_link: AdminAccess:updateprofile
+    _legacy_parameters:
+      id_profile: profileId
     _legacy_feature_flag: permission
+  requirements:
+    profileId: \d+

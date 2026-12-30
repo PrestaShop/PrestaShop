@@ -168,7 +168,7 @@ module.exports = {
     payment_preferences: './js/pages/payment-preferences',
     performance_preferences: './js/pages/performance-preferences',
     permission: './js/pages/permission',
-    permissions: './scss/pages/permissions/permissions.scss',
+    permission_form: './js/pages/permission/form',
     pre_select_product_shop: './js/pages/product/shop/pre-select-product-shop',
     product: './scss/pages/product/product_page.scss',
     product_catalog: './scss/pages/product/products_catalog.scss',

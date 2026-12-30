@@ -130,8 +130,8 @@ GET           /memcache/servers/test                    admin_servers_test  [Mem
 ### admin/configure/advanced_parameters/permission
 ```
 GET           /                                         admin_permissions_index  [PermissionController::indexAction]
-POST          /update/permissions/tab                   admin_permissions_update_tab_permissions  [PermissionController::updateTabPermissionsAction]
-POST          /update/permissions/module                admin_permissions_update_module_permissions  [PermissionController::updateModulePermissionsAction]
+POST          /                                         admin_permissions_search  [CommonController::searchGridAction]
+GET,POST      /{profileId}/edit                         admin_permissions_edit  [PermissionController::editAction]
 ```
 
 ### admin/configure/advanced_parameters/profiles

@@ -44,22 +44,6 @@ services:
             - '@=service("prestashop.adapter.legacy.configuration").get("_PS_MODE_DEMO_")'
             - '@PrestaShop\PrestaShop\Core\ExtraProperty\Form\ExtraPropertiesFormDataPersister'
 
-    # Decoration handler because authorization checker does not work in test environment
-    test.integration.utility.authorization_checker:
-      class: Tests\Integration\Utility\AuthorizationChecker
-
-    test.prestashop.adapter.profile.permission.query_handler.get_permissions_for_configuration_handler_decorator:
-      decorates: prestashop.adapter.profile.permission.query_handler.get_permissions_for_configuration_handler
-      class: 'Tests\Integration\Adapter\Profile\Permission\QueryHandler\GetPermissionsForConfigurationHandlerDecorator'
-      arguments:
-        - '@test.integration.utility.authorization_checker'
-        - '@=service("prestashop.adapter.legacy.context").getContext().language.id'
-        -
-          - 'AdminLogin'
-          - 'AdminQuickAccesses'
-          - 'AdminTabs'
-        - '@PrestaShop\PrestaShop\Core\Security\AccessCheckerInterface'
-
     security.csrf.token_storage:
       class: Tests\Integration\Utility\CsrfTokenStorage
 

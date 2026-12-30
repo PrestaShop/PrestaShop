@@ -8,13 +8,19 @@ namespace Tests\Integration\Classes;
 
 use Access;
 use Db;
+use Employee;
 use Language;
+use Module;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use PrestaShop\PrestaShop\Core\Security\Permission;
 use Tab;
+use Tests\Resources\DatabaseDump;
 
 class AccessTest extends TestCase
 {
+    private const TRANSLATOR_PROFILE_ID = 3;
+
     /** @var Tab|null */
     private $classNameTab;
 
@@ -65,6 +71,58 @@ class AccessTest extends TestCase
         $routeSlugs = Access::findSlugByIdParentTab($this->routeNameTab->id);
         $this->assertNotEmpty($routeSlugs);
         $this->assertEquals('AdminClassNameTestChild', $routeSlugs[0]['class_name']);
+    }
+
+    #[DataProvider('provideLegacyAuthorizations')]
+    public function testLegacyAndCrudAuthorizationsAreEquivalent(string $legacyName, string $action, string $expected): void
+    {
+        $this->assertSame($expected, Access::getAuthorizationFromLegacy($legacyName));
+        $this->assertSame($expected, Access::getAuthorizationFromLegacy($action));
+    }
+
+    public static function provideLegacyAuthorizations(): iterable
+    {
+        yield ['add', Permission::CREATE, 'CREATE'];
+        yield ['view', Permission::READ, 'READ'];
+        yield ['edit', Permission::UPDATE, 'UPDATE'];
+        yield ['configure', Permission::UPDATE, 'UPDATE'];
+        yield ['delete', Permission::DELETE, 'DELETE'];
+        yield ['uninstall', Permission::DELETE, 'DELETE'];
+    }
+
+    #[DataProvider('provideModulePermissions')]
+    public function testModulePermissionAcceptsLegacyAndCrudNames(string $legacyName, string $action): void
+    {
+        $moduleId = (int) Module::getModuleIdByName('ps_banner');
+        $this->assertGreaterThan(0, $moduleId);
+        $employee = new Employee();
+        $employee->id_profile = self::TRANSLATOR_PROFILE_ID;
+        $roleId = (int) Db::getInstance()->getValue(sprintf(
+            "SELECT id_authorization_role FROM %sauthorization_role WHERE slug = '%s'",
+            _DB_PREFIX_,
+            Permission::getModuleRole('ps_banner', $action)
+        ));
+
+        try {
+            foreach ([true, false] as $granted) {
+                Db::getInstance()->delete('module_access', 'id_profile = ' . self::TRANSLATOR_PROFILE_ID . ' AND id_authorization_role = ' . $roleId);
+                if ($granted) {
+                    Db::getInstance()->insert('module_access', ['id_profile' => self::TRANSLATOR_PROFILE_ID, 'id_authorization_role' => $roleId]);
+                }
+                $this->assertSame($granted, (bool) Module::getPermissionStatic($moduleId, $legacyName, $employee));
+                $this->assertSame($granted, (bool) Module::getPermissionStatic($moduleId, $action, $employee));
+            }
+            $this->assertFalse(Module::getPermissionStatic($moduleId, Permission::CREATE, $employee));
+        } finally {
+            DatabaseDump::restoreTables(['module_access']);
+        }
+    }
+
+    public static function provideModulePermissions(): iterable
+    {
+        yield ['view', Permission::READ];
+        yield ['configure', Permission::UPDATE];
+        yield ['uninstall', Permission::DELETE];
     }
 
     #[DataProvider('providerSluggifyTab')]

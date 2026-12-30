@@ -10,6 +10,7 @@ use Doctrine\ORM\EntityRepository;
 use Doctrine\ORM\Query;
 use InvalidArgumentException;
 use PrestaShopBundle\Entity\Tab;
+use PrestaShopBundle\Entity\TabLang;
 
 class TabRepository extends EntityRepository
 {
@@ -129,6 +130,25 @@ class TabRepository extends EntityRepository
         }
 
         return $this->cachedTabIds[$className];
+    }
+
+    /**
+     * Tabs without any name (e.g. AdminLogin) and tabs out of the menu tree are not returned.
+     *
+     * @return Tab[] with their names, in the menu order
+     */
+    public function findMenuTabs(): array
+    {
+        return $this->createQueryBuilder('t')
+            ->addSelect('tl')
+            ->innerJoin('t.tabLangs', 'tl')
+            ->where('t.idParent <> -1')
+            ->andWhere('EXISTS (SELECT 1 FROM ' . TabLang::class . " named WHERE named.tab = t AND named.name <> '')")
+            ->orderBy('t.position', 'ASC')
+            ->addOrderBy('t.id', 'ASC')
+            ->getQuery()
+            ->getResult()
+        ;
     }
 
     /**

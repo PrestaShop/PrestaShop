@@ -11,4 +11,20 @@ namespace PrestaShop\PrestaShop\Core\Domain\Profile\Command;
  */
 class AddProfileCommand extends AbstractProfileCommand
 {
+    private ?string $avatarPath = null;
+
+    public function getAvatarPath(): ?string
+    {
+        return $this->avatarPath;
+    }
+
+    /**
+     * @param string $avatarPath Path of a temporary file, removed once the avatar is saved
+     */
+    public function setAvatarPath(string $avatarPath): self
+    {
+        $this->avatarPath = $avatarPath;
+
+        return $this;
+    }
 }

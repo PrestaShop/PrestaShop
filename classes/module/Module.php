@@ -2785,7 +2785,7 @@ abstract class ModuleCore implements ModuleInterface
     /**
      * Check employee permission for module.
      *
-     * @param string $variable (action)
+     * @param string $variable Permission::READ, UPDATE or DELETE, or their legacy names: view, configure, uninstall
      * @param Employee $employee
      *
      * @return bool if module can be transplanted on hook
@@ -2799,14 +2799,14 @@ abstract class ModuleCore implements ModuleInterface
      * Check employee permission for module (static method).
      *
      * @param int $id_module
-     * @param string $variable (action)
+     * @param string $variable Permission::READ, UPDATE or DELETE, or their legacy names: view, configure, uninstall
      * @param Employee $employee
      *
      * @return bool if module can be transplanted on hook
      */
     public static function getPermissionStatic($id_module, $variable, $employee = null)
     {
-        if (!in_array($variable, ['view', 'configure', 'uninstall'])) {
+        if (!in_array($variable, [Permission::READ, Permission::UPDATE, Permission::DELETE, 'view', 'configure', 'uninstall'])) {
             return false;
         }
 

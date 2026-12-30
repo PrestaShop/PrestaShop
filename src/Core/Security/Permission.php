@@ -25,4 +25,20 @@ class Permission
     private function __construct()
     {
     }
+
+    /**
+     * @param string $action One of the CREATE, READ, UPDATE, DELETE constants
+     */
+    public static function getTabRole(string $className, string $action): string
+    {
+        return strtoupper(self::PREFIX_TAB . $className . '_' . $action);
+    }
+
+    /**
+     * @param string $action One of the CREATE, READ, UPDATE, DELETE constants
+     */
+    public static function getModuleRole(string $technicalName, string $action): string
+    {
+        return strtoupper(self::PREFIX_MODULE . $technicalName . '_' . $action);
+    }
 }

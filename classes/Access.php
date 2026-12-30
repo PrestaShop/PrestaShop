@@ -216,18 +216,22 @@ class AccessCore extends ObjectModel
     /**
      * Get legacy authorization.
      *
-     * @param string $legacyAuth Legacy authorization
+     * @param string $legacyAuth Legacy authorization, or one of the actions of the Permission class
      *
      * @return bool|string|array Authorization
      */
     public static function getAuthorizationFromLegacy($legacyAuth)
     {
         $auth = [
+            Permission::CREATE => 'CREATE',
+            Permission::READ => 'READ',
+            Permission::UPDATE => 'UPDATE',
+            Permission::DELETE => 'DELETE',
+            // Legacy names, still used by the legacy controllers and the modules
             'add' => 'CREATE',
             'view' => 'READ',
             'edit' => 'UPDATE',
             'configure' => 'UPDATE',
-            'delete' => 'DELETE',
             'uninstall' => 'DELETE',
             'duplicate' => ['CREATE', 'UPDATE'],
             'all' => ['CREATE', 'READ', 'UPDATE', 'DELETE'],

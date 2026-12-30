@@ -1,0 +1,87 @@
+{#
+ # For the full copyright and license information, please view the
+ # docs/licenses/LICENSE.txt file that was distributed with this source code.
+ #}
+{% use '@PrestaShop/Admin/TwigTemplateForm/prestashop_ui_kit.html.twig' %}
+
+{% macro checkbox(class, label, attributes, checked, disabled) %}
+  <div class="md-checkbox d-inline-block align-middle">
+    <label class="p-0" title="{{ label }}">
+      <input
+        type="checkbox"
+        class="{{ class }}"
+        aria-label="{{ label }}"
+        autocomplete="off"
+        {% for name, value in attributes %}{{ name }}="{{ value }}" {% endfor %}
+        {% if checked %}checked{% endif %}
+        {% if disabled %}disabled{% endif %}
+      >
+      <i class="md-checkbox-control d-inline-block" style="width: 20px; height: 20px;"></i>
+    </label>
+  </div>
+{% endmacro %}
+
+{% block permission_table_widget %}
+  {% import '@PrestaShop/Admin/macros.html.twig' as ps %}
+  {% set allLabel = 'All'|trans({}, 'Admin.Actions') %}
+  <div class="card js-permission-table" id="{{ id }}_table" data-row-id-name="{{ row_id_name }}">
+    <h3 class="card-header">{{ title }}</h3>
+    <div class="card-body">
+      {% if rows is empty %}
+        <p class="mb-0">{{ empty_message }}</p>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col"></th>
+                {% for permission, label in columns %}
+                  <th scope="col" class="text-center">
+                    <div>
+                      {{ label }}
+                      {% if column_helps[permission] is defined %}
+                        {{ ps.tooltip(column_helps[permission], 'info') }}
+                      {% endif %}
+                    </div>
+                    {{ _self.checkbox('js-permission-column-all', allLabel ~ ' - ' ~ label, {'data-permission': permission}, false, false) }}
+                  </th>
+                {% endfor %}
+                <th scope="col" class="text-center">
+                  <div>{{ allLabel }}</div>
+                  {{ _self.checkbox('js-permission-table-all', allLabel, {}, false, false) }}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in rows %}
+                <tr class="js-permission-row" data-row-id="{{ row.id }}" data-parent-id="{{ row.parentId }}">
+                  <th scope="row" class="{{ row.level == 0 and row.parentId is null and row_id_name == 'tabId' ? 'font-weight-bold' : 'font-weight-normal' }} pl-{{ min(row.level + 1, 5) }}">
+                    {{ row.label }}
+                    <i class="material-icons text-warning align-middle js-permission-hidden-hint d-none"
+                       title="{{ 'Not displayed in the menu: the parent page has no Read permission'|trans({}, 'Admin.Advparameters.Help') }}"
+                    >visibility_off</i>
+                  </th>
+                  {% for permission, label in columns %}
+                    <td class="text-center">
+                      {{ _self.checkbox(
+                        'js-permission-checkbox',
+                        row.label ~ ' - ' ~ label,
+                        {'data-permission': permission, 'data-initial': row.permissions[permission] ? '1' : '0'},
+                        row.checked[permission],
+                        not row.editable[permission],
+                      ) }}
+                    </td>
+                  {% endfor %}
+                  <td class="text-center">
+                    {{ _self.checkbox('js-permission-row-all', row.label ~ ' - ' ~ allLabel, {}, false, false) }}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+      {{ block('hidden_widget') }}
+    </div>
+  </div>
+{% endblock %}

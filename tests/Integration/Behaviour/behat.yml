@@ -587,6 +587,9 @@ default:
       contexts:
         - Tests\Integration\Behaviour\Features\Context\CommonFeatureContext
         - Tests\Integration\Behaviour\Features\Context\LanguageFeatureContext
+        - Tests\Integration\Behaviour\Features\Context\ShopFeatureContext
+        - Tests\Integration\Behaviour\Features\Context\EmployeeFeatureContext
+        - Tests\Integration\Behaviour\Features\Context\Domain\EmployeeFeatureContext
         - Tests\Integration\Behaviour\Features\Context\Domain\ProfileFeatureContext
         - Tests\Integration\Behaviour\Features\Context\Domain\PermissionFeatureContext
     country:

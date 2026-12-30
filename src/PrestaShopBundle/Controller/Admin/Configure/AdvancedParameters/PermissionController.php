@@ -8,15 +8,25 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Controller\Admin\Configure\AdvancedParameters;
 
-use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileException;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateModulePermissionsCommand;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateTabPermissionsCommand;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Query\GetPermissionsForConfiguration;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\QueryResult\ConfigurablePermissions;
+use Exception;
+use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
+use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Exception\CannotUpdateSuperAdminPermissionsException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Exception\PermissionUpdateNotAllowedException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Query\GetProfileForEditing;
+use PrestaShop\PrestaShop\Core\Domain\Profile\QueryResult\EditableProfile;
+use PrestaShop\PrestaShop\Core\Domain\Tab\Exception\TabNotFoundException;
+use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Builder\FormBuilderInterface;
+use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\Handler\FormHandlerInterface;
+use PrestaShop\PrestaShop\Core\Grid\GridFactoryInterface;
+use PrestaShop\PrestaShop\Core\Search\Filters\ProfilePermissionFilters;
 use PrestaShopBundle\Controller\Admin\PrestaShopAdminController;
 use PrestaShopBundle\Controller\Attribute\AllShopContext;
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
-use Symfony\Component\HttpFoundation\JsonResponse;
+use PrestaShopBundle\Security\Attribute\DemoRestricted;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -26,103 +36,102 @@ use Symfony\Component\HttpFoundation\Response;
 #[AllShopContext]
 class PermissionController extends PrestaShopAdminController
 {
-    /**
-     * Show permissions configuration page
-     *
-     * @return Response
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
-    public function indexAction(): Response
-    {
-        /** @var ConfigurablePermissions $configurablePermissions */
-        $configurablePermissions = $this->dispatchQuery(
-            new GetPermissionsForConfiguration(
-                $this->getEmployeeContext()->getEmployee()->getProfileId()
-            )
-        );
+    public function indexAction(
+        ProfilePermissionFilters $filters,
+        #[Autowire(service: 'prestashop.core.grid.factory.profile_permission')]
+        GridFactoryInterface $gridFactory,
+    ): Response {
+        return $this->render('@PrestaShop/Admin/Configure/AdvancedParameters/Permission/index.html.twig', $this->getMultistoreParameters() + [
+            'help_link' => $this->generateSidebarLink('AdminAccess'),
+            'enableSidebar' => true,
+            'layoutTitle' => $this->trans('Permissions', [], 'Admin.Navigation.Menu'),
+            'grid' => $this->presentGrid($gridFactory->getGrid($filters)),
+        ]);
+    }
 
-        return $this->render(
-            '@PrestaShop/Admin/Configure/AdvancedParameters/Permission/index.html.twig',
-            [
-                'help_link' => $this->generateSidebarLink('AdminAccess'),
-                'enableSidebar' => true,
-                'layoutTitle' => $this->trans('Permissions', [], 'Admin.Navigation.Menu'),
-                'configurablePermissions' => $configurablePermissions,
-                'multistoreInfoTip' => $this->trans(
-                    'Note that this page is available in all shops context only, this is why your context has just switched.',
-                    [],
-                    'Admin.Notifications.Info'
-                ),
-                'multistoreIsUsed' => $this->getShopContext()->isMultiShopUsed() && $this->getShopContext()->getShopConstraint()->getShopId() !== null,
-            ]
-        );
+    #[DemoRestricted(redirectRoute: 'admin_permissions_index')]
+    #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_permissions_index')]
+    public function editAction(
+        int $profileId,
+        Request $request,
+        #[Autowire(service: 'prestashop.core.form.identifiable_object.builder.profile_permissions_form_builder')]
+        FormBuilderInterface $formBuilder,
+        #[Autowire(service: 'prestashop.core.form.identifiable_object.handler.profile_permissions_form_handler')]
+        FormHandlerInterface $formHandler,
+    ): Response {
+        try {
+            /** @var EditableProfile $profile */
+            $profile = $this->dispatchQuery(new GetProfileForEditing($profileId));
+            $isSuperAdmin = $profileId === EmployeeContext::SUPER_ADMIN_PROFILE_ID;
+            $form = $isSuperAdmin ? null : $formBuilder->getFormFor($profileId);
+        } catch (Exception $e) {
+            $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+
+            return $this->redirectToRoute('admin_permissions_index');
+        }
+
+        if (null !== $form) {
+            try {
+                $form->handleRequest($request);
+                $handlerResult = $formHandler->handleFor($profileId, $form);
+
+                if ($handlerResult->isSubmitted() && $handlerResult->isValid()) {
+                    $this->addFlash('success', $this->trans('Successful update', [], 'Admin.Notifications.Success'));
+
+                    return $this->redirectToRoute('admin_permissions_index');
+                }
+            } catch (Exception $e) {
+                $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages()));
+            }
+        }
+
+        return $this->render('@PrestaShop/Admin/Configure/AdvancedParameters/Permission/edit.html.twig', $this->getMultistoreParameters() + [
+            'help_link' => $this->generateSidebarLink('AdminAccess'),
+            'enableSidebar' => true,
+            'layoutTitle' => $this->trans(
+                'Editing permissions of the %role_name% role',
+                ['%role_name%' => $profile->getLocalizedNames()[$this->getLanguageContext()->getId()] ?? ''],
+                'Admin.Navigation.Menu'
+            ),
+            'permissionsForm' => $form?->createView(),
+        ]);
     }
 
     /**
-     * Update tab permissions for profile
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
+     * The AllShopContext attribute switches the context, the page only informs about it.
      */
-    #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))")]
-    public function updateTabPermissionsAction(Request $request): JsonResponse
+    private function getMultistoreParameters(): array
     {
-        if ($this->isDemoModeEnabled()) {
-            return $this->json(['success' => false]);
-        }
-
-        try {
-            $this->dispatchCommand(
-                new UpdateTabPermissionsCommand(
-                    $request->request->getInt('profile_id'),
-                    $request->request->getInt('tab_id'),
-                    $request->request->get('permission'),
-                    $request->request->getBoolean('is_active')
-                )
-            );
-
-            $response['success'] = true;
-            $responseCode = Response::HTTP_OK;
-        } catch (ProfileException) {
-            $response['success'] = false;
-            $responseCode = Response::HTTP_BAD_REQUEST;
-        }
-
-        return $this->json($response, $responseCode);
+        return [
+            'multistoreInfoTip' => $this->trans(
+                'Note that this page is available in all shops context only, this is why your context has just switched.',
+                [],
+                'Admin.Notifications.Info'
+            ),
+            'multistoreIsUsed' => $this->getShopContext()->isMultiShopUsed(),
+        ];
     }
 
-    /**
-     * Updates module permissions for profile
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
-     */
-    #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))")]
-    public function updateModulePermissionsAction(Request $request): JsonResponse
+    private function getErrorMessages(): array
     {
-        if ($this->isDemoModeEnabled()) {
-            return $this->json(['success' => false]);
-        }
+        $invalidDataMessage = $this->trans('The submitted permissions are invalid.', [], 'Admin.Advparameters.Notification');
 
-        try {
-            $this->dispatchCommand(
-                new UpdateModulePermissionsCommand(
-                    $request->request->getInt('profile_id'),
-                    $request->request->getInt('id_module'),
-                    $request->request->get('permission'),
-                    $request->request->getBoolean('is_active')
-                )
-            );
-
-            $response['success'] = true;
-            $responseCode = Response::HTTP_OK;
-        } catch (ProfileException) {
-            $response['success'] = false;
-            $responseCode = Response::HTTP_BAD_REQUEST;
-        }
-
-        return $this->json($response, $responseCode);
+        return [
+            CannotUpdateSuperAdminPermissionsException::class => $this->trans('Administrator permissions cannot be modified.', [], 'Admin.Advparameters.Notification'),
+            ModuleNotFoundException::class => $this->trans('A module of the list does not exist anymore. Refresh the page and try again.', [], 'Admin.Advparameters.Notification'),
+            PermissionUpdateNotAllowedException::class => [
+                PermissionUpdateNotAllowedException::MISSING_UPDATE_RIGHT => $this->trans('You do not have permission to edit this.', [], 'Admin.Notifications.Error'),
+                PermissionUpdateNotAllowedException::PERMISSION_NOT_OWNED => $this->trans('You cannot change permissions that you do not have yourself.', [], 'Admin.Advparameters.Notification'),
+            ],
+            ProfileConstraintException::class => [
+                ProfileConstraintException::DUPLICATED_MODULE_PERMISSION => $invalidDataMessage,
+                ProfileConstraintException::DUPLICATED_TAB_PERMISSION => $invalidDataMessage,
+                ProfileConstraintException::INVALID_MODULE_PERMISSION => $invalidDataMessage,
+                ProfileConstraintException::INVALID_TAB_PERMISSION => $invalidDataMessage,
+            ],
+            ProfileNotFoundException::class => $this->trans('The object cannot be loaded (or found).', [], 'Admin.Notifications.Error'),
+            TabNotFoundException::class => $this->trans('A page of the list does not exist anymore. Refresh the page and try again.', [], 'Admin.Advparameters.Notification'),
+        ];
     }
 }

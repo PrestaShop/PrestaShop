@@ -9,218 +9,256 @@ declare(strict_types=1);
 namespace Tests\Integration\Behaviour\Features\Context\Domain;
 
 use Behat\Gherkin\Node\TableNode;
+use Db;
 use Module;
 use PHPUnit\Framework\Assert;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateModulePermissionsCommand;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateTabPermissionsCommand;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Query\GetPermissionsForConfiguration;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\QueryResult\ConfigurablePermissions;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\ValueObject\ControllerPermission;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\ValueObject\ModulePermission;
+use PrestaShop\PrestaShop\Core\Domain\Exception\DomainException;
+use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileConstraintException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Command\UpdateProfilePermissionsCommand;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Exception\CannotUpdateSuperAdminPermissionsException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Exception\PermissionUpdateNotAllowedException;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Query\GetProfilePermissions;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\QueryResult\ProfilePermissions;
+use PrestaShop\PrestaShop\Core\Domain\Tab\Exception\TabNotFoundException;
+use PrestaShop\PrestaShop\Core\Security\Permission;
 use Tab;
 
 class PermissionFeatureContext extends AbstractDomainFeatureContext
 {
-    /**
-     * This is ugly but the employee used has few impact for now anyway, and super admin should have ID 1 in the fixtures
-     */
-    private const SUPER_ADMIN_ID = 1;
+    private const NON_EXISTING_ID = 987654;
+    private const SUPPORTED_PERMISSIONS = [
+        'tab' => [Permission::CREATE, Permission::READ, Permission::UPDATE, Permission::DELETE],
+        'module' => [Permission::READ, Permission::UPDATE, Permission::DELETE],
+    ];
 
     /**
-     * @Then /^the permissions configuration for profile (.+) should (allow|not allow) editing permissions$/
+     * @Given profile :profileReference does not exist
      */
-    public function assertEmployeeEditPermission(string $profileReference, string $expected): void
+    public function setNonExistingProfile(string $profileReference): void
     {
-        $profileId = (int) $this->getSharedStorage()->get($profileReference);
-        /** @var ConfigurablePermissions $configuration */
-        $configuration = $this->getQueryBus()->handle(new GetPermissionsForConfiguration($profileId));
-
-        Assert::assertSame('allow' === $expected, $configuration->hasEmployeeEditPermission());
+        $this->getSharedStorage()->set($profileReference, self::NON_EXISTING_ID);
     }
 
     /**
-     * @Then profile :profileReference should have the following permissions for tabs:
+     * @When I update the permissions of profile :profileReference with:
      *
-     * @param string $profileReference
-     * @param TableNode $table
+     * Each row is a "tab" or a "module" and holds all its granted permissions.
      */
-    public function assertTabsPermissionForProfile(string $profileReference, TableNode $table): void
+    public function updatePermissions(string $profileReference, TableNode $table): void
     {
-        $configuration = $this->getConfigurablePermissions();
-        $tabsPermissionsForAllProfiles = $configuration->getProfilePermissionsForTabs();
-        $profileId = $this->getSharedStorage()->get($profileReference);
+        $tabPermissions = $modulePermissions = [];
+        foreach ($table->getColumnsHash() as $row) {
+            if ('tab' === $row['type']) {
+                $tabPermissions[] = ['tabId' => (int) Tab::getIdFromClassName($row['name']) ?: self::NON_EXISTING_ID]
+                    + $this->unserializePermissions($row['permissions'], self::SUPPORTED_PERMISSIONS['tab']);
+            } else {
+                $modulePermissions[] = ['moduleId' => (int) Module::getModuleIdByName($row['name']) ?: self::NON_EXISTING_ID]
+                    + $this->unserializePermissions($row['permissions'], self::SUPPORTED_PERMISSIONS['module']);
+            }
+        }
 
-        Assert::assertNotEmpty($tabsPermissionsForAllProfiles[$profileId]);
-        $profileTabsPermissions = $tabsPermissionsForAllProfiles[$profileId];
+        try {
+            $command = new UpdateProfilePermissionsCommand($this->getSharedStorage()->get($profileReference));
+            if (!empty($tabPermissions)) {
+                $command->setTabPermissions($tabPermissions);
+            }
+            if (!empty($modulePermissions)) {
+                $command->setModulePermissions($modulePermissions);
+            }
+            $this->getCommandBus()->handle($command);
+        } catch (DomainException $e) {
+            $this->setLastException($e);
+        }
+    }
 
-        $expectedTabsPermissions = $table->getRowsHash();
-        foreach ($expectedTabsPermissions as $tabName => $serializedTabPermissions) {
-            $tabId = Tab::getIdFromClassName($tabName);
-            Assert::assertNotFalse($tabId, sprintf('No tab found for %s', $tabName));
+    /**
+     * @When I request the permissions of profile :profileReference
+     */
+    public function requestPermissions(string $profileReference): void
+    {
+        try {
+            $this->getProfilePermissions($profileReference);
+        } catch (DomainException $e) {
+            $this->setLastException($e);
+        }
+    }
 
-            $tabPermissions = $this->getPermissionsFromTabArray($profileTabsPermissions[$tabId]);
-            $expectedTabPermissions = $this->unserializeTabPermissions($serializedTabPermissions);
-            Assert::assertEquals(
-                $expectedTabPermissions,
-                $tabPermissions,
-                sprintf(
-                    'Incorrect permissions for profile %s for tab %s expected %s but got %s instead',
-                    $profileReference,
-                    $tabName,
-                    var_export($expectedTabPermissions, true),
-                    var_export($tabPermissions, true)
-                )
+    /**
+     * @Then profile :profileReference should have the following permissions:
+     *
+     * Same format as the update.
+     */
+    public function assertPermissions(string $profileReference, TableNode $table): void
+    {
+        $profilePermissions = $this->getProfilePermissions($profileReference);
+        $permissions = ['tab' => [], 'module' => []];
+        foreach ($profilePermissions->getTabPermissions() as $tab) {
+            Assert::assertSame((int) Tab::getIdFromClassName($tab->getClassName()), $tab->getTabId());
+            $permissions['tab'][$tab->getClassName()] = [
+                Permission::CREATE => $tab->getCreate(),
+                Permission::READ => $tab->getRead(),
+                Permission::UPDATE => $tab->getUpdate(),
+                Permission::DELETE => $tab->getDelete(),
+            ];
+        }
+        foreach ($profilePermissions->getModulePermissions() as $module) {
+            Assert::assertSame((int) Module::getModuleIdByName($module->getTechnicalName()), $module->getModuleId());
+            $permissions['module'][$module->getTechnicalName()] = [
+                Permission::READ => $module->getRead(),
+                Permission::UPDATE => $module->getUpdate(),
+                Permission::DELETE => $module->getDelete(),
+            ];
+        }
+
+        foreach ($table->getColumnsHash() as $row) {
+            Assert::assertArrayHasKey($row['name'], $permissions[$row['type']]);
+            Assert::assertSame(
+                $this->unserializePermissions($row['permissions'], self::SUPPORTED_PERMISSIONS[$row['type']]),
+                $permissions[$row['type']][$row['name']],
+                sprintf('Unexpected permissions on %s for profile %s', $row['name'], $profileReference)
             );
         }
     }
 
     /**
-     * @When /^I (disable|enable) (view|add|edit|delete|all) permission for tab (.*) for profile (.*)/
-     *
-     * @param string $action
-     * @param string $permission
-     * @param string $profileReference
+     * @Then /^the permissions of profile "(.+)" should (be|not be) the super admin ones$/
      */
-    public function updateTabPermission(string $action, string $permission, string $tabName, string $profileReference): void
+    public function assertIsSuperAdmin(string $profileReference, string $expected): void
     {
-        $this->getCommandBus()->handle(new UpdateTabPermissionsCommand(
-            $this->getSharedStorage()->get($profileReference),
-            Tab::getIdFromClassName($tabName),
-            $permission,
-            $action === 'enable'
-        ));
+        Assert::assertSame('be' === $expected, $this->getProfilePermissions($profileReference)->isSuperAdmin());
     }
 
     /**
-     * @Then profile :profileReference should have the following permissions for modules:
-     *
-     * @param string $profileReference
-     * @param TableNode $table
+     * @Then the permissions of profile :profileReference should not contain tab :className
      */
-    public function assertModulesPermissionForProfile(string $profileReference, TableNode $table): void
+    public function assertTabIsNotConfigurable(string $profileReference, string $className): void
     {
-        $configuration = $this->getConfigurablePermissions();
-        $modulesPermissionsForAllProfiles = $configuration->getProfilePermissionsForModules();
-        $profileId = $this->getSharedStorage()->get($profileReference);
-
-        Assert::assertNotEmpty($modulesPermissionsForAllProfiles[$profileId]);
-        $profileModulesPermissions = $modulesPermissionsForAllProfiles[$profileId];
-
-        $expectedModulesPermissions = $table->getRowsHash();
-        foreach ($expectedModulesPermissions as $moduleName => $serializedModulePermissions) {
-            $modulePermissions = $this->getPermissionsFromModuleArray($profileModulesPermissions[strtoupper($moduleName)]);
-            $expectedModulePermissions = $this->unserializeModulePermissions($serializedModulePermissions);
-            Assert::assertEquals(
-                $expectedModulePermissions,
-                $modulePermissions,
-                sprintf(
-                    'Incorrect permissions for profile %s for module %s expected %s but got %s instead',
-                    $profileReference,
-                    $moduleName,
-                    var_export($expectedModulePermissions, true),
-                    var_export($modulePermissions, true)
-                )
-            );
+        foreach ($this->getProfilePermissions($profileReference)->getTabPermissions() as $tab) {
+            Assert::assertNotSame($className, $tab->getClassName());
         }
     }
 
     /**
-     * @When /^I (disable|enable) (view|configure|uninstall) permission for module (.*) for profile (.*)/
+     * Roles that the page does not show can only be read and written in database.
      *
-     * @param string $action
-     * @param string $permission
-     * @param string $profileReference
+     * @Given profile :profileReference has the hidden role :slug
      */
-    public function updateModulePermission(string $action, string $permission, string $moduleName, string $profileReference): void
+    public function grantHiddenRole(string $profileReference, string $slug): void
     {
-        $this->getCommandBus()->handle(new UpdateModulePermissionsCommand(
+        $table = str_contains($slug, '_MODULE_') ? 'module_access' : 'access';
+        Db::getInstance()->execute(sprintf(
+            'INSERT IGNORE INTO %1$s%2$s (id_profile, id_authorization_role) SELECT %3$d, id_authorization_role FROM %1$sauthorization_role WHERE slug = "%4$s"',
+            _DB_PREFIX_,
+            $table,
             $this->getSharedStorage()->get($profileReference),
-            Module::getModuleIdByName($moduleName),
-            $permission,
-            $action === 'enable'
+            pSQL($slug)
         ));
+        $this->assertHiddenRole($profileReference, $slug);
     }
 
     /**
-     * @param array $tab
+     * @Then profile :profileReference should still have the hidden role :slug
+     */
+    public function assertHiddenRole(string $profileReference, string $slug): void
+    {
+        $table = str_contains($slug, '_MODULE_') ? 'module_access' : 'access';
+        Assert::assertSame(1, (int) Db::getInstance()->getValue(sprintf(
+            'SELECT COUNT(*) FROM %1$s%2$s a INNER JOIN %1$sauthorization_role r USING (id_authorization_role) WHERE a.id_profile = %3$d AND r.slug = "%4$s"',
+            _DB_PREFIX_,
+            $table,
+            $this->getSharedStorage()->get($profileReference),
+            pSQL($slug)
+        )));
+    }
+
+    /**
+     * @Then I should get an error that the permissions of the super admin cannot be updated
+     */
+    public function assertLastErrorIsSuperAdmin(): void
+    {
+        $this->assertLastErrorIs(CannotUpdateSuperAdminPermissionsException::class);
+    }
+
+    /**
+     * @Then I should get an error that the profile was not found
+     */
+    public function assertLastErrorIsProfileNotFound(): void
+    {
+        $this->assertLastErrorIs(ProfileNotFoundException::class);
+    }
+
+    /**
+     * @Then I should get an error that the tab was not found
+     */
+    public function assertLastErrorIsTabNotFound(): void
+    {
+        $this->assertLastErrorIs(TabNotFoundException::class);
+    }
+
+    /**
+     * @Then I should get an error that the module was not found
+     */
+    public function assertLastErrorIsModuleNotFound(): void
+    {
+        $this->assertLastErrorIs(ModuleNotFoundException::class);
+    }
+
+    /**
+     * @Then /^I should get an error that a (tab|module) is provided more than once$/
+     */
+    public function assertLastErrorIsDuplicate(string $type): void
+    {
+        $this->assertLastErrorIs(
+            ProfileConstraintException::class,
+            'tab' === $type ? ProfileConstraintException::DUPLICATED_TAB_PERMISSION : ProfileConstraintException::DUPLICATED_MODULE_PERMISSION
+        );
+    }
+
+    /**
+     * @Then I should get an error that I cannot update permissions
+     */
+    public function assertLastErrorIsMissingUpdateRight(): void
+    {
+        $this->assertLastErrorIs(PermissionUpdateNotAllowedException::class, PermissionUpdateNotAllowedException::MISSING_UPDATE_RIGHT);
+    }
+
+    /**
+     * @Then I should get an error that I do not have the permissions I change
+     */
+    public function assertLastErrorIsPermissionNotOwned(): void
+    {
+        $this->assertLastErrorIs(PermissionUpdateNotAllowedException::class, PermissionUpdateNotAllowedException::PERMISSION_NOT_OWNED);
+    }
+
+    private function getProfilePermissions(string $profileReference): ProfilePermissions
+    {
+        $profileId = $this->getSharedStorage()->get($profileReference);
+        /** @var ProfilePermissions $profilePermissions */
+        $profilePermissions = $this->getQueryBus()->handle(new GetProfilePermissions($profileId));
+        Assert::assertSame($profileId, $profilePermissions->getProfileId());
+
+        return $profilePermissions;
+    }
+
+    /**
+     * "create,read" => [create => true, read => true, update => false, delete => false]
+     *
+     * @param string[] $supportedPermissions
      *
      * @return array<string, bool>
      */
-    private function getPermissionsFromModuleArray(array $tab): array
+    private function unserializePermissions(string $serializedPermissions, array $supportedPermissions): array
     {
-        return [
-            ModulePermission::VIEW => (bool) $tab[ModulePermission::VIEW],
-            ModulePermission::CONFIGURE => (bool) $tab[ModulePermission::CONFIGURE],
-            ModulePermission::UNINSTALL => (bool) $tab[ModulePermission::UNINSTALL],
-        ];
-    }
+        $granted = array_filter(explode(',', $serializedPermissions));
+        Assert::assertEmpty(array_diff($granted, $supportedPermissions), sprintf('Unknown permission in "%s"', $serializedPermissions));
 
-    /**
-     * @param array $tab
-     *
-     * @return array<string, bool>
-     */
-    private function getPermissionsFromTabArray(array $tab): array
-    {
-        return [
-            ControllerPermission::VIEW => (bool) $tab[ControllerPermission::VIEW],
-            ControllerPermission::ADD => (bool) $tab[ControllerPermission::ADD],
-            ControllerPermission::EDIT => (bool) $tab[ControllerPermission::EDIT],
-            ControllerPermission::DELETE => (bool) $tab[ControllerPermission::DELETE],
-        ];
-    }
+        $permissions = [];
+        foreach ($supportedPermissions as $permission) {
+            $permissions[$permission] = in_array($permission, $granted, true);
+        }
 
-    /**
-     * Transforms serialized string into array of permissions
-     *
-     *    "view,add" => [view => true, add => true, edit => false, delete => false]
-     *    "edit,delete" => [view => false, add => false, edit => true, delete => true]
-     *
-     * @param string $serializedTabPermissions
-     *
-     * @return array<string, bool>
-     */
-    private function unserializeTabPermissions(string $serializedTabPermissions): array
-    {
-        $permissions = explode(',', $serializedTabPermissions);
-
-        return [
-            ControllerPermission::VIEW => in_array(ControllerPermission::VIEW, $permissions),
-            ControllerPermission::ADD => in_array(ControllerPermission::ADD, $permissions),
-            ControllerPermission::EDIT => in_array(ControllerPermission::EDIT, $permissions),
-            ControllerPermission::DELETE => in_array(ControllerPermission::DELETE, $permissions),
-        ];
-    }
-
-    /**
-     * Transforms serialized string into array of permissions
-     *
-     *    "view,configure" => [view => true, configure => true, uninstall => false]
-     *    "view,uninstall" => [view => true, configure => false, uninstall => true]
-     *
-     * @param string $serializedTabPermissions
-     *
-     * @return array<string, bool>
-     */
-    private function unserializeModulePermissions(string $serializedTabPermissions): array
-    {
-        $permissions = explode(',', $serializedTabPermissions);
-
-        return [
-            ModulePermission::VIEW => in_array(ModulePermission::VIEW, $permissions),
-            ModulePermission::CONFIGURE => in_array(ModulePermission::CONFIGURE, $permissions),
-            ModulePermission::UNINSTALL => in_array(ModulePermission::UNINSTALL, $permissions),
-        ];
-    }
-
-    /**
-     * Return big fat configuration object with all the data, the input employee has few impact since the object contains
-     * everything anyway.
-     *
-     * @return ConfigurablePermissions
-     */
-    private function getConfigurablePermissions(): ConfigurablePermissions
-    {
-        return $this->getQueryBus()->handle(new GetPermissionsForConfiguration(self::SUPER_ADMIN_ID));
+        return $permissions;
     }
 }

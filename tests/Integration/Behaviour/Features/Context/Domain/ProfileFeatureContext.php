@@ -17,10 +17,22 @@ use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Query\GetProfileForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Profile\QueryResult\EditableProfile;
+use PrestaShop\PrestaShop\Core\Image\Uploader\Exception\UploadedImageConstraintException;
 use Profile;
+use Tests\Resources\DummyFileUploader;
 
 class ProfileFeatureContext extends AbstractDomainFeatureContext
 {
+    /**
+     * Deleting a profile keeps its avatar, which a later profile with the same ID would get.
+     *
+     * @BeforeScenario
+     */
+    public function removeAvatars(): void
+    {
+        array_map('unlink', glob(_PS_PROFILE_IMG_DIR_ . '[0-9]*.jpg'));
+    }
+
     /**
      * @Given profile :productReference with default name :profileName exists
      *
@@ -51,7 +63,18 @@ class ProfileFeatureContext extends AbstractDomainFeatureContext
     public function addProfile(string $profileReference, TableNode $table): void
     {
         $data = $this->localizeByRows($table);
-        $profileId = $this->getCommandBus()->handle(new AddProfileCommand($data['name']));
+        $command = new AddProfileCommand($data['name']);
+        if (isset($data['avatar'])) {
+            $command->setAvatarPath(DummyFileUploader::upload($data['avatar']));
+        }
+
+        try {
+            $profileId = $this->getCommandBus()->handle($command);
+        } catch (UploadedImageConstraintException $e) {
+            $this->setLastException($e);
+
+            return;
+        }
         $this->getSharedStorage()->set($profileReference, $profileId->getValue());
     }
 
@@ -64,10 +87,16 @@ class ProfileFeatureContext extends AbstractDomainFeatureContext
     public function editProfile(string $profileReference, TableNode $table): void
     {
         $data = $this->localizeByRows($table);
-        $this->getCommandBus()->handle(new EditProfileCommand(
-            $this->getSharedStorage()->get($profileReference),
-            $data['name']
-        ));
+        $command = new EditProfileCommand($this->getSharedStorage()->get($profileReference), $data['name'] ?? null);
+        if (isset($data['avatar'])) {
+            $command->setAvatarPath(DummyFileUploader::upload($data['avatar']));
+        }
+
+        try {
+            $this->getCommandBus()->handle($command);
+        } catch (UploadedImageConstraintException $e) {
+            $this->setLastException($e);
+        }
     }
 
     /**
@@ -118,5 +147,37 @@ class ProfileFeatureContext extends AbstractDomainFeatureContext
         }
 
         Assert::assertInstanceOf(ProfileNotFoundException::class, $caughtException);
+    }
+
+    /**
+     * @Then /^profile "(.+)" should (have|not have) its own avatar$/
+     */
+    public function assertHasAvatar(string $profileReference, string $expected): void
+    {
+        $profileId = $this->getSharedStorage()->get($profileReference);
+        /** @var EditableProfile $editableProfile */
+        $editableProfile = $this->getQueryBus()->handle(new GetProfileForEditing($profileId));
+
+        Assert::assertSame('have' === $expected, file_exists(_PS_PROFILE_IMG_DIR_ . $profileId . '.jpg'));
+        Assert::assertSame('have' === $expected, !str_contains($editableProfile->getAvatarUrl(), 'default.jpg'));
+    }
+
+    /**
+     * @Then I should get an error that the avatar is not a valid image
+     */
+    public function assertLastErrorIsInvalidAvatar(): void
+    {
+        $this->assertLastErrorIs(UploadedImageConstraintException::class, UploadedImageConstraintException::UNRECOGNIZED_FORMAT);
+    }
+
+    /**
+     * @Then /^there should be (\d+) profiles? named "(.+)"$/
+     */
+    public function assertProfileCount(int $count, string $name): void
+    {
+        Assert::assertCount($count, array_filter(
+            Profile::getProfiles($this->getDefaultLangId()),
+            static fn (array $profile): bool => $profile['name'] === $name
+        ));
     }
 }

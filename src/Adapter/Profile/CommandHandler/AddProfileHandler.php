@@ -6,6 +6,8 @@
 
 namespace PrestaShop\PrestaShop\Adapter\Profile\CommandHandler;
 
+use PrestaShop\PrestaShop\Adapter\Image\ImageValidator;
+use PrestaShop\PrestaShop\Adapter\Image\Uploader\ProfileImageUploader;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Command\AddProfileCommand;
 use PrestaShop\PrestaShop\Core\Domain\Profile\CommandHandler\AddProfileHandlerInterface;
@@ -19,11 +21,22 @@ use Profile;
 #[AsCommandHandler]
 final class AddProfileHandler implements AddProfileHandlerInterface
 {
+    public function __construct(
+        private readonly ProfileImageUploader $avatarUploader,
+        private readonly ImageValidator $imageValidator,
+    ) {
+    }
+
     /**
      * {@inheritdoc}
      */
     public function handle(AddProfileCommand $command)
     {
+        if (null !== $command->getAvatarPath()) {
+            $this->imageValidator->assertIsValidImageType($command->getAvatarPath());
+            $this->imageValidator->assertFileUploadLimits($command->getAvatarPath());
+        }
+
         $profile = new Profile();
         $profile->name = $command->getLocalizedNames();
 
@@ -33,6 +46,10 @@ final class AddProfileHandler implements AddProfileHandlerInterface
 
         if (false === $profile->add()) {
             throw new ProfileException('Failed to create Profile');
+        }
+
+        if (null !== $command->getAvatarPath()) {
+            $this->avatarUploader->upload((int) $profile->id, $command->getAvatarPath());
         }
 
         return new ProfileId((int) $profile->id);

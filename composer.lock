@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a626fa66801448e9d5ece51d670d4631",
+    "content-hash": "33c6e071aa66174ec575a2f2a6241380",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -5335,16 +5335,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "dev-sf-migration-customer-group-form",
+            "version": "dev-domain/profile",
             "source": {
                 "type": "git",
-                "url": "https://github.com/pbalcerzak/ps_apiresources.git",
-                "reference": "fb8247c5208a10dee8cf6079435c1e07627874cc"
+                "url": "https://github.com/PrestaEdit/ps_apiresources.git",
+                "reference": "e81286f660da7e2033296691d18b880f8d891cce"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pbalcerzak/ps_apiresources/zipball/fb8247c5208a10dee8cf6079435c1e07627874cc",
-                "reference": "fb8247c5208a10dee8cf6079435c1e07627874cc",
+                "url": "https://api.github.com/repos/PrestaEdit/ps_apiresources/zipball/e81286f660da7e2033296691d18b880f8d891cce",
+                "reference": "e81286f660da7e2033296691d18b880f8d891cce",
                 "shasum": ""
             },
             "require": {
@@ -5428,9 +5428,9 @@
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
             "support": {
-                "source": "https://github.com/pbalcerzak/ps_apiresources/tree/sf-migration-customer-group-form"
+                "source": "https://github.com/PrestaEdit/ps_apiresources/tree/domain/profile"
             },
-            "time": "2026-12-23T14:14:02+00:00"
+            "time": "2026-12-30T15:37:32+00:00"
         },
         {
             "name": "prestashop/ps_banner",
