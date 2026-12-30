@@ -4,6 +4,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace PrestaShop\PrestaShop\Adapter\Cache\Clearer\Symfony;
 
 use AppKernel;
@@ -57,9 +59,9 @@ class FilesystemKernelCacheClearer implements KernelCacheClearerInterface
             } catch (Throwable $e) {
                 $this->logError(sprintf(
                     'FilesystemKernelCacheClearer: Error while trying removing cache folder on trial %d/%d: %s',
-                    $e->getMessage(),
                     $i + 1,
-                    self::MANUAL_REMOVAL_TRIALS
+                    self::MANUAL_REMOVAL_TRIALS,
+                    $e->getMessage()
                 ));
             }
         }
