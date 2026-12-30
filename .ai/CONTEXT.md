@@ -120,6 +120,7 @@ Match the task against this table before touching code; a task that mentions a k
 | Hooks | `dispatchHook`, `hook.xml` | [Component/Hook/CONTEXT.md](Component/Hook/CONTEXT.md) |
 | Default install data | `install-dev/data/xml/`, `install-dev/langs/*/data/`, `db_structure.sql`, upgrade script, `autoupgrade` | [Component/Install/CONTEXT.md](Component/Install/CONTEXT.md) |
 | Extra properties (custom fields) | `ExtraProperty`, `extra_property_definition` | [Component/ExtraProperty/CONTEXT.md](Component/ExtraProperty/CONTEXT.md) |
+| AI context files | adding or changing a context, skill or rule; `.ai/**`, `.claude/**` | [STRUCTURE.md](STRUCTURE.md) |
 
 ### Cross-repository work: `ps_apiresources`
 
