@@ -178,7 +178,7 @@ class GetCustomerThreadForViewingHandler implements GetCustomerThreadForViewingH
                 $content .= sprintf(
                     '%s <span class="badge badge-primary rounded">%s</span><br/>',
                     $this->translator->trans('Message to:', [], 'Admin.Catalog.Feature'),
-                    !$message['id_employee'] ? $message['subject'] : $message['customer_name']
+                    !$message['id_employee'] ? Tools::safeOutput((string) $message['subject']) : Tools::safeOutput((string) $message['customer_name'])
                 );
             }
 
@@ -186,7 +186,7 @@ class GetCustomerThreadForViewingHandler implements GetCustomerThreadForViewingH
                 $content .= sprintf(
                     '<br/>%s<span class="badge badge-primary-hover rounded">%s</span><br/><br/>',
                     $this->translator->trans('Product:', [], 'Admin.Catalog.Feature'),
-                    $product->name
+                    Tools::safeOutput($product->name)
                 );
             }
 
@@ -222,7 +222,7 @@ class GetCustomerThreadForViewingHandler implements GetCustomerThreadForViewingH
                 $content .= sprintf(
                     '<span>%s %s</span>',
                     $this->translator->trans('Status:', [], 'Admin.Catalog.Feature'),
-                    $history['ostate_name']
+                    Tools::safeOutput($history['ostate_name'])
                 );
 
                 $timeline[$history['date_add']][] = [
