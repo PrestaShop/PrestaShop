@@ -8,6 +8,9 @@ namespace PrestaShopBundle\Translation;
 
 use Symfony\Component\Translation\DataCollectorTranslator as BaseTranslator;
 use Symfony\Component\Translation\Loader\LoaderInterface;
+use Symfony\Component\Translation\TranslatorBagInterface;
+use Symfony\Contracts\Translation\LocaleAwareInterface;
+use Symfony\Contracts\Translation\TranslatorInterface as SymfonyTranslatorInterface;
 
 /**
  * This is the decorator of the framework DataCollectorTranslator service, it is required mostly
@@ -19,6 +22,14 @@ use Symfony\Component\Translation\Loader\LoaderInterface;
 class DataCollectorTranslator extends BaseTranslator implements TranslatorInterface
 {
     use PrestaShopTranslatorTrait;
+
+    /**
+     * @param SymfonyTranslatorInterface&TranslatorBagInterface&LocaleAwareInterface $translator
+     */
+    public function __construct(private readonly SymfonyTranslatorInterface $translator)
+    {
+        parent::__construct($translator);
+    }
 
     public function addLoader(string $format, LoaderInterface $loader)
     {
@@ -44,5 +55,14 @@ class DataCollectorTranslator extends BaseTranslator implements TranslatorInterf
     public function clearLanguage($locale)
     {
         return $this->__call('clearLanguage', [$locale]);
+    }
+
+    public function reloadLanguage(string $locale): void
+    {
+        if (method_exists($this->translator, 'reloadLanguage')) {
+            $this->__call('reloadLanguage', [$locale]);
+        } else {
+            $this->clearLanguage($locale);
+        }
     }
 }
