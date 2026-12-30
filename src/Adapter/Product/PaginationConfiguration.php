@@ -10,6 +10,7 @@ use PrestaShop\PrestaShop\Adapter\Shop\Context;
 use PrestaShop\PrestaShop\Core\Configuration\AbstractMultistoreConfiguration;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Feature\FeatureInterface;
+use PrestaShop\PrestaShop\Core\Product\Search\AllowedProductsPerPage;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
@@ -19,6 +20,7 @@ class PaginationConfiguration extends AbstractMultistoreConfiguration
 {
     private const CONFIGURATION_FIELDS = [
         'products_per_page',
+        'allowed_products_per_page',
         'default_order_by',
         'default_order_way',
     ];
@@ -37,6 +39,7 @@ class PaginationConfiguration extends AbstractMultistoreConfiguration
 
         return [
             'products_per_page' => (int) $this->configuration->get('PS_PRODUCTS_PER_PAGE', 12, $shopConstraint),
+            'allowed_products_per_page' => (string) $this->configuration->get('PS_PRODUCTS_PER_PAGE_ALLOWED', AllowedProductsPerPage::DEFAULT_LIST, $shopConstraint),
             'default_order_by' => (int) $this->configuration->get('PS_PRODUCTS_ORDER_BY', 0, $shopConstraint),
             'default_order_way' => (int) $this->configuration->get('PS_PRODUCTS_ORDER_WAY', 0, $shopConstraint),
         ];
@@ -52,6 +55,7 @@ class PaginationConfiguration extends AbstractMultistoreConfiguration
         if ($this->validateConfiguration($config)) {
             $shopConstraint = $this->getShopConstraint();
             $this->updateConfigurationValue('PS_PRODUCTS_PER_PAGE', 'products_per_page', $config, $shopConstraint);
+            $this->updateConfigurationValue('PS_PRODUCTS_PER_PAGE_ALLOWED', 'allowed_products_per_page', $config, $shopConstraint);
             $this->updateConfigurationValue('PS_PRODUCTS_ORDER_BY', 'default_order_by', $config, $shopConstraint);
             $this->updateConfigurationValue('PS_PRODUCTS_ORDER_WAY', 'default_order_way', $config, $shopConstraint);
         }
@@ -67,6 +71,7 @@ class PaginationConfiguration extends AbstractMultistoreConfiguration
         return (new OptionsResolver())
             ->setDefined(self::CONFIGURATION_FIELDS)
             ->setAllowedTypes('products_per_page', 'int')
+            ->setAllowedTypes('allowed_products_per_page', 'string')
             ->setAllowedTypes('default_order_by', 'int')
             ->setAllowedTypes('default_order_way', 'int');
     }

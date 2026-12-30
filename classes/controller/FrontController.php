@@ -11,6 +11,7 @@ use PrestaShop\PrestaShop\Adapter\Image\ImageRetriever;
 use PrestaShop\PrestaShop\Adapter\Presenter\Cart\CartPresenter;
 use PrestaShop\PrestaShop\Adapter\Presenter\Object\ObjectPresenter;
 use PrestaShop\PrestaShop\Adapter\SymfonyContainer;
+use PrestaShop\PrestaShop\Core\Product\Search\AllowedProductsPerPage;
 use PrestaShop\PrestaShop\Core\Security\PasswordPolicyConfiguration;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\Filesystem\Filesystem;
@@ -1686,6 +1687,7 @@ class FrontControllerCore extends Controller
             'low_quantity_threshold' => (int) Configuration::get('PS_LAST_QTIES'),
             'is_b2b' => (bool) Configuration::get('PS_B2B_ENABLE'),
             'is_catalog' => (bool) Configuration::isCatalogMode(),
+            'allowed_products_per_page' => $this->getAllowedProductsPerPage()->getChoices(),
             'show_prices' => (bool) Configuration::showPrices(),
             'opt_in' => [
                 'partner' => (bool) Configuration::get('PS_CUSTOMER_OPTIN'),
@@ -1705,6 +1707,14 @@ class FrontControllerCore extends Controller
                 'minimum_score' => (int) Configuration::get(PasswordPolicyConfiguration::CONFIGURATION_MINIMUM_SCORE),
             ],
         ];
+    }
+
+    protected function getAllowedProductsPerPage(): AllowedProductsPerPage
+    {
+        return AllowedProductsPerPage::fromList(
+            (string) Configuration::get('PS_PRODUCTS_PER_PAGE_ALLOWED', null, null, null, AllowedProductsPerPage::DEFAULT_LIST),
+            (int) Configuration::get('PS_PRODUCTS_PER_PAGE')
+        );
     }
 
     protected function getDisplayTaxesLabel()
