@@ -18,7 +18,7 @@ use PrestaShop\PrestaShop\Adapter\Module\Module;
 use PrestaShop\PrestaShop\Adapter\Module\ModuleDataProvider;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
 use PrestaShop\PrestaShop\Core\Domain\Module\Exception\ModuleNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\ValueObject\ModulePermission;
+use PrestaShop\PrestaShop\Core\Security\Permission;
 use PrestaShop\PrestaShop\Core\Util\PHPCli;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\Finder\Finder;
@@ -384,7 +384,7 @@ class ModuleRepository implements ModuleRepositoryInterface
             $moduleName = $module->getAttributes()->get('name');
             if ($this->moduleDataProvider->isInstalled($moduleName)
                 && !$this->moduleDataProvider->can(
-                    ModulePermission::VIEW,
+                    Permission::READ,
                     $moduleName
                 )) {
                 unset($modules[$key]);

@@ -42,23 +42,21 @@ services:
 
   PrestaShop\PrestaShop\Adapter\Profile\Repository\ProfileRepository: ~
 
-  prestashop.adapter.profile.permission.command_handler.update_tab_permissions_handler:
-    class: 'PrestaShop\PrestaShop\Adapter\Profile\Permission\CommandHandler\UpdateTabPermissionsHandler'
+  PrestaShop\PrestaShop\Adapter\Profile\Permission\ConfigurableTabsProvider:
+    autowire: true
+
+  PrestaShop\PrestaShop\Adapter\Profile\Permission\CommandHandler\UpdateProfilePermissionsHandler:
+    autowire: true
     autoconfigure: true
 
-  prestashop.adapter.profile.permission.query_handler.get_permissions_for_configuration_handler:
-    class: 'PrestaShop\PrestaShop\Adapter\Profile\Permission\QueryHandler\GetPermissionsForConfigurationHandler'
+  PrestaShop\PrestaShop\Adapter\Profile\Permission\PermissionLabelsProvider:
+    autowire: true
+
+  PrestaShop\PrestaShop\Adapter\Profile\Permission\QueryHandler\GetProfilePermissionsHandler:
+    autowire: true
     autoconfigure: true
+
+  PrestaShop\PrestaShop\Adapter\Profile\Permission\Repository\ProfilePermissionRepository:
     arguments:
-      - '@security.authorization_checker'
-      - '@=service("prestashop.adapter.legacy.context").getContext().language.id'
-      -
-        - 'AdminLogin'
-        - 'AdminQuickAccesses'
-        - 'AdminTabs'
-      - '@PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface'
-      - '@PrestaShop\PrestaShop\Core\Security\AccessCheckerInterface'
-
-  prestashop.adapter.profile.permission.command_handler.update_module_permissions_handler:
-    class: 'PrestaShop\PrestaShop\Adapter\Profile\Permission\CommandHandler\UpdateModulePermissionsHandler'
-    autoconfigure: true
+      - '@doctrine.dbal.default_connection'
+      - '%database_prefix%'

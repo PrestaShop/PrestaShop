@@ -6,11 +6,11 @@
 
 declare(strict_types=1);
 
-namespace PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Exception;
+namespace PrestaShop\PrestaShop\Core\Domain\Tab\Exception;
 
 /**
- * Is thrown when updating permissions fails
+ * Is thrown when a tab cannot be found
  */
-class PermissionUpdateException extends PermissionException
+class TabNotFoundException extends TabException
 {
 }

@@ -9,8 +9,8 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Exception;
 
 /**
- * Invalid Permission value base on PermissionException
+ * Is thrown when updating the permissions of the super admin profile, which always has all of them
  */
-class InvalidPermissionValueException extends PermissionException
+class CannotUpdateSuperAdminPermissionsException extends PermissionException
 {
 }
