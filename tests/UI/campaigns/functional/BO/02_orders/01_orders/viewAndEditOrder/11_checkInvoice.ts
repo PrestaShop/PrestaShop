@@ -1003,7 +1003,8 @@ describe('BO - Orders - View and edit order: Check invoice', async () => {
         it(`should delete the ordered product '${productWithSpecificPrice.name}' from the list`, async function () {
           await testContext.addContextItem(this, 'testIdentifier', 'deleteAddedProduct', baseContext);
 
-          const textResult = await boOrdersViewBlockProductsPage.deleteProduct(page, 1);
+          // The customization of the first product is displayed in the second row
+          const textResult = await boOrdersViewBlockProductsPage.deleteProduct(page, 3);
           expect(textResult).to.contains(boOrdersViewBlockProductsPage.successfulDeleteProductMessage);
         });
 

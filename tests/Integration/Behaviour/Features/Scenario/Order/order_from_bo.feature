@@ -164,6 +164,22 @@ Feature: Order from Back Office (BO)
       | total_shipping_tax_excl  | 7.0   |
       | total_shipping_tax_incl  | 7.42  |
 
+  # The references are demo_11, demo_13 then demo_12: the products must not be sorted by reference
+  Scenario: Products added to an existing Order are listed after the products it already contains
+    When I add products to order "bo_order1" with new invoice and the following products details:
+      | name          | Mug Today is a good day |
+      | amount        | 1                       |
+      | price         | 16                      |
+    And I add products to order "bo_order1" with new invoice and the following products details:
+      | name          | Mug The adventure begins |
+      | amount        | 1                        |
+      | price         | 16                       |
+    Then the products of order "bo_order1" should be listed in the following order:
+      | name                          |
+      | Mug The best is yet to come   |
+      | Mug Today is a good day       |
+      | Mug The adventure begins      |
+
   # This test validates the out of stock behaviour and a bug that occured when a specific price had been set
   Scenario: Add product with specific price without stock, get error, allow out of stock order and retry, it should work (no unicity error)
     Given order with reference "bo_order1" does not contain product "Mug Today is a good day"

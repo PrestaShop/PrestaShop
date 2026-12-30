@@ -75,7 +75,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shipment\Query\GetOrderShipments;
 use PrestaShop\PrestaShop\Core\Domain\Shipment\Query\GetShipmentsForOrderDetail;
 use PrestaShop\PrestaShop\Core\Domain\Shipment\Query\ListAvailableShipmentsForProduct;
 use PrestaShop\PrestaShop\Core\Domain\Shipment\QueryResult\OrderShipment;
-use PrestaShop\PrestaShop\Core\Domain\ValueObject\QuerySorting;
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface;
@@ -503,7 +502,7 @@ class OrderController extends PrestaShopAdminController
     ): Response {
         try {
             /** @var OrderForViewing $orderForViewing */
-            $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId, QuerySorting::DESC));
+            $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId));
         } catch (OrderException $e) {
             $this->addFlash('error', $this->getErrorMessageForException($e, $this->getErrorMessages($e)));
 
@@ -700,7 +699,7 @@ class OrderController extends PrestaShopAdminController
         #[Autowire(service: 'prestashop.core.form.identifiable_object.builder.add_product_form_builder')] FormBuilderInterface $addProductFormBuilder,
         FeatureFlagStateCheckerInterface $featureFlagStateChecker
     ): Response {
-        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId, QuerySorting::DESC));
+        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId));
         $form = $addProductFormBuilder->getFormFor($orderId);
 
         return $this->render('@PrestaShop/Admin/Sell/Order/Order/Blocks/View/add_product_form.html.twig', [
@@ -720,7 +719,7 @@ class OrderController extends PrestaShopAdminController
         FeatureFlagStateCheckerInterface $featureFlagStateChecker,
         CurrencyDataProvider $currencyDataProvider
     ): Response {
-        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId, QuerySorting::DESC));
+        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId));
         $form = $orderProductFormBuilder->getFormFor($orderId);
         $orderCurrency = $currencyDataProvider->getCurrencyById($orderForViewing->getCurrencyId());
         $shipments = $this->dispatchQuery(new GetShipmentsForOrderDetail($orderId, $orderDetailId));
@@ -1119,7 +1118,7 @@ class OrderController extends PrestaShopAdminController
         FeatureFlagStateCheckerInterface $featureFlagStateChecker,
     ): Response {
         /** @var OrderForViewing $orderForViewing */
-        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId, QuerySorting::DESC));
+        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId));
 
         $previousProducts = [];
         foreach ($orderForViewing->getProducts()->getProducts() as $orderProductForViewing) {
@@ -1179,7 +1178,7 @@ class OrderController extends PrestaShopAdminController
          * We keep it for now to avoid Breaking Change
          */
         /** @var OrderForViewing $orderForViewing */
-        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId, QuerySorting::DESC));
+        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId));
 
         $updatedProducts = [];
         foreach ($orderForViewing->getProducts()->getProducts() as $orderProductForViewing) {
@@ -1448,7 +1447,7 @@ class OrderController extends PrestaShopAdminController
         }
 
         /** @var OrderForViewing $orderForViewing */
-        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId, QuerySorting::DESC));
+        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId));
 
         $products = $orderForViewing->getProducts()->getProducts();
         $product = array_reduce($products, function ($result, OrderProductForViewing $item) use ($orderDetailId) {
@@ -1978,7 +1977,7 @@ class OrderController extends PrestaShopAdminController
         FeatureFlagStateCheckerInterface $featureFlagStateChecker,
     ): Response {
         /** @var OrderForViewing $orderForViewing */
-        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId, QuerySorting::DESC));
+        $orderForViewing = $this->dispatchQuery(new GetOrderForViewing($orderId));
 
         $orderCurrency = $currencyDataProvider->getCurrencyById($orderForViewing->getCurrencyId());
 

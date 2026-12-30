@@ -535,7 +535,7 @@ describe('BO - Orders - View and edit order : Check product block in view order 
       it('should check the ordered product details', async function () {
         await testContext.addContextItem(this, 'testIdentifier', 'checkCombinationProductDetails', baseContext);
 
-        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 1);
+        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 2);
         await Promise.all([
           expect(result.name).to.equal(`${combinationProduct.name} (Size: `
             + `${combinationProduct.attributes[1].values[0]} - Color: ${combinationProduct.attributes[0].values[0]})`),
@@ -572,7 +572,7 @@ describe('BO - Orders - View and edit order : Check product block in view order 
       it('should check the ordered product details', async function () {
         await testContext.addContextItem(this, 'testIdentifier', 'checkVirtualProductDetails', baseContext);
 
-        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 2);
+        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 3);
         await Promise.all([
           expect(result.name).to.equal(virtualProduct.name),
           expect(result.reference).to.equal(`Reference number: ${virtualProduct.reference}`),
@@ -612,7 +612,7 @@ describe('BO - Orders - View and edit order : Check product block in view order 
         const textResult = await boOrdersViewBlockProductsPage.addProductToCart(page, packOfProducts.minimumQuantity);
         expect(textResult).to.contains(boOrdersViewBlockProductsPage.successfulAddProductMessage);
 
-        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 3);
+        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 4);
         await Promise.all([
           expect(result.name).to.equal(packOfProducts.name),
           expect(result.reference).to.equal(`Reference number: ${packOfProducts.reference}`),
@@ -650,7 +650,7 @@ describe('BO - Orders - View and edit order : Check product block in view order 
       it('should check the ordered product details', async function () {
         await testContext.addContextItem(this, 'testIdentifier', 'checkCustomizedProductDetails', baseContext);
 
-        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 4);
+        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 5);
         await Promise.all([
           expect(result.name).to.equal(dataProducts.demo_14.name),
           expect(result.reference).to.equal(`Reference number: ${dataProducts.demo_14.reference}`),
@@ -687,7 +687,7 @@ describe('BO - Orders - View and edit order : Check product block in view order 
       it('should check the ordered product details', async function () {
         await testContext.addContextItem(this, 'testIdentifier', 'checkProductOutOfStockAllowedDetails', baseContext);
 
-        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 4);
+        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 6);
         await Promise.all([
           expect(result.name).to.equal(productOutOfStockAllowed.name),
           expect(result.basePrice).to.equal(productOutOfStockAllowed.price),
@@ -770,7 +770,7 @@ describe('BO - Orders - View and edit order : Check product block in view order 
       it('should check the ordered product details', async function () {
         await testContext.addContextItem(this, 'testIdentifier', 'checkProductWithSpecificPriceDetails', baseContext);
 
-        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 6);
+        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 7);
         await Promise.all([
           expect(result.name).to.equal(productWithSpecificPrice.name),
           expect(result.basePrice).to.equal(productWithSpecificPrice.price),
@@ -807,7 +807,7 @@ describe('BO - Orders - View and edit order : Check product block in view order 
       it('should check the ordered product details', async function () {
         await testContext.addContextItem(this, 'testIdentifier', 'checkProductWithEcoTaxDetails', baseContext);
 
-        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 7);
+        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 8);
         await Promise.all([
           expect(result.name).to.equal(productWithEcoTax.name),
           expect(result.basePrice).to.equal(productWithEcoTax.price),
@@ -844,7 +844,7 @@ describe('BO - Orders - View and edit order : Check product block in view order 
       it('should check the ordered product details', async function () {
         await testContext.addContextItem(this, 'testIdentifier', 'checkProductWithCartRuleDetails', baseContext);
 
-        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 8);
+        const result = await boOrdersViewBlockProductsPage.getProductDetails(page, 9);
         await Promise.all([
           expect(result.name).to.equal(productWithCartRule.name),
           expect(result.basePrice).to.equal(productWithCartRule.price),
@@ -856,6 +856,13 @@ describe('BO - Orders - View and edit order : Check product block in view order 
     });
 
     describe('Update price and quantity of the first ordered product in the list', async () => {
+      it('should go back to the first page of the products list', async function () {
+        await testContext.addContextItem(this, 'testIdentifier', 'goBackToFirstPage', baseContext);
+
+        const paginationNumber = await boOrdersViewBlockProductsPage.paginationPrevious(page);
+        expect(paginationNumber).to.equal('1');
+      });
+
       it('should update the quantity', async function () {
         await testContext.addContextItem(this, 'testIdentifier', 'updateQuantity', baseContext);
 

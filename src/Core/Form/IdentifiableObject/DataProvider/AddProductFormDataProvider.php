@@ -10,7 +10,6 @@ use PrestaShop\PrestaShop\Adapter\Currency\CurrencyDataProvider;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Order\Query\GetOrderForViewing;
 use PrestaShop\PrestaShop\Core\Domain\Order\QueryResult\OrderForViewing;
-use PrestaShop\PrestaShop\Core\Domain\ValueObject\QuerySorting;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface;
 
@@ -26,7 +25,7 @@ class AddProductFormDataProvider implements FormDataProviderInterface
     public function getData($orderId)
     {
         /** @var OrderForViewing $orderForViewing */
-        $orderForViewing = $this->queryBus->handle(new GetOrderForViewing($orderId, QuerySorting::DESC));
+        $orderForViewing = $this->queryBus->handle(new GetOrderForViewing($orderId));
         $currency = $this->currencyDataProvider->getCurrencyById($orderForViewing->getCurrencyId());
         $multishipmentIsEnabled = $this->featureFlagStateChecker->isEnabled(FeatureFlagSettings::FEATURE_FLAG_IMPROVED_SHIPMENT);
 

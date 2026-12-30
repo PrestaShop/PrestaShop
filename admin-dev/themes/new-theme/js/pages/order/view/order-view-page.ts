@@ -366,8 +366,8 @@ export default class OrderViewPage {
             : window.translate_javascripts['[1] products were successfully added.']
               .replace('[1]', (newNumProducts - initialNumProducts));
 
-          // Move to first page to see the added product
-          numPage = 1;
+          // Move to last page to see the added product
+          numPage = newPagesNum;
         }
 
         if (message !== '') {

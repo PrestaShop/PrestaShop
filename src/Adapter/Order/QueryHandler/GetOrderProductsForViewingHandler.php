@@ -25,10 +25,10 @@ use PrestaShop\PrestaShop\Core\Domain\Order\QueryResult\OrderProductCustomizatio
 use PrestaShop\PrestaShop\Core\Domain\Order\QueryResult\OrderProductCustomizationsForViewing;
 use PrestaShop\PrestaShop\Core\Domain\Order\QueryResult\OrderProductForViewing;
 use PrestaShop\PrestaShop\Core\Domain\Order\QueryResult\OrderProductsForViewing;
+use PrestaShop\PrestaShop\Core\Domain\ValueObject\QuerySorting;
 use PrestaShop\PrestaShop\Core\Image\Parser\ImageTagSourceParserInterface;
 use PrestaShop\PrestaShop\Core\Localization\CLDR\ComputingPrecision;
 use PrestaShop\PrestaShop\Core\Localization\Locale;
-use PrestaShop\PrestaShop\Core\Util\Sorter;
 use PrestaShopBundle\Entity\Repository\ShipmentRepository;
 use Product;
 use Shop;
@@ -128,14 +128,12 @@ final class GetOrderProductsForViewingHandler extends AbstractOrderHandler imple
 
         unset($product);
 
-        // Sort products by Reference ID (and if equals (like combination) by Supplier Reference)
-        $sorter = new Sorter();
-        $products = $sorter->natural(
-            $products,
-            $query->getProductsSorting()->getValue(),
-            'product_reference',
-            'product_supplier_reference'
-        );
+        // Products are indexed by id_order_detail: keep them in the order they were added to the order
+        if ($query->getProductsSorting()->getValue() === QuerySorting::DESC) {
+            krsort($products);
+        } else {
+            ksort($products);
+        }
 
         $productsForViewing = [];
 

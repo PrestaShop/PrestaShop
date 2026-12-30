@@ -43,7 +43,7 @@ class GetOrderProductsForViewing
      * @param int $orderId
      * @param int $offset
      * @param int $limit
-     * @param string $productsSorting
+     * @param string $productsSorting Direction, by order of addition to the order
      *
      * @return GetOrderProductsForViewing
      *
@@ -70,7 +70,7 @@ class GetOrderProductsForViewing
      * Builds query for getting all results
      *
      * @param int $orderId
-     * @param string $productsSorting
+     * @param string $productsSorting Direction, by order of addition to the order
      *
      * @return GetOrderProductsForViewing
      *
