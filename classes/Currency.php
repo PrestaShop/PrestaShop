@@ -943,6 +943,9 @@ class CurrencyCore extends ObjectModel
         $query->from('currency', 'c');
         if (!$includeDeleted) {
             $query->where('deleted = 0');
+        } else {
+            // Old versions kept a deleted currency next to the new one with the same ISO code, the one in use comes first
+            $query->orderBy('c.deleted, c.id_currency');
         }
 
         if (Shop::isFeatureActive() && $idShop > 0) {
