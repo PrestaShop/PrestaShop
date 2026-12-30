@@ -230,7 +230,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
             'order' => $order,
             'order_reference' => $order->getUniqReference(),
             'order_date_formatted' => Tools::displayDate($order->date_add),
-            'invoice_date_formatted' => Tools::displayDate($orderInvoice->invoice_date),
+            'invoice_date_formatted' => Tools::displayDate($order->invoice_date),
             'title' => $orderInvoice->getInvoiceNumberFormatted((int) Context::getContext()->language->id, (int) $order->id_shop),
             'order_details' => $orderDetails,
             'display_product_images' => (bool) Configuration::get('PS_PDF_IMG_INVOICE', null, (int) $order->id_shop_group, (int) $order->id_shop),
