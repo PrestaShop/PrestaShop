@@ -71,7 +71,7 @@ final class DeliverySlipPdfDocumentBuilder implements PdfDocumentBuilderInterfac
         // The date MUST be the delivery slip date and not the invoice date. In case of empty date, use the old one.
         $date = Tools::displayDate($orderInvoice->delivery_date) ?: Tools::displayDate($orderInvoice->date_add);
 
-        $prefix = Configuration::get('PS_DELIVERY_PREFIX', $languageId);
+        $prefix = Configuration::get('PS_DELIVERY_PREFIX', $languageId, (int) $order->id_shop_group, (int) $order->id_shop);
         $title = sprintf('%1$s%2$06d', $prefix, $orderInvoice->delivery_number);
 
         $header = $this->templateResolver->render(
@@ -86,11 +86,7 @@ final class DeliverySlipPdfDocumentBuilder implements PdfDocumentBuilderInterfac
         $pagination = $this->templateResolver->render('pagination', []);
         $content = $this->getContent($order, $orderInvoice);
 
-        // Legacy getFilename() uses the shop-scoped configuration value, while the title above uses the
-        // default-shop one (no id_shop passed) exactly like classes/pdf/HTMLTemplateDeliverySlip.php does:
-        // this asymmetry is a pre-existing legacy quirk, kept here for behavioral parity.
-        $filenamePrefix = Configuration::get('PS_DELIVERY_PREFIX', $languageId, null, (int) $order->id_shop);
-        $filename = sprintf('%s%06d.pdf', $filenamePrefix, $orderInvoice->delivery_number);
+        $filename = sprintf('%s%06d.pdf', $prefix, $orderInvoice->delivery_number);
 
         return new GenericPdfDocument($header, $footer, $pagination, $content, $filename);
     }
@@ -107,9 +103,9 @@ final class DeliverySlipPdfDocumentBuilder implements PdfDocumentBuilderInterfac
         }
 
         $carrier = new Carrier((int) $order->id_carrier);
-        $carrierName = '0' === $carrier->name ? Configuration::get('PS_SHOP_NAME') : $carrier->name;
+        $carrierName = '0' === $carrier->name ? Configuration::get('PS_SHOP_NAME', null, (int) $order->id_shop_group, (int) $order->id_shop) : $carrier->name;
 
-        $displayProductImages = (bool) Configuration::get('PS_PDF_IMG_DELIVERY');
+        $displayProductImages = (bool) Configuration::get('PS_PDF_IMG_DELIVERY', null, (int) $order->id_shop_group, (int) $order->id_shop);
 
         $orderDetails = $orderInvoice->getProducts();
         foreach ($orderDetails as &$orderDetail) {

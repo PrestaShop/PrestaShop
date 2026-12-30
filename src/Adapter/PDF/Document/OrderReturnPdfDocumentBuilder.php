@@ -58,7 +58,7 @@ final class OrderReturnPdfDocumentBuilder implements PdfDocumentBuilderInterface
         $shop = new Shop((int) $order->id_shop);
 
         $languageId = (int) Context::getContext()->language->id;
-        $prefix = Configuration::get('PS_RETURN_PREFIX', $languageId);
+        $prefix = Configuration::get('PS_RETURN_PREFIX', $languageId, (int) $order->id_shop_group, (int) $order->id_shop);
         $title = sprintf('%1$s%2$06d', $prefix, $orderReturn->id);
         $date = Tools::displayDate($order->invoice_date);
 
@@ -75,7 +75,7 @@ final class OrderReturnPdfDocumentBuilder implements PdfDocumentBuilderInterface
         $pagination = $this->templateResolver->render('pagination', []);
         $content = $this->getContent($order, $orderReturn, $shop);
 
-        $filename = Configuration::get('PS_RETURN_PREFIX', $languageId, null, (int) $order->id_shop) . sprintf('%06d', $orderReturn->id) . '.pdf';
+        $filename = $title . '.pdf';
 
         return new GenericPdfDocument($header, $footer, $pagination, $content, $filename);
     }
@@ -95,7 +95,7 @@ final class OrderReturnPdfDocumentBuilder implements PdfDocumentBuilderInterface
             'order_return' => $orderReturn,
             'order_return_number_formatted' => sprintf('%06d', $orderReturn->id),
             'order_return_date_formatted' => Tools::displayDate($orderReturn->date_add),
-            'return_nb_days' => (int) Configuration::get('PS_ORDER_RETURN_NB_DAYS'),
+            'return_nb_days' => (int) Configuration::get('PS_ORDER_RETURN_NB_DAYS', null, (int) $order->id_shop_group, (int) $order->id_shop),
             'products' => OrderReturn::getOrdersReturnProducts((int) $orderReturn->id, $order),
             'delivery_address' => $formattedDeliveryAddress,
             'invoice_address' => $formattedInvoiceAddress,

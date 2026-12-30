@@ -76,8 +76,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
         }
 
         $languageId = (int) Context::getContext()->language->id;
-        $shopId = (int) Context::getContext()->shop->id;
-        $title = $orderInvoice->getInvoiceNumberFormatted($languageId, $shopId);
+        $title = $orderInvoice->getInvoiceNumberFormatted($languageId, (int) $order->id_shop);
         $date = Tools::displayDate($orderInvoice->date_add);
 
         $header = $this->templateResolver->render(
@@ -91,19 +90,18 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
         $pagination = $this->templateResolver->render('pagination', []);
         $content = $this->getContent($order, $orderInvoice);
 
-        $invoiceNumber = $orderInvoice->getInvoiceNumberFormatted($languageId, $shopId);
-        $filename = sprintf('%s.pdf', str_replace(['/', '\\'], '-', $invoiceNumber));
+        $filename = sprintf('%s.pdf', str_replace(['/', '\\'], '-', $title));
 
         return new GenericPdfDocument($header, $footer, $pagination, $content, $filename);
     }
 
     private function getContent(Order $order, OrderInvoice $orderInvoice): string
     {
-        $isTaxEnabled = (bool) Configuration::get('PS_TAX');
+        $isTaxEnabled = (bool) Configuration::get('PS_TAX', null, (int) $order->id_shop_group, (int) $order->id_shop);
         $currencyIsoCode = Currency::getCurrencyInstance((int) $order->id_currency)->iso_code;
 
-        $invoiceAddressPatternRules = json_decode(Configuration::get('PS_INVCE_INVOICE_ADDR_RULES'), true);
-        $deliveryAddressPatternRules = json_decode(Configuration::get('PS_INVCE_DELIVERY_ADDR_RULES'), true);
+        $invoiceAddressPatternRules = json_decode(Configuration::get('PS_INVCE_INVOICE_ADDR_RULES', null, (int) $order->id_shop_group, (int) $order->id_shop), true);
+        $deliveryAddressPatternRules = json_decode(Configuration::get('PS_INVCE_DELIVERY_ADDR_RULES', null, (int) $order->id_shop_group, (int) $order->id_shop), true);
 
         $invoiceAddress = new Address((int) $order->id_address_invoice);
         $country = new Country((int) $invoiceAddress->id_country);
@@ -141,7 +139,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
             $orderDetail['order_detail_tax_label'] = implode(', ', $taxLabels);
 
             $orderDetail['image_tag'] = null;
-            if (Configuration::get('PS_PDF_IMG_INVOICE') && null !== $orderDetail['image']) {
+            if (Configuration::get('PS_PDF_IMG_INVOICE', null, (int) $order->id_shop_group, (int) $order->id_shop) && null !== $orderDetail['image']) {
                 $name = 'product_mini_' . (int) $orderDetail['product_id'] . (isset($orderDetail['product_attribute_id']) ? '_' . (int) $orderDetail['product_attribute_id'] : '') . '.jpg';
                 $path = _PS_PRODUCT_IMG_DIR_ . $orderDetail['image']->getExistingImgPath() . '.jpg';
                 $orderDetail['image_tag'] = preg_replace(
@@ -215,7 +213,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
 
         $legalFreeText = Hook::exec('displayInvoiceLegalFreeText', ['order' => $order]);
         if (!$legalFreeText) {
-            $legalFreeText = Configuration::get('PS_INVOICE_LEGAL_FREE_TEXT', (int) Context::getContext()->language->id, null, (int) $order->id_shop);
+            $legalFreeText = Configuration::get('PS_INVOICE_LEGAL_FREE_TEXT', (int) Context::getContext()->language->id, (int) $order->id_shop_group, (int) $order->id_shop);
         }
 
         $payments = [];
@@ -234,9 +232,9 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
             'order_reference' => $order->getUniqReference(),
             'order_date_formatted' => Tools::displayDate($order->date_add),
             'invoice_date_formatted' => Tools::displayDate($orderInvoice->invoice_date),
-            'title' => $orderInvoice->getInvoiceNumberFormatted((int) Context::getContext()->language->id, (int) Context::getContext()->shop->id),
+            'title' => $orderInvoice->getInvoiceNumberFormatted((int) Context::getContext()->language->id, (int) $order->id_shop),
             'order_details' => $orderDetails,
-            'display_product_images' => (bool) Configuration::get('PS_PDF_IMG_INVOICE'),
+            'display_product_images' => (bool) Configuration::get('PS_PDF_IMG_INVOICE', null, (int) $order->id_shop_group, (int) $order->id_shop),
             'carrier_name' => $carrierName,
             'cart_rules' => $cartRules,
             'delivery_address' => $formattedDeliveryAddress,
@@ -268,7 +266,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
         ];
 
         return $this->templateResolver->renderFirstExisting(
-            $this->getInvoiceModelCandidates($country->iso_code),
+            $this->getInvoiceModelCandidates($order, $country->iso_code),
             array_merge($variables, $tpls)
         );
     }
@@ -278,10 +276,10 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
      */
     private function getTaxTabContent(Order $order, OrderInvoice $orderInvoice, array $context): string
     {
-        $address = new Address((int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
-        $taxExempt = Configuration::get('VATNUMBER_MANAGEMENT')
+        $address = new Address((int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE', null, (int) $order->id_shop_group, (int) $order->id_shop)});
+        $taxExempt = Configuration::get('VATNUMBER_MANAGEMENT', null, (int) $order->id_shop_group, (int) $order->id_shop)
             && !empty($address->vat_number)
-            && $address->id_country != Configuration::get('VATNUMBER_COUNTRY');
+            && $address->id_country != Configuration::get('VATNUMBER_COUNTRY', null, (int) $order->id_shop_group, (int) $order->id_shop);
 
         $breakdowns = $this->getTaxBreakdown($order, $orderInvoice);
 
@@ -303,7 +301,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
         $breakdowns = [
             'product_tax' => $orderInvoice->getProductTaxesBreakdown($order),
             'shipping_tax' => $orderInvoice->getShippingTaxesBreakdown($order),
-            'ecotax_tax' => Configuration::get('PS_USE_ECOTAX') ? $orderInvoice->getEcoTaxTaxesBreakdown() : [],
+            'ecotax_tax' => Configuration::get('PS_USE_ECOTAX', null, (int) $order->id_shop_group, (int) $order->id_shop) ? $orderInvoice->getEcoTaxTaxesBreakdown() : [],
             'wrapping_tax' => $orderInvoice->getWrappingTaxesBreakdown(),
         ];
 
@@ -400,9 +398,9 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
     /**
      * @return string[]
      */
-    private function getInvoiceModelCandidates(string $isoCountry): array
+    private function getInvoiceModelCandidates(Order $order, string $isoCountry): array
     {
-        $file = Configuration::get('PS_INVOICE_MODEL');
+        $file = Configuration::get('PS_INVOICE_MODEL', null, (int) $order->id_shop_group, (int) $order->id_shop);
 
         return ['invoice/' . $file . '.' . $isoCountry, 'invoice/' . $file];
     }

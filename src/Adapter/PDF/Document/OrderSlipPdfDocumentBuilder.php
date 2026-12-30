@@ -64,7 +64,7 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
         $shop = new Shop((int) $order->id_shop);
 
         $languageId = (int) Context::getContext()->language->id;
-        $prefix = Configuration::get('PS_CREDIT_SLIP_PREFIX', $languageId);
+        $prefix = Configuration::get('PS_CREDIT_SLIP_PREFIX', $languageId, (int) $order->id_shop_group, (int) $order->id_shop);
         $title = sprintf('%1$s%2$06d', $prefix, (int) $orderSlip->id);
         $date = Tools::displayDate($orderSlip->date_add);
 
@@ -79,11 +79,7 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
         $pagination = $this->templateResolver->render('pagination', []);
         $content = $this->getContent($order, $orderSlip);
 
-        $filename = sprintf(
-            '%s%06d.pdf',
-            Configuration::get('PS_CREDIT_SLIP_PREFIX', $languageId, null, (int) $order->id_shop),
-            (int) $orderSlip->id
-        );
+        $filename = $title . '.pdf';
 
         return new GenericPdfDocument($header, $footer, $pagination, $content, $filename);
     }
@@ -107,27 +103,16 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
         $order->total_products_wt = 0;
 
         if ($orderSlip->amount > 0) {
-            // Fetched once and indexed by order detail id, rather than one query per
-            // product like the legacy Db::getInstance()->getRow() call in a loop.
-            $slipDetailsByOrderDetail = [];
-            if (1 == $orderSlip->partial) {
-                foreach (OrderSlip::getOrdersSlipDetail((int) $orderSlip->id) as $slipDetail) {
-                    $slipDetailsByOrderDetail[(int) $slipDetail['id_order_detail']] = $slipDetail;
-                }
-            }
-
             foreach ($order->products as &$product) {
                 [$product['text_customizations'], $product['file_customizations_count']] = $this->splitCustomizations($product['customizedDatas'] ?? []);
 
                 $product['total_price_tax_excl'] = $product['unit_price_tax_excl'] * $product['product_quantity'];
                 $product['total_price_tax_incl'] = $product['unit_price_tax_incl'] * $product['product_quantity'];
 
+                // getOrdersSlipProducts() merged the order_slip_detail row into each product.
                 if (1 == $orderSlip->partial) {
-                    $slipDetail = $slipDetailsByOrderDetail[(int) $product['id_order_detail']] ?? null;
-                    if (null !== $slipDetail) {
-                        $product['total_price_tax_excl'] = (float) $slipDetail['amount_tax_excl'];
-                        $product['total_price_tax_incl'] = (float) $slipDetail['amount_tax_incl'];
-                    }
+                    $product['total_price_tax_excl'] = (float) $product['amount_tax_excl'];
+                    $product['total_price_tax_incl'] = (float) $product['amount_tax_incl'];
                 }
 
                 $order->total_products += $product['total_price_tax_excl'];
@@ -138,11 +123,6 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
             unset($product);
         } else {
             $order->products = [];
-        }
-
-        if (0 == $orderSlip->shipping_cost) {
-            $order->total_shipping_tax_incl = 0;
-            $order->total_shipping_tax_excl = 0;
         }
 
         $taxExcludedDisplay = (bool) Group::getPriceDisplayMethod((int) $customer->id_default_group);
@@ -172,7 +152,7 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
         }
 
         $variables = [
-            'is_tax_enabled' => (bool) Configuration::get('PS_TAX'),
+            'is_tax_enabled' => (bool) Configuration::get('PS_TAX', null, (int) $order->id_shop_group, (int) $order->id_shop),
             'currency_iso_code' => Currency::getCurrencyInstance((int) $order->id_currency)->iso_code,
             'order' => $order,
             'order_slip' => $orderSlip,
@@ -209,10 +189,10 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
      */
     private function getTaxTabContent(Order $order, OrderSlip $orderSlip, array $context): string
     {
-        $address = new Address((int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE')});
-        $taxExempt = Configuration::get('VATNUMBER_MANAGEMENT')
+        $address = new Address((int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE', null, (int) $order->id_shop_group, (int) $order->id_shop)});
+        $taxExempt = Configuration::get('VATNUMBER_MANAGEMENT', null, (int) $order->id_shop_group, (int) $order->id_shop)
             && !empty($address->vat_number)
-            && $address->id_country != Configuration::get('VATNUMBER_COUNTRY');
+            && $address->id_country != Configuration::get('VATNUMBER_COUNTRY', null, (int) $order->id_shop_group, (int) $order->id_shop);
 
         $variables = array_merge($context, [
             'tax_exempt' => $taxExempt,
@@ -232,7 +212,7 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
         $breakdowns = [
             'product_tax' => $this->getProductTaxesBreakdown($order),
             'shipping_tax' => $this->getShippingTaxesBreakdown($order, $orderSlip),
-            'ecotax_tax' => Configuration::get('PS_USE_ECOTAX') ? $orderSlip->getEcoTaxTaxesBreakdown() : [],
+            'ecotax_tax' => Configuration::get('PS_USE_ECOTAX', null, (int) $order->id_shop_group, (int) $order->id_shop) ? $orderSlip->getEcoTaxTaxesBreakdown() : [],
         ];
 
         foreach ($breakdowns as $type => $breakdown) {

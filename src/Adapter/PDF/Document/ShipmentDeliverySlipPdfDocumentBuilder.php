@@ -92,10 +92,7 @@ final class ShipmentDeliverySlipPdfDocumentBuilder implements PdfDocumentBuilder
 
         $languageId = (int) Context::getContext()->language->id;
 
-        // Use delivery slip prefix and shipment ID as the number. Like DeliverySlipPdfDocumentBuilder,
-        // this MUST be the default-shop-scoped configuration value (no id_shop passed), exactly like
-        // classes/pdf/HTMLTemplateShipmentDeliverySlip.php does.
-        $prefix = Configuration::get('PS_DELIVERY_PREFIX', $languageId);
+        $prefix = Configuration::get('PS_DELIVERY_PREFIX', $languageId, (int) $order->id_shop_group, (int) $order->id_shop);
         $title = DeliverySlipNumber::format($prefix, (int) $order->id, $shipment->getId());
 
         $header = $this->templateResolver->render(
@@ -111,11 +108,7 @@ final class ShipmentDeliverySlipPdfDocumentBuilder implements PdfDocumentBuilder
         $pagination = $this->templateResolver->render('pagination', []);
         $content = $this->getContent($order, $shipment, $shopAddress, $object);
 
-        // Legacy getFilename() uses the shop-scoped configuration value, while the title above uses the
-        // default-shop one (no id_shop passed), exactly like classes/pdf/HTMLTemplateShipmentDeliverySlip.php
-        // does: this asymmetry is a pre-existing legacy quirk, kept here for behavioral parity.
-        $filenamePrefix = Configuration::get('PS_DELIVERY_PREFIX', $languageId, null, (int) $order->id_shop);
-        $filename = sprintf('%s.pdf', $filenamePrefix . DeliverySlipNumber::format('', (int) $order->id, $shipment->getId()));
+        $filename = sprintf('%s.pdf', $prefix . DeliverySlipNumber::format('', (int) $order->id, $shipment->getId()));
 
         return new GenericPdfDocument($header, $footer, $pagination, $content, $filename);
     }
@@ -135,9 +128,9 @@ final class ShipmentDeliverySlipPdfDocumentBuilder implements PdfDocumentBuilder
         }
 
         $carrier = new Carrier($shipment->getCarrierId());
-        $carrierName = empty($carrier->name) ? Configuration::get('PS_SHOP_NAME') : $carrier->name;
+        $carrierName = empty($carrier->name) ? Configuration::get('PS_SHOP_NAME', null, (int) $order->id_shop_group, (int) $order->id_shop) : $carrier->name;
 
-        $displayProductImages = (bool) Configuration::get('PS_PDF_IMG_DELIVERY');
+        $displayProductImages = (bool) Configuration::get('PS_PDF_IMG_DELIVERY', null, (int) $order->id_shop_group, (int) $order->id_shop);
         $orderDetails = $this->getShipmentProducts($shipment, $order, $displayProductImages);
 
         $sorter = new Sorter();
