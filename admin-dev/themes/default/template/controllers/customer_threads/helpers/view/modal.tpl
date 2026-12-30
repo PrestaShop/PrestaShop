@@ -46,11 +46,3 @@
 	</div>
 </div>
 </form>
-<script type="text/javascript">
-	$("select[name='id_employee_forward']").on('change', function() {
-		if ($(this).val() != '-1')
-			$("button[name='submitForward']").prop('disabled', false);
-		else
-			$("button[name='submitForward']").prop('disabled', 'disabled');
-	});
-</script>
