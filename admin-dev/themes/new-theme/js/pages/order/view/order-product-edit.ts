@@ -211,12 +211,16 @@ export default class OrderProductEdit {
         if (!confirmed) {
           return;
         }
-
-        this.handleEditProductWithConfirmationModal(event);
       }
 
       $btn.prop('disabled', true);
-      this.editProduct($(event.currentTarget).data('orderId'), this.orderDetailId);
+
+      if (this.isMultishipmentIsEnabled) {
+        this.editProduct($btn.data('orderId'), this.orderDetailId);
+      } else {
+        // Saves the product itself, once the new price is confirmed if needed
+        this.handleEditProductWithConfirmationModal(event);
+      }
     });
 
     if (this.productEditCancelBtn) {
