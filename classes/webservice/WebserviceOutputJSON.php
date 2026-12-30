@@ -145,7 +145,9 @@ class WebserviceOutputJSONCore implements WebserviceOutputInterface
     public function overrideContent($content)
     {
         array_walk($this->content, function (&$item) {
-            $item = array_filter($item);
+            $item = array_filter($item, function ($value) {
+                return $value !== null;
+            });
         });
         $content = json_encode($this->content, JSON_UNESCAPED_UNICODE);
 
