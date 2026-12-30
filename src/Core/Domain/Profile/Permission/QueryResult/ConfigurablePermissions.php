@@ -91,6 +91,14 @@ class ConfigurablePermissions
     }
 
     /**
+     * @return array<int, array<string, bool>>
+     */
+    public function getBulkConfiguration(): array
+    {
+        return $this->bulkConfiguration;
+    }
+
+    /**
      * @return array
      */
     public function getProfiles(): array
