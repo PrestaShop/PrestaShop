@@ -367,7 +367,8 @@ class InstallControllerConsoleProcess extends InstallControllerConsole implement
     {
         $this->initializeContext();
 
-        return $this->model_install->installTheme($this->datas->theme);
+        // When modules are listed in the options, the theme must not install the other ones
+        return $this->model_install->installTheme($this->datas->theme, !is_string($this->datas->modules));
     }
 
     private function clearConfigXML()
