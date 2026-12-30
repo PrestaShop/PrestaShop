@@ -9,6 +9,7 @@ namespace Tests\Integration\Behaviour\Features\Context\Domain;
 use Behat\Gherkin\Node\TableNode;
 use Exception;
 use Meta;
+use PHPUnit\Framework\Assert;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Command\AddMetaCommand;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Command\EditMetaCommand;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\MetaConstraintException;
@@ -80,6 +81,49 @@ class MetaFeatureContext extends AbstractDomainFeatureContext
             SharedStorage::getStorage()->set($reference, new Meta((int) $data['metaId']));
         } catch (Exception $exception) {
             $this->setLastException($exception);
+        }
+    }
+
+    /**
+     * @When I edit meta :reference with following localized properties:
+     */
+    public function editMetaWithLocalizedProperties(string $reference, TableNode $table): void
+    {
+        $data = $this->localizeByRows($table);
+        $command = new EditMetaCommand((int) SharedStorage::getStorage()->get($reference)->id);
+
+        if (isset($data['title'])) {
+            $command->setLocalisedPageTitles($data['title']);
+        }
+        if (isset($data['description'])) {
+            $command->setLocalisedMetaDescriptions($data['description']);
+        }
+        if (isset($data['url rewrite'])) {
+            $command->setLocalisedRewriteUrls($data['url rewrite']);
+        }
+
+        $this->getCommandBus()->handle($command);
+    }
+
+    /**
+     * @Then meta :reference should have following localized properties:
+     */
+    public function assertMetaLocalizedProperties(string $reference, TableNode $table): void
+    {
+        /** @var EditableMeta $editableMeta */
+        $editableMeta = $this->getQueryBus()->handle(
+            new GetMetaForEditing((int) SharedStorage::getStorage()->get($reference)->id)
+        );
+        $actualValues = [
+            'title' => $editableMeta->getLocalisedPageTitles(),
+            'description' => $editableMeta->getLocalisedMetaDescriptions(),
+            'url rewrite' => $editableMeta->getLocalisedUrlRewrites(),
+        ];
+
+        foreach ($this->localizeByRows($table) as $field => $localizedValues) {
+            foreach ($localizedValues as $langId => $expectedValue) {
+                Assert::assertSame($expectedValue, $actualValues[$field][$langId] ?? null, sprintf('Unexpected %s for language %d', $field, $langId));
+            }
         }
     }
 

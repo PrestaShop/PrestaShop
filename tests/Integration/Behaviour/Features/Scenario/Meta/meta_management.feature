@@ -126,3 +126,25 @@ Feature: Meta management (Traffic & Seo)
     Then I get pages for customization layout
     And page "index" should exist in customization layout pages
     And page "pdf-order-slip" should exist in customization layout pages
+
+  Scenario: Editing the texts of a meta in one language keeps the other languages
+    Given language "fr" with locale "fr-FR" exists
+    And I update meta "meta-one-language" with specified properties
+      | metaId                         | 4                                     |
+    And I edit meta "meta-one-language" with following localized properties:
+      | title[en-US]       | page title english       |
+      | title[fr-FR]       | page title french        |
+      | description[en-US] | meta description english |
+      | description[fr-FR] | meta description french  |
+      | url rewrite[en-US] | url-english              |
+      | url rewrite[fr-FR] | url-french               |
+    When I edit meta "meta-one-language" with following localized properties:
+      | title[fr-FR]       | page title french edited        |
+      | description[en-US] | meta description english edited |
+    Then meta "meta-one-language" should have following localized properties:
+      | title[en-US]       | page title english              |
+      | title[fr-FR]       | page title french edited        |
+      | description[en-US] | meta description english edited |
+      | description[fr-FR] | meta description french         |
+      | url rewrite[en-US] | url-english                     |
+      | url rewrite[fr-FR] | url-french                      |

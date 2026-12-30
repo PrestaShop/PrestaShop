@@ -293,6 +293,7 @@ default:
       contexts:
         - Tests\Integration\Behaviour\Features\Context\CommonFeatureContext
         - Tests\Integration\Behaviour\Features\Context\Domain\CmsPageFeatureContext
+        - Tests\Integration\Behaviour\Features\Context\LanguageFeatureContext
     discount:
       paths:
         - "%paths.base%/Features/Scenario/Discount"
