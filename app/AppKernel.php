@@ -24,6 +24,7 @@ abstract class AppKernel extends Kernel
     public const MAJOR_VERSION = Version::MAJOR_VERSION;
     public const MINOR_VERSION = Version::MINOR_VERSION;
     public const RELEASE_VERSION = Version::RELEASE_VERSION;
+    public const MODULE_ACTION_CACHE_DIR_ENV = 'PS_MODULE_ACTION_CACHE_DIR';
 
     /**
      * @var CachedModuleRepository
@@ -122,6 +123,11 @@ abstract class AppKernel extends Kernel
 
     public function getCacheDir(): string
     {
+        $isolatedCacheDir = PHP_SAPI === 'cli' ? getenv(self::MODULE_ACTION_CACHE_DIR_ENV) : false;
+        if ($isolatedCacheDir !== false && $isolatedCacheDir !== '') {
+            return $isolatedCacheDir . '/' . $this->environment . '/' . $this->getAppId();
+        }
+
         return $this->getProjectDir() . '/var/cache/' . $this->environment . '/' . $this->getAppId();
     }
 

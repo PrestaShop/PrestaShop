@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShopBundle\Service\Command;
 
+use AppKernel;
 use PrestaShop\PrestaShop\Adapter\Cache\Clearer\SymfonyCacheClearer;
 use PrestaShop\PrestaShop\Core\Cache\Clearer\CacheClearerInterface;
 use Symfony\Component\Console\Command\Command;
@@ -15,6 +16,8 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\ConsoleOutputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\Filesystem\Exception\IOException;
+use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Exception\ExceptionInterface;
 use Symfony\Component\Process\Process;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -51,6 +54,9 @@ final class ModuleActionProcess
         // Take the locks before any child changes module files. The cache is rebuilt at parent shutdown.
         $this->cacheClearer->clear();
 
+        // A previous install or upgrade may have changed the services used by the next child.
+        $isolateCache = in_array($command, ['prestashop:module:install', 'prestashop:module:upgrade'], true);
+        $filesystem = new Filesystem();
         foreach ($modules as $module) {
             $moduleArguments = $arguments;
             if (isset($moduleFiles[$module])) {
@@ -58,10 +64,18 @@ final class ModuleActionProcess
                 $moduleArguments[] = '--' . $fileOption . '=' . $module . ':' . $moduleFiles[$module];
             }
 
+            $cacheDir = null;
             try {
+                $environment = [SymfonyCacheClearer::DEFER_CLEAR_ENV => '1'];
+                if ($isolateCache) {
+                    $cacheDir = sys_get_temp_dir() . '/ps_module_action_' . bin2hex(random_bytes(16));
+                    $filesystem->mkdir($cacheDir, 0700);
+                    $environment[AppKernel::MODULE_ACTION_CACHE_DIR_ENV] = $cacheDir;
+                }
+
                 $process = new Process(
                     [...$moduleArguments, '--', $module],
-                    env: [SymfonyCacheClearer::DEFER_CLEAR_ENV => '1'],
+                    env: $environment,
                     timeout: null,
                 );
                 $exitCode = $process->run(static function (string $type, string $buffer) use ($output, $errorOutput): void {
@@ -70,13 +84,22 @@ final class ModuleActionProcess
                 if ($exitCode !== 0) {
                     $status = Command::FAILURE;
                 }
-            } catch (ExceptionInterface $e) {
+            } catch (ExceptionInterface|IOException $e) {
                 $status = Command::FAILURE;
                 $errorStyle->error($this->translator->trans('Cannot run %command% for module %module%. %error_details%', [
                     '%command%' => $command,
                     '%module%' => $module,
                     '%error_details%' => $e->getMessage(),
                 ], 'Admin.Modules.Notification'));
+            } finally {
+                if ($cacheDir !== null) {
+                    try {
+                        $filesystem->remove($cacheDir);
+                    } catch (IOException $e) {
+                        $status = Command::FAILURE;
+                        $errorStyle->error($e->getMessage());
+                    }
+                }
             }
         }
 

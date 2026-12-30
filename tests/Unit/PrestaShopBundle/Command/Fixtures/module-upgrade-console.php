@@ -21,6 +21,13 @@ if (
 
 require dirname(__DIR__, 5) . '/vendor/autoload.php';
 
+$cacheRoot = getenv(AppKernel::MODULE_ACTION_CACHE_DIR_ENV);
+$cacheDir = (new AdminKernel('prod', false))->getBuildDir();
+if ($cacheRoot === false || !is_dir($cacheRoot) || $cacheDir !== $cacheRoot . '/prod/admin' || file_exists($cacheDir)) {
+    exit(2);
+}
+mkdir($cacheDir, 0700, true);
+
 // A child must return from clear() before it tries to lock the shared container.
 $kernel = new class() {
     public function getEnvironment(): string
