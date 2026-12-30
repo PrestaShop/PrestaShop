@@ -17,13 +17,19 @@ use PrestaShop\PrestaShop\Core\Form\FormChoiceProviderInterface;
  */
 final class OrderCountriesChoiceProvider implements FormChoiceProviderInterface
 {
+    private ?array $choices = null;
+
     /**
      * {@inheritdoc}
      */
     public function getChoices()
     {
+        if (null !== $this->choices) {
+            return $this->choices;
+        }
+
         if (!Country::isCurrentlyUsed('country', true)) {
-            return [];
+            return $this->choices = [];
         }
 
         $countries = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
@@ -39,7 +45,7 @@ final class OrderCountriesChoiceProvider implements FormChoiceProviderInterface
 			ORDER BY cl.name ASC'
         );
 
-        return FormChoiceFormatter::formatFormChoices(
+        return $this->choices = FormChoiceFormatter::formatFormChoices(
             $countries,
             'id_country',
             'name'
