@@ -33,7 +33,6 @@ use Product;
 use Shop;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Tax;
-use Throwable;
 use Tools;
 
 /**
@@ -134,7 +133,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
             $taxLabels = [];
             foreach ($taxes as $tax) {
                 $taxObject = new Tax($tax['id_tax']);
-                $taxLabels[] = $this->translator->trans('%taxrate%%space%%', ['%taxrate%' => $taxObject->rate + 0, '%space%' => '&nbsp;'], 'Shop.Pdf');
+                $taxLabels[] = $this->translator->trans('%taxrate%%space%%', ['%taxrate%' => $taxObject->rate + 0, '%space%' => "\u{00A0}"], 'Shop.Pdf');
             }
             $orderDetail['order_detail_tax_label'] = implode(', ', $taxLabels);
 
@@ -248,7 +247,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
             'payments' => $payments,
             'order_payment' => $order->payment,
             'legal_free_text_html' => nl2br(htmlspecialchars((string) $legalFreeText, ENT_QUOTES, 'UTF-8')),
-            'hook_display_pdf' => Hook::exec('displayPDFInvoice', ['object' => $orderInvoice]),
+            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFInvoice', $orderInvoice),
         ];
 
         $variables['tax_tab'] = $this->getTaxTabContent($order, $orderInvoice, $variables);
@@ -407,14 +406,8 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
 
     private function getCarrierNamesFromShipments(int $orderId): string
     {
-        try {
-            $shipments = $this->shipmentRepository->findByOrderId($orderId);
-        } catch (Throwable) {
-            return '';
-        }
-
         $carrierNames = [];
-        foreach ($shipments as $shipment) {
+        foreach ($this->shipmentRepository->findByOrderId($orderId) as $shipment) {
             $carrier = new Carrier($shipment->getCarrierId());
             if ($carrier->name && !in_array($carrier->name, $carrierNames)) {
                 $carrierNames[] = $carrier->name;

@@ -11,6 +11,7 @@ namespace PrestaShop\PrestaShop\Adapter\PDF;
 use AddressFormat;
 use Configuration;
 use Context;
+use Hook;
 use Shop;
 use Tools;
 
@@ -65,12 +66,27 @@ final class PdfDocumentCommonDataBuilder
 
         return [
             'available_in_your_account' => $availableInYourAccount,
+            'shop_details' => Configuration::get('PS_SHOP_DETAILS', null, null, $shopId),
             'shop_address' => AddressFormat::generateAddress($shop->getAddress(), [], ' - ', ' '),
             'shop_fax' => Configuration::get('PS_SHOP_FAX', null, null, $shopId),
             'shop_phone' => Configuration::get('PS_SHOP_PHONE', null, null, $shopId),
             'shop_email' => Configuration::get('PS_SHOP_EMAIL', null, null, $shopId),
             'free_text' => Configuration::get('PS_INVOICE_FREE_TEXT', (int) Context::getContext()->language->id, null, $shopId),
         ];
+    }
+
+    /**
+     * Same parameters as the legacy HTMLTemplate::assignHookData(): modules may render
+     * their own Smarty template with the clone, which does not escape HTML.
+     *
+     * @param mixed $object
+     */
+    public function renderDisplayHook(string $hookName, $object): string
+    {
+        $smarty = clone Context::getContext()->smarty;
+        $smarty->escape_html = false;
+
+        return (string) Hook::exec($hookName, ['object' => $object, 'smarty' => $smarty]);
     }
 
     private function getLogo(int $shopId): ?string

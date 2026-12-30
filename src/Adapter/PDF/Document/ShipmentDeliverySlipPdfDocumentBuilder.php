@@ -13,7 +13,6 @@ use AddressFormat;
 use Carrier;
 use Configuration;
 use Context;
-use Hook;
 use Image;
 use ImageManager;
 use Order;
@@ -147,7 +146,7 @@ final class ShipmentDeliverySlipPdfDocumentBuilder implements PdfDocumentBuilder
             'carrier_name' => $carrierName,
             'tracking_number' => $shipment->getTrackingNumber(),
             'display_product_images' => $displayProductImages,
-            'hook_display_pdf' => Hook::exec('displayPDFShipmentDeliverySlip', ['object' => $rawObject]),
+            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFShipmentDeliverySlip', $rawObject),
         ];
 
         $tpls = [

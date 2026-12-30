@@ -12,7 +12,6 @@ use Address;
 use AddressFormat;
 use Configuration;
 use Context;
-use Hook;
 use Order;
 use OrderReturn;
 use PDF;
@@ -100,7 +99,7 @@ final class OrderReturnPdfDocumentBuilder implements PdfDocumentBuilderInterface
             'delivery_address' => $formattedDeliveryAddress,
             'invoice_address' => $formattedInvoiceAddress,
             'shop_address' => AddressFormat::generateAddress($shop->getAddress(), [], '<br />', ' '),
-            'hook_display_pdf' => Hook::exec('displayPDFOrderReturn', ['object' => $orderReturn]),
+            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFOrderReturn', $orderReturn),
         ];
 
         $tpls = [

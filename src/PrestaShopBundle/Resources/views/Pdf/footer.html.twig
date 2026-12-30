@@ -10,7 +10,7 @@
                 {{ 'An electronic version of this invoice is available in your account. To access it, log in to our website using your e-mail address and password (which you created when placing your first order).'|trans({}, 'Shop.Pdf') }}
                 <br />
             {% endif %}
-            {{ shop_address|raw }}<br />
+            {{ shop_address }}<br />
 
             {% if shop_phone or shop_fax %}
                 {{ 'For more assistance, contact Support:'|trans({}, 'Shop.Pdf') }}<br />

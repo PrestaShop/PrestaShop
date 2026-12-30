@@ -14,7 +14,6 @@ use Carrier;
 use Configuration;
 use Context;
 use Currency;
-use Hook;
 use ImageManager;
 use Order;
 use OrderInvoice;
@@ -146,7 +145,7 @@ final class DeliverySlipPdfDocumentBuilder implements PdfDocumentBuilderInterfac
             'carrier_name' => $carrierName,
             'display_product_images' => $displayProductImages,
             'payments' => $payments,
-            'hook_display_pdf' => Hook::exec('displayPDFDeliverySlip', ['object' => $orderInvoice]),
+            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFDeliverySlip', $orderInvoice),
         ];
 
         $tpls = [

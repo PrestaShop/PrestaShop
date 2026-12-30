@@ -15,7 +15,6 @@ use Context;
 use Currency;
 use Customer;
 use Group;
-use Hook;
 use Order;
 use OrderSlip;
 use PDF;
@@ -166,7 +165,7 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
             'invoice_address_vat_number' => $invoiceAddress->vat_number,
             'tax_excluded_display' => $taxExcludedDisplay,
             'total_cart_rule' => $totalCartRule,
-            'hook_display_pdf' => Hook::exec('displayPDFOrderSlip', ['object' => $orderSlip]),
+            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFOrderSlip', $orderSlip),
         ];
 
         $variables['tax_tab'] = $this->getTaxTabContent($order, $orderSlip, $variables);
