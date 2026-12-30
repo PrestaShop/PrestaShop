@@ -370,13 +370,19 @@ class CookieCore
          * count in case of multi-byte characters.
          */
         if (strlen($this->_name . $content) > 4096) {
-            throw new PrestaShopException(sprintf(
-                'Error during setting a cookie. Combined size of name and value cannot exceed 4096 characters. Larger cookie is not compliant with RFC 2965 and will not be accepted by the browser. Cookie "%s" is %d bytes long after encryption, %d bytes before. Largest stored fields, in bytes: %s.',
+            $message = sprintf(
+                'Error during setting a cookie. Combined size of name and value cannot exceed 4096 characters. Larger cookie is not compliant with RFC 2965 and will not be accepted by the browser. Cookie "%s" is %d bytes long after encryption, %d bytes before.',
                 $this->_name,
                 strlen((string) $content),
-                strlen((string) $cookie),
-                $this->getLargestFieldsSummary()
-            ));
+                strlen((string) $cookie)
+            );
+
+            // Names of the fields can contain sensitive data too. A module can build them from a token or an email.
+            $message .= _PS_MODE_DEV_
+                ? sprintf(' Largest stored fields, in bytes: %s.', $this->getLargestFieldsSummary())
+                : ' Enable debug mode to see which fields are the largest ones.';
+
+            throw new PrestaShopException($message);
         }
 
         return setcookie(
@@ -398,8 +404,8 @@ class CookieCore
      * the largest one. It is meant to identify which module or which part of the code is
      * overflowing the cookie, because the exception alone gives no hint about it.
      *
-     * Only field names and their sizes in bytes are returned. Values are never disclosed,
-     * because they can contain personal data.
+     * Only field names and their sizes in bytes are returned, never the values. Even the names
+     * can contain sensitive data, so use the result in debug mode only.
      *
      * @param int $limit Maximum number of fields to describe
      *
