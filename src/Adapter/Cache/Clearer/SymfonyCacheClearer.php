@@ -101,7 +101,11 @@ final class SymfonyCacheClearer implements BatchCacheClearSchedulerInterface, Ca
         }
 
         // Lock all the other applications and environments right away too, the lock must exist before the response is sent
-        $this->lockOtherApps($kernel);
+        if (!$this->lockOtherApps($kernel)) {
+            CacheClearLocker::unlock($kernel->getEnvironment(), $kernel->getAppId());
+
+            return;
+        }
 
         $this->scheduleShutdownClear($kernel);
     }
@@ -237,8 +241,9 @@ final class SymfonyCacheClearer implements BatchCacheClearSchedulerInterface, Ca
         $this->clearCacheRequested = true;
     }
 
-    protected function lockOtherApps(AppKernel $currentKernel): void
+    protected function lockOtherApps(AppKernel $currentKernel): bool
     {
+        $acquired = [];
         foreach (self::ENVIRONMENTS as $environment) {
             foreach (self::APPLICATION_KERNEL_CLASSES as $applicationKernelClass) {
                 // The current App is already locked
@@ -246,10 +251,18 @@ final class SymfonyCacheClearer implements BatchCacheClearSchedulerInterface, Ca
                     continue;
                 }
 
-                // If another process is already clearing this App its lock fails, the App remains locked by that process
-                CacheClearLocker::lock($environment, $applicationKernelClass::APP_ID);
+                if (!CacheClearLocker::lock($environment, $applicationKernelClass::APP_ID)) {
+                    foreach ($acquired as [$lockedEnvironment, $lockedAppId]) {
+                        CacheClearLocker::unlock($lockedEnvironment, $lockedAppId);
+                    }
+
+                    return false;
+                }
+                $acquired[] = [$environment, $applicationKernelClass::APP_ID];
             }
         }
+
+        return true;
     }
 
     protected function unlockOtherApp(AppKernel $currentKernel, string $otherEnvironment, string $otherAppId): void

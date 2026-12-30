@@ -101,37 +101,43 @@ class CacheClearLocker
      * @param string $environment Kernel environment (prod, dev, test)
      * @param string $appId Kernel application ID (admin, admin-api, front)
      *
-     * @return void
+     * @return bool Whether the process can safely continue after waiting
      */
-    public static function waitUntilUnlocked(string $environment, string $appId): void
+    public static function waitUntilUnlocked(string $environment, string $appId): bool
     {
         $lockPath = self::getClearCacheLockPath($environment, $appId);
 
         // CLI environment shouldn't be blocked, this allows for example clearing the cache even when the kernel is blocked for HTTP requests
         // which is exactly what the SymfonyCacheClearer does.
         if (PHPCli::isPHPCli()) {
-            return;
+            return true;
         }
 
         if (isset(self::$lockStream[$lockPath])) {
             // If lockStream is not null it means we are actually in the process that locked it, we don't wait for anything
             // or the cache clear will never happen
-            return;
+            return true;
         }
 
         $lockStream = @fopen($lockPath, 'r');
         if (false === $lockStream) {
             // No readable lock file to wait on.
-            return;
+            return false;
         }
 
         // Check if the lock file is currently locked (see locksCacheClear responsible for locking this file), this
         // function call is blocking until the lock has been released.
-        flock($lockStream, LOCK_SH);
+        if (!flock($lockStream, LOCK_SH)) {
+            fclose($lockStream);
+
+            return false;
+        }
 
         // Now that the file is unlocked it means the cache has been cleared we can safely continue the process as the container
         // has been rebuilt and is good to go.
         self::unlockCacheStream($lockStream, $lockPath);
+
+        return true;
     }
 
     /**

@@ -51,7 +51,9 @@ require_once __DIR__ . '/../autoload.php';
 
 // Block the process until the cache clear is in progress, this must be done before the kernel is created so it doesn't
 // try to use the old container
-CacheClearLocker::waitUntilUnlocked(_PS_ENV_, _PS_APP_ID_);
+if (!CacheClearLocker::waitUntilUnlocked(_PS_ENV_, _PS_APP_ID_)) {
+    throw new RuntimeException('Unable to synchronize with the Symfony cache clear process.');
+}
 
 $kernel = new AdminKernel(_PS_ENV_, _PS_MODE_DEV_);
 // When using the HttpCache, you need to call the method in your front controller instead of relying on the configuration parameter

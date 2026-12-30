@@ -37,7 +37,9 @@ if (isset($_ENV['PS_FF_FRONT_CONTAINER_V2']) && filter_var($_ENV['PS_FF_FRONT_CO
 
     // Block the process until the cache clear is in progress, this must be done before the kernel is created so it doesn't
     // try to use the old container
-    CacheClearLocker::waitUntilUnlocked(_PS_ENV_, _PS_APP_ID_);
+    if (!CacheClearLocker::waitUntilUnlocked(_PS_ENV_, _PS_APP_ID_)) {
+        throw new RuntimeException('Unable to synchronize with the Symfony cache clear process.');
+    }
 
     // Starting Kernel
     $kernel = new FrontKernel(_PS_ENV_, _PS_MODE_DEV_);
