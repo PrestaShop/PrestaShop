@@ -36,7 +36,7 @@ class CacheClearLocker
     public static function lock(string $environment, string $appId): bool
     {
         $lockPath = self::getClearCacheLockPath($environment, $appId);
-        $lockStream = fopen($lockPath, 'w');
+        $lockStream = @fopen($lockPath, 'c');
         if (false === $lockStream) {
             // Could not open writable lock for some reason
             return false;
@@ -49,6 +49,18 @@ class CacheClearLocker
             fclose($lockStream);
 
             return false;
+        }
+
+        // The empty lock file survives unlock(), so CLI and web workers must both be able to reopen it.
+        // On Unix, the creating account's umask may restrict access until the owner adjusts the mode.
+        // CLI and PHP-FPM may run under different users, so the persistent lock must be writable by both.
+        if (DIRECTORY_SEPARATOR === '/') {
+            $stat = fstat($lockStream);
+            if ($stat === false || (($stat['mode'] & 0666) !== 0666 && (is_link($lockPath) || !@chmod($lockPath, 0666)))) {
+                self::unlockCacheStream($lockStream, $lockPath);
+
+                return false;
+            }
         }
 
         // Save the locked stream so that we can close it later and most importantly, the process doesn't block it self
@@ -77,6 +89,11 @@ class CacheClearLocker
         unset(self::$lockStream[$lockPath]);
     }
 
+    public static function isLockedByCurrentProcess(string $environment, string $appId): bool
+    {
+        return isset(self::$lockStream[self::getClearCacheLockPath($environment, $appId)]);
+    }
+
     /**
      * This method is blocking, it means no further code will be executed after this method is called
      * until the locked file has been released by another process. If no process locked the file it
@@ -85,42 +102,48 @@ class CacheClearLocker
      * @param string $environment Kernel environment (prod, dev, test)
      * @param string $appId Kernel application ID (admin, admin-api, front)
      *
-     * @return void
+     * @return bool Whether the process can safely continue after waiting
      */
-    public static function waitUntilUnlocked(string $environment, string $appId): void
+    public static function waitUntilUnlocked(string $environment, string $appId): bool
     {
         $lockPath = self::getClearCacheLockPath($environment, $appId);
+
+        if (!file_exists($lockPath)) {
+            // No lock file means that no cache clear is currently in progress.
+            return true;
+        }
 
         // CLI environment shouldn't be blocked, this allows for example clearing the cache even when the kernel is blocked for HTTP requests
         // which is exactly what the SymfonyCacheClearer does.
         if (PHPCli::isPHPCli()) {
-            return;
+            return true;
         }
 
         if (isset(self::$lockStream[$lockPath])) {
             // If lockStream is not null it means we are actually in the process that locked it, we don't wait for anything
             // or the cache clear will never happen
-            return;
+            return true;
         }
 
-        // No lock file no need to wait for its unlock
-        if (!file_exists($lockPath)) {
-            return;
-        }
-
-        $lockStream = fopen($lockPath, 'w');
+        $lockStream = @fopen($lockPath, 'r');
         if (false === $lockStream) {
-            // Could not open writable lock for some reason
-            return;
+            // No readable lock file to wait on.
+            return false;
         }
 
         // Check if the lock file is currently locked (see locksCacheClear responsible for locking this file), this
         // function call is blocking until the lock has been released.
-        flock($lockStream, LOCK_SH);
+        if (!flock($lockStream, LOCK_SH)) {
+            fclose($lockStream);
+
+            return false;
+        }
 
         // Now that the file is unlocked it means the cache has been cleared we can safely continue the process as the container
         // has been rebuilt and is good to go.
         self::unlockCacheStream($lockStream, $lockPath);
+
+        return true;
     }
 
     /**
@@ -128,13 +151,9 @@ class CacheClearLocker
      */
     protected static function unlockCacheStream($lockStream, string $lockPath): void
     {
+        // Keep the lock file so waiting processes and new arrivals always lock the same file.
         flock($lockStream, LOCK_UN);
         fclose($lockStream);
-
-        // Also remove the lock file so that the lock check is ignored right away
-        if (file_exists($lockPath)) {
-            @unlink($lockPath);
-        }
     }
 
     /**

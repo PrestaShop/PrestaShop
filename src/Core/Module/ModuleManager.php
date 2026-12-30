@@ -416,11 +416,11 @@ class ModuleManager implements ModuleManagerInterface
         $module->version = LegacyModule::getModuleVersion($legacyInstance);
 
         if (LegacyModule::initUpgradeModule($module)) {
-            $legacyInstance->runUpgradeModule();
+            $upgrade = $legacyInstance->runUpgradeModule();
 
-            LegacyModule::upgradeModuleVersion($name, $module->version);
-
-            return !count($legacyInstance->getErrors());
+            return !empty($upgrade['success'])
+                && !count($legacyInstance->getErrors())
+                && LegacyModule::upgradeModuleVersion($name, $module->version);
         }
 
         return true;
