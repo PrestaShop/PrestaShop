@@ -8,19 +8,33 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Util\Number;
 
+use InvalidArgumentException as BaseInvalidArgumentException;
 use PrestaShop\Decimal\DecimalNumber;
 use ReflectionClass;
-use ReflectionException;
+use ReflectionIntersectionType;
+use ReflectionNamedType;
+use ReflectionObject;
+use ReflectionType;
+use ReflectionUnionType;
 use Symfony\Component\PropertyAccess\Exception\AccessException;
 use Symfony\Component\PropertyAccess\Exception\InvalidArgumentException;
+use Symfony\Component\PropertyAccess\Exception\InvalidPropertyPathException;
 use Symfony\Component\PropertyAccess\Exception\UnexpectedTypeException;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
+use Throwable;
 
 /**
  * Extracts numeric value as @var DecimalNumber from given resource
  */
 class NumberExtractor
 {
+    /**
+     * Maximum absolute scientific-notation exponent accepted when converting numeric strings.
+     * Covers the full IEEE 754 double-precision float range (up to ~1.8e308 and down to ~4.9e-324)
+     * while preventing unbounded memory allocation during DecimalNumber expansion.
+     */
+    private const MAX_DECIMAL_EXPONENT = 1000;
+
     /**
      * @var PropertyAccessorInterface
      */
@@ -59,6 +73,20 @@ class NumberExtractor
      */
     public function extract($resource, string $propertyPath): DecimalNumber
     {
+        if (!is_array($resource) && !is_object($resource)) {
+            throw new NumberExtractorException(
+                'Invalid type of resource within a path given. Expected array or object',
+                NumberExtractorException::INVALID_RESOURCE_TYPE
+            );
+        }
+
+        if ('' === $propertyPath) {
+            throw new NumberExtractorException(
+                sprintf('Invalid property path "%s" provided', $propertyPath),
+                NumberExtractorException::INVALID_PROPERTY_PATH
+            );
+        }
+
         if (is_object($resource)) {
             $numberFromPublicProperty = $this->extractPublicPropertyFirst($resource, $propertyPath);
 
@@ -69,7 +97,7 @@ class NumberExtractor
 
         try {
             $plainValue = $this->propertyAccessor->getValue($resource, $propertyPath);
-        } catch (InvalidArgumentException $e) {
+        } catch (InvalidArgumentException|InvalidPropertyPathException $e) {
             throw new NumberExtractorException(
                 sprintf('Invalid property path "%s" provided', $propertyPath),
                 NumberExtractorException::INVALID_PROPERTY_PATH,
@@ -98,26 +126,126 @@ class NumberExtractor
     /**
      * Check if object contains provided public property and extract it as a DecimalNumber, else return null
      *
-     * @param string|object $resource
+     * @param object $resource
      * @param string $property
      *
      * @return DecimalNumber|null
      *
-     * @throws ReflectionException
+     * @throws NumberExtractorException
      */
-    private function extractPublicPropertyFirst($resource, string $property): ?DecimalNumber
+    private function extractPublicPropertyFirst(object $resource, string $property): ?DecimalNumber
     {
         if (!property_exists($resource, $property)) {
             return null;
         }
 
-        $reflectedObj = new ReflectionClass($resource);
+        $reflectedObj = new ReflectionObject($resource);
 
-        if (!$reflectedObj->getProperty($property)->isPublic()) {
+        if (!$reflectedObj->hasProperty($property)) {
             return null;
         }
 
-        return $this->toDecimalNumber($resource->{$property});
+        $reflectedProperty = $reflectedObj->getProperty($property);
+
+        if (!$reflectedProperty->isPublic()) {
+            return null;
+        }
+
+        if ($reflectedProperty->isStatic()) {
+            if (!$this->hasReadableAccessor($reflectedObj, $property)) {
+                throw new NumberExtractorException(
+                    sprintf(
+                        'Cannot access property "%s". It doesn\'t exist or is not public',
+                        $property
+                    ),
+                    NumberExtractorException::NOT_ACCESSIBLE
+                );
+            }
+
+            return null;
+        }
+
+        if (!$reflectedProperty->isInitialized($resource)) {
+            return null;
+        }
+
+        return $this->toDecimalNumber($reflectedProperty->getValue($resource));
+    }
+
+    /**
+     * Checks whether the object defines a public readable accessor that Symfony's
+     * PropertyAccessor dispatches before falling back to direct property access.
+     */
+    private function hasReadableAccessor(ReflectionObject $reflectedObj, string $property): bool
+    {
+        $camelProp = '' === ltrim($property, '_')
+            ? $property
+            : str_replace(' ', '', ucwords(str_replace('_', ' ', $property)));
+        $getsetter = lcfirst($camelProp);
+        $accessorMethods = [
+            'get' . $camelProp,
+            $getsetter,
+            'is' . $camelProp,
+            'has' . $camelProp,
+            'can' . $camelProp,
+        ];
+
+        foreach ($accessorMethods as $methodName) {
+            if (!$reflectedObj->hasMethod($methodName)) {
+                continue;
+            }
+
+            $method = $reflectedObj->getMethod($methodName);
+            if (!$method->isPublic() || 0 !== $method->getNumberOfRequiredParameters()) {
+                continue;
+            }
+
+            $returnType = $method->getReturnType();
+            if ($returnType instanceof ReflectionNamedType && in_array($returnType->getName(), ['void', 'never'], true)) {
+                continue;
+            }
+
+            if ($methodName === $getsetter && ($method->isStatic() || $this->isDeclaringClassType($returnType, $method->getDeclaringClass()))) {
+                continue;
+            }
+
+            return true;
+        }
+
+        return $reflectedObj->hasMethod('__get') && $reflectedObj->getMethod('__get')->isPublic();
+    }
+
+    /**
+     * @param ReflectionClass<object> $declaringClass
+     */
+    private function isDeclaringClassType(?ReflectionType $reflectionType, ReflectionClass $declaringClass): bool
+    {
+        if ($reflectionType instanceof ReflectionUnionType || $reflectionType instanceof ReflectionIntersectionType) {
+            foreach ($reflectionType->getTypes() as $type) {
+                if ($this->isDeclaringClassType($type, $declaringClass)) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        if (!$reflectionType instanceof ReflectionNamedType || $reflectionType->isBuiltin()) {
+            return false;
+        }
+
+        $name = $reflectionType->getName();
+        $lowerName = strtolower($name);
+        if ('self' === $lowerName) {
+            $name = $declaringClass->name;
+        } elseif ('parent' === $lowerName) {
+            $parent = $declaringClass->getParentClass();
+            if (false !== $parent) {
+                $name = $parent->name;
+            }
+        }
+
+        return 'static' === $lowerName || is_a($declaringClass->name, $name, true);
     }
 
     /**
@@ -129,16 +257,104 @@ class NumberExtractor
      */
     private function toDecimalNumber($value): DecimalNumber
     {
-        if (!is_numeric($value)) {
-            throw new NumberExtractorException(
-                sprintf(
-                    'Only numeric values can be converted to DecimalNumber. Got "%s"',
-                    $value
-                ),
-                NumberExtractorException::NON_NUMERIC_PROPERTY
-            );
+        if ($value instanceof DecimalNumber) {
+            return $value;
         }
 
-        return new DecimalNumber((string) $value);
+        if ((is_float($value) && !is_finite($value)) || !is_numeric($value)) {
+            throw $this->createNonNumericPropertyException($value);
+        }
+
+        $normalizedValue = $this->normalizeNumericString((string) $value);
+        if (null === $normalizedValue) {
+            throw $this->createNonNumericPropertyException($value);
+        }
+
+        try {
+            return new DecimalNumber($normalizedValue);
+        } catch (BaseInvalidArgumentException $e) {
+            throw $this->createNonNumericPropertyException($value, $e);
+        }
+    }
+
+    /**
+     * Normalizes a PHP numeric string into the canonical decimal/scientific format
+     * accepted by {@see DecimalNumber} while rejecting exponents outside {@see self::MAX_DECIMAL_EXPONENT}.
+     */
+    private function normalizeNumericString(string $value): ?string
+    {
+        $trimmed = trim($value, " \t\n\r\f\v");
+
+        if (1 !== preg_match(
+            '/^(?<sign>[+-])?(?:(?<int>\d+)(?:\.(?<frac>\d*))?|\.(?<onlyFrac>\d+))(?:[eE](?<expSign>[+-])?(?<exp>\d+))?$/D',
+            $trimmed,
+            $matches
+        )) {
+            return null;
+        }
+
+        $sign = $matches['sign'] ?? '';
+        $intPart = $matches['int'] ?? '';
+        $fracPart = ($matches['frac'] ?? '') !== '' ? $matches['frac'] : ($matches['onlyFrac'] ?? '');
+        $expDigits = $matches['exp'] ?? '';
+
+        $result = $sign . ('' !== $intPart ? $intPart : '0');
+        if ('' !== $fracPart) {
+            $result .= '.' . $fracPart;
+        }
+
+        if ('' !== $expDigits) {
+            $trimmedExp = ltrim($expDigits, '0');
+            if ('' !== $trimmedExp) {
+                $maxExpDigits = strlen((string) self::MAX_DECIMAL_EXPONENT);
+                if (strlen($trimmedExp) > $maxExpDigits || (int) $trimmedExp > self::MAX_DECIMAL_EXPONENT) {
+                    return null;
+                }
+
+                $expSign = ($matches['expSign'] ?? '') !== '' ? $matches['expSign'] : '+';
+                $result .= 'e' . $expSign . $trimmedExp;
+            }
+        }
+
+        return $result;
+    }
+
+    /**
+     * @param mixed $value
+     */
+    private function createNonNumericPropertyException($value, ?Throwable $previous = null): NumberExtractorException
+    {
+        return new NumberExtractorException(
+            sprintf(
+                'Only numeric values can be converted to DecimalNumber. Got "%s"',
+                $this->formatValueForError($value)
+            ),
+            NumberExtractorException::NON_NUMERIC_PROPERTY,
+            $previous
+        );
+    }
+
+    /**
+     * @param mixed $value
+     */
+    private function formatValueForError($value): string
+    {
+        if (is_string($value)) {
+            return $value;
+        }
+
+        if (is_int($value) || is_float($value)) {
+            return (string) $value;
+        }
+
+        if (is_bool($value)) {
+            return $value ? 'true' : 'false';
+        }
+
+        if (null === $value) {
+            return 'null';
+        }
+
+        return get_debug_type($value);
     }
 }
