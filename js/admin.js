@@ -612,6 +612,27 @@ function showNoticeMessage(msg) {
 
 $(function()
 {
+  // Delegate once for all legacy HelperList footers, including dynamically added lists.
+  $(document).on('click', '.pagination-items-page[data-list-id][data-items], .pagination-link[data-list-id][data-page]', function (event) {
+    // An older module override may already have handled the click.
+    if (event.isDefaultPrevented()) {
+      return;
+    }
+
+    event.preventDefault();
+    var link = $(this);
+    if (link.parent().hasClass('disabled')) {
+      return;
+    }
+
+    var listId = link.attr('data-list-id');
+    var isPageSize = link.hasClass('pagination-items-page');
+    var input = document.getElementById(isPageSize ? listId + '-pagination-items-page' : 'submitFilter' + listId);
+    if (input && input.form && input.form === this.closest('form')) {
+      $(input).val(link.attr(isPageSize ? 'data-items' : 'data-page')).closest('form').submit();
+    }
+  });
+
   if (typeof helper_tabs != 'undefined' && typeof unique_field_id != 'undefined')
   {
     $.each(helper_tabs, function(index) {
