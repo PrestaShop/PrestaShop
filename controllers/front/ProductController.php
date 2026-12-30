@@ -203,6 +203,16 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
                 $this->product->redirect_type = RedirectType::TYPE_NOT_FOUND;
             }
 
+            // Link::getProductLink() and Link::getCategoryLink() throw on an empty id
+            if (!$this->product->id_type_redirected && in_array($this->product->redirect_type, [
+                RedirectType::TYPE_PRODUCT_PERMANENT,
+                RedirectType::TYPE_PRODUCT_TEMPORARY,
+                RedirectType::TYPE_CATEGORY_PERMANENT,
+                RedirectType::TYPE_CATEGORY_TEMPORARY,
+            ])) {
+                $this->product->redirect_type = RedirectType::TYPE_NOT_FOUND;
+            }
+
             $redirect_type = $this->product->redirect_type;
             // If product has no specified redirect settings, we get default from configuration
             if (empty($redirect_type) || $redirect_type == RedirectType::TYPE_DEFAULT) {
