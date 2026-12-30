@@ -441,4 +441,49 @@ class ValidateCoreTest extends TestCase
     {
         return "\xFF\xFE" . mb_convert_encoding($xml, 'UTF-16LE', 'UTF-8');
     }
+
+    /**
+     * @dataProvider isFileNameDataProvider
+     *
+     * @param bool|int $expected
+     * @param mixed $input
+     */
+    public function testIsFileName($expected, $input): void
+    {
+        $this->assertEquals($expected, Validate::isFileName($input));
+    }
+
+    public static function isFileNameDataProvider(): iterable
+    {
+        yield 'valid filename' => [1, 'report_2026-01.pdf'];
+        yield 'valid multi-dot filename' => [1, 'archive.tar.gz'];
+        yield 'empty string' => [0, ''];
+        yield 'single dot' => [false, '.'];
+        yield 'double dot' => [false, '..'];
+        yield 'trailing newline' => [0, "file.txt\n"];
+        yield 'traversal path' => [0, '../etc/passwd'];
+        yield 'slash separator' => [0, 'a/b'];
+    }
+
+    /**
+     * @dataProvider isDirNameDataProvider
+     *
+     * @param bool $expected
+     * @param mixed $input
+     */
+    public function testIsDirName(bool $expected, $input): void
+    {
+        $this->assertSame($expected, Validate::isDirName($input));
+    }
+
+    public static function isDirNameDataProvider(): iterable
+    {
+        yield 'valid dir name' => [true, 'uploads_2026-01'];
+        yield 'empty dir name' => [true, ''];
+        yield 'single dot' => [false, '.'];
+        yield 'double dot' => [false, '..'];
+        yield 'trailing newline' => [false, "dir\n"];
+        yield 'traversal path' => [false, '../secret'];
+        yield 'slash separator' => [false, 'a/b'];
+    }
 }

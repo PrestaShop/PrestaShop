@@ -1143,7 +1143,11 @@ class ValidateCore
      */
     public static function isFileName($name)
     {
-        return preg_match('/^[a-zA-Z0-9_.-]+$/', $name);
+        if (!is_string($name) || $name === '.' || $name === '..') {
+            return false;
+        }
+
+        return preg_match('/^[a-zA-Z0-9_.-]+$/D', $name);
     }
 
     /**
@@ -1155,7 +1159,11 @@ class ValidateCore
      */
     public static function isDirName($dir)
     {
-        return (bool) preg_match('/^[a-zA-Z0-9_.-]*$/', $dir);
+        if (!is_string($dir) || $dir === '.' || $dir === '..') {
+            return false;
+        }
+
+        return (bool) preg_match('/^[a-zA-Z0-9_.-]*$/D', $dir);
     }
 
     /**
