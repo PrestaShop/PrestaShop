@@ -10,7 +10,6 @@ use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Command\AddProfileCommand;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Command\EditProfileCommand;
 use PrestaShop\PrestaShop\Core\Domain\Profile\ValueObject\ProfileId;
-use PrestaShop\PrestaShop\Core\Image\Uploader\ImageUploaderInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
@@ -18,26 +17,9 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
  */
 final class ProfileFormDataHandler implements FormDataHandlerInterface
 {
-    /**
-     * @var CommandBusInterface
-     */
-    private $bus;
-
-    /**
-     * @var ImageUploaderInterface
-     */
-    private $imageUploader;
-
-    /**
-     * @param CommandBusInterface $bus
-     * @param ImageUploaderInterface $imageUploader
-     */
     public function __construct(
-        CommandBusInterface $bus,
-        ImageUploaderInterface $imageUploader
+        private readonly CommandBusInterface $bus,
     ) {
-        $this->bus = $bus;
-        $this->imageUploader = $imageUploader;
     }
 
     /**
@@ -45,14 +27,13 @@ final class ProfileFormDataHandler implements FormDataHandlerInterface
      */
     public function create(array $data)
     {
-        /** @var ProfileId $profileId */
-        $profileId = $this->bus->handle(new AddProfileCommand($data['name']));
-
-        /** @var UploadedFile $uploadedAvatar */
-        $uploadedAvatar = $data['avatarUrl'] ?? null;
-        if ($uploadedAvatar instanceof UploadedFile) {
-            $this->imageUploader->upload($profileId->getValue(), $uploadedAvatar);
+        $command = new AddProfileCommand($data['name']);
+        if (($data['avatarUrl'] ?? null) instanceof UploadedFile) {
+            $command->setAvatarPath($data['avatarUrl']->getPathname());
         }
+
+        /** @var ProfileId $profileId */
+        $profileId = $this->bus->handle($command);
 
         return $profileId->getValue();
     }
@@ -62,13 +43,11 @@ final class ProfileFormDataHandler implements FormDataHandlerInterface
      */
     public function update($profileId, array $data)
     {
-        /** @var UploadedFile $uploadedAvatar */
-        $uploadedAvatar = $data['avatarUrl'];
-        if ($uploadedAvatar instanceof UploadedFile) {
-            $this->imageUploader->upload($profileId, $uploadedAvatar);
+        $command = new EditProfileCommand($profileId, $data['name']);
+        if (($data['avatarUrl'] ?? null) instanceof UploadedFile) {
+            $command->setAvatarPath($data['avatarUrl']->getPathname());
         }
 
-        /* @var ProfileId $profileId */
-        $this->bus->handle(new EditProfileCommand($profileId, $data['name']));
+        $this->bus->handle($command);
     }
 }

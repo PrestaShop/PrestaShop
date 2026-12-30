@@ -19,15 +19,19 @@ class EditProfileCommand extends AbstractProfileCommand
      */
     private $profileId;
 
+    private ?string $avatarPath = null;
+
     /**
      * @param int $profileId
-     * @param string[] $localizedNames
+     * @param string[]|null $localizedNames Null leaves the names unchanged
      *
      * @throws ProfileException
      */
-    public function __construct($profileId, array $localizedNames)
+    public function __construct($profileId, ?array $localizedNames = null)
     {
-        parent::__construct($localizedNames);
+        if (null !== $localizedNames) {
+            parent::__construct($localizedNames);
+        }
         $this->profileId = new ProfileId((int) $profileId);
     }
 
@@ -37,5 +41,28 @@ class EditProfileCommand extends AbstractProfileCommand
     public function getProfileId()
     {
         return $this->profileId;
+    }
+
+    /**
+     * @return string[]|null
+     */
+    public function getLocalizedNames()
+    {
+        return $this->localizedNames;
+    }
+
+    public function getAvatarPath(): ?string
+    {
+        return $this->avatarPath;
+    }
+
+    /**
+     * @param string $avatarPath Path of a temporary file, removed once the avatar is saved
+     */
+    public function setAvatarPath(string $avatarPath): self
+    {
+        $this->avatarPath = $avatarPath;
+
+        return $this;
     }
 }

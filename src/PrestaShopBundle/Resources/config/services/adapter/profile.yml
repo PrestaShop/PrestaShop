@@ -20,10 +20,17 @@ services:
   prestashop.adapter.profile.command_handler.add_profile_handler:
     class: 'PrestaShop\PrestaShop\Adapter\Profile\CommandHandler\AddProfileHandler'
     autoconfigure: true
+    arguments:
+      - '@prestashop.adapter.image.uploader.profile_image_uploader'
+      - '@PrestaShop\PrestaShop\Adapter\Image\ImageValidator'
 
   prestashop.adapter.profile.command_handler.edit_profile_handler:
     class: 'PrestaShop\PrestaShop\Adapter\Profile\CommandHandler\EditProfileHandler'
     autoconfigure: true
+    arguments:
+      - '@PrestaShop\PrestaShop\Adapter\Profile\Repository\ProfileRepository'
+      - '@prestashop.adapter.image.uploader.profile_image_uploader'
+      - '@PrestaShop\PrestaShop\Adapter\Image\ImageValidator'
 
   prestashop.adapter.profile.query_handler.get_profile_for_editing_handler:
     class: 'PrestaShop\PrestaShop\Adapter\Profile\QueryHandler\GetProfileForEditingHandler'
@@ -32,6 +39,8 @@ services:
       - '@=service("prestashop.adapter.employee.avatar_provider").getDefaultAvatarUrl()'
       - '@prestashop.core.image.parser.image_tag_source_parser'
       - !php/const _PS_PROFILE_IMG_DIR_
+
+  PrestaShop\PrestaShop\Adapter\Profile\Repository\ProfileRepository: ~
 
   prestashop.adapter.profile.permission.command_handler.update_tab_permissions_handler:
     class: 'PrestaShop\PrestaShop\Adapter\Profile\Permission\CommandHandler\UpdateTabPermissionsHandler'

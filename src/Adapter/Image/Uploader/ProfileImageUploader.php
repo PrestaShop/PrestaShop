@@ -8,14 +8,12 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\Image\Uploader;
 
-use PrestaShop\PrestaShop\Core\Image\Uploader\ImageUploaderInterface;
 use Profile;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
  * Uploads profile logo image
  */
-final class ProfileImageUploader extends AbstractImageUploader implements ImageUploaderInterface
+final class ProfileImageUploader extends AbstractImageUploader
 {
     /**
      * @var string
@@ -39,17 +37,10 @@ final class ProfileImageUploader extends AbstractImageUploader implements ImageU
         $this->tmpImageDir = $tmpImageDir;
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function upload($profileId, UploadedFile $image)
+    public function upload(int $profileId, string $filePath): void
     {
-        $this->checkImageIsAllowedForUpload($image);
-        $tempImageName = $this->createTemporaryImage($image);
         $this->deleteOldImage($profileId);
-
-        $destination = $this->profileImageDir . $profileId . '.jpg';
-        $this->uploadFromTemp($tempImageName, $destination);
+        $this->uploadFromTemp($filePath, $this->profileImageDir . $profileId . '.jpg');
     }
 
     /**

@@ -6,15 +6,14 @@
 
 namespace PrestaShop\PrestaShop\Adapter\Profile\CommandHandler;
 
+use PrestaShop\PrestaShop\Adapter\Domain\LocalizedObjectModelTrait;
+use PrestaShop\PrestaShop\Adapter\Image\ImageValidator;
+use PrestaShop\PrestaShop\Adapter\Image\Uploader\ProfileImageUploader;
+use PrestaShop\PrestaShop\Adapter\Profile\Repository\ProfileRepository;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Command\EditProfileCommand;
 use PrestaShop\PrestaShop\Core\Domain\Profile\CommandHandler\EditProfileHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileException;
-use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileNotFoundException;
-use PrestaShop\PrestaShop\Core\Domain\Profile\ValueObject\ProfileId;
-use PrestaShopDatabaseException;
-use PrestaShopException;
-use Profile;
 
 /**
  * Edits Profile using legacy object model
@@ -22,40 +21,40 @@ use Profile;
 #[AsCommandHandler]
 final class EditProfileHandler implements EditProfileHandlerInterface
 {
+    use LocalizedObjectModelTrait;
+
+    public function __construct(
+        private readonly ProfileRepository $profileRepository,
+        private readonly ProfileImageUploader $avatarUploader,
+        private readonly ImageValidator $imageValidator,
+    ) {
+    }
+
     /**
      * {@inheritdoc}
      */
     public function handle(EditProfileCommand $command)
     {
-        $profile = $this->getProfile($command->getProfileId());
-        $profile->name = $command->getLocalizedNames();
+        $profile = $this->profileRepository->get($command->getProfileId());
 
-        if (false === $profile->validateFieldsLang(false)) {
-            throw new ProfileException('Cannot edit Profile because it contains invalid data');
+        if (null !== $command->getAvatarPath()) {
+            $this->imageValidator->assertIsValidImageType($command->getAvatarPath());
+            $this->imageValidator->assertFileUploadLimits($command->getAvatarPath());
         }
 
-        if (false === $profile->update()) {
-            throw new ProfileException('Failed to edit Profile');
-        }
-    }
+        if (null !== $command->getLocalizedNames()) {
+            $propertiesToUpdate = [];
+            $this->fillLocalizedValues($profile, 'name', $command->getLocalizedNames(), $propertiesToUpdate);
 
-    /**
-     * @param ProfileId $profileId
-     *
-     * @return Profile
-     *
-     * @throws ProfileNotFoundException
-     * @throws PrestaShopDatabaseException
-     * @throws PrestaShopException
-     */
-    private function getProfile(ProfileId $profileId)
-    {
-        $profile = new Profile($profileId->getValue());
+            if (false === $profile->validateFieldsLang(false)) {
+                throw new ProfileException('Cannot edit Profile because it contains invalid data');
+            }
 
-        if ($profile->id !== $profileId->getValue()) {
-            throw new ProfileNotFoundException(sprintf('Profile with id "%s" was not found', $profileId->getValue()));
+            $this->profileRepository->partialUpdate($profile, $propertiesToUpdate);
         }
 
-        return $profile;
+        if (null !== $command->getAvatarPath()) {
+            $this->avatarUploader->upload((int) $profile->id, $command->getAvatarPath());
+        }
     }
 }
