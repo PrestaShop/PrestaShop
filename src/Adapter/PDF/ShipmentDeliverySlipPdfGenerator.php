@@ -10,6 +10,7 @@ namespace PrestaShop\PrestaShop\Adapter\PDF;
 
 use Order;
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
+use PrestaShop\PrestaShop\Core\PDF\GeneratedPdf;
 use PrestaShop\PrestaShop\Core\PDF\PDFGeneratorInterface;
 use PrestaShopBundle\Entity\Repository\ShipmentRepository;
 use RuntimeException;
@@ -33,7 +34,25 @@ final class ShipmentDeliverySlipPdfGenerator implements PDFGeneratorInterface
     /**
      * {@inheritdoc}
      */
-    public function generatePDF(array $shipmentIds): string
+    public function generatePDF(array $shipmentIds): void
+    {
+        $this->pdfGenerator->generatePDF($this->getShipmentData($shipmentIds));
+    }
+
+    /**
+     * @param array<int|string> $shipmentIds
+     */
+    public function generatePDFForResponse(array $shipmentIds): GeneratedPdf
+    {
+        return $this->pdfGenerator->generatePDFForResponse($this->getShipmentData($shipmentIds));
+    }
+
+    /**
+     * @param array<int|string> $shipmentIds
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function getShipmentData(array $shipmentIds): array
     {
         if (empty($shipmentIds)) {
             throw new CoreException($this->translator->trans(
@@ -83,8 +102,6 @@ final class ShipmentDeliverySlipPdfGenerator implements PDFGeneratorInterface
             ];
         }
 
-        // Rendered in string mode: the legacy engine's 'D' (download) mode sends its own headers
-        // and returns an empty string, which is useless to the BinaryFileResponse the caller builds.
-        return $this->pdfGenerator->generatePDFForResponse($shipmentData)->getContent();
+        return $shipmentData;
     }
 }
