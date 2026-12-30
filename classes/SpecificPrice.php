@@ -288,7 +288,8 @@ class SpecificPriceCore extends ObjectModel
                 return $query_extra;
             }
             // Fetch the approximate count of specific price. explain can be 100x faster than count.
-            $query_count = 'EXPLAIN SELECT COUNT(DISTINCT `' . $name . '`) FROM `' . _DB_PREFIX_ . 'specific_price` WHERE `' . $name . '` != 0';
+            // The format is explicit because since MySQL 9.5 the default one (TREE) has no "rows" column.
+            $query_count = 'EXPLAIN FORMAT=TRADITIONAL SELECT COUNT(DISTINCT `' . $name . '`) FROM `' . _DB_PREFIX_ . 'specific_price` WHERE `' . $name . '` != 0';
             $specific_count_result = Db::getInstance(_PS_USE_SQL_SLAVE_)->getRow($query_count);
             $specific_count = $specific_count_result['rows'];
 
