@@ -11,7 +11,7 @@
 				<tr>
 					<th class="fixed-width-xs">
 						<span class="title_box">
-							<input type="checkbox" name="checkme" id="checkme" onclick="checkDelBoxes(this.form, 'groupBox[]', this.checked)" />
+							<input type="checkbox" name="checkme" id="checkme" data-check-all-name="groupBox[]" />
 						</span>
 					</th>
 					<th class="fixed-width-xs"><span class="title_box">{l s='ID' d='Admin.Global'}</span></th>

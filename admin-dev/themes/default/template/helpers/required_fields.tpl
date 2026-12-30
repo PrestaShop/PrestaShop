@@ -2,9 +2,9 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  *}
-<a class="btn btn-default" href="#" onclick="if ($('.requiredFieldsParameters:visible').length == 0) $('.requiredFieldsParameters').slideDown('slow'); else $('.requiredFieldsParameters').slideUp('slow'); return false;">
+<button type="button" class="btn btn-default js-toggle-required-fields" aria-expanded="false">
 	<i class="icon-plus-sign"></i> {l s='Set required fields for this section'}
-</a>
+</button>
 <div class="clearfix">&nbsp;</div>
 <div style="display:none" class="panel requiredFieldsParameters">
 	<h3><i class="icon-asterisk"></i> {l s='Required Fields'}</h3>
@@ -17,7 +17,7 @@
 				<thead>
 					<tr>
 						<th class="fixed-width-xs">
-							<input type="checkbox" onclick="checkDelBoxes(this.form, 'fieldsBox[]', this.checked)" class="noborder" name="checkme">
+							<input type="checkbox" data-check-all-name="fieldsBox[]" class="noborder" name="checkme">
 						</th>
 						<th><span class="title_box">{l s='Field Name'}</span></th>
 					</tr>
