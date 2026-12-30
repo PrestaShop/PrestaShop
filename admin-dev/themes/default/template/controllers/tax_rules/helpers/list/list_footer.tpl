@@ -13,12 +13,12 @@
 			</button>
 			<ul class="dropdown-menu">
 				<li>
-					<a href="#" onclick="javascript:checkDelBoxes($(this).closest('form').get(0), '{$table}Box[]', true);return false;">
+					<a href="#" data-legacy-bulk-select="{$table|escape:'html':'UTF-8'}Box[]">
 						<i class="icon-check-sign"></i>&nbsp;{l s='Select all' d='Admin.Actions'}
 					</a>
 				</li>
 				<li>
-					<a href="#" onclick="javascript:checkDelBoxes($(this).closest('form').get(0), '{$table}Box[]', false);return false;">
+					<a href="#" data-legacy-bulk-unselect="{$table|escape:'html':'UTF-8'}Box[]">
 						<i class="icon-check-empty"></i>&nbsp;{l s='Unselect all' d='Admin.Actions'}
 					</a>
 				</li>
@@ -26,7 +26,7 @@
 				{foreach $bulk_actions as $key => $params}
 				<li{if $params.text == 'divider'} class="divider"{/if}>
 					{if $params.text != 'divider'}
-					<a href="#" onclick="{if isset($params.confirm)}if (confirm('{$params.confirm}')){/if}sendBulkAction($(this).closest('form').get(0), 'submitBulk{$key}{$table}');return false;">
+					<a href="#" data-legacy-bulk-action="submitBulk{$key|escape:'html':'UTF-8'}{$table|escape:'html':'UTF-8'}"{if isset($params.confirm)} data-legacy-bulk-confirm="{$params.confirm|escape:'html':'UTF-8'}"{/if}>
 						{if isset($params.icon)}<i class="{$params.icon}"></i>{/if}&nbsp;{$params.text}
 					</a>
 					{/if}
