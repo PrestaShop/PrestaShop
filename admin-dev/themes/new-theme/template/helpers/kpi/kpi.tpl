@@ -3,40 +3,6 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  *}
 
-<script>
-  function refresh_{$id|replace:'-':'_'|addslashes}()
-  {
-    {if !isset($source) || $source == '' || !isset($refresh) || $refresh == ''}
-    if (arguments.length < 1 || arguments[0] != true) {
-      // refresh kpis only if force mode is true (pass true as first argument of this function).
-      return;
-    }
-    {/if}
-    $.ajax({
-      url: '{$source|addslashes}' + '&rand=' + new Date().getTime(),
-      dataType: 'json',
-      type: 'GET',
-      cache: false,
-      headers: { 'cache-control': 'no-cache' },
-      success: function(jsonData){
-        if (!jsonData.has_errors)
-        {
-          if (jsonData.value != undefined)
-          {
-            $('#{$id|addslashes} .value').html(jsonData.value);
-            $('#{$id|addslashes}').attr('data-original-title', jsonData.tooltip);
-          }
-          if (jsonData.data != undefined)
-          {
-            $("#{$id|addslashes} .boxchart svg").remove();
-            set_d3_{$id|replace:'-':'_'|addslashes}(jsonData.data);
-          }
-        }
-      }
-    });
-  }
-</script>
-
 {if $chart}
   <script>
     function set_d3_{$id|str_replace:'-':'_'|addslashes}(jsonObject)
@@ -76,7 +42,9 @@
 {else}
   <div id="{$id|escape:'html':'UTF-8'}" class="kpi-container box-stats">
 {/if}
-  <div class="kpi-content -{$color|escape}" data-original-title="{$tooltip|escape}" data-toggle="pstooltip">
+  <div class="kpi-content -{$color|escape}" data-original-title="{$tooltip|escape}" data-toggle="pstooltip"
+    data-kpi-source="{$source|default:''|escape:'html':'UTF-8'}"
+    data-kpi-refresh="{if $refresh}1{else}0{/if}">
     {if isset($icon) && $icon}
       <i class="material-icons">{$icon|escape}</i>
     {/if}

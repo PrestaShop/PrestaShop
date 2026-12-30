@@ -1283,14 +1283,84 @@ function refresh_kpis()
 {
   var force = (arguments.length == 1 && arguments[0] == true);
   $('.box-stats').each(function() {
-    if ($(this).attr('id')) {
-      var functionName = 'refresh_' + $(this).attr('id').replace(/-/g, '_');
-      if (typeof window[functionName] === 'function') {
-        if (force) {
-          window[functionName](true); // force refresh, ignoring cache delay
-        } else {
-          window[functionName]();
+    if (!this.id) {
+      return;
+    }
+
+    var $content = $(this).children('.kpi-content[data-kpi-source]');
+    var id = this.id;
+    var name = id.replace(/-/g, '_');
+    var functionName = 'refresh_' + name;
+    if ($content.length) {
+      // Modules may also refresh one card directly after initialization.
+      if (typeof window[functionName] === 'undefined') {
+        window[functionName] = function (forceRefresh) {
+          var card = document.getElementById(id);
+          if (card) {
+            refreshKpiContent($(card).children('.kpi-content[data-kpi-source]'), name, forceRefresh == true);
+          }
+        };
+      }
+      refreshKpiContent($content, name, force);
+      return;
+    }
+
+    // Keep supporting templates that provide their own refresh callback.
+    if (typeof window[functionName] === 'function') {
+      if (force) {
+        window[functionName](true); // force refresh, ignoring cache delay
+      } else {
+        window[functionName]();
+      }
+    }
+  });
+}
+
+function refreshKpiContent($content, name, force)
+{
+  var source = $content.attr('data-kpi-source');
+  if (!source || (!force && $content.attr('data-kpi-refresh') !== '1')) {
+    return;
+  }
+
+  var url;
+  try {
+    url = new URL(source, document.baseURI);
+  } catch (error) {
+    return;
+  }
+  if (url.origin !== window.location.origin || !/^https?:$/.test(url.protocol)) {
+    return;
+  }
+
+  $.ajax({
+    url: url.href,
+    data: {rand: new Date().getTime()},
+    dataType: 'json',
+    type: 'GET',
+    cache: false,
+    headers: { 'cache-control': 'no-cache' },
+    success: function(jsonData) {
+      if (!jsonData || jsonData.has_errors) {
+        return;
+      }
+
+      if (jsonData.value != null) {
+        // AdminStats appends a percent sign for conversion rates only.
+        var value = jsonData.value;
+        if (value === '&infin;' || value === '&infin;%') {
+          value = value.replace('&infin;', '\u221e');
         }
+        $content.find('.value').text(value);
+        // A null tooltip removes data-original-title. Locate the host by its stable toggle.
+        $content.closest('[data-toggle="tooltip"], [data-toggle="pstooltip"]')
+          .attr('data-original-title', jsonData.tooltip);
+      }
+
+      var drawChart = window['set_d3_' + name];
+      if (jsonData.data != null && typeof drawChart === 'function') {
+        $content.find('.boxchart svg').remove();
+        drawChart(jsonData.data);
       }
     }
   });

@@ -4,7 +4,9 @@
  *}
 
 <{if isset($href) && $href}a style="display:block" href="{$href|escape:'html':'UTF-8'}"{else}div{/if} id="{$id|escape:'html':'UTF-8'}" data-toggle="tooltip" class="box-stats label-tooltip {$color|escape}" data-original-title="{$tooltip|default|escape}">
-	<div class="kpi-content">
+	<div class="kpi-content"
+		data-kpi-source="{$source|default:''|escape:'html':'UTF-8'}"
+		data-kpi-refresh="{if $refresh}1{else}0{/if}">
 	{if isset($icon) && $icon}
 		<i class="{$icon|escape}"></i>
 	{/if}
@@ -20,40 +22,6 @@
 	</div>
 
 </{if isset($href) && $href}a{else}div{/if}>
-
-<script>
-	function refresh_{$id|replace:'-':'_'|addslashes}()
-	{
-		{if !isset($source) || $source == '' || !isset($refresh) || $refresh == ''}
-			if (arguments.length < 1 || arguments[0] != true) {
-				// refresh kpis only if force mode is true (pass true as first argument of this function).
-				return;
-			}
-		{/if}
-		$.ajax({
-			url: '{$source|addslashes}' + '&rand=' + new Date().getTime(),
-			dataType: 'json',
-			type: 'GET',
-			cache: false,
-			headers: { 'cache-control': 'no-cache' },
-			success: function(jsonData){
-				if (!jsonData.has_errors)
-				{
-					if (jsonData.value != undefined)
-					{
-						$('#{$id|addslashes} .value').html(jsonData.value);
-						$('#{$id|addslashes}').attr('data-original-title', jsonData.tooltip);
-					}
-					if (jsonData.data != undefined)
-					{
-						$("#{$id|addslashes} .boxchart svg").remove();
-						set_d3_{$id|replace:'-':'_'|addslashes}(jsonData.data);
-					}
-				}
-			}
-		});
-	}
-</script>
 
 {if $chart}
 <script>
