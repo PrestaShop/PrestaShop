@@ -101,7 +101,7 @@ abstract class AbstractEmployeeHandler extends AbstractObjectModelHandler
         }
 
         $tabAccess = Profile::getProfileAccesses($profileId);
-        if (($tabAccess[$tabId]['view'] ?? null) === '1') {
+        if ((int) ($tabAccess[$tabId]['view'] ?? 0) === 1) {
             return;
         }
 
