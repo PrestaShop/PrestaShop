@@ -53,6 +53,7 @@ class CacheClearLocker
 
         // The empty lock file survives unlock(), so CLI and web workers must both be able to reopen it.
         // On Unix, the creating account's umask may restrict access until the owner adjusts the mode.
+        // CLI and PHP-FPM may run under different users, so the persistent lock must be writable by both.
         if (DIRECTORY_SEPARATOR === '/') {
             $stat = fstat($lockStream);
             if ($stat === false || (($stat['mode'] & 0666) !== 0666 && (is_link($lockPath) || !@chmod($lockPath, 0666)))) {
@@ -106,6 +107,11 @@ class CacheClearLocker
     public static function waitUntilUnlocked(string $environment, string $appId): bool
     {
         $lockPath = self::getClearCacheLockPath($environment, $appId);
+
+        if (!file_exists($lockPath)) {
+            // No lock file means that no cache clear is currently in progress.
+            return true;
+        }
 
         // CLI environment shouldn't be blocked, this allows for example clearing the cache even when the kernel is blocked for HTTP requests
         // which is exactly what the SymfonyCacheClearer does.
