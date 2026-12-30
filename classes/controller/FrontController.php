@@ -1137,7 +1137,9 @@ class FrontControllerCore extends Controller
             return true;
         }
 
-        return strcasecmp(Tools::getToken(false), Tools::getValue('token')) == 0;
+        $token = Tools::getValue('token');
+
+        return is_string($token) && hash_equals(Tools::getToken(false), $token);
     }
 
     public function registerStylesheet($id, $relativePath, $params = [])

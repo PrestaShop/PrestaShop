@@ -8,10 +8,13 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Classes\Controller;
 
+use Configuration;
 use Context;
+use Customer;
 use FrontControllerCore;
 use Link;
 use PHPUnit\Framework\TestCase;
+use ReflectionProperty;
 use Tools;
 
 class FrontControllerTest extends TestCase
@@ -32,6 +35,47 @@ class FrontControllerTest extends TestCase
         unset($_SERVER['HTTP_REFERER']);
         Tools::resetRequest();
         Tools::setFallbackParameters([]);
+    }
+
+    /**
+     * @dataProvider tokenProvider
+     */
+    public function testIsTokenValid(callable $getSubmittedToken, bool $expected): void
+    {
+        $customer = $this->getMockBuilder(Customer::class)
+            ->disableOriginalConstructor()
+            ->getMock();
+        $customer->id = 1;
+        $customer->passwd = 'hashed-password';
+        $context = new Context();
+        $context->customer = $customer;
+
+        Context::setInstanceForTesting($context);
+        // Marks the configuration as loaded, so that it is not read from the database
+        (new ReflectionProperty(Configuration::class, '_initialized'))->setValue(null, true);
+        Configuration::set('PS_TOKEN_ENABLE', 1, 0, 0);
+
+        try {
+            $token = $getSubmittedToken(Tools::getToken(false));
+            if ($token !== null) {
+                $_GET['token'] = $token;
+            }
+
+            $this->assertSame($expected, (new TestFrontController($context))->isTokenValid());
+        } finally {
+            Context::deleteTestingInstance();
+            Configuration::clearConfigurationCacheForTesting();
+        }
+    }
+
+    public static function tokenProvider(): iterable
+    {
+        yield 'right token' => [static fn (string $token) => $token, true];
+        yield 'wrong token' => [static fn (string $token) => strrev($token), false];
+        yield 'shortened token' => [static fn (string $token) => substr($token, 0, -1), false];
+        yield 'empty token' => [static fn (string $token) => '', false];
+        yield 'missing token' => [static fn (string $token) => null, false];
+        yield 'token sent as an array' => [static fn (string $token) => [$token], false];
     }
 
     /**

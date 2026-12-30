@@ -322,7 +322,7 @@ class CookieCore
                 }
             }
             /* Check if cookie has not been modified */
-            if (!isset($this->_content['checksum']) || $this->_content['checksum'] != $checksum) {
+            if (!isset($this->_content['checksum']) || !hash_equals($checksum, $this->_content['checksum'])) {
                 $this->logout();
             }
 
