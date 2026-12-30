@@ -23,7 +23,6 @@ use PrestaShop\PrestaShop\Adapter\PDF\PdfTemplateResolver;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentBuilderInterface;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentInterface;
 use PrestaShop\PrestaShop\Core\Util\Sorter;
-use Product;
 use Shop;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Tax;
@@ -103,7 +102,7 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
 
         if ($orderSlip->amount > 0) {
             foreach ($order->products as &$product) {
-                [$product['text_customizations'], $product['file_customizations_count']] = $this->splitCustomizations($product['customizedDatas'] ?? []);
+                $product['customizations'] = $this->commonDataBuilder->buildCustomizations($product['customizedDatas'] ?? null);
 
                 $product['total_price_tax_excl'] = $product['unit_price_tax_excl'] * $product['product_quantity'];
                 $product['total_price_tax_incl'] = $product['unit_price_tax_incl'] * $product['product_quantity'];
@@ -304,29 +303,5 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
         }
 
         return $taxesBreakdown;
-    }
-
-    /**
-     * @return array{0: array<int, array{name: string, value: string, is_module: bool}>, 1: int}
-     */
-    private function splitCustomizations(array $customizedDatas): array
-    {
-        $textCustomizations = [];
-        $fileCustomizationsCount = 0;
-
-        foreach ($customizedDatas as $customizationPerAddress) {
-            foreach ($customizationPerAddress as $customization) {
-                foreach ($customization['datas'][Product::CUSTOMIZE_TEXTFIELD] ?? [] as $customizationInfo) {
-                    $textCustomizations[] = [
-                        'name' => $customizationInfo['name'],
-                        'value' => $customizationInfo['value'],
-                        'is_module' => (bool) ($customizationInfo['id_module'] ?? 0),
-                    ];
-                }
-                $fileCustomizationsCount += count($customization['datas'][Product::CUSTOMIZE_FILE] ?? []);
-            }
-        }
-
-        return [$textCustomizations, $fileCustomizationsCount];
     }
 }

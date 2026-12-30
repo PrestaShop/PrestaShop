@@ -52,33 +52,27 @@
                     </td>
                 </tr>
 
-                {% for text_customization in order_detail.text_customizations %}
+                {% for customization in order_detail.customizations %}
                     <tr class="customization_data {{ bgcolor_class }}">
-                        <td colspan="4">
+                        <td>
                             <table style="width: 100%;">
                                 <tr>
                                     <td>
-                                        {{ '%s:'|trans({'%s': text_customization.name}, 'Shop.Pdf') }}
-                                        {% if text_customization.is_module %}{{ text_customization.value|raw }}{% else %}{{ text_customization.value }}{% endif %}
+                                        {% for text in customization.texts %}
+                                            {{ text.name }}: {% if text.is_module %}{{ text.value|raw }}{% else %}{{ text.value }}{% endif %}<br />
+                                        {% endfor %}
+                                        {% if customization.files_count %}
+                                            {{ customization.files_count }} {{ 'image(s)'|trans({}, 'Shop.Pdf') }}
+                                        {% endif %}
                                     </td>
                                 </tr>
                             </table>
                         </td>
+                        <td class="center">({{ customization.quantity }})</td>
+                        <td class="product"></td>
+                        <td class="product"></td>
                     </tr>
                 {% endfor %}
-
-                {% if order_detail.file_customizations_count %}
-                    <tr class="customization_data {{ bgcolor_class }}">
-                        <td colspan="4">
-                            <table style="width: 100%;">
-                                <tr>
-                                    <td style="width: 70%;">{{ 'image(s):'|trans({}, 'Shop.Pdf') }}</td>
-                                    <td>{{ order_detail.file_customizations_count }}</td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-                {% endif %}
             {% endfor %}
         {% endif %}
 

@@ -11,6 +11,7 @@ namespace Tests\Integration\Adapter\PDF;
 use Cache;
 use Configuration;
 use Context;
+use Doctrine\DBAL\Connection;
 use HTMLTemplate;
 use HTMLTemplateDeliverySlip;
 use HTMLTemplateInvoice;
@@ -28,6 +29,7 @@ use PrestaShop\PrestaShop\Core\Domain\Order\VoucherRefundType;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\OrderReturnStateSettings;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentBuilderInterface;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentInterface;
+use Product;
 use Smarty;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Tests\Integration\Utility\ContextMockerTrait;
@@ -65,6 +67,7 @@ class PdfTwigRenderingParityTest extends KernelTestCase
         Configuration::updateValue('PS_MAIL_METHOD', $this->originalMailMethod);
         DatabaseDump::restoreMatchingTables('/^order/');
         DatabaseDump::restoreTables(['configuration', 'stock_available', 'stock_mvt']);
+        DatabaseDump::restoreMatchingTables('/^customiz/');
         // Db query results are cached for the whole process
         Cache::clean('*');
 
@@ -119,6 +122,31 @@ class PdfTwigRenderingParityTest extends KernelTestCase
 
         $this->assertDocumentMatchesLegacyTemplate($legacyTemplate, $orderReturn, $document);
         self::assertSame($legacyTemplate->getFilename(), $document->getFilename());
+    }
+
+    public function testCustomizedProductMatchesTheLegacyTemplates(): void
+    {
+        $this->addCustomizations();
+        $orderInvoice = $this->markOrderAsPaid();
+
+        $invoiceDocument = $this->getDocumentBuilder('prestashop.adapter.pdf.document_builder.invoice')->build($orderInvoice, false);
+        $this->assertDocumentMatchesLegacyTemplate(new HTMLTemplateInvoice($orderInvoice, $this->createLegacySmarty()), $orderInvoice, $invoiceDocument);
+        self::assertStringContainsString('Engraving: Paul', $this->toText($invoiceDocument->getContent()));
+
+        $orderSlip = $this->issuePartialRefund();
+        $legacyTemplate = new HTMLTemplateOrderSlip($orderSlip, $this->createLegacySmarty());
+        $legacyTemplate->assignHookData($orderSlip);
+        $legacyTemplate->getHeader();
+        $legacyContent = $this->toText($legacyTemplate->getContent());
+        $content = $this->toText($this->getDocumentBuilder('prestashop.adapter.pdf.document_builder.order_slip')->build($orderSlip, false)->getContent());
+
+        // One row per customization, with the quantity it applies to
+        self::assertStringContainsString('Engraving: Paul (2)', $content);
+        self::assertStringContainsString('Engraving: Marie 1 image(s) (1)', $content);
+        // The legacy credit slip prints a customization once per type of data it holds: a bug not to port
+        $legacyBug = 'Engraving: Marie 1 image(s) Engraving: Marie 1 image(s)';
+        self::assertStringContainsString($legacyBug, $legacyContent);
+        self::assertSame(str_replace($legacyBug, 'Engraving: Marie 1 image(s)', $legacyContent), $content);
     }
 
     private function assertDocumentMatchesLegacyTemplate(HTMLTemplate $legacyTemplate, object $object, PdfDocumentInterface $document): void
@@ -179,6 +207,41 @@ class PdfTwigRenderingParityTest extends KernelTestCase
         return $orderSlips->getFirst();
     }
 
+    /**
+     * Two customizations of the first product of the order: a text on 2 units, a text and a file on 1 unit.
+     */
+    private function addCustomizations(): void
+    {
+        Configuration::updateValue('PS_CUSTOMIZATION_FEATURE_ACTIVE', 1);
+        $order = new Order(self::ORDER_ID);
+        $orderDetail = $order->getProductsDetail()[0];
+        $connection = $this->getConnection();
+
+        $fieldIds = [];
+        foreach ([Product::CUSTOMIZE_TEXTFIELD => 'Engraving', Product::CUSTOMIZE_FILE => 'Picture'] as $type => $name) {
+            $connection->insert(_DB_PREFIX_ . 'customization_field', ['id_product' => (int) $orderDetail['product_id'], 'type' => $type, 'required' => 0]);
+            $fieldIds[$type] = (int) $connection->lastInsertId();
+            $connection->insert(_DB_PREFIX_ . 'customization_field_lang', ['id_customization_field' => $fieldIds[$type], 'id_lang' => 1, 'id_shop' => (int) $order->id_shop, 'name' => $name]);
+        }
+
+        foreach ([['Paul', 2, false], ['Marie', 1, true]] as [$text, $quantity, $withFile]) {
+            $connection->insert(_DB_PREFIX_ . 'customization', [
+                'id_product_attribute' => (int) $orderDetail['product_attribute_id'],
+                'id_address_delivery' => (int) $order->id_address_delivery,
+                'id_cart' => (int) $order->id_cart,
+                'id_product' => (int) $orderDetail['product_id'],
+                'quantity' => $quantity,
+                'in_cart' => 1,
+            ]);
+            $customizationId = (int) $connection->lastInsertId();
+            $connection->insert(_DB_PREFIX_ . 'customized_data', ['id_customization' => $customizationId, 'type' => Product::CUSTOMIZE_TEXTFIELD, '`index`' => $fieldIds[Product::CUSTOMIZE_TEXTFIELD], 'value' => $text]);
+            if ($withFile) {
+                $connection->insert(_DB_PREFIX_ . 'customized_data', ['id_customization' => $customizationId, 'type' => Product::CUSTOMIZE_FILE, '`index`' => $fieldIds[Product::CUSTOMIZE_FILE], 'value' => 'picture']);
+            }
+        }
+        Cache::clean('*');
+    }
+
     private function createOrderReturn(): OrderReturn
     {
         $order = new Order(self::ORDER_ID);
@@ -209,6 +272,11 @@ class PdfTwigRenderingParityTest extends KernelTestCase
     private function getDocumentBuilder(string $serviceId): PdfDocumentBuilderInterface
     {
         return self::getContainer()->get($serviceId);
+    }
+
+    private function getConnection(): Connection
+    {
+        return self::getContainer()->get('doctrine.dbal.default_connection');
     }
 
     private function getCommandBus(): CommandBusInterface

@@ -12,6 +12,7 @@ use AddressFormat;
 use Configuration;
 use Context;
 use Hook;
+use Product;
 use Shop;
 use Tools;
 
@@ -87,6 +88,38 @@ final class PdfDocumentCommonDataBuilder
         $smarty->escape_html = false;
 
         return (string) Hook::exec($hookName, ['object' => $object, 'smarty' => $smarty]);
+    }
+
+    /**
+     * One entry per customization, like the legacy product tabs: its texts, its number of files
+     * and the quantity it applies to.
+     *
+     * @param array<int, array<int, array<string, mixed>>>|null $customizedDatas Order::getProducts() customizedDatas, per address
+     *
+     * @return array<int, array{texts: array<int, array{name: string, value: string, is_module: bool}>, files_count: int, quantity: int}>
+     */
+    public function buildCustomizations(?array $customizedDatas): array
+    {
+        $customizations = [];
+        foreach ($customizedDatas ?? [] as $customizationPerAddress) {
+            foreach ($customizationPerAddress as $customization) {
+                $texts = [];
+                foreach ($customization['datas'][Product::CUSTOMIZE_TEXTFIELD] ?? [] as $customizationInfo) {
+                    $texts[] = [
+                        'name' => (string) $customizationInfo['name'],
+                        'value' => (string) $customizationInfo['value'],
+                        'is_module' => (bool) ($customizationInfo['id_module'] ?? 0),
+                    ];
+                }
+                $customizations[] = [
+                    'texts' => $texts,
+                    'files_count' => count($customization['datas'][Product::CUSTOMIZE_FILE] ?? []),
+                    'quantity' => (int) ($customization['quantity'] ?? 0),
+                ];
+            }
+        }
+
+        return $customizations;
     }
 
     private function getLogo(int $shopId): ?string

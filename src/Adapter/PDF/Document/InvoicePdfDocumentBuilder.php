@@ -29,7 +29,6 @@ use PrestaShop\PrestaShop\Core\PDF\PdfDocumentBuilderInterface;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentInterface;
 use PrestaShop\PrestaShop\Core\Util\Sorter;
 use PrestaShopBundle\Entity\Repository\ShipmentRepository;
-use Product;
 use Shop;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Tax;
@@ -149,7 +148,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
                 );
             }
 
-            [$orderDetail['text_customizations'], $orderDetail['file_customizations_count']] = $this->splitCustomizations($orderDetail['customizedDatas'] ?? []);
+            $orderDetail['customizations'] = $this->commonDataBuilder->buildCustomizations($orderDetail['customizedDatas'] ?? null);
         }
         unset($orderDetail);
 
@@ -368,30 +367,6 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
         $layout['_colCount'] = count($layout);
 
         return $layout;
-    }
-
-    /**
-     * @return array{0: array<int, array{name: string, value: string, is_module: bool}>, 1: int}
-     */
-    private function splitCustomizations(array $customizedDatas): array
-    {
-        $textCustomizations = [];
-        $fileCustomizationsCount = 0;
-
-        foreach ($customizedDatas as $customizationPerAddress) {
-            foreach ($customizationPerAddress as $customization) {
-                foreach ($customization['datas'][Product::CUSTOMIZE_TEXTFIELD] ?? [] as $customizationInfo) {
-                    $textCustomizations[] = [
-                        'name' => $customizationInfo['name'],
-                        'value' => $customizationInfo['value'],
-                        'is_module' => (bool) ($customizationInfo['id_module'] ?? 0),
-                    ];
-                }
-                $fileCustomizationsCount += count($customization['datas'][Product::CUSTOMIZE_FILE] ?? []);
-            }
-        }
-
-        return [$textCustomizations, $fileCustomizationsCount];
     }
 
     /**

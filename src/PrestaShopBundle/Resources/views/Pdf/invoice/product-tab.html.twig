@@ -86,15 +86,28 @@
             </td>
         </tr>
 
-        {% for text_customization in order_detail.text_customizations %}
+        {% for customization in order_detail.customizations %}
             <tr class="customization_data {{ bgcolor_class }}">
                 <td class="center">&nbsp;</td>
                 <td>
-                    <table style="width: 100%;">
-                        <tr>
-                            <td>{{ '%s:'|trans({'%s': text_customization.name}, 'Shop.Pdf') }} {% if text_customization.is_module %}{{ text_customization.value|raw }}{% else %}{{ text_customization.value }}{% endif %}</td>
-                        </tr>
-                    </table>
+                    {% if customization.texts %}
+                        <table style="width: 100%;">
+                            {% for text in customization.texts %}
+                                <tr>
+                                    <td>{{ '%s:'|trans({'%s': text.name}, 'Shop.Pdf') }} {% if text.is_module %}{{ text.value|raw }}{% else %}{{ text.value }}{% endif %}</td>
+                                </tr>
+                            {% endfor %}
+                        </table>
+                    {% endif %}
+
+                    {% if customization.files_count %}
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 70%;">{{ 'image(s):'|trans({}, 'Shop.Pdf') }}</td>
+                                <td>{{ customization.files_count }}</td>
+                            </tr>
+                        </table>
+                    {% endif %}
                 </td>
                 <td class="center"></td>
                 {% for i in 0..(layout._colCount - 3) %}
@@ -102,24 +115,6 @@
                 {% endfor %}
             </tr>
         {% endfor %}
-
-        {% if order_detail.file_customizations_count %}
-            <tr class="customization_data {{ bgcolor_class }}">
-                <td class="center">&nbsp;</td>
-                <td>
-                    <table style="width: 100%;">
-                        <tr>
-                            <td style="width: 70%;">{{ 'image(s):'|trans({}, 'Shop.Pdf') }}</td>
-                            <td>{{ order_detail.file_customizations_count }}</td>
-                        </tr>
-                    </table>
-                </td>
-                <td class="center"></td>
-                {% for i in 0..(layout._colCount - 3) %}
-                    <td class="center"></td>
-                {% endfor %}
-            </tr>
-        {% endif %}
     {% endfor %}
     {# END PRODUCTS #}
 
