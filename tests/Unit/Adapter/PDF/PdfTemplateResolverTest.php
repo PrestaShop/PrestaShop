@@ -8,12 +8,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Adapter\PDF;
 
-use Context;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\PDF\PdfTemplateResolver;
-use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
 use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
-use Shop;
 use Symfony\Component\Filesystem\Filesystem;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
@@ -22,7 +19,7 @@ class PdfTemplateResolverTest extends TestCase
 {
     private string $projectDir;
 
-    private ?Shop $previousShop;
+    private string $themeName;
 
     protected function setUp(): void
     {
@@ -33,20 +30,13 @@ class PdfTemplateResolverTest extends TestCase
         $filesystem->dumpFile($this->projectDir . '/src/PrestaShopBundle/Resources/views/Pdf/header.html.twig', 'core {{ title }}');
         $filesystem->dumpFile($this->projectDir . '/module/header.html.twig', 'module {{ title }}');
 
-        // The test theme has no pdf/ directory, so the core template is the default one.
-        $theme = $this->createMock(Theme::class);
-        $theme->method('getName')->willReturn('fake-theme');
-        $shop = $this->createMock(Shop::class);
-        $shop->theme = $theme;
-
-        $this->previousShop = Context::getContext()->shop;
-        Context::getContext()->shop = $shop;
+        $this->themeName = uniqid('pdf_theme_');
+        $filesystem->dumpFile(_PS_ALL_THEMES_DIR_ . $this->themeName . '/pdf/header.html.twig', 'theme {{ title }}');
     }
 
     protected function tearDown(): void
     {
-        Context::getContext()->shop = $this->previousShop;
-        (new Filesystem())->remove($this->projectDir);
+        (new Filesystem())->remove([$this->projectDir, _PS_ALL_THEMES_DIR_ . $this->themeName]);
 
         parent::tearDown();
     }
@@ -55,7 +45,14 @@ class PdfTemplateResolverTest extends TestCase
     {
         $resolver = $this->createResolver($this->createMock(HookDispatcherInterface::class));
 
-        $this->assertSame('core Invoice', $resolver->render('header', ['title' => 'Invoice']));
+        $this->assertSame('core Invoice', $resolver->render('header', ['title' => 'Invoice'], 'theme-without-pdf-templates'));
+    }
+
+    public function testRenderWithThemeOverrideRendersTheThemeTemplate(): void
+    {
+        $resolver = $this->createResolver($this->createMock(HookDispatcherInterface::class));
+
+        $this->assertSame('theme Invoice', $resolver->render('header', ['title' => 'Invoice'], $this->themeName));
     }
 
     public function testRenderWithModuleTemplatePathRendersModuleTemplate(): void
@@ -66,7 +63,7 @@ class PdfTemplateResolverTest extends TestCase
             $this->projectDir . '/module/header.html.twig'
         ));
 
-        $this->assertSame('module Invoice', $resolver->render('header', ['title' => 'Invoice']));
+        $this->assertSame('module Invoice', $resolver->render('header', ['title' => 'Invoice'], 'theme-without-pdf-templates'));
     }
 
     public function testRenderWithMissingModuleTemplatePathRendersCoreTemplate(): void
@@ -77,7 +74,7 @@ class PdfTemplateResolverTest extends TestCase
             $this->projectDir . '/module/missing.html.twig'
         ));
 
-        $this->assertSame('core Invoice', $resolver->render('header', ['title' => 'Invoice']));
+        $this->assertSame('core Invoice', $resolver->render('header', ['title' => 'Invoice'], 'theme-without-pdf-templates'));
     }
 
     public function testRenderWithModuleVariablesRendersModifiedVariables(): void
@@ -88,14 +85,14 @@ class PdfTemplateResolverTest extends TestCase
             ['title' => 'Modified']
         ));
 
-        $this->assertSame('core Modified', $resolver->render('header', ['title' => 'Invoice']));
+        $this->assertSame('core Modified', $resolver->render('header', ['title' => 'Invoice'], 'theme-without-pdf-templates'));
     }
 
     public function testRenderWithUnknownTemplateReturnsEmptyString(): void
     {
         $resolver = $this->createResolver($this->createMock(HookDispatcherInterface::class));
 
-        $this->assertSame('', $resolver->render('unknown', []));
+        $this->assertSame('', $resolver->render('unknown', [], 'theme-without-pdf-templates'));
     }
 
     private function createResolver(HookDispatcherInterface $hookDispatcher): PdfTemplateResolver

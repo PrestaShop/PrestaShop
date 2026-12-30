@@ -60,6 +60,7 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
         $order = new Order((int) $orderSlip->id_order);
         $order->products = OrderSlip::getOrdersSlipProducts((int) $orderSlip->id, $order);
         $shop = new Shop((int) $order->id_shop);
+        $themeName = $shop->theme->getName();
 
         $languageId = (int) Context::getContext()->language->id;
         $prefix = Configuration::get('PS_CREDIT_SLIP_PREFIX', $languageId, (int) $order->id_shop_group, (int) $order->id_shop);
@@ -68,21 +69,23 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
 
         $header = $this->templateResolver->render(
             'header',
-            $this->commonDataBuilder->buildHeaderData($shop, $title, $date, $this->translator->trans('Credit slip', [], 'Shop.Pdf'))
+            $this->commonDataBuilder->buildHeaderData($shop, $title, $date, $this->translator->trans('Credit slip', [], 'Shop.Pdf')),
+            $themeName
         );
         $footer = $this->templateResolver->render(
             'footer',
-            $this->commonDataBuilder->buildFooterData($shop, false)
+            $this->commonDataBuilder->buildFooterData($shop, false),
+            $themeName
         );
-        $pagination = $this->templateResolver->render('pagination', []);
-        $content = $this->getContent($order, $orderSlip);
+        $pagination = $this->templateResolver->render('pagination', [], $themeName);
+        $content = $this->getContent($order, $orderSlip, $themeName);
 
         $filename = $title . '.pdf';
 
         return new GenericPdfDocument($header, $footer, $pagination, $content, $filename);
     }
 
-    private function getContent(Order $order, OrderSlip $orderSlip): string
+    private function getContent(Order $order, OrderSlip $orderSlip, string $themeName): string
     {
         $invoiceAddress = new Address((int) $order->id_address_invoice);
         $formattedInvoiceAddress = AddressFormat::generateAddress($invoiceAddress, [], '<br />', ' ');
@@ -167,25 +170,25 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
             'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFOrderSlip', $orderSlip),
         ];
 
-        $variables['tax_tab'] = $this->getTaxTabContent($order, $orderSlip, $variables);
+        $variables['tax_tab'] = $this->getTaxTabContent($order, $orderSlip, $variables, $themeName);
 
         $tpls = [
-            'style_tab' => $this->templateResolver->render('style-tab', $variables),
-            'addresses_tab' => $this->templateResolver->render('addresses-tab', $variables),
-            'summary_tab' => $this->templateResolver->render('order-slip/summary-tab', $variables),
-            'product_tab' => $this->templateResolver->render('order-slip/product-tab', $variables),
+            'style_tab' => $this->templateResolver->render('style-tab', $variables, $themeName),
+            'addresses_tab' => $this->templateResolver->render('addresses-tab', $variables, $themeName),
+            'summary_tab' => $this->templateResolver->render('order-slip/summary-tab', $variables, $themeName),
+            'product_tab' => $this->templateResolver->render('order-slip/product-tab', $variables, $themeName),
             'tax_tab' => $variables['tax_tab'],
-            'total_tab' => $this->templateResolver->render('order-slip/total-tab', $variables),
-            'payment_tab' => $this->templateResolver->render('order-slip/payment-tab', $variables),
+            'total_tab' => $this->templateResolver->render('order-slip/total-tab', $variables, $themeName),
+            'payment_tab' => $this->templateResolver->render('order-slip/payment-tab', $variables, $themeName),
         ];
 
-        return $this->templateResolver->render('order-slip/order-slip', array_merge($variables, $tpls));
+        return $this->templateResolver->render('order-slip/order-slip', array_merge($variables, $tpls), $themeName);
     }
 
     /**
      * @param array<string, mixed> $context
      */
-    private function getTaxTabContent(Order $order, OrderSlip $orderSlip, array $context): string
+    private function getTaxTabContent(Order $order, OrderSlip $orderSlip, array $context, string $themeName): string
     {
         $address = new Address((int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE', null, (int) $order->id_shop_group, (int) $order->id_shop)});
         $taxExempt = Configuration::get('VATNUMBER_MANAGEMENT', null, (int) $order->id_shop_group, (int) $order->id_shop)
@@ -199,7 +202,7 @@ final class OrderSlipPdfDocumentBuilder implements PdfDocumentBuilderInterface
             'is_order_slip' => true,
         ]);
 
-        return $this->templateResolver->render('tax-tab', $variables);
+        return $this->templateResolver->render('tax-tab', $variables, $themeName);
     }
 
     /**

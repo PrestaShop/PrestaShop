@@ -8,7 +8,6 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\PDF;
 
-use Context;
 use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
 use Twig\Environment;
 
@@ -16,7 +15,8 @@ use Twig\Environment;
  * Renders a PDF Twig template block (header, footer, pagination, or one
  * document type's content/tab templates), honoring the same theme override
  * capability the legacy Smarty pdf/*.tpl files had:
- * themes/{theme}/pdf/{name}.html.twig wins over the core template if present.
+ * themes/{theme}/pdf/{name}.html.twig wins over the core template if present,
+ * {theme} being the theme of the document's shop, not of the current context.
  *
  * Templates are compiled from their resolved file content via
  * Environment::createTemplate() rather than through the Twig loader, so
@@ -41,9 +41,9 @@ final class PdfTemplateResolver
     /**
      * @param array<string, mixed> $variables
      */
-    public function render(string $templateName, array $variables): string
+    public function render(string $templateName, array $variables, string $themeName): string
     {
-        return $this->renderFirstExisting([$templateName], $variables);
+        return $this->renderFirstExisting([$templateName], $variables, $themeName);
     }
 
     /**
@@ -53,10 +53,10 @@ final class PdfTemplateResolver
      * @param string[] $templateNames tried in order
      * @param array<string, mixed> $variables
      */
-    public function renderFirstExisting(array $templateNames, array $variables): string
+    public function renderFirstExisting(array $templateNames, array $variables, string $themeName): string
     {
         foreach ($templateNames as $templateName) {
-            $path = $this->resolvePath($templateName);
+            $path = $this->resolvePath($templateName, $themeName);
             if (null !== $path) {
                 $this->hookDispatcher->dispatchWithParameters('actionPdfTemplateVariablesModifier', [
                     'template_name' => $templateName,
@@ -70,9 +70,9 @@ final class PdfTemplateResolver
         return '';
     }
 
-    private function resolvePath(string $templateName): ?string
+    private function resolvePath(string $templateName, string $themeName): ?string
     {
-        $defaultPath = $this->resolveDefaultPath($templateName);
+        $defaultPath = $this->resolveDefaultPath($templateName, $themeName);
         $path = $defaultPath;
         $this->hookDispatcher->dispatchWithParameters('actionPdfTemplatePathModifier', [
             'template_name' => $templateName,
@@ -82,9 +82,8 @@ final class PdfTemplateResolver
         return is_string($path) && is_file($path) ? $path : $defaultPath;
     }
 
-    private function resolveDefaultPath(string $templateName): ?string
+    private function resolveDefaultPath(string $templateName, string $themeName): ?string
     {
-        $themeName = Context::getContext()->shop->theme->getName();
         $themePath = rtrim(_PS_ALL_THEMES_DIR_, '/') . '/' . $themeName . '/pdf/' . $templateName . '.html.twig';
         if (file_exists($themePath)) {
             return $themePath;

@@ -65,6 +65,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
         $orderInvoice = $object;
         $order = new Order((int) $orderInvoice->id_order);
         $shop = new Shop((int) $order->id_shop);
+        $themeName = $shop->theme->getName();
 
         if (empty($orderInvoice->shop_address)) {
             $orderInvoice->shop_address = OrderInvoice::getCurrentFormattedShopAddress((int) $order->id_shop);
@@ -79,21 +80,23 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
 
         $header = $this->templateResolver->render(
             'header',
-            $this->commonDataBuilder->buildHeaderData($shop, $title, $date, $this->translator->trans('Invoice', [], 'Shop.Pdf'))
+            $this->commonDataBuilder->buildHeaderData($shop, $title, $date, $this->translator->trans('Invoice', [], 'Shop.Pdf')),
+            $themeName
         );
         $footer = $this->templateResolver->render(
             'footer',
-            $this->commonDataBuilder->buildFooterData($shop, false)
+            $this->commonDataBuilder->buildFooterData($shop, false),
+            $themeName
         );
-        $pagination = $this->templateResolver->render('pagination', []);
-        $content = $this->getContent($order, $orderInvoice);
+        $pagination = $this->templateResolver->render('pagination', [], $themeName);
+        $content = $this->getContent($order, $orderInvoice, $themeName);
 
         $filename = sprintf('%s.pdf', str_replace(['/', '\\'], '-', $title));
 
         return new GenericPdfDocument($header, $footer, $pagination, $content, $filename);
     }
 
-    private function getContent(Order $order, OrderInvoice $orderInvoice): string
+    private function getContent(Order $order, OrderInvoice $orderInvoice, string $themeName): string
     {
         $isTaxEnabled = (bool) Configuration::get('PS_TAX', null, (int) $order->id_shop_group, (int) $order->id_shop);
         $currencyIsoCode = Currency::getCurrencyInstance((int) $order->id_currency)->iso_code;
@@ -249,30 +252,31 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
             'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFInvoice', $orderInvoice),
         ];
 
-        $variables['tax_tab'] = $this->getTaxTabContent($order, $orderInvoice, $variables);
+        $variables['tax_tab'] = $this->getTaxTabContent($order, $orderInvoice, $variables, $themeName);
 
         $tpls = [
-            'style_tab' => $this->templateResolver->render('style-tab', $variables),
-            'addresses_tab' => $this->templateResolver->render('addresses-tab', $variables),
-            'summary_tab' => $this->templateResolver->render('invoice/summary-tab', $variables),
-            'product_tab' => $this->templateResolver->render('invoice/product-tab', $variables),
+            'style_tab' => $this->templateResolver->render('style-tab', $variables, $themeName),
+            'addresses_tab' => $this->templateResolver->render('addresses-tab', $variables, $themeName),
+            'summary_tab' => $this->templateResolver->render('invoice/summary-tab', $variables, $themeName),
+            'product_tab' => $this->templateResolver->render('invoice/product-tab', $variables, $themeName),
             'tax_tab' => $variables['tax_tab'],
-            'payment_tab' => $this->templateResolver->render('invoice/payment-tab', $variables),
-            'note_tab' => $this->templateResolver->render('invoice/note-tab', $variables),
-            'total_tab' => $this->templateResolver->render('invoice/total-tab', $variables),
-            'shipping_tab' => $this->templateResolver->render('invoice/shipping-tab', $variables),
+            'payment_tab' => $this->templateResolver->render('invoice/payment-tab', $variables, $themeName),
+            'note_tab' => $this->templateResolver->render('invoice/note-tab', $variables, $themeName),
+            'total_tab' => $this->templateResolver->render('invoice/total-tab', $variables, $themeName),
+            'shipping_tab' => $this->templateResolver->render('invoice/shipping-tab', $variables, $themeName),
         ];
 
         return $this->templateResolver->renderFirstExisting(
             $this->getInvoiceModelCandidates($order, $country->iso_code),
-            array_merge($variables, $tpls)
+            array_merge($variables, $tpls),
+            $themeName
         );
     }
 
     /**
      * @param array<string, mixed> $context
      */
-    private function getTaxTabContent(Order $order, OrderInvoice $orderInvoice, array $context): string
+    private function getTaxTabContent(Order $order, OrderInvoice $orderInvoice, array $context, string $themeName): string
     {
         $address = new Address((int) $order->{Configuration::get('PS_TAX_ADDRESS_TYPE', null, (int) $order->id_shop_group, (int) $order->id_shop)});
         $taxExempt = Configuration::get('VATNUMBER_MANAGEMENT', null, (int) $order->id_shop_group, (int) $order->id_shop)
@@ -288,7 +292,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
             'is_order_slip' => false,
         ]);
 
-        return $this->templateResolver->render('tax-tab', $variables);
+        return $this->templateResolver->render('tax-tab', $variables, $themeName);
     }
 
     /**

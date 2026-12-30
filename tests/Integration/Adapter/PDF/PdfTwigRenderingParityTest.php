@@ -22,6 +22,7 @@ use Order;
 use OrderInvoice;
 use OrderReturn;
 use OrderSlip;
+use PrestaShop\PrestaShop\Core\Addon\Theme\Theme;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\IssuePartialRefundCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\UpdateOrderStatusCommand;
@@ -30,8 +31,10 @@ use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\OrderReturnStateSettings;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentBuilderInterface;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentInterface;
 use Product;
+use Shop;
 use Smarty;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\Filesystem\Filesystem;
 use Tests\Integration\Utility\ContextMockerTrait;
 use Tests\Resources\DatabaseDump;
 
@@ -147,6 +150,33 @@ class PdfTwigRenderingParityTest extends KernelTestCase
         $legacyBug = 'Engraving: Marie 1 image(s) Engraving: Marie 1 image(s)';
         self::assertStringContainsString($legacyBug, $legacyContent);
         self::assertSame(str_replace($legacyBug, 'Engraving: Marie 1 image(s)', $legacyContent), $content);
+    }
+
+    public function testThemeOverrideIsTakenFromTheShopOfTheOrder(): void
+    {
+        $orderInvoice = $this->markOrderAsPaid();
+        $themeName = (new Shop((int) (new Order(self::ORDER_ID))->id_shop))->theme->getName();
+        $overrideDir = _PS_ALL_THEMES_DIR_ . $themeName . '/pdf';
+        self::assertDirectoryDoesNotExist($overrideDir);
+
+        // The context shop runs another theme than the shop of the order
+        $contextTheme = $this->createMock(Theme::class);
+        $contextTheme->method('getName')->willReturn('another-theme');
+        $contextShop = clone Context::getContext()->shop;
+        $contextShop->theme = $contextTheme;
+        $previousShop = Context::getContext()->shop;
+        Context::getContext()->shop = $contextShop;
+
+        $filesystem = new Filesystem();
+        $filesystem->dumpFile($overrideDir . '/footer.html.twig', 'Footer of the order shop theme');
+        try {
+            $document = $this->getDocumentBuilder('prestashop.adapter.pdf.document_builder.invoice')->build($orderInvoice, false);
+        } finally {
+            $filesystem->remove($overrideDir);
+            Context::getContext()->shop = $previousShop;
+        }
+
+        self::assertSame('Footer of the order shop theme', $document->getFooter());
     }
 
     private function assertDocumentMatchesLegacyTemplate(HTMLTemplate $legacyTemplate, object $object, PdfDocumentInterface $document): void

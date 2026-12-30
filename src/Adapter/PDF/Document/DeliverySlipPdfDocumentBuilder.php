@@ -57,6 +57,7 @@ final class DeliverySlipPdfDocumentBuilder implements PdfDocumentBuilderInterfac
         $orderInvoice = $object;
         $order = new Order((int) $orderInvoice->id_order);
         $shop = new Shop((int) $order->id_shop);
+        $themeName = $shop->theme->getName();
 
         if (empty($orderInvoice->shop_address)) {
             $orderInvoice->shop_address = OrderInvoice::getCurrentFormattedShopAddress((int) $order->id_shop);
@@ -75,22 +76,24 @@ final class DeliverySlipPdfDocumentBuilder implements PdfDocumentBuilderInterfac
 
         $header = $this->templateResolver->render(
             'header',
-            $this->commonDataBuilder->buildHeaderData($shop, $title, $date, $this->translator->trans('Delivery', [], 'Shop.Pdf'))
+            $this->commonDataBuilder->buildHeaderData($shop, $title, $date, $this->translator->trans('Delivery', [], 'Shop.Pdf')),
+            $themeName
         );
         $footer = $this->templateResolver->render(
             'footer',
             // Unlike Invoice, DeliverySlip never overrode HTMLTemplate::$available_in_your_account, so it kept the base class default (true).
-            $this->commonDataBuilder->buildFooterData($shop, true)
+            $this->commonDataBuilder->buildFooterData($shop, true),
+            $themeName
         );
-        $pagination = $this->templateResolver->render('pagination', []);
-        $content = $this->getContent($order, $orderInvoice);
+        $pagination = $this->templateResolver->render('pagination', [], $themeName);
+        $content = $this->getContent($order, $orderInvoice, $themeName);
 
         $filename = sprintf('%s%06d.pdf', $prefix, $orderInvoice->delivery_number);
 
         return new GenericPdfDocument($header, $footer, $pagination, $content, $filename);
     }
 
-    private function getContent(Order $order, OrderInvoice $orderInvoice): string
+    private function getContent(Order $order, OrderInvoice $orderInvoice, string $themeName): string
     {
         $deliveryAddress = new Address((int) $order->id_address_delivery);
         $formattedDeliveryAddress = AddressFormat::generateAddress($deliveryAddress, [], '<br />', ' ');
@@ -149,13 +152,13 @@ final class DeliverySlipPdfDocumentBuilder implements PdfDocumentBuilderInterfac
         ];
 
         $tpls = [
-            'style_tab' => $this->templateResolver->render('delivery-slip/style-tab', $variables),
-            'addresses_tab' => $this->templateResolver->render('delivery-slip/addresses-tab', $variables),
-            'summary_tab' => $this->templateResolver->render('delivery-slip/summary-tab', $variables),
-            'product_tab' => $this->templateResolver->render('delivery-slip/product-tab', $variables),
-            'payment_tab' => $this->templateResolver->render('delivery-slip/payment-tab', $variables),
+            'style_tab' => $this->templateResolver->render('delivery-slip/style-tab', $variables, $themeName),
+            'addresses_tab' => $this->templateResolver->render('delivery-slip/addresses-tab', $variables, $themeName),
+            'summary_tab' => $this->templateResolver->render('delivery-slip/summary-tab', $variables, $themeName),
+            'product_tab' => $this->templateResolver->render('delivery-slip/product-tab', $variables, $themeName),
+            'payment_tab' => $this->templateResolver->render('delivery-slip/payment-tab', $variables, $themeName),
         ];
 
-        return $this->templateResolver->render('delivery-slip/delivery-slip', array_merge($variables, $tpls));
+        return $this->templateResolver->render('delivery-slip/delivery-slip', array_merge($variables, $tpls), $themeName);
     }
 }

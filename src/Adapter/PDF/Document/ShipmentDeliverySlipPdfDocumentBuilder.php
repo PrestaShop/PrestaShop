@@ -83,6 +83,8 @@ final class ShipmentDeliverySlipPdfDocumentBuilder implements PdfDocumentBuilder
 
         $shop = new Shop((int) $order->id_shop);
 
+        $themeName = $shop->theme->getName();
+
         // Use shipment's shipped_at date, fallback to packed_at, then order date
         $shipmentDate = $shipment->getShippedAt() ?? $shipment->getPackedAt();
         $date = null !== $shipmentDate
@@ -96,16 +98,18 @@ final class ShipmentDeliverySlipPdfDocumentBuilder implements PdfDocumentBuilder
 
         $header = $this->templateResolver->render(
             'header',
-            $this->commonDataBuilder->buildHeaderData($shop, $title, $date, $this->translator->trans('Delivery', [], 'Shop.Pdf'))
+            $this->commonDataBuilder->buildHeaderData($shop, $title, $date, $this->translator->trans('Delivery', [], 'Shop.Pdf')),
+            $themeName
         );
         $footer = $this->templateResolver->render(
             'footer',
             // Like DeliverySlip, ShipmentDeliverySlip never overrode HTMLTemplate::$available_in_your_account,
             // so it kept the base class default (true).
-            $this->commonDataBuilder->buildFooterData($shop, true)
+            $this->commonDataBuilder->buildFooterData($shop, true),
+            $themeName
         );
-        $pagination = $this->templateResolver->render('pagination', []);
-        $content = $this->getContent($order, $shipment, $shopAddress, $object);
+        $pagination = $this->templateResolver->render('pagination', [], $themeName);
+        $content = $this->getContent($order, $shipment, $shopAddress, $object, $themeName);
 
         $filename = sprintf('%s.pdf', $prefix . DeliverySlipNumber::format('', (int) $order->id, $shipment->getId()));
 
@@ -115,7 +119,7 @@ final class ShipmentDeliverySlipPdfDocumentBuilder implements PdfDocumentBuilder
     /**
      * @param array{shipment: Shipment, order: Order, order_invoice_collection: PrestaShopCollection} $rawObject
      */
-    private function getContent(Order $order, Shipment $shipment, string $shopAddress, array $rawObject): string
+    private function getContent(Order $order, Shipment $shipment, string $shopAddress, array $rawObject, string $themeName): string
     {
         $deliveryAddress = new Address($shipment->getAddressId());
         $formattedDeliveryAddress = AddressFormat::generateAddress($deliveryAddress, [], '<br />', ' ');
@@ -150,13 +154,13 @@ final class ShipmentDeliverySlipPdfDocumentBuilder implements PdfDocumentBuilder
         ];
 
         $tpls = [
-            'style_tab' => $this->templateResolver->render('delivery-slip/style-tab', $variables),
-            'addresses_tab' => $this->templateResolver->render('delivery-slip/addresses-tab', $variables),
-            'summary_tab' => $this->templateResolver->render('shipment-delivery-slip/summary-tab', $variables),
-            'product_tab' => $this->templateResolver->render('shipment-delivery-slip/product-tab', $variables),
+            'style_tab' => $this->templateResolver->render('delivery-slip/style-tab', $variables, $themeName),
+            'addresses_tab' => $this->templateResolver->render('delivery-slip/addresses-tab', $variables, $themeName),
+            'summary_tab' => $this->templateResolver->render('shipment-delivery-slip/summary-tab', $variables, $themeName),
+            'product_tab' => $this->templateResolver->render('shipment-delivery-slip/product-tab', $variables, $themeName),
         ];
 
-        return $this->templateResolver->render('delivery-slip/delivery-slip', array_merge($variables, $tpls));
+        return $this->templateResolver->render('delivery-slip/delivery-slip', array_merge($variables, $tpls), $themeName);
     }
 
     /**

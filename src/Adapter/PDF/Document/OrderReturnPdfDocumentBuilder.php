@@ -55,6 +55,7 @@ final class OrderReturnPdfDocumentBuilder implements PdfDocumentBuilderInterface
         $orderReturn = $object;
         $order = new Order((int) $orderReturn->id_order);
         $shop = new Shop((int) $order->id_shop);
+        $themeName = $shop->theme->getName();
 
         $languageId = (int) Context::getContext()->language->id;
         $prefix = Configuration::get('PS_RETURN_PREFIX', $languageId, (int) $order->id_shop_group, (int) $order->id_shop);
@@ -63,23 +64,25 @@ final class OrderReturnPdfDocumentBuilder implements PdfDocumentBuilderInterface
 
         $header = $this->templateResolver->render(
             'header',
-            $this->commonDataBuilder->buildHeaderData($shop, $title, $date, $this->translator->trans('Order return', [], 'Shop.Pdf'))
+            $this->commonDataBuilder->buildHeaderData($shop, $title, $date, $this->translator->trans('Order return', [], 'Shop.Pdf')),
+            $themeName
         );
         $footer = $this->templateResolver->render(
             'footer',
             // Unlike Invoice, HTMLTemplateOrderReturn never overrides HTMLTemplate::$available_in_your_account,
             // whose default is `true`.
-            $this->commonDataBuilder->buildFooterData($shop, true)
+            $this->commonDataBuilder->buildFooterData($shop, true),
+            $themeName
         );
-        $pagination = $this->templateResolver->render('pagination', []);
-        $content = $this->getContent($order, $orderReturn, $shop);
+        $pagination = $this->templateResolver->render('pagination', [], $themeName);
+        $content = $this->getContent($order, $orderReturn, $shop, $themeName);
 
         $filename = $title . '.pdf';
 
         return new GenericPdfDocument($header, $footer, $pagination, $content, $filename);
     }
 
-    private function getContent(Order $order, OrderReturn $orderReturn, Shop $shop): string
+    private function getContent(Order $order, OrderReturn $orderReturn, Shop $shop, string $themeName): string
     {
         $deliveryAddress = new Address((int) $order->id_address_delivery);
         $formattedDeliveryAddress = AddressFormat::generateAddress($deliveryAddress, [], '<br />', ' ');
@@ -103,13 +106,13 @@ final class OrderReturnPdfDocumentBuilder implements PdfDocumentBuilderInterface
         ];
 
         $tpls = [
-            'style_tab' => $this->templateResolver->render('style-tab', $variables),
-            'addresses_tab' => $this->templateResolver->render('order-return/addresses-tab', $variables),
-            'summary_tab' => $this->templateResolver->render('order-return/summary-tab', $variables),
-            'product_tab' => $this->templateResolver->render('order-return/product-tab', $variables),
-            'conditions_tab' => $this->templateResolver->render('order-return/conditions-tab', $variables),
+            'style_tab' => $this->templateResolver->render('style-tab', $variables, $themeName),
+            'addresses_tab' => $this->templateResolver->render('order-return/addresses-tab', $variables, $themeName),
+            'summary_tab' => $this->templateResolver->render('order-return/summary-tab', $variables, $themeName),
+            'product_tab' => $this->templateResolver->render('order-return/product-tab', $variables, $themeName),
+            'conditions_tab' => $this->templateResolver->render('order-return/conditions-tab', $variables, $themeName),
         ];
 
-        return $this->templateResolver->render('order-return/order-return', array_merge($variables, $tpls));
+        return $this->templateResolver->render('order-return/order-return', array_merge($variables, $tpls), $themeName);
     }
 }
