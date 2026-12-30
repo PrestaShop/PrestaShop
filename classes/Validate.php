@@ -222,7 +222,7 @@ class ValidateCore
      */
     public static function isMailName($mail_name)
     {
-        return is_string($mail_name) && preg_match('/^[^<>{}]*$/u', $mail_name);
+        return is_string($mail_name) && preg_match('/^[^<>{}\r\n\0]*$/uD', $mail_name);
     }
 
     /**
@@ -234,7 +234,11 @@ class ValidateCore
      */
     public static function isMailSubject($mail_subject)
     {
-        return preg_match('/^[^<>]*$/u', $mail_subject);
+        if (!is_string($mail_subject)) {
+            return false;
+        }
+
+        return preg_match('/^[^<>\r\n\0]*$/uD', $mail_subject);
     }
 
     /**

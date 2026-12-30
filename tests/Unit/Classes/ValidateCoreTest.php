@@ -441,4 +441,55 @@ class ValidateCoreTest extends TestCase
     {
         return "\xFF\xFE" . mb_convert_encoding($xml, 'UTF-16LE', 'UTF-8');
     }
+
+    /**
+     * @dataProvider isMailNameDataProvider
+     *
+     * @param bool $expected
+     * @param mixed $input
+     */
+    public function testIsMailName(bool $expected, $input): void
+    {
+        $this->assertSame($expected, Validate::isMailName($input));
+    }
+
+    public static function isMailNameDataProvider(): iterable
+    {
+        yield 'valid name' => [true, 'My Shop'];
+        yield 'valid utf8 name' => [true, 'Café & Co.'];
+        yield 'empty string' => [true, ''];
+        yield 'angle brackets' => [false, 'Shop <evil>'];
+        yield 'curly braces' => [false, '{shop}'];
+        yield 'crlf injection' => [false, "Shop\r\nBcc: attacker@example.com"];
+        yield 'bare lf' => [false, "Shop\nBcc: x"];
+        yield 'trailing lf' => [false, "Shop\n"];
+        yield 'bare cr' => [false, "Shop\rX"];
+        yield 'nul byte' => [false, "Shop\0X"];
+        yield 'non-string null' => [false, null];
+    }
+
+    /**
+     * @dataProvider isMailSubjectDataProvider
+     *
+     * @param bool|int $expected
+     * @param mixed $input
+     */
+    public function testIsMailSubject($expected, $input): void
+    {
+        $this->assertEquals($expected, Validate::isMailSubject($input));
+    }
+
+    public static function isMailSubjectDataProvider(): iterable
+    {
+        yield 'valid subject' => [1, 'Order #12345 — bestätigung'];
+        yield 'valid utf8 subject' => [1, 'Café & Co.'];
+        yield 'empty string' => [1, ''];
+        yield 'angle brackets' => [0, 'Order <script>'];
+        yield 'crlf injection' => [0, "Order\r\nBcc: attacker@example.com"];
+        yield 'bare lf' => [0, "Order\nBcc: x"];
+        yield 'trailing lf' => [0, "Order\n"];
+        yield 'bare cr' => [0, "Order\rX"];
+        yield 'nul byte' => [0, "Order\0X"];
+        yield 'non-string null' => [false, null];
+    }
 }
