@@ -13,6 +13,7 @@ use Doctrine\ORM\UnexpectedResultException;
 use Mail;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Crypto\Hashing;
+use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeNotFoundException;
 use PrestaShopBundle\Entity\Employee\Employee;
 use PrestaShopBundle\Entity\Repository\EmployeeRepository;
@@ -76,8 +77,15 @@ class EmployeePasswordResetter
         return null;
     }
 
+    /**
+     * @throws EmployeeConstraintException when the new password is longer than what the hash reads
+     */
     public function resetPassword(Employee $employee, string $newPassword): void
     {
+        if ($this->hashing->isPasswordTooLong($newPassword)) {
+            throw new EmployeeConstraintException(sprintf('Employee password cannot be longer than %d bytes', Hashing::MAX_PASSWORD_LENGTH_IN_BYTES), EmployeeConstraintException::INVALID_PASSWORD);
+        }
+
         $employee
             ->setResetPasswordValidity(null)
             ->setResetPasswordToken(null)

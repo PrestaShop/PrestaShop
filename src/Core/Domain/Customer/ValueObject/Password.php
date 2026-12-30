@@ -21,7 +21,7 @@ class Password
     /**
      * @var int Maximum allowed password length for customer.
      *
-     * It's limited to 72 chars because of PASSWORD_BCRYPT algorithm
+     * It's limited to 72 bytes because of PASSWORD_BCRYPT algorithm
      * used in password_hash() function.
      */
     public const MAX_LENGTH = 72;
@@ -56,7 +56,8 @@ class Password
     {
         $length = mb_strlen($password, 'UTF-8');
 
-        if (self::MIN_LENGTH > $length || $length > self::MAX_LENGTH) {
+        // The maximum is counted in bytes: PASSWORD_BCRYPT ignores what comes after them
+        if (self::MIN_LENGTH > $length || strlen($password) > self::MAX_LENGTH) {
             throw new CustomerConstraintException(sprintf('Customer password length must be between %s and %s', self::MIN_LENGTH, self::MAX_LENGTH), CustomerConstraintException::INVALID_PASSWORD);
         }
     }
