@@ -482,6 +482,10 @@ class ToolsTest extends TestCase
         yield 'computed half, rounded half even' => [5.28, 5.0 * (1 + 5.5 / 100), 2, self::PS_ROUND_HALF_EVEN];
         yield 'computed half, rounded half odd' => [5.27, 5.0 * (1 + 5.5 / 100), 2, self::PS_ROUND_HALF_ODD];
 
+        // Here the float is just above the half: 0.28500000000000003
+        yield 'computed just above the half, rounded half down' => [0.28, 0.25 * (1 + 14 / 100), 2, self::PS_ROUND_HALF_DOWN];
+        yield 'computed just above the half, rounded half even' => [0.28, 0.25 * (1 + 14 / 100), 2, self::PS_ROUND_HALF_EVEN];
+
         yield 'really below the half' => [5.27, 5.27499999999, 2, self::PS_ROUND_HALF_UP];
         yield 'really above the half' => [5.28, 5.27500000001, 2, self::PS_ROUND_HALF_DOWN];
         yield 'large amount' => [123456789.13, 123456789.125, 2, self::PS_ROUND_HALF_UP];
