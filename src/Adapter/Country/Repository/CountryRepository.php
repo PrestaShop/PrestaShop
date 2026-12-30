@@ -98,6 +98,21 @@ final class CountryRepository extends AbstractObjectModelRepository implements C
         return $country;
     }
 
+    /**
+     * @param Country $country
+     * @param array<int|string, string|int[]> $propertiesToUpdate
+     *
+     * @throws CannotEditCountryException
+     * @throws DuplicateCountryIsoCodeException
+     * @throws CoreException
+     */
+    public function partialUpdate(Country $country, array $propertiesToUpdate): void
+    {
+        $this->countryValidator->validate($country);
+
+        $this->partiallyUpdateObjectModel($country, $propertiesToUpdate, CannotEditCountryException::class);
+    }
+
     public function delete(CountryId $countryId): void
     {
         $this->deleteObjectModel($this->get($countryId), CannotDeleteCountryException::class);

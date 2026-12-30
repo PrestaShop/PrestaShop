@@ -11,6 +11,7 @@ namespace PrestaShop\PrestaShop\Adapter\Category\Repository;
 use Category;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
+use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotEditCategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\CategoryId;
@@ -71,6 +72,22 @@ class CategoryRepository extends AbstractObjectModelRepository
         }
 
         return $category;
+    }
+
+    /**
+     * @param Category $category
+     * @param array<int|string, string|int[]> $propertiesToUpdate
+     *
+     * @throws CannotEditCategoryException
+     * @throws CoreException
+     */
+    public function partialUpdate(Category $category, array $propertiesToUpdate): void
+    {
+        $this->partiallyUpdateObjectModel(
+            $category,
+            $propertiesToUpdate,
+            CannotEditCategoryException::class
+        );
     }
 
     /**

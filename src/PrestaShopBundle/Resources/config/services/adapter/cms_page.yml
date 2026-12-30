@@ -30,9 +30,12 @@ services:
     class: PrestaShop\PrestaShop\Adapter\CMS\Page\CommandHandler\AddCmsPageHandler
     autoconfigure: true
 
+  PrestaShop\PrestaShop\Adapter\CMS\Page\Repository\CmsPageRepository: ~
+
   prestashop.adapter.cms_page.command_handler.edit_cms_page_handler:
     class: PrestaShop\PrestaShop\Adapter\CMS\Page\CommandHandler\EditCmsPageHandler
     autoconfigure: true
+    autowire: true
 
   prestashop.adapter.cms_page.query_handler.get_cms_page_for_editing_handler:
     class: PrestaShop\PrestaShop\Adapter\CMS\Page\QueryHandler\GetCmsPageForEditingHandler

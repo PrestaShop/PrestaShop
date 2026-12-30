@@ -11,6 +11,7 @@ namespace PrestaShop\PrestaShop\Adapter\Country\CommandHandler;
 use AddressFormat;
 use Cache;
 use PrestaShop\PrestaShop\Adapter\Country\Repository\CountryRepository;
+use PrestaShop\PrestaShop\Adapter\Domain\LocalizedObjectModelTrait;
 use PrestaShop\PrestaShop\Adapter\Zone\Repository\ZoneRepository;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Country\AddressFormat\AddressFormatCheckerInterface;
@@ -27,6 +28,8 @@ use PrestaShop\PrestaShop\Core\Domain\Zone\ValueObject\ZoneId;
 #[AsCommandHandler]
 class EditCountryHandler implements EditCountryHandlerInterface
 {
+    use LocalizedObjectModelTrait;
+
     public function __construct(
         private readonly CountryRepository $countryRepository,
         private readonly AddressFormatCheckerInterface $addressFormatChecker,
@@ -40,32 +43,39 @@ class EditCountryHandler implements EditCountryHandlerInterface
     public function handle(EditCountryCommand $command): void
     {
         $country = $this->countryRepository->get($command->getCountryId());
+        $propertiesToUpdate = [];
 
         if (null !== $command->getLocalizedNames()) {
-            $country->name = $command->getLocalizedNames();
+            $this->fillLocalizedValues($country, 'name', $command->getLocalizedNames(), $propertiesToUpdate);
         }
         if (null !== $command->getIsoCode()) {
             $country->iso_code = $command->getIsoCode();
+            $propertiesToUpdate[] = 'iso_code';
         }
 
         if (null !== $command->getCallPrefix()) {
             $country->call_prefix = $command->getCallPrefix()->getValue();
+            $propertiesToUpdate[] = 'call_prefix';
         }
 
         if (null !== $command->needZipCode()) {
             $country->need_zip_code = $command->needZipCode();
+            $propertiesToUpdate[] = 'need_zip_code';
         }
 
         if (null !== $command->isEnabled()) {
             $country->active = $command->isEnabled();
+            $propertiesToUpdate[] = 'active';
         }
 
         if (null !== $command->needIdNumber()) {
             $country->need_identification_number = $command->needIdNumber();
+            $propertiesToUpdate[] = 'need_identification_number';
         }
 
         if (null !== $command->displayTaxLabel()) {
             $country->display_tax_label = $command->displayTaxLabel();
+            $propertiesToUpdate[] = 'display_tax_label';
         }
 
         if (null !== $command->getShopAssociation()) {
@@ -74,19 +84,23 @@ class EditCountryHandler implements EditCountryHandlerInterface
 
         if (null !== $command->containsStates()) {
             $country->contains_states = $command->containsStates();
+            $propertiesToUpdate[] = 'contains_states';
         }
 
         if (null !== $command->getZipCodeFormat()) {
             $country->zip_code_format = $command->getZipCodeFormat()->getValue();
+            $propertiesToUpdate[] = 'zip_code_format';
         }
 
         if (null !== $command->getDefaultCurrency()) {
             $country->id_currency = $command->getDefaultCurrency();
+            $propertiesToUpdate[] = 'id_currency';
         }
 
         if (null !== $command->getZoneId()) {
             $this->zoneRepository->assertZoneExists(new ZoneId($command->getZoneId()));
             $country->id_zone = $command->getZoneId();
+            $propertiesToUpdate[] = 'id_zone';
         }
 
         $addressFormat = $command->getAddressFormat();
@@ -101,7 +115,7 @@ class EditCountryHandler implements EditCountryHandlerInterface
             }
         }
 
-        $this->countryRepository->update($country);
+        $this->countryRepository->partialUpdate($country, $propertiesToUpdate);
 
         if (null !== $addressFormat) {
             $this->saveAddressFormat($command->getCountryId()->getValue(), $addressFormat);
