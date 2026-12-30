@@ -4,6 +4,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace PrestaShop\PrestaShop\Core\Localization\Number;
 
 use InvalidArgumentException as SPLInvalidArgumentException;
@@ -28,6 +30,12 @@ class Formatter
     public const MINUS_SIGN_PLACEHOLDER = '-';
     public const PERCENT_SYMBOL_PLACEHOLDER = '%';
     public const PLUS_SIGN_PLACEHOLDER = '+';
+
+    /**
+     * Matches the numeric placeholder token in a CLDR pattern while skipping
+     * single-quoted literal segments ('...' and escaped '') in linear time.
+     */
+    private const PLACEHOLDER_PATTERN = "/'[^']*+'(*SKIP)(*FAIL)|(?<![#0,])(?<![#0]\.)(?:[#0]++,(?=[#0]))*+#*+0++(?:\.[0#]++)?/";
 
     /**
      * @var string The wanted rounding mode when formatting numbers.
@@ -124,6 +132,10 @@ class Formatter
      */
     protected function prepareNumber($number)
     {
+        if (!is_int($number) && !is_float($number) && !is_string($number)) {
+            throw new SPLInvalidArgumentException('Expected int, float or string');
+        }
+
         $decimalNumber = new DecimalNumber((string) $number);
         $precision = $this->numberSpecification->getMaxFractionDigits();
 
@@ -169,25 +181,32 @@ class Formatter
      */
     protected function splitMajorGroups($majorDigits)
     {
-        if ($this->numberSpecification->isGroupingUsed()) {
-            // Reverse the major digits, since they are grouped from the right.
-            $majorDigits = array_reverse(str_split($majorDigits));
-            // Group the major digits.
-            $groups = $groupsDigits = [];
-            $groups[] = array_splice($majorDigits, 0, $this->numberSpecification->getPrimaryGroupSize());
-            while (!empty($majorDigits)) {
-                $groups[] = array_splice($majorDigits, 0, $this->numberSpecification->getSecondaryGroupSize());
-            }
-            // Reverse back the digits and the groups
-            $groups = array_reverse($groups);
-            foreach ($groups as $group) {
-                $groupsDigits[] = implode('', array_reverse($group));
-            }
-            // Reconstruct the major digits.
-            $majorDigits = implode(self::GROUP_SEPARATOR_PLACEHOLDER, $groupsDigits);
+        if (!$this->numberSpecification->isGroupingUsed() || '' === $majorDigits) {
+            return $majorDigits;
         }
 
-        return $majorDigits;
+        $primaryGroupSize = $this->numberSpecification->getPrimaryGroupSize();
+        $secondaryGroupSize = $this->numberSpecification->getSecondaryGroupSize();
+        if ($primaryGroupSize <= 0 || $secondaryGroupSize <= 0) {
+            return $majorDigits;
+        }
+
+        // Reverse the major digits, since they are grouped from the right.
+        $reversedDigits = array_reverse(str_split($majorDigits));
+        // Group the major digits.
+        $groups = $groupsDigits = [];
+        $groups[] = array_splice($reversedDigits, 0, $primaryGroupSize);
+        while (!empty($reversedDigits)) {
+            $groups[] = array_splice($reversedDigits, 0, $secondaryGroupSize);
+        }
+        // Reverse back the digits and the groups
+        $groups = array_reverse($groups);
+        foreach ($groups as $group) {
+            $groupsDigits[] = implode('', array_reverse($group));
+        }
+
+        // Reconstruct the major digits.
+        return implode(self::GROUP_SEPARATOR_PLACEHOLDER, $groupsDigits);
     }
 
     /**
@@ -199,18 +218,21 @@ class Formatter
      */
     protected function adjustMinorDigitsZeroes($minorDigits)
     {
-        if (strlen($minorDigits) < $this->numberSpecification->getMinFractionDigits()) {
+        $maxFractionDigits = max(0, $this->numberSpecification->getMaxFractionDigits());
+        $minFractionDigits = max(0, min($this->numberSpecification->getMinFractionDigits(), $maxFractionDigits));
+
+        if (strlen($minorDigits) > $maxFractionDigits) {
+            // Strip any trailing zeroes.
+            $minorDigits = rtrim($minorDigits, '0');
+        }
+
+        if (strlen($minorDigits) < $minFractionDigits) {
             // Re-add needed zeroes
             $minorDigits = str_pad(
                 $minorDigits,
-                $this->numberSpecification->getMinFractionDigits(),
+                $minFractionDigits,
                 '0'
             );
-        }
-
-        if (strlen($minorDigits) > $this->numberSpecification->getMaxFractionDigits()) {
-            // Strip any trailing zeroes.
-            $minorDigits = rtrim($minorDigits, '0');
         }
 
         return $minorDigits;
@@ -318,16 +340,16 @@ class Formatter
      */
     protected function addPlaceholders($formattedNumber, $pattern)
     {
-        /*
-         * Regex groups explanation:
-         * #          : literal "#" character. Once.
-         * (,#+)*     : any other "#" characters group, separated by ",". Zero to infinity times.
-         * 0          : literal "0" character. Once.
-         * (\.[0#]+)* : any combination of "0" and "#" characters groups, separated by '.'. Zero to infinity times.
-         */
-        $formattedNumber = preg_replace('/#?(,#+)*0(\.[0#]+)*/', $formattedNumber, $pattern);
+        $formatted = (string) $formattedNumber;
+        $patternString = (string) $pattern;
+        $result = preg_replace_callback(
+            self::PLACEHOLDER_PATTERN,
+            static fn (): string => $formatted,
+            $patternString,
+            1
+        );
 
-        return $formattedNumber;
+        return $result ?? $patternString;
     }
 
     /**
@@ -360,7 +382,7 @@ class Formatter
     protected function tryCurrencyReplacement($formattedNumber)
     {
         if ($this->numberSpecification instanceof PriceSpecification) {
-            $currency = PriceSpecification::CURRENCY_DISPLAY_CODE == $this->numberSpecification->getCurrencyDisplay()
+            $currency = PriceSpecification::CURRENCY_DISPLAY_CODE === $this->numberSpecification->getCurrencyDisplay()
                 ? $this->numberSpecification->getCurrencyCode()
                 : $this->numberSpecification->getCurrencySymbol();
 
