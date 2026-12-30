@@ -1,0 +1,218 @@
+<?php
+/**
+ * For the full copyright and license information, please view the
+ * docs/licenses/LICENSE.txt file that was distributed with this source code.
+ */
+
+declare(strict_types=1);
+
+namespace Tests\Integration\Adapter\PDF;
+
+use Cache;
+use Configuration;
+use Context;
+use HTMLTemplate;
+use HTMLTemplateDeliverySlip;
+use HTMLTemplateInvoice;
+use HTMLTemplateOrderReturn;
+use HTMLTemplateOrderSlip;
+use Mail;
+use Order;
+use OrderInvoice;
+use OrderReturn;
+use OrderSlip;
+use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
+use PrestaShop\PrestaShop\Core\Domain\Order\Command\IssuePartialRefundCommand;
+use PrestaShop\PrestaShop\Core\Domain\Order\Command\UpdateOrderStatusCommand;
+use PrestaShop\PrestaShop\Core\Domain\Order\VoucherRefundType;
+use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\OrderReturnStateSettings;
+use PrestaShop\PrestaShop\Core\PDF\PdfDocumentBuilderInterface;
+use PrestaShop\PrestaShop\Core\PDF\PdfDocumentInterface;
+use Smarty;
+use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Tests\Integration\Utility\ContextMockerTrait;
+use Tests\Resources\DatabaseDump;
+
+/**
+ * The Twig documents must print what the legacy Smarty templates print, for the same objects.
+ */
+class PdfTwigRenderingParityTest extends KernelTestCase
+{
+    use ContextMockerTrait;
+
+    private const ORDER_ID = 1;
+
+    private string $originalMailMethod;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        self::bootKernel();
+        self::mockContext();
+        // HTMLTemplateInvoice gets its services from the container of the context
+        Context::getContext()->container = self::getContainer();
+        // Set by the back office request listeners, used to format the prices of the Twig templates
+        self::getContainer()->get('test_language_context_builder')->setLanguageId(1);
+        self::getContainer()->get('test_language_context_builder')->setDefaultLanguageId(1);
+
+        // Refunding notifies the customer; nothing here is about the email.
+        $this->originalMailMethod = (string) Configuration::get('PS_MAIL_METHOD');
+        Configuration::updateValue('PS_MAIL_METHOD', Mail::METHOD_DISABLE);
+    }
+
+    protected function tearDown(): void
+    {
+        Configuration::updateValue('PS_MAIL_METHOD', $this->originalMailMethod);
+        DatabaseDump::restoreMatchingTables('/^order/');
+        DatabaseDump::restoreTables(['configuration', 'stock_available', 'stock_mvt']);
+        // Db query results are cached for the whole process
+        Cache::clean('*');
+
+        parent::tearDown();
+    }
+
+    public function testInvoiceMatchesTheLegacyTemplate(): void
+    {
+        $orderInvoice = $this->markOrderAsPaid();
+
+        $legacyTemplate = new HTMLTemplateInvoice($orderInvoice, $this->createLegacySmarty());
+        $document = $this->getDocumentBuilder('prestashop.adapter.pdf.document_builder.invoice')->build($orderInvoice, false);
+
+        $this->assertDocumentMatchesLegacyTemplate($legacyTemplate, $orderInvoice, $document);
+        self::assertSame($legacyTemplate->getFilename(), $document->getFilename());
+    }
+
+    public function testPartialCreditSlipMatchesTheLegacyTemplate(): void
+    {
+        $this->markOrderAsPaid();
+        $orderSlip = $this->issuePartialRefund();
+
+        $legacyTemplate = new HTMLTemplateOrderSlip($orderSlip, $this->createLegacySmarty());
+        $document = $this->getDocumentBuilder('prestashop.adapter.pdf.document_builder.order_slip')->build($orderSlip, false);
+
+        $this->assertDocumentMatchesLegacyTemplate($legacyTemplate, $orderSlip, $document);
+        self::assertSame($legacyTemplate->getFilename(), $document->getFilename());
+    }
+
+    public function testDeliverySlipMatchesTheLegacyTemplate(): void
+    {
+        $this->markOrderAsPaid();
+        // The shipped status gives the invoice its delivery slip number
+        $this->getCommandBus()->handle(new UpdateOrderStatusCommand(self::ORDER_ID, (int) Configuration::get('PS_OS_SHIPPING')));
+        $orderInvoice = (new Order(self::ORDER_ID))->getInvoicesCollection()->getFirst();
+        self::assertGreaterThan(0, (int) $orderInvoice->delivery_number);
+
+        $legacyTemplate = new HTMLTemplateDeliverySlip($orderInvoice, $this->createLegacySmarty());
+        $document = $this->getDocumentBuilder('prestashop.adapter.pdf.document_builder.delivery_slip')->build($orderInvoice, false);
+
+        $this->assertDocumentMatchesLegacyTemplate($legacyTemplate, $orderInvoice, $document);
+        self::assertSame($legacyTemplate->getFilename(), $document->getFilename());
+    }
+
+    public function testOrderReturnMatchesTheLegacyTemplate(): void
+    {
+        $this->markOrderAsPaid();
+        $orderReturn = $this->createOrderReturn();
+
+        $legacyTemplate = new HTMLTemplateOrderReturn($orderReturn, $this->createLegacySmarty());
+        $document = $this->getDocumentBuilder('prestashop.adapter.pdf.document_builder.order_return')->build($orderReturn, false);
+
+        $this->assertDocumentMatchesLegacyTemplate($legacyTemplate, $orderReturn, $document);
+        self::assertSame($legacyTemplate->getFilename(), $document->getFilename());
+    }
+
+    private function assertDocumentMatchesLegacyTemplate(HTMLTemplate $legacyTemplate, object $object, PdfDocumentInterface $document): void
+    {
+        // Same order as PDF::render(): the header switches the shop context the content relies on
+        $legacyTemplate->assignHookData($object);
+        $legacyHeader = $legacyTemplate->getHeader();
+        $legacyContent = $legacyTemplate->getContent();
+        $legacyFooter = $legacyTemplate->getFooter();
+
+        self::assertSame($this->toText($legacyHeader), $this->toText($document->getHeader()), 'header');
+        self::assertSame($this->toText($legacyContent), $this->toText($document->getContent()), 'content');
+        self::assertSame($this->toText($legacyFooter), $this->toText($document->getFooter()), 'footer');
+    }
+
+    /**
+     * The markup of both stacks differs in its indentation: the printed text, line breaks included, is what must match.
+     */
+    private function toText(string $html): string
+    {
+        $html = preg_replace(['/<style\b.*?<\/style>/is', '/<br\s*\/?>/i'], ['', ' '], $html);
+        $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return trim(preg_replace('/[\s\x{00A0}]+/u', ' ', $text));
+    }
+
+    /**
+     * The payment accepted status generates the invoice, and a paid order can be refunded.
+     */
+    private function markOrderAsPaid(): OrderInvoice
+    {
+        $this->getCommandBus()->handle(new UpdateOrderStatusCommand(self::ORDER_ID, (int) Configuration::get('PS_OS_PAYMENT')));
+
+        $orderInvoice = (new Order(self::ORDER_ID))->getInvoicesCollection()->getFirst();
+        self::assertInstanceOf(OrderInvoice::class, $orderInvoice);
+
+        return $orderInvoice;
+    }
+
+    private function issuePartialRefund(): OrderSlip
+    {
+        $order = new Order(self::ORDER_ID);
+        $orderDetail = $order->getProductsDetail()[0];
+
+        $this->getCommandBus()->handle(new IssuePartialRefundCommand(
+            self::ORDER_ID,
+            [(int) $orderDetail['id_order_detail'] => ['quantity' => 1, 'amount' => '5.5']],
+            '2',
+            false,
+            true,
+            false,
+            VoucherRefundType::PRODUCT_PRICES_EXCLUDING_VOUCHER_REFUND
+        ));
+
+        $orderSlips = $order->getOrderSlipsCollection();
+        self::assertCount(1, $orderSlips);
+
+        return $orderSlips->getFirst();
+    }
+
+    private function createOrderReturn(): OrderReturn
+    {
+        $order = new Order(self::ORDER_ID);
+        $orderDetailId = (int) $order->getProductsDetail()[0]['id_order_detail'];
+
+        $orderReturn = new OrderReturn();
+        $orderReturn->id_customer = (int) $order->id_customer;
+        $orderReturn->id_order = (int) $order->id;
+        $orderReturn->question = 'Too small';
+        $orderReturn->state = OrderReturnStateSettings::STATE_WAITING_FOR_PACKAGE;
+        $orderReturn->add();
+        $orderReturn->addReturnDetail([$orderDetailId], [1]);
+
+        return $orderReturn;
+    }
+
+    /**
+     * Same Smarty settings as the legacy PDF class.
+     */
+    private function createLegacySmarty(): Smarty
+    {
+        $smarty = clone Context::getContext()->smarty;
+        $smarty->escape_html = false;
+
+        return $smarty;
+    }
+
+    private function getDocumentBuilder(string $serviceId): PdfDocumentBuilderInterface
+    {
+        return self::getContainer()->get($serviceId);
+    }
+
+    private function getCommandBus(): CommandBusInterface
+    {
+        return self::getContainer()->get('prestashop.core.command_bus');
+    }
+}
