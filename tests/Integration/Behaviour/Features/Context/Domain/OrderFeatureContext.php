@@ -762,6 +762,8 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
             $this->setLastException($e);
         } catch (CannotFindProductInOrderException $e) {
             $this->setLastException($e);
+        } catch (OrderException $e) {
+            $this->setLastException($e);
         }
     }
 
@@ -787,6 +789,21 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     public function assertLastErrorIsProductOutOfStock()
     {
         $this->assertLastErrorIs(ProductOutOfStockException::class);
+    }
+
+    /**
+     * @Then I should get error that product :productName is no longer available for order
+     */
+    public function assertLastErrorIsProductNoLongerAvailableForOrder(string $productName): void
+    {
+        $exception = $this->assertLastErrorIs(OrderException::class);
+        Assert::assertSame(
+            sprintf(
+                'Product with id "%d" is no longer available for order, its quantity cannot be increased.',
+                SharedStorage::getStorage()->get($productName)
+            ),
+            $exception->getMessage()
+        );
     }
 
     /**
