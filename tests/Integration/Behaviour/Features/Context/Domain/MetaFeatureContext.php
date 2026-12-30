@@ -7,7 +7,6 @@
 namespace Tests\Integration\Behaviour\Features\Context\Domain;
 
 use Behat\Gherkin\Node\TableNode;
-use Exception;
 use Meta;
 use PHPUnit\Framework\Assert;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Command\AddMetaCommand;
@@ -21,77 +20,70 @@ use PrestaShop\PrestaShop\Core\Domain\Meta\QueryResult\LayoutCustomizationPage;
 use PrestaShop\PrestaShop\Core\Domain\Meta\ValueObject\MetaId;
 use RuntimeException;
 use Tests\Integration\Behaviour\Features\Context\SharedStorage;
-use Tests\Integration\Behaviour\Features\Context\Util\DataTransfer;
 
 class MetaFeatureContext extends AbstractDomainFeatureContext
 {
-    /**
-     * @When /^I add meta "([^"]*)" with specified properties$/
-     */
-    public function addMetaWithSpecifiedProperties($reference, TableNode $node)
-    {
-        $data = $node->getRowsHash();
-        $data = $this->getWithDefaultLanguage($data);
+    private const NON_EXISTING_META_ID = 9999;
 
-        $command = new AddMetaCommand($data['pageName']);
-        $command = DataTransfer::transferAttributesFromArrayToObject($data, $command);
+    /**
+     * @When I add meta :reference with following properties:
+     */
+    public function addMetaWithProperties(string $reference, TableNode $table): void
+    {
+        $data = $this->localizeByRows($table);
+        $command = new AddMetaCommand($data['page name']);
+
+        if (isset($data['title'])) {
+            $command->setLocalisedPageTitle($data['title']);
+        }
+        if (isset($data['description'])) {
+            $command->setLocalisedMetaDescription($data['description']);
+        }
+        if (isset($data['url rewrite'])) {
+            $command->setLocalisedRewriteUrls($data['url rewrite']);
+        }
 
         try {
             /** @var MetaId $metaId */
             $metaId = $this->getCommandBus()->handle($command);
-
-            SharedStorage::getStorage()->set($reference, new Meta($metaId->getValue()));
-        } catch (Exception $exception) {
+            SharedStorage::getStorage()->set($reference, $metaId->getValue());
+        } catch (MetaConstraintException $exception) {
             $this->setLastException($exception);
         }
     }
 
     /**
-     * @When /^I get meta "([^"]*)" with specified properties$/
+     * @Given meta :reference for page :pageName exists
      */
-    public function getMetaWithSpecifiedProperties($reference, TableNode $node)
+    public function referenceMetaOfPage(string $reference, string $pageName): void
     {
-        $data = $node->getRowsHash();
-        $queryCommand = new GetMetaForEditing((int) $data['metaId']);
-
-        try {
-            /** @var EditableMeta $editableMeta */
-            $editableMeta = $this->getQueryBus()->handle($queryCommand);
-
-            SharedStorage::getStorage()->set("editable_{$reference}", $editableMeta);
-        } catch (Exception $exception) {
-            $this->setLastException($exception);
+        $meta = Meta::getMetaByPage($pageName, $this->getDefaultLangId());
+        if (empty($meta['id_meta'])) {
+            throw new RuntimeException(sprintf('No meta found for page "%s"', $pageName));
         }
+
+        SharedStorage::getStorage()->set($reference, (int) $meta['id_meta']);
     }
 
     /**
-     * @When /^I update meta "([^"]*)" with specified properties$/
+     * @Given meta :reference does not exist
      */
-    public function updateMetaWithSpecifiedProperties($reference, TableNode $node)
+    public function referenceNonExistingMeta(string $reference): void
     {
-        $data = $node->getRowsHash();
-        $data = $this->getWithDefaultLanguage($data);
-
-        $command = new EditMetaCommand((int) $data['metaId']);
-        $command = DataTransfer::transferAttributesFromArrayToObject($data, $command);
-
-        try {
-            $this->getCommandBus()->handle($command);
-
-            SharedStorage::getStorage()->set($reference, new Meta((int) $data['metaId']));
-        } catch (Exception $exception) {
-            $this->setLastException($exception);
-        }
+        SharedStorage::getStorage()->set($reference, self::NON_EXISTING_META_ID);
     }
 
     /**
-     * @When I edit meta :reference with following localized properties:
+     * @When I edit meta :reference with following properties:
      */
-    public function editMetaWithLocalizedProperties(string $reference, TableNode $table): void
+    public function editMetaWithProperties(string $reference, TableNode $table): void
     {
         $data = $this->localizeByRows($table);
-        $command = new EditMetaCommand((int) SharedStorage::getStorage()->get($reference)->id);
+        $command = new EditMetaCommand($this->referenceToId($reference));
 
+        if (isset($data['page name'])) {
+            $command->setPageName($data['page name']);
+        }
         if (isset($data['title'])) {
             $command->setLocalisedPageTitles($data['title']);
         }
@@ -102,97 +94,38 @@ class MetaFeatureContext extends AbstractDomainFeatureContext
             $command->setLocalisedRewriteUrls($data['url rewrite']);
         }
 
-        $this->getCommandBus()->handle($command);
+        try {
+            $this->getCommandBus()->handle($command);
+        } catch (MetaConstraintException|MetaNotFoundException $exception) {
+            $this->setLastException($exception);
+        }
     }
 
     /**
-     * @Then meta :reference should have following localized properties:
+     * @Then meta :reference should have following properties:
      */
-    public function assertMetaLocalizedProperties(string $reference, TableNode $table): void
+    public function assertMetaProperties(string $reference, TableNode $table): void
     {
         /** @var EditableMeta $editableMeta */
-        $editableMeta = $this->getQueryBus()->handle(
-            new GetMetaForEditing((int) SharedStorage::getStorage()->get($reference)->id)
-        );
+        $editableMeta = $this->getQueryBus()->handle(new GetMetaForEditing($this->referenceToId($reference)));
+        $data = $this->localizeByRows($table);
+
+        if (isset($data['page name'])) {
+            Assert::assertSame($data['page name'], $editableMeta->getPageName()->getValue(), 'Unexpected page name');
+            unset($data['page name']);
+        }
+
         $actualValues = [
             'title' => $editableMeta->getLocalisedPageTitles(),
             'description' => $editableMeta->getLocalisedMetaDescriptions(),
             'url rewrite' => $editableMeta->getLocalisedUrlRewrites(),
         ];
 
-        foreach ($this->localizeByRows($table) as $field => $localizedValues) {
+        foreach ($data as $field => $localizedValues) {
             foreach ($localizedValues as $langId => $expectedValue) {
                 Assert::assertSame($expectedValue, $actualValues[$field][$langId] ?? null, sprintf('Unexpected %s for language %d', $field, $langId));
             }
         }
-    }
-
-    /**
-     * @When /^I add meta "([^"]*)" with specified properties without default language$/
-     */
-    public function addMetaWithSpecifiedPropertiesWithoutDefaultLanguage($reference, TableNode $node)
-    {
-        $data = $node->getRowsHash();
-        $data = $this->getWithDefaultLanguage($data);
-
-        $command = (new AddMetaCommand($data['pageName']))
-            ->setLocalisedRewriteUrls([0 => $data['localisedRewriteUrls']])
-        ;
-
-        try {
-            $this->getCommandBus()->handle($command);
-        } catch (Exception $exception) {
-            $this->setLastException($exception);
-        }
-    }
-
-    /**
-     * @When /^I update meta "([^"]*)" with specified properties without default language$/
-     */
-    public function updateMetaWithSpecifiedPropertiesWithoutDefaultLanguage($reference, TableNode $node)
-    {
-        $data = $node->getRowsHash();
-        $data = $this->getWithDefaultLanguage($data);
-
-        $command = (new EditMetaCommand((int) $data['metaId']))
-            ->setLocalisedRewriteUrls([0 => $data['localisedRewriteUrls']])
-        ;
-
-        try {
-            $this->getCommandBus()->handle($command);
-        } catch (Exception $exception) {
-            $this->setLastException($exception);
-        }
-    }
-
-    /**
-     * @param array $data
-     *
-     * @return array
-     */
-    private function getWithDefaultLanguage(array $data)
-    {
-        $defaultLanguageId = SharedStorage::getStorage()->get('default_language_id');
-
-        $languageFields = [
-            'localisedPageTitles',
-            'localisedPageTitle',
-            'localisedMetaDescriptions',
-            'localisedMetaDescription',
-            'localisedRewriteUrls',
-        ];
-
-        foreach ($data as $key => $item) {
-            if (!in_array($key, $languageFields, true)) {
-                continue;
-            }
-
-            $data[$key] = [
-                $defaultLanguageId => $item,
-            ];
-        }
-
-        return $data;
     }
 
     /**
@@ -206,40 +139,6 @@ class MetaFeatureContext extends AbstractDomainFeatureContext
         );
 
         SharedStorage::getStorage()->set('meta_customization_pages', $layoutCustomizationPages);
-    }
-
-    /**
-     * @Then /^meta "([^"]*)" editable form field "([^"]*)" should be equal to "([^"]*)"$/
-     */
-    public function assertMetaEditableFormFieldShouldBeEqualTo($reference, $field, $value)
-    {
-        /** @var EditableMeta $editableMeta */
-        $editableMeta = SharedStorage::getStorage()->get("editable_{$reference}");
-        $defaultLanguageId = SharedStorage::getStorage()->get('default_language_id');
-        $actualValue = null;
-
-        switch ($field) {
-            case 'page':
-                $actualValue = $editableMeta->getPageName()->getValue();
-
-                break;
-            case 'title':
-                $actualValue = $editableMeta->getLocalisedPageTitles()[$defaultLanguageId];
-
-                break;
-            case 'description':
-                $actualValue = $editableMeta->getLocalisedMetaDescriptions()[$defaultLanguageId];
-
-                break;
-            case 'url_rewrite':
-                $actualValue = $editableMeta->getLocalisedUrlRewrites()[$defaultLanguageId];
-
-                break;
-        }
-
-        if ($actualValue !== $value) {
-            throw new RuntimeException(sprintf('For given field "%s" expected value "%s" did not matched given value "%s"', $field, $value, $actualValue));
-        }
     }
 
     /**
