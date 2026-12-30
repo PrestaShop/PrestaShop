@@ -1340,46 +1340,121 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
             ]),
         ];
 
-        // The constructor parameters whose getter has no get/is/has prefix (displayPriceTaxExcluded, showPrice) are
-        // documented and required, shopIds is not required since the context shops are its default value
-        yield 'CustomerGroup.AddCustomerGroupCommand schema' => [
-            'CustomerGroup.AddCustomerGroupCommand',
+        // A constructor parameter whose getter has no get/is/has prefix (erasePreviousImages) is documented and required
+        // like the other ones
+        yield 'RegenerateThumbnails.RegenerateThumbnailsCommand schema' => [
+            'RegenerateThumbnails.RegenerateThumbnailsCommand',
             new ArrayObject([
                 'type' => 'object',
                 'description' => '',
                 'deprecated' => false,
                 'properties' => [
-                    'reductionPercent' => new ArrayObject([
-                        'type' => 'number',
-                        'example' => 42.99,
+                    'image' => new ArrayObject([
+                        'type' => 'string',
                     ]),
-                    'shopIds' => new ArrayObject([
+                    'imageTypeId' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'erasePreviousImages' => new ArrayObject([
+                        'type' => 'boolean',
+                    ]),
+                ],
+                'required' => [
+                    'image',
+                    'imageTypeId',
+                    'erasePreviousImages',
+                ],
+            ]),
+        ];
+
+        // The defaultValues of the operation remove a constructor parameter from the required ones: a constant value is
+        // documented as its default (shippingMethod, rangeBehavior), a context path (associatedShopIds, defaulting to the
+        // shops of the context) is resolved on each request so it documents no default
+        yield 'Carrier.AddCarrierCommand schema' => [
+            'Carrier.AddCarrierCommand',
+            new ArrayObject([
+                'type' => 'object',
+                'description' => '',
+                'deprecated' => false,
+                'properties' => [
+                    'shippingMethod' => new ArrayObject([
+                        'type' => 'integer',
+                        'default' => 2,
+                    ]),
+                    'rangeBehavior' => new ArrayObject([
+                        'type' => 'integer',
+                        'default' => 0,
+                    ]),
+                    'associatedShopIds' => new ArrayObject([
                         'type' => 'array',
                         'items' => [
                             'type' => 'integer',
                         ],
-                        'description' => 'Shops associated with the group. On creation, optional from PrestaShop 9.2.0 where it defaults '
-                            . 'to the shops of the context, required on older versions.',
                     ]),
-                    'displayPriceTaxExcluded' => new ArrayObject([
+                    'position' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'name' => new ArrayObject([
+                        'type' => 'string',
+                    ]),
+                    'grade' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'trackingUrl' => new ArrayObject([
+                        'type' => 'string',
+                    ]),
+                    'associatedGroupIds' => new ArrayObject([
+                        'type' => 'array',
+                        'items' => [
+                            'type' => 'integer',
+                        ],
+                    ]),
+                    'maxWidth' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'maxHeight' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'maxDepth' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'maxWeight' => new ArrayObject([
+                        'type' => 'number',
+                        'example' => 42.99,
+                    ]),
+                    'additionalHandlingFee' => new ArrayObject([
                         'type' => 'boolean',
+                        'default' => false,
                     ]),
-                    'showPrice' => new ArrayObject([
+                    'free' => new ArrayObject([
                         'type' => 'boolean',
+                        'default' => false,
                     ]),
-                    'names' => new ArrayObject([
+                    'zoneIds' => new ArrayObject([
+                        'type' => 'array',
+                        'items' => [
+                            'type' => 'integer',
+                        ],
+                    ]),
+                    'delays' => new ArrayObject([
                         'type' => 'object',
                         'example' => [
                             'en-US' => 'value',
                             'fr-FR' => 'valeur',
                         ],
                     ]),
+                    'enabled' => new ArrayObject([
+                        'type' => 'boolean',
+                    ]),
                 ],
                 'required' => [
-                    'names',
-                    'reductionPercent',
-                    'displayPriceTaxExcluded',
-                    'showPrice',
+                    'name',
+                    'delays',
+                    'grade',
+                    'trackingUrl',
+                    'enabled',
+                    'associatedGroupIds',
+                    'zoneIds',
                 ],
             ]),
         ];
@@ -1566,7 +1641,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
     public static function provideIntegerPathParameters(): iterable
     {
         yield 'identifier with a digits requirement' => ['/customers/{customerId}', 'get', 'customerId', 'integer'];
-        yield 'identifier without requirement, based on the int property of the resource' => ['/customers/groups/{customerGroupId}', 'get', 'customerGroupId', 'integer'];
+        yield 'identifier without requirement, based on the int property of the resource' => ['/attributes/groups/{attributeGroupId}', 'get', 'attributeGroupId', 'integer'];
         yield 'string identifier' => ['/modules/{technicalName}', 'get', 'technicalName', 'string'];
     }
 
