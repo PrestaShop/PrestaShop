@@ -17,7 +17,7 @@ use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Adapter\LegacyContextLoader;
 use PrestaShop\PrestaShop\Adapter\Module\Configuration\ModuleSelfConfigurator;
 use PrestaShop\PrestaShop\Adapter\Shop\Context as ShopContext;
-use PrestaShop\PrestaShop\Core\Cache\Clearer\CacheClearerInterface;
+use PrestaShop\PrestaShop\Core\Cache\Clearer\BatchCacheClearSchedulerInterface;
 use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
 use PrestaShopBundle\Command\ConfigureModuleCommand;
 use PrestaShopBundle\Service\Command\ModuleActionProcess;
@@ -194,7 +194,9 @@ class ConfigureModuleCommandTest extends TestCase
         ?LegacyContextLoader $legacyContextLoader = null,
     ): ConfigureModuleCommand {
         [$translator, $context, $preparer, $configuration, $defaultShopContext, $defaultLegacyContextLoader] = $this->dependencies();
-        $process = new ModuleActionProcess(__DIR__ . '/Fixtures/module-configure-console.php', $this->createMock(CacheClearerInterface::class), $translator);
+        $cacheClearer = $this->createMock(BatchCacheClearSchedulerInterface::class);
+        $cacheClearer->method('scheduleForBatch')->willReturn(true);
+        $process = new ModuleActionProcess(__DIR__ . '/Fixtures/module-configure-console.php', $cacheClearer, $translator);
         $command = new ConfigureModuleCommand($translator, $context, $preparer, $configuration, $shopContext ?? $defaultShopContext, $legacyContextLoader ?? $defaultLegacyContextLoader, $configurator, $process);
         $command->setHelperSet(new HelperSet([new FormatterHelper()]));
 

@@ -36,7 +36,7 @@ class CacheClearLocker
     public static function lock(string $environment, string $appId): bool
     {
         $lockPath = self::getClearCacheLockPath($environment, $appId);
-        $lockStream = fopen($lockPath, 'w');
+        $lockStream = @fopen($lockPath, 'c');
         if (false === $lockStream) {
             // Could not open writable lock for some reason
             return false;
@@ -49,6 +49,17 @@ class CacheClearLocker
             fclose($lockStream);
 
             return false;
+        }
+
+        // The empty lock file survives unlock(), so CLI and web workers must both be able to reopen it.
+        // On Unix, the creating account's umask may restrict access until the owner adjusts the mode.
+        if (DIRECTORY_SEPARATOR === '/') {
+            $stat = fstat($lockStream);
+            if ($stat === false || (($stat['mode'] & 0666) !== 0666 && (is_link($lockPath) || !@chmod($lockPath, 0666)))) {
+                self::unlockCacheStream($lockStream, $lockPath);
+
+                return false;
+            }
         }
 
         // Save the locked stream so that we can close it later and most importantly, the process doesn't block it self
@@ -77,6 +88,11 @@ class CacheClearLocker
         unset(self::$lockStream[$lockPath]);
     }
 
+    public static function isLockedByCurrentProcess(string $environment, string $appId): bool
+    {
+        return isset(self::$lockStream[self::getClearCacheLockPath($environment, $appId)]);
+    }
+
     /**
      * This method is blocking, it means no further code will be executed after this method is called
      * until the locked file has been released by another process. If no process locked the file it
@@ -103,14 +119,9 @@ class CacheClearLocker
             return;
         }
 
-        // No lock file no need to wait for its unlock
-        if (!file_exists($lockPath)) {
-            return;
-        }
-
-        $lockStream = fopen($lockPath, 'w');
+        $lockStream = @fopen($lockPath, 'r');
         if (false === $lockStream) {
-            // Could not open writable lock for some reason
+            // No readable lock file to wait on.
             return;
         }
 
@@ -128,13 +139,9 @@ class CacheClearLocker
      */
     protected static function unlockCacheStream($lockStream, string $lockPath): void
     {
+        // Keep the lock file so waiting processes and new arrivals always lock the same file.
         flock($lockStream, LOCK_UN);
         fclose($lockStream);
-
-        // Also remove the lock file so that the lock check is ignored right away
-        if (file_exists($lockPath)) {
-            @unlink($lockPath);
-        }
     }
 
     /**

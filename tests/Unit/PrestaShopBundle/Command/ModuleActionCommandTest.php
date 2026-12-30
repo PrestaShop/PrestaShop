@@ -15,7 +15,7 @@ use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Adapter\LegacyContextLoader;
 use PrestaShop\PrestaShop\Adapter\Shop\Context as ShopContext;
-use PrestaShop\PrestaShop\Core\Cache\Clearer\CacheClearerInterface;
+use PrestaShop\PrestaShop\Core\Cache\Clearer\BatchCacheClearSchedulerInterface;
 use PrestaShop\PrestaShop\Core\Context\ContextBuilderPreparer;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Module\ModuleManager;
@@ -245,7 +245,7 @@ class ModuleActionCommandTest extends TestCase
         $manager = $this->createMock(ModuleManager::class);
         $manager->expects($this->never())->method('install');
         $manager->expects($this->never())->method('upgrade');
-        $cacheClearer = $this->createMock(CacheClearerInterface::class);
+        $cacheClearer = $this->createMock(BatchCacheClearSchedulerInterface::class);
         $command = new $commandClass(
             $translator,
             $context,
@@ -257,8 +257,10 @@ class ModuleActionCommandTest extends TestCase
             moduleActionProcess: new ModuleActionProcess(__DIR__ . '/Fixtures/module-upgrade-console.php', $cacheClearer, $translator),
         );
         $tester = $this->createCommandTester($command);
-        $cacheClearer->expects($this->once())->method('clear')->willReturnCallback(function () use ($tester): void {
+        $cacheClearer->expects($this->once())->method('scheduleForBatch')->willReturnCallback(function () use ($tester): bool {
             $this->assertSame('', $tester->getDisplay());
+
+            return true;
         });
         $input = ['modules' => ['first', 'broken', 'last'], '--skip-overrides' => true];
         if ($commandClass === InstallModuleCommand::class) {
@@ -284,8 +286,8 @@ class ModuleActionCommandTest extends TestCase
         $manager = $this->createMock(ModuleManager::class);
         $manager->expects($this->never())->method('install');
         $manager->expects($this->never())->method('upgrade');
-        $cacheClearer = $this->createMock(CacheClearerInterface::class);
-        $cacheClearer->expects($this->once())->method('clear');
+        $cacheClearer = $this->createMock(BatchCacheClearSchedulerInterface::class);
+        $cacheClearer->expects($this->once())->method('scheduleForBatch')->willReturn(true);
         $command = new $commandClass(
             $translator,
             $context,
@@ -314,6 +316,31 @@ class ModuleActionCommandTest extends TestCase
             "first upgraded from D:/my archives/first.zip\nordinary upgraded\nlast upgraded from https://example.com/last.zip\n",
             $tester->getDisplay(true)
         );
+    }
+
+    public function testBulkUpgradeDoesNotStartWhenCacheClearCannotBeScheduled(): void
+    {
+        [$translator, $context, $preparer, $configuration, $shopContext, $legacyContextLoader] = $this->dependencies();
+        $cacheClearer = $this->createMock(BatchCacheClearSchedulerInterface::class);
+        $cacheClearer->expects($this->once())->method('scheduleForBatch')->willReturn(false);
+        $command = new UpgradeModuleCommand(
+            $translator,
+            $context,
+            $preparer,
+            $configuration,
+            $shopContext,
+            $legacyContextLoader,
+            $this->createMock(ModuleManager::class),
+            moduleActionProcess: new ModuleActionProcess(__DIR__ . '/Fixtures/module-upgrade-console.php', $cacheClearer, $translator),
+        );
+        $tester = $this->createCommandTester($command);
+
+        $this->assertSame(Command::FAILURE, $tester->execute(
+            ['modules' => ['first', 'last'], '--skip-overrides' => true],
+            ['capture_stderr_separately' => true],
+        ));
+        $this->assertSame('', $tester->getDisplay());
+        $this->assertMatchesRegularExpression('/No\s+module\s+actions\s+were\s+started\./', $tester->getErrorOutput());
     }
 
     public static function zipCommandClasses(): iterable

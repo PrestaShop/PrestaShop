@@ -12,6 +12,7 @@ use AppKernel;
 use FrontKernel;
 use Hook;
 use PrestaShop\PrestaShop\Adapter\Cache\Clearer\Symfony\KernelCacheClearerInterface;
+use PrestaShop\PrestaShop\Core\Cache\Clearer\BatchCacheClearSchedulerInterface;
 use PrestaShop\PrestaShop\Core\Cache\Clearer\CacheClearerInterface;
 use PrestaShop\PrestaShop\Core\Util\CacheClearLocker;
 use PrestaShopBundle\Cache\LegacyCacheClearer;
@@ -52,12 +53,13 @@ use Throwable;
  *
  * @internal
  */
-final class SymfonyCacheClearer implements CacheClearerInterface
+final class SymfonyCacheClearer implements BatchCacheClearSchedulerInterface, CacheClearerInterface
 {
     use SafeLoggerTrait;
 
     public const DEFER_CLEAR_ENV = 'PS_DEFER_SYMFONY_CACHE_CLEAR';
 
+    private const BATCH_LOCK_TIMEOUT_SECONDS = 30;
     private const ENVIRONMENTS = ['prod', 'dev'];
 
     private const APPLICATION_KERNEL_CLASSES = [AdminKernel::class, AdminAPIKernel::class, FrontKernel::class];
@@ -91,8 +93,6 @@ final class SymfonyCacheClearer implements CacheClearerInterface
         if ($this->clearCacheRequested) {
             return;
         }
-        $this->clearCacheRequested = true;
-
         // Lock current App right away
         $cacheClearLocked = CacheClearLocker::lock($kernel->getEnvironment(), $kernel->getAppId());
         if (false === $cacheClearLocked) {
@@ -103,6 +103,55 @@ final class SymfonyCacheClearer implements CacheClearerInterface
         // Lock all the other applications and environments right away too, the lock must exist before the response is sent
         $this->lockOtherApps($kernel);
 
+        $this->scheduleShutdownClear($kernel);
+    }
+
+    public function scheduleForBatch(): bool
+    {
+        global $kernel;
+        if (!$kernel instanceof AppKernel || (PHP_SAPI === 'cli' && getenv(self::DEFER_CLEAR_ENV) === '1')) {
+            return false;
+        }
+
+        $targets = [[$kernel->getEnvironment(), $kernel->getAppId()]];
+        foreach (self::ENVIRONMENTS as $environment) {
+            foreach (self::APPLICATION_KERNEL_CLASSES as $kernelClass) {
+                $targets[] = [$environment, $kernelClass::APP_ID];
+            }
+        }
+
+        $deadline = hrtime(true) + self::BATCH_LOCK_TIMEOUT_SECONDS * 1_000_000_000;
+        do {
+            $acquired = [];
+            foreach ($targets as [$environment, $appId]) {
+                if (CacheClearLocker::isLockedByCurrentProcess($environment, $appId)) {
+                    continue;
+                }
+                if (!CacheClearLocker::lock($environment, $appId)) {
+                    // Release only the locks acquired in this attempt so a competing clear can finish.
+                    // Locks already held may belong to a cache clear scheduled for this process.
+                    foreach ($acquired as [$lockedEnvironment, $lockedAppId]) {
+                        CacheClearLocker::unlock($lockedEnvironment, $lockedAppId);
+                    }
+                    usleep(100_000);
+
+                    continue 2;
+                }
+                $acquired[] = [$environment, $appId];
+            }
+
+            if (!$this->clearCacheRequested) {
+                $this->scheduleShutdownClear($kernel);
+            }
+
+            return true;
+        } while (hrtime(true) < $deadline);
+
+        return false;
+    }
+
+    private function scheduleShutdownClear(AppKernel $kernel): void
+    {
         // If we reach here it means the clear lock files are locked, we register a shutdown function that will clear the cache once
         // the current process is over.
         register_shutdown_function(function () use ($kernel) {
@@ -185,6 +234,7 @@ final class SymfonyCacheClearer implements CacheClearerInterface
                 CacheClearLocker::unlock($kernel->getEnvironment(), $kernel->getAppId());
             }
         });
+        $this->clearCacheRequested = true;
     }
 
     protected function lockOtherApps(AppKernel $currentKernel): void

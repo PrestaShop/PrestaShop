@@ -10,7 +10,7 @@ namespace PrestaShopBundle\Service\Command;
 
 use AppKernel;
 use PrestaShop\PrestaShop\Adapter\Cache\Clearer\SymfonyCacheClearer;
-use PrestaShop\PrestaShop\Core\Cache\Clearer\CacheClearerInterface;
+use PrestaShop\PrestaShop\Core\Cache\Clearer\BatchCacheClearSchedulerInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\ConsoleOutputInterface;
@@ -26,7 +26,7 @@ final class ModuleActionProcess
 {
     public function __construct(
         private readonly string $consolePath,
-        private readonly CacheClearerInterface $cacheClearer,
+        private readonly BatchCacheClearSchedulerInterface $cacheClearer,
         private readonly TranslatorInterface $translator,
     ) {
     }
@@ -52,7 +52,11 @@ final class ModuleActionProcess
         $arguments = $this->getProcessArguments($command, $input, $output);
         $status = Command::SUCCESS;
         // Take the locks before any child changes module files. The cache is rebuilt at parent shutdown.
-        $this->cacheClearer->clear();
+        if (!$this->cacheClearer->scheduleForBatch()) {
+            $errorStyle->error($this->translator->trans('Could not lock the Symfony cache for the batch. No module actions were started.', [], 'Admin.Modules.Notification'));
+
+            return Command::FAILURE;
+        }
 
         // A previous install or upgrade may have changed the services used by the next child.
         $isolateCache = in_array($command, ['prestashop:module:install', 'prestashop:module:upgrade'], true);
