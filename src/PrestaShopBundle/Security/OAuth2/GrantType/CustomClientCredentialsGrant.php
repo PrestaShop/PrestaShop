@@ -41,6 +41,24 @@ class CustomClientCredentialsGrant extends ClientCredentialsGrant
     }
 
     /**
+     * League 8.x only checks the type of client_secret, a malformed client_id would end up in a TypeError.
+     *
+     * @return array{0: string, 1: string|null}
+     *
+     * @throws OAuthServerException
+     */
+    protected function getClientCredentials(ServerRequestInterface $request)
+    {
+        [$clientId, $clientSecret] = parent::getClientCredentials($request);
+
+        if (!is_string($clientId)) {
+            throw OAuthServerException::invalidRequest('client_id');
+        }
+
+        return [$clientId, $clientSecret];
+    }
+
+    /**
      * By default, League client credentials implementation only accepts scopes to be passed via the `scope` parameters
      * and multiple scopes must be separated with spaces. We want to offer more possibilities:
      *   - scope: array of string, strings separated by commas or strings separated by spaces
@@ -79,13 +97,15 @@ class CustomClientCredentialsGrant extends ClientCredentialsGrant
         return null;
     }
 
-    private function convertScopeParameterIntoLeagueExpectedScope(array|string|null $scope): ?string
+    /**
+     * @throws OAuthServerException
+     */
+    private function convertScopeParameterIntoLeagueExpectedScope(mixed $scope): ?string
     {
         if (empty($scope)) {
             return null;
         }
 
-        $scopes = [];
         if (is_string($scope)) {
             // Prioritize separation by comma, else use space
             if (str_contains($scope, ',')) {
@@ -94,7 +114,10 @@ class CustomClientCredentialsGrant extends ClientCredentialsGrant
                 $scopes = explode(' ', $scope);
             }
             $scopes = array_map(fn (string $scope) => trim($scope), $scopes);
-        } elseif (is_array($scope)) {
+        } else {
+            if (!is_array($scope) || array_filter($scope, 'is_string') !== $scope) {
+                throw OAuthServerException::invalidRequest('scope');
+            }
             $scopes = array_map(fn (string $scope) => trim($scope), $scope);
         }
 
