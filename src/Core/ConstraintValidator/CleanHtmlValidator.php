@@ -46,13 +46,22 @@ final class CleanHtmlValidator extends ConstraintValidator
             throw new UnexpectedTypeException($value, 'string');
         }
 
-        $containsScriptTags = preg_match('/<[\s]*script/ims', $value) || preg_match('/.*script\:/ims', $value);
+        // Browsers decode numeric character references (and &colon;) in attribute values
+        // before resolving the URL scheme, so the script: check must also run on a decoded
+        // copy: href="java&#115;cript:..." is a javascript: URL once parsed. Named
+        // references such as &lt; are left alone so escaped markup in text stays valid.
+        $decodedValue = $this->decodeCharacterReferences($value);
+
+        $containsScriptTags = preg_match('/<[\s]*script/ims', $value) || preg_match('/.*script\:/ims', $decodedValue);
         $containsJavascriptEvents = preg_match('/(' . $this->getJavascriptEvents() . ')[\s]*=/ims', $value);
 
         $containsEmbeddableHtml = !$this->allowEmbeddableHtml && preg_match(self::EMBEDDABLE_HTML_PATTERN, $value);
 
-        // any html attribute starting with "on" (event attributes), as a second layer protection
-        $eventAttributeRegex = '/<\s*\w+[^>]*\s(on\w+)=["\'][^"\']*["\']/ims';
+        // Any html attribute starting with "on" (event attributes), as a second layer
+        // protection. The value may be quoted or unquoted: the hard-coded event list
+        // above lags behind new events (onbegin, onbeforetoggle, oncommand, ...), so
+        // unquoted attributes must not rely on it. This mirrors Validate::isCleanHtml().
+        $eventAttributeRegex = '/<\s*\w+[^>]*\s(on\w+)\s*=\s*(?:["\'][^"\']*["\']|[^\s>]*)/ims';
         // RLO characters detection
         $rloCharacters = "\xE2\x80\xAE";
 
@@ -69,6 +78,21 @@ final class CleanHtmlValidator extends ConstraintValidator
                 ->addViolation()
             ;
         }
+    }
+
+    private function decodeCharacterReferences(string $value): string
+    {
+        $decoded = preg_replace_callback('/&#(?:x([0-9a-fA-F]+)|(\d+));?/', static function (array $matches): string {
+            $codePoint = '' !== ($matches[1] ?? '') ? (int) hexdec($matches[1]) : (int) $matches[2];
+            if ($codePoint <= 0 || $codePoint > 0x10FFFF) {
+                return $matches[0];
+            }
+            $char = mb_chr($codePoint, 'UTF-8');
+
+            return false === $char ? $matches[0] : $char;
+        }, $value);
+
+        return str_ireplace('&colon;', ':', (string) $decoded);
     }
 
     /**

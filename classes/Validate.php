@@ -474,8 +474,25 @@ class ValidateCore
      */
     public static function isCleanHtml($html, $allow_iframe = false)
     {
-        // any html attribute starting with "on" (event attributes)
-        $eventAttributeRegex = '/<\s*\w+[^>]*\s(on\w+)=["\'][^"\']*["\']/ims';
+        // Any html attribute starting with "on" (event attributes). The value may be
+        // quoted or unquoted, so newer events do not rely on the hard-coded list below.
+        // This mirrors CleanHtmlValidator.
+        $eventAttributeRegex = '/<\s*\w+[^>]*\s(on\w+)\s*=\s*(?:["\'][^"\']*["\']|[^\s>]*)/ims';
+
+        // Browsers decode numeric character references (and &colon;) in attribute values
+        // before resolving the URL scheme, so the script: check below must also run on a
+        // decoded copy: href="java&#115;cript:..." is a javascript: URL once parsed.
+        // Named references such as &lt; are left alone so escaped markup stays valid.
+        $decodedHtml = preg_replace_callback('/&#(?:x([0-9a-fA-F]+)|(\d+));?/', static function (array $matches): string {
+            $codePoint = '' !== ($matches[1] ?? '') ? (int) hexdec($matches[1]) : (int) $matches[2];
+            if ($codePoint <= 0 || $codePoint > 0x10FFFF) {
+                return $matches[0];
+            }
+            $char = mb_chr($codePoint, 'UTF-8');
+
+            return false === $char ? $matches[0] : $char;
+        }, (string) $html);
+        $decodedHtml = str_ireplace('&colon;', ':', (string) $decodedHtml);
 
         $events = 'onabort|onactivate|onactive|onaddsourcebuffer|onaddstream|onaddtrack|onafterprint|onafterscriptexecute|onafterupdate|onalerting|onanimationcancel|onanimationend|onanimationiteration|onanimationstart'
             . '|onantennaavailablechange|onappinstalled|onaudioend|onaudioprocess|onaudiostart|onautocomplete|onautocompleteerror|onauxclick'
@@ -548,7 +565,7 @@ class ValidateCore
             . '|onwebkitanimationend|onwebkitanimationiteration|onwebkitanimationstart|onwebkitfullscreenchange|onwebkitfullscreenerror|onwebkitmouseforcechanged|onwebkitmouseforcedown|onwebkitmouseforceup|onwebkitmouseforcewillbegin|onwebkitplaybacktargetavailabilitychanged|onwebkitpresentationmodechanged|onwebkittransitionend|onwebkitwillrevealbottom'
             . '|onwheel|onwriteend|onzoom';
 
-        if (preg_match('/<[\s]*script/ims', $html) || preg_match($eventAttributeRegex, $html) || preg_match('/(' . $events . ')[\s]*=/ims', $html) || preg_match('/.*script\:/ims', $html)) {
+        if (preg_match('/<[\s]*script/ims', $html) || preg_match($eventAttributeRegex, $html) || preg_match('/(' . $events . ')[\s]*=/ims', $html) || preg_match('/.*script\:/ims', $decodedHtml)) {
             return false;
         }
 
