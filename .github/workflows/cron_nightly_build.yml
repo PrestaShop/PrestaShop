@@ -51,6 +51,7 @@ jobs:
         with:
           php-version: ${{ env.PHP_VERSION }}
           extensions: mbstring, intl, gd, xml, dom, json, fileinfo, curl, zip, iconv
+          coverage: none  # disable coverage to disable xdebug in the action.
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
