@@ -1422,6 +1422,12 @@ class FrontControllerCore extends Controller
         $this->context->cookie->check_cgv = 1;
         $this->context->cookie->id_cart = $id_cart;
 
+        // updateCustomer() may save a cart, and modules hooked on it need a currency to compute totals. The cookie keeps
+        // its own value: init() relies on it to know if the currency can still be chosen from the detected country.
+        $cookieCurrencyId = $this->context->cookie->id_currency;
+        $this->context->currency = Tools::setCurrency($this->context->cookie);
+        $this->context->cookie->id_currency = $cookieCurrencyId;
+
         // Restore customer session and authentication state (cookie + CustomerSession)
         $this->context->updateCustomer($customer);
 
