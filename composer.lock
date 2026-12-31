@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a626fa66801448e9d5ece51d670d4631",
+    "content-hash": "9f78365a3b589467608964a984c7a1b5",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -5335,16 +5335,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "dev-sf-migration-customer-group-form",
+            "version": "dev-employee-edit-guards",
             "source": {
                 "type": "git",
-                "url": "https://github.com/pbalcerzak/ps_apiresources.git",
-                "reference": "fb8247c5208a10dee8cf6079435c1e07627874cc"
+                "url": "https://github.com/jolelievre/ps_apiresources.git",
+                "reference": "489ed31dceb94b3b9a93505a64d238f021daa3db"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/pbalcerzak/ps_apiresources/zipball/fb8247c5208a10dee8cf6079435c1e07627874cc",
-                "reference": "fb8247c5208a10dee8cf6079435c1e07627874cc",
+                "url": "https://api.github.com/repos/jolelievre/ps_apiresources/zipball/489ed31dceb94b3b9a93505a64d238f021daa3db",
+                "reference": "489ed31dceb94b3b9a93505a64d238f021daa3db",
                 "shasum": ""
             },
             "require": {
@@ -5428,9 +5428,9 @@
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
             "support": {
-                "source": "https://github.com/pbalcerzak/ps_apiresources/tree/sf-migration-customer-group-form"
+                "source": "https://github.com/jolelievre/ps_apiresources/tree/employee-edit-guards"
             },
-            "time": "2026-12-23T14:14:02+00:00"
+            "time": "2026-12-28T18:59:10+00:00"
         },
         {
             "name": "prestashop/ps_banner",

@@ -6,6 +6,7 @@ services:
     arguments:
       - "@prestashop.adapter.shop.context"
       - "@=service('kernel').getRootDir()"
+      - '@prestashop.adapter.multistore_feature'
     tags:
       - { name: kernel.event_listener, event: console.command, method: onConsoleCommand }
 

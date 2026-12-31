@@ -255,8 +255,18 @@ Feature: Employee management
       | Active | true |
     Then employee only_super_admin should have the following details:
       | Active | true |
-    # Disable the employee of the context, only_super_admin is now the only enabled SuperAdmin
-    Given there is no employee in the legacy context
+    # Disable the employee of the context from a disabled SuperAdmin (only a SuperAdmin manages one, and a disabled
+    # one does not count): only_super_admin is now the only enabled SuperAdmin
+    Given I Add new employee "disabled_super_admin" to shop "shop1" with the following details:
+      | First name         | Ada                         |
+      | Last name          | Lovelace                    |
+      | Email address      | ada.lovelace@prestashop.com |
+      | Password           | secretpassword              |
+      | Default page       | Products                    |
+      | Language           | English (English)           |
+      | Active             | false                       |
+      | Permission profile | SuperAdmin                  |
+    And the employee "disabled_super_admin" is the employee of the legacy context
     And I toggle employee status for test_employee
     When I edit employee "only_super_admin" with the following details:
       | Active | false |

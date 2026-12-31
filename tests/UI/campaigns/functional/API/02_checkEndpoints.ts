@@ -56,7 +56,7 @@ describe('API : Check endpoints', async () => {
     '/attachments/search: GET',
     // tests/UI/campaigns/functional/API/02_endpoints/attachment/02_getAttachmentIdFiles.ts
     '/attachments/{attachmentId}/files: GET',
-    // @todo: add tests
+    // tests/UI/campaigns/functional/API/02_endpoints/attachment/03_getAttachmentIdInformation.ts
     '/attachments/{attachmentId}/information: GET',
     // @todo: add tests
     '/attributes/attributes/bulk-delete: DELETE',

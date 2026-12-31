@@ -1381,6 +1381,98 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
             ]),
         ];
 
+        // The defaultValues of the operation remove a constructor parameter from the required ones: a constant value is
+        // documented as its default (shippingMethod, rangeBehavior), a context path (associatedShopIds, defaulting to the
+        // shops of the context) is resolved on each request so it documents no default
+        yield 'Carrier.AddCarrierCommand schema' => [
+            'Carrier.AddCarrierCommand',
+            new ArrayObject([
+                'type' => 'object',
+                'description' => '',
+                'deprecated' => false,
+                'properties' => [
+                    'shippingMethod' => new ArrayObject([
+                        'type' => 'integer',
+                        'default' => 2,
+                    ]),
+                    'rangeBehavior' => new ArrayObject([
+                        'type' => 'integer',
+                        'default' => 0,
+                    ]),
+                    'associatedShopIds' => new ArrayObject([
+                        'type' => 'array',
+                        'items' => [
+                            'type' => 'integer',
+                        ],
+                    ]),
+                    'position' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'name' => new ArrayObject([
+                        'type' => 'string',
+                    ]),
+                    'grade' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'trackingUrl' => new ArrayObject([
+                        'type' => 'string',
+                    ]),
+                    'associatedGroupIds' => new ArrayObject([
+                        'type' => 'array',
+                        'items' => [
+                            'type' => 'integer',
+                        ],
+                    ]),
+                    'maxWidth' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'maxHeight' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'maxDepth' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'maxWeight' => new ArrayObject([
+                        'type' => 'number',
+                        'example' => 42.99,
+                    ]),
+                    'additionalHandlingFee' => new ArrayObject([
+                        'type' => 'boolean',
+                        'default' => false,
+                    ]),
+                    'free' => new ArrayObject([
+                        'type' => 'boolean',
+                        'default' => false,
+                    ]),
+                    'zoneIds' => new ArrayObject([
+                        'type' => 'array',
+                        'items' => [
+                            'type' => 'integer',
+                        ],
+                    ]),
+                    'delays' => new ArrayObject([
+                        'type' => 'object',
+                        'example' => [
+                            'en-US' => 'value',
+                            'fr-FR' => 'valeur',
+                        ],
+                    ]),
+                    'enabled' => new ArrayObject([
+                        'type' => 'boolean',
+                    ]),
+                ],
+                'required' => [
+                    'name',
+                    'delays',
+                    'grade',
+                    'trackingUrl',
+                    'enabled',
+                    'associatedGroupIds',
+                    'zoneIds',
+                ],
+            ]),
+        ];
+
         // The command only declares an array (a list of value objects): the items of the request body list are typed
         // from the @var int[] docblock of the resource property, the openapiContext of the resource adds the example
         // and the description on top of the inferred types
