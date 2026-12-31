@@ -47,6 +47,16 @@ if (_PS_MODE_DEV_ === true) {
 if (!defined('_PS_DEBUG_PROFILING_')) {
     define('_PS_DEBUG_PROFILING_', false);
 }
+/**
+ * Disable all overrides
+ *
+ * Change this to true to ignore the class and controller overrides of the /override directory, for example to find out
+ * whether an override causes a problem. The class index (class_index.php in the cache directory) must be removed after a manual change.
+ * The code below can be also managed by settings in backoffice. The interface hardcodes the value into this file.
+ */
+if (!defined('_PS_DISABLE_OVERRIDES_')) {
+    define('_PS_DISABLE_OVERRIDES_', false);
+}
 if (!defined('_PS_MODE_DEMO_')) {
     define('_PS_MODE_DEMO_', false);
 }

@@ -3052,7 +3052,7 @@ abstract class ModuleCore implements ModuleInterface
 
         $pattern_escape_com = '#(^\s*?\/\/.*?\n|\/\*(?!\n\s+\* module:.*?\* date:.*?\* version:.*?\*\/).*?\*\/)#ism';
         // Check if there is already an override file, if not, we just need to copy the file
-        $file = PrestashopAutoload::getInstance()->getClassPath($classname);
+        $file = $this->getOverrideFilePath($classname);
         $override_path = _PS_ROOT_DIR_ . '/' . $file;
 
         if ($file && file_exists($override_path)) {
@@ -3252,6 +3252,24 @@ abstract class ModuleCore implements ModuleInterface
     }
 
     /**
+     * Get the path, relative to the root directory, of the file which declares a class once the overrides are applied.
+     *
+     * The class index has no override when overrides are disabled, so the override directory is checked too: otherwise
+     * installing a module would replace the existing override file, and uninstalling it would leave its overrides.
+     */
+    private function getOverrideFilePath(string $classname): ?string
+    {
+        $path = PrestashopAutoload::getInstance()->getClassPath($classname);
+        $corePath = PrestashopAutoload::getInstance()->getClassPath($classname . 'Core');
+
+        if (!$path && $corePath && is_file(_PS_ROOT_DIR_ . '/override/' . $corePath)) {
+            return 'override/' . $corePath;
+        }
+
+        return $path;
+    }
+
+    /**
      * Remove all methods in a module override from the override class.
      *
      * @param string $classname
@@ -3261,7 +3279,7 @@ abstract class ModuleCore implements ModuleInterface
     public function removeOverride($classname)
     {
         $orig_path = $path = PrestashopAutoload::getInstance()->getClassPath($classname . 'Core');
-        $file = PrestashopAutoload::getInstance()->getClassPath($classname);
+        $file = $this->getOverrideFilePath($classname);
 
         if ($orig_path && !$file) {
             return true;

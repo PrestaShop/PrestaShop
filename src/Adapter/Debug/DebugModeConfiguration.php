@@ -23,6 +23,7 @@ class DebugModeConfiguration implements DataConfigurationInterface
      * @param ClassIndexCacheClearer $classIndexCacheClearer
      * @param DebugProfiling $debugProfiling Debug profiling manager
      * @param CacheClearerInterface $cacheClearer
+     * @param OverridesSwitch $overridesSwitch
      */
     public function __construct(
         private DebugMode $debugMode,
@@ -31,6 +32,7 @@ class DebugModeConfiguration implements DataConfigurationInterface
         private ClassIndexCacheClearer $classIndexCacheClearer,
         private DebugProfiling $debugProfiling,
         private CacheClearerInterface $cacheClearer,
+        private OverridesSwitch $overridesSwitch,
     ) {
     }
 
@@ -42,7 +44,7 @@ class DebugModeConfiguration implements DataConfigurationInterface
     public function getConfiguration()
     {
         return [
-            'disable_overrides' => $this->configuration->getBoolean('PS_DISABLE_OVERRIDES'),
+            'disable_overrides' => $this->overridesSwitch->areOverridesDisabled(),
             'debug_mode' => $this->debugMode->isDebugModeEnabled(),
             'debug_cookie_name' => $this->configuration->get('PS_DEBUG_COOKIE_NAME'),
             'debug_cookie_value' => $this->configuration->get('PS_DEBUG_COOKIE_VALUE'),
@@ -62,7 +64,15 @@ class DebugModeConfiguration implements DataConfigurationInterface
 
         if ($this->validateConfiguration($configuration)) {
             // Set configuration
-            $this->configuration->set('PS_DISABLE_OVERRIDES', $configuration['disable_overrides']);
+            if ($this->overridesSwitch->disableOverrides((bool) $configuration['disable_overrides'])) {
+                $this->configuration->set('PS_DISABLE_OVERRIDES', $configuration['disable_overrides']);
+            } else {
+                $errors[] = [
+                    'key' => 'Error: Could not write to file. Make sure that the correct permissions are set on the file %s',
+                    'domain' => 'Admin.Advparameters.Notification',
+                    'parameters' => [$this->configDefinesPath],
+                ];
+            }
 
             $this->configuration->set('PS_DEBUG_COOKIE_NAME', $configuration['debug_cookie_name']);
             $this->configuration->set('PS_DEBUG_COOKIE_VALUE', $configuration['debug_cookie_value']);

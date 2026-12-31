@@ -13,5 +13,8 @@ define('_PS_VERSION_', Version::VERSION);
 
 require_once _PS_CONFIG_DIR_ . 'alias.php';
 
-PrestashopAutoload::create(_PS_ROOT_DIR_, _PS_CACHE_DIR_)
-    ->register();
+$prestashopAutoload = PrestashopAutoload::create(_PS_ROOT_DIR_, _PS_CACHE_DIR_);
+if (defined('_PS_DISABLE_OVERRIDES_') && _PS_DISABLE_OVERRIDES_) {
+    $prestashopAutoload->disableOverrides();
+}
+$prestashopAutoload->register();
