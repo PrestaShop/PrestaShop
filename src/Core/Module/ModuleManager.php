@@ -416,9 +416,16 @@ class ModuleManager implements ModuleManagerInterface
         $module->version = LegacyModule::getModuleVersion($legacyInstance);
 
         if (LegacyModule::initUpgradeModule($module)) {
-            $legacyInstance->runUpgradeModule();
+            $upgrade = $legacyInstance->runUpgradeModule();
 
-            LegacyModule::upgradeModuleVersion($name, $module->version);
+            // Advance the recorded version to the module's full disk version only when the
+            // runner reports success with nothing left: when an upgrade script fails, the
+            // runner has already recorded the last version that actually landed, and that
+            // record must stand so the failed migration — and everything queued behind
+            // it — is offered again instead of being silently marked as done.
+            if (empty($upgrade['version_fail']) && empty($upgrade['duplicate']) && 0 === $upgrade['number_upgrade_left'] && !count($legacyInstance->getErrors())) {
+                LegacyModule::upgradeModuleVersion($name, $module->version);
+            }
 
             return !count($legacyInstance->getErrors());
         }
