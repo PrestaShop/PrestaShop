@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Adapter\Shop\QueryHandler;
 
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsQueryHandler;
+use PrestaShop\PrestaShop\Core\Context\EmployeeContext;
 use PrestaShop\PrestaShop\Core\Domain\Shop\Query\SearchShops;
 use PrestaShop\PrestaShop\Core\Domain\Shop\QueryHandler\SearchShopsHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Shop\QueryResult\FoundShop;
@@ -33,15 +34,22 @@ final class SearchShopsHandler implements SearchShopsHandlerInterface
     private $shopGroupRepository;
 
     /**
+     * @var EmployeeContext
+     */
+    private $employeeContext;
+
+    /**
      * SearchShopsHandler constructor.
      *
      * @param ShopRepository $shopRepository
      * @param ShopGroupRepository $shopGroupRepository
+     * @param EmployeeContext $employeeContext
      */
-    public function __construct(ShopRepository $shopRepository, ShopGroupRepository $shopGroupRepository)
+    public function __construct(ShopRepository $shopRepository, ShopGroupRepository $shopGroupRepository, EmployeeContext $employeeContext)
     {
         $this->shopRepository = $shopRepository;
         $this->shopGroupRepository = $shopGroupRepository;
+        $this->employeeContext = $employeeContext;
     }
 
     /**
@@ -55,7 +63,7 @@ final class SearchShopsHandler implements SearchShopsHandlerInterface
         $result = [];
 
         foreach ($shopGroupList as $shopGroup) {
-            if (!$shopGroup->getShops()->isEmpty()) {
+            if (!$shopGroup->getShops()->isEmpty() && $this->employeeContext->hasAuthorizationOnShopGroup($shopGroup->getId())) {
                 $result[] = new FoundShopGroup(
                     $shopGroup->getId(),
                     $shopGroup->getColor(),
@@ -65,7 +73,7 @@ final class SearchShopsHandler implements SearchShopsHandlerInterface
         }
 
         foreach ($shopList as $shop) {
-            if (!$shop->hasMainUrl()) {
+            if (!$shop->hasMainUrl() || !$this->employeeContext->hasAuthorizationOnShop($shop->getId()) || !$this->employeeContext->hasAuthorizationOnShopGroup($shop->getShopGroup()->getId())) {
                 continue;
             }
 

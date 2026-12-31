@@ -9,6 +9,7 @@ Feature: Search shops given a search term (BO)
 
   Background:
     Given multiple shop context is loaded
+    Given I am logged in as "test@prestashop.com" employee
     Given shop "shop1" with name "test_shop" exists
 
   Scenario: I search for existing shops and shop groups
@@ -42,3 +43,7 @@ Feature: Search shops given a search term (BO)
     When I search for the term "doesnt_exist" I should not get any results
     When I search for the term "test_shop_without_url" I should not get any results
     When I search for the term " " I should get a SearchShopException
+
+  Scenario: I search for shops without an employee context
+    Given I am not logged in as an employee
+    When I search for the term "test" I should not get any results
