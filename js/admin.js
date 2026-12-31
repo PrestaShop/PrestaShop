@@ -610,6 +610,52 @@ function showNoticeMessage(msg) {
   $.growl.notice({ title: "", message:msg});
 }
 
+// Legacy HelperUploader controls can also be inserted after page load.
+$(function () {
+  var nameField = '.js-simple-uploader input[readonly]';
+
+  function checkFileLimit(event) {
+    $(event.target).find('.js-simple-uploader[data-remaining-files] input[type="file"]').each(function () {
+      var uploader = $(this).closest('.js-simple-uploader');
+      if (this.files && this.files.length > Number(uploader.attr('data-remaining-files'))) {
+        event.preventDefault();
+        alert(uploader.attr('data-limit-message'));
+        return false;
+      }
+    });
+  }
+
+  // Check before form handlers can stop propagation. jQuery-triggered submits skip capture.
+  document.addEventListener('submit', checkFileLimit, true);
+  $(document)
+    .on('submit', 'form', function (event) {
+      if (!event.originalEvent) {
+        checkFileLimit(event);
+      }
+    })
+    .on('click', nameField + ', .js-simple-uploader button[name="submitAddAttachments"]', function () {
+      $(this).closest('.js-simple-uploader').find('input[type="file"]').trigger('click');
+    })
+    .on('dragenter dragover', nameField, function (event) {
+      event.stopPropagation();
+      event.preventDefault();
+    })
+    .on('drop', nameField, function (event) {
+      event.preventDefault();
+      var files = event.originalEvent.dataTransfer.files;
+      if (files.length) {
+        $(this).closest('.js-simple-uploader').find('input[type="file"]')[0].files = files;
+        $(this).val(files[0].name);
+      }
+    })
+    .on('change', '.js-simple-uploader input[type="file"]', function () {
+      var names = this.files
+        ? $.map(this.files, function (file) { return file.name; }).join(', ')
+        : this.value.split(/[\\/]/).pop();
+      $(this).closest('.js-simple-uploader').find('input[readonly]').val(names);
+    });
+});
+
 $(function()
 {
   if (typeof helper_tabs != 'undefined' && typeof unique_field_id != 'undefined')
