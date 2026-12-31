@@ -66,6 +66,7 @@ class ModuleControllerTest extends WebTestCase
             'PS_SSL_ENABLED' => '0',
             'PS_CURRENCY_DEFAULT' => '1',
             'PS_COUNTRY_DEFAULT' => '1',
+            'PS_MULTISHOP_FEATURE_ACTIVE' => '0',
         ], null, Configuration::class);
 
         self::$kernel->getContainer()->set('prestashop.adapter.legacy.configuration', $configurationMock);
