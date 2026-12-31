@@ -10,6 +10,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -25,10 +31,10 @@ function importFileTest(
   entityToImport: string,
   baseContext: string = 'commonTests-importFileTest',
 ): void {
-  describe(`PRE-TEST: Import file '${fileName}'`, async () => {
+  describe(`PRE-TEST: Import file '${fileName}'`, () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -36,8 +42,8 @@ function importFileTest(
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -46,8 +52,8 @@ function importFileTest(
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > Import\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToImportPage', baseContext);
+    it('should go to \'Advanced Parameters > Import\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToImportPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -60,8 +66,8 @@ function importFileTest(
       expect(pageTitle).to.contains(boImportPage.pageTitle);
     });
 
-    it(`should import '${fileName}' file`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'importFile', baseContext);
+    it(`should import '${fileName}' file`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'importFile', baseContext);
 
       const uploadSuccessText = await boImportPage.uploadImportFile(page, entityToImport, fileName);
       expect(uploadSuccessText).contain(fileName);
@@ -71,22 +77,22 @@ function importFileTest(
       }
     });
 
-    it('should go to next import file step', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'nextStep', baseContext);
+    it('should go to next import file step', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'nextStep', baseContext);
 
       const panelTitle = await boImportPage.goToImportNextStep(page);
       expect(panelTitle).contain(boImportPage.importPanelTitle);
     });
 
-    it('should start import file', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'confirmImport', baseContext);
+    it('should start import file', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'confirmImport', baseContext);
 
       const modalTitle = await boImportPage.startFileImport(page);
       expect(modalTitle).contain(boImportPage.importModalTitle);
     });
 
-    it('should check that the import is completed', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'waitForImport', baseContext);
+    it('should check that the import is completed', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'waitForImport', baseContext);
 
       const isCompleted = await boImportPage.getImportValidationMessage(page);
       expect(isCompleted, 'The import is not completed!')
@@ -94,8 +100,8 @@ function importFileTest(
         .and.contain('Look at your listings to make sure it\'s all there as you wished.');
     });
 
-    it('should close import progress modal', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'closeImportModal', baseContext);
+    it('should close import progress modal', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'closeImportModal', baseContext);
 
       const isModalClosed = await boImportPage.closeImportModal(page);
       expect(isModalClosed).to.eq(true);

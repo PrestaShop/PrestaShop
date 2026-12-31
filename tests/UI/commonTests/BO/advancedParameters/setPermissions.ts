@@ -11,6 +11,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -26,10 +32,10 @@ function setPermissions(
   permissionsData: EmployeePermission[],
   baseContext: string = 'commonTests-setPermissions',
 ): void {
-  describe('PRE-TEST: Set permissions to a profile', async () => {
+  describe('PRE-TEST: Set permissions to a profile', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -37,8 +43,8 @@ function setPermissions(
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -47,8 +53,8 @@ function setPermissions(
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > Team\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToTeamPage', baseContext);
+    it('should go to \'Advanced Parameters > Team\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToTeamPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -60,15 +66,15 @@ function setPermissions(
       expect(pageTitle).to.contains(boEmployeesPage.pageTitle);
     });
 
-    it('should go to \'Permissions\' tab', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToPermissionsTab', baseContext);
+    it('should go to \'Permissions\' tab', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToPermissionsTab', baseContext);
 
       const isTabOpened = await boEmployeesPage.goToPermissionsTab(page);
       expect(isTabOpened, 'Permissions tab is not opened!').to.eq(true);
     });
 
-    it('should click on the defined profile', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToProfileSubTab', baseContext);
+    it('should click on the defined profile', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToProfileSubTab', baseContext);
 
       const isSubTabOpened = await boPermissionsPage.goToProfileSubTab(page, profileName);
       expect(isSubTabOpened, 'Profile sub-tab is not opened!').to.eq(true);
@@ -76,9 +82,9 @@ function setPermissions(
 
     permissionsData.forEach((permission: EmployeePermission) => {
       permission.accesses.forEach((access: string) => {
-        it(`should set the permission ${access} on the ${permission.className}`, async function () {
+        it(`should set the permission ${access} on the ${permission.className}`, async (stepContext) => {
           await testContext.addContextItem(
-            this,
+            stepContext,
             'testIdentifier',
             `setPermission_${permission.className}_${access}`,
             baseContext,

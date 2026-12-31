@@ -189,7 +189,32 @@ const checkBaseContext = (jsonFiles: string[]): boolean => {
   return true;
 };
 
+/**
+ * List the steps with the same title in the same suite of a file: Playwright refuses to load such a file, so they
+ * must be renamed before migrating it. Only a warning while the file still runs on Mocha.
+ * @param jsonFiles
+ */
+const warnDuplicateTitles = (jsonFiles: string[]): void => {
+  const titles: Record<string, number> = {};
+
+  getAllTests(jsonFiles).forEach((test: JsonReportTest) => {
+    const key: string = `${test.file} > ${test.fullTitle}`;
+    titles[key] = (titles[key] ?? 0) + 1;
+  });
+
+  const duplicates: string[] = Object.keys(titles).filter((key: string) => titles[key] > 1);
+
+  if (duplicates.length > 0) {
+    console.warn(
+      `Some step titles (${duplicates.length}) are used more than once in the same suite, `
+      + `to rename before migrating their file to Playwright:\n - ${duplicates.join('\n - ')}`,
+    );
+  }
+};
+
 // Run file
+warnDuplicateTitles(jsonFiles);
+
 if (!checkUndefined(jsonFiles)) {
   process.exit(1);
 }

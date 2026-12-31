@@ -22,8 +22,10 @@ const chromiumArgs: string[] = [
 
 export default defineConfig({
   testDir: '.',
-  // Globs are matched against absolute paths
-  testMatch: playwrightCampaigns.map((campaign: string) => `**/${campaign}`),
+  // Globs are matched against absolute paths. A campaign script narrows the run with TEST_PATH, as with Mocha
+  testMatch: process.env.TEST_PATH
+    ? `**/campaigns/${process.env.TEST_PATH}`
+    : playwrightCampaigns.map((campaign: string) => `**/${campaign}`),
   // Traces and screenshots of the failed tests, in the folder already uploaded by the CI on failure
   outputDir: `${process.env.SCREENSHOT_FOLDER ?? './screenshots'}/playwright`,
   // Campaigns share one shop and its database

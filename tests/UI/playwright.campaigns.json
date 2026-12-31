@@ -1,3 +1,4 @@
 [
-  "campaigns/functional/BO/00_login/**/*.ts"
+  "campaigns/functional/BO/00_login/**/*.ts",
+  "campaigns/functional/BO/01_dashboard/**/*.ts"
 ]

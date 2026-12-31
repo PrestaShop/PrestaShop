@@ -9,6 +9,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -18,10 +24,10 @@ let page: Page;
  * @param baseContext {string} String to identify the test
  */
 function enableMerchandiseReturns(baseContext: string = 'commonTests-enableMerchandiseReturnsTest'): void {
-  describe('PRE-TEST: Enable merchandise returns', async () => {
+  describe('PRE-TEST: Enable merchandise returns', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -29,8 +35,8 @@ function enableMerchandiseReturns(baseContext: string = 'commonTests-enableMerch
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -39,8 +45,8 @@ function enableMerchandiseReturns(baseContext: string = 'commonTests-enableMerch
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Customer Service > Merchandise Returns\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToMerchandiseReturnsPage', baseContext);
+    it('should go to \'Customer Service > Merchandise Returns\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToMerchandiseReturnsPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -53,8 +59,8 @@ function enableMerchandiseReturns(baseContext: string = 'commonTests-enableMerch
       expect(pageTitle).to.contains(boMerchandiseReturnsPage.pageTitle);
     });
 
-    it('should enable merchandise returns', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'enableReturns', baseContext);
+    it('should enable merchandise returns', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'enableReturns', baseContext);
 
       const result = await boMerchandiseReturnsPage.setOrderReturnStatus(page, true);
       expect(result).to.contains(boMerchandiseReturnsPage.successfulUpdateMessage);
@@ -67,10 +73,10 @@ function enableMerchandiseReturns(baseContext: string = 'commonTests-enableMerch
  * @param baseContext {string} String to identify the test
  */
 function disableMerchandiseReturns(baseContext: string = 'commonTests-disableMerchandiseReturnsTest'): void {
-  describe('POST-TEST: Disable merchandise returns', async () => {
+  describe('POST-TEST: Disable merchandise returns', () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -78,8 +84,8 @@ function disableMerchandiseReturns(baseContext: string = 'commonTests-disableMer
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -88,8 +94,8 @@ function disableMerchandiseReturns(baseContext: string = 'commonTests-disableMer
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Customer Service > Merchandise Returns\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToMerchandiseReturnsPageToDisable', baseContext);
+    it('should go to \'Customer Service > Merchandise Returns\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToMerchandiseReturnsPageToDisable', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -101,8 +107,8 @@ function disableMerchandiseReturns(baseContext: string = 'commonTests-disableMer
       expect(pageTitle).to.contains(boMerchandiseReturnsPage.pageTitle);
     });
 
-    it('should disable merchandise returns', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'disableReturns', baseContext);
+    it('should disable merchandise returns', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'disableReturns', baseContext);
 
       const result = await boMerchandiseReturnsPage.setOrderReturnStatus(page, false);
       expect(result).to.contains(boMerchandiseReturnsPage.successfulUpdateMessage);

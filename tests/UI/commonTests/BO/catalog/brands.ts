@@ -9,6 +9,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -19,12 +25,12 @@ let page: Page;
  * @param baseContext {string} String to identify the test
  */
 function opsBulkDeleteBrands(brandName: string, baseContext: string = 'commonTests-opsDeleteBrand'): void {
-  describe('Delete brand', async () => {
+  describe('Delete brand', () => {
     let numberOfBrands: number = 0;
     let numberOfBrandsToDelete: number = 0;
 
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -32,8 +38,8 @@ function opsBulkDeleteBrands(brandName: string, baseContext: string = 'commonTes
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -42,8 +48,8 @@ function opsBulkDeleteBrands(brandName: string, baseContext: string = 'commonTes
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Catalog > Brands & Suppliers\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToBrandsPage', baseContext);
+    it('should go to \'Catalog > Brands & Suppliers\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToBrandsPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -56,15 +62,15 @@ function opsBulkDeleteBrands(brandName: string, baseContext: string = 'commonTes
       expect(pageTitle).to.contains(boBrandsPage.pageTitle);
     });
 
-    it('should reset all filters', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFilterBefore', baseContext);
+    it('should reset all filters', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFilterBefore', baseContext);
 
       numberOfBrands = await boBrandsPage.resetAndGetNumberOfLines(page, 'manufacturer');
       expect(numberOfBrands).to.gt(0);
     });
 
-    it(`should filter by brand name '${brandName}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'filterToBulkDelete', baseContext);
+    it(`should filter by brand name '${brandName}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'filterToBulkDelete', baseContext);
 
       await boBrandsPage.filterBrands(page, 'input', 'name', brandName);
 
@@ -72,15 +78,15 @@ function opsBulkDeleteBrands(brandName: string, baseContext: string = 'commonTes
       expect(numberOfBrandsToDelete).to.be.above(0);
     });
 
-    it('should delete brands by Bulk Actions and check result', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'bulkDeleteFeatures', baseContext);
+    it('should delete brands by Bulk Actions and check result', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'bulkDeleteFeatures', baseContext);
 
       const textResult = await boBrandsPage.deleteWithBulkActions(page, 'manufacturer');
       expect(textResult).to.be.contains(boBrandsPage.successfulDeleteMessage);
     });
 
-    it('should reset all filters', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFilterAfter', baseContext);
+    it('should reset all filters', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFilterAfter', baseContext);
 
       const numberOfBrandsAfterDelete = await boBrandsPage.resetAndGetNumberOfLines(page, 'manufacturer');
       expect(numberOfBrandsAfterDelete).to.equal(numberOfBrands - numberOfBrandsToDelete);

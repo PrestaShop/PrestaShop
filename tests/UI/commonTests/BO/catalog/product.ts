@@ -11,6 +11,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -22,10 +28,10 @@ let numberOfProducts: number;
  * @param baseContext {string} String to identify the test
  */
 function createProductTest(productData: FakerProduct, baseContext: string = 'commonTests-createProductTest'): void {
-  describe(`PRE-TEST: Create product '${productData.name}'`, async () => {
+  describe(`PRE-TEST: Create product '${productData.name}'`, () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -33,8 +39,8 @@ function createProductTest(productData: FakerProduct, baseContext: string = 'com
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -43,8 +49,8 @@ function createProductTest(productData: FakerProduct, baseContext: string = 'com
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Catalog > Products\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToProductsPage', baseContext);
+    it('should go to \'Catalog > Products\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToProductsPage', baseContext);
 
       await boDashboardPage.goToSubMenu(page, boDashboardPage.catalogParentLink, boDashboardPage.productsLink);
       await boProductsPage.closeSfToolBar(page);
@@ -53,15 +59,15 @@ function createProductTest(productData: FakerProduct, baseContext: string = 'com
       expect(pageTitle).to.contains(boProductsPage.pageTitle);
     });
 
-    it('should click on \'New product\' button and check new product modal', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'clickOnNewProductButton', baseContext);
+    it('should click on \'New product\' button and check new product modal', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'clickOnNewProductButton', baseContext);
 
       const isModalVisible = await boProductsPage.clickOnNewProductButton(page);
       expect(isModalVisible).to.be.eq(true);
     });
 
-    it(`should choose '${productData.type} product'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'chooseTypeOfProduct', baseContext);
+    it(`should choose '${productData.type} product'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'chooseTypeOfProduct', baseContext);
 
       await boProductsPage.selectProductType(page, productData.type);
 
@@ -69,8 +75,8 @@ function createProductTest(productData: FakerProduct, baseContext: string = 'com
       expect(pageTitle).to.contains(boProductsCreatePage.pageTitle);
     });
 
-    it('should go to new product page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToNewProductPage', baseContext);
+    it('should go to new product page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToNewProductPage', baseContext);
 
       await boProductsPage.clickOnAddNewProduct(page);
 
@@ -78,8 +84,8 @@ function createProductTest(productData: FakerProduct, baseContext: string = 'com
       expect(pageTitle).to.contains(boProductsCreatePage.pageTitle);
     });
 
-    it('should create product', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'setProduct', baseContext);
+    it('should create product', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'setProduct', baseContext);
 
       await boProductsCreatePage.closeSfToolBar(page);
 
@@ -95,10 +101,10 @@ function createProductTest(productData: FakerProduct, baseContext: string = 'com
  * @param baseContext {string} String to identify the test
  */
 function deleteProductTest(productData: FakerProduct, baseContext: string = 'commonTests-deleteProductTest'): void {
-  describe(`POST-TEST: Delete product '${productData.name}'`, async () => {
+  describe(`POST-TEST: Delete product '${productData.name}'`, () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -106,8 +112,8 @@ function deleteProductTest(productData: FakerProduct, baseContext: string = 'com
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -116,8 +122,8 @@ function deleteProductTest(productData: FakerProduct, baseContext: string = 'com
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Catalog > Products\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToProductsPageToDelete', baseContext);
+    it('should go to \'Catalog > Products\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToProductsPageToDelete', baseContext);
 
       await boDashboardPage.goToSubMenu(page, boDashboardPage.catalogParentLink, boDashboardPage.productsLink);
 
@@ -125,8 +131,8 @@ function deleteProductTest(productData: FakerProduct, baseContext: string = 'com
       expect(pageTitle).to.contains(boProductsPage.pageTitle);
     });
 
-    it('should reset all filters', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFilters', baseContext);
+    it('should reset all filters', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFilters', baseContext);
 
       await boProductsPage.resetFilter(page);
 
@@ -134,22 +140,22 @@ function deleteProductTest(productData: FakerProduct, baseContext: string = 'com
       expect(numberOfProducts).to.be.above(0);
     });
 
-    it('should click on delete product button', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'clickOnDeleteProduct', baseContext);
+    it('should click on delete product button', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'clickOnDeleteProduct', baseContext);
 
       const isModalVisible: boolean = await boProductsPage.clickOnDeleteProductButton(page);
       expect(isModalVisible).to.eq(true);
     });
 
-    it('should delete product', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'deleteProduct', baseContext);
+    it('should delete product', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'deleteProduct', baseContext);
 
       const textMessage: string = await boProductsPage.clickOnConfirmDialogButton(page);
       expect(textMessage).to.equal(boProductsPage.successfulDeleteMessage);
     });
 
-    it('should reset filter', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFilter', baseContext);
+    it('should reset filter', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFilter', baseContext);
 
       const numberOfProductsAfterReset: number = await boProductsPage.resetAndGetNumberOfLines(page);
       expect(numberOfProductsAfterReset).to.be.above(0);
@@ -163,12 +169,12 @@ function deleteProductTest(productData: FakerProduct, baseContext: string = 'com
  * @param baseContext {string} String to identify the test
  */
 function bulkDeleteProductsTest(productName: string, baseContext: string = 'commonTests-bulkDeleteProductsTest'): void {
-  describe('POST-TEST: Bulk delete created products', async () => {
+  describe('POST-TEST: Bulk delete created products', () => {
     let numberOfProductsAfterFilter: number;
 
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -176,8 +182,8 @@ function bulkDeleteProductsTest(productName: string, baseContext: string = 'comm
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -186,8 +192,8 @@ function bulkDeleteProductsTest(productName: string, baseContext: string = 'comm
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Catalog > Products\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToProductsPageToBulkDelete', baseContext);
+    it('should go to \'Catalog > Products\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToProductsPageToBulkDelete', baseContext);
 
       await boDashboardPage.goToSubMenu(page, boDashboardPage.catalogParentLink, boDashboardPage.productsLink);
 
@@ -195,15 +201,15 @@ function bulkDeleteProductsTest(productName: string, baseContext: string = 'comm
       expect(pageTitle).to.contains(boProductsPage.pageTitle);
     });
 
-    it('should reset filter and get number of products', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'getNumberOfProduct', baseContext);
+    it('should reset filter and get number of products', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'getNumberOfProduct', baseContext);
 
       numberOfProducts = await boProductsPage.resetAndGetNumberOfLines(page);
       expect(numberOfProducts).to.be.above(0);
     });
 
-    it('should filter list by \'Name\' and check result', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'filterListByReference', baseContext);
+    it('should filter list by \'Name\' and check result', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'filterListByReference', baseContext);
 
       await boProductsPage.filterProducts(page, 'product_name', productName, 'input');
 
@@ -213,36 +219,36 @@ function bulkDeleteProductsTest(productName: string, baseContext: string = 'comm
       expect(textColumn).to.contains(productName);
     });
 
-    it('should select the products', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'selectProducts', baseContext);
+    it('should select the products', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'selectProducts', baseContext);
 
       const isBulkDeleteButtonEnabled = await boProductsPage.bulkSelectProducts(page);
       expect(isBulkDeleteButtonEnabled).to.be.eq(true);
     });
 
-    it('should click on bulk actions button', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'clickOnBulkActionsButton', baseContext);
+    it('should click on bulk actions button', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'clickOnBulkActionsButton', baseContext);
 
       const textMessage = await boProductsPage.clickOnBulkActionsProducts(page, 'delete');
       expect(textMessage).to.equal(`Deleting ${numberOfProductsAfterFilter} products`);
     });
 
-    it('should bulk delete products', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'bulkDeleteProducts', baseContext);
+    it('should bulk delete products', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'bulkDeleteProducts', baseContext);
 
       const textMessage = await boProductsPage.bulkActionsProduct(page, 'delete');
       expect(textMessage).to.equal(`Deleting ${numberOfProductsAfterFilter} / ${numberOfProductsAfterFilter} products`);
     });
 
-    it('should close progress modal', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'closeDeleteProgressModal', baseContext);
+    it('should close progress modal', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'closeDeleteProgressModal', baseContext);
 
       const isModalVisible = await boProductsPage.closeBulkActionsProgressModal(page, 'delete');
       expect(isModalVisible).to.be.eq(true);
     });
 
-    it('should reset filter and get number of products', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'checkNumberOfProduct', baseContext);
+    it('should reset filter and get number of products', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'checkNumberOfProduct', baseContext);
 
       const numberOfProductAfterBulkActions = await boProductsPage.resetAndGetNumberOfLines(page);
       expect(numberOfProductAfterBulkActions).to.be.equal(numberOfProducts - numberOfProductsAfterFilter);

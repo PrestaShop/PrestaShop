@@ -9,6 +9,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 let browserContext: BrowserContext;
 let page: Page;
@@ -37,10 +43,10 @@ function setFeatureFlag(featureFlag: string, expectedStatus: boolean, baseContex
       throw new Error(`The feature flag ${featureFlag} is not defined`);
   }
 
-  describe(`${expectedStatus ? 'Enable' : 'Disable'} the feature flag "${title}"`, async () => {
+  describe(`${expectedStatus ? 'Enable' : 'Disable'} the feature flag "${title}"`, () => {
     // before and after functions
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -48,8 +54,8 @@ function setFeatureFlag(featureFlag: string, expectedStatus: boolean, baseContex
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -58,8 +64,8 @@ function setFeatureFlag(featureFlag: string, expectedStatus: boolean, baseContex
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Advanced Parameters > New & Experimental Features\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToFeatureFlagPage', baseContext);
+    it('should go to \'Advanced Parameters > New & Experimental Features\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToFeatureFlagPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -72,8 +78,8 @@ function setFeatureFlag(featureFlag: string, expectedStatus: boolean, baseContex
       expect(pageTitle).to.contains(boFeatureFlagPage.pageTitle);
     });
 
-    it(`should ${expectedStatus ? 'enable' : 'disable'} "${title}"`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'setFeatureFlag', baseContext);
+    it(`should ${expectedStatus ? 'enable' : 'disable'} "${title}"`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'setFeatureFlag', baseContext);
 
       const successMessage = await boFeatureFlagPage.setFeatureFlag(page, featureFlag, expectedStatus);
       expect(successMessage).to.be.contain(boFeatureFlagPage.successfulUpdateMessage);

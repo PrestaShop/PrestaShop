@@ -68,6 +68,16 @@ npx playwright show-trace screenshots/playwright/<test folder>/trace.zip
 
 Playwright also writes `mochawesome-report/mochawesome.json`, in the format expected by the nightly board.
 
+To migrate a campaign:
+
+1. `npm run migrate:playwright -- campaigns/<folder>` (`--common` for common tests). A file using something the
+   script does not convert is left untouched with the reason: migrate it by hand.
+2. Rename the steps sharing a title in the same suite (listed by `npm run check:step-identifiers`): Playwright
+   refuses to load such a file. Never change a `testIdentifier`, the nightly board compares the executions with it.
+3. Add the folder to `playwright.campaigns.json`, and replace `test:specific` by `test:playwright` in its script.
+4. Check that `GENERATE_FAILED_STEPS=true npm run test:<campaign>` gives the same steps and `testIdentifier` values
+   as with Mocha.
+
 ## How to run the campaigns on GitHub
 
 The **UI tests campaigns** workflow (`.github/workflows/ui_tests.yml`) runs the campaigns on your fork of PrestaShop,

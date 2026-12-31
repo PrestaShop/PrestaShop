@@ -9,6 +9,12 @@ import {
   type Page,
   utilsPlaywright,
 } from '@prestashop-core/ui-testing';
+import {
+  after,
+  before,
+  describe,
+  it,
+} from '@utils/runner';
 
 /**
  * Function to delete attribute
@@ -16,14 +22,14 @@ import {
  * @param baseContext {string} String to identify the test
  */
 function opsBulkDeleteAttributes(attributeName: string, baseContext: string = 'commonTests-opsDeleteAttribute'): void {
-  describe('Delete attribute', async () => {
+  describe('Delete attribute', () => {
     let browserContext: BrowserContext;
     let page: Page;
     let numberOfAttributes: number = 0;
     let numberOfAttributesToDelete: number = 0;
 
-    before(async function () {
-      browserContext = await utilsPlaywright.createBrowserContext(this.browser);
+    before(async ({browser}) => {
+      browserContext = await utilsPlaywright.createBrowserContext(browser);
       page = await utilsPlaywright.newTab(browserContext);
     });
 
@@ -31,8 +37,8 @@ function opsBulkDeleteAttributes(attributeName: string, baseContext: string = 'c
       await utilsPlaywright.closeBrowserContext(browserContext);
     });
 
-    it('should login in BO', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'loginBO', baseContext);
+    it('should login in BO', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'loginBO', baseContext);
 
       await boLoginPage.goTo(page, global.BO.URL);
       await boLoginPage.successLogin(page, global.BO.EMAIL, global.BO.PASSWD);
@@ -41,8 +47,8 @@ function opsBulkDeleteAttributes(attributeName: string, baseContext: string = 'c
       expect(pageTitle).to.contains(boDashboardPage.pageTitle);
     });
 
-    it('should go to \'Catalog > Attributes & Features\' page', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'goToAttributesPage', baseContext);
+    it('should go to \'Catalog > Attributes & Features\' page', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'goToAttributesPage', baseContext);
 
       await boDashboardPage.goToSubMenu(
         page,
@@ -55,15 +61,15 @@ function opsBulkDeleteAttributes(attributeName: string, baseContext: string = 'c
       expect(pageTitle).to.contains(boAttributesPage.pageTitle);
     });
 
-    it('should reset all filters', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFilterBefore', baseContext);
+    it('should reset all filters', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFilterBefore', baseContext);
 
       numberOfAttributes = await boAttributesPage.resetAndGetNumberOfLines(page);
       expect(numberOfAttributes).to.gt(0);
     });
 
-    it(`should filter by attribute name '${attributeName}'`, async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'filterToBulkDelete', baseContext);
+    it(`should filter by attribute name '${attributeName}'`, async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'filterToBulkDelete', baseContext);
 
       await boAttributesPage.filterTable(page, 'name', attributeName);
 
@@ -71,15 +77,15 @@ function opsBulkDeleteAttributes(attributeName: string, baseContext: string = 'c
       expect(numberOfAttributesToDelete).to.be.above(0);
     });
 
-    it('should delete attributes by Bulk Actions and check result', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'bulkDeleteFeatures', baseContext);
+    it('should delete attributes by Bulk Actions and check result', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'bulkDeleteFeatures', baseContext);
 
       const textResult = await boAttributesPage.bulkDeleteAttributes(page);
       expect(textResult).to.be.contains(boAttributesPage.successfulDeleteMessage);
     });
 
-    it('should reset all filters', async function () {
-      await testContext.addContextItem(this, 'testIdentifier', 'resetFilterAfter', baseContext);
+    it('should reset all filters', async (stepContext) => {
+      await testContext.addContextItem(stepContext, 'testIdentifier', 'resetFilterAfter', baseContext);
 
       const numberOfAttributesAfterDelete = await boAttributesPage.resetAndGetNumberOfLines(page);
       expect(numberOfAttributesAfterDelete).to.equal(numberOfAttributes - numberOfAttributesToDelete);
