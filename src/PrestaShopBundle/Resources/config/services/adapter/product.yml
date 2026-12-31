@@ -143,6 +143,16 @@ services:
     autowire: true
     public: false
 
+  PrestaShop\PrestaShop\Adapter\Product\CatalogProductTypesChecker:
+    public: false
+    arguments:
+      - '@doctrine.dbal.default_connection'
+      - '%database_prefix%'
+
+  PrestaShop\PrestaShop\Core\Product\CatalogProductTypesCheckerInterface:
+    alias: 'PrestaShop\PrestaShop\Adapter\Product\CatalogProductTypesChecker'
+    public: false
+
   PrestaShop\PrestaShop\Adapter\Product\Repository\ProductRepository:
     autowire: true
     arguments:

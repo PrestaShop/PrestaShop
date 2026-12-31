@@ -401,6 +401,7 @@ services:
       - '@PrestaShop\PrestaShop\Core\Grid\Action\Row\AccessibilityChecker\ProductMultipleShopsAssociatedAccessibilityChecker'
       - '@PrestaShop\PrestaShop\Adapter\Security\Access'
       - '@prestashop.adapter.data_provider.employee'
+      - '@PrestaShop\PrestaShop\Core\Product\CatalogProductTypesCheckerInterface'
     public: true
 
   prestashop.core.grid.definition.factory.product.shops:

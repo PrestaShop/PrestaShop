@@ -35,10 +35,12 @@ use PrestaShop\PrestaShop\Core\Grid\Filter\Filter;
 use PrestaShop\PrestaShop\Core\Grid\Filter\FilterCollection;
 use PrestaShop\PrestaShop\Core\Grid\Filter\HiddenFilter;
 use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
+use PrestaShop\PrestaShop\Core\Product\CatalogProductTypesCheckerInterface;
 use PrestaShop\PrestaShop\Core\Security\AccessCheckerInterface;
 use PrestaShop\PrestaShop\Core\Security\Permission;
 use PrestaShop\PrestaShop\Core\Shop\ShopConstraintContextInterface;
 use PrestaShopBundle\Form\Admin\Sell\Product\ProductSearchAndResetType;
+use PrestaShopBundle\Form\Admin\Sell\Product\ProductTypeChoiceType;
 use PrestaShopBundle\Form\Admin\Type\IntegerMinMaxFilterType;
 use PrestaShopBundle\Form\Admin\Type\NumberMinMaxFilterType;
 use PrestaShopBundle\Form\Admin\Type\ReorderPositionsButtonType;
@@ -96,7 +98,8 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
         AccessibilityCheckerInterface $singleShopChecker,
         AccessibilityCheckerInterface $multipleShopsChecker,
         protected readonly AccessCheckerInterface $accessChecker,
-        protected readonly ContextEmployeeProviderInterface $contextEmployerProvider
+        protected readonly ContextEmployeeProviderInterface $contextEmployerProvider,
+        protected readonly ?CatalogProductTypesCheckerInterface $catalogProductTypesChecker = null
     ) {
         parent::__construct($hookDispatcher);
         $this->configuration = $configuration;
@@ -268,6 +271,18 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                 ])
             )
         ;
+
+        if ($this->displaysProductType()) {
+            $columns->addAfter(
+                'category',
+                (new DataColumn('product_type'))
+                    ->setName($this->trans('Type', [], 'Admin.Catalog.Feature'))
+                    ->setOptions([
+                        'field' => 'product_type_label',
+                        'sortable' => false,
+                    ])
+            );
+        }
 
         if ($this->configuration->get('PS_STOCK_MANAGEMENT')) {
             $columns->addAfter(
@@ -585,6 +600,13 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
                     ->setAssociatedColumn('actions')
             );
 
+        if ($this->displaysProductType()) {
+            $filters->add(
+                (new Filter('product_type', ProductTypeChoiceType::class))
+                    ->setAssociatedColumn('product_type')
+            );
+        }
+
         if ($this->configuration->get('PS_STOCK_MANAGEMENT')) {
             $filters
                 ->add(
@@ -609,6 +631,14 @@ class ProductGridDefinitionFactory extends AbstractGridDefinitionFactory
         }
 
         return $filters;
+    }
+
+    /**
+     * The type column and filter are pointless on a catalog with a single product type.
+     */
+    protected function displaysProductType(): bool
+    {
+        return null === $this->catalogProductTypesChecker || $this->catalogProductTypesChecker->hasSeveralProductTypes();
     }
 
     /**
