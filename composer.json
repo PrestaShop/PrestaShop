@@ -90,7 +90,7 @@
         "prestashop/ps_distributionapiclient": "^2.1",
         "prestashop/ps_emailalerts": "^3",
         "prestashop/ps_emailsubscription": "^3.0",
-        "prestashop/ps_facetedsearch": "^5.1.0",
+        "prestashop/ps_facetedsearch": "dev-postgresql-support",
         "prestashop/ps_faviconnotificationbo": "^2",
         "prestashop/ps_featuredproducts": "^3",
         "prestashop/ps_googleanalytics": "^6",
@@ -221,6 +221,10 @@
         "ps_apiresources": {
             "type": "vcs",
             "url": "https://github.com/jolelievre/ps_apiresources"
+        },
+        "ps_facetedsearch": {
+            "type": "vcs",
+            "url": "https://github.com/Progi1984/ps_facetedsearch"
         }
     },
     "minimum-stability": "dev",

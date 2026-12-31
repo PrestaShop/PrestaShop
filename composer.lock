@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3a7d71cdfd4dc350bac50dadc6f6e14e",
+    "content-hash": "e924cb8e38b52b924a7ed0da3f0cafb8",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -6155,16 +6155,16 @@
         },
         {
             "name": "prestashop/ps_facetedsearch",
-            "version": "5.1.0",
+            "version": "dev-postgresql-support",
             "source": {
                 "type": "git",
-                "url": "https://github.com/PrestaShop/ps_facetedsearch.git",
-                "reference": "0dca74b90185277ed532b2484df97f29973cc1ad"
+                "url": "https://github.com/Progi1984/ps_facetedsearch.git",
+                "reference": "6734885dc9e27f2d0cd558cf30a9a9f00444b486"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/PrestaShop/ps_facetedsearch/zipball/0dca74b90185277ed532b2484df97f29973cc1ad",
-                "reference": "0dca74b90185277ed532b2484df97f29973cc1ad",
+                "url": "https://api.github.com/repos/Progi1984/ps_facetedsearch/zipball/6734885dc9e27f2d0cd558cf30a9a9f00444b486",
+                "reference": "6734885dc9e27f2d0cd558cf30a9a9f00444b486",
                 "shasum": ""
             },
             "require": {
@@ -6179,15 +6179,22 @@
             "type": "prestashop-module",
             "autoload": {
                 "psr-4": {
+                    "PrestaShop\\Module\\FacetedSearch\\Controller\\": "src/Controller/",
                     "PrestaShop\\Module\\FacetedSearch\\": "src/",
-                    "PrestaShop\\Module\\FacetedSearch\\Tests\\": "tests/php/FacetedSearch",
-                    "PrestaShop\\Module\\FacetedSearch\\Controller\\": "src/Controller/"
+                    "PrestaShop\\Module\\FacetedSearch\\Tests\\": "tests/php/FacetedSearch"
                 },
                 "classmap": [
                     "ps_facetedsearch.php"
                 ]
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "scripts": {
+                "test": [
+                    "@php -d date.timezone=UTC ./vendor/bin/phpunit -c tests/php/phpunit.xml"
+                ],
+                "lint": [
+                    "php-cs-fixer fix --no-interaction --dry-run --diff"
+                ]
+            },
             "license": [
                 "AFL-3.0"
             ],
@@ -6200,10 +6207,9 @@
             "description": "PrestaShop module ps_facetedsearch",
             "homepage": "https://github.com/PrestaShop/ps_facetedsearch",
             "support": {
-                "issues": "https://github.com/PrestaShop/ps_facetedsearch/issues",
-                "source": "https://github.com/PrestaShop/ps_facetedsearch/tree/v5.0.1"
+                "source": "https://github.com/Progi1984/ps_facetedsearch/tree/postgresql-support"
             },
-            "time": "2026-09-10T09:58:23+00:00"
+            "time": "2026-12-31T10:14:14+00:00"
         },
         {
             "name": "prestashop/ps_faviconnotificationbo",
@@ -18816,7 +18822,8 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
-        "prestashop/ps_apiresources": 20
+        "prestashop/ps_apiresources": 20,
+        "prestashop/ps_facetedsearch": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
