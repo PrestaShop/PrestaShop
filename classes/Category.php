@@ -936,11 +936,13 @@ class CategoryCore extends ObjectModel
     public function getSubCategories($idLang, $active = true)
     {
         $sqlGroupsWhere = '';
-        $sqlGroupsJoin = '';
         if (Group::isFeatureActive()) {
-            $sqlGroupsJoin = 'LEFT JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'category_group') . ' cg ON (cg.id_category = c.id_category)';
             $groups = FrontController::getCurrentCustomerGroups();
-            $sqlGroupsWhere = 'AND cg.id_group ' . (count($groups) ? 'IN (' . implode(',', $groups) . ')' : '=' . (int) Configuration::get('PS_UNIDENTIFIED_GROUP'));
+            $sqlGroupsWhere = 'AND EXISTS (
+                SELECT 1 FROM ' . Db::quoteIdentifier(_DB_PREFIX_ . 'category_group') . ' cg
+                WHERE cg.id_category = c.id_category
+                AND cg.id_group ' . (count($groups) ? 'IN (' . implode(',', $groups) . ')' : '=' . (int) Configuration::get('PS_UNIDENTIFIED_GROUP')) . '
+            )';
         }
 
         $result = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
@@ -948,11 +950,9 @@ class CategoryCore extends ObjectModel
 		FROM ' . Db::quoteIdentifier(_DB_PREFIX_ . 'category') . ' c
 		' . Shop::addSqlAssociation('category', 'c') . '
 		LEFT JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'category_lang') . ' cl ON (c.id_category = cl.id_category AND id_lang = ' . (int) $idLang . ' ' . Shop::addSqlRestrictionOnLang('cl') . ')
-		' . $sqlGroupsJoin . '
 		WHERE id_parent = ' . (int) $this->id . '
 		' . ($active ? 'AND active = 1' : '') . '
 		' . $sqlGroupsWhere . '
-		GROUP BY c.id_category
 		ORDER BY level_depth ASC, category_shop.position ASC');
 
         foreach ($result as &$row) {

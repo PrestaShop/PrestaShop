@@ -4375,8 +4375,9 @@ class ProductCore extends ObjectModel
         $id_lang = Context::getContext()->language->id;
 
         $check_stock = !Configuration::get('PS_DISP_UNAVAILABLE_ATTR');
+        $availableCombinations = 'SUM(CASE WHEN stock.quantity > 0 THEN 1 ELSE 0 END)';
         if (!$res = Db::getInstance()->executeS(
-            'SELECT pa.id_product, a.color, pac.id_product_attribute, ' . ($check_stock ? 'SUM(CASE WHEN stock.quantity > 0 THEN 1 ELSE 0 END)' : '0') . ' qty, a.id_attribute, al.name, CASE WHEN color = \'\' THEN a.id_attribute ELSE color END group_by
+            'SELECT pa.id_product, a.color, MIN(pac.id_product_attribute) id_product_attribute, ' . ($check_stock ? $availableCombinations : '0') . ' qty, a.id_attribute, al.name, CASE WHEN color = \'\' THEN CONCAT(a.id_attribute, \'\') ELSE color END group_by
             FROM ' . Db::quoteIdentifier(_DB_PREFIX_ . 'product_attribute') . ' pa
             ' . Shop::addSqlAssociation('product_attribute', 'pa') .
             ($check_stock ? Product::sqlStock('pa', 'pa') : '') . '
@@ -4385,8 +4386,8 @@ class ProductCore extends ObjectModel
             JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'attribute_lang') . ' al ON (a.id_attribute = al.id_attribute AND al.id_lang = ' . (int) $id_lang . ')
             JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'attribute_group') . ' ag ON (a.id_attribute_group = ag.id_attribute_group)
             WHERE pa.id_product IN (' . implode(',', array_map('intval', $products)) . ') AND ag.is_color_group = 1
-            GROUP BY pa.id_product, a.id_attribute, group_by
-            ' . ($check_stock ? 'HAVING qty > 0' : '') . '
+            GROUP BY pa.id_product, a.id_attribute, al.name, group_by
+            ' . ($check_stock ? 'HAVING ' . $availableCombinations . ' > 0' : '') . '
             ORDER BY a.position ASC;'
         )) {
             return false;
