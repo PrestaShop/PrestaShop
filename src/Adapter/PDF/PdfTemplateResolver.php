@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace PrestaShop\PrestaShop\Adapter\PDF;
 
 use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
+use PrestaShop\PrestaShop\Core\PDF\Exception\PdfException;
 use Twig\Environment;
 
 /**
@@ -52,6 +53,8 @@ final class PdfTemplateResolver
      *
      * @param string[] $templateNames tried in order
      * @param array<string, mixed> $variables
+     *
+     * @throws PdfException when none of the templates exists
      */
     public function renderFirstExisting(array $templateNames, array $variables, string $themeName): string
     {
@@ -67,7 +70,8 @@ final class PdfTemplateResolver
             }
         }
 
-        return '';
+        // A Smarty template (.tpl), like an invoice model added by a theme, is not a Twig template
+        throw new PdfException(sprintf('No Twig PDF template found for "%s" in the core, the "%s" theme or a module.', implode('", "', $templateNames), $themeName));
     }
 
     private function resolvePath(string $templateName, string $themeName): ?string

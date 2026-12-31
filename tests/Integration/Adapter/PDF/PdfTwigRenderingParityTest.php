@@ -29,6 +29,7 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\IssuePartialRefundCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\UpdateOrderStatusCommand;
 use PrestaShop\PrestaShop\Core\Domain\Order\VoucherRefundType;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\OrderReturnStateSettings;
+use PrestaShop\PrestaShop\Core\PDF\Exception\PdfException;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentBuilderInterface;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentInterface;
 use Product;
@@ -154,6 +155,16 @@ class PdfTwigRenderingParityTest extends KernelTestCase
 
         self::assertStringContainsString('Legal text of shop ' . $orderShopId, $content);
         self::assertStringContainsString('Invoice hook of shop ' . $orderShopId, $content);
+    }
+
+    public function testInvoiceWithASmartyInvoiceModelIsNotRenderedEmpty(): void
+    {
+        $orderInvoice = $this->markOrderAsPaid();
+        // An invoice model a theme ships as pdf/invoice-custom.tpl
+        Configuration::updateValue('PS_INVOICE_MODEL', 'invoice-custom');
+
+        $this->expectException(PdfException::class);
+        $this->getDocumentBuilder('prestashop.adapter.pdf.document_builder.invoice')->build($orderInvoice, false);
     }
 
     public function testCustomizedProductMatchesTheLegacyTemplates(): void

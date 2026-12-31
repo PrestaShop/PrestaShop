@@ -11,6 +11,7 @@ namespace Tests\Unit\Adapter\PDF;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\PDF\PdfTemplateResolver;
 use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
+use PrestaShop\PrestaShop\Core\PDF\Exception\PdfException;
 use Symfony\Component\Filesystem\Filesystem;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
@@ -88,11 +89,19 @@ class PdfTemplateResolverTest extends TestCase
         $this->assertSame('core Modified', $resolver->render('header', ['title' => 'Invoice'], 'theme-without-pdf-templates'));
     }
 
-    public function testRenderWithUnknownTemplateReturnsEmptyString(): void
+    public function testRenderWithUnknownTemplateThrows(): void
     {
         $resolver = $this->createResolver($this->createMock(HookDispatcherInterface::class));
 
-        $this->assertSame('', $resolver->render('unknown', [], 'theme-without-pdf-templates'));
+        $this->expectException(PdfException::class);
+        $resolver->render('unknown', [], 'theme-without-pdf-templates');
+    }
+
+    public function testRenderFirstExistingRendersTheFirstExistingTemplate(): void
+    {
+        $resolver = $this->createResolver($this->createMock(HookDispatcherInterface::class));
+
+        $this->assertSame('core Invoice', $resolver->renderFirstExisting(['header.FR', 'header'], ['title' => 'Invoice'], 'theme-without-pdf-templates'));
     }
 
     private function createResolver(HookDispatcherInterface $hookDispatcher): PdfTemplateResolver
