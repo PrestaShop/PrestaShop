@@ -13,17 +13,17 @@ use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Module\ModuleCollection;
+use PrestaShop\PrestaShop\Core\Module\ModuleInterface;
 use PrestaShop\PrestaShop\Core\Module\ModuleRepository;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Routing\Router;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 use Symfony\Component\Translation\Translator;
 use Tests\Integration\Utility\LoginTrait;
-use Tests\Unit\Core\Configuration\MockConfigurationTrait;
 
 class ModuleControllerTest extends WebTestCase
 {
-    use MockConfigurationTrait;
     use LoginTrait;
 
     /**
@@ -54,8 +54,10 @@ class ModuleControllerTest extends WebTestCase
 
         Context::setInstanceForTesting($this->context->getContext());
 
-        // Enable debug mode
-        $configurationMock = $this->mockConfiguration([
+        // Mock the configuration so that unknown keys fall back to the provided default instead of
+        // throwing, allowing the full admin request lifecycle - which reads many configuration
+        // entries - to run without having to list every single one here.
+        $configurationValues = [
             '_PS_MODE_DEMO_' => true,
             '_PS_ROOT_DIR_' => _PS_ROOT_DIR_,
             '_PS_MODULE_DIR_' => _PS_ROOT_DIR_ . '/tests/Resources/modules/',
@@ -66,14 +68,24 @@ class ModuleControllerTest extends WebTestCase
             'PS_SSL_ENABLED' => '0',
             'PS_CURRENCY_DEFAULT' => '1',
             'PS_COUNTRY_DEFAULT' => '1',
-        ], null, Configuration::class);
+        ];
+        $configurationMock = $this->createMock(Configuration::class);
+        $configurationMock
+            ->method('get')
+            ->willReturnCallback(static function ($name, $default = null) use ($configurationValues) {
+                return $configurationValues[$name] ?? $default;
+            });
 
         self::$kernel->getContainer()->set('prestashop.adapter.legacy.configuration', $configurationMock);
         self::$kernel->getContainer()->set(ConfigurationInterface::class, $configurationMock);
         self::$kernel->getContainer()->set(Configuration::class, $configurationMock);
 
+        $instancelessModule = $this->createMock(ModuleInterface::class);
+        $instancelessModule->method('getInstance')->willReturn(null);
+
         $moduleRepository = $this->createMock(ModuleRepository::class);
         $moduleRepository->method('getList')->willReturn(new ModuleCollection());
+        $moduleRepository->method('getModule')->willReturn($instancelessModule);
         self::$kernel->getContainer()->set(ModuleRepository::class, $moduleRepository);
     }
 
@@ -114,5 +126,35 @@ class ModuleControllerTest extends WebTestCase
 
         $this->assertArrayHasKey('msg', $decodedContent);
         $this->assertEquals('This functionality has been disabled.', $decodedContent['msg']);
+    }
+
+    /**
+     * @dataProvider getMissingModuleNames
+     */
+    public function testConfigureMissingModuleRedirectsToModuleManager(string $moduleName): void
+    {
+        $this->client->request('GET', $this->router->generate('admin_module_configure_action', [
+            'module_name' => $moduleName,
+        ]));
+
+        $response = $this->client->getResponse();
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame(
+            parse_url($this->router->generate('admin_module_manage'), PHP_URL_PATH),
+            parse_url((string) $response->headers->get('Location'), PHP_URL_PATH)
+        );
+        $session = $this->client->getRequest()->getSession();
+        $this->assertInstanceOf(FlashBagAwareSessionInterface::class, $session);
+        $this->assertSame(
+            [sprintf('The module "%s" cannot be found', $moduleName)],
+            $session->getFlashBag()->peek('error')
+        );
+    }
+
+    public static function getMissingModuleNames(): iterable
+    {
+        yield 'unknown module' => ['unknown_module'];
+        // Without a token in the URL, a parameter concatenated to the link ends up in the module name
+        yield 'parameter glued to the module name' => ['psgdpr&page=dataConsent'];
     }
 }
