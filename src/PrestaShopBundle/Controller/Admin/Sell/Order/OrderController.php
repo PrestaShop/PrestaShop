@@ -12,13 +12,16 @@ use InvalidArgumentException;
 use PrestaShop\PrestaShop\Adapter\Currency\CurrencyDataProvider;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Adapter\Order\Repository\OrderRepository;
+use PrestaShop\PrestaShop\Adapter\PDF\CreditSlipPdfGenerator;
 use PrestaShop\PrestaShop\Adapter\PDF\DeliverySlipPdfGenerator;
 use PrestaShop\PrestaShop\Adapter\PDF\OrderInvoicePdfGenerator;
+use PrestaShop\PrestaShop\Adapter\PDF\ShipmentDeliverySlipPdfGenerator;
 use PrestaShop\PrestaShop\Adapter\Tools;
 use PrestaShop\PrestaShop\Core\Action\ActionsBarButtonsCollection;
 use PrestaShop\PrestaShop\Core\Domain\Carrier\Query\GetCarriersForProduct;
 use PrestaShop\PrestaShop\Core\Domain\Cart\Query\GetCartForOrderCreation;
 use PrestaShop\PrestaShop\Core\Domain\CartRule\Exception\InvalidCartRuleDiscountValueException;
+use PrestaShop\PrestaShop\Core\Domain\CreditSlip\ValueObject\CreditSlipId;
 use PrestaShop\PrestaShop\Core\Domain\CustomerMessage\Command\AddOrderCustomerMessageCommand;
 use PrestaShop\PrestaShop\Core\Domain\CustomerMessage\Exception\CannotSendEmailException;
 use PrestaShop\PrestaShop\Core\Domain\CustomerMessage\Exception\CustomerMessageConstraintException;
@@ -93,7 +96,8 @@ use PrestaShop\PrestaShop\Core\Grid\GridFactory;
 use PrestaShop\PrestaShop\Core\Grid\GridFactoryInterface;
 use PrestaShop\PrestaShop\Core\Kpi\Row\KpiRowFactoryInterface;
 use PrestaShop\PrestaShop\Core\Order\OrderSiblingProviderInterface;
-use PrestaShop\PrestaShop\Core\PDF\PDFGeneratorInterface;
+use PrestaShop\PrestaShop\Core\PDF\Exception\MissingDataException;
+use PrestaShop\PrestaShop\Core\PDF\GeneratedPdf;
 use PrestaShop\PrestaShop\Core\Search\Filters\OrderFilters;
 use PrestaShop\PrestaShop\Core\Search\Filters\ShipmentFilters;
 use PrestaShopBundle\Component\CsvResponse;
@@ -313,17 +317,7 @@ class OrderController extends PrestaShopAdminController
         int $orderId,
         #[Autowire(service: 'prestashop.adapter.pdf.order_invoice_pdf_generator')] OrderInvoicePdfGenerator $invoicePdfGenerator,
     ): Response {
-        $generatedPdf = $invoicePdfGenerator->generatePDFForResponse([$orderId]);
-
-        $response = new Response($generatedPdf->getContent());
-        $disposition = HeaderUtils::makeDisposition(
-            HeaderUtils::DISPOSITION_ATTACHMENT,
-            $generatedPdf->getFileName()
-        );
-        $response->headers->set('Content-Type', 'application/pdf');
-        $response->headers->set('Content-Disposition', $disposition);
-
-        return $response;
+        return $this->createPdfResponse($invoicePdfGenerator->generatePDFForResponse([$orderId]));
     }
 
     /**
@@ -336,17 +330,23 @@ class OrderController extends PrestaShopAdminController
         int $orderId,
         #[Autowire(service: 'prestashop.adapter.pdf.delivery_slip_pdf_generator')] DeliverySlipPdfGenerator $deliverySlipPdfGenerator,
     ): Response {
-        $generatedPdf = $deliverySlipPdfGenerator->generatePDFForResponse([$orderId]);
+        return $this->createPdfResponse($deliverySlipPdfGenerator->generatePDFForResponse([$orderId]));
+    }
 
-        $response = new Response($generatedPdf->getContent());
-        $disposition = HeaderUtils::makeDisposition(
-            HeaderUtils::DISPOSITION_ATTACHMENT,
-            $generatedPdf->getFileName()
-        );
-        $response->headers->set('Content-Type', 'application/pdf');
-        $response->headers->set('Content-Disposition', $disposition);
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_orders_index')]
+    public function generateCreditSlipPdfAction(
+        int $creditSlipId,
+        #[Autowire(service: 'prestashop.adapter.pdf.credit_slip_pdf_generator')] CreditSlipPdfGenerator $creditSlipPdfGenerator,
+    ): Response {
+        try {
+            return $this->createPdfResponse($creditSlipPdfGenerator->generatePDFForResponse([new CreditSlipId($creditSlipId)]));
+        } catch (CoreException $e) {
+            $this->addFlash('error', $this->getErrorMessageForException($e, [
+                MissingDataException::class => $this->trans('The object cannot be loaded (or found).', [], 'Admin.Notifications.Error'),
+            ]));
+        }
 
-        return $response;
+        return $this->redirectToRoute('admin_orders_index');
     }
 
     /**
@@ -355,21 +355,21 @@ class OrderController extends PrestaShopAdminController
     #[AdminSecurity("is_granted('read', 'AdminOrders')", message: 'You do not have permission to view this.', redirectRoute: 'admin_orders_index')]
     public function generateShipmentDeliverySlipPdfAction(
         int $shipmentId,
-        #[Autowire(service: 'prestashop.adapter.pdf.shipment_delivery_slip_pdf_generator')] PDFGeneratorInterface $shipmentDeliverySlipPdfGenerator,
-    ): BinaryFileResponse {
-        return new BinaryFileResponse($shipmentDeliverySlipPdfGenerator->generatePDF([$shipmentId]));
+        #[Autowire(service: 'prestashop.adapter.pdf.shipment_delivery_slip_pdf_generator')] ShipmentDeliverySlipPdfGenerator $shipmentDeliverySlipPdfGenerator,
+    ): Response {
+        return $this->createPdfResponse($shipmentDeliverySlipPdfGenerator->generatePDFForResponse([$shipmentId]));
     }
 
     /**
      * Generate delivery slip PDF for multiple shipments or all shipments of an order
      *
-     * @return BinaryFileResponse|RedirectResponse
+     * @return Response|RedirectResponse
      */
     #[AdminSecurity("is_granted('read', 'AdminOrders')", message: 'You do not have permission to view this.', redirectRoute: 'admin_orders_index')]
     public function generateShipmentsDeliverySlipPdfAction(
         Request $request,
         int $orderId,
-        #[Autowire(service: 'prestashop.adapter.pdf.shipment_delivery_slip_pdf_generator')] PDFGeneratorInterface $shipmentDeliverySlipPdfGenerator,
+        #[Autowire(service: 'prestashop.adapter.pdf.shipment_delivery_slip_pdf_generator')] ShipmentDeliverySlipPdfGenerator $shipmentDeliverySlipPdfGenerator,
     ) {
         $shipmentIds = $request->isMethod('POST')
             ? $request->request->all('shipmentIds')
@@ -395,7 +395,7 @@ class OrderController extends PrestaShopAdminController
             return $this->redirectToRoute('admin_orders_view');
         }
 
-        return new BinaryFileResponse($shipmentDeliverySlipPdfGenerator->generatePDF($shipmentIds));
+        return $this->createPdfResponse($shipmentDeliverySlipPdfGenerator->generatePDFForResponse($shipmentIds));
     }
 
     /**
@@ -2564,5 +2564,17 @@ class OrderController extends PrestaShopAdminController
         $shipments = $this->dispatchQuery(new GetOrderShipments($orderId, true));
 
         return count($shipments) > 0;
+    }
+
+    private function createPdfResponse(GeneratedPdf $generatedPdf): Response
+    {
+        $response = new Response($generatedPdf->getContent());
+        $response->headers->set('Content-Type', 'application/pdf');
+        $response->headers->set('Content-Disposition', HeaderUtils::makeDisposition(
+            HeaderUtils::DISPOSITION_ATTACHMENT,
+            $generatedPdf->getFileName()
+        ));
+
+        return $response;
     }
 }

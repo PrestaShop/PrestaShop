@@ -173,7 +173,24 @@ class AdminPdfControllerCore extends AdminController
 
     public function generatePDF($object, $template)
     {
-        $pdf = new PDF($object, $template, Context::getContext()->smarty);
-        $pdf->render();
+        $generatorServiceIds = [
+            PDF::TEMPLATE_DELIVERY_SLIP => 'prestashop.adapter.pdf.generator.delivery_slip',
+            PDF::TEMPLATE_INVOICE => 'prestashop.adapter.pdf.generator.invoice',
+            PDF::TEMPLATE_ORDER_SLIP => 'prestashop.adapter.pdf.generator.credit_slip',
+        ];
+        if (!isset($generatorServiceIds[$template])) {
+            $pdf = new PDF($object, $template, Context::getContext()->smarty);
+            $pdf->render();
+
+            return;
+        }
+
+        // The generator service picks the Twig or the legacy rendering, following the pdf_twig_renderer feature flag
+        if ($object instanceof Iterator) {
+            $objects = iterator_to_array($object, false);
+        } else {
+            $objects = is_array($object) ? $object : [$object];
+        }
+        SymfonyContainer::getInstance()->get($generatorServiceIds[$template])->generatePDF($objects);
     }
 }

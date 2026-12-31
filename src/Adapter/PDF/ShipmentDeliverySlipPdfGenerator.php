@@ -1,16 +1,16 @@
 <?php
-
 /**
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace PrestaShop\PrestaShop\Adapter\PDF;
 
-use Context;
 use Order;
-use PDF;
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
+use PrestaShop\PrestaShop\Core\PDF\GeneratedPdf;
 use PrestaShop\PrestaShop\Core\PDF\PDFGeneratorInterface;
 use PrestaShopBundle\Entity\Repository\ShipmentRepository;
 use RuntimeException;
@@ -24,28 +24,35 @@ use Validate;
  */
 final class ShipmentDeliverySlipPdfGenerator implements PDFGeneratorInterface
 {
-    /**
-     * @var TranslatorInterface
-     */
-    private $translator;
-
-    /**
-     * @var ShipmentRepository
-     */
-    private $shipmentRepository;
-
     public function __construct(
-        TranslatorInterface $translator,
-        ShipmentRepository $shipmentRepository
+        private readonly TranslatorInterface $translator,
+        private readonly ShipmentRepository $shipmentRepository,
+        private readonly PDFGenerator $pdfGenerator
     ) {
-        $this->translator = $translator;
-        $this->shipmentRepository = $shipmentRepository;
     }
 
     /**
      * {@inheritdoc}
      */
     public function generatePDF(array $shipmentIds): string
+    {
+        return $this->pdfGenerator->generatePDF($this->getShipmentData($shipmentIds));
+    }
+
+    /**
+     * @param array<int|string> $shipmentIds
+     */
+    public function generatePDFForResponse(array $shipmentIds): GeneratedPdf
+    {
+        return $this->pdfGenerator->generatePDFForResponse($this->getShipmentData($shipmentIds));
+    }
+
+    /**
+     * @param array<int|string> $shipmentIds
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    private function getShipmentData(array $shipmentIds): array
     {
         if (empty($shipmentIds)) {
             throw new CoreException($this->translator->trans(
@@ -95,9 +102,6 @@ final class ShipmentDeliverySlipPdfGenerator implements PDFGeneratorInterface
             ];
         }
 
-        // The PDF class will iterate through the collection and call HTMLTemplateShipmentDeliverySlip for each
-        $pdf = new PDF($shipmentData, PDF::TEMPLATE_SHIPMENT_DELIVERY_SLIP, Context::getContext()->smarty);
-
-        return $pdf->render(true);
+        return $shipmentData;
     }
 }
