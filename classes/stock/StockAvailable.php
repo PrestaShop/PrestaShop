@@ -660,16 +660,27 @@ class StockAvailableCore extends ObjectModel
                 WHERE pas.id_product_attribute = shared.id_product_attribute AND pas.id_shop = ' . $idShop . '
             ))';
 
-            if (!$db->execute('
-                UPDATE ' . _DB_PREFIX_ . 'stock_available sa
-                INNER JOIN ' . _DB_PREFIX_ . 'product_shop ps ON ps.id_product = sa.id_product' . $scope . '
-                INNER JOIN ' . _DB_PREFIX_ . 'stock_available shared
-                    ON shared.id_product = sa.id_product
+            $sharedRowCondition = 'shared.id_product = sa.id_product
                     AND shared.id_product_attribute = sa.id_product_attribute
-                    AND shared.id_shop = 0 AND shared.id_shop_group = ' . (int) $idShopGroup . '
-                SET sa.quantity = 0
-                WHERE sa.id_shop = ' . $idShop . ' AND sa.id_shop_group = 0
-                    ' . $attributeAssociation
+                    AND shared.id_shop = 0 AND shared.id_shop_group = ' . (int) $idShopGroup;
+            // PostgreSQL has no UPDATE with JOIN, and MySQL cannot read the updated table in a subquery
+            if (_DB_TYPE_ == 'pgsql') {
+                $resetQuery = 'UPDATE ' . _DB_PREFIX_ . 'stock_available sa
+                    SET quantity = 0
+                    FROM ' . _DB_PREFIX_ . 'product_shop ps, ' . _DB_PREFIX_ . 'stock_available shared
+                    WHERE ps.id_product = sa.id_product' . $scope . '
+                    AND ' . $sharedRowCondition;
+            } else {
+                $resetQuery = 'UPDATE ' . _DB_PREFIX_ . 'stock_available sa
+                    INNER JOIN ' . _DB_PREFIX_ . 'product_shop ps ON ps.id_product = sa.id_product' . $scope . '
+                    INNER JOIN ' . _DB_PREFIX_ . 'stock_available shared ON ' . $sharedRowCondition . '
+                    SET sa.quantity = 0
+                    WHERE 1 = 1';
+            }
+
+            if (!$db->execute($resetQuery . '
+                AND sa.id_shop = ' . $idShop . ' AND sa.id_shop_group = 0
+                ' . $attributeAssociation
             )) {
                 return false;
             }

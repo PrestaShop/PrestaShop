@@ -1817,15 +1817,21 @@ class WebserviceRequestCore
                             $insertKeyword = _DB_TYPE_ == 'pgsql' ? 'INSERT' : 'INSERT IGNORE';
                             $onConflict = _DB_TYPE_ == 'pgsql' ? ' ON CONFLICT (id_shop, ' . Db::quoteIdentifier($idColumn) . ') DO NOTHING' : '';
 
-                            $sql = $insertKeyword . ' INTO ' . Db::quoteIdentifier($assocTableName) . ' (id_shop, ' . Db::quoteIdentifier($idColumn) . ') VALUES ';
-                            foreach (self::$shopIDs as $id) {
-                                $sql .= '(' . (int) $id . ',' . (int) $object->id . ')';
-                                if ($id != end(self::$shopIDs)) {
-                                    $sql .= ', ';
+                            // PostgreSQL checks NOT NULL columns before ON CONFLICT, so existing rows are left out
+                            $associatedShopIds = array_map('intval', array_column(Db::getInstance()->executeS(
+                                'SELECT id_shop FROM ' . Db::quoteIdentifier($assocTableName) . ' WHERE ' . Db::quoteIdentifier($idColumn) . ' = ' . (int) $object->id
+                            ) ?: [], 'id_shop'));
+                            $missingShopIds = array_diff(array_map('intval', self::$shopIDs), $associatedShopIds);
+                            if (!empty($missingShopIds)) {
+                                $values = [];
+                                foreach ($missingShopIds as $id) {
+                                    $values[] = '(' . $id . ',' . (int) $object->id . ')';
                                 }
+                                Db::getInstance()->execute(
+                                    $insertKeyword . ' INTO ' . Db::quoteIdentifier($assocTableName) . ' (id_shop, ' . Db::quoteIdentifier($idColumn) . ') VALUES '
+                                    . implode(', ', $values) . $onConflict
+                                );
                             }
-                            $sql .= $onConflict;
-                            Db::getInstance()->execute($sql);
                         }
                     } else {
                         $this->setError(500, 'Unable to save resource', 46);

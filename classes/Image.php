@@ -423,9 +423,9 @@ class ImageCore extends ObjectModel
         $imagesTypes = ImageType::getImagesTypes('products');
         $productNewShops = array_map('intval', array_column(
             Db::getInstance()->executeS(
-                'SELECT `id_shop`
-                FROM `' . _DB_PREFIX_ . 'product_shop`
-                WHERE `id_product` = ' . (int) $idProductNew
+                'SELECT id_shop
+                FROM ' . _DB_PREFIX_ . 'product_shop
+                WHERE id_product = ' . (int) $idProductNew
             ) ?: [],
             'id_shop'
         ));

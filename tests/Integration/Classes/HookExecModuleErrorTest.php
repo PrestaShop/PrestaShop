@@ -141,7 +141,7 @@ class HookExecModuleErrorTest extends KernelTestCase
     private function getLogs(string $messagePrefix): array
     {
         return Db::getInstance()->executeS(
-            'SELECT message, severity, object_type FROM ' . _DB_PREFIX_ . 'log WHERE message LIKE "' . pSQL($messagePrefix) . '%"'
+            'SELECT message, severity, object_type FROM ' . _DB_PREFIX_ . 'log WHERE message LIKE \'' . pSQL($messagePrefix) . '%\''
         );
     }
 

@@ -152,7 +152,7 @@ class CustomerServiceFeatureContext extends AbstractDomainFeatureContext
         $employeeId = (int) SharedStorage::getStorage()->get($employeeReference);
         $customerThread = SharedStorage::getStorage()->get($threadReference);
         $lastEmployeeId = (int) Db::getInstance()->getValue(
-            'SELECT id_employee FROM `' . _DB_PREFIX_ . 'customer_message` WHERE id_customer_thread = ' . (int) $customerThread->id
+            'SELECT id_employee FROM ' . _DB_PREFIX_ . 'customer_message WHERE id_customer_thread = ' . (int) $customerThread->id
             . ' ORDER BY id_customer_message DESC'
         );
         Assert::assertSame($employeeId, $lastEmployeeId);

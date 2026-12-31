@@ -73,7 +73,7 @@ class PrestaShopLoggerTest extends KernelTestCase
     {
         PrestaShopLogger::addLog(self::MESSAGE, PrestaShopLogger::LOG_SEVERITY_LEVEL_ERROR);
         Db::getInstance()->execute(
-            'UPDATE ' . _DB_PREFIX_ . 'log SET date_add = "' . date('Y-m-d H:i:s', strtotime('yesterday 23:59:59')) . '" WHERE message = "' . pSQL(self::MESSAGE) . '"'
+            'UPDATE ' . _DB_PREFIX_ . 'log SET date_add = \'' . date('Y-m-d H:i:s', strtotime('yesterday 23:59:59')) . '\' WHERE message = \'' . pSQL(self::MESSAGE) . '\''
         );
         $this->clearRequestCache();
 
@@ -114,7 +114,7 @@ class PrestaShopLoggerTest extends KernelTestCase
     private function countLogs(): int
     {
         return (int) Db::getInstance()->getValue(
-            'SELECT COUNT(*) FROM ' . _DB_PREFIX_ . 'log WHERE message = "' . pSQL(self::MESSAGE) . '"'
+            'SELECT COUNT(*) FROM ' . _DB_PREFIX_ . 'log WHERE message = \'' . pSQL(self::MESSAGE) . '\''
         );
     }
 }

@@ -61,7 +61,7 @@ final class GetTaxRuleListHandler
         ;
 
         $countQb = clone $qb;
-        $totalCount = (int) $countQb->select('COUNT(DISTINCT tr.id_tax_rule)')->executeQuery()->fetchOne();
+        $totalCount = (int) $countQb->select('COUNT(DISTINCT tr.id_tax_rule)')->resetOrderBy()->executeQuery()->fetchOne();
 
         $qb->select([
             'tr.id_tax_rule',

@@ -29,7 +29,6 @@ class FeatureValueQueryBuilder extends AbstractDoctrineQueryBuilder
     {
         $qb = $this->getQueryBuilder($searchCriteria)
             ->select('fv.id_feature, fv.id_feature_value, fvl.value, fv.position')
-            ->groupBy('fv.id_feature_value')
         ;
 
         $this->searchCriteriaApplicator

@@ -255,7 +255,7 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
     {
         // Read from the database directly, the CartRule object may come from the object cache
         $storedQuantity = CommonFeatureContext::getContainer()->get('doctrine.dbal.default_connection')->fetchOne(
-            'SELECT `quantity` FROM `' . _DB_PREFIX_ . 'cart_rule` WHERE `id_cart_rule` = :cartRuleId',
+            'SELECT quantity FROM ' . _DB_PREFIX_ . 'cart_rule WHERE id_cart_rule = :cartRuleId',
             ['cartRuleId' => $this->referenceToId($cartRuleReference)]
         );
 

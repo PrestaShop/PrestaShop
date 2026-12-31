@@ -1056,9 +1056,9 @@ class CarrierCore extends ObjectModel
     public static function reassignDefaultCarrier(int $oldCarrierId, int $newCarrierId): void
     {
         $scopes = Db::getInstance()->executeS('
-            SELECT `id_shop_group`, `id_shop`
-            FROM `' . _DB_PREFIX_ . 'configuration`
-            WHERE `name` = "PS_CARRIER_DEFAULT" AND `value` = ' . (int) $oldCarrierId);
+            SELECT id_shop_group, id_shop
+            FROM ' . _DB_PREFIX_ . 'configuration
+            WHERE name = \'PS_CARRIER_DEFAULT\' AND value = \'' . (int) $oldCarrierId . '\'');
 
         foreach ($scopes as $scope) {
             Configuration::updateValue(

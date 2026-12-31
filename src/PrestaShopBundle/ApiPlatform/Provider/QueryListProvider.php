@@ -227,6 +227,12 @@ class QueryListProvider implements ProviderInterface
             null,
             [NormalizationMapper::NORMALIZATION_MAPPING => $filtersMapping]
         );
+        // PDO binds false as an empty string, which PostgreSQL refuses for an integer column
+        array_walk_recursive($paginationFilters, static function (&$value): void {
+            if (is_bool($value)) {
+                $value = (int) $value;
+            }
+        });
 
         $orderBy = $this->mapOrderByFieldForGrid($queryParameters['orderBy'] ?? null, $filtersMapping);
         $paginationParameters = [

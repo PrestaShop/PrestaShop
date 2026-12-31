@@ -99,7 +99,7 @@ class GetSqlRequestExecutionResultHandlerTest extends KernelTestCase
     public function testEveryKnownSecretColumnIsHidden(string $column, string $sql, string $selected): void
     {
         // hideSensitiveData() skips a null value, so the column has to hold something to be a test
-        Db::getInstance()->execute('UPDATE `' . _DB_PREFIX_ . 'employee` SET `reset_password_token` = \'a-real-secret\' WHERE `id_employee` = 1');
+        Db::getInstance()->execute('UPDATE ' . _DB_PREFIX_ . 'employee SET reset_password_token = \'a-real-secret\' WHERE id_employee = 1');
         Db::getInstance()->insert('employee_session', ['id_employee' => 1, 'token' => 'a-real-secret', 'date_add' => date('Y-m-d H:i:s'), 'date_upd' => date('Y-m-d H:i:s')]);
         Db::getInstance()->insert('api_client', ['client_id' => 'secret-test', 'client_name' => 'secret-test', 'client_secret' => 'a-real-secret', 'enabled' => 1, 'scopes' => '[]']);
 

@@ -127,7 +127,7 @@ class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
                 'The default group of the second shop has a delete action in the first shop'
             );
         } finally {
-            Db::getInstance()->delete('configuration', sprintf('name = "PS_CUSTOMER_GROUP" AND id_shop = %d', self::$secondShopId));
+            Db::getInstance()->delete('configuration', sprintf('name = \'PS_CUSTOMER_GROUP\' AND id_shop = %d', self::$secondShopId));
             Configuration::resetStaticCache();
         }
     }
@@ -282,7 +282,7 @@ class MultiShopCustomerGroupsControllerTest extends SymfonyIntegrationTestCase
     private function getShopCustomersGroup(): ?int
     {
         $value = Db::getInstance()->getValue(sprintf(
-            'SELECT value FROM `%sconfiguration` WHERE name = "PS_CUSTOMER_GROUP" AND id_shop = %d',
+            'SELECT value FROM %sconfiguration WHERE name = \'PS_CUSTOMER_GROUP\' AND id_shop = %d',
             _DB_PREFIX_,
             self::$secondShopId
         ));

@@ -125,7 +125,7 @@ class CartRuleQuantityReserverTest extends KernelTestCase
     private function getQuantity(int $cartRuleId): ?int
     {
         $quantity = self::getContainer()->get('doctrine.dbal.default_connection')->fetchOne(
-            'SELECT `quantity` FROM `' . _DB_PREFIX_ . 'cart_rule` WHERE `id_cart_rule` = :cartRuleId',
+            'SELECT quantity FROM ' . _DB_PREFIX_ . 'cart_rule WHERE id_cart_rule = :cartRuleId',
             ['cartRuleId' => $cartRuleId]
         );
 

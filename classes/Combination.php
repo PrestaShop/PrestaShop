@@ -436,10 +436,10 @@ class CombinationCore extends ObjectModel
     public function getWsCombinationFeatures()
     {
         return Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('
-            SELECT fpa.`id_feature` AS id, fpa.`id_feature_value`
-            FROM `' . _DB_PREFIX_ . 'feature_product_attribute` fpa
-            WHERE fpa.`id_product_attribute` = ' . (int) $this->id . '
-            ORDER BY fpa.`id_feature` ASC, fpa.`id_feature_value` ASC
+            SELECT fpa.id_feature AS id, fpa.id_feature_value
+            FROM ' . _DB_PREFIX_ . 'feature_product_attribute fpa
+            WHERE fpa.id_product_attribute = ' . (int) $this->id . '
+            ORDER BY fpa.id_feature ASC, fpa.id_feature_value ASC
         ');
     }
 
@@ -450,7 +450,7 @@ class CombinationCore extends ObjectModel
      */
     public function setWsCombinationFeatures($values)
     {
-        if (!Db::getInstance()->delete('feature_product_attribute', '`id_product_attribute` = ' . (int) $this->id)) {
+        if (!Db::getInstance()->delete('feature_product_attribute', 'id_product_attribute = ' . (int) $this->id)) {
             return false;
         }
 

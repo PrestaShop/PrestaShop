@@ -97,6 +97,6 @@ class KpiConfigurationTest extends KernelTestCase
 
     private static function deleteKey(): void
     {
-        Db::getInstance()->delete('configuration_kpi', 'name = "' . pSQL(self::KEY) . '"');
+        Db::getInstance()->delete('configuration_kpi', 'name = \'' . pSQL(self::KEY) . '\'');
     }
 }

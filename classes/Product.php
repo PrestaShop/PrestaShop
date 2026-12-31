@@ -497,7 +497,7 @@ class ProductCore extends ObjectModel
             'text_fields' => ['type' => self::TYPE_INT, 'shop' => true, 'validate' => 'isUnsignedInt'],
             'uploadable_files' => ['type' => self::TYPE_INT, 'shop' => true, 'validate' => 'isUnsignedInt'],
             'active' => ['type' => self::TYPE_BOOL, 'shop' => true, 'validate' => 'isBool'],
-            'redirect_type' => ['type' => self::TYPE_STRING, 'shop' => true, 'validate' => 'isString'],
+            'redirect_type' => ['type' => self::TYPE_STRING, 'shop' => true, 'validate' => 'isString', 'default' => RedirectType::TYPE_DEFAULT],
             'id_type_redirected' => ['type' => self::TYPE_INT, 'shop' => true, 'validate' => 'isUnsignedId'],
             'available_for_order' => ['type' => self::TYPE_BOOL, 'shop' => true, 'validate' => 'isBool'],
             'available_date' => ['type' => self::TYPE_DATE, 'shop' => true, 'validate' => 'isDateFormat'],

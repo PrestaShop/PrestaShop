@@ -105,8 +105,8 @@ class CarrierReversionPerShopDefaultTest extends KernelTestCase
         LegacyConfiguration::resetStaticCache();
         self::assertSame($newCarrierId, (int) LegacyConfiguration::get('PS_CARRIER_DEFAULT', null, 0, 0), 'the global default must move');
         self::assertSame(0, (int) Db::getInstance()->getValue(
-            'SELECT COUNT(*) FROM `' . _DB_PREFIX_ . 'configuration`
-             WHERE `name` = "PS_CARRIER_DEFAULT" AND `value` = ' . $newCarrierId . ' AND `id_shop` IS NOT NULL'
+            'SELECT COUNT(*) FROM ' . _DB_PREFIX_ . 'configuration
+             WHERE name = \'PS_CARRIER_DEFAULT\' AND value = \'' . $newCarrierId . '\' AND id_shop IS NOT NULL'
         ), 'no shop override is created for the new carrier');
     }
 
@@ -121,7 +121,7 @@ class CarrierReversionPerShopDefaultTest extends KernelTestCase
             'url' => '', 'position' => 0,
         ]);
         $carrierId = (int) $db->Insert_ID();
-        $db->execute('UPDATE `' . _DB_PREFIX_ . 'carrier` SET id_reference = ' . $carrierId . ' WHERE id_carrier = ' . $carrierId);
+        $db->execute('UPDATE ' . _DB_PREFIX_ . 'carrier SET id_reference = ' . $carrierId . ' WHERE id_carrier = ' . $carrierId);
         $db->insert('carrier_shop', ['id_carrier' => $carrierId, 'id_shop' => 1]);
         $db->insert('carrier_shop', ['id_carrier' => $carrierId, 'id_shop' => self::$secondShopId]);
 
