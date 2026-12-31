@@ -1264,15 +1264,25 @@ class OrderCore extends ObjectModel
     /**
      * Can this order be returned by the client?
      *
+     * When merchandise returns are enabled, modules can change the result with the actionOrderIsReturnable hook,
+     * for example to apply other rules to business customers or to extend the return period.
+     *
      * @return bool
      */
     public function isReturnable()
     {
-        if (Configuration::get('PS_ORDER_RETURN', null, null, $this->id_shop) && $this->isPaidAndShipped()) {
-            return $this->getNumberOfDays();
+        if (!Configuration::get('PS_ORDER_RETURN', null, null, $this->id_shop)) {
+            return false;
         }
 
-        return false;
+        $isReturnable = $this->isPaidAndShipped() && $this->getNumberOfDays();
+
+        Hook::exec('actionOrderIsReturnable', [
+            'order' => $this,
+            'is_returnable' => &$isReturnable,
+        ]);
+
+        return (bool) $isReturnable;
     }
 
     public static function getLastInvoiceNumber()

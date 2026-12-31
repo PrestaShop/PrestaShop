@@ -5948,5 +5948,10 @@
       <title>Modify order confirmation product and discount lists</title>
       <description>Allows modules to modify the product and discount lists before the order confirmation email is rendered at checkout or resent from the Back Office.</description>
     </hook>
+    <hook id="actionOrderIsReturnable">
+      <name>actionOrderIsReturnable</name>
+      <title>Called when checking if an order can be returned</title>
+      <description>Allows modules to change the result of the isReturnable() method of the Order class, when merchandise returns are enabled. The is_returnable parameter is passed by reference.</description>
+    </hook>
   </entities>
 </entity_hook>
