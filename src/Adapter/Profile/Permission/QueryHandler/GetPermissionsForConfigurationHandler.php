@@ -10,6 +10,7 @@ namespace PrestaShop\PrestaShop\Adapter\Profile\Permission\QueryHandler;
 
 use Module;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsQueryHandler;
+use PrestaShop\PrestaShop\Core\Domain\Profile\Exception\ProfileNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\Query\GetPermissionsForConfiguration;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\QueryHandler\GetPermissionsForConfigurationHandlerInterface;
 use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\QueryResult\ConfigurablePermissions;
@@ -74,16 +75,22 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
 
     /**
      * {@inheritdoc}
+     *
+     * @throws ProfileNotFoundException
      */
     public function handle(GetPermissionsForConfiguration $query): ConfigurablePermissions
     {
+        $employeeProfileId = $query->getEmployeeProfileId()->getValue();
+        if (!Profile::existsInDatabase($employeeProfileId, 'profile')) {
+            throw new ProfileNotFoundException(sprintf('Profile with id "%d" was not found', $employeeProfileId));
+        }
+
         $profiles = $this->getProfilesForPermissionsConfiguration();
         $tabs = $this->getTabsForPermissionsConfiguration();
 
         $tabPermissionsForProfiles = $this->getTabPermissionsForProfiles($profiles);
         $modulePermissionsForProfiles = $this->getModulePermissionsForProfiles($profiles);
 
-        $employeeProfileId = $query->getEmployeeProfileId()->getValue();
         // Computed for the profile of the query: the Admin API has no logged-in employee to ask the voters about
         $canEmployeeEditPermissions = null !== $this->accessChecker
             ? $this->accessChecker->isEmployeeGranted('AdminAccess_' . Permission::UPDATE, $employeeProfileId)

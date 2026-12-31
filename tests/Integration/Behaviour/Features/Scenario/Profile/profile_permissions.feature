@@ -146,3 +146,28 @@ Feature: Manage profile permissions from BO
     And profile logistician should have the following permissions for modules:
       | ps_banner |  |
       | bankwire  |  |
+
+  Scenario: I cannot read or edit the permissions of a profile that does not exist
+    When I try to enable view permission for tab AdminProducts for unknown profile 99999
+    Then I should get an error that the profile of the permissions was not found
+    When I try to enable view permission for module ps_banner for unknown profile 99999
+    Then I should get an error that the profile of the permissions was not found
+    And no permission should be stored for unknown profile 99999
+    When I try to get the permissions configuration for unknown profile 99999
+    Then I should get an error that the profile of the permissions was not found
+
+  Scenario: I cannot edit the permissions of a module that does not exist
+    When I try to enable view permission for unknown module 99999 for profile translator
+    Then I should get an error that the module of the permissions was not found
+    When I try to enable view permission for unknown module 0 for profile translator
+    Then I should get an error that the module of the permissions was not found
+
+  Scenario: I can edit the permissions of all the modules at once
+    When I enable view permission for all modules for profile translator
+    Then profile translator should have the following permissions for modules:
+      | ps_banner | view |
+      | bankwire  | view |
+    When I disable view permission for all modules for profile translator
+    Then profile translator should have the following permissions for modules:
+      | ps_banner |  |
+      | bankwire  |  |
