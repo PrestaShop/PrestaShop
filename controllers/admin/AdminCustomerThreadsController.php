@@ -1139,7 +1139,7 @@ class AdminCustomerThreadsControllerCore extends AdminController
                         $ct = new CustomerThread((int) $matches1[1]);
                     } // check if order exist in database
 
-                    if (Validate::isLoadedObject($ct) && ((isset($matches2[1]) && $ct->token == $matches2[1]) || $new_ct)) {
+                    if (Validate::isLoadedObject($ct) && ((isset($matches2[1]) && hash_equals((string) $ct->token, $matches2[1])) || $new_ct)) {
                         $structure = imap_bodystruct($mbox, $overview->msgno, '1');
                         if ($structure->type == 0) {
                             $message = imap_fetchbody($mbox, $overview->msgno, '1');
