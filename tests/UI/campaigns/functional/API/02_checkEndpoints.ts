@@ -104,7 +104,7 @@ describe('API : Check endpoints', async () => {
     '/carriers: GET',
     // @todo: add tests
     '/carriers: POST',
-    // @todo: add tests
+    // tests/UI/campaigns/functional/API/02_endpoints/cartRule/01_getCartRulesSearch.ts
     '/cart-rules/search: GET',
     // @todo: add tests
     '/carts/{cartId}/emails: PUT',
