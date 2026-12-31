@@ -562,15 +562,13 @@ class SearchCore
         // A product is new while its creation day is within the last N days
         $newProductThreshold = "'" . date('Y-m-d 00:00:00', strtotime(sprintf('%+d days', 1 - (int) $nbDaysNewProduct))) . "'";
 
-        // MySQL tolerates non-aggregated joined-table columns (p.*, pl.*, image_shop.*, il.*, m.*) alongside
-        // "GROUP BY product_shop.id_product"; PostgreSQL only allows this via DISTINCT ON.
-        $dedupeClause = _DB_TYPE_ == 'pgsql' ? 'DISTINCT ON (product_shop.id_product) ' : '';
+        // Every join returns at most one row per product, so PostgreSQL, which rejects the ungrouped columns, needs no GROUP BY
         $groupByClause = _DB_TYPE_ == 'pgsql' ? '' : 'GROUP BY product_shop.id_product';
         // FORCE INDEX is a pure MySQL optimizer hint with no PostgreSQL equivalent (no query hint syntax); safe to drop.
         $forceIndexIdProduct = _DB_TYPE_ == 'pgsql' ? '' : ' FORCE INDEX (id_product)';
         $forceIndexPrimary = _DB_TYPE_ == 'pgsql' ? '' : ' FORCE INDEX (PRIMARY)';
 
-        $sql = 'SELECT ' . $dedupeClause . 'p.*, product_shop.*, stock.out_of_stock, COALESCE(stock.quantity, 0) as quantity,
+        $sql = 'SELECT p.*, product_shop.*, stock.out_of_stock, COALESCE(stock.quantity, 0) as quantity,
 				pl.description_short, pl.available_now, pl.available_later, pl.link_rewrite, pl.name,
 			 image_shop.id_image id_image, il.legend, m.name manufacturer_name ' . $sqlScore . ',
 				p.date_add >= ' . $newProductThreshold . ' new' . (Combination::isFeatureActive() ? ', product_attribute_shop.minimal_quantity AS product_attribute_minimal_quantity, COALESCE(product_attribute_shop.id_product_attribute,0) id_product_attribute' : '') . '
@@ -592,8 +590,7 @@ class SearchCore
 				' . $groupByClause;
 
         if ($order_by !== 'price') {
-            $orderByIdPrefix = (_DB_TYPE_ == 'pgsql' && $order_by) ? 'product_shop.id_product, ' : '';
-            $sql .= ($order_by ? ' ORDER BY  ' . $orderByIdPrefix . $alias . $order_by : '') . ($order_way ? ' ' . $order_way : '') . '
+            $sql .= ($order_by ? ' ORDER BY  ' . $alias . $order_by : '') . ($order_way ? ' ' . $order_way : '') . '
 				LIMIT ' . (int) $page_size . ' OFFSET ' . (int) (($page_number - 1) * $page_size);
         }
 
@@ -1201,22 +1198,11 @@ class SearchCore
         // A product is new while its creation day is within the last N days
         $newProductThreshold = "'" . date('Y-m-d 00:00:00', strtotime(sprintf('%+d days', 1 - (int) $nbDaysNewProduct))) . "'";
 
-        // MySQL tolerates SELECT DISTINCT + non-aggregated joined-table columns (p.*, pl.*, il.*, m.*)
-        // alongside "GROUP BY product_shop.id_product"; PostgreSQL only allows this via DISTINCT ON,
-        // which also means MAX(image_shop.id_image) (used only to pick a single deterministic value
-        // per group) can be selected as a plain column instead.
-        $dedupeClause = _DB_TYPE_ == 'pgsql' ? 'DISTINCT ON (product_shop.id_product) ' : 'DISTINCT ';
-        $imageIdExpr = _DB_TYPE_ == 'pgsql' ? 'image_shop.id_image' : 'MAX(image_shop.id_image)';
-        $groupByClause = _DB_TYPE_ == 'pgsql' ? '' : 'GROUP BY product_shop.id_product';
-        $orderByIdPrefix = _DB_TYPE_ == 'pgsql' ? 'product_shop.id_product, ' : '';
-
-        $sql = 'SELECT ' . $dedupeClause . 'p.*, product_shop.*, stock.out_of_stock, COALESCE(stock.quantity, 0) as quantity, pl.description_short, pl.link_rewrite, pl.name, pl.available_now, pl.available_later,
-					' . $imageIdExpr . ' id_image, il.legend, m.name manufacturer_name, 1 position,
+        // Tags and categories are matched with EXISTS so that each product comes out once, without grouping
+        $sql = 'SELECT p.*, product_shop.*, stock.out_of_stock, COALESCE(stock.quantity, 0) as quantity, pl.description_short, pl.link_rewrite, pl.name, pl.available_now, pl.available_later,
+					image_shop.id_image id_image, il.legend, m.name manufacturer_name, 1 position,
 					p.date_add >= ' . $newProductThreshold . ' new
-				FROM
-				' . Db::quoteIdentifier(_DB_PREFIX_ . 'tag') . ' t
-				' . $tagStraightJoin . ' ' . Db::quoteIdentifier(_DB_PREFIX_ . 'product_tag') . ' pt ON (pt.id_tag = t.id_tag AND t.id_lang = ' . (int) $id_lang . ')
-				' . $tagStraightJoin . ' ' . Db::quoteIdentifier(_DB_PREFIX_ . 'product') . ' p ON (p.id_product = pt.id_product)
+				FROM ' . Db::quoteIdentifier(_DB_PREFIX_ . 'product') . ' p
 				INNER JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'product_lang') . ' pl ON (
 					p.id_product = pl.id_product
 					AND pl.id_lang = ' . (int) $id_lang . Shop::addSqlRestrictionOnLang('pl') . '
@@ -1228,17 +1214,24 @@ class SearchCore
 					ON (image_shop.id_product = p.id_product AND image_shop.cover=1 AND image_shop.id_shop=' . (int) $context->shop->id . ')
 				LEFT JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'image_lang') . ' il ON (image_shop.id_image = il.id_image AND il.id_lang = ' . (int) $id_lang . ')
 				LEFT JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'manufacturer') . ' m ON (m.id_manufacturer = p.id_manufacturer)
-				LEFT JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'category_product') . ' cp ON (cp.id_product = p.id_product)
-				' . (Group::isFeatureActive() ? 'LEFT JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'category_group') . ' cg ON (cg.id_category = cp.id_category)' : '') . '
-				LEFT JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'category_shop') . ' cs ON (cp.id_category = cs.id_category AND cs.id_shop = ' . (int) $id_shop . ')
 				' . Product::sqlStock('p', 0) . '
 				WHERE product_shop.active = 1
                     AND product_shop.visibility IN (\'both\', \'search\')
-					AND cs.id_shop = ' . (int) Context::getContext()->shop->id . '
-					' . $sqlGroups . '
-					AND t.name LIKE \'%' . pSQL($tag) . '%\'
-					' . $groupByClause . '
-				ORDER BY ' . $orderByIdPrefix . 'position DESC' . ($orderBy ? ', ' . $orderBy : '') . ($orderWay ? ' ' . $orderWay : '') . '
+					AND EXISTS (
+						SELECT 1 FROM ' . Db::quoteIdentifier(_DB_PREFIX_ . 'product_tag') . ' pt
+						INNER JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'tag') . ' t ON (pt.id_tag = t.id_tag AND t.id_lang = ' . (int) $id_lang . ')
+						WHERE pt.id_product = p.id_product
+						AND t.name LIKE \'%' . pSQL($tag) . '%\'
+					)
+					AND EXISTS (
+						SELECT 1 FROM ' . Db::quoteIdentifier(_DB_PREFIX_ . 'category_product') . ' cp
+						INNER JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'category_shop') . ' cs ON (cp.id_category = cs.id_category AND cs.id_shop = ' . (int) $id_shop . ')
+						' . (Group::isFeatureActive() ? 'INNER JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'category_group') . ' cg ON (cg.id_category = cp.id_category)' : '') . '
+						WHERE cp.id_product = p.id_product
+						AND cs.id_shop = ' . (int) Context::getContext()->shop->id . '
+						' . $sqlGroups . '
+					)
+				ORDER BY position DESC' . ($orderBy ? ', ' . $orderBy : '') . ($orderWay ? ' ' . $orderWay : '') . '
 				LIMIT ' . (int) $pageSize . ' OFFSET ' . (int) (($pageNumber - 1) * $pageSize);
         if (!$result = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS($sql, true, false)) {
             return false;
