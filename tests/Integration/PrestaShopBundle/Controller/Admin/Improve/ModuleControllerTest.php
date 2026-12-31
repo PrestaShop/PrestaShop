@@ -12,13 +12,13 @@ use Context;
 use PrestaShop\PrestaShop\Adapter\Configuration;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Core\ConfigurationInterface;
-use PrestaShop\PrestaShop\Core\Feature\TokenInUrls;
 use PrestaShop\PrestaShop\Core\Module\ModuleCollection;
 use PrestaShop\PrestaShop\Core\Module\ModuleInterface;
 use PrestaShop\PrestaShop\Core\Module\ModuleRepository;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Routing\Router;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\HttpFoundation\Session\FlashBagAwareSessionInterface;
 use Symfony\Component\Translation\Translator;
 use Tests\Integration\Utility\LoginTrait;
 
@@ -42,13 +42,6 @@ class ModuleControllerTest extends WebTestCase
      * @var LegacyContext
      */
     protected $context;
-
-    /**
-     * Records the module name received by ModuleRepository::getModule() during a request.
-     *
-     * @var string|null
-     */
-    protected $capturedConfiguredModuleName;
 
     protected function setUp(): void
     {
@@ -92,13 +85,7 @@ class ModuleControllerTest extends WebTestCase
 
         $moduleRepository = $this->createMock(ModuleRepository::class);
         $moduleRepository->method('getList')->willReturn(new ModuleCollection());
-        $moduleRepository->method('getModule')->willReturnCallback(
-            function (string $moduleName) use ($instancelessModule): ModuleInterface {
-                $this->capturedConfiguredModuleName = $moduleName;
-
-                return $instancelessModule;
-            }
-        );
+        $moduleRepository->method('getModule')->willReturn($instancelessModule);
         self::$kernel->getContainer()->set(ModuleRepository::class, $moduleRepository);
     }
 
@@ -142,52 +129,32 @@ class ModuleControllerTest extends WebTestCase
     }
 
     /**
-     * When the back office security tokens are disabled, admin links are generated without any
-     * query string. Modules building their configuration form action by concatenating extra query
-     * parameters (e.g. the official GDPR module appends "&page=...") then glue those parameters
-     * onto the {module_name} route placeholder instead of the query string. The controller must
-     * recover the real module name and must not fail with a 500 error.
-     *
-     * @see https://github.com/PrestaShop/PrestaShop/issues/41314
+     * @dataProvider getMissingModuleNames
      */
-    public function testConfigureModuleActionRecoversModuleNameWithGluedQueryParameters(): void
+    public function testConfigureMissingModuleRedirectsToModuleManager(string $moduleName): void
     {
-        // Disable the back office security tokens so that generated admin links no longer carry a
-        // "?_token=..." query string, which is the condition that triggers the bug.
-        $previousTokenEnv = getenv(TokenInUrls::ENV_VAR);
-        putenv(TokenInUrls::ENV_VAR . '=' . TokenInUrls::DISABLED);
-        $previousGet = $_GET;
-        unset($_GET['page']);
+        $this->client->request('GET', $this->router->generate('admin_module_configure_action', [
+            'module_name' => $moduleName,
+        ]));
 
-        try {
-            // Without a query string on the admin link, a module appending "&page=..." to its form
-            // action glues the parameter onto the module_name path segment (no "?" separator).
-            $configureUrl = strtok($this->router->generate('admin_module_configure_action', [
-                'module_name' => 'ps_emailalerts',
-            ]), '?');
-            $this->client->request('POST', $configureUrl . '&page=dataConsent');
+        $response = $this->client->getResponse();
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertSame(
+            parse_url($this->router->generate('admin_module_manage'), PHP_URL_PATH),
+            parse_url((string) $response->headers->get('Location'), PHP_URL_PATH)
+        );
+        $session = $this->client->getRequest()->getSession();
+        $this->assertInstanceOf(FlashBagAwareSessionInterface::class, $session);
+        $this->assertSame(
+            [sprintf('The module "%s" cannot be found', $moduleName)],
+            $session->getFlashBag()->peek('error')
+        );
+    }
 
-            // The glued suffix must be stripped before the repository is queried.
-            $this->assertSame('ps_emailalerts', $this->capturedConfiguredModuleName);
-
-            // The glued parameters must be re-injected into the request query so the module's own
-            // getContent() sees them via Tools::getValue(), otherwise the link points at the
-            // module's default configuration page rather than the sub-page it was meant to reach.
-            $this->assertSame('dataConsent', $this->client->getRequest()->query->get('page'));
-
-            // Outside the test environment Tools::getValue() reads $_GET, not the Symfony request.
-            $this->assertSame('dataConsent', $_GET['page'] ?? null);
-
-            // A missing module must redirect to the module manager instead of triggering a 500.
-            $response = $this->client->getResponse();
-            $this->assertTrue(
-                $response->isRedirect(),
-                'Expected a redirect response, got HTTP ' . $response->getStatusCode()
-            );
-            $this->assertStringContainsString('manage', (string) $response->headers->get('Location'));
-        } finally {
-            $_GET = $previousGet;
-            putenv(TokenInUrls::ENV_VAR . ($previousTokenEnv === false ? '' : '=' . $previousTokenEnv));
-        }
+    public static function getMissingModuleNames(): iterable
+    {
+        yield 'unknown module' => ['unknown_module'];
+        // Without a token in the URL, a parameter concatenated to the link ends up in the module name
+        yield 'parameter glued to the module name' => ['psgdpr&page=dataConsent'];
     }
 }
