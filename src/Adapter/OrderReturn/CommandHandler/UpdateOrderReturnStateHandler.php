@@ -20,7 +20,6 @@ use PrestaShop\PrestaShop\Adapter\OrderReturnState\Repository\OrderReturnStateRe
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturn\Command\UpdateOrderReturnStateCommand;
 use PrestaShop\PrestaShop\Core\Domain\OrderReturn\CommandHandler\UpdateOrderReturnStateHandlerInterface;
-use PrestaShop\PrestaShop\Core\Domain\OrderReturn\Exception\OrderReturnException;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Validate;
 
@@ -66,9 +65,15 @@ class UpdateOrderReturnStateHandler implements UpdateOrderReturnStateHandlerInte
     {
         $orderReturn = $this->orderReturnRepository->get($command->getOrderReturnId());
         $previousState = (int) $orderReturn->state;
-        $orderReturn = $this->updateOrderReturnWithCommandData($orderReturn, $command);
+        $orderReturnState = $this->orderReturnStateRepository->get($command->getOrderReturnStateId());
+        $orderReturn->state = $orderReturnState->id;
 
         $this->orderReturnRepository->update($orderReturn);
+
+        // A cancelling state releases the returned quantities, so the customer can request a return again
+        if ($orderReturnState->is_cancelling_return) {
+            $this->orderReturnRepository->cancelProductLines($command->getOrderReturnId());
+        }
 
         // Notify the customer when the return status actually changes, mirroring the legacy
         // AdminReturnController behaviour (the migration had dropped this email).
@@ -124,21 +129,5 @@ class UpdateOrderReturnStateHandler implements UpdateOrderReturnStateHandlerInte
             true,
             (int) $order->id_shop
         );
-    }
-
-    /**
-     * @param OrderReturn $orderReturn
-     * @param UpdateOrderReturnStateCommand $command
-     *
-     * @return OrderReturn
-     *
-     * @throws OrderReturnException
-     */
-    private function updateOrderReturnWithCommandData(OrderReturn $orderReturn, UpdateOrderReturnStateCommand $command): OrderReturn
-    {
-        $orderReturnState = $this->orderReturnStateRepository->get($command->getOrderReturnStateId());
-        $orderReturn->state = $orderReturnState->id;
-
-        return $orderReturn;
     }
 }
