@@ -124,7 +124,7 @@
 													name="{$input.name}_{$language.id_lang}"
 													class="{if isset($input.class)}{$input.class}{/if}{if $input.type == 'tags'} tagify{/if}"
 													value="{if isset($input.string_format) && $input.string_format}{$value_text|string_format:$input.string_format|escape:'html':'UTF-8'}{else}{$value_text|escape:'html':'UTF-8'}{/if}"
-													onkeyup="if (isArrowKey(event)) return ;updateFriendlyURL();"
+													data-update-friendly-url="1"
 													{if isset($input.size)} size="{$input.size}"{/if}
 													{if isset($input.maxchar) && $input.maxchar} data-maxchar="{$input.maxchar|intval}"{/if}
 													{if isset($input.maxlength) && $input.maxlength} maxlength="{$input.maxlength|intval}"{/if}
