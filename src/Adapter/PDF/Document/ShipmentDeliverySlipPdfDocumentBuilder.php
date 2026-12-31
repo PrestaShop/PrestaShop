@@ -71,13 +71,7 @@ final class ShipmentDeliverySlipPdfDocumentBuilder implements PdfDocumentBuilder
         $firstInvoice = $orderInvoiceCollection->getFirst();
         $orderInvoice = $firstInvoice instanceof OrderInvoice ? $firstInvoice : null;
 
-        if (null !== $orderInvoice && empty($orderInvoice->shop_address)) {
-            $orderInvoice->shop_address = OrderInvoice::getCurrentFormattedShopAddress((int) $order->id_shop);
-            if (!$bulkMode) {
-                OrderInvoice::fixAllShopAddresses();
-            }
-        }
-        $shopAddress = null !== $orderInvoice
+        $shopAddress = null !== $orderInvoice && !empty($orderInvoice->shop_address)
             ? $orderInvoice->shop_address
             : OrderInvoice::getCurrentFormattedShopAddress((int) $order->id_shop);
 

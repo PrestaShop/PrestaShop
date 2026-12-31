@@ -11,6 +11,7 @@ namespace Tests\Integration\Adapter\PDF;
 use Cache;
 use Configuration;
 use Context;
+use DateTime;
 use Doctrine\DBAL\Connection;
 use Hook;
 use HTMLTemplate;
@@ -18,6 +19,7 @@ use HTMLTemplateDeliverySlip;
 use HTMLTemplateInvoice;
 use HTMLTemplateOrderReturn;
 use HTMLTemplateOrderSlip;
+use HTMLTemplateShipmentDeliverySlip;
 use Mail;
 use Order;
 use OrderInvoice;
@@ -32,6 +34,8 @@ use PrestaShop\PrestaShop\Core\Domain\OrderReturnState\OrderReturnStateSettings;
 use PrestaShop\PrestaShop\Core\PDF\Exception\PdfException;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentBuilderInterface;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentInterface;
+use PrestaShopBundle\Entity\Shipment;
+use PrestaShopBundle\Entity\ShipmentProduct;
 use Product;
 use Shop;
 use Smarty;
@@ -130,6 +134,29 @@ class PdfTwigRenderingParityTest extends KernelTestCase
         self::assertSame($legacyTemplate->getFilename(), $document->getFilename());
     }
 
+    public function testShipmentDeliverySlipMatchesTheLegacyTemplate(): void
+    {
+        $this->markOrderAsPaid();
+        $order = new Order(self::ORDER_ID);
+
+        $shipment = $this->getMockBuilder(Shipment::class)->onlyMethods(['getId'])->getMock();
+        $shipment->method('getId')->willReturn(42113);
+        $shipment->setOrderId((int) $order->id);
+        $shipment->setAddressId((int) $order->id_address_delivery);
+        $shipment->setCarrierId((int) $order->id_carrier);
+        $shipment->setPackedAt(new DateTime('2026-12-01 10:00:00'));
+        $shipment->setShippedAt(null);
+        $shipment->setTrackingNumber('TRACK-42113');
+        $shipment->addShipmentProduct((new ShipmentProduct())->setOrderDetailId((int) $order->getProductsDetail()[0]['id_order_detail'])->setQuantity(1));
+        $shipmentData = ['shipment' => $shipment, 'order' => $order, 'order_invoice_collection' => $order->getInvoicesCollection()];
+
+        $legacyTemplate = new HTMLTemplateShipmentDeliverySlip($shipmentData, $this->createLegacySmarty());
+        $document = $this->getDocumentBuilder('prestashop.adapter.pdf.document_builder.shipment_delivery_slip')->build($shipmentData, false);
+
+        $this->assertDocumentMatchesLegacyTemplate($legacyTemplate, $shipmentData, $document);
+        self::assertSame($legacyTemplate->getFilename(), $document->getFilename());
+    }
+
     public function testInvoiceHooksAreExecutedInTheShopOfTheOrder(): void
     {
         $orderInvoice = $this->markOrderAsPaid();
@@ -219,7 +246,7 @@ class PdfTwigRenderingParityTest extends KernelTestCase
         self::assertSame('Footer of the order shop theme', $document->getFooter());
     }
 
-    private function assertDocumentMatchesLegacyTemplate(HTMLTemplate $legacyTemplate, object $object, PdfDocumentInterface $document): void
+    private function assertDocumentMatchesLegacyTemplate(HTMLTemplate $legacyTemplate, mixed $object, PdfDocumentInterface $document): void
     {
         // Same order as PDF::render(): the header switches the shop context the content relies on
         $legacyTemplate->assignHookData($object);

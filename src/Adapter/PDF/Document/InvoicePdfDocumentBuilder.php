@@ -29,9 +29,11 @@ use PrestaShop\PrestaShop\Core\PDF\PdfDocumentBuilderInterface;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentInterface;
 use PrestaShop\PrestaShop\Core\Util\Sorter;
 use PrestaShopBundle\Entity\Repository\ShipmentRepository;
+use Psr\Log\LoggerInterface;
 use Shop;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Tax;
+use Throwable;
 use Tools;
 
 /**
@@ -45,7 +47,8 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
         private readonly PdfTemplateResolver $templateResolver,
         private readonly PdfDocumentCommonDataBuilder $commonDataBuilder,
         private readonly ShipmentRepository $shipmentRepository,
-        private readonly TranslatorInterface $translator
+        private readonly TranslatorInterface $translator,
+        private readonly LoggerInterface $logger
     ) {
     }
 
@@ -385,8 +388,20 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
 
     private function getCarrierNamesFromShipments(int $orderId): string
     {
+        // Like the legacy template: a missing carrier name must not prevent the invoice from being printed
+        try {
+            $shipments = $this->shipmentRepository->findByOrderId($orderId);
+        } catch (Throwable $e) {
+            $this->logger->error('Could not load the shipments of the order printed on the invoice', [
+                'order_id' => $orderId,
+                'exception' => $e,
+            ]);
+
+            return '';
+        }
+
         $carrierNames = [];
-        foreach ($this->shipmentRepository->findByOrderId($orderId) as $shipment) {
+        foreach ($shipments as $shipment) {
             $carrier = new Carrier($shipment->getCarrierId());
             if ($carrier->name && !in_array($carrier->name, $carrierNames)) {
                 $carrierNames[] = $carrier->name;
