@@ -9,10 +9,12 @@ declare(strict_types=1);
 namespace Tests\Unit\Adapter\PDF;
 
 use PHPUnit\Framework\TestCase;
+use PrestaShop\Autoload\PrestashopAutoload;
 use PrestaShop\PrestaShop\Adapter\Hook\HookInformationProvider;
 use PrestaShop\PrestaShop\Adapter\PDF\TwigPdfRendererChecker;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface;
+use Symfony\Component\Filesystem\Filesystem;
 
 class TwigPdfRendererCheckerTest extends TestCase
 {
@@ -21,7 +23,7 @@ class TwigPdfRendererCheckerTest extends TestCase
         $hookInformationProvider = $this->createMock(HookInformationProvider::class);
         $hookInformationProvider->expects($this->never())->method('getRegisteredModulesByHookName');
 
-        $checker = new TwigPdfRendererChecker($this->createFeatureFlagStateChecker(false), $hookInformationProvider);
+        $checker = new TwigPdfRendererChecker($this->createFeatureFlagStateChecker(false), $hookInformationProvider, PrestashopAutoload::getInstance());
 
         $this->assertFalse($checker->isEnabled());
     }
@@ -31,7 +33,7 @@ class TwigPdfRendererCheckerTest extends TestCase
         $hookInformationProvider = $this->createMock(HookInformationProvider::class);
         $hookInformationProvider->method('getRegisteredModulesByHookName')->willReturn([]);
 
-        $checker = new TwigPdfRendererChecker($this->createFeatureFlagStateChecker(true), $hookInformationProvider);
+        $checker = new TwigPdfRendererChecker($this->createFeatureFlagStateChecker(true), $hookInformationProvider, PrestashopAutoload::getInstance());
 
         $this->assertTrue($checker->isEnabled());
     }
@@ -45,9 +47,40 @@ class TwigPdfRendererCheckerTest extends TestCase
         $hookInformationProvider->method('getRegisteredModulesByHookName')
             ->willReturnCallback(static fn (string $hookName): array => $hookName === $hookedName ? [['module' => 'custompdf']] : []);
 
-        $checker = new TwigPdfRendererChecker($this->createFeatureFlagStateChecker(true), $hookInformationProvider);
+        $checker = new TwigPdfRendererChecker($this->createFeatureFlagStateChecker(true), $hookInformationProvider, PrestashopAutoload::getInstance());
 
         $this->assertFalse($checker->isEnabled());
+    }
+
+    /**
+     * @dataProvider provideLegacyPdfClasses
+     */
+    public function testIsEnabledReturnsFalseWhenALegacyPdfClassIsOverridden(string $overriddenFile, string $className): void
+    {
+        $rootDirectory = sys_get_temp_dir() . '/' . uniqid('pdf_override_', true);
+        $filesystem = new Filesystem();
+        $filesystem->dumpFile($rootDirectory . '/classes/pdf/' . $className . '.php', '<?php class ' . $className . 'Core {}');
+        $filesystem->dumpFile($rootDirectory . '/' . $overriddenFile, '<?php class ' . $className . ' extends ' . $className . 'Core {}');
+
+        try {
+            $legacyAutoload = new PrestashopAutoload($rootDirectory, $rootDirectory . '/cache');
+            $legacyAutoload->generateIndex();
+
+            $hookInformationProvider = $this->createMock(HookInformationProvider::class);
+            $hookInformationProvider->method('getRegisteredModulesByHookName')->willReturn([]);
+
+            $checker = new TwigPdfRendererChecker($this->createFeatureFlagStateChecker(true), $hookInformationProvider, $legacyAutoload);
+
+            $this->assertFalse($checker->isEnabled());
+        } finally {
+            $filesystem->remove($rootDirectory);
+        }
+    }
+
+    public static function provideLegacyPdfClasses(): iterable
+    {
+        yield 'invoice template' => ['override/classes/pdf/HTMLTemplateInvoice.php', 'HTMLTemplateInvoice'];
+        yield 'pdf' => ['override/classes/pdf/PDF.php', 'PDF'];
     }
 
     public static function provideLegacyCustomizationHooks(): iterable

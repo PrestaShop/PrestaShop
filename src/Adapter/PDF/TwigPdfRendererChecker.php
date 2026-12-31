@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\PDF;
 
+use PrestaShop\Autoload\PrestashopAutoload;
 use PrestaShop\PrestaShop\Adapter\Hook\HookInformationProvider;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface;
@@ -26,9 +27,24 @@ final class TwigPdfRendererChecker
         'actionGetPdfTemplateObject',
     ];
 
+    /**
+     * An override of one of these classes (override/classes/pdf/) only applies to the legacy rendering.
+     */
+    private const LEGACY_PDF_CLASSES = [
+        'HTMLTemplate',
+        'HTMLTemplateDeliverySlip',
+        'HTMLTemplateInvoice',
+        'HTMLTemplateOrderReturn',
+        'HTMLTemplateOrderSlip',
+        'HTMLTemplateShipmentDeliverySlip',
+        'PDF',
+        'PDFGenerator',
+    ];
+
     public function __construct(
         private readonly FeatureFlagStateCheckerInterface $featureFlagStateChecker,
-        private readonly HookInformationProvider $hookInformationProvider
+        private readonly HookInformationProvider $hookInformationProvider,
+        private readonly PrestashopAutoload $legacyAutoload
     ) {
     }
 
@@ -40,6 +56,12 @@ final class TwigPdfRendererChecker
 
         foreach (self::LEGACY_CUSTOMIZATION_HOOKS as $hookName) {
             if (!empty($this->hookInformationProvider->getRegisteredModulesByHookName($hookName))) {
+                return false;
+            }
+        }
+
+        foreach (self::LEGACY_PDF_CLASSES as $className) {
+            if (1 === preg_match('#^override[/\\\\]#', (string) $this->legacyAutoload->getClassPath($className))) {
                 return false;
             }
         }

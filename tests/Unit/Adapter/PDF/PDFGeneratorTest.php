@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Adapter\PDF;
 
 use PHPUnit\Framework\TestCase;
+use PrestaShop\Autoload\PrestashopAutoload;
 use PrestaShop\PrestaShop\Adapter\Hook\HookInformationProvider;
 use PrestaShop\PrestaShop\Adapter\PDF\PDFGenerator;
 use PrestaShop\PrestaShop\Adapter\PDF\TwigPdfRendererChecker;
@@ -86,6 +87,6 @@ class PDFGeneratorTest extends TestCase
         $hookInformationProvider = $this->createMock(HookInformationProvider::class);
         $hookInformationProvider->method('getRegisteredModulesByHookName')->willReturn([]);
 
-        return new TwigPdfRendererChecker($featureFlagStateChecker, $hookInformationProvider);
+        return new TwigPdfRendererChecker($featureFlagStateChecker, $hookInformationProvider, PrestashopAutoload::getInstance());
     }
 }
