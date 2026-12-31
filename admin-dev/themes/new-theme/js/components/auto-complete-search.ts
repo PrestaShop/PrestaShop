@@ -5,6 +5,7 @@
 
 // @ts-ignore-next-line
 import Bloodhound from 'typeahead.js';
+import limitSuggestions from '@app/utils/limit-suggestions';
 
 /**
  * This component is an overlay of typeahead it allows to have a single config input (since
@@ -151,11 +152,15 @@ export default class AutoCompleteSearch {
       onClose: this.config.onClose,
     };
 
+    const source = typeof this.config.source === 'function' ? this.config.source : this.config.source.ttAdapter();
+
     const dataSetConfig = {
-      source: this.config.source,
+      source: limitSuggestions(source, this.config.suggestionLimit),
+      // typeahead detects asynchronous sources by their number of parameters, which the wrapped source doesn't keep
+      async: source.length > 2,
       display: this.config.display,
       value: this.config.value,
-      limit: this.config.suggestionLimit,
+      limit: Infinity,
       dataLimit: this.config.dataLimit,
       templates: this.config.templates,
     };
