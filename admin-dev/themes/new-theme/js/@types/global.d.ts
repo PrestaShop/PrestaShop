@@ -7,6 +7,10 @@ interface Window {
   showSuccessMessage(message: string): void;
   showErrorMessage(message: string): void;
   prestashop: PrestashopWindow;
+  // eslint-disable-next-line
+  default_language: string;
+  // eslint-disable-next-line
+  iso_user: string;
   isShopMaintenance: boolean;
   moduleTranslations: Record<string, any>;
   moduleURLs: Record<string, any>;

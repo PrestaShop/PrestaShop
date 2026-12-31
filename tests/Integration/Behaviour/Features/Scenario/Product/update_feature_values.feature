@@ -68,6 +68,72 @@ Feature: Update product details from Back Office (BO)
       | emotion | anger         |
       | element | fire          |
 
+  Scenario: I can replace a predefined feature value of a product without changing the value itself
+    Given I add product "waterMagicBook" with following information:
+      | name[en-US] | Water Magic Book |
+      | type        | standard         |
+    When I set to product "waterMagicBook" the following feature values:
+      | feature | feature_value |
+      | emotion | joy           |
+      | element | fire          |
+    And I set to product "waterMagicBook" the following feature values:
+      | feature | feature_value |
+      | emotion | joy           |
+      | element | water         |
+    Then product "waterMagicBook" should have following feature values:
+      | feature | feature_value |
+      | emotion | joy           |
+      | element | water         |
+    And feature value "fire" should exist
+    And feature value "fire" localized value should be:
+      | locale | value |
+      | en-US  | Fire  |
+      | fr-FR  | Feu   |
+
+  Scenario: I can replace a predefined feature value of a product by a custom value without changing the predefined one
+    Given I add product "airMagicBook" with following information:
+      | name[en-US] | Air Magic Book |
+      | type        | standard       |
+    When I set to product "airMagicBook" the following feature values:
+      | feature | feature_value |
+      | emotion | love          |
+      | element | air           |
+    And I set to product "airMagicBook" the following feature values:
+      | feature | feature_value | custom_values            | custom_reference |
+      | emotion | love          |                          |                  |
+      | element |               | en-US:Breeze;fr-FR:Brise | breeze           |
+    Then product "airMagicBook" should have following feature values:
+      | feature | feature_value | custom_values            |
+      | emotion | love          |                          |
+      | element | breeze        | en-US:Breeze;fr-FR:Brise |
+    And feature value "air" should exist
+    And feature value "air" localized value should be:
+      | locale | value |
+      | en-US  | Air   |
+      | fr-FR  | Air   |
+
+  Scenario: I can replace a custom feature value of a product by a predefined value and the custom one is cleaned in the DB
+    Given I add product "earthMagicBook" with following information:
+      | name[en-US] | Earth Magic Book |
+      | type        | standard         |
+    When I set to product "earthMagicBook" the following feature values:
+      | feature | feature_value | custom_values        | custom_reference |
+      | emotion | joy           |                      |                  |
+      | element |               | en-US:Mud;fr-FR:Boue | mud              |
+    And I set to product "earthMagicBook" the following feature values:
+      | feature | feature_value |
+      | emotion | joy           |
+      | element | earth         |
+    Then product "earthMagicBook" should have following feature values:
+      | feature | feature_value |
+      | emotion | joy           |
+      | element | earth         |
+    And feature value "mud" should not exist
+    And feature value "earth" localized value should be:
+      | locale | value |
+      | en-US  | Earth |
+      | fr-FR  | Terre |
+
   Scenario: I can create and edit custom feature values to a product
     Given I add product "darkMagicBook" with following information:
       | name[en-US] | Dark Magic Book |
