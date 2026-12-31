@@ -29,7 +29,6 @@ class FeatureValueQueryBuilder extends AbstractDoctrineQueryBuilder
     {
         $qb = $this->getQueryBuilder($searchCriteria)
             ->select('fv.id_feature, fv.id_feature_value, fvl.value, fv.position')
-            ->groupBy('fv.id_feature_value')
         ;
 
         $this->searchCriteriaApplicator
@@ -100,12 +99,12 @@ class FeatureValueQueryBuilder extends AbstractDoctrineQueryBuilder
                 } else {
                     $value = null;
                 }
-                $qb->andWhere('fv.`position` = :' . $filterName)
+                $qb->andWhere('fv.position = :' . $filterName)
                     ->setParameter($filterName, $value);
                 continue;
             }
 
-            $qb->andWhere('fv.`' . $filterName . '` = :' . $filterName)
+            $qb->andWhere('fv.' . $this->connection->quoteIdentifier($filterName) . ' = :' . $filterName)
                 ->setParameter($filterName, $value);
         }
 

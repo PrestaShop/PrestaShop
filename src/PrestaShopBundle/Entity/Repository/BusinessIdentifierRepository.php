@@ -38,7 +38,7 @@ class BusinessIdentifierRepository extends EntityRepository
         /** @var array<BusinessIdentifier> $businessIdentifiers */
         $businessIdentifiers = $this->createQueryBuilder('bi')
             ->where('bi.id IN (:businessIdentifierIds)')
-            ->andWhere('bi.deleted = false')
+            ->andWhere('bi.deleted = 0')
             ->setParameter('businessIdentifierIds', array_unique($businessIdentifierIds))
             ->getQuery()
             ->getResult();

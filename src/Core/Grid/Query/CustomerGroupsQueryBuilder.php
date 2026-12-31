@@ -115,12 +115,12 @@ class CustomerGroupsQueryBuilder extends AbstractDoctrineQueryBuilder
                     break;
                 case 'reduction':
                     $builder
-                        ->andWhere('g.reduction LIKE :reduction')
+                        ->andWhere('CONCAT(g.reduction, \'\') LIKE :reduction')
                         ->setParameter('reduction', '%' . $filterValue . '%');
                     break;
                 case 'members':
                     $builder
-                        ->andWhere($this->getMembersSubQuery($builder) . ' LIKE :members')
+                        ->andWhere('CONCAT(' . $this->getMembersSubQuery($builder) . ', \'\') LIKE :members')
                         ->setParameter('members', '%' . $filterValue . '%');
                     break;
                 case 'name':

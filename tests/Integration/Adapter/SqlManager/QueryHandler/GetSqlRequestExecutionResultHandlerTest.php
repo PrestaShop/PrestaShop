@@ -76,26 +76,30 @@ class GetSqlRequestExecutionResultHandlerTest extends KernelTestCase
         $sqlRequestExecutionResult = $this->queryBus->handle($query);
         self::assertEquals('*******************', $sqlRequestExecutionResult->getRows()[0]['MyStrongPassword']);
 
-        /** @var SqlRequestId $sqlRequestId */
-        $sqlRequestId = $this->commandBus->handle(new AddSqlRequestCommand('request1', 'SELECT e.email, e.lastname, e.firstname, e.passwd as  `MyStrongPassword` FROM ps_employee e;'));
-        $query = new GetSqlRequestExecutionResult($sqlRequestId->getValue());
-        /** @var SqlRequestExecutionResult $sqlRequestExecutionResult */
-        $sqlRequestExecutionResult = $this->queryBus->handle($query);
-        self::assertEquals('*******************', $sqlRequestExecutionResult->getRows()[0]['MyStrongPassword']);
+        // Backtick-quoted aliases only exist in the MySQL dialect
+        if (_DB_TYPE_ !== 'pgsql') {
+            /** @var SqlRequestId $sqlRequestId */
+            $sqlRequestId = $this->commandBus->handle(new AddSqlRequestCommand('request1', 'SELECT e.email, e.lastname, e.firstname, e.passwd as  `MyStrongPassword` FROM ps_employee e;'));
+            $query = new GetSqlRequestExecutionResult($sqlRequestId->getValue());
+            /** @var SqlRequestExecutionResult $sqlRequestExecutionResult */
+            $sqlRequestExecutionResult = $this->queryBus->handle($query);
+            self::assertEquals('*******************', $sqlRequestExecutionResult->getRows()[0]['MyStrongPassword']);
+        }
 
         /** @var SqlRequestId $sqlRequestId */
         $sqlRequestId = $this->commandBus->handle(new AddSqlRequestCommand('request1', 'SELECT e.email, e.lastname, e.firstname, LOWER(LOWER(e.passwd)) as MyStrongPassword FROM ps_employee e;'));
         $query = new GetSqlRequestExecutionResult($sqlRequestId->getValue());
         /** @var SqlRequestExecutionResult $sqlRequestExecutionResult */
         $sqlRequestExecutionResult = $this->queryBus->handle($query);
-        self::assertEquals('*******************', $sqlRequestExecutionResult->getRows()[0]['MyStrongPassword']);
+        // PostgreSQL folds an unquoted alias to lower case
+        self::assertEquals('*******************', array_change_key_case($sqlRequestExecutionResult->getRows()[0])['mystrongpassword']);
     }
 
     #[DataProvider('getSecretColumns')]
     public function testEveryKnownSecretColumnIsHidden(string $column, string $sql, string $selected): void
     {
         // hideSensitiveData() skips a null value, so the column has to hold something to be a test
-        Db::getInstance()->execute('UPDATE `' . _DB_PREFIX_ . 'employee` SET `reset_password_token` = \'a-real-secret\' WHERE `id_employee` = 1');
+        Db::getInstance()->execute('UPDATE ' . _DB_PREFIX_ . 'employee SET reset_password_token = \'a-real-secret\' WHERE id_employee = 1');
         Db::getInstance()->insert('employee_session', ['id_employee' => 1, 'token' => 'a-real-secret', 'date_add' => date('Y-m-d H:i:s'), 'date_upd' => date('Y-m-d H:i:s')]);
         Db::getInstance()->insert('api_client', ['client_id' => 'secret-test', 'client_name' => 'secret-test', 'client_secret' => 'a-real-secret', 'enabled' => 1, 'scopes' => '[]']);
 

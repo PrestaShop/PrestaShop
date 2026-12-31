@@ -36,8 +36,8 @@ class ShopRepository extends \Doctrine\ORM\EntityRepository
         $qb = $this->createQueryBuilder('s')
             ->select(['s', 'sg'])
             ->join('s.shopGroup', 'sg')
-            ->where('s.active = true')
-            ->andWhere('s.deleted = false')
+            ->where('s.active = 1')
+            ->andWhere('s.deleted = 0')
             // Escaped so that % and _ are searched as typed instead of acting as LIKE wildcards, with "!" as escape
             // character: a backslash would depend on the NO_BACKSLASH_ESCAPES SQL mode of the server
             ->andWhere("LOWER(s.name) LIKE :searchTerm ESCAPE '!'")

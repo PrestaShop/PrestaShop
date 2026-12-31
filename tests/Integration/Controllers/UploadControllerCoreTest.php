@@ -53,7 +53,7 @@ class UploadControllerCoreTest extends KernelTestCase
             'SELECT c.id_cart, c.id_customer, c.id_guest, o.reference, o.secure_key
             FROM ' . _DB_PREFIX_ . 'orders o
             INNER JOIN ' . _DB_PREFIX_ . 'cart c ON c.id_cart = o.id_cart
-            WHERE o.secure_key != ""
+            WHERE o.secure_key != \'\'
             ORDER BY o.id_order ASC'
         );
         if (!$victimOrder) {

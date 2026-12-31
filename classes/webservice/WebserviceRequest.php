@@ -926,8 +926,8 @@ class WebserviceRequestCore
         }
 
         $rows = Db::getInstance(_PS_USE_SQL_SLAVE_)->executeS('SELECT wsas.id_shop
-			FROM `' . _DB_PREFIX_ . 'webservice_account` wsa
-			INNER JOIN `' . _DB_PREFIX_ . 'webservice_account_shop` wsas ON (wsa.id_webservice_account = wsas.id_webservice_account)
+			FROM ' . Db::quoteIdentifier(_DB_PREFIX_ . 'webservice_account') . ' wsa
+			INNER JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . 'webservice_account_shop') . ' wsas ON (wsa.id_webservice_account = wsas.id_webservice_account)
 			WHERE wsa.key = \'' . pSQL($this->_key) . '\'');
 
         $allowedShopIds = [];
@@ -1299,7 +1299,7 @@ class WebserviceRequestCore
                                 // if there are linked tables
                                 if (isset($this->resourceConfiguration['linked_tables'][$field])) {
                                     // contruct SQL join for linked tables
-                                    $sql_join .= 'LEFT JOIN `' . bqSQL(_DB_PREFIX_ . $this->resourceConfiguration['linked_tables'][$field]['table']) . '` `' . bqSQL($field) . '` ON (main.`' . bqSQL($this->resourceConfiguration['fields']['id']['sqlId']) . '` = `' . bqSQL($field) . '`.`' . bqSQL($this->resourceConfiguration['fields']['id']['sqlId']) . '`)' . "\n";
+                                    $sql_join .= 'LEFT JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . $this->resourceConfiguration['linked_tables'][$field]['table']) . ' ' . Db::quoteIdentifier($field) . ' ON (main.' . Db::quoteIdentifier($this->resourceConfiguration['fields']['id']['sqlId']) . ' = ' . Db::quoteIdentifier($field) . '.' . Db::quoteIdentifier($this->resourceConfiguration['fields']['id']['sqlId']) . ')' . "\n";
 
                                     // construct SQL filter for linked tables
                                     foreach ($url_param as $field2 => $value) {
@@ -1317,7 +1317,7 @@ class WebserviceRequestCore
                                     if (!is_array($url_param)) {
                                         $url_param = [$url_param];
                                     }
-                                    $sql_join .= 'LEFT JOIN `' . bqSQL(_DB_PREFIX_ . $this->resourceConfiguration['retrieveData']['table']) . '_lang` AS main_i18n ON (main.`' . bqSQL($this->resourceConfiguration['fields']['id']['sqlId']) . '` = main_i18n.`' . bqSQL($this->resourceConfiguration['fields']['id']['sqlId']) . '`)' . "\n";
+                                    $sql_join .= 'LEFT JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . $this->resourceConfiguration['retrieveData']['table'] . '_lang') . ' AS main_i18n ON (main.' . Db::quoteIdentifier($this->resourceConfiguration['fields']['id']['sqlId']) . ' = main_i18n.' . Db::quoteIdentifier($this->resourceConfiguration['fields']['id']['sqlId']) . ')' . "\n";
                                     foreach ($url_param as $field2 => $value) {
                                         $linked_field = $this->resourceConfiguration['fields'][$field];
                                         $sql_filter .= $this->getSQLRetrieveFilter($linked_field['sqlId'], $value, 'main_i18n.');
@@ -1394,9 +1394,9 @@ class WebserviceRequestCore
                 } elseif (in_array($fieldName, $i18n_available_filters)) {
                     // for sort on i18n field
                     if (!preg_match('#main_i18n#', $sql_join)) {
-                        $sql_join .= 'LEFT JOIN `' . _DB_PREFIX_ . bqSQL($this->resourceConfiguration['retrieveData']['table']) . '_lang` AS main_i18n ON (main.`' . bqSQL($this->resourceConfiguration['fields']['id']['sqlId']) . '` = main_i18n.`' . bqSQL($this->resourceConfiguration['fields']['id']['sqlId']) . '`)' . "\n";
+                        $sql_join .= 'LEFT JOIN ' . Db::quoteIdentifier(_DB_PREFIX_ . $this->resourceConfiguration['retrieveData']['table'] . '_lang') . ' AS main_i18n ON (main.' . Db::quoteIdentifier($this->resourceConfiguration['fields']['id']['sqlId']) . ' = main_i18n.' . Db::quoteIdentifier($this->resourceConfiguration['fields']['id']['sqlId']) . ')' . "\n";
                     }
-                    $sql_sort .= 'main_i18n.`' . bqSQL($this->resourceConfiguration['fields'][$fieldName]['sqlId']) . '` ' . $direction . ', '; // ORDER BY main_i18n.`field` ASC|DESC
+                    $sql_sort .= 'main_i18n.' . Db::quoteIdentifier($this->resourceConfiguration['fields'][$fieldName]['sqlId']) . ' ' . $direction . ', '; // ORDER BY main_i18n.field ASC|DESC
                 } else {
                     /** @var ObjectModel $object */
                     $object = new $this->resourceConfiguration['retrieveData']['className']();
@@ -1406,7 +1406,7 @@ class WebserviceRequestCore
                     } else {
                         $table_alias = '';
                     }
-                    $sql_sort .= (isset($this->resourceConfiguration['retrieveData']['tableAlias']) ? '`' . bqSQL($this->resourceConfiguration['retrieveData']['tableAlias']) . '`.' : '`' . bqSQL($table_alias) . '`.') . '`' . pSQL($this->resourceConfiguration['fields'][$fieldName]['sqlId']) . '` ' . $direction . ', '; // ORDER BY `field` ASC|DESC
+                    $sql_sort .= (isset($this->resourceConfiguration['retrieveData']['tableAlias']) ? Db::quoteIdentifier($this->resourceConfiguration['retrieveData']['tableAlias']) . '.' : Db::quoteIdentifier($table_alias) . '.') . Db::quoteIdentifier($this->resourceConfiguration['fields'][$fieldName]['sqlId']) . ' ' . $direction . ', '; // ORDER BY field ASC|DESC
                 }
             }
             $sql_sort = rtrim($sql_sort, ', ') . "\n";
@@ -1810,14 +1810,28 @@ class WebserviceRequestCore
                         $assoc = Shop::getAssoTable($this->resourceConfiguration['retrieveData']['table']);
                         if ($assoc !== false && $assoc['type'] != 'fk_shop') {
                             // PUT nor POST is destructive, no deletion
-                            $sql = 'INSERT IGNORE INTO `' . bqSQL(_DB_PREFIX_ . $this->resourceConfiguration['retrieveData']['table'] . '_' . $assoc['type']) . '` (id_shop, `' . bqSQL($this->resourceConfiguration['fields']['id']['sqlId']) . '`) VALUES ';
-                            foreach (self::$shopIDs as $id) {
-                                $sql .= '(' . (int) $id . ',' . (int) $object->id . ')';
-                                if ($id != end(self::$shopIDs)) {
-                                    $sql .= ', ';
+                            $idColumn = $this->resourceConfiguration['fields']['id']['sqlId'];
+                            $assocTableName = _DB_PREFIX_ . $this->resourceConfiguration['retrieveData']['table'] . '_' . $assoc['type'];
+                            // All shop-association tables key on (id_shop, <entity id column>);
+                            // PostgreSQL has no INSERT IGNORE, so ON CONFLICT DO NOTHING replicates it.
+                            $insertKeyword = _DB_TYPE_ == 'pgsql' ? 'INSERT' : 'INSERT IGNORE';
+                            $onConflict = _DB_TYPE_ == 'pgsql' ? ' ON CONFLICT (id_shop, ' . Db::quoteIdentifier($idColumn) . ') DO NOTHING' : '';
+
+                            // PostgreSQL checks NOT NULL columns before ON CONFLICT, so existing rows are left out
+                            $associatedShopIds = array_map('intval', array_column(Db::getInstance()->executeS(
+                                'SELECT id_shop FROM ' . Db::quoteIdentifier($assocTableName) . ' WHERE ' . Db::quoteIdentifier($idColumn) . ' = ' . (int) $object->id
+                            ) ?: [], 'id_shop'));
+                            $missingShopIds = array_diff(array_map('intval', self::$shopIDs), $associatedShopIds);
+                            if (!empty($missingShopIds)) {
+                                $values = [];
+                                foreach ($missingShopIds as $id) {
+                                    $values[] = '(' . $id . ',' . (int) $object->id . ')';
                                 }
+                                Db::getInstance()->execute(
+                                    $insertKeyword . ' INTO ' . Db::quoteIdentifier($assocTableName) . ' (id_shop, ' . Db::quoteIdentifier($idColumn) . ') VALUES '
+                                    . implode(', ', $values) . $onConflict
+                                );
                             }
-                            Db::getInstance()->execute($sql);
                         }
                     } else {
                         $this->setError(500, 'Unable to save resource', 46);
@@ -1868,24 +1882,24 @@ class WebserviceRequestCore
         }
 
         $checkShopGroup = false;
-        $sql = 'SELECT 1
-			FROM `' . bqSQL(_DB_PREFIX_ . $this->resourceConfiguration['retrieveData']['table']);
+        $checkTableName = _DB_PREFIX_ . $this->resourceConfiguration['retrieveData']['table'];
         if ($assoc['type'] != 'fk_shop') {
-            $sql .= '_' . $assoc['type'];
+            $checkTableName .= '_' . $assoc['type'];
         } else {
             $def = ObjectModel::getDefinition($this->resourceConfiguration['retrieveData']['className']);
             if (isset($def['fields']['id_shop_group'])) {
                 $checkShopGroup = true;
             }
         }
-        $sql .= '`';
+        $sql = 'SELECT 1
+			FROM ' . Db::quoteIdentifier($checkTableName);
 
         $OR = [];
         foreach ($selectedShopIds as $idShop) {
             $OR[] = ' (id_shop = ' . (int) $idShop . ($checkShopGroup ? ' OR (id_shop = 0 AND id_shop_group=' . (int) Shop::getGroupFromShop((int) $idShop) . ')' : '') . ') ';
         }
 
-        $check = ' WHERE (' . implode('OR', $OR) . ') AND `' . bqSQL($this->resourceConfiguration['fields']['id']['sqlId']) . '` = ' . (int) $object->id;
+        $check = ' WHERE (' . implode('OR', $OR) . ') AND ' . Db::quoteIdentifier($this->resourceConfiguration['fields']['id']['sqlId']) . ' = ' . (int) $object->id;
 
         return (bool) Db::getInstance()->getValue($sql . $check);
     }
@@ -1958,8 +1972,8 @@ class WebserviceRequestCore
 
             $reachableShopIds = $this->getReachableShopIds($owner['share']);
             if (empty($reachableShopIds) || !Db::getInstance()->getValue(
-                'SELECT 1 FROM `' . _DB_PREFIX_ . $owner['table'] . '`
-                WHERE `' . $owner['column'] . '` = \'' . pSQL($value) . '\' AND id_shop IN (' . implode(', ', $reachableShopIds) . ')'
+                'SELECT 1 FROM ' . Db::quoteIdentifier(_DB_PREFIX_ . $owner['table']) . '
+                WHERE ' . Db::quoteIdentifier($owner['column']) . ' = \'' . pSQL($value) . '\' AND id_shop IN (' . implode(', ', $reachableShopIds) . ')'
             )) {
                 return false;
             }
@@ -1983,17 +1997,19 @@ class WebserviceRequestCore
         if (isset(ObjectModel::getDefinition($className)['fields']['id_shop'])) {
             $reachableShopIds = $this->getReachableShopIds($this->getShopShareType(new $className()));
 
-            return ' AND (main.`id_shop` IS NULL OR main.`id_shop` = 0'
-                . (empty($reachableShopIds) ? '' : ' OR main.`id_shop` IN (' . implode(', ', $reachableShopIds) . ')')
+            return ' AND (main.id_shop IS NULL OR main.id_shop = 0'
+                . (empty($reachableShopIds) ? '' : ' OR main.id_shop IN (' . implode(', ', $reachableShopIds) . ')')
                 . ')';
         }
 
         $sqlFilter = '';
         foreach ($this->getShopOwnerFields() as $field => $owner) {
             $reachableShopIds = $this->getReachableShopIds($owner['share']);
-            $sqlFilter .= ' AND (main.`' . $field . '` IS NULL OR main.`' . $field . '` IN (\'\', \'0\')';
+            // PostgreSQL rejects an empty string compared to an integer id
+            $emptyValues = strpos($field, 'id_') === 0 ? '0' : '\'\', \'0\'';
+            $sqlFilter .= ' AND (main.' . Db::quoteIdentifier($field) . ' IS NULL OR main.' . Db::quoteIdentifier($field) . ' IN (' . $emptyValues . ')';
             if (!empty($reachableShopIds)) {
-                $sqlFilter .= ' OR main.`' . $field . '` IN (SELECT `' . $owner['column'] . '` FROM `' . _DB_PREFIX_ . $owner['table'] . '` WHERE id_shop IN (' . implode(', ', $reachableShopIds) . '))';
+                $sqlFilter .= ' OR main.' . Db::quoteIdentifier($field) . ' IN (SELECT ' . Db::quoteIdentifier($owner['column']) . ' FROM ' . Db::quoteIdentifier(_DB_PREFIX_ . $owner['table']) . ' WHERE id_shop IN (' . implode(', ', $reachableShopIds) . '))';
             }
             $sqlFilter .= ')';
         }

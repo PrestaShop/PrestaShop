@@ -13,6 +13,7 @@ use Configuration;
 use Context;
 use Customer;
 use Db;
+use DbPDO;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Presenter\Cart\CartPresenter;
@@ -211,13 +212,25 @@ class CartPresenterTest extends TestCase
 
     private function countQueries(callable $callable): int
     {
-        $questions = function (): int {
-            return (int) Db::getInstance()->executeS('SHOW SESSION STATUS LIKE \'Questions\'', true, false)[0]['Value'];
-        };
-        $before = $questions();
-        $callable();
+        $db = Db::getInstance();
+        $countingDb = new class(_DB_SERVER_, _DB_USER_, _DB_PASSWD_, _DB_NAME_) extends DbPDO {
+            public int $queries = 0;
 
-        return $questions() - $before - 1;
+            protected function _query($sql)
+            {
+                ++$this->queries;
+
+                return parent::_query($sql);
+            }
+        };
+        Db::setInstanceForTesting($countingDb);
+        try {
+            $callable();
+        } finally {
+            Db::setInstanceForTesting($db);
+        }
+
+        return $countingDb->queries;
     }
 
     /**

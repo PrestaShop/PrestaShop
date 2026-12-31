@@ -43,4 +43,22 @@ class ConfigurationTest extends TestCase
         $this->assertEquals('RESULT_GROUP_SHOP_OVERRIDDEN', Configuration::getGlobalValue('PS_TEST_GROUP_SHOP_OVERRIDDEN'));
         $this->assertFalse(Configuration::getGlobalValue('PS_TEST_DOES_NOT_EXIST'));
     }
+
+    public function testUpdateValueUpdatesExistingMultilangValue(): void
+    {
+        $idLang = (int) Configuration::get('PS_LANG_DEFAULT');
+        $key = 'PS_TEST_MULTILANG_UPDATE';
+
+        try {
+            $this->assertTrue((bool) Configuration::updateValue($key, [$idLang => 'first']));
+            $this->assertTrue((bool) Configuration::updateValue($key, [$idLang => 'second']));
+
+            Configuration::resetStaticCache();
+            Configuration::loadConfiguration();
+
+            $this->assertSame('second', Configuration::get($key, $idLang));
+        } finally {
+            Configuration::deleteByName($key);
+        }
+    }
 }

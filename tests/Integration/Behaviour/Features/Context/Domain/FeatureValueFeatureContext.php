@@ -220,7 +220,7 @@ class FeatureValueFeatureContext extends AbstractDomainFeatureContext
     {
         $featureValueId = (int) $this->getSharedStorage()->get($featureValueReference);
         $translationCount = (int) Db::getInstance()->getValue(
-            'SELECT COUNT(*) FROM `' . _DB_PREFIX_ . 'feature_value_lang` WHERE `id_feature_value` = ' . $featureValueId
+            'SELECT COUNT(*) FROM ' . _DB_PREFIX_ . 'feature_value_lang WHERE id_feature_value = ' . $featureValueId
         );
 
         Assert::assertSame(

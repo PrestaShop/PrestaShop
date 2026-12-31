@@ -34,7 +34,7 @@ class AttachmentFilePathTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->outsideFile = 'ps_attachment_file_path_test_' . uniqid();
+        $this->outsideFile = 'ps_att_' . uniqid(); // short enough for the 40 characters column, with its ../var/ prefix
         file_put_contents(_PS_ROOT_DIR_ . '/var/' . $this->outsideFile, 'outside');
     }
 

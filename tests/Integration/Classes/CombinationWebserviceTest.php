@@ -38,7 +38,7 @@ class CombinationWebserviceTest extends TestCase
     {
         Db::getInstance()->delete(
             'feature_product_attribute',
-            '`id_product_attribute` IN (' . self::ID_PRODUCT_ATTRIBUTE . ', ' . self::OTHER_ID_PRODUCT_ATTRIBUTE . ')'
+            'id_product_attribute IN (' . self::ID_PRODUCT_ATTRIBUTE . ', ' . self::OTHER_ID_PRODUCT_ATTRIBUTE . ')'
         );
         parent::tearDown();
     }

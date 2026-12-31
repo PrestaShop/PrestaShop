@@ -34,9 +34,9 @@ final class CartRuleQuantityReserver
     public function reserve(int $cartRuleId): bool
     {
         $affectedRows = $this->connection->executeStatement(
-            'UPDATE `' . $this->dbPrefix . 'cart_rule`
-            SET `quantity` = `quantity` - 1, `date_upd` = :dateUpd
-            WHERE `id_cart_rule` = :cartRuleId AND `quantity` > 0',
+            'UPDATE ' . $this->dbPrefix . 'cart_rule
+            SET quantity = quantity - 1, date_upd = :dateUpd
+            WHERE id_cart_rule = :cartRuleId AND quantity > 0',
             [
                 'cartRuleId' => $cartRuleId,
                 'dateUpd' => date('Y-m-d H:i:s'),
@@ -52,9 +52,9 @@ final class CartRuleQuantityReserver
     public function release(int $cartRuleId): void
     {
         $this->connection->executeStatement(
-            'UPDATE `' . $this->dbPrefix . 'cart_rule`
-            SET `quantity` = `quantity` + 1, `date_upd` = :dateUpd
-            WHERE `id_cart_rule` = :cartRuleId AND `quantity` IS NOT NULL',
+            'UPDATE ' . $this->dbPrefix . 'cart_rule
+            SET quantity = quantity + 1, date_upd = :dateUpd
+            WHERE id_cart_rule = :cartRuleId AND quantity IS NOT NULL',
             [
                 'cartRuleId' => $cartRuleId,
                 'dateUpd' => date('Y-m-d H:i:s'),
@@ -76,8 +76,8 @@ final class CartRuleQuantityReserver
         }
 
         $cartRuleIds = $this->connection->fetchFirstColumn(
-            'SELECT DISTINCT `id_cart_rule` FROM `' . $this->dbPrefix . 'order_cart_rule`
-            WHERE `id_order` IN (:orderIds) AND `deleted` = 0',
+            'SELECT DISTINCT id_cart_rule FROM ' . $this->dbPrefix . 'order_cart_rule
+            WHERE id_order IN (:orderIds) AND deleted = 0',
             ['orderIds' => $orderIds],
             ['orderIds' => ArrayParameterType::INTEGER]
         );

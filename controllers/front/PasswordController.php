@@ -118,7 +118,7 @@ class PasswordControllerCore extends FrontController
         }
 
         $email = Db::getInstance()->getValue(
-            'SELECT `email` FROM ' . _DB_PREFIX_ . 'customer c WHERE c.`secure_key` = \'' . pSQL($token) . '\' AND c.id_customer = ' . $id_customer
+            'SELECT email FROM ' . _DB_PREFIX_ . 'customer c WHERE c.secure_key = \'' . pSQL($token) . '\' AND c.id_customer = ' . $id_customer
         );
         if ($email) {
             $customer = new Customer();

@@ -105,6 +105,9 @@ class StockAvailableCore extends ObjectModel
 
         if ($id_product_attribute !== null) {
             $query->where('id_product_attribute = ' . (int) $id_product_attribute);
+        } else {
+            // Without a combination the product row comes first, whatever order the database reads rows in
+            $query->orderBy('id_product_attribute ASC');
         }
 
         $query = StockAvailable::addSqlShopRestriction($query, $id_shop);
@@ -161,7 +164,15 @@ class StockAvailableCore extends ObjectModel
             ];
 
             StockAvailable::addSqlShopParams($params, $id_shop);
-            Db::getInstance()->insert('stock_available', $params, false, true, Db::ON_DUPLICATE_KEY);
+            Db::getInstance()->insert(
+                'stock_available',
+                $params,
+                false,
+                true,
+                Db::ON_DUPLICATE_KEY,
+                true,
+                ['id_product', 'id_product_attribute', 'id_shop', 'id_shop_group']
+            );
         }
     }
 
@@ -211,7 +222,15 @@ class StockAvailableCore extends ObjectModel
             ];
 
             StockAvailable::addSqlShopParams($params, $id_shop);
-            Db::getInstance()->insert('stock_available', $params, false, true, Db::ON_DUPLICATE_KEY);
+            Db::getInstance()->insert(
+                'stock_available',
+                $params,
+                false,
+                true,
+                Db::ON_DUPLICATE_KEY,
+                true,
+                ['id_product', 'id_product_attribute', 'id_shop', 'id_shop_group']
+            );
         }
     }
 
@@ -641,16 +660,27 @@ class StockAvailableCore extends ObjectModel
                 WHERE pas.id_product_attribute = shared.id_product_attribute AND pas.id_shop = ' . $idShop . '
             ))';
 
-            if (!$db->execute('
-                UPDATE ' . _DB_PREFIX_ . 'stock_available sa
-                INNER JOIN ' . _DB_PREFIX_ . 'product_shop ps ON ps.id_product = sa.id_product' . $scope . '
-                INNER JOIN ' . _DB_PREFIX_ . 'stock_available shared
-                    ON shared.id_product = sa.id_product
+            $sharedRowCondition = 'shared.id_product = sa.id_product
                     AND shared.id_product_attribute = sa.id_product_attribute
-                    AND shared.id_shop = 0 AND shared.id_shop_group = ' . (int) $idShopGroup . '
-                SET sa.quantity = 0
-                WHERE sa.id_shop = ' . $idShop . ' AND sa.id_shop_group = 0
-                    ' . $attributeAssociation
+                    AND shared.id_shop = 0 AND shared.id_shop_group = ' . (int) $idShopGroup;
+            // PostgreSQL has no UPDATE with JOIN, and MySQL cannot read the updated table in a subquery
+            if (_DB_TYPE_ == 'pgsql') {
+                $resetQuery = 'UPDATE ' . _DB_PREFIX_ . 'stock_available sa
+                    SET quantity = 0
+                    FROM ' . _DB_PREFIX_ . 'product_shop ps, ' . _DB_PREFIX_ . 'stock_available shared
+                    WHERE ps.id_product = sa.id_product' . $scope . '
+                    AND ' . $sharedRowCondition;
+            } else {
+                $resetQuery = 'UPDATE ' . _DB_PREFIX_ . 'stock_available sa
+                    INNER JOIN ' . _DB_PREFIX_ . 'product_shop ps ON ps.id_product = sa.id_product' . $scope . '
+                    INNER JOIN ' . _DB_PREFIX_ . 'stock_available shared ON ' . $sharedRowCondition . '
+                    SET sa.quantity = 0
+                    WHERE 1 = 1';
+            }
+
+            if (!$db->execute($resetQuery . '
+                AND sa.id_shop = ' . $idShop . ' AND sa.id_shop_group = 0
+                ' . $attributeAssociation
             )) {
                 return false;
             }

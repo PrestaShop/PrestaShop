@@ -46,7 +46,7 @@ class UploadControllerCore extends GetFileController
             LEFT JOIN ' . _DB_PREFIX_ . 'orders o ON c.id_cart = o.id_cart
             WHERE (' . $this->getOwnershipCondition() . ')
             AND cd.type = ' . Product::CUSTOMIZE_FILE . '
-            AND (cd.value = "' . $this->filename . '" OR CONCAT(cd.value, "_small") = "' . $this->filename . '")');
+            AND (cd.value = \'' . $this->filename . '\' OR CONCAT(cd.value, \'_small\') = \'' . $this->filename . '\')');
 
         return (bool) $isCustomization;
     }
@@ -69,7 +69,7 @@ class UploadControllerCore extends GetFileController
         }
 
         return $cartOwnerCondition . '
-            OR (o.reference = "' . pSQL($reference) . '" AND o.secure_key = "' . pSQL($secureKey) . '")';
+            OR (o.reference = \'' . pSQL($reference) . '\' AND o.secure_key = \'' . pSQL($secureKey) . '\')';
     }
 
     public function postProcess(): void

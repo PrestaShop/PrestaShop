@@ -77,7 +77,7 @@ class ImageDuplicateProductImagesTest extends KernelTestCase
         $this->assertTrue((bool) Image::duplicateProductImages(self::SOURCE_PRODUCT_ID, self::TARGET_PRODUCT_ID, []));
 
         $newRows = $db->executeS(
-            'SELECT `id_image` FROM `' . _DB_PREFIX_ . 'image` WHERE `id_product` = ' . self::TARGET_PRODUCT_ID
+            'SELECT id_image FROM ' . _DB_PREFIX_ . 'image WHERE id_product = ' . self::TARGET_PRODUCT_ID
         );
         $this->assertCount(1, $newRows);
 
@@ -134,7 +134,7 @@ class ImageDuplicateProductImagesTest extends KernelTestCase
         $this->assertTrue((bool) Image::duplicateProductImages(self::SOURCE_PRODUCT_ID, self::TARGET_PRODUCT_ID, []));
 
         $newRows = $db->executeS(
-            'SELECT `id_image` FROM `' . _DB_PREFIX_ . 'image` WHERE `id_product` = ' . self::TARGET_PRODUCT_ID
+            'SELECT id_image FROM ' . _DB_PREFIX_ . 'image WHERE id_product = ' . self::TARGET_PRODUCT_ID
         );
         $this->assertCount(1, $newRows);
         $imageNew = new Image((int) $newRows[0]['id_image']);
@@ -146,7 +146,7 @@ class ImageDuplicateProductImagesTest extends KernelTestCase
         $this->assertTrue((bool) Image::duplicateProductImages(self::SOURCE_PRODUCT_ID, $secondTargetProductId, []));
 
         $newRows2 = $db->executeS(
-            'SELECT `id_image` FROM `' . _DB_PREFIX_ . 'image` WHERE `id_product` = ' . $secondTargetProductId
+            'SELECT id_image FROM ' . _DB_PREFIX_ . 'image WHERE id_product = ' . $secondTargetProductId
         );
         $this->assertCount(1, $newRows2);
         $imageNew2 = new Image((int) $newRows2[0]['id_image']);

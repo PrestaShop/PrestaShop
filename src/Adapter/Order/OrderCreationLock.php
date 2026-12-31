@@ -10,6 +10,7 @@ namespace PrestaShop\PrestaShop\Adapter\Order;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ParameterType;
+use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 
 /**
  * Serializes order creation for one cart across concurrent requests.
@@ -35,6 +36,10 @@ final class OrderCreationLock
      */
     public function acquire(int $cartId): bool
     {
+        if ($this->isPostgreSql()) {
+            return $this->acquireAdvisoryLock($cartId);
+        }
+
         $result = $this->connection->fetchOne(
             'SELECT GET_LOCK(?, ?)',
             [$this->lockName($cartId), $this->waitTimeoutInSeconds],
@@ -46,7 +51,34 @@ final class OrderCreationLock
 
     public function release(int $cartId): void
     {
+        if ($this->isPostgreSql()) {
+            $this->connection->executeQuery('SELECT pg_advisory_unlock(hashtextextended(?, 0))', [$this->lockName($cartId)]);
+
+            return;
+        }
+
         $this->connection->executeQuery('SELECT RELEASE_LOCK(?)', [$this->lockName($cartId)]);
+    }
+
+    /**
+     * PostgreSQL has no waiting variant bounded by a timeout, so the lock is polled.
+     */
+    private function acquireAdvisoryLock(int $cartId): bool
+    {
+        $deadline = microtime(true) + $this->waitTimeoutInSeconds;
+        while (!$this->connection->fetchOne('SELECT pg_try_advisory_lock(hashtextextended(?, 0))', [$this->lockName($cartId)])) {
+            if (microtime(true) >= $deadline) {
+                return false;
+            }
+            usleep(100000);
+        }
+
+        return true;
+    }
+
+    private function isPostgreSql(): bool
+    {
+        return $this->connection->getDatabasePlatform() instanceof PostgreSQLPlatform;
     }
 
     /**
