@@ -12,6 +12,7 @@ use Cache;
 use Configuration;
 use Context;
 use Doctrine\DBAL\Connection;
+use Hook;
 use HTMLTemplate;
 use HTMLTemplateDeliverySlip;
 use HTMLTemplateInvoice;
@@ -70,7 +71,8 @@ class PdfTwigRenderingParityTest extends KernelTestCase
         Configuration::updateValue('PS_MAIL_METHOD', $this->originalMailMethod);
         DatabaseDump::restoreMatchingTables('/^order/');
         DatabaseDump::restoreTables(['configuration', 'stock_available', 'stock_mvt']);
-        DatabaseDump::restoreMatchingTables('/^customiz/');
+        DatabaseDump::restoreMatchingTables('/^(customiz|shop|module|hook)/');
+        Shop::resetStaticCache();
         // Db query results are cached for the whole process
         Cache::clean('*');
 
@@ -125,6 +127,33 @@ class PdfTwigRenderingParityTest extends KernelTestCase
 
         $this->assertDocumentMatchesLegacyTemplate($legacyTemplate, $orderReturn, $document);
         self::assertSame($legacyTemplate->getFilename(), $document->getFilename());
+    }
+
+    public function testInvoiceHooksAreExecutedInTheShopOfTheOrder(): void
+    {
+        $orderInvoice = $this->markOrderAsPaid();
+        $orderShopId = (int) (new Order(self::ORDER_ID))->id_shop;
+
+        // The employee works on another shop
+        $otherShop = new Shop();
+        $otherShop->name = 'Other shop';
+        $otherShop->id_shop_group = 1;
+        $otherShop->id_category = 2;
+        $otherShop->theme_name = 'classic';
+        $otherShop->add();
+        $this->registerPdfHookShopTestModule([$orderShopId, (int) $otherShop->id]);
+        $previousShop = Context::getContext()->shop;
+        Context::getContext()->shop = $otherShop;
+        Shop::setContext(Shop::CONTEXT_SHOP, (int) $otherShop->id);
+        try {
+            $content = $this->toText($this->getDocumentBuilder('prestashop.adapter.pdf.document_builder.invoice')->build($orderInvoice, false)->getContent());
+        } finally {
+            Context::getContext()->shop = $previousShop;
+            Shop::setContext(Shop::CONTEXT_SHOP, (int) $previousShop->id);
+        }
+
+        self::assertStringContainsString('Legal text of shop ' . $orderShopId, $content);
+        self::assertStringContainsString('Invoice hook of shop ' . $orderShopId, $content);
     }
 
     public function testCustomizedProductMatchesTheLegacyTemplates(): void
@@ -270,6 +299,31 @@ class PdfTwigRenderingParityTest extends KernelTestCase
             }
         }
         Cache::clean('*');
+    }
+
+    /**
+     * Enables tests/Resources/modules/pdfhookshoptest on the given shops.
+     *
+     * @param int[] $shopIds
+     */
+    private function registerPdfHookShopTestModule(array $shopIds): void
+    {
+        $connection = $this->getConnection();
+        $connection->insert(_DB_PREFIX_ . 'module', ['name' => 'pdfhookshoptest', 'active' => 1, 'version' => '1.0.0']);
+        $moduleId = (int) $connection->lastInsertId();
+        foreach ($shopIds as $shopId) {
+            $this->enableModuleOnShop($moduleId, $shopId);
+        }
+        Cache::clean('*');
+    }
+
+    private function enableModuleOnShop(int $moduleId, int $shopId): void
+    {
+        $connection = $this->getConnection();
+        $connection->insert(_DB_PREFIX_ . 'module_shop', ['id_module' => $moduleId, 'id_shop' => $shopId, 'enable_device' => 7]);
+        foreach (['displayInvoiceLegalFreeText', 'displayPDFInvoice'] as $hookName) {
+            $connection->insert(_DB_PREFIX_ . 'hook_module', ['id_module' => $moduleId, 'id_shop' => $shopId, 'id_hook' => (int) Hook::getIdByName($hookName), 'position' => 1]);
+        }
     }
 
     private function createOrderReturn(): OrderReturn

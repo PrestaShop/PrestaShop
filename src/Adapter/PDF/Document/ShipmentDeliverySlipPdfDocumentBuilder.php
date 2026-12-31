@@ -150,7 +150,7 @@ final class ShipmentDeliverySlipPdfDocumentBuilder implements PdfDocumentBuilder
             'carrier_name' => $carrierName,
             'tracking_number' => $shipment->getTrackingNumber(),
             'display_product_images' => $displayProductImages,
-            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFShipmentDeliverySlip', $rawObject),
+            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFShipmentDeliverySlip', $rawObject, (int) $order->id_shop),
         ];
 
         $tpls = [

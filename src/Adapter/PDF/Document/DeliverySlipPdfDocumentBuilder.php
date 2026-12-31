@@ -148,7 +148,7 @@ final class DeliverySlipPdfDocumentBuilder implements PdfDocumentBuilderInterfac
             'carrier_name' => $carrierName,
             'display_product_images' => $displayProductImages,
             'payments' => $payments,
-            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFDeliverySlip', $orderInvoice),
+            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFDeliverySlip', $orderInvoice, (int) $order->id_shop),
         ];
 
         $tpls = [

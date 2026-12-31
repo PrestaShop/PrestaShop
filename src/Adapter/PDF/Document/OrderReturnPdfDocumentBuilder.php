@@ -102,7 +102,7 @@ final class OrderReturnPdfDocumentBuilder implements PdfDocumentBuilderInterface
             'delivery_address' => $formattedDeliveryAddress,
             'invoice_address' => $formattedInvoiceAddress,
             'shop_address' => AddressFormat::generateAddress($shop->getAddress(), [], '<br />', ' '),
-            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFOrderReturn', $orderReturn),
+            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFOrderReturn', $orderReturn, (int) $order->id_shop),
         ];
 
         $tpls = [

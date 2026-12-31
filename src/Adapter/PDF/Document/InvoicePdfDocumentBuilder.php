@@ -212,7 +212,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
             $footer[$key] = Tools::ps_round($value, Context::getContext()->getComputingPrecision(), $order->round_mode);
         }
 
-        $legalFreeText = Hook::exec('displayInvoiceLegalFreeText', ['order' => $order]);
+        $legalFreeText = Hook::exec('displayInvoiceLegalFreeText', ['order' => $order], null, false, true, false, (int) $order->id_shop);
         if (!$legalFreeText) {
             $legalFreeText = Configuration::get('PS_INVOICE_LEGAL_FREE_TEXT', (int) Context::getContext()->language->id, (int) $order->id_shop_group, (int) $order->id_shop);
         }
@@ -249,7 +249,7 @@ final class InvoicePdfDocumentBuilder implements PdfDocumentBuilderInterface
             'payments' => $payments,
             'order_payment' => $order->payment,
             'legal_free_text_html' => nl2br(htmlspecialchars((string) $legalFreeText, ENT_QUOTES, 'UTF-8')),
-            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFInvoice', $orderInvoice),
+            'hook_display_pdf' => $this->commonDataBuilder->renderDisplayHook('displayPDFInvoice', $orderInvoice, (int) $order->id_shop),
         ];
 
         $variables['tax_tab'] = $this->getTaxTabContent($order, $orderInvoice, $variables, $themeName);

@@ -79,15 +79,16 @@ final class PdfDocumentCommonDataBuilder
     /**
      * Same parameters as the legacy HTMLTemplate::assignHookData(): modules may render
      * their own Smarty template with the clone, which does not escape HTML.
+     * The modules of the document's shop are executed, in the context of that shop.
      *
      * @param mixed $object
      */
-    public function renderDisplayHook(string $hookName, $object): string
+    public function renderDisplayHook(string $hookName, $object, int $shopId): string
     {
         $smarty = clone Context::getContext()->smarty;
         $smarty->escape_html = false;
 
-        return (string) Hook::exec($hookName, ['object' => $object, 'smarty' => $smarty]);
+        return (string) Hook::exec($hookName, ['object' => $object, 'smarty' => $smarty], null, false, true, false, $shopId);
     }
 
     /**
