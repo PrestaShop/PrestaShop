@@ -296,19 +296,11 @@ class HTMLTemplateOrderSlipCore extends HTMLTemplateInvoice
     public function getShippingTaxesBreakdown()
     {
         $taxes_breakdown = [];
-        $tax = new Tax();
-        $tax->rate = $this->order->carrier_tax_rate;
-        $tax_calculator = new TaxCalculator([$tax]);
-        $customer = new Customer((int) $this->order->id_customer);
-        $tax_excluded_display = Group::getPriceDisplayMethod((int) $customer->id_default_group);
 
-        if ($tax_excluded_display) {
-            $total_tax_excl = $this->order_slip->shipping_cost_amount;
-            $shipping_tax_amount = $tax_calculator->addTaxes($this->order_slip->shipping_cost_amount) - $total_tax_excl;
-        } else {
-            $total_tax_excl = $tax_calculator->removeTaxes($this->order_slip->shipping_cost_amount);
-            $shipping_tax_amount = $this->order_slip->shipping_cost_amount - $total_tax_excl;
-        }
+        // Use the shipping amounts stored on the slip, which the totals table also uses:
+        // recomputing them from one of the two amounts can be one cent off once rounded.
+        $total_tax_excl = (float) $this->order_slip->total_shipping_tax_excl;
+        $shipping_tax_amount = (float) $this->order_slip->total_shipping_tax_incl - $total_tax_excl;
 
         if ($shipping_tax_amount > 0) {
             $taxes_breakdown[] = [
