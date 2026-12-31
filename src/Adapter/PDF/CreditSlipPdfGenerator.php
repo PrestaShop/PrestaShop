@@ -11,7 +11,6 @@ namespace PrestaShop\PrestaShop\Adapter\PDF;
 use Doctrine\DBAL\Connection;
 use ObjectModel;
 use OrderSlip;
-use PrestaShop\PrestaShop\Core\Domain\CreditSlip\Exception\CreditSlipNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\CreditSlip\ValueObject\CreditSlipId;
 use PrestaShop\PrestaShop\Core\PDF\Exception\MissingDataException;
 use PrestaShop\PrestaShop\Core\PDF\Exception\PdfException;
@@ -71,12 +70,7 @@ final class CreditSlipPdfGenerator implements PDFGeneratorInterface
             $ids[] = $creditSlipId->getValue();
         }
 
-        $slipsList = $this->getCreditSlipsList($ids);
-        if (empty($slipsList)) {
-            throw new CreditSlipNotFoundException(sprintf('No credit slip found with ids "%s".', implode(', ', $ids)));
-        }
-
-        return ObjectModel::hydrateCollection('OrderSlip', $slipsList);
+        return ObjectModel::hydrateCollection('OrderSlip', $this->getCreditSlipsList($ids));
     }
 
     /**

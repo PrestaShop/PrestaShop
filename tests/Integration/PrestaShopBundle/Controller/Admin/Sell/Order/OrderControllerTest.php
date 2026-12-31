@@ -20,6 +20,7 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\Security\Csrf\CsrfTokenManager;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Tests\Integration\Utility\ContextMockerTrait;
@@ -178,6 +179,10 @@ class OrderControllerTest extends WebTestCase
         $response = $this->client->getResponse();
         $this->assertInstanceOf(RedirectResponse::class, $response);
         $this->assertSame(parse_url($this->router->generate('admin_orders_index'), PHP_URL_PATH), parse_url($response->getTargetUrl(), PHP_URL_PATH));
+
+        /** @var Session $session */
+        $session = $this->client->getRequest()->getSession();
+        $this->assertSame(['error' => ['The object cannot be loaded (or found).']], $session->getFlashBag()->all());
     }
 
     private function assertPdfResponse(Response $response): void
