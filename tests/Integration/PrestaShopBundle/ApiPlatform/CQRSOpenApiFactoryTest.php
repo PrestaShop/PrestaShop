@@ -23,6 +23,7 @@ use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionR
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionWriterInterface;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyScope;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyType;
+use PrestaShopBundle\EventListener\API\Context\ShopContextListener;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 class CQRSOpenApiFactoryTest extends KernelTestCase
@@ -248,6 +249,8 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
 
     public function testErrorResponsesFromExceptionToStatus(): void
     {
+        $this->getContainer()->get('prestashop.adapter.legacy.configuration')->set('PS_MULTISHOP_FEATURE_ACTIVE', 0);
+
         /** @var OpenApiFactoryInterface $openApiFactory */
         $openApiFactory = $this->getContainer()->get(OpenApiFactoryInterface::class);
         $paths = $openApiFactory->__invoke()->getPaths();
@@ -286,6 +289,36 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
         $this->assertSame(['204', '207', '404', '422'], array_map('strval', array_keys($responses)));
         $this->assertSame('Some items could not be processed, each failed item is listed with its error', $responses['207']->getDescription());
         $this->assertArrayNotHasKey('207', $paths->getPath('/test/open-api/zones/bulk-delete')->getDelete()->getResponses());
+    }
+
+    /**
+     * With multistore, every endpoint documents the errors of the shop context parameters, mapped globally at runtime.
+     */
+    public function testShopContextErrorsAreDocumentedWhenMultistoreIsActive(): void
+    {
+        $this->assertSame(
+            ShopContextListener::SHOP_CONTEXT_EXCEPTIONS,
+            array_intersect_key($this->getContainer()->getParameter('api_platform.exception_to_status'), ShopContextListener::SHOP_CONTEXT_EXCEPTIONS)
+        );
+
+        $configuration = $this->getContainer()->get('prestashop.adapter.legacy.configuration');
+        $configuration->set('PS_MULTISHOP_FEATURE_ACTIVE', 1);
+        try {
+            /** @var OpenApiFactoryInterface $openApiFactory */
+            $openApiFactory = $this->getContainer()->get(OpenApiFactoryInterface::class);
+            $paths = $openApiFactory->__invoke()->getPaths();
+
+            // Added to the exceptions mapped by the resource, each description once
+            $responses = $paths->getPath('/test/open-api/zones/{zoneId}')->getGet()->getResponses();
+            $this->assertSame('Zone not found, Shop not found, Shop group not found', $responses['404']->getDescription());
+
+            // Documented on an operation that maps no exception
+            $responses = $paths->getPath('/test/open-api/zones/{zoneId}/unmapped')->getGet()->getResponses();
+            $this->assertSame(['200', '404'], array_map('strval', array_keys($responses)));
+            $this->assertSame('Shop not found, Shop group not found', $responses['404']->getDescription());
+        } finally {
+            $configuration->set('PS_MULTISHOP_FEATURE_ACTIVE', 0);
+        }
     }
 
     public function testDeleteOperations(): void
@@ -1377,6 +1410,98 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
                     'reductionPercent',
                     'displayPriceTaxExcluded',
                     'showPrices',
+                ],
+            ]),
+        ];
+
+        // The defaultValues of the operation remove a constructor parameter from the required ones: a constant value is
+        // documented as its default (shippingMethod, rangeBehavior), a context path (associatedShopIds, defaulting to the
+        // shops of the context) is resolved on each request so it documents no default
+        yield 'Carrier.AddCarrierCommand schema' => [
+            'Carrier.AddCarrierCommand',
+            new ArrayObject([
+                'type' => 'object',
+                'description' => '',
+                'deprecated' => false,
+                'properties' => [
+                    'shippingMethod' => new ArrayObject([
+                        'type' => 'integer',
+                        'default' => 2,
+                    ]),
+                    'rangeBehavior' => new ArrayObject([
+                        'type' => 'integer',
+                        'default' => 0,
+                    ]),
+                    'associatedShopIds' => new ArrayObject([
+                        'type' => 'array',
+                        'items' => [
+                            'type' => 'integer',
+                        ],
+                    ]),
+                    'position' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'name' => new ArrayObject([
+                        'type' => 'string',
+                    ]),
+                    'grade' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'trackingUrl' => new ArrayObject([
+                        'type' => 'string',
+                    ]),
+                    'associatedGroupIds' => new ArrayObject([
+                        'type' => 'array',
+                        'items' => [
+                            'type' => 'integer',
+                        ],
+                    ]),
+                    'maxWidth' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'maxHeight' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'maxDepth' => new ArrayObject([
+                        'type' => 'integer',
+                    ]),
+                    'maxWeight' => new ArrayObject([
+                        'type' => 'number',
+                        'example' => 42.99,
+                    ]),
+                    'additionalHandlingFee' => new ArrayObject([
+                        'type' => 'boolean',
+                        'default' => false,
+                    ]),
+                    'free' => new ArrayObject([
+                        'type' => 'boolean',
+                        'default' => false,
+                    ]),
+                    'zoneIds' => new ArrayObject([
+                        'type' => 'array',
+                        'items' => [
+                            'type' => 'integer',
+                        ],
+                    ]),
+                    'delays' => new ArrayObject([
+                        'type' => 'object',
+                        'example' => [
+                            'en-US' => 'value',
+                            'fr-FR' => 'valeur',
+                        ],
+                    ]),
+                    'enabled' => new ArrayObject([
+                        'type' => 'boolean',
+                    ]),
+                ],
+                'required' => [
+                    'name',
+                    'delays',
+                    'grade',
+                    'trackingUrl',
+                    'enabled',
+                    'associatedGroupIds',
+                    'zoneIds',
                 ],
             ]),
         ];

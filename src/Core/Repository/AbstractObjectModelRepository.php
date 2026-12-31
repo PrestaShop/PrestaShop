@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Repository;
 
+use Db;
+use DbQuery;
 use ObjectModel;
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
 use PrestaShop\PrestaShop\Core\Exception\ExceptionBuilder;
@@ -32,7 +34,16 @@ abstract class AbstractObjectModelRepository
     protected function assertObjectModelExists(int $id, string $objectTableName, string $exceptionClass, int $errorCode = 0): void
     {
         try {
-            if (!ObjectModel::existsInDatabase($id, $objectTableName)) {
+            // Not ObjectModel::existsInDatabase(): its deprecated table parameter logs a deprecation for every check,
+            // through the legacy context that may not be built yet (Admin API shop context listener)
+            $exists = (bool) Db::getInstance()->getValue(
+                (new DbQuery())
+                    ->select('1')
+                    ->from(bqSQL($objectTableName), 'e')
+                    ->where('e.`id_' . bqSQL($objectTableName) . '` = ' . $id),
+                false
+            );
+            if (!$exists) {
                 throw new $exceptionClass(sprintf('%s #%d does not exist', $objectTableName, $id), $errorCode);
             }
         } catch (PrestaShopException $e) {
