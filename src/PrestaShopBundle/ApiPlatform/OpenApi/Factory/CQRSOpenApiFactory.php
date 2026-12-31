@@ -33,6 +33,7 @@ use PrestaShopBundle\ApiPlatform\ExceptionDescriptionTrait;
 use PrestaShopBundle\ApiPlatform\OpenApi\Adapter\SchemaAdapterChain;
 use PrestaShopBundle\ApiPlatform\OpenApi\FileUploadRequestBodyBuilder;
 use PrestaShopBundle\ApiPlatform\Provider\QueryListProvider;
+use PrestaShopBundle\EventListener\API\Context\ShopContextListener;
 use ReflectionClass;
 use ReflectionNamedType;
 use ReflectionProperty;
@@ -325,11 +326,17 @@ class CQRSOpenApiFactory implements OpenApiFactoryInterface
      * the exceptionToStatus of the operation (the resource one when the operation has none, like at runtime) are added,
      * described by their exceptions (a response written by the resource is kept as is), the generic 404 is only kept
      * when an exception is mapped to it, and the commands of a bulk handler document their 207 (some items failed).
+     * With multistore, the errors of the shop context parameters (shared by every endpoint) are documented too.
      */
     protected function adaptResponses(OpenApiOperation $openApiOperation, HttpOperation $operation): OpenApiOperation
     {
+        $exceptionToStatus = $operation->getExceptionToStatus() ?? [];
+        if ($this->multistoreFeature->isActive()) {
+            $exceptionToStatus += ShopContextListener::SHOP_CONTEXT_EXCEPTIONS;
+        }
+
         $exceptionsByStatus = [];
-        foreach ($operation->getExceptionToStatus() ?? [] as $exceptionClass => $status) {
+        foreach ($exceptionToStatus as $exceptionClass => $status) {
             $exceptionsByStatus[(int) $status][] = $this->getExceptionDescription($exceptionClass);
         }
 

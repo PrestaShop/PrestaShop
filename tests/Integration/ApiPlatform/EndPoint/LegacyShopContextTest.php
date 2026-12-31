@@ -13,6 +13,7 @@ use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagManager;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShop\PrestaShop\Core\Multistore\MultistoreConfig;
 use Shop;
+use Symfony\Component\HttpFoundation\Response;
 use Tests\Resources\Resetter\ShopResetter;
 
 /**
@@ -22,6 +23,7 @@ use Tests\Resources\Resetter\ShopResetter;
 final class LegacyShopContextTest extends ApiTestCase
 {
     private const DEFAULT_SHOP_ID = 1;
+    private const UNKNOWN_ID = 999;
 
     private static int $defaultGroupId;
     private static int $secondShopId;
@@ -85,6 +87,25 @@ final class LegacyShopContextTest extends ApiTestCase
     {
         $this->requestWithShopContext('shopIds=' . self::$thirdShopId . ',' . self::$secondShopId);
         $this->assertLegacyShopContext(Shop::CONTEXT_SHOP, self::$secondShopId, [self::$secondShopId]);
+    }
+
+    /**
+     * An unknown shop or group is refused before the legacy context is built: the endpoint never runs with it.
+     *
+     * @dataProvider getUnknownShopContexts
+     */
+    public function testUnknownShopContext(string $shopContext, string $expectedDetail): void
+    {
+        $error = $this->getItem('/api-clients/infos?' . $shopContext, [], Response::HTTP_NOT_FOUND, ['auth_bearer' => $this->getBearerToken()]);
+        $this->assertSame(Response::HTTP_NOT_FOUND, $error['status']);
+        $this->assertStringContainsString($expectedDetail, $error['detail']);
+    }
+
+    public static function getUnknownShopContexts(): iterable
+    {
+        yield 'unknown shop' => ['shopId=' . self::UNKNOWN_ID, 'shop #' . self::UNKNOWN_ID];
+        yield 'unknown shop in a list' => ['shopIds=' . self::DEFAULT_SHOP_ID . ',' . self::UNKNOWN_ID, 'shop #' . self::UNKNOWN_ID];
+        yield 'unknown shop group' => ['shopGroupId=' . self::UNKNOWN_ID, 'shop_group #' . self::UNKNOWN_ID];
     }
 
     private function requestWithShopContext(string $shopContext): void
