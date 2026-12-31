@@ -140,6 +140,6 @@ export default function (): void {
     });
   });
 
-  $($('.domain-first-part')[0]).click(); // Expand first domain in tree
-  $($('.domain-part .delegate-toggle-messages')[0]).click(); // Show messages of first domain
+  $($('.domain-first-part')[0]).trigger('click'); // Expand first domain in tree
+  $($('.domain-part .delegate-toggle-messages')[0]).trigger('click'); // Show messages of first domain
 }
