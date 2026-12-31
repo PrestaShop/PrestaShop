@@ -62,6 +62,7 @@ final class AddCartRuleToOrderHandler extends AbstractOrderHandler implements Ad
         $order = $this->getOrder($command->getOrderId());
 
         $this->contextStateManager
+            ->saveCurrentContext()
             ->setCurrency(new Currency($order->id_currency))
             ->setCustomer(new Customer($order->id_customer))
             ->setLanguage(new Language($order->id_lang))

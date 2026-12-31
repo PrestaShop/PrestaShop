@@ -96,17 +96,19 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
         }
 
         $this->contextStateManager
+            ->saveCurrentContext()
             ->setCurrency($currency)
         ;
-        if (null !== $query->getOrderId()) {
-            $order = $this->getOrder($query->getOrderId());
-            $this->contextStateManager
-                ->setCart(new Cart($order->id_cart))
-                ->setShop(new Shop($order->id_shop))
-            ;
-        }
 
         try {
+            if (null !== $query->getOrderId()) {
+                $order = $this->getOrder($query->getOrderId());
+                $this->contextStateManager
+                    ->setCart(new Cart($order->id_cart))
+                    ->setShop(new Shop($order->id_shop))
+                ;
+            }
+
             $foundProducts = $this->searchProducts($query, $currency);
         } finally {
             $this->contextStateManager->restorePreviousContext();

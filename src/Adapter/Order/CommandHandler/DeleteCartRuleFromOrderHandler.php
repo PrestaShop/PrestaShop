@@ -79,6 +79,7 @@ final class DeleteCartRuleFromOrderHandler extends AbstractOrderHandler implemen
         }
 
         $this->contextStateManager
+            ->saveCurrentContext()
             ->setCurrency(new Currency($order->id_currency))
             ->setCustomer(new Customer($order->id_customer))
             ->setLanguage(new Language($order->id_lang))

@@ -246,6 +246,23 @@ class ContextStateManagerTest extends ContextStateTestCase
         $this->assertNull($contextStateManager->getContextFieldsStack());
     }
 
+    public function testShopStateGroupWhenGroupAndShopIdsDiffer(): void
+    {
+        $this->assertNotEquals($this->shop1->id_shop_group, $this->shop1->id);
+        $this->legacyContext->getContext()->shop = $this->shop1;
+        Shop::setContext(Shop::CONTEXT_GROUP, $this->shop1->id_shop_group);
+
+        $contextStateManager = new ContextStateManager($this->legacyContext);
+        $contextStateManager->setShop($this->shop2);
+        $contextStateManager->restorePreviousContext();
+
+        $this->assertEquals($this->shop1->id, $this->legacyContext->getContext()->shop->id);
+        $this->assertEquals(null, Shop::getContextShopID());
+        $this->assertEquals($this->shop1->id_shop_group, Shop::getContextShopGroupID());
+        $this->assertEquals(Shop::CONTEXT_GROUP, Shop::getContext());
+        $this->assertNull($contextStateManager->getContextFieldsStack());
+    }
+
     public function testSetShopContext(): void
     {
         $this->legacyContext->getContext()->shop = $this->basicShop;

@@ -46,6 +46,7 @@ final class RemoveProductFromCartHandler extends AbstractCartHandler implements 
         $cart = $this->getCart($command->getCartId());
 
         $this->contextStateManager
+            ->saveCurrentContext()
             ->setCart($cart)
             ->setCurrency(new Currency($cart->id_currency))
             ->setLanguage($cart->getAssociatedLanguage())
