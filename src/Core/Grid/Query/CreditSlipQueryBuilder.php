@@ -107,10 +107,14 @@ final class CreditSlipQueryBuilder extends AbstractDoctrineQueryBuilder
      */
     private function applyFilters(QueryBuilder $qb, array $filters)
     {
+        // id_order_slip and date_add are the names of the sortable columns: accepting them as filters too lets
+        // the Admin API, which uses a single name to filter and to sort, do both.
         $availableFiltersMap = [
             'id_credit_slip' => 'slip.id_order_slip',
+            'id_order_slip' => 'slip.id_order_slip',
             'id_order' => 'slip.id_order',
             'date_issued' => 'slip.date_add',
+            'date_add' => 'slip.date_add',
         ];
 
         foreach ($filters as $filterName => $value) {
@@ -118,14 +122,14 @@ final class CreditSlipQueryBuilder extends AbstractDoctrineQueryBuilder
                 continue;
             }
 
-            if ('id_credit_slip' === $filterName || 'id_order' === $filterName) {
+            if (in_array($filterName, ['id_credit_slip', 'id_order_slip', 'id_order'], true)) {
                 $qb->andWhere($availableFiltersMap[$filterName] . "= :$filterName");
                 $qb->setParameter($filterName, $value);
 
                 continue;
             }
 
-            if ('date_issued' === $filterName) {
+            if (in_array($filterName, ['date_issued', 'date_add'], true)) {
                 if (isset($value['from'])) {
                     $qb->andWhere($availableFiltersMap[$filterName] . ' >= :date_from');
                     $qb->setParameter('date_from', sprintf('%s 0:0:0', $value['from']));
