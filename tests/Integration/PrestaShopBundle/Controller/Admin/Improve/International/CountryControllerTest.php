@@ -114,6 +114,13 @@ class CountryControllerTest extends FormGridControllerTestCase
             $formData
         );
 
+        // A country can require a postal code without enforcing a specific format.
+        $this->assertSelectorExists('#country_zip_code_format:not([required])');
+        $this->assertSelectorNotExists('label[for="country_zip_code_format"].required');
+        $this->editEntityFromPage(['countryId' => $countryId], ['country[zip_code_format]' => '']);
+        $this->assertResponseRedirects();
+        $this->assertFormValuesFromPage(['countryId' => $countryId], ['country[need_zip_code]' => '1', 'country[zip_code_format]' => '']);
+
         return $countryId;
     }
 
