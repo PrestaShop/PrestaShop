@@ -22,6 +22,7 @@ use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionR
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyDefinitionWriterInterface;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyScope;
 use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyType;
+use PrestaShopBundle\EventListener\API\Context\ShopContextListener;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 class CQRSOpenApiFactoryTest extends KernelTestCase
@@ -251,6 +252,8 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
 
     public function testErrorResponsesFromExceptionToStatus(): void
     {
+        $this->getContainer()->get('prestashop.adapter.legacy.configuration')->set('PS_MULTISHOP_FEATURE_ACTIVE', 0);
+
         /** @var OpenApiFactoryInterface $openApiFactory */
         $openApiFactory = $this->getContainer()->get(OpenApiFactoryInterface::class);
         $paths = $openApiFactory->__invoke()->getPaths();
@@ -289,6 +292,36 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
         $this->assertSame(['204', '207', '404', '422'], array_map('strval', array_keys($responses)));
         $this->assertSame('Some items could not be processed, each failed item is listed with its error', $responses['207']->getDescription());
         $this->assertArrayNotHasKey('207', $paths->getPath('/test/open-api/zones/bulk-delete')->getDelete()->getResponses());
+    }
+
+    /**
+     * With multistore, every endpoint documents the errors of the shop context parameters, mapped globally at runtime.
+     */
+    public function testShopContextErrorsAreDocumentedWhenMultistoreIsActive(): void
+    {
+        $this->assertSame(
+            ShopContextListener::SHOP_CONTEXT_EXCEPTIONS,
+            array_intersect_key($this->getContainer()->getParameter('api_platform.exception_to_status'), ShopContextListener::SHOP_CONTEXT_EXCEPTIONS)
+        );
+
+        $configuration = $this->getContainer()->get('prestashop.adapter.legacy.configuration');
+        $configuration->set('PS_MULTISHOP_FEATURE_ACTIVE', 1);
+        try {
+            /** @var OpenApiFactoryInterface $openApiFactory */
+            $openApiFactory = $this->getContainer()->get(OpenApiFactoryInterface::class);
+            $paths = $openApiFactory->__invoke()->getPaths();
+
+            // Added to the exceptions mapped by the resource, each description once
+            $responses = $paths->getPath('/test/open-api/zones/{zoneId}')->getGet()->getResponses();
+            $this->assertSame('Zone not found, Shop not found, Shop group not found', $responses['404']->getDescription());
+
+            // Documented on an operation that maps no exception
+            $responses = $paths->getPath('/test/open-api/zones/{zoneId}/unmapped')->getGet()->getResponses();
+            $this->assertSame(['200', '404'], array_map('strval', array_keys($responses)));
+            $this->assertSame('Shop not found, Shop group not found', $responses['404']->getDescription());
+        } finally {
+            $configuration->set('PS_MULTISHOP_FEATURE_ACTIVE', 0);
+        }
     }
 
     public function testDeleteOperations(): void
