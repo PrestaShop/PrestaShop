@@ -175,6 +175,12 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
                 'ps',
                 'ps.id_product = p.id_product AND ps.id_supplier = p.id_supplier'
             )
+            ->innerJoin(
+                'ps',
+                $this->dbPrefix . 'supplier',
+                's',
+                'ps.id_supplier = s.id_supplier'
+            )
             ->setParameter('productId', $productId->getValue())
             ->where('p.id_product = :productId')
         ;
@@ -264,6 +270,12 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
         $qb = $this->connection->createQueryBuilder();
         $qb->select('ps.id_supplier')
             ->from($this->dbPrefix . 'product_supplier', 'ps')
+            ->innerJoin(
+                'ps',
+                $this->dbPrefix . 'supplier',
+                's',
+                'ps.id_supplier = s.id_supplier'
+            )
             ->andWhere('ps.id_product = :productId')
             ->setParameter('productId', $productId->getValue())
             ->groupBy('ps.id_supplier')
@@ -354,7 +366,7 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
         $qb = $this->connection->createQueryBuilder();
         $qb->select('*')
             ->from($this->dbPrefix . 'product_supplier', 'ps')
-            ->leftJoin(
+            ->innerJoin(
                 'ps',
                 $this->dbPrefix . 'supplier',
                 's',
