@@ -12,17 +12,23 @@ use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
 /**
- * Scans and lists legacy email templates (HTML/TXT files) from /mails/{language}/ and /modules/{modulename}/mails/{language}/
+ * Scans and lists legacy email templates (HTML/TXT files) from /mails/{language}/, /modules/{modulename}/mails/{language}/
+ * and /themes/{themename}/mails/{language}/
  */
 class LegacyEmailTemplateLister
 {
     private string $mailsDir;
     private string $modulesDir;
+    private string $themesDir;
 
-    public function __construct(string $mailsDir = _PS_MAIL_DIR_, string $modulesDir = _PS_MODULE_DIR_)
-    {
+    public function __construct(
+        string $mailsDir = _PS_MAIL_DIR_,
+        string $modulesDir = _PS_MODULE_DIR_,
+        string $themesDir = _PS_ALL_THEMES_DIR_
+    ) {
         $this->mailsDir = $mailsDir;
         $this->modulesDir = $modulesDir;
+        $this->themesDir = $themesDir;
     }
 
     /**
@@ -38,6 +44,7 @@ class LegacyEmailTemplateLister
         }
 
         $templates = array_merge($templates, $this->scanModuleTemplates($isoCode));
+        $templates = array_merge($templates, $this->scanThemeTemplates($isoCode));
 
         return $templates;
     }
@@ -96,6 +103,26 @@ class LegacyEmailTemplateLister
                 $moduleTemplates = $this->scanDirectory($modulePath, $moduleName, false);
                 $templates = array_merge($templates, $moduleTemplates);
             }
+        }
+
+        return $templates;
+    }
+
+    private function scanThemeTemplates(string $isoCode): array
+    {
+        $templates = [];
+
+        if (!is_dir($this->themesDir)) {
+            return $templates;
+        }
+
+        $themeFinder = new Finder();
+        $themeFinder->directories()->in($this->themesDir)->depth(0);
+
+        /** @var SplFileInfo $themeDir */
+        foreach ($themeFinder as $themeDir) {
+            $themePath = $themeDir->getPathname() . '/mails/' . $isoCode . '/';
+            $templates = array_merge($templates, $this->scanDirectory($themePath, ''));
         }
 
         return $templates;
