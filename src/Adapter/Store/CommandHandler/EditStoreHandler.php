@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Adapter\Store\CommandHandler;
 
+use PrestaShop\PrestaShop\Adapter\Domain\LocalizedObjectModelTrait;
 use PrestaShop\PrestaShop\Adapter\Image\ImageValidator;
 use PrestaShop\PrestaShop\Adapter\Image\Uploader\StoreImageUploader;
 use PrestaShop\PrestaShop\Adapter\Store\HoursEncoder;
@@ -25,6 +26,8 @@ use PrestaShopDatabaseException;
 #[AsCommandHandler]
 final class EditStoreHandler implements EditStoreHandlerInterface
 {
+    use LocalizedObjectModelTrait;
+
     public function __construct(
         private readonly StoreRepository $storeRepository,
         private readonly StoreImageUploader $imageUploader,
@@ -50,12 +53,15 @@ final class EditStoreHandler implements EditStoreHandlerInterface
             $this->imageValidator->assertIsValidImageType($command->getImagePath());
         }
 
+        $propertiesToUpdate = [];
         if (null !== $command->getCountryId()) {
             $store->id_country = $command->getCountryId();
+            $propertiesToUpdate[] = 'id_country';
         }
 
         if ($command->isStateIdProvided()) {
             $store->id_state = $command->getStateId();
+            $propertiesToUpdate[] = 'id_state';
         }
 
         $this->storeValidator->assertStateCountryConsistency((int) $store->id_country, $store->id_state);
@@ -63,48 +69,61 @@ final class EditStoreHandler implements EditStoreHandlerInterface
 
         if (null !== $command->getCity()) {
             $store->city = $command->getCity();
+            $propertiesToUpdate[] = 'city';
         }
         if (null !== $command->getPostcode()) {
             $store->postcode = $command->getPostcode();
+            $propertiesToUpdate[] = 'postcode';
         }
         if (null !== $command->getLatitude()) {
             $store->latitude = $command->getLatitude()->toPrecision(8);
+            $propertiesToUpdate[] = 'latitude';
         }
         if (null !== $command->getLongitude()) {
             $store->longitude = $command->getLongitude()->toPrecision(8);
+            $propertiesToUpdate[] = 'longitude';
         }
         if (null !== $command->getPhone()) {
             $store->phone = $command->getPhone();
+            $propertiesToUpdate[] = 'phone';
         }
         if (null !== $command->getFax()) {
             $store->fax = $command->getFax();
+            $propertiesToUpdate[] = 'fax';
         }
         if (null !== $command->getEmail()) {
             $store->email = $command->getEmail();
+            $propertiesToUpdate[] = 'email';
         }
         if (null !== $command->getActive()) {
             $store->active = $command->getActive();
+            $propertiesToUpdate[] = 'active';
         }
         if (null !== $command->getLocalizedNames()) {
-            $store->name = $command->getLocalizedNames();
+            $this->fillLocalizedValues($store, 'name', $command->getLocalizedNames(), $propertiesToUpdate);
         }
         if (null !== $command->getLocalizedAddress1()) {
-            $store->address1 = $command->getLocalizedAddress1();
+            $this->fillLocalizedValues($store, 'address1', $command->getLocalizedAddress1(), $propertiesToUpdate);
         }
         if (null !== $command->getLocalizedAddress2()) {
-            $store->address2 = $command->getLocalizedAddress2();
+            $this->fillLocalizedValues($store, 'address2', $command->getLocalizedAddress2(), $propertiesToUpdate);
         }
         if (null !== $command->getLocalizedNotes()) {
-            $store->note = $command->getLocalizedNotes();
+            $this->fillLocalizedValues($store, 'note', $command->getLocalizedNotes(), $propertiesToUpdate);
         }
         if (null !== $command->getLocalizedHours()) {
-            $store->hours = $this->hoursEncoder->encode($command->getLocalizedHours());
+            $this->fillLocalizedValues($store, 'hours', $this->hoursEncoder->encode($command->getLocalizedHours()), $propertiesToUpdate);
         }
-
-        $this->storeRepository->update($store);
 
         if (null !== $command->getShopAssociation()) {
             $this->storeRepository->updateShopAssociation($store, $command->getShopAssociation());
+        }
+
+        if (!empty($propertiesToUpdate)) {
+            // Only the shops of the store are updated: in a single shop context ObjectModel::update() would also
+            // associate it with the context shop, even for a partial update
+            $store->id_shop_list = $store->getAssociatedShops();
+            $this->storeRepository->partialUpdate($store, $propertiesToUpdate, 0);
         }
 
         if (null !== $command->getImagePath()) {

@@ -232,6 +232,37 @@ Feature: store management
     And store "storeShops" should have the following properties:
       | shop_association | shop2 |
 
+  Scenario: Editing a store without its shop association keeps it, whatever the shop context
+    Given single shop context is loaded
+    When I add store "storeOtherShop" using command with the following properties:
+      | name[en-US]      | Second shop store |
+      | address1[en-US]  | 2 rue de la paix  |
+      | city             | Paris             |
+      | country          | France            |
+      | shop_association | shop2             |
+    And I edit store "storeOtherShop" with the following properties:
+      | city | Lyon |
+    Then store "storeOtherShop" should have the following properties:
+      | city             | Lyon  |
+      | shop_association | shop2 |
+
+  Scenario: Editing a localized field of a store in one language keeps the other languages
+    When I add store "storeLanguages" using command with the following properties:
+      | name[en-US]     | English name    |
+      | name[fr-FR]     | Nom français    |
+      | address1[en-US] | 3 rue de la paix |
+      | address1[fr-FR] | 3 rue de la paix FR |
+      | city            | Paris           |
+      | country         | France          |
+    And I edit store "storeLanguages" with the following properties:
+      | name[fr-FR] | Nouveau nom |
+    Then store "storeLanguages" should have the following properties:
+      | name[en-US]     | English name        |
+      | name[fr-FR]     | Nouveau nom         |
+      | address1[en-US] | 3 rue de la paix    |
+      | address1[fr-FR] | 3 rue de la paix FR |
+      | city            | Paris               |
+
   Scenario: Adding a store for a country that does not exist raises an error
     When I add store "storeUnknownCountry" using command with the following properties:
       | name[en-US]     | Unknown country  |
