@@ -12,6 +12,18 @@ use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
 class CleanHtmlValidatorTest extends ConstraintValidatorTestCase
 {
+    use WrongTypeViolationAssertionTrait;
+
+    public function testWrongValueTypeIsConvertedToViolation(): void
+    {
+        $this->assertWrongTypeViolation(
+            ['invalid'],
+            new CleanHtml(),
+            $this->createValidator(),
+            'string'
+        );
+    }
+
     public function testItFailsWhenScriptTagsAreGiven()
     {
         $scriptTag = '<script></script>';

@@ -12,6 +12,7 @@ use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\NoTags;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+use Symfony\Component\Validator\Exception\UnexpectedValueException;
 
 /**
  * Validation constraint for making sure there are no HTML or PHP tags to be removed by strip_tags
@@ -29,7 +30,7 @@ class NoTagsValidator extends ConstraintValidator
         }
 
         if (!is_string($value)) {
-            throw new UnexpectedTypeException($value, 'string');
+            throw new UnexpectedValueException($value, 'string');
         }
 
         if ($value !== strip_tags($value)) {

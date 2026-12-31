@@ -13,6 +13,7 @@ use PrestaShopBundle\ApiPlatform\Scopes\ApiResourceScopesExtractorInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
+use Symfony\Component\Validator\Exception\UnexpectedValueException;
 
 class InstalledApiResourceScopeValidator extends ConstraintValidator
 {
@@ -32,7 +33,7 @@ class InstalledApiResourceScopeValidator extends ConstraintValidator
         }
 
         if (!is_array($value) || (count($value) !== count(array_filter($value, 'is_string')))) {
-            throw new UnexpectedTypeException($value, 'string[]');
+            throw new UnexpectedValueException($value, 'string[]');
         }
 
         $invalidScopes = [];
