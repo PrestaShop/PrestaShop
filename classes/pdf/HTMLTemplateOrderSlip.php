@@ -4,6 +4,7 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+use PrestaShop\PrestaShop\Core\Domain\Order\VoucherRefundType;
 use PrestaShop\PrestaShop\Core\Util\Sorter;
 
 class HTMLTemplateOrderSlipCore extends HTMLTemplateInvoice
@@ -261,7 +262,10 @@ class HTMLTemplateOrderSlipCore extends HTMLTemplateInvoice
         // 	- 'total_amount'
         $breakdown = [];
 
-        $details = $this->order->getProductTaxesDetails($this->order->products);
+        // When the slip deducts the vouchers, its tax is reduced by their tax too
+        $details = $this->order_slip->order_slip_type == VoucherRefundType::PRODUCT_PRICES_EXCLUDING_VOUCHER_REFUND
+            ? $this->order->getProductTaxesDetails($this->order->products)
+            : $this->getRefundedProductTaxesDetails();
 
         foreach ($details as $row) {
             $rate = sprintf('%.3f', $row['tax_rate']);
@@ -286,6 +290,52 @@ class HTMLTemplateOrderSlipCore extends HTMLTemplateInvoice
         ksort($breakdown);
 
         return $breakdown;
+    }
+
+    /**
+     * Returns the taxes of the refunded products, one row per product and tax.
+     * When no product is refunded, the rows of the order are returned with a zero amount.
+     *
+     * @return array
+     */
+    protected function getRefundedProductTaxesDetails(): array
+    {
+        $rows = [];
+        $has_products = !empty($this->order->products);
+
+        foreach ($has_products ? $this->order->products : $this->order->getOrderDetailList() as $product) {
+            $base = $tax_amount = 0;
+            if ($has_products) {
+                $base = $product['total_price_tax_excl'];
+                // The tax of the ecotax has its own line
+                $ecotax_tax = $product['ecotax'] * $product['ecotax_tax_rate'] / 100 * $product['product_quantity'];
+                $tax_amount = $product['total_price_tax_incl'] - $base - $ecotax_tax;
+            }
+
+            $tax_calculator = OrderDetail::getTaxCalculatorStatic((int) $product['id_order_detail']);
+            $shares = $tax_calculator->getTaxesAmount(1);
+            $total_share = array_sum($shares);
+            $remaining_amount = $tax_amount;
+            $remaining_taxes = count($tax_calculator->taxes);
+
+            foreach ($tax_calculator->taxes as $tax) {
+                // The last tax takes what is left, so that rounding never changes the total
+                $amount = $remaining_amount;
+                if (--$remaining_taxes > 0) {
+                    $amount = $total_share > 0 ? round($tax_amount * $shares[$tax->id] / $total_share, Context::getContext()->getComputingPrecision()) : 0;
+                }
+                $remaining_amount -= $amount;
+
+                $rows[] = [
+                    'id_tax' => $tax->id,
+                    'tax_rate' => $tax->rate,
+                    'total_tax_base' => $base,
+                    'total_amount' => $amount,
+                ];
+            }
+        }
+
+        return $rows;
     }
 
     /**
