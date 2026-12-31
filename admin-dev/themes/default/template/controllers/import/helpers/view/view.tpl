@@ -112,7 +112,7 @@
 				</div>
 			</div>
 			<div class="panel-footer">
-				<button type="button" class="btn btn-default" onclick="window.history.back();">
+				<button type="button" class="btn btn-default" data-ps-history-back>
 					<i class="process-icon-cancel"></i>
 					{l s='Cancel' d='Admin.Actions'}
 				</button>
