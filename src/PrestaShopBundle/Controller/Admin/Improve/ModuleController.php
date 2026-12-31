@@ -13,6 +13,7 @@ use Exception;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
 use PrestaShop\PrestaShop\Adapter\Module\AdminModuleDataProvider;
 use PrestaShop\PrestaShop\Adapter\Module\Module as ModuleAdapter;
+use PrestaShop\PrestaShop\Core\Domain\Module\Exception\FrozenModuleException;
 use PrestaShop\PrestaShop\Core\Module\ModuleCollection;
 use PrestaShop\PrestaShop\Core\Module\ModuleManager;
 use PrestaShop\PrestaShop\Core\Module\SourceHandler\SourceHandlerFactory;
@@ -430,6 +431,17 @@ class ModuleController extends ModuleAbstractController
                         [],
                         'Admin.Modules.Notification'
                     ),
+                ],
+                'Admin.Modules.Notification',
+            );
+        } catch (FrozenModuleException $e) {
+            // The archive was refused before extraction: the module is untouched and must stay enabled
+            $installationResponse['status'] = false;
+            $installationResponse['msg'] = $this->trans(
+                'Installation of module %module% failed. %error%',
+                [
+                    '%module%' => $moduleName,
+                    '%error%' => $e->getMessage(),
                 ],
                 'Admin.Modules.Notification',
             );

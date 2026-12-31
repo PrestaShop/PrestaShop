@@ -55,6 +55,16 @@ services:
     tags:
       - 'console.command'
 
+  PrestaShopBundle\Command\ModuleFreezeCommand:
+    autowire: true
+    tags:
+      - 'console.command'
+
+  PrestaShopBundle\Command\ModuleUnfreezeCommand:
+    autowire: true
+    tags:
+      - 'console.command'
+
   PrestaShopBundle\Command\DebugCommand:
     arguments:
       - '@prestashop.core.command_bus'

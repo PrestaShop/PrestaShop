@@ -14,6 +14,7 @@ use Module as LegacyModule;
 use PrestaShop\PrestaShop\Adapter\HookManager;
 use PrestaShop\PrestaShop\Adapter\Module\AdminModuleDataProvider;
 use PrestaShop\PrestaShop\Adapter\Module\ModuleDataProvider;
+use PrestaShop\PrestaShop\Core\Domain\Module\Exception\FrozenModuleException;
 use PrestaShop\PrestaShop\Core\Module\SourceHandler\SourceHandlerFactory;
 use PrestaShopBundle\Entity\Repository\LangRepository;
 use PrestaShopBundle\Event\ModuleManagementEvent;
@@ -38,6 +39,8 @@ class ModuleManager implements ModuleManagerInterface
     /** @var Filesystem */
     private $filesystem;
 
+    private readonly FrozenModuleRegistry $frozenModuleRegistry;
+
     public function __construct(
         private readonly ModuleRepository $moduleRepository,
         private readonly ModuleDataProvider $moduleDataProvider,
@@ -49,8 +52,10 @@ class ModuleManager implements ModuleManagerInterface
         private readonly string $modulesDir,
         private readonly XliffFileLoader $xliffFileLoader,
         private readonly ?LangRepository $languageRepository = null,
+        ?FrozenModuleRegistry $frozenModuleRegistry = null,
     ) {
         $this->filesystem = new Filesystem();
+        $this->frozenModuleRegistry = $frozenModuleRegistry ?? new FrozenModuleRegistry(_PS_ROOT_DIR_);
     }
 
     public function upload(string $source): string
@@ -64,8 +69,11 @@ class ModuleManager implements ModuleManagerInterface
         }
 
         $handler = $this->sourceFactory->getHandler($source);
-        $handler->handle($source);
         $moduleName = $handler->getModuleName($source);
+        if ($moduleName !== null) {
+            $this->assertIsNotFrozen($moduleName);
+        }
+        $handler->handle($source);
         $module = $this->moduleRepository->getModule($moduleName);
         $this->dispatch(ModuleManagementEvent::UPLOAD, $module);
 
@@ -87,6 +95,10 @@ class ModuleManager implements ModuleManagerInterface
         }
 
         if ($source !== null) {
+            // Nothing to protect while the frozen module is not on disk yet
+            if ($this->moduleDataProvider->isOnDisk($name)) {
+                $this->assertIsNotFrozen($name);
+            }
             $handler = $this->sourceFactory->getHandler($source);
             $handler->handle($source);
         }
@@ -194,6 +206,8 @@ class ModuleManager implements ModuleManagerInterface
             ));
         }
 
+        // Before the source is extracted: a check at actionBeforeUpgradeModule would come after the files are replaced
+        $this->assertIsNotFrozen($name);
         $this->assertIsInstalled($name);
 
         if ($source !== null) {
@@ -432,6 +446,17 @@ class ModuleManager implements ModuleManagerInterface
             throw new Exception($this->translator->trans(
                 'The module %module% must be installed first',
                 ['%module%' => $name],
+                'Admin.Modules.Notification'
+            ));
+        }
+    }
+
+    private function assertIsNotFrozen(string $name): void
+    {
+        if ($this->frozenModuleRegistry->isFrozen($name)) {
+            throw new FrozenModuleException($this->translator->trans(
+                'The module %module% is frozen: it cannot be upgraded or replaced. Remove it from %file%, or run prestashop:module:unfreeze %module%, to update it.',
+                ['%module%' => $name, '%file%' => FrozenModuleRegistry::FILE_PATH],
                 'Admin.Modules.Notification'
             ));
         }

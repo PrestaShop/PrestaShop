@@ -28,6 +28,10 @@ services:
     tags:
       - { name: kernel.event_subscriber }
 
+  PrestaShop\PrestaShop\Core\Module\FrozenModuleRegistry:
+    arguments:
+      $projectDir: '%kernel.project_dir%'
+
   PrestaShop\PrestaShop\Core\Module\ModuleManager:
     autowire: true
     arguments:

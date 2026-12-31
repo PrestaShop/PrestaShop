@@ -10,6 +10,7 @@ use Context;
 use Employee;
 use Module as LegacyModule;
 use PrestaShop\PrestaShop\Core\Context\ApiClientContext;
+use PrestaShop\PrestaShop\Core\Module\FrozenModuleRegistry;
 use PrestaShop\PrestaShop\Core\Module\ModuleCollection;
 use PrestaShopBundle\Service\DataProvider\Admin\ModuleInterface;
 use Symfony\Component\Routing\Router;
@@ -75,13 +76,17 @@ class AdminModuleDataProvider implements ModuleInterface
 
     private readonly ApiClientContext $apiClientContext;
 
+    private readonly FrozenModuleRegistry $frozenModuleRegistry;
+
     public function __construct(
         private readonly ModuleDataProvider $moduleProvider,
         private readonly TranslatorInterface $translator,
         private readonly ?Employee $employee = null,
         ?ApiClientContext $apiClientContext = null,
+        ?FrozenModuleRegistry $frozenModuleRegistry = null,
     ) {
         $this->apiClientContext = $apiClientContext ?? new ApiClientContext(null);
+        $this->frozenModuleRegistry = $frozenModuleRegistry ?? new FrozenModuleRegistry(_PS_ROOT_DIR_);
     }
 
     /**
@@ -180,6 +185,8 @@ class AdminModuleDataProvider implements ModuleInterface
             $urls = [];
             $moduleAttributes = $module->getAttributes();
             $moduleDatabaseAttributes = $module->getDatabaseAttributes();
+            $isFrozen = $this->frozenModuleRegistry->isFrozen((string) $moduleAttributes->get('name'));
+            $moduleAttributes->set('is_frozen', $isFrozen);
 
             // Generate target URL for each action we offer
             foreach ($this->moduleActions as $action) {
@@ -213,7 +220,9 @@ class AdminModuleDataProvider implements ModuleInterface
                     );
                 }
 
-                if (!$module->canBeUpgraded()) {
+                // A frozen module still shows that an update exists, but offers no way to apply it
+                $moduleAttributes->set('frozen_upgrade_available', $isFrozen && $module->canBeUpgraded());
+                if ($isFrozen || !$module->canBeUpgraded()) {
                     unset($urls['upgrade']);
                 } elseif ($moduleAttributes->get('download_url') !== null) {
                     // If the module can be upgraded and has a download URL,
