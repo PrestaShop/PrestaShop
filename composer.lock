@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6f3859081e415076f99e795365bab0b0",
+    "content-hash": "6fad355425b631808bbc515476664c9a",
     "packages": [
         {
             "name": "beberlei/doctrineextensions",
@@ -5389,16 +5389,16 @@
         },
         {
             "name": "prestashop/ps_apiresources",
-            "version": "dev-employee-edit-guards",
+            "version": "dev-partial-language-update",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jolelievre/ps_apiresources.git",
-                "reference": "489ed31dceb94b3b9a93505a64d238f021daa3db"
+                "reference": "def6c8902409a3034bc421f3153dc06b8ff3e91c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jolelievre/ps_apiresources/zipball/489ed31dceb94b3b9a93505a64d238f021daa3db",
-                "reference": "489ed31dceb94b3b9a93505a64d238f021daa3db",
+                "url": "https://api.github.com/repos/jolelievre/ps_apiresources/zipball/def6c8902409a3034bc421f3153dc06b8ff3e91c",
+                "reference": "def6c8902409a3034bc421f3153dc06b8ff3e91c",
                 "shasum": ""
             },
             "require": {
@@ -5482,9 +5482,9 @@
             "description": "PrestaShop - API Resources",
             "homepage": "https://github.com/PrestaShop/ps_apiresources",
             "support": {
-                "source": "https://github.com/jolelievre/ps_apiresources/tree/employee-edit-guards"
+                "source": "https://github.com/jolelievre/ps_apiresources/tree/partial-language-update"
             },
-            "time": "2026-12-28T18:59:10+00:00"
+            "time": "2026-12-31T19:35:51+00:00"
         },
         {
             "name": "prestashop/ps_banner",
