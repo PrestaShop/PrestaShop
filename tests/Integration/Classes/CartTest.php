@@ -351,6 +351,8 @@ class CartTest extends KernelTestCase
         Configuration::set('PS_CART_RULE_FEATURE_ACTIVE', true);
         Configuration::set('PS_GROUP_FEATURE_ACTIVE', true);
         Configuration::set('PS_ATCP_SHIPWRAP', false);
+        Configuration::set('PS_SHIPPING_FREE_PRICE', 0);
+        Configuration::set('PS_SHIPPING_FREE_WEIGHT', 0);
     }
 
     public function testBasicOnlyProducts(): void
@@ -629,5 +631,54 @@ class CartTest extends KernelTestCase
         $cart->setDeliveryOption([self::$id_address => $otherCarrierId . ',']);
         $this->assertSame($otherCarrierId, (int) $cart->id_carrier);
         $this->assertFalse(self::hasCartRule($cart, $cartRule), 'The cart rule should be removed with another carrier');
+    }
+
+    /**
+     * @dataProvider provideFreeShippingThresholds
+     */
+    public function testCarrierRefusedByItsModuleIsNotOffered(float $freePrice, float $freeWeight): void
+    {
+        Configuration::set('PS_SHIPPING_FREE_PRICE', $freePrice);
+        Configuration::set('PS_SHIPPING_FREE_WEIGHT', $freeWeight);
+
+        $product = self::makeProduct('Heavy product', 100, self::getIdTaxRulesGroup(20));
+        $product->weight = 10;
+        self::assertTrue($product->save());
+
+        $availableCarrierId = self::getIdCarrier('Available carrier', 2);
+        $refusedCarrierId = self::getIdCarrier('Refused carrier', 3);
+        // The price of a carrier whose module is not installed is false, like the one of a module refusing the cart
+        $refusedCarrier = new Carrier($refusedCarrierId);
+        $refusedCarrier->is_module = true;
+        $refusedCarrier->shipping_external = true;
+        $refusedCarrier->need_range = true;
+        $refusedCarrier->external_module_name = 'module_not_installed';
+        self::assertTrue($refusedCarrier->save());
+
+        $groupIds = array_column(Group::getGroups((int) Configuration::get('PS_LANG_DEFAULT')), 'id_group');
+        foreach ([$availableCarrierId, $refusedCarrierId] as $carrierId) {
+            self::assertTrue((new Carrier($carrierId))->setGroups($groupIds));
+        }
+        // A previous test may have cached the carrier list before these carriers existed
+        Cache::clean('Carrier::getCarriers_*');
+
+        $cart = self::makeCart();
+        $cart->id_address_delivery = self::$id_address;
+        self::assertTrue($cart->update());
+        $cart->updateQty(1, $product->id);
+
+        $this->assertFalse($cart->getPackageShippingCost($refusedCarrierId));
+        $this->assertFalse($cart->getPackageShippingCost($refusedCarrierId, false));
+
+        $deliveryOptions = $cart->getDeliveryOptionList(null, true)[self::$id_address];
+        $this->assertArrayHasKey($availableCarrierId . ',', $deliveryOptions);
+        $this->assertArrayNotHasKey($refusedCarrierId . ',', $deliveryOptions);
+    }
+
+    public static function provideFreeShippingThresholds(): iterable
+    {
+        yield 'no free shipping threshold' => [0, 0];
+        yield 'free shipping price reached' => [50, 0];
+        yield 'free shipping weight reached' => [0, 5];
     }
 }
