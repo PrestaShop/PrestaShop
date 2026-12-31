@@ -789,6 +789,11 @@ $(function()
     });
 });
 
+// Legacy lists: clicking a cell opens the link of its row
+$(document).on('click', 'td[data-row-link]', function () {
+  document.location = $(this).attr('data-row-link');
+});
+
 function bindSwapSave(context)
 {
   if ($('.selectedSwap option', context).length !== 0)
