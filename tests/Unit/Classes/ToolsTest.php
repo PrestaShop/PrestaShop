@@ -468,6 +468,97 @@ class ToolsTest extends TestCase
         $this->assertSame($expectedResult, Tools::math_round($value, $precision, $mode));
     }
 
+    public function providerPsRoundComputedAmounts(): iterable
+    {
+        yield 'shipping 5.00 with 5.5% tax' => [5.28, 5.0 * (1 + 5.5 / 100), 2, self::PS_ROUND_HALF_UP];
+        yield 'same amount, negative' => [-5.28, -5.0 * (1 + 5.5 / 100), 2, self::PS_ROUND_HALF_UP];
+
+        $price = 20.75 * (1 + 20 / 100);
+        yield 'product 20.75 with 20% tax and 25% discount' => [18.68, $price - $price * 0.25, 2, self::PS_ROUND_HALF_UP];
+
+        yield 'cart line, 3 x 1.50 with 19% tax' => [5.36, 1.785 * 3, 2, self::PS_ROUND_HALF_UP];
+
+        yield 'computed half, rounded half down' => [5.27, 5.0 * (1 + 5.5 / 100), 2, self::PS_ROUND_HALF_DOWN];
+        yield 'computed half, rounded half even' => [5.28, 5.0 * (1 + 5.5 / 100), 2, self::PS_ROUND_HALF_EVEN];
+        yield 'computed half, rounded half odd' => [5.27, 5.0 * (1 + 5.5 / 100), 2, self::PS_ROUND_HALF_ODD];
+
+        // Here the float is just above the half: 0.28500000000000003
+        yield 'computed just above the half, rounded half down' => [0.28, 0.25 * (1 + 14 / 100), 2, self::PS_ROUND_HALF_DOWN];
+        yield 'computed just above the half, rounded half even' => [0.28, 0.25 * (1 + 14 / 100), 2, self::PS_ROUND_HALF_EVEN];
+
+        yield 'really below the half' => [5.27, 5.27499999999, 2, self::PS_ROUND_HALF_UP];
+        yield 'really above the half' => [5.28, 5.27500000001, 2, self::PS_ROUND_HALF_DOWN];
+        yield 'large amount' => [123456789.13, 123456789.125, 2, self::PS_ROUND_HALF_UP];
+        yield 'precision beyond what a float holds' => [1234567890123.45, 1234567890123.45, 6, self::PS_ROUND_HALF_UP];
+        yield 'zero' => [0.0, 0.0, 2, self::PS_ROUND_HALF_UP];
+    }
+
+    /**
+     * @dataProvider providerPsRoundComputedAmounts
+     */
+    public function testPsRoundIgnoresFloatNoise(float $expectedResult, float $value, int $precision, int $mode): void
+    {
+        $this->assertSame($expectedResult, Tools::ps_round($value, $precision, $mode));
+    }
+
+    /**
+     * From PHP 8.4 only: older versions round the value to 15 digits first and give 1149500.73.
+     */
+    public function testPsRoundKeepsLargeAmountBelowTheHalf(): void
+    {
+        if (PHP_VERSION_ID < 80400) {
+            $this->markTestSkipped('round() itself moves this value to the half before PHP 8.4.');
+        }
+
+        // Exact value: 1149500.7249999955
+        $price = 1000000.630709 * (1 + 21 / 100);
+        $price -= $price * (5 / 100);
+
+        $this->assertSame(1149500.72, Tools::ps_round($price, 2, self::PS_ROUND_HALF_UP));
+    }
+
+    /**
+     * @return iterable<string, array{int, int, int, int}> decimals of the price, first price, last price, step (in the unit of the last decimal)
+     */
+    public function providerExactArithmetic(): iterable
+    {
+        yield 'prices up to 200, 2 decimals' => [2, 1, 20000, 37];
+        yield 'prices up to 1 million, 2 decimals' => [2, 20001, 100000000, 199999];
+        yield 'prices up to 200, 6 decimals' => [6, 1, 200000000, 398125];
+        yield 'prices up to 1 million, 6 decimals' => [6, 200000001, 1000000000000, 1999998125];
+    }
+
+    /**
+     * Compares discounted prices with the same amounts computed in integers.
+     *
+     * @dataProvider providerExactArithmetic
+     */
+    public function testPsRoundMatchesExactArithmetic(int $decimals, int $first, int $last, int $step): void
+    {
+        $unit = 10 ** $decimals;
+        $wrong = [];
+        for ($amount = $first; $amount <= $last; $amount += $step) {
+            foreach ([550, 700, 1000, 1900, 2000, 2100] as $tax) {
+                foreach ([0, 5, 15, 25, 45, 70, 95] as $discount) {
+                    $price = $amount / $unit * (1 + $tax / 100 / 100);
+                    $price -= $price * ($discount / 100);
+                    $exact = $amount * (10000 + $tax) * (100 - $discount);
+
+                    foreach ([0, 2, 3] as $precision) {
+                        $divisor = intdiv($unit * 1000000, 10 ** $precision);
+                        $expected = intdiv(2 * $exact + $divisor, 2 * $divisor) / 10 ** $precision;
+
+                        if (Tools::ps_round($price, $precision, self::PS_ROUND_HALF_UP) !== (float) $expected) {
+                            $wrong[] = sprintf('%d/%d, tax %d, discount %d%%, precision %d', $amount, $unit, $tax, $discount, $precision);
+                        }
+                    }
+                }
+            }
+        }
+
+        $this->assertSame([], $wrong);
+    }
+
     public function providerFloorF(): array
     {
         return [
