@@ -174,7 +174,7 @@ class ModuleCommand extends Command
             } elseif ($zipPath !== null) {
                 return $this->executeGenericModuleAction($action, $moduleName, $zipPath) ? 0 : 1;
             } else {
-                $this->executeGenericModuleAction($action, $moduleName);
+                return $this->executeGenericModuleAction($action, $moduleName) ? 0 : 1;
             }
         } finally {
             if ($skipOverrides) {
