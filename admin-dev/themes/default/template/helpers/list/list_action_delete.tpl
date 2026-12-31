@@ -5,6 +5,12 @@
 <a href="#"
    title="{$action|escape:'html':'UTF-8'}"
    class="delete"
-   onclick="{if $confirm}confirm_link('', '{$confirm|escape:'html':'UTF-8'}', '{l s='Yes' d='Admin.Global'}', '{l s='No' d='Admin.Global'}', '{$href|escape:'html':'UTF-8'}', '#'){else}event.stopPropagation();event.preventDefault(){/if}">
+   data-list-action-link="{if $confirm}{$href|escape:'html':'UTF-8'}{/if}"
+   {if $confirm}
+   data-list-action-confirm="{$confirm|escape:'html':'UTF-8'}"
+   data-list-action-yes="{l s='Yes' d='Admin.Global'}"
+   data-list-action-no="{l s='No' d='Admin.Global'}"
+   data-list-action-cancel-link="#"
+   {/if}>
   <i class="icon-trash"></i> {$action|escape:'html':'UTF-8'}
 </a>
