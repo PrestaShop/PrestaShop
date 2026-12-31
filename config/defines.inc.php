@@ -53,6 +53,10 @@ if (!defined('_PS_MODE_DEMO_')) {
 if (!defined('_PS_ALLOW_MULTI_STATEMENTS_QUERIES_')) {
     define('_PS_ALLOW_MULTI_STATEMENTS_QUERIES_', false);
 }
+// Deployment-wide opt-out for SQL Manager and DB Backup, including SuperAdmin.
+if (!defined('_PS_DISABLE_BO_DATABASE_TOOLS_')) {
+    define('_PS_DISABLE_BO_DATABASE_TOOLS_', false);
+}
 
 $currentDir = dirname(__FILE__);
 
