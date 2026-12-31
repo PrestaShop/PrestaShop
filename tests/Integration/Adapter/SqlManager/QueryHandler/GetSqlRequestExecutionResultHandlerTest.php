@@ -129,6 +129,21 @@ class GetSqlRequestExecutionResultHandlerTest extends KernelTestCase
             'SELECT es.id_employee, es.token FROM ps_employee_session es;',
             'token',
         ];
+        yield 'reset password token in unaliased aggregate' => [
+            'reset_password_token',
+            'SELECT MAX(e.reset_password_token) FROM ps_employee e WHERE e.id_employee = 1;',
+            'MAX(e.reset_password_token)',
+        ];
+        yield 'reset password token in UNION branch' => [
+            'reset_password_token',
+            'SELECT e.email AS value FROM ps_employee e WHERE e.id_employee = 1 UNION ALL SELECT e.reset_password_token AS value FROM ps_employee e WHERE e.id_employee = 1;',
+            'value',
+        ];
+        yield 'api client secret in UNION branch' => [
+            'client_secret',
+            'SELECT ac.client_id AS value FROM ps_api_client ac UNION ALL SELECT ac.client_secret AS value FROM ps_api_client ac;',
+            'value',
+        ];
         yield 'api client secret' => [
             'client_secret',
             'SELECT ac.client_id, ac.client_secret FROM ps_api_client ac;',

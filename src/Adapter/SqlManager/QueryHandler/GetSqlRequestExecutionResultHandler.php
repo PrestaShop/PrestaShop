@@ -69,7 +69,7 @@ final class GetSqlRequestExecutionResultHandler implements GetSqlRequestExecutio
      */
     private function hideSensitiveData(array $records, string $query): array
     {
-        $sensitiveAttributes = $this->getSensitiveAttributes($query);
+        $sensitiveAttributes = array_merge($this->getSensitiveAttributes($query), $this->getPositionalSensitiveAttributes($query, $records));
 
         foreach ($records as $key => $record) {
             foreach ($sensitiveAttributes as $sensitiveAttribute => $placeholder) {
@@ -95,7 +95,7 @@ final class GetSqlRequestExecutionResultHandler implements GetSqlRequestExecutio
         $sensitiveAttributes = (new RequestSql())->attributes;
         $parser = new PHPSQLParser();
         $parsed = $parser->parse($query);
-        foreach ($parsed['SELECT'] as $selectField) {
+        foreach ($parsed['SELECT'] ?? [] as $selectField) {
             if (is_array($selectField['alias'])) {
                 $alias = $selectField['alias']['name'];
                 while (is_array($selectField['sub_tree'])) {
@@ -113,5 +113,89 @@ final class GetSqlRequestExecutionResultHandler implements GetSqlRequestExecutio
         }
 
         return $sensitiveAttributes;
+    }
+
+    /**
+     * Second pass: mask by output position when a sensitive column is referenced
+     * anywhere inside a select expression (for example an aggregate or another
+     * function argument) or in any UNION branch. MySQL names UNION output
+     * columns after the first branch, and names unaliased expressions after the
+     * expression itself, so alias-based detection alone can leak the value
+     * under an unrelated output name.
+     */
+    private function getPositionalSensitiveAttributes(string $query, array $records): array
+    {
+        if ([] === $records) {
+            return [];
+        }
+
+        $firstRecord = reset($records);
+        $outputColumns = array_keys($firstRecord);
+        $sensitiveAttributes = (new RequestSql())->attributes;
+        $parsed = (new PHPSQLParser())->parse($query);
+        if (!is_array($parsed)) {
+            return [];
+        }
+
+        $maskedAttributes = [];
+        foreach ($this->getSelectBranches($parsed) as $branch) {
+            foreach ($branch['SELECT'] as $position => $selectField) {
+                $placeholder = $this->findSensitivePlaceholder($selectField, $sensitiveAttributes);
+                if (null === $placeholder) {
+                    continue;
+                }
+                if (isset($outputColumns[$position])) {
+                    $maskedAttributes[$outputColumns[$position]] = $placeholder;
+                }
+                if (isset($selectField['alias']['name'])) {
+                    $alias = str_replace(['"', "'", '`'], '', $selectField['alias']['name']);
+                    $maskedAttributes[$alias] = $placeholder;
+                }
+            }
+        }
+
+        return $maskedAttributes;
+    }
+
+    private function getSelectBranches(array $parsed): array
+    {
+        foreach (['UNION', 'UNION ALL', 'INTERSECT', 'EXCEPT'] as $setOperator) {
+            if (!isset($parsed[$setOperator]) || !is_array($parsed[$setOperator])) {
+                continue;
+            }
+            $branches = [];
+            foreach ($parsed[$setOperator] as $branch) {
+                if (is_array($branch) && isset($branch['SELECT'])) {
+                    $branches[] = $branch;
+                }
+            }
+            if ([] !== $branches) {
+                return $branches;
+            }
+        }
+
+        return isset($parsed['SELECT']) ? [$parsed] : [];
+    }
+
+    private function findSensitivePlaceholder(array $expression, array $sensitiveAttributes): ?string
+    {
+        if (($expression['expr_type'] ?? null) === 'colref' && isset($expression['no_quotes']['parts'])) {
+            $parts = $expression['no_quotes']['parts'];
+            $field = strtolower((string) end($parts));
+            if (isset($sensitiveAttributes[$field])) {
+                return $sensitiveAttributes[$field];
+            }
+        }
+
+        foreach ($expression as $value) {
+            if (is_array($value)) {
+                $placeholder = $this->findSensitivePlaceholder($value, $sensitiveAttributes);
+                if (null !== $placeholder) {
+                    return $placeholder;
+                }
+            }
+        }
+
+        return null;
     }
 }
