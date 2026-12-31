@@ -71,6 +71,7 @@ class CheckoutPersonalInformationStepCore extends AbstractCheckoutStep
                 $this->setNextStepAsCurrent();
                 $this->setComplete(true);
             } else {
+                $this->setCurrent(true);
                 $this->getCheckoutProcess()->setHasErrors(true);
                 $this->show_login_form = true;
             }
