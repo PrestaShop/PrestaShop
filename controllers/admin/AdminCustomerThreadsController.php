@@ -609,6 +609,14 @@ class AdminCustomerThreadsControllerCore extends AdminController
         return $helper->generate();
     }
 
+    public function setMedia($isNewTheme = false)
+    {
+        parent::setMedia($isNewTheme);
+        if (!$isNewTheme && $this->display === 'view') {
+            $this->addJS(_PS_JS_DIR_ . 'admin/customer_threads.js');
+        }
+    }
+
     /**
      * @return string|void
      *

@@ -6,7 +6,7 @@
 {extends file="helpers/view/view.tpl"}
 {block name="override_tpl"}
 {include file="./modal.tpl" }
-<div class="panel">
+<div class="panel" id="customer-thread-view" data-mark-as-read-token="{$token|escape:'html':'UTF-8'}" data-customer-thread-id="{$id_customer_thread|intval}">
 	<div class="panel-heading">
 		<i class="icon-comments"></i>
 		{l s="Thread" d='Admin.Orderscustomers.Feature'}: <span class="badge">#{$id_customer_thread|intval}</span>
@@ -114,48 +114,6 @@
 	</div>
 </div>
 {/if}
-<script type="text/javascript">
-	var timer;
-		$(function(){
-			$('select[name=id_employee_forward]').on('change', function(){
-				if ($(this).val() >= 0)
-					$('#message_forward').show(400);
-				else
-					$('#message_forward').hide(200);
-				if ($(this).val() == 0)
-					$('#message_forward_email').show(200);
-				else
-					$('#message_forward_email').hide(200);
-			});
-			$('textarea[name=message_forward]').on('click', function(){
-				if($(this).val() == '{l s='You can add a comment here.'}')
-				{
-					$(this).val('');
-				}
-			});
-			timer = setInterval("markAsRead()", 3000);
-		});
-
-	function markAsRead()
-	{
-		$.ajax({
-			type: 'POST',
-			url: 'index.php',
-			async: true,
-			dataType: 'json',
-			data: {
-        ajax: 1,
-				controller: 'AdminCustomerThreads',
-				action: 'markAsRead',
-				token : '{$token|escape:'html':'UTF-8'}',
-				id_thread: {$id_customer_thread}
-			}
-		});
-		clearInterval(timer);
-		timer = null;
-	}
-</script>
-
 {/block}
 
 
