@@ -502,20 +502,55 @@ class ToolsTest extends TestCase
     }
 
     /**
-     * Compares discounted prices with the same amounts computed in integers.
+     * From PHP 8.4 only: older versions round the value to 15 digits first and give 1149500.73.
      */
-    public function testPsRoundMatchesExactArithmetic(): void
+    public function testPsRoundKeepsLargeAmountBelowTheHalf(): void
     {
-        $wrong = [];
-        for ($cents = 1; $cents <= 20000; $cents += 37) {
-            foreach ([550, 700, 1000, 1900, 2000, 2100] as $tax) {
-                foreach ([0, 5, 10, 15, 25, 30, 35, 45] as $discount) {
-                    $price = $cents / 100 * (1 + $tax / 100 / 100);
-                    $price -= $price * ($discount / 100);
-                    $exact = intdiv($cents * (10000 + $tax) * (100 - $discount) * 2 + 1000000, 2000000) / 100.0;
+        if (PHP_VERSION_ID < 80400) {
+            $this->markTestSkipped('round() itself moves this value to the half before PHP 8.4.');
+        }
 
-                    if (Tools::ps_round($price, 2, self::PS_ROUND_HALF_UP) !== $exact) {
-                        $wrong[] = sprintf('%d cents, tax %d, discount %d%%', $cents, $tax, $discount);
+        // Exact value: 1149500.7249999955
+        $price = 1000000.630709 * (1 + 21 / 100);
+        $price -= $price * (5 / 100);
+
+        $this->assertSame(1149500.72, Tools::ps_round($price, 2, self::PS_ROUND_HALF_UP));
+    }
+
+    /**
+     * @return iterable<string, array{int, int, int, int}> decimals of the price, first price, last price, step (in the unit of the last decimal)
+     */
+    public function providerExactArithmetic(): iterable
+    {
+        yield 'prices up to 200, 2 decimals' => [2, 1, 20000, 37];
+        yield 'prices up to 1 million, 2 decimals' => [2, 20001, 100000000, 199999];
+        yield 'prices up to 200, 6 decimals' => [6, 1, 200000000, 398125];
+        yield 'prices up to 1 million, 6 decimals' => [6, 200000001, 1000000000000, 1999998125];
+    }
+
+    /**
+     * Compares discounted prices with the same amounts computed in integers.
+     *
+     * @dataProvider providerExactArithmetic
+     */
+    public function testPsRoundMatchesExactArithmetic(int $decimals, int $first, int $last, int $step): void
+    {
+        $unit = 10 ** $decimals;
+        $wrong = [];
+        for ($amount = $first; $amount <= $last; $amount += $step) {
+            foreach ([550, 700, 1000, 1900, 2000, 2100] as $tax) {
+                foreach ([0, 5, 15, 25, 45, 70, 95] as $discount) {
+                    $price = $amount / $unit * (1 + $tax / 100 / 100);
+                    $price -= $price * ($discount / 100);
+                    $exact = $amount * (10000 + $tax) * (100 - $discount);
+
+                    foreach ([0, 2, 3] as $precision) {
+                        $divisor = intdiv($unit * 1000000, 10 ** $precision);
+                        $expected = intdiv(2 * $exact + $divisor, 2 * $divisor) / 10 ** $precision;
+
+                        if (Tools::ps_round($price, $precision, self::PS_ROUND_HALF_UP) !== (float) $expected) {
+                            $wrong[] = sprintf('%d/%d, tax %d, discount %d%%, precision %d', $amount, $unit, $tax, $discount, $precision);
+                        }
                     }
                 }
             }

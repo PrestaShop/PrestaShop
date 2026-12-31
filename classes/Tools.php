@@ -1701,20 +1701,31 @@ class ToolsCore
     }
 
     /**
-     * Rounds a value to the 15 significant digits a float can hold reliably, before it is rounded to the shop precision.
+     * Puts a computed value back on the half unit it was meant to be, when it misses it by float noise only.
      *
      * 5.0 * 1.055 gives 5.2749999999999995 instead of 5.275. round() corrected this itself until PHP 8.3,
      * since PHP 8.4 it rounds the exact value it receives, one cent too low here.
+     *
+     * Only the values next to a half are changed. The tolerance is 8 times the relative error of one float
+     * operation: enough for a price with its tax and a high discount, small enough for the prices with
+     * 6 decimals that are really below or above the half.
      */
     private static function removeFloatNoise(float $value, int $precision): float
     {
-        if ($value === 0.0 || !is_finite($value)) {
+        $multiplier = 10 ** $precision;
+        $units = abs($value) * $multiplier;
+
+        // From 10^14 units, a float has no decimals left to tell a half from its neighbours
+        if ($units >= 1e14 || !is_finite($units)) {
             return $value;
         }
 
-        $reliablePrecision = 14 - (int) floor(log10(abs($value)));
+        $half = floor($units) + 0.5;
+        if (abs($units - $half) > 8 * PHP_FLOAT_EPSILON * $units) {
+            return $value;
+        }
 
-        return $reliablePrecision > $precision ? round($value, $reliablePrecision) : $value;
+        return ($value < 0 ? -$half : $half) / $multiplier;
     }
 
     /**
