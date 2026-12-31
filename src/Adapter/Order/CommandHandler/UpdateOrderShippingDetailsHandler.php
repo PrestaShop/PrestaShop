@@ -55,16 +55,16 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
 
         $trackingNumber = $command->getShippingTrackingNumber();
         $carrierId = $command->getNewCarrierId();
-        $oldTrackingNumber = $order->getShippingNumber();
 
         $this->contextStateManager
             ->setLanguage(new Language($order->id_lang));
 
         try {
             $orderCarrier = new OrderCarrier($command->getCurrentOrderCarrierId());
-            if (!Validate::isLoadedObject($orderCarrier)) {
+            if (!Validate::isLoadedObject($orderCarrier) || (int) $orderCarrier->id_order !== (int) $order->id) {
                 throw new OrderException('The order carrier ID is invalid.');
             }
+            $oldTrackingNumber = $orderCarrier->tracking_number;
 
             if (!empty($trackingNumber) && !Validate::isTrackingNumber($trackingNumber)) {
                 throw new OrderException('The tracking number is incorrect.');
@@ -73,6 +73,11 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
             // update carrier - ONLY if changed - then refresh shipping cost
             $oldCarrierId = (int) $orderCarrier->id_carrier;
             if ($oldCarrierId !== $carrierId) {
+                $carrier = new Carrier($carrierId);
+                if (!Validate::isLoadedObject($carrier) || $carrier->deleted) {
+                    throw new OrderException('The carrier is invalid.');
+                }
+
                 $cart = Cart::getCartByOrderId($order->id);
                 $cart->setDeliveryOption(
                     [(int) $cart->id_address_delivery => $this->formatLegacyDeliveryOptionFromCarrierId($carrierId)],
@@ -88,7 +93,7 @@ final class UpdateOrderShippingDetailsHandler extends AbstractOrderHandler imple
             }
 
             // load fresh order carrier because updated just before
-            $orderCarrier = new OrderCarrier((int) $order->getIdOrderCarrier());
+            $orderCarrier = new OrderCarrier((int) $orderCarrier->id);
 
             // Update order_carrier
             $orderCarrier->tracking_number = pSQL($trackingNumber);

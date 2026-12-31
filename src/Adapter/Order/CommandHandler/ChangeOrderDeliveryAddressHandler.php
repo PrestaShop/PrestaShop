@@ -81,6 +81,10 @@ final class ChangeOrderDeliveryAddressHandler extends AbstractOrderCommandHandle
             throw new OrderException('New delivery address is not valid');
         }
 
+        if ((int) $address->id_customer !== (int) $order->id_customer || $address->deleted) {
+            throw new OrderException('New delivery address does not belong to the customer of the order');
+        }
+
         $this->setCartContext($this->contextStateManager, $cart);
 
         try {

@@ -59,6 +59,10 @@ final class ChangeOrderInvoiceAddressHandler extends AbstractOrderHandler implem
             throw new OrderException('New invoice address is not valid');
         }
 
+        if ((int) $address->id_customer !== (int) $order->id_customer || $address->deleted) {
+            throw new OrderException('New invoice address does not belong to the customer of the order');
+        }
+
         $cart->id_address_invoice = $address->id;
         $cart->update();
 
