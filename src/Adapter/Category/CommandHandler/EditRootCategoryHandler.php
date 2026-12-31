@@ -7,6 +7,7 @@
 namespace PrestaShop\PrestaShop\Adapter\Category\CommandHandler;
 
 use Category;
+use PrestaShop\PrestaShop\Adapter\Domain\LocalizedObjectModelTrait;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\Category\Command\EditRootCategoryCommand;
 use PrestaShop\PrestaShop\Core\Domain\Category\CommandHandler\EditRootCategoryHandlerInterface;
@@ -23,6 +24,8 @@ use PrestaShopException;
 #[AsCommandHandler]
 final class EditRootCategoryHandler extends AbstractEditCategoryHandler implements EditRootCategoryHandlerInterface
 {
+    use LocalizedObjectModelTrait;
+
     /**
      * {@inheritdoc}
      *
@@ -65,32 +68,36 @@ final class EditRootCategoryHandler extends AbstractEditCategoryHandler implemen
      */
     private function updateRootCategoryFromCommandData(Category $category, EditRootCategoryCommand $command)
     {
+        // These fields are computed by Category::update()
+        $propertiesToUpdate = ['level_depth', 'is_root_category'];
+
         if (null !== $command->isActive()) {
             $category->active = $command->isActive();
+            $propertiesToUpdate[] = 'active';
         }
 
         if (null !== $command->getLocalizedNames()) {
-            $category->name = $command->getLocalizedNames();
+            $this->fillLocalizedValues($category, 'name', $command->getLocalizedNames(), $propertiesToUpdate);
         }
 
         if (null !== $command->getLocalizedLinkRewrites()) {
-            $category->link_rewrite = $command->getLocalizedLinkRewrites();
+            $this->fillLocalizedValues($category, 'link_rewrite', $command->getLocalizedLinkRewrites(), $propertiesToUpdate);
         }
 
         if (null !== $command->getLocalizedDescriptions()) {
-            $category->description = $command->getLocalizedDescriptions();
+            $this->fillLocalizedValues($category, 'description', $command->getLocalizedDescriptions(), $propertiesToUpdate);
         }
 
         if (null !== $command->getLocalizedAdditionalDescriptions()) {
-            $category->additional_description = $command->getLocalizedAdditionalDescriptions();
+            $this->fillLocalizedValues($category, 'additional_description', $command->getLocalizedAdditionalDescriptions(), $propertiesToUpdate);
         }
 
         if (null !== $command->getLocalizedMetaTitles()) {
-            $category->meta_title = $command->getLocalizedMetaTitles();
+            $this->fillLocalizedValues($category, 'meta_title', $command->getLocalizedMetaTitles(), $propertiesToUpdate);
         }
 
         if (null !== $command->getLocalizedMetaDescriptions()) {
-            $category->meta_description = $command->getLocalizedMetaDescriptions();
+            $this->fillLocalizedValues($category, 'meta_description', $command->getLocalizedMetaDescriptions(), $propertiesToUpdate);
         }
 
         if (null !== $command->getAssociatedGroupIds()) {
@@ -99,6 +106,8 @@ final class EditRootCategoryHandler extends AbstractEditCategoryHandler implemen
 
         if (null !== $command->getRedirectOption()) {
             $this->fillWithRedirectOption($category, $command->getRedirectOption());
+            $propertiesToUpdate[] = 'redirect_type';
+            $propertiesToUpdate[] = 'id_type_redirected';
         }
 
         if ($command->getAssociatedShopIds()) {
@@ -113,8 +122,6 @@ final class EditRootCategoryHandler extends AbstractEditCategoryHandler implemen
             throw new CategoryException('Invalid language data for updating root category.');
         }
 
-        if (false === $category->update()) {
-            throw new CannotEditCategoryException(sprintf('Failed to edit Category with id "%s".', $category->id));
-        }
+        $this->categoryRepository->partialUpdate($category, $propertiesToUpdate);
     }
 }

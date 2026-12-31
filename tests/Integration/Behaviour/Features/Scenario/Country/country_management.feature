@@ -39,6 +39,25 @@ Feature: country management
       | display_tax_label          | true                                             |
       | shop_association           | 1                                                |
 
+  Scenario: Editing the name of a country in one language keeps the other languages
+    When I edit country "test" with following properties:
+      | name[fr-FR]                | testNameFrEdited                                 |
+    Then the country "test" should have the following properties:
+      | name[en-US]                | testName                                         |
+      | name[fr-FR]                | testNameFrEdited                                 |
+      | iso_code                   | TE                                               |
+      | call_prefix                | 123                                              |
+      | default_currency           | 1                                                |
+      | zone                       | 1                                                |
+      | need_zip_code              | true                                             |
+      | zip_code_format            | 1 NL                                             |
+      | address_format             | firstname lastname\naddress1\ncity\nCountry:name |
+      | is_enabled                 | true                                             |
+      | contains_states            | false                                            |
+      | need_identification_number | false                                            |
+      | display_tax_label          | true                                             |
+      | shop_association           | 1                                                |
+
   Scenario: Adding a country with an already existing ISO code is rejected
     When I add new country "duplicate" with following properties:
       | name[en-US]                | duplicateName                                    |

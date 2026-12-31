@@ -293,6 +293,7 @@ default:
       contexts:
         - Tests\Integration\Behaviour\Features\Context\CommonFeatureContext
         - Tests\Integration\Behaviour\Features\Context\Domain\CmsPageFeatureContext
+        - Tests\Integration\Behaviour\Features\Context\LanguageFeatureContext
     discount:
       paths:
         - "%paths.base%/Features/Scenario/Discount"
@@ -388,7 +389,6 @@ default:
         - Tests\Integration\Behaviour\Features\Context\Configuration\CommonConfigurationFeatureContext
         - Tests\Integration\Behaviour\Features\Context\Domain\MetaFeatureContext
         - Tests\Integration\Behaviour\Features\Context\LanguageFeatureContext
-        - Tests\Integration\Behaviour\Features\Context\MetaFeatureContext
         - Tests\Integration\Behaviour\Features\Context\ShopFeatureContext
         - Tests\Integration\Behaviour\Features\Transform\StringToBoolTransformContext
     feature:

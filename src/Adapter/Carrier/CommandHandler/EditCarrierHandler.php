@@ -11,6 +11,7 @@ namespace PrestaShop\PrestaShop\Adapter\Carrier\CommandHandler;
 use PrestaShop\PrestaShop\Adapter\Carrier\Repository\CarrierRepository;
 use PrestaShop\PrestaShop\Adapter\Carrier\Update\CarrierPositionUpdater;
 use PrestaShop\PrestaShop\Adapter\Carrier\Validate\CarrierValidator;
+use PrestaShop\PrestaShop\Adapter\Domain\LocalizedObjectModelTrait;
 use PrestaShop\PrestaShop\Adapter\File\Uploader\CarrierLogoFileUploader;
 use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
@@ -27,6 +28,8 @@ use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
 #[AsCommandHandler]
 class EditCarrierHandler implements EditCarrierHandlerInterface
 {
+    use LocalizedObjectModelTrait;
+
     public function __construct(
         private readonly CarrierRepository $carrierRepository,
         private readonly CarrierLogoFileUploader $carrierLogoFileUploader,
@@ -45,62 +48,78 @@ class EditCarrierHandler implements EditCarrierHandlerInterface
         $newCarrier = $this->carrierRepository->getEditableOrNewVersion($command->getCarrierId());
         $newCarrierId = new CarrierId($newCarrier->id);
 
+        $propertiesToUpdate = [];
+
         // General information
         if (null !== $command->getName()) {
             $newCarrier->name = $command->getName();
+            $propertiesToUpdate[] = 'name';
         }
         if (null !== $command->getGrade()) {
             $newCarrier->grade = $command->getGrade();
+            $propertiesToUpdate[] = 'grade';
         }
         if (null !== $command->getTrackingUrl()) {
             $newCarrier->url = $command->getTrackingUrl();
+            $propertiesToUpdate[] = 'url';
         }
         // The position is not assigned here: it is applied once the carrier is saved, so that the other carriers are
         // shifted instead of sharing a position with it
         if (null !== $command->getActive()) {
             $newCarrier->active = $command->getActive();
+            $propertiesToUpdate[] = 'active';
         }
         if (null !== $command->getLocalizedDelay()) {
-            $newCarrier->delay = $command->getLocalizedDelay();
+            $this->fillLocalizedValues($newCarrier, 'delay', $command->getLocalizedDelay(), $propertiesToUpdate);
         }
         if (null !== $command->getMaxWidth()) {
             $newCarrier->max_width = $command->getMaxWidth();
+            $propertiesToUpdate[] = 'max_width';
         }
         if (null !== $command->getMaxHeight()) {
             $newCarrier->max_height = $command->getMaxHeight();
+            $propertiesToUpdate[] = 'max_height';
         }
         if (null !== $command->getMaxDepth()) {
             $newCarrier->max_depth = $command->getMaxDepth();
+            $propertiesToUpdate[] = 'max_depth';
         }
         if (null !== $command->getMaxWeight()) {
             $newCarrier->max_weight = $command->getMaxWeight();
+            $propertiesToUpdate[] = 'max_weight';
         }
 
         // Shipping information
         if (null !== $command->hasAdditionalHandlingFee()) {
             $newCarrier->shipping_handling = $command->hasAdditionalHandlingFee();
+            $propertiesToUpdate[] = 'shipping_handling';
         } else {
             // If carrier is free, we should not have shipping handling
             if ($command->isFree()) {
                 $newCarrier->shipping_handling = false;
+                $propertiesToUpdate[] = 'shipping_handling';
             }
         }
 
         if (null !== $command->isFree()) {
             $newCarrier->is_free = $command->isFree();
+            $propertiesToUpdate[] = 'is_free';
         } else {
             // If carrier has additional handling fee, we should not have free shipping enabled
             if ($command->hasAdditionalHandlingFee()) {
                 $newCarrier->is_free = false;
+                $propertiesToUpdate[] = 'is_free';
             }
         }
 
         if ($command->getShippingMethod()) {
             $newCarrier->shipping_method = $command->getShippingMethod()->getValue();
+            $propertiesToUpdate[] = 'shipping_method';
         }
 
         if (null !== $command->getRangeBehavior()) {
             $newCarrier->range_behavior = (bool) $command->getRangeBehavior()->getValue();
+            $propertiesToUpdate[] = 'range_behavior';
         }
 
         $this->carrierValidator->validate($newCarrier);
@@ -119,8 +138,9 @@ class EditCarrierHandler implements EditCarrierHandlerInterface
             }
         }
 
-        $this->carrierRepository->update(
+        $this->carrierRepository->partialUpdate(
             $newCarrier,
+            $propertiesToUpdate,
             CannotUpdateCarrierException::FAILED_UPDATE_CARRIER
         );
 
@@ -128,8 +148,9 @@ class EditCarrierHandler implements EditCarrierHandlerInterface
             $newCarrier->setGroups($command->getAssociatedGroupIds());
         }
 
-        $this->carrierRepository->update(
+        $this->carrierRepository->partialUpdate(
             $newCarrier,
+            $propertiesToUpdate,
             CannotUpdateCarrierException::FAILED_UPDATE_CARRIER
         );
 

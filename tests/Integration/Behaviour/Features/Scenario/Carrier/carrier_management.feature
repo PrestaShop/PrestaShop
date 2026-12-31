@@ -817,3 +817,20 @@ Feature: Carrier management
     When I edit carrier "carrier1" with specified properties:
       | zones     |     |
     Then carrier should throw an error with error code "INVALID_ZONE_MISSING"
+
+  Scenario: Editing the delay of a carrier in one language keeps the other languages
+    Given I create carrier "carrier-one-language" with specified properties:
+      | name             | Carrier one language |
+      | grade            | 1                    |
+      | active           | true                 |
+      | delay[en-US]     | Shipping delay       |
+      | delay[fr-FR]     | Délai de livraison   |
+      | zones            | zone1                |
+    When I edit carrier "carrier-one-language" with specified properties:
+      | delay[fr-FR]     | Délai modifié        |
+    Then carrier "carrier-one-language" should have the following properties:
+      | name             | Carrier one language |
+      | grade            | 1                    |
+      | active           | true                 |
+      | delay[en-US]     | Shipping delay       |
+      | delay[fr-FR]     | Délai modifié        |

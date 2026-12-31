@@ -7,17 +7,16 @@
 namespace PrestaShop\PrestaShop\Adapter\Meta\CommandHandler;
 
 use Meta;
+use PrestaShop\PrestaShop\Adapter\Domain\LocalizedObjectModelTrait;
 use PrestaShop\PrestaShop\Adapter\Meta\MetaDataProvider;
+use PrestaShop\PrestaShop\Adapter\Meta\Repository\MetaRepository;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\DefaultLanguage;
 use PrestaShop\PrestaShop\Core\ConstraintValidator\Constraints\IsUrlRewrite;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Command\EditMetaCommand;
 use PrestaShop\PrestaShop\Core\Domain\Meta\CommandHandler\EditMetaHandlerInterface;
-use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\CannotEditMetaException;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\MetaConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\MetaException;
-use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\MetaNotFoundException;
-use PrestaShopException;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /**
@@ -28,26 +27,13 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 #[AsCommandHandler]
 final class EditMetaHandler implements EditMetaHandlerInterface
 {
-    /**
-     * @var ValidatorInterface
-     */
-    private $validator;
+    use LocalizedObjectModelTrait;
 
-    /**
-     * @var MetaDataProvider
-     */
-    private $metaDataProvider;
-
-    /**
-     * @param ValidatorInterface $validator
-     * @param MetaDataProvider $metaDataProvider
-     */
     public function __construct(
-        ValidatorInterface $validator,
-        MetaDataProvider $metaDataProvider
+        private readonly ValidatorInterface $validator,
+        private readonly MetaDataProvider $metaDataProvider,
+        private readonly MetaRepository $metaRepository,
     ) {
-        $this->validator = $validator;
-        $this->metaDataProvider = $metaDataProvider;
     }
 
     /**
@@ -57,39 +43,28 @@ final class EditMetaHandler implements EditMetaHandlerInterface
      */
     public function handle(EditMetaCommand $command)
     {
-        try {
-            $entity = new Meta($command->getMetaId()->getValue());
+        $entity = $this->metaRepository->get($command->getMetaId());
+        $propertiesToUpdate = [];
 
-            if (0 >= $entity->id) {
-                throw new MetaNotFoundException(sprintf('Meta with id "%s" was not found for edit', $command->getMetaId()->getValue()));
-            }
-
-            if (null !== $command->getPageName()) {
-                $this->assertIsValidPageName($entity->page, $command);
-                $entity->page = $command->getPageName()->getValue();
-            }
-
-            if (null !== $command->getLocalisedRewriteUrls()) {
-                $entity->url_rewrite = $command->getLocalisedRewriteUrls();
-            }
-
-            if (null !== $command->getLocalisedPageTitles()) {
-                $entity->title = $command->getLocalisedPageTitles();
-            }
-
-            if (null !== $command->getLocalisedMetaDescriptions()) {
-                $entity->description = $command->getLocalisedMetaDescriptions();
-            }
-
-            $this->assertUrlRewriteHasDefaultLanguage($entity);
-            $this->assertIsUrlRewriteValid($entity);
-
-            if (false === $entity->update()) {
-                throw new CannotEditMetaException(sprintf('Error occurred when updating Meta with id "%s"', $command->getMetaId()->getValue()));
-            }
-        } catch (PrestaShopException $exception) {
-            throw new CannotEditMetaException(sprintf('Error occurred when updating Meta with id "%s"', $command->getMetaId()->getValue()), 0, $exception);
+        if (null !== $command->getPageName()) {
+            $this->assertIsValidPageName($entity->page, $command);
+            $entity->page = $command->getPageName()->getValue();
+            $propertiesToUpdate[] = 'page';
         }
+        if (null !== $command->getLocalisedRewriteUrls()) {
+            $this->fillLocalizedValues($entity, 'url_rewrite', $command->getLocalisedRewriteUrls(), $propertiesToUpdate);
+        }
+        if (null !== $command->getLocalisedPageTitles()) {
+            $this->fillLocalizedValues($entity, 'title', $command->getLocalisedPageTitles(), $propertiesToUpdate);
+        }
+        if (null !== $command->getLocalisedMetaDescriptions()) {
+            $this->fillLocalizedValues($entity, 'description', $command->getLocalisedMetaDescriptions(), $propertiesToUpdate);
+        }
+
+        $this->assertUrlRewriteHasDefaultLanguage($entity);
+        $this->assertIsUrlRewriteValid($entity);
+
+        $this->metaRepository->partialUpdate($entity, $propertiesToUpdate);
     }
 
     /**

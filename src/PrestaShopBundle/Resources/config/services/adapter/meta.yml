@@ -41,6 +41,9 @@ services:
     arguments:
       - '@validator'
       - '@prestashop.adapter.meta.data_provider'
+      - '@PrestaShop\PrestaShop\Adapter\Meta\Repository\MetaRepository'
+
+  PrestaShop\PrestaShop\Adapter\Meta\Repository\MetaRepository: ~
 
   # QUERY HANDLERS
 

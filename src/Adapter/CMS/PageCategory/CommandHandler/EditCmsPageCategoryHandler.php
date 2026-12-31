@@ -7,14 +7,15 @@
 namespace PrestaShop\PrestaShop\Adapter\CMS\PageCategory\CommandHandler;
 
 use CMSCategory;
+use PrestaShop\PrestaShop\Adapter\CMS\PageCategory\Repository\CmsPageCategoryRepository;
+use PrestaShop\PrestaShop\Adapter\Domain\LocalizedObjectModelTrait;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
 use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command\EditCmsPageCategoryCommand;
 use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\CommandHandler\EditCmsPageCategoryHandlerInterface;
-use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Exception\CannotUpdateCmsPageCategoryException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Exception\CmsPageCategoryConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Exception\CmsPageCategoryException;
-use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Exception\CmsPageCategoryNotFoundException;
 use PrestaShopException;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /**
  * Edits cms page category.
@@ -22,6 +23,15 @@ use PrestaShopException;
 #[AsCommandHandler]
 final class EditCmsPageCategoryHandler extends AbstractCmsPageCategoryHandler implements EditCmsPageCategoryHandlerInterface
 {
+    use LocalizedObjectModelTrait;
+
+    public function __construct(
+        ValidatorInterface $validator,
+        private readonly CmsPageCategoryRepository $cmsPageCategoryRepository,
+    ) {
+        parent::__construct($validator);
+    }
+
     /**
      * {@inheritdoc}
      *
@@ -29,22 +39,22 @@ final class EditCmsPageCategoryHandler extends AbstractCmsPageCategoryHandler im
      */
     public function handle(EditCmsPageCategoryCommand $command)
     {
-        try {
-            $cmsPageCategory = new CMSCategory($command->getCmsPageCategoryId()->getValue());
+        $cmsPageCategory = $this->cmsPageCategoryRepository->get($command->getCmsPageCategoryId());
 
-            if (0 >= $cmsPageCategory->id) {
-                throw new CmsPageCategoryNotFoundException(sprintf('Unable to find cms page category with id "%s"', $cmsPageCategory->id));
-            }
+        try {
+            // This field is computed by CMSCategory::update()
+            $propertiesToUpdate = ['level_depth'];
 
             if (null !== $command->getLocalisedName()) {
                 if (!$this->assertHasDefaultLanguage($command->getLocalisedName())) {
                     throw new CmsPageCategoryConstraintException('Missing name in default language', CmsPageCategoryConstraintException::MISSING_DEFAULT_LANGUAGE_FOR_NAME);
                 }
-                $cmsPageCategory->name = $command->getLocalisedName();
+                $this->fillLocalizedValues($cmsPageCategory, 'name', $command->getLocalisedName(), $propertiesToUpdate);
             }
 
             if (null !== $command->isDisplayed()) {
                 $cmsPageCategory->active = $command->isDisplayed();
+                $propertiesToUpdate[] = 'active';
             }
 
             if (null !== $command->getParentId()) {
@@ -54,19 +64,20 @@ final class EditCmsPageCategoryHandler extends AbstractCmsPageCategoryHandler im
                     $command->getParentId()->getValue()
                 );
                 $cmsPageCategory->id_parent = $command->getParentId()->getValue();
+                $propertiesToUpdate[] = 'id_parent';
             }
 
             if (null !== $command->getLocalisedDescription()) {
                 $this->assertDescriptionContainsCleanHtml($command->getLocalisedDescription());
-                $cmsPageCategory->description = $command->getLocalisedDescription();
+                $this->fillLocalizedValues($cmsPageCategory, 'description', $command->getLocalisedDescription(), $propertiesToUpdate);
             }
 
             if (null !== $command->getLocalisedMetaTitle()) {
-                $cmsPageCategory->meta_title = $command->getLocalisedMetaTitle();
+                $this->fillLocalizedValues($cmsPageCategory, 'meta_title', $command->getLocalisedMetaTitle(), $propertiesToUpdate);
             }
 
             if (null !== $command->getLocalisedMetaDescription()) {
-                $cmsPageCategory->meta_description = $command->getLocalisedMetaDescription();
+                $this->fillLocalizedValues($cmsPageCategory, 'meta_description', $command->getLocalisedMetaDescription(), $propertiesToUpdate);
             }
 
             if (null !== $command->getLocalisedFriendlyUrl()) {
@@ -75,12 +86,10 @@ final class EditCmsPageCategoryHandler extends AbstractCmsPageCategoryHandler im
                 }
                 $this->assertIsValidLinkRewrite($command->getLocalisedFriendlyUrl());
 
-                $cmsPageCategory->link_rewrite = $command->getLocalisedFriendlyUrl();
+                $this->fillLocalizedValues($cmsPageCategory, 'link_rewrite', $command->getLocalisedFriendlyUrl(), $propertiesToUpdate);
             }
 
-            if (false === $cmsPageCategory->update()) {
-                throw new CannotUpdateCmsPageCategoryException('Failed to update cms page category');
-            }
+            $this->cmsPageCategoryRepository->partialUpdate($cmsPageCategory, $propertiesToUpdate);
 
             if (null !== $command->getShopAssociation()) {
                 $this->associateWithShops($cmsPageCategory, $command->getShopAssociation());

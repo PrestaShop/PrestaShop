@@ -725,3 +725,49 @@ Feature: Category Management
     And I bulk enable categories "category22,category23"
     Then category "category22" is enabled
     And category "category23" is enabled
+
+  Scenario: Editing the texts of a category in one language keeps the other languages
+    Given I add new category "category-one-language" with following details:
+      | name[en-US]                   | One language                |
+      | name[fr-FR]                   | Une langue                  |
+      | active                        | true                        |
+      | parent category               | home                        |
+      | link rewrite[en-US]           | one-language                |
+      | link rewrite[fr-FR]           | une-langue                  |
+      | description[en-US]            | description english         |
+      | description[fr-FR]            | description french          |
+      | meta title[en-US]             | meta title english          |
+      | meta title[fr-FR]             | meta title french           |
+    When I edit category "category-one-language" with following details:
+      | name[fr-FR]                   | Une langue modifiee         |
+      | description[en-US]            | description english edited  |
+    Then category "category-one-language" should have following details:
+      | name[en-US]                   | One language                |
+      | name[fr-FR]                   | Une langue modifiee         |
+      | active                        | true                        |
+      | parent category               | home                        |
+      | link rewrite[en-US]           | one-language                |
+      | link rewrite[fr-FR]           | une-langue                  |
+      | description[en-US]            | description english edited  |
+      | description[fr-FR]            | description french          |
+      | meta title[en-US]             | meta title english          |
+      | meta title[fr-FR]             | meta title french           |
+
+  Scenario: Editing the texts of the home category in one language keeps the other languages
+    Given I edit home category "home" with following details:
+      | name[en-US]                   | Home one language           |
+      | name[fr-FR]                   | Accueil une langue          |
+      | link rewrite[en-US]           | home-one-language           |
+      | link rewrite[fr-FR]           | accueil-une-langue          |
+      | description[en-US]            | home description english    |
+      | description[fr-FR]            | home description french     |
+    When I edit home category "home" with following details:
+      | name[fr-FR]                   | Accueil modifie             |
+      | description[en-US]            | home description edited     |
+    Then category "home" should have following details:
+      | name[en-US]                   | Home one language           |
+      | name[fr-FR]                   | Accueil modifie             |
+      | link rewrite[en-US]           | home-one-language           |
+      | link rewrite[fr-FR]           | accueil-une-langue          |
+      | description[en-US]            | home description edited     |
+      | description[fr-FR]            | home description french     |

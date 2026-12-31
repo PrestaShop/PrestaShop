@@ -73,3 +73,35 @@ Feature: CmsPage Management
     Then CMS page "cmspage-1" should be deleted
     When I delete CMS pages: "cmspage-2,cmspage-3,cms-page-4" using bulk action
     Then CMS pages: "cmspage-2,cmspage-3,cms-page-4" should be deleted
+
+  Scenario: Editing the texts of a CMS page in one language keeps the other languages
+    Given language "fr" with locale "fr-FR" exists
+    And I add new CMS page "cmspage-one-language" with following properties:
+      | id_cms_category      | 1                     |
+      | meta_title           | One language          |
+      | head_seo_title       | one language          |
+      | meta_description     | One language page     |
+      | link_rewrite         | one-language          |
+      | content              | content english       |
+      | indexation           | true                  |
+      | active               | true                  |
+    And I edit CMS page "cmspage-one-language" with following localized properties:
+      | meta_title[fr-FR]       | Une langue            |
+      | head_seo_title[fr-FR]   | une langue            |
+      | meta_description[fr-FR] | Page une langue       |
+      | link_rewrite[fr-FR]     | une-langue            |
+      | content[fr-FR]          | contenu francais      |
+    When I edit CMS page "cmspage-one-language" with following localized properties:
+      | meta_title[fr-FR]       | Une langue modifiee     |
+      | content[en-US]          | content english edited  |
+    Then CMS page "cmspage-one-language" should have following localized properties:
+      | meta_title[en-US]       | One language            |
+      | meta_title[fr-FR]       | Une langue modifiee     |
+      | head_seo_title[en-US]   | one language            |
+      | head_seo_title[fr-FR]   | une langue              |
+      | meta_description[en-US] | One language page       |
+      | meta_description[fr-FR] | Page une langue         |
+      | link_rewrite[en-US]     | one-language            |
+      | link_rewrite[fr-FR]     | une-langue              |
+      | content[en-US]          | content english edited  |
+      | content[fr-FR]          | contenu francais        |

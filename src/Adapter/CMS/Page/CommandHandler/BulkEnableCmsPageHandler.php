@@ -50,6 +50,7 @@ final class BulkEnableCmsPageHandler extends AbstractCmsPageHandler implements B
             $cms = $this->getCmsPageIfExistsById($cmsPage->getValue());
 
             $cms->active = true;
+            $cms->setFieldsToUpdate(['active' => true]);
 
             if (false === $cms->update()) {
                 throw new CannotEnableCmsPageException(sprintf('Failed to enable cms page with id %s', $cmsPage->getValue()));

@@ -86,6 +86,21 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
+     * @param Carrier $carrier
+     * @param array<int|string, string|int[]> $propertiesToUpdate
+     * @param int $errorCode
+     */
+    public function partialUpdate(Carrier $carrier, array $propertiesToUpdate, int $errorCode): void
+    {
+        $this->partiallyUpdateObjectModel(
+            $carrier,
+            $propertiesToUpdate,
+            CannotUpdateCarrierException::class,
+            $errorCode
+        );
+    }
+
+    /**
      * Returns a single shop ID when the constraint is a single shop, and the list of shops associated to the carrier
      * when the constraint is for all shops
      *
@@ -173,7 +188,7 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
 
         // Copy all others information like ranges, shops associated, ...
         $newCarrier->copyCarrierData($carrierId->getValue());
-        $this->update($newCarrier, CannotUpdateCarrierException::FAILED_UPDATE_CARRIER);
+        $this->partialUpdate($newCarrier, ['id_reference'], CannotUpdateCarrierException::FAILED_UPDATE_CARRIER);
         $newCarrier->setGroups($carrier->getAssociatedGroupIds());
 
         // Return the new duplicated carrier

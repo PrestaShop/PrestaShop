@@ -23,7 +23,7 @@ abstract class AbstractEditCategoryHandler extends AbstractObjectModelHandler
 {
     public function __construct(
         protected readonly CategoryImageUploader $categoryImageUploader,
-        private readonly CategoryRepository $categoryRepository,
+        protected readonly CategoryRepository $categoryRepository,
     ) {
     }
 

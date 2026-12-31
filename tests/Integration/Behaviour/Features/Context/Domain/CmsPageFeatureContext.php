@@ -9,6 +9,7 @@ namespace Tests\Integration\Behaviour\Features\Context\Domain;
 use Behat\Gherkin\Node\TableNode;
 use CMS;
 use Exception;
+use PHPUnit\Framework\Assert;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\AddCmsPageCommand;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\BulkDeleteCmsPageCommand;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\BulkDisableCmsPageCommand;
@@ -18,8 +19,10 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\EditCmsPageCommand;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\ToggleCmsPageStatusCommand;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Exception\CmsPageNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\Query\GetCmsPageForEditing;
+use PrestaShop\PrestaShop\Core\Domain\CmsPage\QueryResult\EditableCmsPage;
 use PrestaShop\PrestaShop\Core\Domain\CmsPage\ValueObject\CmsPageId;
 use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command\AddCmsPageCategoryCommand;
+use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command\EditCmsPageCategoryCommand;
 use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Exception\CmsPageCategoryException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Exception\CmsPageCategoryNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Query\GetCmsPageCategoryForEditing;
@@ -104,6 +107,120 @@ class CmsPageFeatureContext extends AbstractDomainFeatureContext
         } catch (Exception $e) {
             $this->latestException = $e;
         }
+    }
+
+    /**
+     * @When I edit CMS page :cmsPageReference with following localized properties:
+     */
+    public function editCmsPageWithLocalizedProperties(string $cmsPageReference, TableNode $table): void
+    {
+        $data = $this->localizeByRows($table);
+        $command = new EditCmsPageCommand((int) SharedStorage::getStorage()->get($cmsPageReference)->id);
+
+        if (isset($data['meta_title'])) {
+            $command->setLocalizedTitle($data['meta_title']);
+        }
+        if (isset($data['head_seo_title'])) {
+            $command->setLocalizedMetaTitle($data['head_seo_title']);
+        }
+        if (isset($data['meta_description'])) {
+            $command->setLocalizedMetaDescription($data['meta_description']);
+        }
+        if (isset($data['link_rewrite'])) {
+            $command->setLocalizedFriendlyUrl($data['link_rewrite']);
+        }
+        if (isset($data['content'])) {
+            $command->setLocalizedContent($data['content']);
+        }
+
+        $this->getCommandBus()->handle($command);
+    }
+
+    /**
+     * @Then CMS page :cmsPageReference should have following localized properties:
+     */
+    public function assertCmsPageLocalizedProperties(string $cmsPageReference, TableNode $table): void
+    {
+        /** @var EditableCmsPage $cmsPage */
+        $cmsPage = $this->getQueryBus()->handle(
+            new GetCmsPageForEditing((int) SharedStorage::getStorage()->get($cmsPageReference)->id)
+        );
+
+        $this->assertLocalizedValues($this->localizeByRows($table), [
+            'meta_title' => $cmsPage->getLocalizedTitle(),
+            'head_seo_title' => $cmsPage->getLocalizedMetaTitle(),
+            'meta_description' => $cmsPage->getLocalizedMetaDescription(),
+            'link_rewrite' => $cmsPage->getLocalizedFriendlyUrl(),
+            'content' => $cmsPage->getLocalizedContent(),
+        ]);
+    }
+
+    /**
+     * @When I add CMS page category :reference with following localized properties:
+     */
+    public function addCmsPageCategoryWithLocalizedProperties(string $reference, TableNode $table): void
+    {
+        $data = $this->localizeByRows($table);
+        $command = new AddCmsPageCategoryCommand(
+            $data['name'],
+            $data['link_rewrite'],
+            CmsPageCategoryId::ROOT_CMS_PAGE_CATEGORY_ID,
+            true
+        );
+        $command->setLocalisedDescription($data['description'] ?? []);
+        $command->setLocalisedMetaTitle($data['meta_title'] ?? []);
+        $command->setLocalisedMetaDescription($data['meta_description'] ?? []);
+        $command->setShopAssociation([$this->getDefaultShopId()]);
+
+        /** @var CmsPageCategoryId $categoryId */
+        $categoryId = $this->getCommandBus()->handle($command);
+        SharedStorage::getStorage()->set($reference, $categoryId->getValue());
+    }
+
+    /**
+     * @When I edit CMS page category :reference with following localized properties:
+     */
+    public function editCmsPageCategoryWithLocalizedProperties(string $reference, TableNode $table): void
+    {
+        $data = $this->localizeByRows($table);
+        $command = new EditCmsPageCategoryCommand((int) SharedStorage::getStorage()->get($reference));
+
+        if (isset($data['name'])) {
+            $command->setLocalisedName($data['name']);
+        }
+        if (isset($data['link_rewrite'])) {
+            $command->setLocalisedFriendlyUrl($data['link_rewrite']);
+        }
+        if (isset($data['description'])) {
+            $command->setLocalisedDescription($data['description']);
+        }
+        if (isset($data['meta_title'])) {
+            $command->setLocalisedMetaTitle($data['meta_title']);
+        }
+        if (isset($data['meta_description'])) {
+            $command->setLocalisedMetaDescription($data['meta_description']);
+        }
+
+        $this->getCommandBus()->handle($command);
+    }
+
+    /**
+     * @Then CMS page category :reference should have following localized properties:
+     */
+    public function assertCmsPageCategoryLocalizedProperties(string $reference, TableNode $table): void
+    {
+        /** @var EditableCmsPageCategory $category */
+        $category = $this->getQueryBus()->handle(
+            new GetCmsPageCategoryForEditing((int) SharedStorage::getStorage()->get($reference))
+        );
+
+        $this->assertLocalizedValues($this->localizeByRows($table), [
+            'name' => $category->getLocalisedName(),
+            'link_rewrite' => $category->getLocalisedFriendlyUrl(),
+            'description' => $category->getLocalisedDescription(),
+            'meta_title' => $category->getMetaTitle(),
+            'meta_description' => $category->getLocalisedMetaDescription(),
+        ]);
     }
 
     /**
@@ -383,5 +500,18 @@ class CmsPageFeatureContext extends AbstractDomainFeatureContext
             'indexation' => true,
             'active' => true,
         ];
+    }
+
+    /**
+     * @param array<string, array<int, string>> $expectedValues
+     * @param array<string, array<int, string>> $actualValues
+     */
+    private function assertLocalizedValues(array $expectedValues, array $actualValues): void
+    {
+        foreach ($expectedValues as $field => $localizedValues) {
+            foreach ($localizedValues as $langId => $expectedValue) {
+                Assert::assertSame($expectedValue, $actualValues[$field][$langId] ?? null, sprintf('Unexpected %s for language %d', $field, $langId));
+            }
+        }
     }
 }
