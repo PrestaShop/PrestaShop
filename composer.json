@@ -72,7 +72,7 @@
         "prestashop/hummingbird": "^2.1",
         "prestashop/pagesnotfound": "^4",
         "prestashop/productcomments": "^9.0",
-        "prestashop/ps_apiresources": "dev-store-partial-language-update",
+        "prestashop/ps_apiresources": "dev-employee-edit-guards",
         "prestashop/ps_banner": "^3",
         "prestashop/ps_bestsellers": "^2.0",
         "prestashop/ps_brandlist": "^1.0",
@@ -281,7 +281,7 @@
         "api-module-tests": [
             "@composer create-test-db",
             "@composer dump-autoload --dev --working-dir=modules/ps_apiresources",
-            "@php -d date.timezone=UTC ./vendor/phpunit/phpunit/phpunit -c modules/ps_apiresources/tests/Integration/phpunit-ci.xml"
+            "@php -d date.timezone=UTC ./vendor/phpunit/phpunit/phpunit -c modules/ps_apiresources/tests/Integration/phpunit-ci.xml --no-coverage"
         ],
         "api-module-tests-local": [
             "@composer create-test-db",

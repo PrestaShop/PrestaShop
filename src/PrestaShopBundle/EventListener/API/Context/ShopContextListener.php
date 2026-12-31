@@ -9,14 +9,19 @@ declare(strict_types=1);
 namespace PrestaShopBundle\EventListener\API\Context;
 
 use PrestaShop\PrestaShop\Adapter\Feature\MultistoreFeature;
+use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopGroupRepository;
+use PrestaShop\PrestaShop\Adapter\Shop\Repository\ShopRepository;
 use PrestaShop\PrestaShop\Core\Context\ShopContextBuilder;
 use PrestaShop\PrestaShop\Core\Domain\Configuration\ShopConfigurationInterface;
+use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\ShopGroupNotFoundException;
+use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\ShopNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopCollection;
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShop\PrestaShop\Core\Shop\ShopListResolverInterface;
 use PrestaShopBundle\Controller\Api\OAuth2\AccessTokenController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
 
 /**
@@ -24,11 +29,22 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
  */
 class ShopContextListener
 {
+    /**
+     * Errors of the shop context parameters, shared by every endpoint: mapped by the global exception_to_status of
+     * api_platform (app/config/config.yml) and documented by CQRSOpenApiFactory when multistore is enabled.
+     */
+    public const SHOP_CONTEXT_EXCEPTIONS = [
+        ShopNotFoundException::class => Response::HTTP_NOT_FOUND,
+        ShopGroupNotFoundException::class => Response::HTTP_NOT_FOUND,
+    ];
+
     public function __construct(
         private readonly ShopContextBuilder $shopContextBuilder,
         private readonly MultistoreFeature $multistoreFeature,
         private readonly ShopConfigurationInterface $configuration,
         private readonly ShopListResolverInterface $shopListResolver,
+        private readonly ShopRepository $shopRepository,
+        private readonly ShopGroupRepository $shopGroupRepository,
     ) {
     }
 
@@ -52,6 +68,8 @@ class ShopContextListener
 
                 return;
             }
+            // An unknown shop or group would be set in the legacy context, before the endpoint checks it
+            $this->assertShopConstraintExists($shopConstraint);
 
             $this->shopContextBuilder->setShopConstraint($shopConstraint);
             // The context single shop id must belong to the constraint's scope: the default
@@ -66,6 +84,23 @@ class ShopContextListener
 
         // Set shop constraint easily accessible via request attribute
         $event->getRequest()->attributes->set('shopConstraint', $shopConstraint);
+    }
+
+    /**
+     * @throws ShopNotFoundException
+     * @throws ShopGroupNotFoundException
+     */
+    private function assertShopConstraintExists(ShopConstraint $shopConstraint): void
+    {
+        if ($shopConstraint instanceof ShopCollection) {
+            foreach ($shopConstraint->getShopIds() ?? [] as $shopId) {
+                $this->shopRepository->assertShopExists($shopId);
+            }
+        } elseif (null !== $shopConstraint->getShopId()) {
+            $this->shopRepository->assertShopExists($shopConstraint->getShopId());
+        } elseif (null !== $shopConstraint->getShopGroupId()) {
+            $this->shopGroupRepository->assertShopGroupExists($shopConstraint->getShopGroupId());
+        }
     }
 
     private function getConfiguredDefaultShopId(): int

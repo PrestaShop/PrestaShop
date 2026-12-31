@@ -33,6 +33,7 @@ jobs:
         with:
           php-version: '8.4'
           tools: composer
+          coverage: none  # disable coverage to disable xdebug in the action.
 
       - name: Install jq
         run: sudo apt-get update && sudo apt-get install -y jq

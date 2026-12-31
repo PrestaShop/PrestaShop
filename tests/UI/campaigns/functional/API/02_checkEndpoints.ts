@@ -42,6 +42,10 @@ describe('API : Check endpoints', async () => {
     '/addresses: GET',
     // tests/UI/campaigns/functional/API/02_endpoints/apiClient/01_getApiClientInfos.ts
     '/api-clients/infos: GET',
+    // @todo: add tests
+    '/api-clients/{apiClientId}/secrets: PATCH',
+    // @todo: add tests
+    '/api-clients/{apiClientId}/secrets: POST',
     // tests/UI/campaigns/functional/API/02_endpoints/apiClient/02_deleteApiClientId.ts
     '/api-clients/{apiClientId}: DELETE',
     // tests/UI/campaigns/functional/API/02_endpoints/apiClient/03_getApiClientId.ts
@@ -56,7 +60,7 @@ describe('API : Check endpoints', async () => {
     '/attachments/search: GET',
     // tests/UI/campaigns/functional/API/02_endpoints/attachment/02_getAttachmentIdFiles.ts
     '/attachments/{attachmentId}/files: GET',
-    // @todo: add tests
+    // tests/UI/campaigns/functional/API/02_endpoints/attachment/03_getAttachmentIdInformation.ts
     '/attachments/{attachmentId}/information: GET',
     // @todo: add tests
     '/attributes/attributes/bulk-delete: DELETE',
@@ -269,7 +273,21 @@ describe('API : Check endpoints', async () => {
     // @todo: add tests
     '/employee-sessions: GET',
     // @todo: add tests
+    '/employees/bulk-delete: DELETE',
+    // @todo: add tests
+    '/employees/bulk-update-status: PATCH',
+    // @todo: add tests
     '/employees/send-password-reset-email: POST',
+    // @todo: add tests
+    '/employees/{employeeId}/toggle-status: PUT',
+    // @todo: add tests
+    '/employees/{employeeId}: DELETE',
+    // @todo: add tests
+    '/employees/{employeeId}: GET',
+    // @todo: add tests
+    '/employees/{employeeId}: PATCH',
+    // @todo: add tests
+    '/employees: GET',
     // @todo: add tests
     '/extra-property-definitions/bulk-delete: DELETE',
     // @todo: add tests
