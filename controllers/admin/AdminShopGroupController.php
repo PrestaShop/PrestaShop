@@ -9,6 +9,11 @@
  */
 class AdminShopGroupControllerCore extends AdminController
 {
+    /**
+     * @var bool Whether the edited group already shared its stock before the submitted changes
+     */
+    protected $wasSharingStock = false;
+
     public function __construct()
     {
         $this->bootstrap = true;
@@ -353,6 +358,13 @@ class AdminShopGroupControllerCore extends AdminController
         StockAvailable::resetProductFromStockAvailableByShopGroup($new_shop_group);
     }
 
+    public function processUpdate()
+    {
+        $this->wasSharingStock = (bool) (new ShopGroup((int) Tools::getValue($this->identifier)))->share_stock;
+
+        return parent::processUpdate();
+    }
+
     /**
      * @param ShopGroup $new_shop_group
      *
@@ -360,7 +372,13 @@ class AdminShopGroupControllerCore extends AdminController
      */
     protected function afterUpdate($new_shop_group)
     {
-        if ($new_shop_group->share_stock) {
+        if (!$new_shop_group->share_stock) {
+            return;
+        }
+
+        if ($this->wasSharingStock) {
+            StockAvailable::mergeShopStockIntoSharedStock($new_shop_group);
+        } else {
             StockAvailable::resetProductFromStockAvailableByShopGroup($new_shop_group);
         }
     }
