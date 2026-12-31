@@ -204,16 +204,6 @@ describe('API : Check endpoints', async () => {
     '/customers/bulk-disable: PUT',
     // @todo: add tests
     '/customers/bulk-enable: PUT',
-    // tests/UI/campaigns/functional/API/02_endpoints/customerGroup/01_deleteCustomerGroupsId.ts
-    '/customers/groups/{customerGroupId}: DELETE',
-    // tests/UI/campaigns/functional/API/02_endpoints/customerGroup/02_getCustomerGroupsId.ts
-    '/customers/groups/{customerGroupId}: GET',
-    // tests/UI/campaigns/functional/API/02_endpoints/customerGroup/03_patchCustomerGroupsId.ts
-    '/customers/groups/{customerGroupId}: PATCH',
-    // tests/UI/campaigns/functional/API/02_endpoints/customerGroup/04_getCustomersGroups.ts
-    '/customers/groups: GET',
-    // tests/UI/campaigns/functional/API/02_endpoints/customerGroup/05_postCustomersGroup.ts
-    '/customers/groups: POST',
     // @todo: add tests
     '/customers/required-fields: GET',
     // @todo: add tests
@@ -423,10 +413,6 @@ describe('API : Check endpoints', async () => {
     // @todo: add tests
     '/products/virtual-files/{virtualProductFileId}: DELETE',
     // @todo: add tests
-    '/products/virtual-files/{virtualProductFileId}: GET',
-    // @todo: add tests
-    '/products/virtual-files/{virtualProductFileId}: POST',
-    // @todo: add tests
     '/products/{productId}/assign-to-categories: PATCH',
     // @todo: add tests
     '/products/{productId}/attribute-groups: GET',
@@ -517,10 +503,6 @@ describe('API : Check endpoints', async () => {
     // @todo: add tests
     '/search-engines: POST',
     // @todo: add tests
-    '/search-indexation: GET',
-    // @todo: add tests
-    '/search-indexation: POST',
-    // @todo: add tests
     '/showcase-cards/{showcaseCardName}/{employeeId}/close: PUT',
     // @todo: add tests
     '/showcase-cards/{showcaseCardName}/{employeeId}: GET',
@@ -538,10 +520,6 @@ describe('API : Check endpoints', async () => {
     '/stores/{storeId}: DELETE',
     // @todo: add tests
     '/stores/{storeId}: GET',
-    // @todo: add tests
-    '/stores/{storeId}: PATCH',
-    // @todo: add tests
-    '/stores: POST',
     // @todo: add tests
     '/suppliers/bulk-delete: DELETE',
     // @todo: add tests

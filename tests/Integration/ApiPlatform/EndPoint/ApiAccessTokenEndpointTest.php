@@ -20,7 +20,7 @@ class ApiAccessTokenEndpointTest extends ApiTestCase
             [
                 'hook_read',
                 'hook_write',
-                'customer_group_read',
+                'attribute_group_read',
             ],
             9999
         );
@@ -54,7 +54,7 @@ class ApiAccessTokenEndpointTest extends ApiTestCase
             'scope' => [
                 'hook_read',
                 'hook_write',
-                'customer_group_read',
+                'attribute_group_read',
             ],
         ]];
         $options = [
@@ -73,7 +73,7 @@ class ApiAccessTokenEndpointTest extends ApiTestCase
                 'is_authenticated',
                 'hook_read',
                 'hook_write',
-                'customer_group_read',
+                'attribute_group_read',
             ],
             $decodedToken->scopes
         );
@@ -190,7 +190,7 @@ class ApiAccessTokenEndpointTest extends ApiTestCase
             'client_secret' => static::$clientSecret,
             'grant_type' => 'client_credentials',
             'scope' => [
-                'customer_group_write',
+                'attribute_group_write',
             ],
         ]];
         $options = [
@@ -206,7 +206,7 @@ class ApiAccessTokenEndpointTest extends ApiTestCase
         $this->assertEquals([
             'error' => 'access_denied',
             'error_description' => 'The resource owner or authorization server denied the request.',
-            'hint' => 'Usage of scope `customer_group_write` is not allowed for this client',
+            'hint' => 'Usage of scope `attribute_group_write` is not allowed for this client',
             'message' => 'The resource owner or authorization server denied the request.',
         ], $decodedResponse);
     }
