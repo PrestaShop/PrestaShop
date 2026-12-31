@@ -46,10 +46,9 @@ class PDFRendererTest extends TestCase
         $unsupportedBuilder->method('supports')->willReturn(false);
 
         $renderer = new PDFRenderer([$unsupportedBuilder], $this->createMock(PDFRendererEngineFactoryInterface::class));
-        $renderer->assign('objects', ['anObject'])->setType('Invoice');
 
         $this->expectException(PdfException::class);
-        $renderer->render();
+        $renderer->render('Invoice', ['anObject']);
     }
 
     public function testRenderThrowsWhenObjectCollectionIsEmpty(): void
@@ -58,10 +57,9 @@ class PDFRendererTest extends TestCase
         $builder->method('supports')->willReturn(true);
 
         $renderer = new PDFRenderer([$builder], $this->createMock(PDFRendererEngineFactoryInterface::class));
-        $renderer->assign('objects', [])->setType('Invoice');
 
         $this->expectException(PdfException::class);
-        $renderer->render();
+        $renderer->render('Invoice', []);
     }
 
     public function testRenderDrivesEngineInTheOrderTcpdfRequiresAndReturnsItsOutput(): void
@@ -93,14 +91,34 @@ class PDFRendererTest extends TestCase
         $engineFactory->method('createEngine')->willReturn($engine);
 
         $renderer = new PDFRenderer([$builder], $engineFactory);
-        $result = $renderer->assign('objects', ['anObject'])->setType('Invoice')->render(true);
+        $result = $renderer->render('Invoice', ['anObject'], true);
 
-        $this->assertSame('%PDF-bytes%', $result);
+        $this->assertSame('%PDF-bytes%', $result->getContent());
         $this->assertSame(
             ['setFontForLanguage', 'startNewPageGroup', 'createHeader', 'createPagination', 'createContent', 'writePage', 'createFooter'],
             $callOrder,
             'the footer must be set after writePage(), otherwise TCPDF renders it on the next page group'
         );
-        $this->assertSame('invoice.pdf', $renderer->getFilename());
+        $this->assertSame('invoice.pdf', $result->getFileName());
+    }
+
+    public function testRenderUsesTheGivenFilename(): void
+    {
+        $document = $this->createMock(PdfDocumentInterface::class);
+        $document->method('getFilename')->willReturn('invoice.pdf');
+
+        $builder = $this->createMock(PdfDocumentBuilderInterface::class);
+        $builder->method('supports')->willReturn(true);
+        $builder->method('build')->willReturn($document);
+
+        $engine = $this->createMock(PDFRendererEngineInterface::class);
+        $engine->expects($this->once())->method('outputPdf')->with('custom.pdf', false)->willReturn('%PDF-bytes%');
+
+        $engineFactory = $this->createMock(PDFRendererEngineFactoryInterface::class);
+        $engineFactory->method('createEngine')->willReturn($engine);
+
+        $result = (new PDFRenderer([$builder], $engineFactory))->render('Invoice', ['anObject'], false, 'custom.pdf');
+
+        $this->assertSame('custom.pdf', $result->getFileName());
     }
 }

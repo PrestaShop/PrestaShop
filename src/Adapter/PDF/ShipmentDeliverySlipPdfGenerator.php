@@ -34,9 +34,9 @@ final class ShipmentDeliverySlipPdfGenerator implements PDFGeneratorInterface
     /**
      * {@inheritdoc}
      */
-    public function generatePDF(array $shipmentIds): void
+    public function generatePDF(array $shipmentIds): string
     {
-        $this->pdfGenerator->generatePDF($this->getShipmentData($shipmentIds));
+        return $this->pdfGenerator->generatePDF($this->getShipmentData($shipmentIds));
     }
 
     /**

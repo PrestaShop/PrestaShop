@@ -10,6 +10,7 @@ namespace PrestaShop\PrestaShop\Adapter\PDF;
 
 use Context;
 use PrestaShop\PrestaShop\Core\PDF\Exception\PdfException;
+use PrestaShop\PrestaShop\Core\PDF\GeneratedPdf;
 use PrestaShop\PrestaShop\Core\PDF\PdfDocumentBuilderInterface;
 use PrestaShop\PrestaShop\Core\PDF\PDFRendererEngineFactoryInterface;
 use PrestaShop\PrestaShop\Core\PDF\PDFRendererInterface;
@@ -24,15 +25,6 @@ use PrestaShop\PrestaShop\Core\PDF\PDFRendererInterface;
 final class PDFRenderer implements PDFRendererInterface
 {
     /**
-     * @var array<string, mixed>
-     */
-    private array $data = [];
-
-    private string $type = '';
-
-    private string $filename = '';
-
-    /**
      * @param iterable<PdfDocumentBuilderInterface> $documentBuilders
      */
     public function __construct(
@@ -41,31 +33,17 @@ final class PDFRenderer implements PDFRendererInterface
     ) {
     }
 
-    public function assign(string $key, $value): PDFRendererInterface
+    public function render(string $type, array $objects, bool $display = true, ?string $filename = null): GeneratedPdf
     {
-        $this->data[$key] = $value;
+        if (empty($objects)) {
+            throw new PdfException(sprintf('No PDF document could be built for type "%s": the object collection is empty.', $type));
+        }
 
-        return $this;
-    }
-
-    public function setType(string $type): PDFRendererInterface
-    {
-        $this->type = $type;
-
-        return $this;
-    }
-
-    public function render(bool $display = true): string
-    {
-        $objects = $this->data['objects'] ?? [];
-        $builder = $this->findDocumentBuilder();
+        $builder = $this->findDocumentBuilder($type);
         $bulkMode = count($objects) > 1;
 
         $engine = $this->engineFactory->createEngine();
         $engine->setFontForLanguage(Context::getContext()->language->iso_code);
-
-        $this->filename = '';
-        $rendered = false;
 
         foreach ($objects as $object) {
             $engine->startNewPageGroup();
@@ -78,37 +56,25 @@ final class PDFRenderer implements PDFRendererInterface
             // The footer must be set after writePage(), or TCPDF will render it
             // on the next page group instead of the one it belongs to.
             $engine->createFooter($document->getFooter());
-            $rendered = true;
 
-            if ($this->filename === '') {
-                $this->filename = $bulkMode ? $builder->getBulkFilename() : $document->getFilename();
-            }
-        }
-
-        if (!$rendered) {
-            throw new PdfException(sprintf('No PDF document could be built for type "%s": the object collection is empty.', $this->type));
+            $filename ??= $bulkMode ? $builder->getBulkFilename() : $document->getFilename();
         }
 
         if (ob_get_level() && ob_get_length() > 0) {
             ob_clean();
         }
 
-        return $engine->outputPdf($this->filename, $display);
+        return new GeneratedPdf($engine->outputPdf($filename, $display), $filename);
     }
 
-    public function getFilename(): string
-    {
-        return $this->filename;
-    }
-
-    private function findDocumentBuilder(): PdfDocumentBuilderInterface
+    private function findDocumentBuilder(string $type): PdfDocumentBuilderInterface
     {
         foreach ($this->documentBuilders as $documentBuilder) {
-            if ($documentBuilder->supports($this->type)) {
+            if ($documentBuilder->supports($type)) {
                 return $documentBuilder;
             }
         }
 
-        throw new PdfException(sprintf('No PDF document builder supports the "%s" template type.', $this->type));
+        throw new PdfException(sprintf('No PDF document builder supports the "%s" template type.', $type));
     }
 }

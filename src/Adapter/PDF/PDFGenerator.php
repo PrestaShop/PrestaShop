@@ -37,10 +37,15 @@ final class PDFGenerator implements PDFGeneratorInterface
 
     /**
      * {@inheritdoc}
+     *
+     * @param bool $display true: send the PDF to the browser for download; false: return the raw bytes only
+     * @param string|null $filename download filename, the one of the document type when null
+     *
+     * @return string raw PDF bytes, or an empty string once sent to the browser
      */
-    public function generatePDF(array $objectCollection): void
+    public function generatePDF(array $objectCollection, $display = true, $filename = null): string
     {
-        $this->render($objectCollection, true);
+        return $this->render($objectCollection, (bool) $display, null === $filename ? null : (string) $filename)->getContent();
     }
 
     /**
@@ -48,28 +53,25 @@ final class PDFGenerator implements PDFGeneratorInterface
      */
     public function generatePDFForResponse(array $objectCollection): GeneratedPdf
     {
-        return $this->render($objectCollection, false);
+        return $this->render($objectCollection, false, null);
     }
 
     /**
      * @param mixed[] $objectCollection
      */
-    private function render(array $objectCollection, bool $display): GeneratedPdf
+    private function render(array $objectCollection, bool $display, ?string $filename): GeneratedPdf
     {
         $type = $this->templateTypeProvider->getPDFTemplateType();
 
         if ($this->twigPdfRendererChecker->isEnabled()) {
-            $content = $this->pdfRenderer
-                ->assign('objects', $objectCollection)
-                ->setType($type)
-                ->render($display)
-            ;
-
-            return new GeneratedPdf($content, $this->pdfRenderer->getFilename());
+            return $this->pdfRenderer->render($type, $objectCollection, $display, $filename);
         }
 
         $pdf = new PDF($objectCollection, $type, Context::getContext()->smarty);
+        if (null !== $filename) {
+            $pdf->filename = $filename;
+        }
 
-        return new GeneratedPdf($pdf->render($display), $pdf->getFilename());
+        return new GeneratedPdf((string) $pdf->render($display), $pdf->getFilename());
     }
 }

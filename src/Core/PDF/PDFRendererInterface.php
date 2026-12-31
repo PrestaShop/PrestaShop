@@ -17,21 +17,12 @@ namespace PrestaShop\PrestaShop\Core\PDF;
 interface PDFRendererInterface
 {
     /**
-     * @param mixed $value
-     */
-    public function assign(string $key, $value): self;
-
-    public function setType(string $type): self;
-
-    /**
+     * @param string $type template type of the objects, see PDFTemplateTypeProviderInterface
+     * @param mixed[] $objects one document per object, in a single PDF
      * @param bool $display true: send the PDF to the browser for download; false: return the raw bytes only
+     * @param string|null $filename download filename, the one of the document type when null
      *
-     * @return string raw PDF bytes, or an empty string once sent to the browser
+     * @return GeneratedPdf raw PDF bytes, or an empty string once sent to the browser, and the filename
      */
-    public function render(bool $display = true): string;
-
-    /**
-     * Filename resolved by the last render() call.
-     */
-    public function getFilename(): string;
+    public function render(string $type, array $objects, bool $display = true, ?string $filename = null): GeneratedPdf;
 }

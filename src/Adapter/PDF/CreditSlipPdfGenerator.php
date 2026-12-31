@@ -41,10 +41,10 @@ final class CreditSlipPdfGenerator implements PDFGeneratorInterface
      *
      * @throws PdfException
      */
-    public function generatePDF(array $creditSlipIds): void
+    public function generatePDF(array $creditSlipIds): string
     {
         try {
-            $this->pdfGenerator->generatePDF($this->getCreditSlips($creditSlipIds));
+            return $this->pdfGenerator->generatePDF($this->getCreditSlips($creditSlipIds));
         } catch (PrestaShopException $e) {
             throw new PdfException('Something went wrong when trying to generate pdf', 0, $e);
         }

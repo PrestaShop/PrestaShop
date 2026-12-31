@@ -33,9 +33,9 @@ final class DeliverySlipPdfGenerator implements PDFGeneratorInterface
     /**
      * {@inheritdoc}
      */
-    public function generatePDF(array $orderId): void
+    public function generatePDF(array $orderId): string
     {
-        $this->pdfGenerator->generatePDF($this->getOrderInvoiceList($orderId));
+        return $this->pdfGenerator->generatePDF($this->getOrderInvoiceList($orderId));
     }
 
     public function generatePDFForResponse(array $orderId): GeneratedPdf

@@ -14,6 +14,7 @@ use PrestaShop\PrestaShop\Adapter\PDF\PDFGenerator;
 use PrestaShop\PrestaShop\Adapter\PDF\TwigPdfRendererChecker;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface;
+use PrestaShop\PrestaShop\Core\PDF\GeneratedPdf;
 use PrestaShop\PrestaShop\Core\PDF\PDFRendererInterface;
 use PrestaShop\PrestaShop\Core\PDF\PDFTemplateTypeProviderInterface;
 
@@ -32,12 +33,31 @@ class PDFGeneratorTest extends TestCase
         $objects = ['object1', 'object2'];
 
         $pdfRenderer = $this->createMock(PDFRendererInterface::class);
-        $pdfRenderer->expects($this->once())->method('assign')->with('objects', $objects)->willReturn($pdfRenderer);
-        $pdfRenderer->expects($this->once())->method('setType')->with('Invoice')->willReturn($pdfRenderer);
-        $pdfRenderer->expects($this->once())->method('render')->with(true)->willReturn('%PDF-content%');
+        $pdfRenderer->expects($this->once())
+            ->method('render')
+            ->with('Invoice', $objects, true, null)
+            ->willReturn(new GeneratedPdf('', 'invoice.pdf'));
 
         $generator = new PDFGenerator($templateTypeProvider, $this->createTwigPdfRendererChecker($featureFlagStateChecker), $pdfRenderer);
-        $generator->generatePDF($objects);
+        $this->assertSame('', $generator->generatePDF($objects));
+    }
+
+    public function testGeneratePDFPassesDisplayAndFilenameToTheTwigPipeline(): void
+    {
+        $templateTypeProvider = $this->createMock(PDFTemplateTypeProviderInterface::class);
+        $templateTypeProvider->method('getPDFTemplateType')->willReturn('Invoice');
+
+        $featureFlagStateChecker = $this->createMock(FeatureFlagStateCheckerInterface::class);
+        $featureFlagStateChecker->method('isEnabled')->willReturn(true);
+
+        $pdfRenderer = $this->createMock(PDFRendererInterface::class);
+        $pdfRenderer->expects($this->once())
+            ->method('render')
+            ->with('Invoice', ['object1'], false, 'custom.pdf')
+            ->willReturn(new GeneratedPdf('%PDF-content%', 'custom.pdf'));
+
+        $generator = new PDFGenerator($templateTypeProvider, $this->createTwigPdfRendererChecker($featureFlagStateChecker), $pdfRenderer);
+        $this->assertSame('%PDF-content%', $generator->generatePDF(['object1'], false, 'custom.pdf'));
     }
 
     public function testGeneratePDFForResponseRendersWithoutDisplayAndReturnsFilenameWhenFeatureFlagIsEnabled(): void
@@ -49,10 +69,10 @@ class PDFGeneratorTest extends TestCase
         $featureFlagStateChecker->method('isEnabled')->willReturn(true);
 
         $pdfRenderer = $this->createMock(PDFRendererInterface::class);
-        $pdfRenderer->method('assign')->willReturn($pdfRenderer);
-        $pdfRenderer->method('setType')->willReturn($pdfRenderer);
-        $pdfRenderer->expects($this->once())->method('render')->with(false)->willReturn('%PDF-content%');
-        $pdfRenderer->method('getFilename')->willReturn('credit-slip.pdf');
+        $pdfRenderer->expects($this->once())
+            ->method('render')
+            ->with('CreditSlip', ['object1'], false, null)
+            ->willReturn(new GeneratedPdf('%PDF-content%', 'credit-slip.pdf'));
 
         $generator = new PDFGenerator($templateTypeProvider, $this->createTwigPdfRendererChecker($featureFlagStateChecker), $pdfRenderer);
         $generatedPdf = $generator->generatePDFForResponse(['object1']);
