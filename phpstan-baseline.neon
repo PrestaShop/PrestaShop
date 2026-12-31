@@ -412,17 +412,7 @@ parameters:
 
 		-
 			message: "#^Class Employee is forbidden, No legacy calls inside the prestashop bundle\\. Please create an interface and an adapter if you need to\\.$#"
-			count: 1
-			path: src/Core/Domain/CustomerService/CommandHandler/ForwardCustomerThreadHandler.php
-
-		-
-			message: "#^Class Order is forbidden, No legacy calls inside the prestashop bundle\\. Please create an interface and an adapter if you need to\\.$#"
-			count: 1
-			path: src/Core/Domain/CustomerService/CommandHandler/ForwardCustomerThreadHandler.php
-
-		-
-			message: "#^Namespace Contact is forbidden, No legacy calls inside the prestashop bundle\\. Please create an interface and an adapter if you need to\\.$#"
-			count: 2
+			count: 4
 			path: src/Core/Domain/CustomerService/CommandHandler/ForwardCustomerThreadHandler.php
 
 		-
@@ -451,18 +441,8 @@ parameters:
 			path: src/Core/Domain/CustomerService/CommandHandler/ForwardCustomerThreadHandler.php
 
 		-
-			message: "#^Namespace Order is forbidden, No legacy calls inside the prestashop bundle\\. Please create an interface and an adapter if you need to\\.$#"
-			count: 2
-			path: src/Core/Domain/CustomerService/CommandHandler/ForwardCustomerThreadHandler.php
-
-		-
 			message: "#^Namespace Tools is forbidden, No legacy calls inside the prestashop bundle\\. Please create an interface and an adapter if you need to\\.$#"
-			count: 7
-			path: src/Core/Domain/CustomerService/CommandHandler/ForwardCustomerThreadHandler.php
-
-		-
-			message: "#^Namespace Validate is forbidden, No legacy calls inside the prestashop bundle\\. Please create an interface and an adapter if you need to\\.$#"
-			count: 2
+			count: 4
 			path: src/Core/Domain/CustomerService/CommandHandler/ForwardCustomerThreadHandler.php
 
 		-

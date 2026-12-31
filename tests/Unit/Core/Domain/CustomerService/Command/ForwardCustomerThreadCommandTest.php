@@ -53,4 +53,10 @@ class ForwardCustomerThreadCommandTest extends TestCase
 
         new ForwardCustomerThreadCommand(12, 'comment');
     }
+
+    public function testForwardingEmployee(): void
+    {
+        $this->assertNull(ForwardCustomerThreadCommand::toAnotherEmployee(12, 34, 'please handle')->getForwardingEmployeeId());
+        $this->assertSame(56, (new ForwardCustomerThreadCommand(12, 'please handle', 34, null, 56))->getForwardingEmployeeId());
+    }
 }

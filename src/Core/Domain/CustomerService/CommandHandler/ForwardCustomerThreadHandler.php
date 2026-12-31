@@ -6,21 +6,22 @@
 
 namespace PrestaShop\PrestaShop\Core\Domain\CustomerService\CommandHandler;
 
-use Contact;
 use Context;
 use CustomerMessage;
 use Db;
 use Employee;
 use Mail;
-use Order;
+use PrestaShop\PrestaShop\Adapter\Employee\EmployeeRepository;
+use PrestaShop\PrestaShop\Adapter\MailTemplate\MailPartialTemplateRenderer;
 use PrestaShop\PrestaShop\Core\CommandBus\Attributes\AsCommandHandler;
-use PrestaShop\PrestaShop\Core\ConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\Command\ForwardCustomerThreadCommand;
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\Exception\CustomerServiceException;
+use PrestaShop\PrestaShop\Core\Domain\CustomerService\Exception\CustomerThreadNotFoundException;
 use PrestaShop\PrestaShop\Core\Domain\CustomerService\ValueObject\CustomerThreadId;
+use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeNotFoundException;
+use PrestaShopBundle\Routing\AdminUrlGenerator;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Tools;
-use Validate;
 
 /**
  * @internal
@@ -39,31 +40,53 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
     private $translator;
 
     /**
-     * @var ConfigurationInterface
-     */
-    private $configuration;
-
-    /**
      * @param Context $context
-     * @param ConfigurationInterface $configuration
      */
-    public function __construct(Context $context, ConfigurationInterface $configuration)
-    {
+    public function __construct(
+        Context $context,
+        private readonly EmployeeRepository $employeeRepository,
+        private readonly AdminUrlGenerator $adminUrlGenerator,
+    ) {
         $this->context = $context;
         $this->translator = $this->context->getTranslator();
-        $this->configuration = $configuration;
     }
 
     /**
      * {@inheritdoc}
+     *
+     * @throws CustomerServiceException
+     * @throws CustomerThreadNotFoundException
+     * @throws EmployeeNotFoundException
      */
     public function handle(ForwardCustomerThreadCommand $command)
     {
+        $forwardingEmployee = $this->getForwardingEmployee($command);
+
         if ($command->forwardToEmployee()) {
-            $this->forwardToEmployee($command);
+            $this->forwardToEmployee($command, $forwardingEmployee);
         } else {
-            $this->forwardToSomeoneElse($command);
+            $this->forwardToSomeoneElse($command, $forwardingEmployee);
         }
+    }
+
+    /**
+     * The employee given in the command, or the one of the context. There is none in the Admin API or the CLI,
+     * while the email and the message added to the thread need one.
+     *
+     * @throws CustomerServiceException
+     * @throws EmployeeNotFoundException
+     */
+    private function getForwardingEmployee(ForwardCustomerThreadCommand $command): Employee
+    {
+        if (null !== $command->getForwardingEmployeeId()) {
+            return $this->employeeRepository->get($command->getForwardingEmployeeId());
+        }
+
+        if (!$this->context->employee?->id) {
+            throw new CustomerServiceException('A forward needs an employee to be attributed to.', CustomerServiceException::FAILED_TO_ADD_CUSTOMER_MESSAGE);
+        }
+
+        return $this->context->employee;
     }
 
     /**
@@ -71,21 +94,18 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
      *
      * @param ForwardCustomerThreadCommand $command
      */
-    private function forwardToEmployee(ForwardCustomerThreadCommand $command)
+    private function forwardToEmployee(ForwardCustomerThreadCommand $command, Employee $forwardingEmployee)
     {
         $customerThreadMessage = $this->getCustomerThreadMessage($command->getCustomerThreadId());
+        $employee = $this->employeeRepository->get($command->getEmployeeId()->getValue());
 
-        $content = $this->renderMessage(
-            $customerThreadMessage,
-            $command->getEmployeeId()->getValue()
-        );
+        $content = $this->renderMessage($customerThreadMessage, (int) $employee->id);
 
-        $customerMessage = $this->createCustomerMessage($command);
-        $employee = new Employee($command->getEmployeeId()->getValue());
+        $customerMessage = $this->createCustomerMessage($command, $forwardingEmployee);
 
         $params = [
             '{messages}' => stripslashes($content),
-            '{employee}' => $this->context->employee->firstname . ' ' . $this->context->employee->lastname,
+            '{employee}' => $forwardingEmployee->firstname . ' ' . $forwardingEmployee->lastname,
             '{comment}' => stripslashes(Tools::nl2br($command->getComment())),
             '{firstname}' => $employee->firstname,
             '{lastname}' => $employee->lastname,
@@ -103,8 +123,8 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
             $params,
             $employee->email,
             $employee->firstname . ' ' . $employee->lastname,
-            $this->context->employee->email,
-            $this->context->employee->firstname . ' ' . $this->context->employee->lastname,
+            $forwardingEmployee->email,
+            $forwardingEmployee->firstname . ' ' . $forwardingEmployee->lastname,
             null,
             null,
             _PS_MAIL_DIR_,
@@ -132,7 +152,7 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
      *
      * @param ForwardCustomerThreadCommand $command
      */
-    private function forwardToSomeoneElse(ForwardCustomerThreadCommand $command)
+    private function forwardToSomeoneElse(ForwardCustomerThreadCommand $command, Employee $forwardingEmployee)
     {
         $customerThreadMessage = $this->getCustomerThreadMessage($command->getCustomerThreadId());
 
@@ -140,13 +160,13 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
 
         $params = [
             '{messages}' => Tools::nl2br(stripslashes($content)),
-            '{employee}' => $this->context->employee->firstname . ' ' . $this->context->employee->lastname,
+            '{employee}' => $forwardingEmployee->firstname . ' ' . $forwardingEmployee->lastname,
             '{comment}' => stripslashes($command->getComment()),
             '{firstname}' => '',
             '{lastname}' => '',
         ];
 
-        $customerMessage = $this->createCustomerMessage($command);
+        $customerMessage = $this->createCustomerMessage($command, $forwardingEmployee);
 
         $forwardEmailSent = Mail::Send(
             $this->context->language->id,
@@ -160,8 +180,8 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
             $params,
             $command->getEmail()->getValue(),
             null,
-            $this->context->employee->email,
-            $this->context->employee->firstname . ' ' . $this->context->employee->lastname,
+            $forwardingEmployee->email,
+            $forwardingEmployee->firstname . ' ' . $forwardingEmployee->lastname,
             null,
             null,
             _PS_MAIL_DIR_,
@@ -190,77 +210,35 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
      */
     protected function renderMessage(array $message, $id_employee = null)
     {
-        $tpl = $this->context->smarty->createTemplate(
-            'controllers' . DIRECTORY_SEPARATOR . 'customer_threads/message.tpl',
-            $this->context->smarty
+        $escape = static fn (?string $value): string => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
+
+        // A mail partial and AdminUrlGenerator work in any kernel: the templates, the folder and the router of the
+        // back office are not available in the Admin API
+        return (new MailPartialTemplateRenderer($this->context->smarty))->render(
+            'forwarded_customer_message.tpl',
+            $this->context->language,
+            [
+                'thread_url' => null === $id_employee ? null : $this->adminUrlGenerator->generateAdminUrl(
+                    sprintf('/sell/customer-service/customer-threads/%d/view', $message['id_customer_thread'])
+                ),
+                'customer_name' => $escape($message['customer_name']),
+                'email' => $escape($message['email']),
+                'message' => nl2br($escape($this->replaceUrlsWithTags($message['message']))),
+            ],
+            true
         );
-
-        $contacts = Contact::getContacts($this->context->language->id);
-        $contact_array = [];
-
-        foreach ($contacts as $contact) {
-            $contact_array[$contact['id_contact']] = [
-                'id_contact' => $contact['id_contact'],
-                'name' => $contact['name'],
-            ];
-        }
-
-        $contacts = $contact_array;
-
-        if (!empty($message['id_product'])
-            && empty($message['employee_name'])
-        ) {
-            $id_order_product = Order::getIdOrderProduct(
-                (int) $message['id_customer'],
-                (int) $message['id_product']
-            );
-        }
-
-        $message['date_add'] = Tools::displayDate($message['date_add'], true);
-        $message['user_agent'] = strip_tags($message['user_agent']);
-        $message['message'] = $this->replaceUrlsWithTags($message['message']);
-
-        $isValidOrderId = true;
-        $order = new Order((int) $message['id_order']);
-
-        if (!Validate::isLoadedObject($order)) {
-            $isValidOrderId = false;
-        }
-
-        $baseAdminLink = Tools::getAdminUrl(basename(_PS_ADMIN_DIR_));
-
-        $threadUrl = $baseAdminLink . '/' . $this->context->link->getAdminLink('AdminCustomerThreads', true, [], [
-            'id_customer_thread' => (int) $message['id_customer_thread'],
-            'viewcustomer_thread' => 1,
-        ]);
-
-        $tpl->assign([
-            'thread_url' => $threadUrl,
-            'link' => $this->context->link,
-            'token' => Tools::getAdminToken(
-                'AdminCustomerThreads' . (int) $message['id_customer_thread'] . (int) $this->context->employee->id
-            ),
-            'message' => $message,
-            'id_order_product' => isset($id_order_product) ? $id_order_product : null,
-            'email' => true,
-            'id_employee' => $id_employee,
-            'PS_SHOP_NAME' => $this->configuration->get('PS_SHOP_NAME'),
-            'file_name' => file_exists(_PS_UPLOAD_DIR_ . $message['file_name']),
-            'contacts' => $contacts,
-            'is_valid_order_id' => $isValidOrderId,
-        ]);
-
-        return $tpl->fetch();
     }
 
     /**
      * @param CustomerThreadId $customerThreadId
      *
      * @return array
+     *
+     * @throws CustomerThreadNotFoundException
      */
     private function getCustomerThreadMessage(CustomerThreadId $customerThreadId)
     {
-        return Db::getInstance()->getRow('
+        $message = Db::getInstance()->getRow('
             SELECT ct.*, cm.*, cl.name subject, CONCAT(e.firstname, \' \', e.lastname) employee_name,
                 CONCAT(c.firstname, \' \', c.lastname) customer_name, c.firstname
             FROM ' . _DB_PREFIX_ . 'customer_thread ct
@@ -275,6 +253,12 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
             WHERE ct.id_customer_thread = ' . (int) $customerThreadId->getValue() . '
             ORDER BY cm.date_add DESC
 		');
+
+        if (!$message) {
+            throw new CustomerThreadNotFoundException(sprintf('Customer thread with id "%d" was not found.', $customerThreadId->getValue()));
+        }
+
+        return $message;
     }
 
     /**
@@ -282,10 +266,10 @@ class ForwardCustomerThreadHandler implements ForwardCustomerThreadHandlerInterf
      *
      * @return CustomerMessage
      */
-    private function createCustomerMessage(ForwardCustomerThreadCommand $command)
+    private function createCustomerMessage(ForwardCustomerThreadCommand $command, Employee $forwardingEmployee)
     {
         $customerMessage = new CustomerMessage();
-        $customerMessage->id_employee = (int) $this->context->employee->id;
+        $customerMessage->id_employee = (int) $forwardingEmployee->id;
         $customerMessage->id_customer_thread = (int) $command->getCustomerThreadId()->getValue();
         $customerMessage->ip_address = (string) (int) ip2long(Tools::getRemoteAddr());
 
