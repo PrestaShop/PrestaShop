@@ -143,6 +143,6 @@
     "mochawesome-merge": "^4.4.1",
     "ts-mocha": "^11.1.0",
     "tsconfig-paths": "^4.2.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   }
 }
