@@ -19,9 +19,6 @@ class MailThemeConfigurationType extends AbstractType
     /** @var array */
     private $mailThemes;
 
-    /**
-     * @param array $mailThemes
-     */
     public function __construct(array $mailThemes)
     {
         $this->mailThemes = $mailThemes;

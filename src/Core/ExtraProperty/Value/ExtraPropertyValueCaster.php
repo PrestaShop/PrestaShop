@@ -46,9 +46,6 @@ class ExtraPropertyValueCaster
      * scalar lang value passes through the scalar cast (the writer targets the caller's
      * single language in that shape).
      *
-     * @param ExtraPropertyDefinition $definition
-     * @param mixed $value
-     *
      * @return mixed DB-compatible scalar or array
      */
     public static function castForDb(ExtraPropertyDefinition $definition, mixed $value): mixed
@@ -72,11 +69,8 @@ class ExtraPropertyValueCaster
      * objects because BO form widgets default to TextType which expects a string. Modules using
      * a DateTimeType widget should configure it with input: 'string'.
      *
-     * @param mixed $rawValue
      * @param bool $nullable When true (nullable storage column), a NULL value is preserved as-is;
      *                       when false, BOOL coerces NULL to false (missing row semantics)
-     *
-     * @return mixed
      */
     public static function castFromDb(ExtraPropertyType $type, mixed $rawValue, bool $nullable = false): mixed
     {
@@ -143,8 +137,6 @@ class ExtraPropertyValueCaster
 
     /**
      * Parses a raw date value and returns it as a formatted string, or null when empty/invalid.
-     *
-     * @param mixed $value
      */
     protected static function toFormattedDateOrNull(mixed $value): ?string
     {
@@ -160,10 +152,6 @@ class ExtraPropertyValueCaster
      * shapes: an already-encoded string passes through, anything else (the decoded
      * structure an API payload or a module hands over) is json_encode'd — binding a PHP
      * array as a PDO parameter would otherwise fail in DBAL.
-     *
-     * @param mixed $value
-     *
-     * @return mixed
      */
     protected static function castScalarForDb(ExtraPropertyType $type, mixed $value): mixed
     {
@@ -185,8 +173,6 @@ class ExtraPropertyValueCaster
 
     /**
      * Converts a raw date string to a DateTimeImmutable, or null when the value is empty/null.
-     *
-     * @param mixed $value
      */
     protected static function toDateTimeOrNull(mixed $value): ?DateTimeImmutable
     {

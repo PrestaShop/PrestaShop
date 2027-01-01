@@ -31,10 +31,6 @@ class NavigationTabType extends AbstractType
      */
     private $isDebug;
 
-    /**
-     * @param LoggerInterface $logger
-     * @param bool $isDebug
-     */
     public function __construct(
         LoggerInterface $logger,
         bool $isDebug

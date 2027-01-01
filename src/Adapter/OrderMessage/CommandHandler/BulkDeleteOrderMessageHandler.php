@@ -21,9 +21,6 @@ use PrestaShopException;
 #[AsCommandHandler]
 final class BulkDeleteOrderMessageHandler extends AbstractOrderMessageHandler implements BulkDeleteOrderMessageHandlerInterface
 {
-    /**
-     * @param BulkDeleteOrderMessageCommand $command
-     */
     public function handle(BulkDeleteOrderMessageCommand $command): void
     {
         foreach ($command->getOrderMessageIds() as $orderMessageId) {

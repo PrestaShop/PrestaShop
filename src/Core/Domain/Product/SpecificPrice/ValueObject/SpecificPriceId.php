@@ -17,8 +17,6 @@ class SpecificPriceId
     private $specificPriceId;
 
     /**
-     * @param int $specificPriceId
-     *
      * @throws SpecificPriceConstraintException
      */
     public function __construct(int $specificPriceId)
@@ -27,9 +25,6 @@ class SpecificPriceId
         $this->specificPriceId = $specificPriceId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->specificPriceId;
@@ -37,8 +32,6 @@ class SpecificPriceId
 
     /**
      * Validates that the value is greater than zero
-     *
-     * @param int $value
      *
      * @throws SpecificPriceConstraintException
      */

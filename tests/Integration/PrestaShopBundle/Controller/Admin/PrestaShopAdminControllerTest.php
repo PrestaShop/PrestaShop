@@ -40,10 +40,6 @@ class PrestaShopAdminControllerTest extends SymfonyIntegrationTestCase
         $this->translator = $this->client->getContainer()->get('translator');
     }
 
-    /**
-     * @param string $pageName
-     * @param string $route
-     */
     #[DataProvider('getDataProvider')]
     public function testPagesAreAvailable(string $pageName, string $route): void
     {

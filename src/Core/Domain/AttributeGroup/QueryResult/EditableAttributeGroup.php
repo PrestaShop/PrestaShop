@@ -41,10 +41,7 @@ class EditableAttributeGroup
     private $type;
 
     /**
-     * @param int $attributeGroupId
      * @param string[] $name
-     * @param array $publicName
-     * @param string $type
      * @param int[] $associatedShopIds
      */
     public function __construct(
@@ -61,9 +58,6 @@ class EditableAttributeGroup
         $this->type = $type;
     }
 
-    /**
-     * @return AttributeGroupId
-     */
     public function getAttributeGroupId(): AttributeGroupId
     {
         return $this->attributeGroupId;
@@ -85,17 +79,11 @@ class EditableAttributeGroup
         return $this->associatedShopIds;
     }
 
-    /**
-     * @return array
-     */
     public function getPublicName(): array
     {
         return $this->publicName;
     }
 
-    /**
-     * @return string
-     */
     public function getType(): string
     {
         return $this->type;

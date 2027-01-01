@@ -31,11 +31,6 @@ class AddProductImageCommand
      */
     private $shopConstraint;
 
-    /**
-     * @param int $productId
-     * @param string $pathName
-     * @param ShopConstraint $shopConstraint
-     */
     public function __construct(
         int $productId,
         string $pathName,
@@ -46,25 +41,16 @@ class AddProductImageCommand
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return string
-     */
     public function getFilePath(): string
     {
         return $this->filePath;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

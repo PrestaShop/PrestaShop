@@ -326,8 +326,6 @@ class CmsPageDefinitionFactory extends AbstractGridDefinitionFactory
 
     /**
      * Sets cms page category parent id directly from request attribute. On not found case, it assigns the default one.
-     *
-     * @param RequestStack $requestStack
      */
     private function setCmsPageCategoryParentId(RequestStack $requestStack)
     {

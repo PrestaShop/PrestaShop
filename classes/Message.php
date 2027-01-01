@@ -120,7 +120,6 @@ class MessageCore extends ObjectModel
      *
      * @param int $idCart Cart ID
      * @param bool $private return WITH private messages
-     * @param Context|null $context
      *
      * @return array Messages
      */

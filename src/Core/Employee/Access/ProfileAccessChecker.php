@@ -24,7 +24,6 @@ final class ProfileAccessChecker implements ProfileAccessCheckerInterface
     private $superAdminProfileId;
 
     /**
-     * @param EmployeeDataProviderInterface $employeeDataProvider
      * @param int $superAdminProfileId
      */
     public function __construct(

@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Manufacturer\QueryResult\EditableManufactu
 interface GetManufacturerForEditingHandlerInterface
 {
     /**
-     * @param GetManufacturerForEditing $query
-     *
      * @return EditableManufacturer
      */
     public function handle(GetManufacturerForEditing $query);

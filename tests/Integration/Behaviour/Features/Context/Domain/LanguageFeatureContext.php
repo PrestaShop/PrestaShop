@@ -31,9 +31,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @Given I add a new language :languageReference with the following details:
-     *
-     * @param string $languageReference
-     * @param TableNode $table
      */
     public function addNewLanguage(string $languageReference, TableNode $table): void
     {
@@ -73,9 +70,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given I update the language :languageReference with the following details:
-     *
-     * @param string $languageReference
-     * @param TableNode $table
      */
     public function updateLanguage(string $languageReference, TableNode $table): void
     {
@@ -112,8 +106,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete the language :languageReference
-     *
-     * @param string $languageReference
      */
     public function deleteLanguage(string $languageReference): void
     {
@@ -131,8 +123,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I bulk delete languages :languageReferences
-     *
-     * @param string $languageReferences
      */
     public function bulkDeleteLanguage(string $languageReferences): void
     {
@@ -153,9 +143,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I toggle the language :languageReference status to :status
-     *
-     * @param string $status
-     * @param string $languageReference
      */
     public function setStatusLanguage(string $status, string $languageReference): void
     {
@@ -177,9 +164,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I bulk toggle languages :languageReferences status to :status
-     *
-     * @param string $status
-     * @param string $languageReferences
      */
     public function bulkSetStatusLanguage(string $status, string $languageReferences): void
     {
@@ -198,9 +182,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the language :languageReference should have the following details:
-     *
-     * @param string $languageReference
-     * @param TableNode $table
      */
     public function checkLanguageDetails(string $languageReference, TableNode $table): void
     {
@@ -224,8 +205,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the language :languageReference should exist
-     *
-     * @param string $languageReference
      */
     public function checkLanguageExists(string $languageReference): void
     {
@@ -236,8 +215,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the language :languageReference shouldn't exist
-     *
-     * @param string $languageReference
      */
     public function checkLanguageNotExists(string $languageReference): void
     {
@@ -248,8 +225,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the language :languageReference should be :status
-     *
-     * @param string $languageReference
      */
     public function checkLanguageStatus(string $languageReference, string $status): void
     {
@@ -296,11 +271,6 @@ class LanguageFeatureContext extends AbstractDomainFeatureContext
         );
     }
 
-    /**
-     * @param string $languageReference
-     *
-     * @return EditableLanguage|null
-     */
     private function getLanguage(string $languageReference): ?EditableLanguage
     {
         try {

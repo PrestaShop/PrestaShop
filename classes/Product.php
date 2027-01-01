@@ -1313,8 +1313,6 @@ class ProductCore extends ObjectModel
 
     /**
      * Resets all entries where this product was used as a redirection target
-     *
-     * @return bool
      */
     public function deleteRedirections(): bool
     {
@@ -1590,7 +1588,6 @@ class ProductCore extends ObjectModel
      * @param string $order_way Way for ordering (ASC or DESC)
      * @param int|false $id_category Category identifier
      * @param bool $only_active
-     * @param Context|null $context
      *
      * @return array Products details
      */
@@ -1656,7 +1653,6 @@ class ProductCore extends ObjectModel
 
     /**
      * @param int $id_lang Language identifier
-     * @param Context|null $context
      *
      * @return array
      */
@@ -1724,7 +1720,6 @@ class ProductCore extends ObjectModel
     /**
      * @param int[] $attributes_list Attribute identifier(s)
      * @param int|false $current_product_attribute Attribute identifier
-     * @param Context|null $context
      * @param bool $all_shops
      * @param bool $return_id
      *
@@ -1861,7 +1856,6 @@ class ProductCore extends ObjectModel
      * @param string|null $location
      * @param string|null $upc
      * @param int $minimal_quantity
-     * @param array $id_shop_list
      * @param string|null $available_date Date in mysql format Y-m-d
      * @param string $isbn
      * @param int|null $low_stock_threshold Low stock for mail alert
@@ -2755,7 +2749,6 @@ class ProductCore extends ObjectModel
      * @param bool $count
      * @param string|null $order_by
      * @param string|null $order_way
-     * @param Context|null $context
      *
      * @return array|int|false New products, total of product if $count is true, false if it fail
      */
@@ -2893,7 +2886,6 @@ class ProductCore extends ObjectModel
     /**
      * @param string $beginning Date in mysql format Y-m-d
      * @param string $ending Date in mysql format Y-m-d
-     * @param Context|null $context
      * @param bool $with_combination
      *
      * @return array
@@ -2926,7 +2918,6 @@ class ProductCore extends ObjectModel
      * @param int $id_lang Language identifier
      * @param string|false $beginning Date in mysql format Y-m-d
      * @param string|false $ending Date in mysql format Y-m-d
-     * @param Context|null $context
      *
      * @return array|false Special
      */
@@ -3025,7 +3016,6 @@ class ProductCore extends ObjectModel
      * @param string|null $order_way
      * @param string|false $beginning Date in mysql format Y-m-d
      * @param string|false $ending Date in mysql format Y-m-d
-     * @param Context|null $context
      *
      * @return array|int|false
      */
@@ -3289,7 +3279,6 @@ class ProductCore extends ObjectModel
      * Get product images and legends.
      *
      * @param int $id_lang Language identifier
-     * @param Context|null $context
      *
      * @return array Product images and legends
      */
@@ -3310,7 +3299,6 @@ class ProductCore extends ObjectModel
      * Get product cover image.
      *
      * @param int $id_product Product identifier
-     * @param Context|null $context
      *
      * @return array Product cover image
      */
@@ -3843,15 +3831,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * @param int $orderId
-     * @param int $productId
-     * @param int $combinationId
-     * @param bool $withTaxes
-     * @param bool $useReduction
-     * @param bool $withEcoTax
-     *
-     * @return float|null
-     *
      * @throws PrestaShopDatabaseException
      */
     public static function getPriceFromOrder(
@@ -3901,7 +3880,6 @@ class ProductCore extends ObjectModel
     /**
      * @param float $price
      * @param Currency|false $currency
-     * @param Context|null $context
      *
      * @return string
      */
@@ -3920,7 +3898,6 @@ class ProductCore extends ObjectModel
     /**
      * @param int $id_product Product identifier
      * @param int $quantity
-     * @param Context|null $context
      *
      * @return bool
      */
@@ -4198,7 +4175,6 @@ class ProductCore extends ObjectModel
      * @param string $product_alias Alias of product table
      * @param string|int|null $product_attribute If string : alias of PA table ; if int : value of PA ; if null : nothing about PA
      * @param bool $inner_join LEFT JOIN or INNER JOIN
-     * @param Shop|null $shop
      *
      * @return string
      */
@@ -4317,7 +4293,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * @param array $products
      * @param bool $have_stock DEPRECATED
      *
      * @return array|false
@@ -5325,8 +5300,6 @@ class ProductCore extends ObjectModel
      *
      * @param int $oldProductId Old Product identifier
      * @param int $newProductId New Product identifier
-     *
-     * @return bool
      */
     public static function duplicateCarriers(int $oldProductId, int $newProductId): bool
     {
@@ -5352,8 +5325,6 @@ class ProductCore extends ObjectModel
      *
      * @param int $oldProductId Old Product identifier
      * @param int $newProductId New Product identifier
-     *
-     * @return bool
      */
     public static function duplicateAttachmentAssociation(int $oldProductId, int $newProductId): bool
     {
@@ -5375,8 +5346,6 @@ class ProductCore extends ObjectModel
 
     /**
      * Get the link of the product page of this product.
-     *
-     * @param Context|null $context
      *
      * @return string
      */
@@ -5430,7 +5399,6 @@ class ProductCore extends ObjectModel
     /**
      * @param int $id_lang Language identifier
      * @param array $row
-     * @param Context|null $context
      *
      * @return array|false
      */
@@ -5719,12 +5687,6 @@ class ProductCore extends ObjectModel
 
     /**
      * Compute unit price ratio based on the saved prices on both product and combinations.
-     *
-     * @param array $productRow
-     * @param int $combinationId
-     * @param Context $context
-     *
-     * @return float
      */
     private static function computeUnitPriceRatio(array $productRow, int $combinationId, Context $context): float
     {
@@ -5766,7 +5728,6 @@ class ProductCore extends ObjectModel
 
     /**
      * @param array $row
-     * @param Context|null $context
      *
      * @return array
      */
@@ -5920,11 +5881,6 @@ class ProductCore extends ObjectModel
      * getFrontFeaturesCombinationStatic). When a feature is present in both lists (same id_feature),
      * the combination values take precedence and the product values for that feature are dropped;
      * features present in only one list are kept. The result is ordered by feature position.
-     *
-     * @param array $productFeatures
-     * @param array $combinationFeatures
-     *
-     * @return array
      */
     protected static function mergeFrontFeatures(array $productFeatures, array $combinationFeatures): array
     {
@@ -6512,8 +6468,6 @@ class ProductCore extends ObjectModel
     /**
      * @param int $fieldType |null
      *
-     * @return int
-     *
      * @throws PrestaShopDatabaseException
      */
     public function countCustomizationFields(?int $fieldType = null): int
@@ -6569,8 +6523,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * @param Context|null $context
-     *
      * @return bool
      */
     public function hasAllRequiredCustomizableFields(?Context $context = null)
@@ -6716,7 +6668,6 @@ class ProductCore extends ObjectModel
 
     /**
      * @param int $id_product Product identifier
-     * @param Context|null $context
      *
      * @return int TaxRulesGroup identifier
      */
@@ -6741,8 +6692,6 @@ class ProductCore extends ObjectModel
 
     /**
      * Returns tax rate.
-     *
-     * @param Address|null $address
      *
      * @return float The total taxes rate applied to the product
      */
@@ -7728,8 +7677,6 @@ class ProductCore extends ObjectModel
 
     /**
      * Get the default category id according to the shop.
-     *
-     * @return int
      */
     public function getDefaultCategory(): int
     {
@@ -8190,12 +8137,6 @@ class ProductCore extends ObjectModel
 
     /**
      * Update default supplier data
-     *
-     * @param int $idSupplier
-     * @param float $wholesalePrice
-     * @param string $supplierReference
-     *
-     * @return bool
      */
     public function updateDefaultSupplierData(int $idSupplier, string $supplierReference, float $wholesalePrice): bool
     {
@@ -8245,9 +8186,6 @@ class ProductCore extends ObjectModel
         return $formated ? $context->getCurrentLocale()->formatPrice($ecotax, $currency->iso_code) : $ecotax;
     }
 
-    /**
-     * @return string
-     */
     public function getProductType(): string
     {
         // Default value is the one saved, but in case it is not set we use dynamic definition
@@ -8261,8 +8199,6 @@ class ProductCore extends ObjectModel
     /**
      * Returns product type based on existing associations without taking the saved value
      * in database into account.
-     *
-     * @return string
      */
     public function getDynamicProductType(): string
     {

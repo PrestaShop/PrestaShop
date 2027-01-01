@@ -100,10 +100,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given I change for the order :orderReference the currency :oldCurrency to :newCurrency
-     *
-     * @param string $orderReference
-     * @param string $oldCurrency
-     * @param string $newCurrency
      */
     public function changeOrderCurrency(string $orderReference, string $oldCurrency, string $newCurrency): void
     {
@@ -120,9 +116,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given I add order :orderReference with the following details:
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function addOrderWithTheFollowingDetails(string $orderReference, TableNode $table): void
     {
@@ -236,11 +229,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I add order :orderReference from cart :cartReference with :paymentModuleName payment method and :orderStatus order status
-     *
-     * @param string $orderReference
-     * @param string $cartReference
-     * @param string $paymentModuleName
-     * @param string $orderStatus
      */
     public function placeOrderWithPaymentMethodAndOrderStatus(
         string $orderReference,
@@ -274,9 +262,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     /**
      * @When I add products to order :orderReference with new invoice and the following products details:
      * @When I add products to order :orderReference without invoice and the following products details:
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function addProductsToOrderWithNewInvoiceAndTheFollowingDetails(string $orderReference, TableNode $table)
     {
@@ -337,9 +322,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I remove product :productReference from order :orderReference
-     *
-     * @param string $productReference
-     * @param string $orderReference
      */
     public function removeProductsFromOrder(string $productReference, string $orderReference)
     {
@@ -378,10 +360,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I add products to order "(.+)" to the (.+) invoice and the following products details:$/
-     *
-     * @param string $orderReference
-     * @param string $invoicePosition
-     * @param TableNode $table
      */
     public function addProductsToOrderWithExistingInvoiceAndTheFollowingDetails(string $orderReference, string $invoicePosition, TableNode $table)
     {
@@ -426,10 +404,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the :invoicePosition invoice from order :orderReference should have following details:
-     *
-     * @param string $invoicePosition
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function checkInvoiceDetails(string $invoicePosition, string $orderReference, TableNode $table)
     {
@@ -455,10 +429,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the :invoicePosition invoice from order :orderReference should have following shipping tax details:
-     *
-     * @param string $invoicePosition
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function checkInvoiceShippingTaxDetails(string $invoicePosition, string $orderReference, TableNode $table)
     {
@@ -498,10 +468,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the :invoicePosition invoice from order :orderReference should have following product tax details:
-     *
-     * @param string $invoicePosition
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function checkInvoiceProductTaxDetails(string $invoicePosition, string $orderReference, TableNode $table)
     {
@@ -541,9 +507,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference should have :expectedCount cart rule(s)
-     *
-     * @param string $orderReference
-     * @param int $expectedCount
      */
     public function checkOrderCartRulesCount(string $orderReference, int $expectedCount)
     {
@@ -566,9 +529,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I remove cart rule :cartRuleName from order :reference
-     *
-     * @param string $cartRuleName
-     * @param string $orderReference
      */
     public function deleteCartRuleFromOrder(string $cartRuleName, string $orderReference)
     {
@@ -591,10 +551,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :reference should have cart rule :cartRuleName with amount :cartRuleAmount
-     *
-     * @param string $orderReference
-     * @param string $cartRuleName
-     * @param string $cartRuleAmount
      */
     public function createdOrderShouldHaveCartRule(string $orderReference, string $cartRuleName, string $cartRuleAmount)
     {
@@ -626,9 +582,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :reference should not have cart rule :cartRuleName
-     *
-     * @param string $orderReference
-     * @param string $cartRuleName
      */
     public function createdOrderShouldNotHaveCartRule(string $orderReference, string $cartRuleName)
     {
@@ -668,10 +621,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit product :productName to order :orderReference with following products details:
-     *
-     * @param string $productName
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function editProductsToOrderWithFollowingDetails(string $productName, string $orderReference, TableNode $table)
     {
@@ -684,10 +633,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit product :productName in :invoicePosition invoice from order :orderReference with following products details:
-     *
-     * @param string $productName
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function editProductsFromInvoiceWithFollowingDetails(string $productName, string $orderReference, string $invoicePosition, TableNode $table)
     {
@@ -702,11 +647,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit combination :combinationName of product :productName to order :orderReference with following products details:
-     *
-     * @param string $combinationName
-     * @param string $productName
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function editCombinationToOrderWithFollowingDetails(string $combinationName, string $productName, string $orderReference, TableNode $table)
     {
@@ -718,9 +658,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param Order $order
-     * @param string $invoicePosition
-     *
      * @return OrderInvoice
      */
     private function getInvoiceFromOrder(Order $order, string $invoicePosition)
@@ -745,10 +682,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param int $orderId
-     * @param array $productOrderDetail
-     * @param array $data
-     *
      * @throws \PrestaShop\PrestaShop\Core\Domain\Order\Exception\InvalidAmountException
      */
     private function updateProductInOrder(int $orderId, array $productOrderDetail, array $data)
@@ -829,8 +762,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I generate invoice for :invoiceReference order
-     *
-     * @param string $orderReference
      */
     public function generateOrderInvoice(string $orderReference)
     {
@@ -842,9 +773,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I update orders :orderIdsString statuses to :status
-     *
-     * @param string $orderReferencesString
-     * @param string $status
      */
     public function updateOrdersToStatuses(string $orderReferencesString, string $status)
     {
@@ -869,9 +797,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     /**
      * @Then order :orderReference has status :status
      *
-     * @param string $orderReference
-     * @param string $status
-     *
      * @throws RuntimeException
      */
     public function orderHasStatus(string $orderReference, string $status)
@@ -894,9 +819,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference has the following status history:
-     *
-     * @param string $orderReference
-     * @param TableNode $tableNode
      *
      * @throws RuntimeException
      */
@@ -934,9 +856,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     /**
      * @Then order :orderReference has :statusNb status(es) in history
      *
-     * @param string $orderReference
-     * @param int $statusNb
-     *
      * @throws RuntimeException
      */
     public function countOrderStatus(string $orderReference, int $statusNb)
@@ -953,9 +872,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I update order :orderReference status to :status
-     *
-     * @param string $orderReference
-     * @param string $status
      */
     public function updateOrderStatusTo(string $orderReference, string $status)
     {
@@ -976,9 +892,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :reference should have :quantity products in total
-     *
-     * @param string $reference
-     * @param int $quantity
      */
     public function assertOrderProductsQuantity(string $reference, int $quantity)
     {
@@ -1001,8 +914,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :reference should have free shipping
-     *
-     * @param string $reference
      */
     public function createdOrderShouldHaveFreeShipping(string $reference)
     {
@@ -1016,9 +927,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :reference should have a cart rule with name :cartRuleName
-     *
-     * @param string $reference
-     * @param string $cartRuleName
      *
      * @throws RuntimeException
      */
@@ -1037,9 +945,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :reference should be a gift with message :message
-     *
-     * @param string $reference
-     * @param string $message
      */
     public function createdOrderShouldBeAGift(string $reference, string $message)
     {
@@ -1053,8 +958,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference should have invoice
-     *
-     * @param string $orderReference
      */
     public function orderShouldHaveInvoice(string $orderReference)
     {
@@ -1067,8 +970,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given order :orderReference does not have any invoices
-     *
-     * @param string $orderReference
      */
     public function orderDoesNotHaveAnyInvoices(string $orderReference)
     {
@@ -1082,9 +983,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given order with reference :orderReference does not contain product :productName
-     *
-     * @param string $orderReference
-     * @param string $productName
      */
     public function orderDoesNotContainProduct(string $orderReference, string $productName)
     {
@@ -1122,11 +1020,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     /**
      * @Then order :orderReference should contain :quantity product(s) :productName
      * @Then order :orderReference should contain :quantity combination(s) :combinationName of product :productName
-     *
-     * @param string $orderReference
-     * @param int $quantity
-     * @param string $productName
-     * @param string|null $combinationName
      */
     public function orderContainsProductWithReference(string $orderReference, int $quantity, string $productName, ?string $combinationName = null)
     {
@@ -1136,25 +1029,12 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     /**
      * @Then the :invoicePosition invoice from order :orderReference should contain :quantity product(s) :productName
      * @Then the :invoicePosition invoice from order :orderReference should contain :quantity combination(s) :combinationName of product :productName
-     *
-     * @param string $invoicePosition
-     * @param string $orderReference
-     * @param int $quantity
-     * @param string $productName
-     * @param string|null $combinationName
      */
     public function orderInvoiceContainsProductWithReference(string $invoicePosition, string $orderReference, int $quantity, string $productName, ?string $combinationName = null)
     {
         $this->assertProductCounts($orderReference, $quantity, $productName, $combinationName, $invoicePosition);
     }
 
-    /**
-     * @param string $orderReference
-     * @param int $quantity
-     * @param string $productName
-     * @param string|null $combinationName
-     * @param string|null $invoicePosition
-     */
     private function assertProductCounts(string $orderReference, int $quantity, string $productName, ?string $combinationName = null, ?string $invoicePosition = null)
     {
         $orderId = SharedStorage::getStorage()->get($orderReference);
@@ -1198,11 +1078,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then cart of order :orderReference should contain :quantity product(s) :productName
-     *
-     * @param string $orderReference
-     * @param int $quantity
-     * @param string $productName
-     * @param string|null $combinationName
      */
     public function cartOrderContainsProductWithReference(string $orderReference, int $quantity, string $productName, ?string $combinationName = null)
     {
@@ -1231,10 +1106,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference should contain :quantity refunded products :productName
-     *
-     * @param string $orderReference
-     * @param int $quantity
-     * @param string $productName
      */
     public function orderContainsRefundedProductWithReference(string $orderReference, int $quantity, string $productName)
     {
@@ -1262,9 +1133,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
      * @Then product :productName in order :orderReference has following details:
      * @Then product :productReference named :productName in order :orderReference has following details:
      *
-     * @param string $orderReference
-     * @param string $productName
-     * @param TableNode $table
      * @param string|null $productReference saves product reference to shared storage if provided
      */
     public function checkProductDetailsWithReference(string $orderReference, string $productName, TableNode $table, ?string $productReference = null)
@@ -1294,10 +1162,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
      * Checks the tax amounts stored in order_detail_tax for a product of the order
      *
      * @Then product :productName in order :orderReference should have following order detail taxes:
-     *
-     * @param string $productName
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function checkProductOrderDetailTaxes(string $productName, string $orderReference, TableNode $table): void
     {
@@ -1336,9 +1200,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the product :productName in the :invoicePosition invoice from the order :orderReference should have the following details:
-     *
-     * @param string $orderReference
-     * @param string $productName
      */
     public function checkProductDetailsInInvoiceWithReference(string $productName, string $invoicePosition, string $orderReference, TableNode $table)
     {
@@ -1368,8 +1229,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
      *
      * This statement must be called to store an initial stock for a product which then
      * allows you to simply check the expected differences in stock (1 less, 2 more, ...).
-     *
-     * @param string $productName
      */
     public function storeProductInStock(string $productName)
     {
@@ -1381,10 +1240,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     /**
      * @Then /^there are ([\-\d]+) (less|more) "(.+)" in stock$/
      * @Then /^there is ([\-\d]+) (less|more) "(.+)" in stock$/
-     *
-     * @param int $productDifference
-     * @param string $factor
-     * @param string $productName
      */
     public function checkProductStockDifference(int $productDifference, string $factor, string $productName)
     {
@@ -1432,9 +1287,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference should have the following details:
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function queryOrderToGetTheFollowingProperties(string $orderReference, TableNode $table)
     {
@@ -1444,9 +1296,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I add discount to order :orderReference with following details:
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function addCartRuleToOrder(string $orderReference, TableNode $table): void
     {
@@ -1467,10 +1316,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I add discount to order :orderReference on :invoicePosition invoice and following details:
-     *
-     * @param string $orderReference
-     * @param string $invoicePosition
-     * @param TableNode $table
      *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -1578,9 +1423,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I change order "(.*)" note to "(.*)"$/
-     *
-     * @param string $orderReference
-     * @param string $internalNote
      */
     public function changeOrderInternalNoteTo(string $orderReference, string $internalNote)
     {
@@ -1590,9 +1432,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^order "(.*)" note should be "(.*)"$/
-     *
-     * @param string $orderReference
-     * @param string $internalNote
      */
     public function internalNoteShouldBe(string $orderReference, string $internalNote)
     {
@@ -1638,9 +1477,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product :productName in order :orderReference should have no specific price
-     *
-     * @param string $productName
-     * @param string $orderReference
      */
     public function assertNoSpecificPrice(string $productName, string $orderReference)
     {
@@ -1662,10 +1498,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^product "(.*)" in order "(.*)" should have specific price (\d+\.\d+)$/
-     *
-     * @param string $productName
-     * @param string $orderReference
-     * @param float $expectedPrice
      */
     public function assertSpecificPrice(string $productName, string $orderReference, float $expectedPrice)
     {
@@ -1762,13 +1594,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
         );
     }
 
-    /**
-     * @param int $productId
-     * @param int $combinationId
-     * @param int $orderId
-     *
-     * @return int|null
-     */
     private function getSpecificPriceId(int $productId, int $combinationId, int $orderId): ?int
     {
         $order = new Order($orderId);
@@ -1779,10 +1604,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param string $productName
-     *
-     * @return FoundProduct
-     *
      * @throws RuntimeException
      */
     private function getProductByName(string $productName): FoundProduct
@@ -1800,8 +1621,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param string $productName
-     *
      * @return int
      */
     private function getProductIdByName(string $productName)
@@ -1812,9 +1631,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param string $orderReference
-     * @param string $productName
-     *
      * @return array
      */
     private function getProductQuantitiesByReference(string $orderReference, string $productName)
@@ -1843,10 +1659,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
         return $productQuantities;
     }
 
-    /**
-     * @param Order $order
-     * @param array $data
-     */
     private function assertOrderPropertiesEquals(Order $order, array $data): void
     {
         foreach (array_keys($data) as $property) {
@@ -1864,8 +1676,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param array $testCaseData
-     *
      * @return array
      */
     private function mapAddOrderFromBackOfficeData(array $testCaseData)
@@ -1885,14 +1695,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
         return $data;
     }
 
-    /**
-     * @param string $productName
-     * @param string $orderReference
-     * @param string|null $combinationName
-     * @param int|null $orderInvoiceId
-     *
-     * @return array
-     */
     private function getOrderDetailFromOrder(
         string $productName,
         string $orderReference,
@@ -1922,9 +1724,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param FoundProduct $product
-     * @param string $combinationName
-     *
      * @return int
      */
     private function getProductCombinationId(FoundProduct $product, string $combinationName)
@@ -1946,10 +1745,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     /**
      * Gets order invoices collection
      *
-     * @param int $orderId
-     *
-     * @return PrestaShopCollection
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -1961,8 +1756,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param int $orderId
-     *
      * @return OrderDiscountForViewing[]
      */
     private function getOrderDiscounts(int $orderId): array
@@ -1973,12 +1766,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
         return $orderForViewing->getDiscounts()->getDiscounts();
     }
 
-    /**
-     * @param int $orderId
-     * @param string $cartRuleName
-     *
-     * @return OrderDiscountForViewing|null
-     */
     private function getOrderDiscountByName(int $orderId, string $cartRuleName): ?OrderDiscountForViewing
     {
         $cartRuleName = CommonFeatureContext::getContainer()->get('translator')->trans(
@@ -2001,8 +1788,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete product :productReference from catalogue
-     *
-     * @param string $productReference
      */
     public function removeProductFromCatalogue(string $productReference)
     {
@@ -2013,9 +1798,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete combination :combinationReference of product :productReference from catalogue
-     *
-     * @param string $combinationReference
-     * @param string $productReference
      */
     public function removeCombinationFromCatalogue(string $combinationReference, string $productReference)
     {
@@ -2035,9 +1817,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I update deleted product :productReference in order :orderReference
-     *
-     * @param string $productReference
-     * @param string $orderReference
      */
     public function tryUpdatingProductDeletedFromCatalogue(string $productReference, string $orderReference)
     {
@@ -2072,11 +1851,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param int $orderId
-     * @param int $productId
-     *
-     * @return TaxCalculator
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -2091,9 +1865,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product :productReference in order :orderReference has following prices for viewing in BO:
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function checkOrderForViewingWithReference(string $productReference, string $orderReference, TableNode $table): void
     {
@@ -2135,10 +1906,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the order "(.+)" has following (shipping|invoice) address$/
-     *
-     * @param string $orderReference
-     * @param string $addressType
-     * @param TableNode $table
      */
     public function orderCheckAddress(string $orderReference, string $addressType, TableNode $table)
     {
@@ -2188,10 +1955,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the order "(.+)" has the following formatted (shipping|invoice) address$/
-     *
-     * @param string $orderReference
-     * @param string $addressType
-     * @param PyStringNode $pyStringNode
      */
     public function orderCheckAddressFormatted(string $orderReference, string $addressType, PyStringNode $pyStringNode): void
     {
@@ -2224,10 +1987,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
     /**
      * @Then /^the preview order "(.+)" has following (shipping|invoice) address$/
      * @Then /^the preview order "(.+)" has following (shipping) details$/
-     *
-     * @param string $orderReference
-     * @param string $addressType
-     * @param TableNode $table
      */
     public function previewOrderCheckAddress(string $orderReference, string $addressType, TableNode $table)
     {
@@ -2283,9 +2042,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the order "(.+)" should have (\d+) document(s?)$/
-     *
-     * @param string $orderReference
-     * @param int $numDocuments
      */
     public function orderHasNumDocuments(string $orderReference, int $numDocuments): void
     {
@@ -2306,9 +2062,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the order "(.+)" should have following documents:$/
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function orderHasFollowingDocuments(string $orderReference, TableNode $table): void
     {
@@ -2357,9 +2110,6 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the order "(.+)" should have following customizations:$/
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function orderHasFollowingCustomizations(string $orderReference, TableNode $table): void
     {

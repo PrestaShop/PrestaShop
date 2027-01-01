@@ -61,8 +61,6 @@ class LocalizedValueUpdater
      *
      * @param string $type Class FQCN
      * @param array $context Serialization context
-     *
-     * @return array
      */
     public function getLocalizedAttributesContext(string $type, array $context = []): array
     {
@@ -148,10 +146,6 @@ class LocalizedValueUpdater
     /**
      * Return the localized array with keys based on locale string value transformed into integer database IDs.
      *
-     * @param array $localizedValue
-     *
-     * @return array
-     *
      * @throws LocaleNotFoundException
      */
     protected function updateLanguageLocalesWithIDs(array $localizedValue): array
@@ -174,10 +168,6 @@ class LocalizedValueUpdater
     /**
      * Return the localized array with keys based on integer database IDs transformed into locale string values.
      *
-     * @param array $localizedValue
-     *
-     * @return array
-     *
      * @throws LocaleNotFoundException
      */
     protected function updateLanguageIndexesWithLocales(array $localizedValue): array
@@ -199,8 +189,6 @@ class LocalizedValueUpdater
 
     /**
      * Fetches the language mapping once and save them in local property for better performance.
-     *
-     * @return void
      */
     protected function fetchLanguagesMapping(): void
     {

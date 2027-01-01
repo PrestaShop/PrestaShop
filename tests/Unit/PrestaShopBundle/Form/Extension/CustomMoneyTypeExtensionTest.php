@@ -21,12 +21,6 @@ class CustomMoneyTypeExtensionTest extends TestCase
 {
     private const DEFAULT_CURRENCY_ID = 1;
 
-    /**
-     * @param string $currencyIso
-     * @param string $symbol
-     * @param string $cldrPattern
-     * @param string $expectedPattern
-     */
     #[DataProvider('getDataForTestBuildViewAssignsCorrectMoneyPatternVariable')]
     public function testBuildViewAssignsCorrectMoneyPatternVariable(
         string $currencyIso,
@@ -54,28 +48,16 @@ class CustomMoneyTypeExtensionTest extends TestCase
         $this->assertSame($expectedPattern, $formView->vars['money_pattern']);
     }
 
-    /**
-     * @return FormView
-     */
     private function mockFormView(): FormView
     {
         return $this->getMockBuilder(FormView::class)->getMock();
     }
 
-    /**
-     * @return FormInterface
-     */
     private function mockFormInterface(): FormInterface
     {
         return $this->getMockBuilder(FormInterface::class)->getMock();
     }
 
-    /**
-     * @param string $pattern
-     * @param string $symbol
-     *
-     * @return Locale
-     */
     private function mockLocale(string $pattern, string $symbol): Locale
     {
         $locale = $this->getMockBuilder(Locale::class)
@@ -89,12 +71,6 @@ class CustomMoneyTypeExtensionTest extends TestCase
         return $locale;
     }
 
-    /**
-     * @param string $pattern
-     * @param string $symbol
-     *
-     * @return Price
-     */
     private function mockPriceSpecification(string $pattern, string $symbol): Price
     {
         $price = $this->getMockBuilder(Price::class)
@@ -109,9 +85,6 @@ class CustomMoneyTypeExtensionTest extends TestCase
         return $price;
     }
 
-    /**
-     * @return iterable
-     */
     public static function getDataForTestBuildViewAssignsCorrectMoneyPatternVariable(): iterable
     {
         yield ['EUR', '€', "¤\u{00A0}#,##0.00", "€\u{00A0}{{ widget }}"];

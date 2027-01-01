@@ -134,8 +134,6 @@ class TokenAuthenticator extends AbstractAuthenticator
      * All clients are saved in DB, this allows keeping track of connections and it is used by the
      * ApiClientContext to initialize correctly, thus we can use this Context service even for clients
      * from external authorization servers.
-     *
-     * @param JwtTokenUser $jwtTokenUser
      */
     private function autoSaveApiClient(JwtTokenUser $jwtTokenUser): ApiClient
     {

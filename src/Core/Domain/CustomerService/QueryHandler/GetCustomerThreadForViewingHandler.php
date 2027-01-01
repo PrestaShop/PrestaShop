@@ -53,10 +53,6 @@ class GetCustomerThreadForViewingHandler implements GetCustomerThreadForViewingH
      */
     protected $locale;
 
-    /**
-     * @param Context $context
-     * @param Locale $locale
-     */
     public function __construct(Context $context, Locale $locale)
     {
         $this->context = $context;
@@ -85,8 +81,6 @@ class GetCustomerThreadForViewingHandler implements GetCustomerThreadForViewingH
     }
 
     /**
-     * @param array $messages
-     *
      * @return CustomerThreadMessage[]
      */
     private function getCustomerThreadMessages(array $messages)
@@ -142,8 +136,6 @@ class GetCustomerThreadForViewingHandler implements GetCustomerThreadForViewingH
     }
 
     /**
-     * @param CustomerThreadId $customerThreadId
-     *
      * @return CustomerThread
      */
     private function getCustomerThread(CustomerThreadId $customerThreadId)
@@ -159,9 +151,6 @@ class GetCustomerThreadForViewingHandler implements GetCustomerThreadForViewingH
 
     /**
      * Get customer thread messages in timeline
-     *
-     * @param array $messages
-     * @param CustomerThread $customerThread
      *
      * @return CustomerThreadTimeline
      */
@@ -259,8 +248,6 @@ class GetCustomerThreadForViewingHandler implements GetCustomerThreadForViewingH
     }
 
     /**
-     * @param CustomerThread $thread
-     *
      * @return array
      */
     private function getAvailableActions(CustomerThread $thread)
@@ -315,8 +302,6 @@ class GetCustomerThreadForViewingHandler implements GetCustomerThreadForViewingH
     }
 
     /**
-     * @param CustomerThread $thread
-     *
      * @return CustomerInformation
      */
     private function getCustomerInformation(CustomerThread $thread)
@@ -360,8 +345,6 @@ class GetCustomerThreadForViewingHandler implements GetCustomerThreadForViewingH
     }
 
     /**
-     * @param CustomerThread $thread
-     *
      * @return string|null
      */
     private function getContactName(CustomerThread $thread)

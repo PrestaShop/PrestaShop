@@ -41,9 +41,7 @@ final class OrderQueryBuilder implements DoctrineQueryBuilderInterface
     private $contextShopIds;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $criteriaApplicator
      * @param int $contextLangId
      * @param int[] $contextShopIds
      */
@@ -140,8 +138,6 @@ final class OrderQueryBuilder implements DoctrineQueryBuilderInterface
     }
 
     /**
-     * @param array $filters
-     *
      * @return QueryBuilder
      */
     private function getBaseQueryBuilder(array $filters)
@@ -257,9 +253,6 @@ final class OrderQueryBuilder implements DoctrineQueryBuilderInterface
         ;
     }
 
-    /**
-     * @param QueryBuilder $qb
-     */
     private function addNewCustomerField(QueryBuilder $qb): void
     {
         $qb->addSelect('(' . $this->getNewCustomerSubSelect() . ') AS new');
@@ -281,9 +274,6 @@ final class OrderQueryBuilder implements DoctrineQueryBuilderInterface
     }
 
     /**
-     * @param QueryBuilder $qb
-     * @param array $filters
-     *
      * @return QueryBuilder
      */
     private function applyNewCustomerFilter(QueryBuilder $qb, array $filters)
@@ -308,10 +298,6 @@ final class OrderQueryBuilder implements DoctrineQueryBuilderInterface
         return $builder;
     }
 
-    /**
-     * @param QueryBuilder $qb
-     * @param SearchCriteriaInterface $criteria
-     */
     private function applySorting(QueryBuilder $qb, SearchCriteriaInterface $criteria, string $customerSortField = 'customer')
     {
         $sortableFields = [

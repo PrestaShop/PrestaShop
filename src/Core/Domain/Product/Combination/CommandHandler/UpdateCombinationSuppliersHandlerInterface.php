@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Supplier\ValueObject\ProductSuppli
 interface UpdateCombinationSuppliersHandlerInterface
 {
     /**
-     * @param UpdateCombinationSuppliersCommand $command
-     *
      * @return ProductSupplierAssociation[] new product combination suppliers ids list
      */
     public function handle(UpdateCombinationSuppliersCommand $command): array;

@@ -12,8 +12,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Image\Command\SetProductImagesForA
 
 interface SetProductImagesForAllShopHandlerInterface
 {
-    /**
-     * @param SetProductImagesForAllShopCommand $command
-     */
     public function handle(SetProductImagesForAllShopCommand $command): void;
 }

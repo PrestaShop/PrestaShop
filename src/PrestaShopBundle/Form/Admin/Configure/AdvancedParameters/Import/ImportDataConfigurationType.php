@@ -31,12 +31,6 @@ class ImportDataConfigurationType extends TranslatorAwareType
      */
     private $entityFieldChoices;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param array $dataMatchChoices
-     * @param array $entityFieldChoices
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

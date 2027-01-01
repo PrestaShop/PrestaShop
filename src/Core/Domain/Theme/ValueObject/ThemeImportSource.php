@@ -30,8 +30,6 @@ class ThemeImportSource
     private $source;
 
     /**
-     * @param UploadedFile $uploadedTheme
-     *
      * @return ThemeImportSource
      */
     public static function fromArchive(UploadedFile $uploadedTheme)
@@ -62,11 +60,6 @@ class ThemeImportSource
     /**
      * Builds the appropriate ThemeImportSource from its scalar source type and source, dispatching
      * to the matching named factory.
-     *
-     * @param string $sourceType
-     * @param UploadedFile|string $source
-     *
-     * @return ThemeImportSource
      *
      * @throws NotSupportedThemeImportSourceException
      */

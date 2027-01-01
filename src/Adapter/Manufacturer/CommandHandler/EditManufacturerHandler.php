@@ -50,9 +50,6 @@ final class EditManufacturerHandler extends AbstractManufacturerHandler implemen
 
     /**
      * Populates Manufacturer object with given data
-     *
-     * @param Manufacturer $manufacturer
-     * @param EditManufacturerCommand $command
      */
     private function populateManufacturerWithData(Manufacturer $manufacturer, EditManufacturerCommand $command)
     {

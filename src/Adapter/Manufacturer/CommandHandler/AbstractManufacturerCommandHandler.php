@@ -19,8 +19,6 @@ abstract class AbstractManufacturerCommandHandler extends AbstractManufacturerHa
     /**
      * Deletes legacy Manufacturer
      *
-     * @param Manufacturer $manufacturer
-     *
      * @return bool
      *
      * @throws ManufacturerException
@@ -37,7 +35,6 @@ abstract class AbstractManufacturerCommandHandler extends AbstractManufacturerHa
     /**
      * Toggles legacy manufacturer status
      *
-     * @param Manufacturer $manufacturer
      * @param bool $newStatus
      *
      * @return bool

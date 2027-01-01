@@ -34,8 +34,6 @@ class EntityMetaData
     }
 
     /**
-     * @param array $primaryKeyFieldnames
-     *
      * @return self
      */
     public function setPrimaryKeyFieldNames(array $primaryKeyFieldnames)

@@ -53,7 +53,6 @@ class AddTaxRuleCommand
     private string $description = '';
 
     /**
-     * @param int $taxRulesGroupId
      * @param int $countryId 0 means all countries
      * @param int $taxId 0 means no tax
      */
@@ -64,25 +63,16 @@ class AddTaxRuleCommand
         $this->taxId = $taxId;
     }
 
-    /**
-     * @return TaxRulesGroupId
-     */
     public function getTaxRulesGroupId(): TaxRulesGroupId
     {
         return $this->taxRulesGroupId;
     }
 
-    /**
-     * @return int
-     */
     public function getCountryId(): int
     {
         return $this->countryId;
     }
 
-    /**
-     * @return int
-     */
     public function getTaxId(): int
     {
         return $this->taxId;
@@ -98,8 +88,6 @@ class AddTaxRuleCommand
 
     /**
      * @param int[] $stateIds
-     *
-     * @return self
      */
     public function setStateIds(array $stateIds): self
     {
@@ -108,19 +96,12 @@ class AddTaxRuleCommand
         return $this;
     }
 
-    /**
-     * @return int
-     */
     public function getBehavior(): int
     {
         return $this->behavior;
     }
 
     /**
-     * @param int $behavior
-     *
-     * @return self
-     *
      * @throws TaxRuleConstraintException
      */
     public function setBehavior(int $behavior): self
@@ -137,19 +118,11 @@ class AddTaxRuleCommand
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getZipCode(): string
     {
         return $this->zipCode;
     }
 
-    /**
-     * @param string $zipCode
-     *
-     * @return self
-     */
     public function setZipCode(string $zipCode): self
     {
         $this->zipCode = $zipCode;
@@ -157,19 +130,11 @@ class AddTaxRuleCommand
         return $this;
     }
 
-    /**
-     * @return string
-     */
     public function getDescription(): string
     {
         return $this->description;
     }
 
-    /**
-     * @param string $description
-     *
-     * @return self
-     */
     public function setDescription(string $description): self
     {
         $this->description = $description;

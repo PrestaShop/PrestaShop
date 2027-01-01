@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Theme\Command\EnableThemeCommand;
  */
 interface EnableThemeHandlerInterface
 {
-    /**
-     * @param EnableThemeCommand $command
-     */
     public function handle(EnableThemeCommand $command);
 }

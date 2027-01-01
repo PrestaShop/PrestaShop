@@ -29,12 +29,6 @@ class DetailsType extends TranslatorAwareType
      */
     private $productConditionChoiceProvider;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param FormChoiceProviderInterface $productConditionChoiceProvider
-     * @param bool $isFeatureEnabled
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

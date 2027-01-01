@@ -56,10 +56,7 @@ abstract class AbstractCurrencyHandler extends AbstractObjectModelHandler
     protected $patternTransformer;
 
     /**
-     * @param LocaleRepository $localeRepoCLDR
      * @param LanguageInterface[] $languages
-     * @param CurrencyCommandValidator $validator
-     * @param PatternTransformer $patternTransformer
      */
     public function __construct(
         LocaleRepository $localeRepoCLDR,
@@ -75,9 +72,6 @@ abstract class AbstractCurrencyHandler extends AbstractObjectModelHandler
 
     /**
      * Associations conversion rate to given shop ids.
-     *
-     * @param Currency $entity
-     * @param array $shopIds
      */
     protected function associateConversionRateToShops(Currency $entity, array $shopIds)
     {
@@ -92,8 +86,6 @@ abstract class AbstractCurrencyHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param Currency $entity
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      * @throws LocalizationException
@@ -112,9 +104,6 @@ abstract class AbstractCurrencyHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param Currency $entity
-     * @param array $localizedTransformations
-     *
      * @throws LanguageNotFoundException
      */
     protected function applyPatternTransformations(Currency $entity, array $localizedTransformations)
@@ -132,9 +121,6 @@ abstract class AbstractCurrencyHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param Currency $entity
-     * @param AddCurrencyCommand|AddUnofficialCurrencyCommand $command
-     *
      * @throws CannotCreateCurrencyException
      * @throws LanguageNotFoundException
      * @throws LocalizationException
@@ -166,9 +152,6 @@ abstract class AbstractCurrencyHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param Currency $entity
-     * @param EditCurrencyCommand|EditUnofficialCurrencyCommand $command
-     *
      * @throws CannotUpdateCurrencyException
      * @throws LanguageNotFoundException
      * @throws LocalizationException
@@ -215,8 +198,6 @@ abstract class AbstractCurrencyHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param Currency $currency
-     *
      * @throws CurrencyConstraintException
      * @throws PrestaShopException
      */
@@ -228,10 +209,6 @@ abstract class AbstractCurrencyHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param Currency $currency
-     * @param string $propertyName
-     * @param int $errorCode
-     *
      * @throws CurrencyConstraintException
      * @throws PrestaShopException
      */
@@ -254,8 +231,6 @@ abstract class AbstractCurrencyHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param int $langId
-     *
      * @return string
      *
      * @throws LanguageNotFoundException
@@ -273,9 +248,6 @@ abstract class AbstractCurrencyHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param int $currencyId
-     * @param int $defaultCurrencyId
-     *
      * @throws CannotDeleteDefaultCurrencyException
      */
     protected function assertDefaultCurrencyIsNotBeingRemovedOrDisabled(int $currencyId, int $defaultCurrencyId)
@@ -287,8 +259,6 @@ abstract class AbstractCurrencyHandler extends AbstractObjectModelHandler
 
     /**
      * Prevents from removing the currency from any shop context.
-     *
-     * @param Currency $currency
      *
      * @throws DefaultCurrencyInMultiShopException
      */

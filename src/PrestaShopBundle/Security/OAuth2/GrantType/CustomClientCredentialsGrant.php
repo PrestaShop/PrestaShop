@@ -49,7 +49,6 @@ class CustomClientCredentialsGrant extends ClientCredentialsGrant
      * When both parameters are provided however, we throw an exception as we cannot tell which one should be prioritized.
      *
      * @param string $parameter
-     * @param ServerRequestInterface $request
      * @param string|null $default
      *
      * @return string|null

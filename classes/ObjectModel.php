@@ -319,8 +319,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
     /**
      * Returns the language related to the object or the default one if it doesn't exists
      *
-     * @return Language
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -1900,8 +1898,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
      * see ExtraPropertyDefinition::isMultiShop().)
      *
      * @param string $className Fully-qualified or short class name of the ObjectModel subclass
-     *
-     * @return bool
      */
     public static function isClassLangMultishop(string $className): bool
     {
@@ -1965,8 +1961,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
 
     /**
      * Returns the shop ID used to fetch initial object data.
-     *
-     * @return int
      */
     public function getShopId(): int
     {
@@ -2093,7 +2087,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
      * Fill an object with given data. Data must be an array with this syntax:
      * array(objProperty => value, objProperty2 => value, etc.).
      *
-     * @param array $data
      * @param int|null $id_lang
      */
     public function hydrate(array $data, $id_lang = null)
@@ -2252,8 +2245,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
      * grouped array access ($object->extra_properties['module']['field']).
      *
      * For all other names, keeps the legacy fallback behavior (null when unresolved).
-     *
-     * @return mixed
      */
     public function __get(string $name): mixed
     {
@@ -2266,8 +2257,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
 
     /**
      * Returns (and lazily creates) the extra properties bag for this instance.
-     *
-     * @return ExtraPropertiesBag
      */
     private function getExtraPropertiesBag(): ExtraPropertiesBag
     {
@@ -2290,8 +2279,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
      * On front-office requests (see Context::isFrontOfficeContext()) the bag is built with
      * forFrontOffice: true so displayFront=false fields are filtered out natively.
      * Everywhere else (BO, CLI, API, programmatic access) the bag is unfiltered.
-     *
-     * @return ExtraPropertiesBag
      */
     private function createExtraPropertiesBag(): ExtraPropertiesBag
     {
@@ -2341,8 +2328,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
      * values are passed grouped by module — scope routing, storage column
      * resolution and nullable NULL handling all happen inside the writer.
      * Lang-scoped scalar values are written for resolveCurrentLangId().
-     *
-     * @return bool
      */
     protected function persistExtraProperties(): bool
     {
@@ -2414,8 +2399,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
     /**
      * Returns the effective lang id for extra properties storage.
      * Uses the object's own id_lang when set, falls back to the current context language.
-     *
-     * @return int
      */
     protected function resolveCurrentLangId(): int
     {

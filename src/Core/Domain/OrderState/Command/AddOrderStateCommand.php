@@ -238,12 +238,6 @@ class AddOrderStateCommand
         return $this->localizedTemplates;
     }
 
-    /**
-     * @param string $pathName
-     * @param int $fileSize
-     * @param string $mimeType
-     * @param string $originalName
-     */
     public function setFileInformation(
         string $pathName,
         int $fileSize,
@@ -256,33 +250,21 @@ class AddOrderStateCommand
         $this->originalName = $originalName;
     }
 
-    /**
-     * @return string|null
-     */
     public function getFilePathName(): ?string
     {
         return $this->pathName;
     }
 
-    /**
-     * @return int|null
-     */
     public function getFileSize(): ?int
     {
         return $this->fileSize;
     }
 
-    /**
-     * @return string|null
-     */
     public function getMimeType(): ?string
     {
         return $this->mimeType;
     }
 
-    /**
-     * @return string|null
-     */
     public function getOriginalName(): ?string
     {
         return $this->originalName;

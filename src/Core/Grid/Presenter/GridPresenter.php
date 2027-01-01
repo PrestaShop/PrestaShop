@@ -85,8 +85,6 @@ final class GridPresenter implements GridPresenterInterface
      * Returns the columns formatted as array, adds an additional position handle
      * column when needed.
      *
-     * @param GridInterface $grid
-     *
      * @return array
      */
     protected function getColumns(GridInterface $grid)
@@ -123,8 +121,6 @@ final class GridPresenter implements GridPresenterInterface
     /**
      * Get filters that have associated columns.
      *
-     * @param GridDefinitionInterface $definition
-     *
      * @return array
      */
     protected function getColumnFilters(GridDefinitionInterface $definition)
@@ -141,11 +137,6 @@ final class GridPresenter implements GridPresenterInterface
         return $columnFiltersMapping;
     }
 
-    /**
-     * @param GridInterface $grid
-     *
-     * @return FormView
-     */
     protected function getFilterForm(GridInterface $grid): FormView
     {
         $filterForm = $grid->getFilterForm();
@@ -172,8 +163,6 @@ final class GridPresenter implements GridPresenterInterface
     }
 
     /**
-     * @param GridInterface $grid
-     *
      * @return PositionColumn|null
      */
     protected function getPositionColumn(GridInterface $grid)
@@ -189,8 +178,6 @@ final class GridPresenter implements GridPresenterInterface
     }
 
     /**
-     * @param GridInterface $grid
-     *
      * @return bool
      */
     private function isEmptyState(GridInterface $grid)

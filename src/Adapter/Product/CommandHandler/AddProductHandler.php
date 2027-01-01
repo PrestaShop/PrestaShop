@@ -31,9 +31,6 @@ final class AddProductHandler implements AddProductHandlerInterface
      */
     private $tools;
 
-    /**
-     * @param ProductRepository $productRepository
-     */
     public function __construct(
         ProductRepository $productRepository,
         Tools $tools

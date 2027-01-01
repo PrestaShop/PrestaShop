@@ -41,11 +41,6 @@ final class AddEmployeeHandler extends AbstractEmployeeHandler implements AddEmp
      */
     private $contextEmployeeProvider;
 
-    /**
-     * @param Hashing $hashing
-     * @param ProfileAccessCheckerInterface $profileAccessChecker
-     * @param ContextEmployeeProviderInterface $contextEmployeeProvider
-     */
     public function __construct(
         Hashing $hashing,
         ProfileAccessCheckerInterface $profileAccessChecker,
@@ -86,8 +81,6 @@ final class AddEmployeeHandler extends AbstractEmployeeHandler implements AddEmp
 
     /**
      * Create legacy employee object.
-     *
-     * @param AddEmployeeCommand $command
      *
      * @return Employee
      */

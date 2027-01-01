@@ -19,9 +19,6 @@ class SearchTerm
         $this->assertStringNotEmpty($searchTerm);
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->searchTerm;

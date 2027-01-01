@@ -55,33 +55,18 @@ class ConfigurationTest extends KernelTestCase
         $this->configuration = $container->get('prestashop.adapter.legacy.configuration');
     }
 
-    /**
-     * @param array $setParams
-     * @param array $getParams
-     * @param string $expectedResult
-     */
     #[DataProvider('getProvider')]
     public function testGet(array $setParams, array $getParams, string $expectedResult): void
     {
         $this->setAndGetValuesForTesting($setParams, $getParams, $expectedResult);
     }
 
-    /**
-     * @param array $setParams
-     * @param array $getParams
-     * @param string|null $expectedResult
-     */
     #[DataProvider('getWithStrictParameterProvider')]
     public function testGetWithSrictParameter(array $setParams, array $getParams, ?string $expectedResult): void
     {
         $this->setAndGetValuesForTesting($setParams, $getParams, $expectedResult);
     }
 
-    /**
-     * @param array $setParams
-     * @param array $getParams
-     * @param bool $expectedResult
-     */
     #[DataProvider('hasProvider')]
     public function testHas(array $setParams, array $getParams, bool $expectedResult): void
     {
@@ -237,9 +222,6 @@ class ConfigurationTest extends KernelTestCase
         return $values;
     }
 
-    /**
-     * @return iterable
-     */
     public function hasProvider(): iterable
     {
         // simple test when value doesn't exist and we ask for it in all shop context
@@ -362,9 +344,6 @@ class ConfigurationTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @return iterable
-     */
     public function getProvider(): iterable
     {
         // simple case: get an all shop config value
@@ -505,9 +484,6 @@ class ConfigurationTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @return iterable
-     */
     public function getWithStrictParameterProvider(): iterable
     {
         // try getting a non existing value for a aingle shop, with is strict = true => should not inherit from parent group
@@ -578,11 +554,6 @@ class ConfigurationTest extends KernelTestCase
         ];
     }
 
-    /**
-     * @param array $setParams
-     * @param array $getParams
-     * @param string|null $expectedResult
-     */
     private function setAndGetValuesForTesting(array $setParams, array $getParams, ?string $expectedResult): void
     {
         if (!empty($setParams) && isset($setParams['key'])) {

@@ -127,7 +127,6 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
      * Synchronises the SQL index on an extra column: drops stale indexes and creates the desired one.
      *
      * @param string $extraTableName Full table name (with prefix)
-     * @param string $columnName
      * @param ExtraPropertySqlIndex $sqlIndex Desired index strategy
      */
     protected function syncExtraColumnIndex(string $extraTableName, string $columnName, ExtraPropertySqlIndex $sqlIndex): void
@@ -400,8 +399,6 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
     /**
      * Builds the options array needed by Doctrine's getColumnDeclarationSQL() for a given column.
      *
-     * @param \Doctrine\DBAL\Schema\Column $column
-     *
      * @return array<string, mixed>
      */
     protected function buildColumnDeclarationOptions(\Doctrine\DBAL\Schema\Column $column): array
@@ -434,8 +431,6 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
 
     /**
      * @param string $tableName Full table name (with prefix)
-     *
-     * @return bool
      */
     protected function tableExists(string $tableName): bool
     {
@@ -444,9 +439,6 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
 
     /**
      * @param string $tableName Full table name (with prefix)
-     * @param string $columnName
-     *
-     * @return bool
      */
     protected function columnExists(string $tableName, string $columnName): bool
     {
@@ -459,9 +451,6 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
 
     /**
      * @param string $tableName Full table name (with prefix)
-     * @param string $indexName
-     *
-     * @return bool
      */
     protected function indexExists(string $tableName, string $indexName): bool
     {
@@ -474,7 +463,6 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
 
     /**
      * @param string $tableName Full table name (with prefix)
-     * @param string $indexName
      */
     protected function dropIndexIfExists(string $tableName, string $indexName): void
     {
@@ -494,10 +482,6 @@ class ExtraPropertySchemaManager implements ExtraPropertySchemaManagerInterface
      * Builds a deterministic index name for an extra column based on table name, column name and index type.
      *
      * @param string $tableName Full table name (with prefix)
-     * @param string $columnName
-     * @param ExtraPropertySqlIndex $sqlIndex
-     *
-     * @return string
      */
     protected function buildExtraColumnIndexName(string $tableName, string $columnName, ExtraPropertySqlIndex $sqlIndex): string
     {

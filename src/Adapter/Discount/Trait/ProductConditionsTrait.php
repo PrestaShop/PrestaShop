@@ -16,8 +16,6 @@ trait ProductConditionsTrait
 {
     /**
      * @param ProductRuleGroup[] $productConditions
-     *
-     * @return bool
      */
     public function isSegmentTargeted(array $productConditions): bool
     {

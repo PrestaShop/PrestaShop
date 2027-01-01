@@ -61,8 +61,6 @@ class ProductType
     private $value;
 
     /**
-     * @param string $value
-     *
      * @throws ProductConstraintException
      */
     public function __construct(string $value)
@@ -71,17 +69,12 @@ class ProductType
         $this->value = $value;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->value;
     }
 
     /**
-     * @param string $value
-     *
      * @throws ProductConstraintException
      */
     private function assertProductType(string $value): void

@@ -18,8 +18,6 @@ class ImageTypeId
     private int $imageTypeId;
 
     /**
-     * @param int $imageTypeId
-     *
      * @throws ImageTypeException
      */
     public function __construct(int $imageTypeId)
@@ -28,17 +26,12 @@ class ImageTypeId
         $this->imageTypeId = $imageTypeId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->imageTypeId;
     }
 
     /**
-     * @param int $imageTypeId
-     *
      * @throws ImageTypeException
      */
     private function assertIntegerIsGreaterThanZero(int $imageTypeId): void

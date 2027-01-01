@@ -31,11 +31,6 @@ class CombinationFeatureValue
      */
     private $localizedCustomValues;
 
-    /**
-     * @param int $featureId
-     * @param int|null $featureValueId
-     * @param array|null $localizedCustomValues
-     */
     public function __construct(int $featureId, ?int $featureValueId = null, ?array $localizedCustomValues = null)
     {
         $this->featureId = new FeatureId($featureId);
@@ -43,25 +38,16 @@ class CombinationFeatureValue
         $this->localizedCustomValues = $localizedCustomValues;
     }
 
-    /**
-     * @return FeatureId
-     */
     public function getFeatureId(): FeatureId
     {
         return $this->featureId;
     }
 
-    /**
-     * @return FeatureValueId|null
-     */
     public function getFeatureValueId(): ?FeatureValueId
     {
         return $this->featureValueId;
     }
 
-    /**
-     * @param FeatureValueId $featureValueId
-     */
     public function setFeatureValueId(FeatureValueId $featureValueId): void
     {
         $this->featureValueId = $featureValueId;

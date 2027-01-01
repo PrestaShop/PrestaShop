@@ -22,8 +22,6 @@ class GetNotificationLastElements
     /**
      * GetNotificationLastElements constructor.
      *
-     * @param int $employeeId
-     *
      * @throws InvalidEmployeeIdException
      */
     public function __construct(int $employeeId)
@@ -31,9 +29,6 @@ class GetNotificationLastElements
         $this->employeeId = new EmployeeId($employeeId);
     }
 
-    /**
-     * @return EmployeeId
-     */
     public function getEmployeeId(): EmployeeId
     {
         return $this->employeeId;

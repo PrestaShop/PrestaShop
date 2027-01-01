@@ -37,9 +37,6 @@ final class LegacyModuleExtractor implements LegacyModuleExtractorInterface
     private $modulesDirectory;
 
     /**
-     * @param ExtractorInterface $phpExtractor
-     * @param ExtractorInterface $smartyExtractor
-     * @param ExtractorInterface $twigExtractor
      * @param string $modulesDirectory
      */
     public function __construct(
@@ -77,7 +74,6 @@ final class LegacyModuleExtractor implements LegacyModuleExtractorInterface
      * Therefore, the PHP extractor will stores those calls in the default domain named "messages".
      * This process moves all wordings in the "messages" domain to the inferred module domain.
      *
-     * @param MessageCatalogue $extractedCatalogue
      * @param string $moduleName
      *
      * @return MessageCatalogue

@@ -235,11 +235,6 @@ class ThemeCatalogueLayersProviderTestCase extends AbstractCatalogueLayersProvid
         $this->assertResultIsAsExpected($expected, $catalogue);
     }
 
-    /**
-     * @param array $databaseContent
-     *
-     * @return ThemeCatalogueLayersProvider
-     */
     protected function getProvider(array $databaseContent = []): ThemeCatalogueLayersProvider
     {
         $databaseTranslationLoader = new MockDatabaseTranslationLoader(

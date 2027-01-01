@@ -73,9 +73,6 @@ class SitemapControllerCore extends FrontController
         return [Category::getRootCategory()->recurseLiteCategTree(0, 0, null, null, 'sitemap')];
     }
 
-    /**
-     * @return array
-     */
     protected function getPagesLinks(): array
     {
         $cms = CMSCategory::getRecurseCategory($this->context->language->id, 1, 1, 1);
@@ -105,9 +102,6 @@ class SitemapControllerCore extends FrontController
         return $links;
     }
 
-    /**
-     * @return array
-     */
     protected function getCmsTree($cms): array
     {
         $links = [];
@@ -134,9 +128,6 @@ class SitemapControllerCore extends FrontController
         return $links;
     }
 
-    /**
-     * @return array
-     */
     protected function getUserAccountLinks(): array
     {
         $links = [];
@@ -156,9 +147,6 @@ class SitemapControllerCore extends FrontController
         return $links;
     }
 
-    /**
-     * @return array
-     */
     protected function getOffersLinks(): array
     {
         $links = [

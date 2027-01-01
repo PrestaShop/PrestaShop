@@ -44,11 +44,6 @@ class LanguageController extends PrestaShopAdminController
 {
     /**
      * Show languages listing page.
-     *
-     * @param Request $request
-     * @param LanguageFilters $filters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -76,10 +71,6 @@ class LanguageController extends PrestaShopAdminController
 
     /**
      * Show language creation form page and handle its submit.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function createAction(
@@ -114,11 +105,6 @@ class LanguageController extends PrestaShopAdminController
 
     /**
      * Show language edit form page and handle its submit.
-     *
-     * @param int $languageId
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_languages_index')]
     public function editAction(
@@ -178,10 +164,6 @@ class LanguageController extends PrestaShopAdminController
 
     /**
      * Deletes language
-     *
-     * @param int $languageId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_languages_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_languages_index')]
@@ -200,10 +182,6 @@ class LanguageController extends PrestaShopAdminController
 
     /**
      * Deletes languages in bulk action
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_languages_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_languages_index')]
@@ -227,10 +205,6 @@ class LanguageController extends PrestaShopAdminController
 
     /**
      * Toggles language status
-     *
-     * @param int $languageId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_languages_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_languages_index')]
@@ -258,11 +232,6 @@ class LanguageController extends PrestaShopAdminController
 
     /**
      * Toggles languages status in bulk action
-     *
-     * @param Request $request
-     * @param string $status
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_languages_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_languages_index')]
@@ -398,8 +367,6 @@ class LanguageController extends PrestaShopAdminController
 
     /**
      * Get language ids from request for bulk action
-     *
-     * @param Request $request
      *
      * @return int[]
      */

@@ -18,8 +18,6 @@ interface EntityFieldCollectionInterface extends ArrayAccess, Countable, Iterato
     /**
      * Add an entity field to the collection.
      *
-     * @param EntityFieldInterface $entityField
-     *
      * @return self
      */
     public function addEntityField(EntityFieldInterface $entityField);

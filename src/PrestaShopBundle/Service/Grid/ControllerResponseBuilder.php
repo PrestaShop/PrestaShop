@@ -30,10 +30,6 @@ class ControllerResponseBuilder
     /** @var Router */
     private $router;
 
-    /**
-     * @param GridFilterFormFactoryInterface $filterFormFactory
-     * @param Router $router
-     */
     public function __construct(
         GridFilterFormFactoryInterface $filterFormFactory,
         Router $router
@@ -43,10 +39,7 @@ class ControllerResponseBuilder
     }
 
     /**
-     * @param GridDefinitionFactoryInterface $definitionFactory
-     * @param Request $request
      * @param string $redirectRoute
-     * @param array $queryParamsToKeep
      *
      * @return RedirectResponse
      */

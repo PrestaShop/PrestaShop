@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Language\Command\BulkDeleteLanguagesComman
  */
 interface BulkDeleteLanguagesHandlerInterface
 {
-    /**
-     * @param BulkDeleteLanguagesCommand $command
-     */
     public function handle(BulkDeleteLanguagesCommand $command);
 }

@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Query\SearchCustomers;
 interface SearchCustomersHandlerInterface
 {
     /**
-     * @param SearchCustomers $query
-     *
      * @return array
      */
     public function handle(SearchCustomers $query);

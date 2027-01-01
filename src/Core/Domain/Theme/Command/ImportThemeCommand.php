@@ -20,7 +20,6 @@ class ImportThemeCommand
     private $importSource;
 
     /**
-     * @param ThemeImportSource|string $importSource
      * @param UploadedFile|string $source
      *
      * @deprecated Since 9.2 - The parameter $importSource will not support ThemeImportSource as type in 10.0

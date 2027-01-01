@@ -95,10 +95,6 @@ final class DeleteProductFromOrderHandler extends AbstractOrderCommandHandler im
         }
     }
 
-    /**
-     * @param Order $order
-     * @param OrderDetail $orderDetail
-     */
     private function assertProductCanBeDeleted(Order $order, OrderDetail $orderDetail)
     {
         if (!Validate::isLoadedObject($orderDetail)) {

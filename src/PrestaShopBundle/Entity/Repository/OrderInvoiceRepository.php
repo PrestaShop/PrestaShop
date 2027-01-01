@@ -23,7 +23,6 @@ class OrderInvoiceRepository
     private $tablePrefix;
 
     /**
-     * @param Connection $connection
      * @param string $tablePrefix
      */
     public function __construct(Connection $connection, $tablePrefix)
@@ -34,8 +33,6 @@ class OrderInvoiceRepository
 
     /**
      * Count number of orders grouped by order state.
-     *
-     * @param array $shopIds
      *
      * @return array
      */

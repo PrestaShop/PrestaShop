@@ -30,11 +30,6 @@ final class HookDescriptionGenerator implements HookDescriptionGeneratorInterfac
      */
     private $stringModifier;
 
-    /**
-     * @param array $hookDescriptions
-     * @param StringValidatorInterface $stringValidator
-     * @param StringModifierInterface $stringModifier
-     */
     public function __construct(
         array $hookDescriptions,
         StringValidatorInterface $stringValidator,

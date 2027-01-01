@@ -20,8 +20,6 @@ interface GridPositionUpdaterInterface
      * new positions and optionally a parentId
      * Throws a PositionUpdateException if something went wrong.
      *
-     * @param PositionUpdateInterface $positionUpdate
-     *
      * @throws PositionUpdateException
      */
     public function update(PositionUpdateInterface $positionUpdate);

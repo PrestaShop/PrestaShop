@@ -26,9 +26,6 @@ class GetStoreForEditing
         $this->storeId = new StoreId($storeId);
     }
 
-    /**
-     * @return StoreId
-     */
     public function getStoreId(): StoreId
     {
         return $this->storeId;

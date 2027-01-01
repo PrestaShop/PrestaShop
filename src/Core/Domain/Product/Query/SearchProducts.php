@@ -38,11 +38,6 @@ class SearchProducts
     private $orderId;
 
     /**
-     * @param string $phrase
-     * @param int $resultsLimit
-     * @param string $isoCode
-     * @param int|null $orderId
-     *
      * @throws ProductSearchEmptyPhraseException
      * @throws CurrencyConstraintException
      */
@@ -61,9 +56,6 @@ class SearchProducts
         }
     }
 
-    /**
-     * @return AlphaIsoCode
-     */
     public function getAlphaIsoCode(): AlphaIsoCode
     {
         return $this->alphaIsoCode;
@@ -77,25 +69,17 @@ class SearchProducts
         return $this->phrase;
     }
 
-    /**
-     * @return int
-     */
     public function getResultsLimit(): int
     {
         return $this->resultsLimit;
     }
 
-    /**
-     * @return OrderId|null
-     */
     public function getOrderId(): ?OrderId
     {
         return $this->orderId;
     }
 
     /**
-     * @param int $orderId
-     *
      * @throws OrderException
      */
     private function setOrderId(int $orderId): void
@@ -104,8 +88,6 @@ class SearchProducts
     }
 
     /**
-     * @param string $phrase
-     *
      * @throws ProductSearchEmptyPhraseException
      */
     private function assertIsNotEmptyString(string $phrase): void

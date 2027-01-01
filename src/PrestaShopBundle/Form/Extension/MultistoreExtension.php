@@ -24,11 +24,6 @@ class MultistoreExtension extends AbstractTypeExtension
         return [FormType::class];
     }
 
-    /**
-     * @param FormView $view
-     * @param FormInterface $form
-     * @param array $options
-     */
     public function buildView(FormView $view, FormInterface $form, array $options): void
     {
         parent::buildView($view, $form, $options);
@@ -36,9 +31,6 @@ class MultistoreExtension extends AbstractTypeExtension
         $view->vars = array_replace($view->vars, ['multistore_dropdown' => $options['multistore_dropdown']]);
     }
 
-    /**
-     * @param OptionsResolver $resolver
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         parent::configureOptions($resolver);

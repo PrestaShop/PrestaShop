@@ -28,8 +28,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @Then product :productReference should not have a file
-     *
-     * @param string $productReference
      */
     public function assertProductHasNoFile(string $productReference): void
     {
@@ -40,10 +38,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I add virtual product file :fileReference to product :productReference with following details:
-     *
-     * @param string $fileReference
-     * @param string $productReference
-     * @param TableNode $dataTable
      */
     public function addFile(string $fileReference, string $productReference, TableNode $dataTable): void
     {
@@ -75,9 +69,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I update file ":fileReference" with following details:
-     *
-     * @param string $fileReference
-     * @param TableNode $tableNode
      */
     public function updateFile(string $fileReference, TableNode $tableNode): void
     {
@@ -96,12 +87,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I replace product ":productReference" file ":fileReference" with a new file ":newFileReference" named ":newFileName" and following details:
-     *
-     * @param string $productReference
-     * @param string $fileReference
-     * @param string $newFileReference
-     * @param string $newFileName
-     * @param TableNode $tableNode
      */
     public function replaceFileWithDetails(
         string $productReference,
@@ -129,8 +114,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I delete virtual product file ":fileReference"
-     *
-     * @param string $fileReference
      */
     public function deleteFile(string $fileReference): void
     {
@@ -141,9 +124,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then file ":fileReference" for product ":productReference" should not exist in system
-     *
-     * @param string $productReference
-     * @param string $fileReference
      */
     public function assertFileDoesNotExistInSystem(string $productReference, string $fileReference): void
     {
@@ -152,10 +132,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then file :fileReference for product :productReference should have same file as :dummyFileName
-     *
-     * @param string $productReference
-     * @param string $fileReference
-     * @param string $dummyFileName
      */
     public function assertFileIsSameAsDummyFile(string $productReference, string $fileReference, string $dummyFileName): void
     {
@@ -182,9 +158,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
     /**
      * @Given file :fileReference for product :productReference exists in system
      * @Given file :fileReference for product :productReference should exist in system
-     *
-     * @param string $productReference
-     * @param string $fileReference
      */
     public function assertFileExistsInSystem(string $productReference, string $fileReference): void
     {
@@ -193,8 +166,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then I should get error that product file :propertyName is invalid
-     *
-     * @param string $propertyName
      */
     public function assertLastConstraintError(string $propertyName): void
     {
@@ -227,10 +198,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have a virtual product file :fileReference with following details:
-     *
-     * @param string $productReference
-     * @param string $fileReference
-     * @param TableNode $dataTable
      */
     public function assertFileAndReference(string $productReference, string $fileReference, TableNode $dataTable): void
     {
@@ -248,10 +215,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have a virtual product file which reference is :fileReference and has following details:
-     *
-     * @param string $productReference
-     * @param string $fileReference
-     * @param TableNode $dataTable
      */
     public function assertNewFile(string $productReference, string $fileReference, TableNode $dataTable): void
     {
@@ -271,10 +234,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
      * Reads the file on its own, without loading the product it belongs to.
      *
      * @Then virtual product file :fileReference should belong to product :productReference and have following details:
-     *
-     * @param string $fileReference
-     * @param string $productReference
-     * @param TableNode $dataTable
      */
     public function assertVirtualProductFileForEditing(string $fileReference, string $productReference, TableNode $dataTable): void
     {
@@ -318,21 +277,12 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
         }
     }
 
-    /**
-     * @param array $dataRows
-     * @param VirtualProductFileForEditing $actualFile
-     */
     private function assertExpirationDate(array $dataRows, VirtualProductFileForEditing $actualFile): void
     {
         $expectedExpiration = $dataRows['expiration date'] === '' ? null : new DateTimeImmutable($dataRows['expiration date']);
         Assert::assertEquals($expectedExpiration, $actualFile->getExpirationDate(), 'Unexpected file expiration date');
     }
 
-    /**
-     * @param string $productReference
-     * @param string $fileReference
-     * @param bool $expectedToExist
-     */
     private function assertSystemFileExistence(string $productReference, string $fileReference, bool $expectedToExist): void
     {
         $reference = $this->buildSystemFileReference($productReference, $fileReference);
@@ -359,11 +309,6 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
 
     /**
      * System file name is generated, so we want to save it in shared storage after upload to assert later
-     *
-     * @param string $productReference
-     * @param string $fileReference
-     *
-     * @return string
      */
     private function buildSystemFileReference(string $productReference, string $fileReference): string
     {
@@ -371,11 +316,8 @@ class VirtualProductFileFeatureContext extends AbstractProductFeatureContext
     }
 
     /**
-     * @param int $virtualProductFileId
      * @param array<string, string> $data
      * @param string|null $newFileName provide new file name to replace old file with new one from dummy files
-     *
-     * @return UpdateVirtualProductFileCommand
      *
      * @throws Exception
      */

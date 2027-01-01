@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Webservice\Command\EditWebserviceKeyComman
  */
 interface EditWebserviceKeyHandlerInterface
 {
-    /**
-     * @param EditWebserviceKeyCommand $command
-     */
     public function handle(EditWebserviceKeyCommand $command);
 }

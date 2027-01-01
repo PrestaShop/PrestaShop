@@ -47,15 +47,6 @@ class FooterType extends TranslatorAwareType
      */
     private $contextShopId;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param ProductProvider $productUrlProvider
-     * @param ProductPreviewProvider $productPreviewUrlProvider
-     * @param RouterInterface $router
-     * @param FeatureInterface $multiStoreFeature
-     * @param int|null $contextShopId
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

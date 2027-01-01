@@ -43,8 +43,6 @@ abstract class AbstractAttributeGroupHandler
     }
 
     /**
-     * @param AttributeGroup $attributeGroup
-     *
      * @return bool
      *
      * @throws AttributeGroupException

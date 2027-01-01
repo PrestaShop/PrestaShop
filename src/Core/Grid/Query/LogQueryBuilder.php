@@ -23,9 +23,7 @@ final class LogQueryBuilder extends AbstractDoctrineQueryBuilder
     private $searchCriteriaApplicator;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicator $searchCriteriaApplicator
      */
     public function __construct(
         Connection $connection,
@@ -79,8 +77,6 @@ final class LogQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Get generic query builder.
-     *
-     * @return QueryBuilder
      */
     private function getQueryBuilder(): QueryBuilder
     {
@@ -89,8 +85,6 @@ final class LogQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Append "Shop" column to logs query builder.
-     *
-     * @param QueryBuilder $queryBuilder
      */
     private function appendShopQuery(QueryBuilder $queryBuilder): void
     {
@@ -105,8 +99,6 @@ final class LogQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Append "Shop group" column to logs query builder.
-     *
-     * @param QueryBuilder $queryBuilder
      */
     private function appendShopGroupQuery(QueryBuilder $queryBuilder): void
     {
@@ -121,8 +113,6 @@ final class LogQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Append "Lang" column to logs query builder.
-     *
-     * @param QueryBuilder $queryBuilder
      */
     private function appendLangQuery(QueryBuilder $queryBuilder): void
     {
@@ -137,8 +127,6 @@ final class LogQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Append "Employee" column to logs query builder.
-     *
-     * @param QueryBuilder $queryBuilder
      */
     private function appendEmployeeQuery(QueryBuilder $queryBuilder): void
     {
@@ -150,11 +138,6 @@ final class LogQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Apply filters to log query builder.
-     *
-     * @param array $filters
-     * @param QueryBuilder $qb
-     *
-     * @return QueryBuilder
      */
     private function applyFilters(array $filters, QueryBuilder $qb): QueryBuilder
     {
@@ -204,9 +187,6 @@ final class LogQueryBuilder extends AbstractDoctrineQueryBuilder
         return $qb;
     }
 
-    /**
-     * @return string
-     */
     private function getEmployeeField(bool $includeFullFirstname = true): string
     {
         if ($includeFullFirstname) {

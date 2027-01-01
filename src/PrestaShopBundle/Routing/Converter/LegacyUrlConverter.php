@@ -33,9 +33,6 @@ final class LegacyUrlConverter
 
     /**
      * LegacyUrlConverter constructor.
-     *
-     * @param RouterInterface $router
-     * @param LegacyRouteProviderInterface $legacyRouteProvider
      */
     public function __construct(RouterInterface $router, LegacyRouteProviderInterface $legacyRouteProvider)
     {
@@ -44,8 +41,6 @@ final class LegacyUrlConverter
     }
 
     /**
-     * @param array $parameters
-     *
      * @return string
      *
      * @throws ArgumentException
@@ -92,8 +87,6 @@ final class LegacyUrlConverter
      * does not have the appropriate information to generate an admin url and would redirect
      * to the front office.
      *
-     * @param Request $request
-     *
      * @return string
      *
      * @throws ArgumentException
@@ -124,9 +117,6 @@ final class LegacyUrlConverter
     }
 
     /**
-     * @param array $parameters
-     * @param LegacyRoute $legacyRoute
-     *
      * @return array
      */
     private function convertLegacyParameters(array $parameters, LegacyRoute $legacyRoute)
@@ -150,8 +140,6 @@ final class LegacyUrlConverter
     }
 
     /**
-     * @param array $parameters
-     *
      * @return LegacyRoute
      *
      * @throws RouteNotFoundException
@@ -165,8 +153,6 @@ final class LegacyUrlConverter
     }
 
     /**
-     * @param array $parameters
-     *
      * @return string|null
      */
     private function getActionFromParameters(array $parameters)

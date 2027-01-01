@@ -19,10 +19,6 @@ class ProductCombination
      */
     private $combinationName;
 
-    /**
-     * @param int $combinationId
-     * @param string $combinationName
-     */
     public function __construct(
         int $combinationId,
         string $combinationName
@@ -31,17 +27,11 @@ class ProductCombination
         $this->combinationName = $combinationName;
     }
 
-    /**
-     * @return int
-     */
     public function getCombinationId(): int
     {
         return $this->combinationId;
     }
 
-    /**
-     * @return string
-     */
     public function getCombinationName(): string
     {
         return $this->combinationName;

@@ -109,7 +109,6 @@ class CMSCore extends ObjectModel
      * @param int $idLang Language ID
      * @param array|null $selection
      * @param bool $active
-     * @param Link|null $link
      *
      * @return array
      */

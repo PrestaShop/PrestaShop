@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\IssueStandardRefundCommand;
  */
 interface IssueStandardRefundHandlerInterface
 {
-    /**
-     * @param IssueStandardRefundCommand $command
-     */
     public function handle(IssueStandardRefundCommand $command): void;
 }

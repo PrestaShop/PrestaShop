@@ -32,10 +32,6 @@ final class AddAttachmentHandler extends AbstractAttachmentHandler implements Ad
      */
     protected $fileUploader;
 
-    /**
-     * @param ValidatorInterface $validator
-     * @param AttachmentFileUploaderInterface $fileUploader
-     */
     public function __construct(ValidatorInterface $validator, AttachmentFileUploaderInterface $fileUploader)
     {
         parent::__construct($validator);

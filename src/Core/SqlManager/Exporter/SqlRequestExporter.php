@@ -22,10 +22,6 @@ final class SqlRequestExporter implements SqlRequestExporterInterface
     private FileWriterInterface $csvFileWriter;
     private ConfigurationInterface $configuration;
 
-    /**
-     * @param FileWriterInterface $csvFileWriter
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(FileWriterInterface $csvFileWriter, ConfigurationInterface $configuration)
     {
         $this->csvFileWriter = $csvFileWriter;

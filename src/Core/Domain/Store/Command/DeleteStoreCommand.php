@@ -20,17 +20,11 @@ class DeleteStoreCommand
      */
     private $storeId;
 
-    /**
-     * @param int $storeId
-     */
     public function __construct(int $storeId)
     {
         $this->storeId = new StoreId($storeId);
     }
 
-    /**
-     * @return StoreId
-     */
     public function getStoreId(): StoreId
     {
         return $this->storeId;

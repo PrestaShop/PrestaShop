@@ -29,9 +29,6 @@ class OrderReturnsForViewing
         return $this->orderReturns;
     }
 
-    /**
-     * @param OrderReturnForViewing $orderReturn
-     */
     private function add(OrderReturnForViewing $orderReturn): void
     {
         $this->orderReturns[] = $orderReturn;

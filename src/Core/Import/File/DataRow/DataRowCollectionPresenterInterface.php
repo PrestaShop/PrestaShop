@@ -17,8 +17,6 @@ interface DataRowCollectionPresenterInterface
     /**
      * Present a data row collection into array.
      *
-     * @param DataRowCollectionInterface $dataRowCollection
-     *
      * @return array
      */
     public function present(DataRowCollectionInterface $dataRowCollection);

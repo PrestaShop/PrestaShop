@@ -32,9 +32,6 @@ class CategoryFeatureContext extends AbstractPrestaShopFeatureContext
         $this->categories[$categoryName] = $category;
     }
 
-    /**
-     * @param string $categoryName
-     */
     public function checkCategoryWithNameExists(string $categoryName): void
     {
         $this->checkFixtureExists($this->categories, 'Category', $categoryName);
@@ -42,8 +39,6 @@ class CategoryFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $categoryName
-     *
-     * @return Category
      */
     public function getCategoryWithName($categoryName): Category
     {

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Command\EditManufacturerComma
  */
 interface EditManufacturerHandlerInterface
 {
-    /**
-     * @param EditManufacturerCommand $command
-     */
     public function handle(EditManufacturerCommand $command);
 }

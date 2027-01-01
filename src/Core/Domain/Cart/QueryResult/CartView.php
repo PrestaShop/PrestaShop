@@ -36,9 +36,6 @@ class CartView
     /**
      * @param int $cartId
      * @param int $currencyId
-     * @param array $customerInformation
-     * @param array $orderInformation
-     * @param array $cartSummary
      */
     public function __construct(
         $cartId,

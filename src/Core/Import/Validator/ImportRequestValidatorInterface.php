@@ -15,8 +15,6 @@ interface ImportRequestValidatorInterface
 {
     /**
      * Validate a request for import.
-     *
-     * @param Request $request
      */
     public function validate(Request $request);
 }

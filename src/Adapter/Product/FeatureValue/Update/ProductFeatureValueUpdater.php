@@ -56,13 +56,6 @@ class ProductFeatureValueUpdater
      */
     private $featureValueRepository;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param ProductRepository $productRepository
-     * @param FeatureRepository $featureRepository
-     * @param FeatureValueRepository $featureValueRepository
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -78,7 +71,6 @@ class ProductFeatureValueUpdater
     }
 
     /**
-     * @param ProductId $productId
      * @param ProductFeatureValue[] $productFeatureValues
      *
      * @return FeatureValueId[]
@@ -122,9 +114,6 @@ class ProductFeatureValueUpdater
     }
 
     /**
-     * @param ProductId $productId
-     * @param array $productFeatureValues
-     *
      * @return FeatureValueId[]
      *
      * @throws DBALException
@@ -200,8 +189,6 @@ class ProductFeatureValueUpdater
     }
 
     /**
-     * @param ProductFeatureValue $productFeatureValue
-     *
      * @throws CannotUpdateFeatureValueException
      * @throws CoreException
      * @throws FeatureValueNotFoundException
@@ -218,8 +205,6 @@ class ProductFeatureValueUpdater
     }
 
     /**
-     * @param ProductFeatureValue $productFeatureValue
-     *
      * @throws CannotAddFeatureValueException
      * @throws CoreException
      */

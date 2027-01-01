@@ -48,7 +48,6 @@ class Reduction
     private $value;
 
     /**
-     * @param string $type
      * @param string $value For percentage, we use value between 0 and 100
      *
      * @throws DomainConstraintException
@@ -63,25 +62,17 @@ class Reduction
         $this->value = $decimalValue;
     }
 
-    /**
-     * @return string
-     */
     public function getType(): string
     {
         return $this->type;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getValue(): DecimalNumber
     {
         return $this->value;
     }
 
     /**
-     * @param string $type
-     *
      * @throws DomainConstraintException
      */
     private function assertIsAllowedType(string $type)
@@ -92,9 +83,6 @@ class Reduction
     }
 
     /**
-     * @param string $type
-     * @param DecimalNumber $value
-     *
      * @throws DomainConstraintException
      */
     private function assertIsValidValue(string $type, DecimalNumber $value)

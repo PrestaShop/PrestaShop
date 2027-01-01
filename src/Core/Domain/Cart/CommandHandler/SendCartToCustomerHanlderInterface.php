@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\Command\SendCartToCustomerCommand;
  */
 interface SendCartToCustomerHanlderInterface
 {
-    /**
-     * @param SendCartToCustomerCommand $command
-     */
     public function handle(SendCartToCustomerCommand $command);
 }

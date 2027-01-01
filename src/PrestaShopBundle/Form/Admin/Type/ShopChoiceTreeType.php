@@ -40,12 +40,6 @@ class ShopChoiceTreeType extends AbstractType
      */
     private $multiStoreFeature;
 
-    /**
-     * @param FormChoiceProviderInterface $shopTreeChoiceProvider
-     * @param DataTransformerInterface $stringArrayToIntegerArrayDataTransformer
-     * @param ShopContextInterface $shopContext
-     * @param FeatureInterface $multiStoreFeature
-     */
     public function __construct(
         FormChoiceProviderInterface $shopTreeChoiceProvider,
         DataTransformerInterface $stringArrayToIntegerArrayDataTransformer,

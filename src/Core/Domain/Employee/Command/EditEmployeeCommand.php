@@ -270,9 +270,6 @@ class EditEmployeeCommand
 
     /**
      * @param string $plainPassword
-     * @param int $minLength
-     * @param int $maxLength
-     * @param int $minScore
      *
      * @return EditEmployeeCommand
      */
@@ -292,8 +289,6 @@ class EditEmployeeCommand
     }
 
     /**
-     * @param bool $hasEnabledGravatar
-     *
      * @return EditEmployeeCommand
      */
     public function setHasEnabledGravatar(bool $hasEnabledGravatar)

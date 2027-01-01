@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Hook\QueryResult\HookStatus;
 interface GetHookStatusHandlerInterface
 {
     /**
-     * @param GetHookStatus $query
-     *
      * @return HookStatus
      */
     public function handle(GetHookStatus $query);

@@ -13,10 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Attachment\Command\SetAssociatedPr
  */
 interface SetAssociatedProductAttachmentsHandlerInterface
 {
-    /**
-     * @param SetAssociatedProductAttachmentsCommand $command
-     *
-     * @return void
-     */
     public function handle(SetAssociatedProductAttachmentsCommand $command): void;
 }

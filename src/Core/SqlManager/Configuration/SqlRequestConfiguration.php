@@ -26,10 +26,6 @@ final class SqlRequestConfiguration implements DataConfigurationInterface
 
     private CommandBusInterface $queryBus;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     * @param CommandBusInterface $queryBus
-     */
     public function __construct(
         CommandBusInterface $commandBus,
         CommandBusInterface $queryBus
@@ -131,8 +127,6 @@ final class SqlRequestConfiguration implements DataConfigurationInterface
 
     /**
      * Handle exception when configuration update fails.
-     *
-     * @param SqlRequestSettingsConstraintException $e
      *
      * @return array Array of errors
      */

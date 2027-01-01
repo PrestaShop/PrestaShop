@@ -27,10 +27,6 @@ final class EmployeeImageUploader extends AbstractImageUploader implements Image
      */
     private $tmpImageDir;
 
-    /**
-     * @param string $employeeImageDir
-     * @param string $tmpImageDir
-     */
     public function __construct(
         string $employeeImageDir = _PS_EMPLOYEE_IMG_DIR_,
         string $tmpImageDir = _PS_TMP_IMG_DIR_

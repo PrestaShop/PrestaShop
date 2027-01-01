@@ -44,9 +44,6 @@ class MultistoreCheckboxEnabler
     ) {
     }
 
-    /**
-     * @return bool
-     */
     public function shouldAddMultistoreElements(): bool
     {
         if (!$this->shopContext->isMultiShopUsed()) {
@@ -83,10 +80,6 @@ class MultistoreCheckboxEnabler
 
     /**
      * Check if given configuration value is overridden by current shop / group shop context
-     *
-     * @param string $configurationKey
-     *
-     * @return bool
      */
     private function isOverriddenInCurrentContext(string $configurationKey): bool
     {
@@ -97,11 +90,6 @@ class MultistoreCheckboxEnabler
 
     /**
      * Update current field with `disabled` attribute value and multistore dropdown
-     *
-     * @param FormInterface $form
-     * @param FormInterface $childElement
-     * @param array $options
-     * @param bool $isOverriddenInCurrentContext
      */
     private function updateCurrentField(FormInterface $form, FormInterface $childElement, array &$options, bool $isOverriddenInCurrentContext): void
     {
@@ -120,11 +108,6 @@ class MultistoreCheckboxEnabler
 
     /**
      * Add multistore checkbox to given related field
-     *
-     * @param FormInterface $form
-     * @param string $relatedFieldName
-     * @param bool $isOverriddenInCurrentContext
-     * @param string $configurationKey
      */
     private function addCheckbox(FormInterface $form, string $relatedFieldName, bool $isOverriddenInCurrentContext, string $configurationKey): void
     {

@@ -20,9 +20,6 @@ final class CurrencyByIdChoiceProvider implements FormChoiceProviderInterface, F
      */
     private $currencyDataProvider;
 
-    /**
-     * @param CurrencyDataProviderInterface $currencyDataProvider
-     */
     public function __construct(CurrencyDataProviderInterface $currencyDataProvider)
     {
         $this->currencyDataProvider = $currencyDataProvider;
@@ -30,8 +27,6 @@ final class CurrencyByIdChoiceProvider implements FormChoiceProviderInterface, F
 
     /**
      * Get currency choices.
-     *
-     * @return array
      */
     public function getChoices(): array
     {

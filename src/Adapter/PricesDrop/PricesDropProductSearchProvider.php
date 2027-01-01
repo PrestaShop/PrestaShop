@@ -37,8 +37,6 @@ class PricesDropProductSearchProvider implements ProductSearchProviderInterface
     }
 
     /**
-     * @param ProductSearchContext $context
-     * @param ProductSearchQuery $query
      * @param string $type
      *
      * @return array|int

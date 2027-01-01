@@ -30,7 +30,6 @@ final class CurrencyFormDataHandler implements FormDataHandlerInterface
     private $cacheClearerCollection;
 
     /**
-     * @param CommandBusInterface $commandBus
      * @param CacheClearerInterface[] $cacheClearerCollection
      */
     public function __construct(

@@ -85,8 +85,6 @@ class SendProcessOrderEmailHandler implements SendProcessOrderEmailHandlerInterf
     /**
      * Provides legacy cart object
      *
-     * @param CartId $cartId
-     *
      * @return Cart
      *
      * @throws CartNotFoundException
@@ -106,8 +104,6 @@ class SendProcessOrderEmailHandler implements SendProcessOrderEmailHandlerInterf
     /**
      * Provides legacy customer object
      *
-     * @param CustomerId $customerId
-     *
      * @return Customer
      *
      * @throws CustomerNotFoundException
@@ -126,10 +122,6 @@ class SendProcessOrderEmailHandler implements SendProcessOrderEmailHandlerInterf
 
     /**
      * Provides translated subject for email
-     *
-     * @param Language $cartLanguage
-     *
-     * @return string
      */
     private function getSubject(Language $cartLanguage): string
     {
@@ -143,12 +135,6 @@ class SendProcessOrderEmailHandler implements SendProcessOrderEmailHandlerInterf
 
     /**
      * Provides email template variables
-     *
-     * @param int $cartId
-     * @param Language $cartLanguage
-     * @param Customer $customer
-     *
-     * @return array
      */
     private function getEmailTemplateVars(int $cartId, Language $cartLanguage, Customer $customer): array
     {

@@ -52,8 +52,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
     /**
      * @param array<int, string> $localizedNames
      * @param ShopId[] $associatedShopIds
-     *
-     * @return Feature
      */
     public function create(
         array $localizedNames,
@@ -69,10 +67,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param Feature $feature
-     *
-     * @return void
-     *
      * @throws CoreException
      */
     public function update(Feature $feature): void
@@ -87,8 +81,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param FeatureId $featureId
-     *
      * @throws FeatureNotFoundException
      * @throws CoreException
      */
@@ -102,9 +94,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $langId
-     * @param int $shopId
-     *
      * @return array<int, array<string, mixed>>
      */
     public function getFeaturesByLang(int $langId, int $shopId): array
@@ -122,11 +111,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param FeatureId $featureId
-     * @param LanguageId $languageId
-     *
-     * @return string
-     *
      * @throws FeatureNotFoundException
      */
     public function getFeatureName(FeatureId $featureId, LanguageId $languageId): string
@@ -159,10 +143,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int|null $limit
-     * @param int|null $offset
-     * @param array|null $filters
-     *
      * @return array<int, array<string, mixed>>
      */
     public function getFeatures(?int $limit = null, ?int $offset = null, ?array $filters = []): array
@@ -178,11 +158,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
         return $this->formatResult($qb->executeQuery()->fetchAllAssociative());
     }
 
-    /**
-     * @param array|null $filters
-     *
-     * @return int
-     */
     public function getFeaturesCount(?array $filters = []): int
     {
         $qb = $this->getFeaturesQueryBuilder()
@@ -219,8 +194,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ShopConstraint $shopConstraint
-     *
      * @return ShopId[]
      */
     public function getShopIdsByConstraint(ShopConstraint $shopConstraint): array
@@ -244,8 +217,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ShopGroupId $shopGroupId
-     *
      * @return ShopId[]
      */
     public function getAssociatedShopIdsFromGroup(ShopGroupId $shopGroupId): array
@@ -273,7 +244,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
     /**
      * Retrieve features with values (id, name).
      *
-     * @param int $languageId
      * @param int[] $shopIds
      *
      * @return array<int, array{feature_id: int, name: string, values: array<int, array{item_id: int, name: string}>}>
@@ -330,9 +300,6 @@ class FeatureRepository extends AbstractMultiShopObjectModelRepository
         return array_values($features);
     }
 
-    /**
-     * @return QueryBuilder
-     */
     private function getFeaturesQueryBuilder(): QueryBuilder
     {
         // Filters not handled yet

@@ -158,8 +158,6 @@ class SpecificProductType extends TranslatorAwareType
 
     /**
      * This block prefix is important it allows inheriting the templates from the default EntitySearchInputType
-     *
-     * @return string
      */
     public function getBlockPrefix(): string
     {

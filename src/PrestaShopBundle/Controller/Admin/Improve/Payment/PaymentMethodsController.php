@@ -19,10 +19,6 @@ class PaymentMethodsController extends PrestaShopAdminController
 {
     /**
      * Show payment method modules.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(

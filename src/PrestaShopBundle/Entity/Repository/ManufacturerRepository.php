@@ -32,8 +32,6 @@ class ManufacturerRepository
     private $shopId;
 
     /**
-     * @param Connection $connection
-     * @param ContextAdapter $contextAdapter
      * @param string $tablePrefix
      *
      * @throws NotImplementedException

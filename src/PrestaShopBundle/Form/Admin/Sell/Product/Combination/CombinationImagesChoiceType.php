@@ -21,9 +21,7 @@ class CombinationImagesChoiceType extends TranslatorAwareType
     private $imagesChoiceProvider;
 
     /**
-     * @param TranslatorInterface $translator
      * @param array<int, array<string, mixed>> $locales
-     * @param ConfigurableFormChoiceProviderInterface $imagesChoiceProvider
      */
     public function __construct(
         TranslatorInterface $translator,

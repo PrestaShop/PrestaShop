@@ -45,13 +45,6 @@ final class LegacyModuleExtractor implements LegacyModuleExtractorInterface
      */
     private $catalogueExtractExcludedDirectories;
 
-    /**
-     * @param PhpExtractor $phpExtractor
-     * @param SmartyExtractor $smartyExtractor
-     * @param TwigExtractor $twigExtractor
-     * @param string $modulesDirectory
-     * @param array $catalogueExtractExcludedDirectories
-     */
     public function __construct(
         PhpExtractor $phpExtractor,
         SmartyExtractor $smartyExtractor,
@@ -94,11 +87,6 @@ final class LegacyModuleExtractor implements LegacyModuleExtractorInterface
      * Modules usually don't use domain names when calling the l() function in PHP files.
      * Therefore, the PHP extractor will stores those calls in the default domain named "messages".
      * This process moves all wordings in the "messages" domain to the inferred module domain.
-     *
-     * @param MessageCatalogue $extractedCatalogue
-     * @param string $moduleName
-     *
-     * @return MessageCatalogue
      */
     private function postprocessPhpCatalogue(MessageCatalogue $extractedCatalogue, string $moduleName): MessageCatalogue
     {

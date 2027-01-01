@@ -32,9 +32,7 @@ class BulkDeleteCombinationCommand
     private $shopConstraint;
 
     /**
-     * @param int $productId
      * @param int[] $combinationIds
-     * @param ShopConstraint $shopConstraint
      */
     public function __construct(
         int $productId,
@@ -46,9 +44,6 @@ class BulkDeleteCombinationCommand
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
@@ -62,9 +57,6 @@ class BulkDeleteCombinationCommand
         return $this->combinationIds;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

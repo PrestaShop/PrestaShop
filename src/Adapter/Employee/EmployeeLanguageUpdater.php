@@ -26,11 +26,6 @@ final class EmployeeLanguageUpdater
 
     private $langDefaultId;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param int $langDefaultId
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,

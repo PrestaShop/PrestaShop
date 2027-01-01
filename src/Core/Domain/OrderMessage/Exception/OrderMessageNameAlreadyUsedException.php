@@ -27,10 +27,6 @@ class OrderMessageNameAlreadyUsedException extends OrderMessageException
 
     /**
      * @param string $name the email that's being used
-     * @param int $langId
-     * @param string $message
-     * @param int $code
-     * @param Exception|null $previous
      */
     public function __construct(string $name, int $langId, string $message = '', int $code = 0, ?Exception $previous = null)
     {
@@ -40,17 +36,11 @@ class OrderMessageNameAlreadyUsedException extends OrderMessageException
         $this->langId = $langId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return int
-     */
     public function getLangId(): int
     {
         return $this->langId;

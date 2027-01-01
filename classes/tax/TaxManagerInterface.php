@@ -12,8 +12,6 @@ interface TaxManagerInterface
     /**
      * This method determine if the tax manager is available for the specified address.
      *
-     * @param Address $address
-     *
      * @return bool
      */
     public static function isAvailableForThisAddress(Address $address);

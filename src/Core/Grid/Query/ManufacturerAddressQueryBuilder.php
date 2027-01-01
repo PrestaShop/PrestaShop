@@ -22,10 +22,7 @@ final class ManufacturerAddressQueryBuilder extends AbstractDoctrineQueryBuilder
     private $searchCriteriaApplicator;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param LanguageContext $languageContext
      */
     public function __construct(
         Connection $connection,
@@ -68,8 +65,6 @@ final class ManufacturerAddressQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * Gets query builder with common sql needed for manufacturer addresses grid.
      *
-     * @param array $filters
-     *
      * @return QueryBuilder
      */
     private function getQueryBuilderByFilters(array $filters)
@@ -100,10 +95,6 @@ final class ManufacturerAddressQueryBuilder extends AbstractDoctrineQueryBuilder
         return $qb;
     }
 
-    /**
-     * @param QueryBuilder $qb
-     * @param array $filters
-     */
     private function applyFilters(QueryBuilder $qb, array $filters)
     {
         $allowedFiltersMap = [

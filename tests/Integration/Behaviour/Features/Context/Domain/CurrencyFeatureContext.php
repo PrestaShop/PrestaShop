@@ -214,8 +214,6 @@ class CurrencyFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given currency :reference does not exist
-     *
-     * @param string $reference
      */
     public function setNonExistingCurrencyReference(string $reference): void
     {
@@ -315,11 +313,6 @@ class CurrencyFeatureContext extends AbstractDomainFeatureContext
         $this->assertLastErrorIs(CurrencyNotFoundException::class);
     }
 
-    /**
-     * @param string $reference
-     *
-     * @return Currency
-     */
     private function getCurrency(string $reference): Currency
     {
         return new Currency($this->getSharedStorage()->get($reference));

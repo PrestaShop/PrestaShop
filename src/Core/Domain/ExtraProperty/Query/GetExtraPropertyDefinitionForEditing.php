@@ -25,17 +25,11 @@ class GetExtraPropertyDefinitionForEditing
      */
     protected ExtraPropertyDefinitionId $id;
 
-    /**
-     * @param int $id
-     */
     public function __construct(int $id)
     {
         $this->id = new ExtraPropertyDefinitionId($id);
     }
 
-    /**
-     * @return ExtraPropertyDefinitionId
-     */
     public function getId(): ExtraPropertyDefinitionId
     {
         return $this->id;

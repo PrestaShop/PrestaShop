@@ -22,9 +22,6 @@ class CannotBulkDeleteTaxRuleException extends TaxRuleException
 
     /**
      * @param int[] $taxRuleIds
-     * @param string $message
-     * @param int $code
-     * @param Throwable|null $previous
      */
     public function __construct(array $taxRuleIds, string $message = '', int $code = 0, ?Throwable $previous = null)
     {

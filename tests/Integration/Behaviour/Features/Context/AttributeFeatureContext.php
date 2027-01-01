@@ -18,10 +18,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @Given attribute :attributeReference named :name in :langIso language exists
-     *
-     * @param string $attributeReference
-     * @param string $name
-     * @param string $langIso
      */
     public function assertNamedAttributeExists(string $attributeReference, string $name, string $langIso): void
     {
@@ -48,11 +44,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given /^I associate attribute "(.+)" with shops "(.+)"$/
-     *
-     * @param string $attributeReference
-     * @param string $shopReferences
-     *
-     * @return void
      */
     public function associateAttributeWithShops(string $attributeReference, string $shopReferences): void
     {
@@ -73,11 +64,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given /^I switch positions of attributes "(.+)" and "(.+)"$/
-     *
-     * @param string $attributeReference
-     * @param string $secondAttributeReference
-     *
-     * @return void
      */
     public function switchAttributePosition(string $attributeReference, string $secondAttributeReference): void
     {
@@ -95,11 +81,6 @@ class AttributeFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given attribute ":attributeReference" is not associated to shops ":shopReferences"
-     *
-     * @param string $attributeReference
-     * @param string $shopReferences
-     *
-     * @return void
      */
     public function assertAttributeIsNotAssociatedToShops(string $attributeReference, string $shopReferences): void
     {

@@ -39,11 +39,7 @@ class CustomizationField
     private $addedByModule;
 
     /**
-     * @param int $customizationFieldId
-     * @param int $type
      * @param string[] $localizedNames
-     * @param bool $required
-     * @param bool $addedByModule
      */
     public function __construct(
         int $customizationFieldId,
@@ -59,17 +55,11 @@ class CustomizationField
         $this->addedByModule = $addedByModule;
     }
 
-    /**
-     * @return int
-     */
     public function getCustomizationFieldId(): int
     {
         return $this->customizationFieldId;
     }
 
-    /**
-     * @return int
-     */
     public function getType(): int
     {
         return $this->type;
@@ -83,17 +73,11 @@ class CustomizationField
         return $this->localizedNames;
     }
 
-    /**
-     * @return bool
-     */
     public function isRequired(): bool
     {
         return $this->required;
     }
 
-    /**
-     * @return bool
-     */
     public function isAddedByModule(): bool
     {
         return $this->addedByModule;

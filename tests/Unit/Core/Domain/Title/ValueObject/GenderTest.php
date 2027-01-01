@@ -22,10 +22,6 @@ class GenderTest extends TestCase
     }
 
     /**
-     * @param int $gender
-     *
-     * @return void
-     *
      * @throws TitleConstraintException
      */
     #[DataProvider('dataProviderGender')]

@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\SqlRequestExecutionResult;
 interface GetSqlRequestExecutionResultHandlerInterface
 {
     /**
-     * @param GetSqlRequestExecutionResult $query
-     *
      * @return SqlRequestExecutionResult
      */
     public function handle(GetSqlRequestExecutionResult $query);

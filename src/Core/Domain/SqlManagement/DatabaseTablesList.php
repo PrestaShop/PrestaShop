@@ -37,8 +37,6 @@ class DatabaseTablesList
     }
 
     /**
-     * @param array $tables
-     *
      * @return self
      *
      * @throws SqlRequestException

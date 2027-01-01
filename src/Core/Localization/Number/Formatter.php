@@ -143,8 +143,6 @@ class Formatter
      * Usage example:
      *  list($majorDigits, $minorDigits) = $this->getMajorMinorDigits($decimalNumber);
      *
-     * @param DecimalNumber $number
-     *
      * @return string[]
      */
     protected function extractMajorMinorDigits(DecimalNumber $number)

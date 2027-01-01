@@ -49,12 +49,6 @@ final class EditEmployeeHandler extends AbstractEmployeeHandler implements EditE
      */
     private $legacyContext;
 
-    /**
-     * @param Hashing $hashing
-     * @param ProfileAccessCheckerInterface $profileAccessChecker
-     * @param ContextEmployeeProviderInterface $contextEmployeeProvider
-     * @param LegacyContext $legacyContext
-     */
     public function __construct(
         Hashing $hashing,
         ProfileAccessCheckerInterface $profileAccessChecker,
@@ -108,9 +102,6 @@ final class EditEmployeeHandler extends AbstractEmployeeHandler implements EditE
 
     /**
      * Update employee object model with data from employee edit command.
-     *
-     * @param Employee $employee
-     * @param EditEmployeeCommand $command
      *
      * @throws EmployeeException
      */
@@ -180,7 +171,6 @@ final class EditEmployeeHandler extends AbstractEmployeeHandler implements EditE
     }
 
     /**
-     * @param Employee $employee
      * @param string $email
      *
      * @throws EmailAlreadyUsedException
@@ -199,8 +189,6 @@ final class EditEmployeeHandler extends AbstractEmployeeHandler implements EditE
 
     /**
      * Update employee password in cookie.
-     *
-     * @param Employee $employee
      */
     private function updatePasswordInCookie(Employee $employee)
     {

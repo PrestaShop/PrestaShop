@@ -71,9 +71,6 @@ class SetProductImagesForAllShopHandler implements SetProductImagesForAllShopHan
 
     /**
      * @param ProductImageSetting[] $productImageSettings
-     * @param int $imageId
-     *
-     * @return ProductImageSetting|null
      */
     private function getProductImageSettingByImage(array $productImageSettings, int $imageId): ?ProductImageSetting
     {
@@ -89,9 +86,6 @@ class SetProductImagesForAllShopHandler implements SetProductImagesForAllShopHan
 
     /**
      * @param ProductImageSetting[] $productImageSettings
-     * @param int $imageId
-     *
-     * @return array
      */
     private function extractShopsToAddImageTo(array $productImageSettings, int $imageId): array
     {
@@ -107,7 +101,6 @@ class SetProductImagesForAllShopHandler implements SetProductImagesForAllShopHan
     /**
      * @param int[] $shopIdsAssociatedToProduct
      * @param int[] $shopsToAddImageTo
-     * @param Image $image
      *
      * @return int[]
      */

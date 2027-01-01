@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\OrderMessage\QueryResult\EditableOrderMess
  */
 interface GetOrderMessageForEditingHandlerInterface
 {
-    /**
-     * @param GetOrderMessageForEditing $query
-     *
-     * @return EditableOrderMessage
-     */
     public function handle(GetOrderMessageForEditing $query): EditableOrderMessage;
 }

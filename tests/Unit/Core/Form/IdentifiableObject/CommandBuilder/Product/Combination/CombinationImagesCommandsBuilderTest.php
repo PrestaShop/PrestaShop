@@ -16,10 +16,6 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Co
 
 class CombinationImagesCommandsBuilderTest extends AbstractCombinationCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     public function testBuildCommand(array $formData, array $expectedCommands): void
     {
@@ -28,9 +24,6 @@ class CombinationImagesCommandsBuilderTest extends AbstractCombinationCommandBui
         $this->assertEquals($expectedCommands, $builtCommands);
     }
 
-    /**
-     * @return Generator
-     */
     public function getExpectedCommands(): Generator
     {
         yield [

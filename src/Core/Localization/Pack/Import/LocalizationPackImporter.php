@@ -35,12 +35,6 @@ final class LocalizationPackImporter implements LocalizationPackImporterInterfac
      */
     private $translator;
 
-    /**
-     * @param LocalizationPackLoaderInterface $remoteLocalizationPackLoader
-     * @param LocalizationPackLoaderInterface $localLocalizationPackLoader
-     * @param LocalizationPackFactoryInterface $localizationPackFactory
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         LocalizationPackLoaderInterface $remoteLocalizationPackLoader,
         LocalizationPackLoaderInterface $localLocalizationPackLoader,
@@ -98,8 +92,6 @@ final class LocalizationPackImporter implements LocalizationPackImporterInterfac
     /**
      * Check if configuration is valid.
      *
-     * @param LocalizationPackImportConfig $config
-     *
      * @return array Errors if any
      */
     private function checkConfig(LocalizationPackImportConfig $config)
@@ -141,7 +133,6 @@ final class LocalizationPackImporter implements LocalizationPackImporterInterfac
      *
      * @param string $message
      * @param string $domain
-     * @param array $params
      *
      * @return string
      */

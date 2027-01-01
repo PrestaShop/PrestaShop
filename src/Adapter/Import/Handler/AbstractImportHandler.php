@@ -162,19 +162,10 @@ abstract class AbstractImportHandler implements ImportHandlerInterface
     private $cacheClearer;
 
     /**
-     * @param ImportDataFormatter $dataFormatter
-     * @param array $allShopIds
-     * @param array $contextShopIds
      * @param int $currentContextShopId
      * @param bool $isMultistoreEnabled
      * @param int $contextLanguageId
-     * @param TranslatorInterface $translator
-     * @param LoggerInterface $logger
      * @param int $employeeId
-     * @param Database $legacyDatabase
-     * @param CacheClearerInterface $cacheClearer
-     * @param Configuration $configuration
-     * @param Validate $validate
      */
     public function __construct(
         ImportDataFormatter $dataFormatter,
@@ -384,7 +375,6 @@ abstract class AbstractImportHandler implements ImportHandlerInterface
     /**
      * Fetch a data value by given entity field name out of data row.
      *
-     * @param DataRowInterface $dataRow
      * @param array $entityFields required to find the data cell index in data row
      * @param string $entityFieldName
      *
@@ -405,8 +395,6 @@ abstract class AbstractImportHandler implements ImportHandlerInterface
 
     /**
      * Set default values for entity.
-     *
-     * @param ObjectModel $entity
      */
     protected function setDefaultValues(ObjectModel $entity)
     {
@@ -423,9 +411,6 @@ abstract class AbstractImportHandler implements ImportHandlerInterface
     /**
      * Fill entity data out of data row.
      *
-     * @param ObjectModel $entity
-     * @param array $entityFields
-     * @param DataRowInterface $dataRow
      * @param int $languageId
      */
     protected function fillEntityData(
@@ -475,7 +460,6 @@ abstract class AbstractImportHandler implements ImportHandlerInterface
     /**
      * Checks if entity exists in the database.
      *
-     * @param ObjectModel $entity
      * @param string $table database table without prefix, e.g. "product".
      *
      * @return bool

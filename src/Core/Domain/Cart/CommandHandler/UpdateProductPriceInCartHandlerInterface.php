@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\Command\UpdateProductPriceInCartComma
  */
 interface UpdateProductPriceInCartHandlerInterface
 {
-    /**
-     * @param UpdateProductPriceInCartCommand $command
-     */
     public function handle(UpdateProductPriceInCartCommand $command);
 }

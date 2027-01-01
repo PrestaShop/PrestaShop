@@ -260,8 +260,6 @@ class ExtraPropertiesFormBuilderModifier
 
     /**
      * @param array<string, array<string, mixed>> $existingValues
-     *
-     * @return mixed
      */
     protected function resolveExistingValue(array $existingValues, ExtraPropertyDefinition $definition): mixed
     {

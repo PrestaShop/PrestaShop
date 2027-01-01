@@ -22,11 +22,6 @@ class ZipCodePatternResolverTest extends TestCase
         $this->resolver = new ZipCodePatternResolver();
     }
 
-    /**
-     * @param string $format
-     * @param string $isoCode
-     * @param string $expectedResult
-     */
     #[DataProvider('regexpPatternDataProvider')]
     public function testGetRegexpPattern(string $format, string $isoCode, string $expectedResult)
     {
@@ -35,11 +30,6 @@ class ZipCodePatternResolverTest extends TestCase
         $this->assertEquals($expectedResult, $result);
     }
 
-    /**
-     * @param string $format
-     * @param string $isoCode
-     * @param string $expectedResult
-     */
     #[DataProvider('humanReadablePatternDataProvider')]
     public function testGetHumanReadablePattern(string $format, string $isoCode, string $expectedResult)
     {
@@ -48,9 +38,6 @@ class ZipCodePatternResolverTest extends TestCase
         $this->assertEquals($expectedResult, $result);
     }
 
-    /**
-     * @return array
-     */
     public function regexpPatternDataProvider(): array
     {
         $expectedResults = [
@@ -78,9 +65,6 @@ class ZipCodePatternResolverTest extends TestCase
         }, $this->getPatterns(), $expectedResults);
     }
 
-    /**
-     * @return array
-     */
     public function humanReadablePatternDataProvider(): array
     {
         $expectedResults = [
@@ -108,9 +92,6 @@ class ZipCodePatternResolverTest extends TestCase
         }, $this->getPatterns(), $expectedResults);
     }
 
-    /**
-     * @return array
-     */
     public function getPatterns(): array
     {
         return [

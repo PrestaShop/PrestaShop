@@ -30,9 +30,6 @@ class GetCustomerGroupForEditing
         $this->shopId = null === $shopId ? null : new ShopId($shopId);
     }
 
-    /**
-     * @return GroupId
-     */
     public function getCustomerGroupId(): GroupId
     {
         return $this->customerGroupId;

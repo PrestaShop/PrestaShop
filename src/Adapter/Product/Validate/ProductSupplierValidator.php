@@ -39,11 +39,6 @@ class ProductSupplierValidator extends AbstractObjectModelValidator
      */
     private $currencyRepository;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param SupplierRepository $supplierProvider
-     * @param CurrencyRepository $currencyRepository
-     */
     public function __construct(
         ProductRepository $productRepository,
         SupplierRepository $supplierProvider,
@@ -55,8 +50,6 @@ class ProductSupplierValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param ProductSupplier $productSupplier
-     *
      * @throws CoreException
      */
     public function validate(ProductSupplier $productSupplier): void
@@ -78,9 +71,6 @@ class ProductSupplierValidator extends AbstractObjectModelValidator
         $this->assertRelatedEntitiesExists($productSupplier);
     }
 
-    /**
-     * @param ProductSupplier $productSupplier
-     */
     private function assertRelatedEntitiesExists(ProductSupplier $productSupplier): void
     {
         $this->productRepository->assertProductExists(new ProductId((int) $productSupplier->id_product));

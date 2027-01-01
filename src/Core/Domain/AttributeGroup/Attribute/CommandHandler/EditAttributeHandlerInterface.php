@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\AttributeGroup\Attribute\Command\EditAttri
  */
 interface EditAttributeHandlerInterface
 {
-    /**
-     * @param EditAttributeCommand $command
-     */
     public function handle(EditAttributeCommand $command): void;
 }

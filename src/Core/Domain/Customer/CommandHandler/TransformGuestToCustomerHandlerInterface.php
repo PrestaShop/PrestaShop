@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Command\TransformGuestToCustomerC
  */
 interface TransformGuestToCustomerHandlerInterface
 {
-    /**
-     * @param TransformGuestToCustomerCommand $command
-     */
     public function handle(TransformGuestToCustomerCommand $command);
 }

@@ -33,11 +33,6 @@ final class LanguageCopier implements LanguageCopierInterface
      */
     private $themeCollection;
 
-    /**
-     * @param LanguageDataProvider $languageDataProvider
-     * @param Filesystem $filesystem
-     * @param ThemeCollection $themeCollection
-     */
     public function __construct(
         LanguageDataProvider $languageDataProvider,
         Filesystem $filesystem,
@@ -128,8 +123,6 @@ final class LanguageCopier implements LanguageCopierInterface
 
     /**
      * Validates given configuration.
-     *
-     * @param LanguageCopierConfigInterface $config
      *
      * @return array of errors
      */

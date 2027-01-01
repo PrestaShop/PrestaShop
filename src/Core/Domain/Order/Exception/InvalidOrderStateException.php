@@ -42,7 +42,6 @@ class InvalidOrderStateException extends OrderException
     /**
      * @param int $code
      * @param string $message
-     * @param Throwable|null $previous
      */
     public function __construct($code = 0, $message = '', ?Throwable $previous = null)
     {

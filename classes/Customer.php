@@ -1179,7 +1179,6 @@ class CustomerCore extends ObjectModel
      * Get current country or default country
      *
      * @param int $idCustomer
-     * @param Cart|null $cart
      *
      * @return int Country ID
      */

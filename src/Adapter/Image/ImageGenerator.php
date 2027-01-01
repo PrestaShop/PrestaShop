@@ -26,11 +26,7 @@ class ImageGenerator
     }
 
     /**
-     * @param string $imagePath
      * @param ImageType[] $imageTypes
-     * @param int $imageId
-     *
-     * @return bool
      *
      * @throws ImageOptimizationException
      * @throws ImageUploadException
@@ -56,12 +52,6 @@ class ImageGenerator
 
     /**
      * Resizes the image depending on its type
-     *
-     * @param string $filePath
-     * @param ImageType $imageType
-     * @param int $imageId
-     *
-     * @return bool
      */
     protected function resize(string $filePath, ImageType $imageType, int $imageId = 0): bool
     {

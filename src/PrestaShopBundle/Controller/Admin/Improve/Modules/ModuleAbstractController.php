@@ -58,8 +58,6 @@ abstract class ModuleAbstractController extends PrestaShopAdminController
 
     /**
      * Common method for all module related controller for getting the header buttons.
-     *
-     * @return array
      */
     protected function getToolbarButtons(): array
     {

@@ -49,12 +49,6 @@ final class ChangeOrderDeliveryAddressHandler extends AbstractOrderCommandHandle
      */
     private $orderProductQuantityUpdater;
 
-    /**
-     * @param OrderAmountUpdater $orderAmountUpdater
-     * @param OrderDetailUpdater $orderDetailTaxUpdater
-     * @param ContextStateManager $contextStateManager
-     * @param OrderProductQuantityUpdater $orderProductQuantityUpdater
-     */
     public function __construct(
         OrderAmountUpdater $orderAmountUpdater,
         OrderDetailUpdater $orderDetailTaxUpdater,
@@ -104,11 +98,6 @@ final class ChangeOrderDeliveryAddressHandler extends AbstractOrderCommandHandle
         }
     }
 
-    /**
-     * @param Order $order
-     * @param Cart $cart
-     * @param CartProductsComparator $productsComparator
-     */
     private function synchronizeOrderWithCart(
         Order $order,
         Cart $cart,
@@ -135,13 +124,6 @@ final class ChangeOrderDeliveryAddressHandler extends AbstractOrderCommandHandle
         }
     }
 
-    /**
-     * @param CartProductUpdate $productUpdate
-     * @param Order $order
-     * @param Cart $cart
-     *
-     * @return OrderDetail|null
-     */
     private function getOrderDetail(CartProductUpdate $productUpdate, Order $order, Cart $cart): ?OrderDetail
     {
         $combinationId = $productUpdate->getCombinationId() ? $productUpdate->getCombinationId()->getValue() : 0;

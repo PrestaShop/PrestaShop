@@ -35,10 +35,8 @@ final class PaymentRestrictionsConfigurator implements PaymentRestrictionsConfig
     private $paymentModuleProvider;
 
     /**
-     * @param Connection $connection
      * @param string $databasePrefix
      * @param int $shopId
-     * @param PaymentModuleListProviderInterface $paymentModuleProvider
      */
     public function __construct(
         Connection $connection,
@@ -53,8 +51,6 @@ final class PaymentRestrictionsConfigurator implements PaymentRestrictionsConfig
     }
 
     /**
-     * @param array $currencyRestrictions
-     *
      * @return bool|void
      */
     public function configureCurrencyRestrictions(array $currencyRestrictions)
@@ -63,8 +59,6 @@ final class PaymentRestrictionsConfigurator implements PaymentRestrictionsConfig
     }
 
     /**
-     * @param array $countryRestrictions
-     *
      * @return bool|void
      */
     public function configureCountryRestrictions(array $countryRestrictions)
@@ -73,8 +67,6 @@ final class PaymentRestrictionsConfigurator implements PaymentRestrictionsConfig
     }
 
     /**
-     * @param array $groupRestrictions
-     *
      * @return bool|void
      */
     public function configureGroupRestrictions(array $groupRestrictions)
@@ -83,8 +75,6 @@ final class PaymentRestrictionsConfigurator implements PaymentRestrictionsConfig
     }
 
     /**
-     * @param array $carrierRestrictions
-     *
      * @return bool|void
      */
     public function configureCarrierRestrictions(array $carrierRestrictions)
@@ -94,7 +84,6 @@ final class PaymentRestrictionsConfigurator implements PaymentRestrictionsConfig
 
     /**
      * @param string $restrictionType
-     * @param array $restrictions
      */
     private function configureRestrictions($restrictionType, array $restrictions)
     {
@@ -154,8 +143,6 @@ final class PaymentRestrictionsConfigurator implements PaymentRestrictionsConfig
 
     /**
      * Parse data from restrictions.
-     *
-     * @param array $restrictions
      *
      * @return array
      */

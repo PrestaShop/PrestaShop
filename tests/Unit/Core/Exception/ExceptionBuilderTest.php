@@ -22,13 +22,6 @@ class ExceptionBuilderTest extends TestCase
     private const OBJECT_ID = 42;
     private const EXCEPTION_CODE = 51;
 
-    /**
-     * @param Throwable $expectedException
-     * @param string $exceptionClass
-     * @param string $message
-     * @param int $errorCode
-     * @param int|null $objectModelId
-     */
     #[DataProvider('getExceptionValues')]
     public function testBuild(Throwable $expectedException, string $exceptionClass, string $message, int $errorCode = 0, ?Throwable $previousException = null, ?int $objectModelId = null): void
     {

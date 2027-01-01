@@ -24,8 +24,6 @@ class OrderDocumentsForViewing
     private $canGenerateDeliverySlip;
 
     /**
-     * @param bool $canGenerateInvoice
-     * @param bool $canGenerateDeliverySlip
      * @param OrderDocumentForViewing[] $documents
      */
     public function __construct(bool $canGenerateInvoice, bool $canGenerateDeliverySlip, array $documents)
@@ -46,17 +44,11 @@ class OrderDocumentsForViewing
         return $this->documents;
     }
 
-    /**
-     * @return bool
-     */
     public function canGenerateInvoice(): bool
     {
         return $this->canGenerateInvoice;
     }
 
-    /**
-     * @return bool
-     */
     public function canGenerateDeliverySlip(): bool
     {
         return $this->canGenerateDeliverySlip;

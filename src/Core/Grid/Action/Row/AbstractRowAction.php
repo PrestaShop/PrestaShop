@@ -117,8 +117,6 @@ abstract class AbstractRowAction implements RowActionInterface
 
     /**
      * Default action options configuration. You can override it if options are needed.
-     *
-     * @param OptionsResolver $resolver
      */
     protected function configureOptions(OptionsResolver $resolver)
     {
@@ -133,8 +131,6 @@ abstract class AbstractRowAction implements RowActionInterface
 
     /**
      * Resolve action options.
-     *
-     * @param array $options
      */
     private function resolveOptions(array $options = [])
     {

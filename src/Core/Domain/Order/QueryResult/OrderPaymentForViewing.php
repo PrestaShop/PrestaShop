@@ -65,19 +65,6 @@ class OrderPaymentForViewing
      */
     protected $employeeName;
 
-    /**
-     * @param int $paymentId
-     * @param DateTimeImmutable $date
-     * @param string $paymentMethod
-     * @param string $transactionId
-     * @param string $amount
-     * @param string|null $invoiceNumber
-     * @param string $cardNumber
-     * @param string $cardBrand
-     * @param string $cardExpiration
-     * @param string $cardHolder
-     * @param string|null $employeeName
-     */
     public function __construct(
         int $paymentId,
         DateTimeImmutable $date,
@@ -104,89 +91,56 @@ class OrderPaymentForViewing
         $this->employeeName = $employeeName;
     }
 
-    /**
-     * @return int
-     */
     public function getPaymentId(): int
     {
         return $this->paymentId;
     }
 
-    /**
-     * @return DateTimeImmutable
-     */
     public function getDate(): DateTimeImmutable
     {
         return $this->date;
     }
 
-    /**
-     * @return string
-     */
     public function getPaymentMethod(): string
     {
         return $this->paymentMethod;
     }
 
-    /**
-     * @return string
-     */
     public function getTransactionId(): string
     {
         return $this->transactionId;
     }
 
-    /**
-     * @return string
-     */
     public function getAmount(): string
     {
         return $this->amount;
     }
 
-    /**
-     * @return string|null
-     */
     public function getInvoiceNumber(): ?string
     {
         return $this->invoiceNumber;
     }
 
-    /**
-     * @return string
-     */
     public function getCardNumber(): string
     {
         return $this->cardNumber;
     }
 
-    /**
-     * @return string
-     */
     public function getCardBrand(): string
     {
         return $this->cardBrand;
     }
 
-    /**
-     * @return string
-     */
     public function getCardExpiration(): string
     {
         return $this->cardExpiration;
     }
 
-    /**
-     * @return string
-     */
     public function getCardHolder(): string
     {
         return $this->cardHolder;
     }
 
-    /**
-     * @return string|null
-     */
     public function getEmployeeName(): ?string
     {
         return $this->employeeName;

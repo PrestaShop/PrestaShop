@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Command\UpdateCategoryPositionCom
  */
 interface UpdateCategoryPositionHandlerInterface
 {
-    /**
-     * @param UpdateCategoryPositionCommand $command
-     */
     public function handle(UpdateCategoryPositionCommand $command);
 }

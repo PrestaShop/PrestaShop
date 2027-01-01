@@ -28,10 +28,6 @@ final class ThemeProvider implements ThemeProviderInterface
      */
     private $shopThemesRepository;
 
-    /**
-     * @param ThemeRepository $themeRepository
-     * @param Theme $theme
-     */
     public function __construct(ThemeRepository $themeRepository, Theme $theme, ShopThemesNamesProviderInterface $shopThemesRepository)
     {
         $this->themeRepository = $themeRepository;

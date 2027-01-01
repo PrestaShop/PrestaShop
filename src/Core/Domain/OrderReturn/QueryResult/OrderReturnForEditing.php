@@ -54,15 +54,6 @@ class OrderReturnForEditing
 
     /**
      * OrderReturnForEditing constructor.
-     *
-     * @param int $orderReturnId
-     * @param int $customerId
-     * @param string $customerFirstName
-     * @param string $customerLastName
-     * @param int $orderId
-     * @param DateTimeImmutable $orderDate
-     * @param int $orderReturnStateId
-     * @param string $question
      */
     public function __construct(
         int $orderReturnId,
@@ -84,73 +75,46 @@ class OrderReturnForEditing
         $this->question = $question;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderReturnId(): int
     {
         return $this->orderReturnId;
     }
 
-    /**
-     * @return int
-     */
     public function getCustomerId(): int
     {
         return $this->customerId;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderId(): int
     {
         return $this->orderId;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderReturnStateId(): int
     {
         return $this->orderReturnStateId;
     }
 
-    /**
-     * @return string
-     */
     public function getQuestion(): string
     {
         return $this->question;
     }
 
-    /**
-     * @return string
-     */
     public function getCustomerFullName(): string
     {
         return sprintf('%s %s', $this->customerFirstName, $this->customerLastName);
     }
 
-    /**
-     * @return string
-     */
     public function getCustomerFirstName(): string
     {
         return $this->customerFirstName;
     }
 
-    /**
-     * @return string
-     */
     public function getCustomerLastName(): string
     {
         return $this->customerLastName;
     }
 
-    /**
-     * @return DateTimeImmutable
-     */
     public function getOrderDate(): DateTimeImmutable
     {
         return $this->orderDate;

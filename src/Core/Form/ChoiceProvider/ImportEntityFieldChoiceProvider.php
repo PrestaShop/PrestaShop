@@ -26,7 +26,6 @@ final class ImportEntityFieldChoiceProvider implements FormChoiceProviderInterfa
     private $selectedEntity;
 
     /**
-     * @param EntityFieldsProviderFinderInterface $entityFieldsProviderFinder
      * @param int $selectedEntity
      */
     public function __construct(

@@ -20,9 +20,6 @@ final class AttributeGroupGridDataFactory implements GridDataFactoryInterface
      */
     private $attributeDataFactory;
 
-    /**
-     * @param GridDataFactoryInterface $attributeDataFactory
-     */
     public function __construct(GridDataFactoryInterface $attributeDataFactory)
     {
         $this->attributeDataFactory = $attributeDataFactory;
@@ -43,11 +40,6 @@ final class AttributeGroupGridDataFactory implements GridDataFactoryInterface
         );
     }
 
-    /**
-     * @param array $records
-     *
-     * @return array
-     */
     private function modifyRecords(array $records): array
     {
         foreach ($records as &$record) {

@@ -19,11 +19,6 @@ class ModifyAllShopsUtil
      *
      * E.g. if you provide $fieldPath = '[stock][delta_quantity][delta]' and $prefix = 'modify_all_shops_'
      * then the result will be '[stock][delta_quantity][modify_all_shops_delta]'
-     *
-     * @param string $fieldPath
-     * @param string $allShopsPrefix
-     *
-     * @return string
      */
     public static function prefixFieldPathWithAllShops(string $fieldPath, string $allShopsPrefix): string
     {

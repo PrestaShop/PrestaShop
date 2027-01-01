@@ -63,8 +63,6 @@ class LegacyAdminTokenValidator
     /**
      * We manually build the CsrfTokenManager so that it matches the configuration of the on used in the back-office. This way
      * the token storage has the same info and is able to validate the token based on the admin saved token.
-     *
-     * @return CsrfTokenManager
      */
     private function buildCsrfTokenManager(): CsrfTokenManager
     {

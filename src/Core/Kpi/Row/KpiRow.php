@@ -28,9 +28,6 @@ final class KpiRow implements KpiRowInterface
      */
     private $options;
 
-    /**
-     * @param array $options
-     */
     public function __construct(array $options = [])
     {
         $this->options = $options;

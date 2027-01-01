@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\SearchEngine\Command\BulkDeleteSearchEngin
  */
 interface BulkDeleteSearchEngineHandlerInterface
 {
-    /**
-     * @param BulkDeleteSearchEngineCommand $command
-     */
     public function handle(BulkDeleteSearchEngineCommand $command): void;
 }

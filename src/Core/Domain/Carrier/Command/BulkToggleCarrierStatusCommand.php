@@ -28,7 +28,6 @@ class BulkToggleCarrierStatusCommand
 
     /**
      * @param int[] $carrierIds
-     * @param bool $expectedStatus
      *
      * @throws CarrierConstraintException
      */
@@ -47,8 +46,6 @@ class BulkToggleCarrierStatusCommand
     }
 
     /**
-     * @param array $carrierIds
-     *
      * @throws CarrierConstraintException
      */
     private function setCarrierIds(array $carrierIds): void
@@ -58,9 +55,6 @@ class BulkToggleCarrierStatusCommand
         }
     }
 
-    /**
-     * @return bool
-     */
     public function getExpectedStatus(): bool
     {
         return $this->expectedStatus;

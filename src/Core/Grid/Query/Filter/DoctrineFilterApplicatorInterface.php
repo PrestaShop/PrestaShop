@@ -13,10 +13,5 @@ use Doctrine\DBAL\Query\QueryBuilder;
  */
 interface DoctrineFilterApplicatorInterface
 {
-    /**
-     * @param QueryBuilder $qb
-     * @param SqlFilters $filters
-     * @param array $filterValues
-     */
     public function apply(QueryBuilder $qb, SqlFilters $filters, array $filterValues);
 }

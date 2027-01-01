@@ -20,9 +20,6 @@ final class ExportCsvFileWriter implements FileWriterInterface
 {
     private ExportDirectory $exportDirectory;
 
-    /**
-     * @param ExportDirectory $exportDirectory
-     */
     public function __construct(ExportDirectory $exportDirectory)
     {
         $this->exportDirectory = $exportDirectory;

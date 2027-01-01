@@ -29,7 +29,6 @@ final class DoctrinePositionUpdateHandler implements PositionUpdateHandlerInterf
     private $dbPrefix;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
      */
     public function __construct(

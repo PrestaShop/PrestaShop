@@ -278,7 +278,6 @@ abstract class ModuleCore implements ModuleInterface
      * Constructor.
      *
      * @param string|null $name (Deprecated parameter)
-     * @param Context|null $context
      */
     public function __construct($name = null, ?Context $context = null)
     {
@@ -1893,8 +1892,6 @@ abstract class ModuleCore implements ModuleInterface
     }
 
     /**
-     * @return ModuleRepository
-     *
      * @throws ContainerNotFoundException
      */
     private static function getModuleRepository(): ModuleRepository
@@ -3224,8 +3221,6 @@ abstract class ModuleCore implements ModuleInterface
      *
      * @param string $directoryOverride Absolute path of the override directory
      * @param string $directoryPath Absolute path of the overriden file directory
-     *
-     * @return void
      */
     private function createOverrideDirectory(string $directoryOverride, string $directoryPath): void
     {
@@ -3497,11 +3492,6 @@ abstract class ModuleCore implements ModuleInterface
 
     /**
      * Remove override directory tree if the tree is empty
-     *
-     * @param string $directoryOverride
-     * @param string $directoryPath
-     *
-     * @return void
      */
     private function removeOverrideDirectory(string $directoryOverride, string $directoryPath): void
     {
@@ -3664,8 +3654,6 @@ abstract class ModuleCore implements ModuleInterface
      * Access a service from the container (found from the controller or the context
      * depending on cases). It uses ContainerFinder to find the appropriate container.
      *
-     * @param string $serviceName
-     *
      * @return object|null If a container is not available it returns false
      *
      * @throws ServiceCircularReferenceException When a circular reference is detected
@@ -3692,10 +3680,6 @@ abstract class ModuleCore implements ModuleInterface
     /**
      * Check if the container has the requested service, it prevents throwing an ecception when
      * trying to get a service not defined.
-     *
-     * @param string $serviceName
-     *
-     * @return bool
      */
     public function has(string $serviceName): bool
     {
@@ -3722,8 +3706,6 @@ abstract class ModuleCore implements ModuleInterface
      * If you need to detect which kind of container you are using you can check if it is an instance of LegacyContainerInterface,
      * which means it's a legacy/light container.
      *
-     * @return ContainerInterface
-     *
      * @throws ContainerNotFoundException
      */
     public function getContainer(): ContainerInterface
@@ -3748,8 +3730,6 @@ abstract class ModuleCore implements ModuleInterface
     /**
      * Save dashboard configuration
      *
-     * @param array $config
-     *
      * @return array Array of errors
      */
     public function validateDashConfig(array $config)
@@ -3759,8 +3739,6 @@ abstract class ModuleCore implements ModuleInterface
 
     /**
      * Save dashboard configuration
-     *
-     * @param array $config
      *
      * @return bool Determines if the save returns an error
      */
@@ -3781,8 +3759,6 @@ abstract class ModuleCore implements ModuleInterface
 
     /**
      * Returns the declared multistore compatibility level
-     *
-     * @return int
      */
     public function getMultistoreCompatibility(): int
     {

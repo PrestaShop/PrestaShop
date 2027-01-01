@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Image\Command\DeleteProductImageCo
  */
 interface DeleteProductImageHandlerInterface
 {
-    /**
-     * @param DeleteProductImageCommand $command
-     */
     public function handle(DeleteProductImageCommand $command): void;
 }

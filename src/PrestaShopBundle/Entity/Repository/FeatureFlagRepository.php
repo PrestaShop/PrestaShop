@@ -16,8 +16,6 @@ class FeatureFlagRepository extends EntityRepository
     /**
      * Get a feature flag entity by its name.
      *
-     * @param string $featureFlagName
-     *
      * @return FeatureFlag|null return null if feature flag cannot be found
      */
     public function getByName(string $featureFlagName): ?FeatureFlag
@@ -27,10 +25,6 @@ class FeatureFlagRepository extends EntityRepository
 
     /**
      * Check if a feature flag is enabled based on its name (if it doesn't exist false is returned).
-     *
-     * @param string $featureFlagName
-     *
-     * @return bool
      */
     public function isEnabled(string $featureFlagName): bool
     {
@@ -41,10 +35,6 @@ class FeatureFlagRepository extends EntityRepository
 
     /**
      * Check if a feature flag is disabled based on its name (if it doesn't exist true is returned).
-     *
-     * @param string $featureFlagName
-     *
-     * @return bool
      */
     public function isDisabled(string $featureFlagName): bool
     {
@@ -55,8 +45,6 @@ class FeatureFlagRepository extends EntityRepository
 
     /**
      * Enable a feature flag by its flag name.
-     *
-     * @param string $featureFlagName
      */
     public function enable(string $featureFlagName): void
     {
@@ -70,8 +58,6 @@ class FeatureFlagRepository extends EntityRepository
 
     /**
      * Disable a feature flag by its flag name.
-     *
-     * @param string $featureFlagName
      */
     public function disable(string $featureFlagName): void
     {

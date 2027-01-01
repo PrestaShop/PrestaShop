@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Feature\ValueObject\FeatureId;
 interface AddFeatureHandlerInterface
 {
     /**
-     * @param AddFeatureCommand $command
-     *
      * @return FeatureId id of the created feature
      */
     public function handle(AddFeatureCommand $command): FeatureId;

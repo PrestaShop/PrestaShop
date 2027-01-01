@@ -117,9 +117,6 @@ class LayoutVariablesBuilderTest extends TestCase
     }
 
     /**
-     * @param array $expectedVariables
-     * @param LayoutInterface $mailLayout
-     *
      * @return MockObject|HookDispatcherInterface
      */
     private function createHookDispatcherMock(array $expectedVariables, LayoutInterface $mailLayout)
@@ -180,8 +177,6 @@ class LayoutVariablesBuilderTest extends TestCase
     }
 
     /**
-     * @param array $expectedMethods
-     *
      * @return MockObject|LayoutInterface
      */
     private function buildLayoutMock(array $expectedMethods)

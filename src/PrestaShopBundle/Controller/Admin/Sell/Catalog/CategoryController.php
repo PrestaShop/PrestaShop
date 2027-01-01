@@ -62,11 +62,6 @@ class CategoryController extends PrestaShopAdminController
 {
     /**
      * Show categories listing.
-     *
-     * @param Request $request
-     * @param CategoryFilters $filters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('update', request.get('_legacy_controller')) || is_granted('create', request.get('_legacy_controller')) || is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to list this.')]
     public function indexAction(
@@ -117,10 +112,6 @@ class CategoryController extends PrestaShopAdminController
 
     /**
      * Show "Add new" form and handle form submit.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", message: 'You do not have permission to create this.', redirectRoute: 'admin_categories_index')]
     public function createAction(
@@ -178,10 +169,6 @@ class CategoryController extends PrestaShopAdminController
 
     /**
      * Show "Add new root category" page & process adding.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", message: 'You do not have permission to create this.', redirectRoute: 'admin_categories_index')]
     public function createRootAction(
@@ -226,11 +213,6 @@ class CategoryController extends PrestaShopAdminController
 
     /**
      * Show & process category editing.
-     *
-     * @param int $categoryId
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_categories_index')]
     public function editAction(
@@ -309,11 +291,6 @@ class CategoryController extends PrestaShopAdminController
 
     /**
      * Show and process category editing.
-     *
-     * @param int $categoryId
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectRoute: 'admin_categories_index')]
     public function editRootAction(
@@ -388,7 +365,6 @@ class CategoryController extends PrestaShopAdminController
     /**
      * Deletes category cover image.
      *
-     * @param Request $request
      * @param int $categoryId
      *
      * @return RedirectResponse
@@ -415,7 +391,6 @@ class CategoryController extends PrestaShopAdminController
     /**
      * Deletes category thumbnail image.
      *
-     * @param Request $request
      * @param int $categoryId
      *
      * @return RedirectResponse
@@ -480,8 +455,6 @@ class CategoryController extends PrestaShopAdminController
     /**
      * Process bulk action for categories status enabling.
      *
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_categories_index')]
@@ -509,8 +482,6 @@ class CategoryController extends PrestaShopAdminController
     /**
      * Process bulk action for categories status disabling.
      *
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_categories_index')]
@@ -537,8 +508,6 @@ class CategoryController extends PrestaShopAdminController
 
     /**
      * Processes bulk categories deleting.
-     *
-     * @param Request $request
      *
      * @return RedirectResponse
      */
@@ -580,8 +549,6 @@ class CategoryController extends PrestaShopAdminController
     /**
      * Process single category deleting.
      *
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_categories_index')]
@@ -615,10 +582,6 @@ class CategoryController extends PrestaShopAdminController
 
     /**
      * Export filtered categories.
-     *
-     * @param CategoryFilters $filters
-     *
-     * @return Response
      */
     #[DemoRestricted(redirectRoute: 'admin_categories_index')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_categories_index', message: 'You do not have permission to view this.')]
@@ -659,8 +622,6 @@ class CategoryController extends PrestaShopAdminController
     /**
      * Updates category position
      *
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_categories_index')]
@@ -689,11 +650,6 @@ class CategoryController extends PrestaShopAdminController
 
     /**
      * Get Categories formatted like ajax_product_file.php.
-     *
-     * @param int $limit
-     * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('create', 'AdminProducts')")]
     public function getAjaxCategoriesAction(
@@ -711,11 +667,6 @@ class CategoryController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @param Request $request
-     *
-     * @return JsonResponse
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('create', 'AdminProducts')")]
     public function getCategoriesTreeAction(Request $request): JsonResponse
     {
@@ -727,9 +678,6 @@ class CategoryController extends PrestaShopAdminController
 
     /**
      * @param CategoryForTree[] $categoriesTree
-     * @param int $langId
-     *
-     * @return array
      */
     private function formatCategoriesTreeForPresentation(array $categoriesTree, int $langId): array
     {
@@ -754,12 +702,6 @@ class CategoryController extends PrestaShopAdminController
         return $formattedCategories;
     }
 
-    /**
-     * @param Request $request
-     * @param int $categoryId
-     *
-     * @return array
-     */
     private function getCategoryIndexToolbarButtons(Request $request, int $categoryId): array
     {
         $toolbarButtons = [];
@@ -849,8 +791,6 @@ class CategoryController extends PrestaShopAdminController
     }
 
     /**
-     * @param Request $request
-     *
      * @return array
      */
     private function getBulkCategoriesFromRequest(Request $request)
@@ -865,8 +805,6 @@ class CategoryController extends PrestaShopAdminController
     }
 
     /**
-     * @param Request $request
-     *
      * @return bool
      */
     private function requestHasSearchParameters(Request $request)

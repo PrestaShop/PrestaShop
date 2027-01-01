@@ -35,11 +35,7 @@ class StockType extends TranslatorAwareType
     protected $employeeIsoCode;
 
     /**
-     * @param TranslatorInterface $translator
      * @param RouterInterface $router,
-     * @param array $locales
-     * @param FormChoiceProviderInterface $packStockTypeChoiceProvider
-     * @param string $employeeIsoCode
      */
     public function __construct(
         TranslatorInterface $translator,

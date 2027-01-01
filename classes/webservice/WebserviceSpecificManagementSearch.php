@@ -29,8 +29,6 @@ class WebserviceSpecificManagementSearchCore implements WebserviceSpecificManage
      * ------------------------------------------------ */
 
     /**
-     * @param WebserviceOutputBuilder $obj
-     *
      * @return WebserviceSpecificManagementInterface
      */
     public function setObjectOutput(WebserviceOutputBuilder $obj)

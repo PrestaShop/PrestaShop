@@ -26,10 +26,6 @@ class ImageFolderProvider implements UrlProviderInterface
      */
     private $imagesRelativeFolder;
 
-    /**
-     * @param Link $link
-     * @param string $imagesRelativeFolder
-     */
     public function __construct(
         Link $link,
         string $imagesRelativeFolder
@@ -40,8 +36,6 @@ class ImageFolderProvider implements UrlProviderInterface
 
     /**
      * Create a link to product images base folder.
-     *
-     * @return string
      */
     public function getUrl(): string
     {

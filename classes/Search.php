@@ -310,8 +310,6 @@ class SearchCore
      * @param string $expr Search expression
      * @param int $page_number Start from page
      * @param int $page_size Number of products to return
-     * @param $order_by
-     * @param $order_way
      * @param bool $ajax Specifies the return structure of data
      * @param bool $use_cookie unused
      * @param Context $context Context to use when searching data. Current context will be used if missing.

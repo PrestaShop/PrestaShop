@@ -16,10 +16,6 @@ use PrestaShopBundle\Form\Admin\Sell\Product\DataTransformer\RedirectionTargetTr
 
 class RedirectionTargetTransformerTest extends TestCase
 {
-    /**
-     * @param array|null $input
-     * @param array|null $expectedResult
-     */
     #[DataProvider('getTransformValues')]
     public function testTransform(?array $input, ?array $expectedResult): void
     {
@@ -143,10 +139,6 @@ class RedirectionTargetTransformerTest extends TestCase
         ];
     }
 
-    /**
-     * @param array|null $input
-     * @param array|null $expectedResult
-     */
     #[DataProvider('getReverseTransformValues')]
     public function testReverseTransform(?array $input, ?array $expectedResult): void
     {

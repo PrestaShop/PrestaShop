@@ -69,13 +69,6 @@ final class MailPreviewVariablesBuilder
 
     /**
      * MailPreviewVariablesBuilder constructor.
-     *
-     * @param ConfigurationInterface $configuration
-     * @param LegacyContext $legacyContext
-     * @param ContextEmployeeProviderInterface $employeeProvider
-     * @param MailPartialTemplateRenderer $mailPartialTemplateRenderer
-     * @param Locale $locale
-     * @param TranslatorInterface $translatorComponent
      */
     public function __construct(
         ConfigurationInterface $configuration,
@@ -97,8 +90,6 @@ final class MailPreviewVariablesBuilder
     }
 
     /**
-     * @param LayoutInterface $mailLayout
-     *
      * @return array
      *
      * @throws SmartyException
@@ -245,8 +236,6 @@ final class MailPreviewVariablesBuilder
     }
 
     /**
-     * @param Order $order
-     *
      * @return string
      *
      * @throws PrestaShopException
@@ -311,8 +300,6 @@ final class MailPreviewVariablesBuilder
     }
 
     /**
-     * @param Order $order
-     *
      * @return string
      *
      * @throws PrestaShopException
@@ -337,8 +324,6 @@ final class MailPreviewVariablesBuilder
     }
 
     /**
-     * @param Order $order
-     *
      * @return array
      *
      * @throws \PrestaShop\PrestaShop\Core\Localization\Exception\LocalizationException

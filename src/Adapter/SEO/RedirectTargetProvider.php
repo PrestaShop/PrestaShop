@@ -40,11 +40,6 @@ class RedirectTargetProvider
      */
     private $legacyContext;
 
-    /**
-     * @param ProductPreviewRepository $productPreviewRepository
-     * @param CategoryPreviewRepository $categoryPreviewRepository
-     * @param LegacyContext $legacyContext
-     */
     public function __construct(
         ProductPreviewRepository $productPreviewRepository,
         CategoryPreviewRepository $categoryPreviewRepository,
@@ -56,11 +51,6 @@ class RedirectTargetProvider
     }
 
     /**
-     * @param string $redirectType
-     * @param int $redirectTargetId
-     *
-     * @return RedirectTargetInformation|null
-     *
      * @throws CategoryNotFoundException
      * @throws ProductNotFoundException
      */
@@ -87,10 +77,6 @@ class RedirectTargetProvider
     }
 
     /**
-     * @param int $redirectTargetId
-     *
-     * @return RedirectTargetInformation
-     *
      * @throws ProductNotFoundException
      */
     private function getProductTarget(int $redirectTargetId): RedirectTargetInformation
@@ -110,10 +96,6 @@ class RedirectTargetProvider
     }
 
     /**
-     * @param int $redirectTargetId
-     *
-     * @return RedirectTargetInformation
-     *
      * @throws CategoryNotFoundException
      */
     private function getCategoryTarget(int $redirectTargetId): RedirectTargetInformation

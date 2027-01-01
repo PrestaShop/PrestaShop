@@ -19,8 +19,6 @@ use PrestaShop\PrestaShop\Core\Exception\CoreException;
 class CustomizationFieldValidator extends AbstractObjectModelValidator
 {
     /**
-     * @param CustomizationField $customizationField
-     *
      * @throws CoreException
      */
     public function validate(CustomizationField $customizationField): void

@@ -67,19 +67,6 @@ class ProductStockInformation
 
     private ?int $packQuantity;
 
-    /**
-     * @param int $packStockType
-     * @param int $outOfStockType
-     * @param int $quantity
-     * @param int $minimalQuantity
-     * @param int $lowStockThreshold
-     * @param bool $lowStockAlertEnabled
-     * @param array $localizedAvailableNowLabels
-     * @param array $localizedAvailableLaterLabels
-     * @param string $location
-     * @param DateTimeInterface|null $availableDate
-     * @param int|null $packQuantity
-     */
     public function __construct(
         int $packStockType,
         int $outOfStockType,
@@ -106,49 +93,31 @@ class ProductStockInformation
         $this->packQuantity = $packQuantity;
     }
 
-    /**
-     * @return int
-     */
     public function getPackStockType(): int
     {
         return $this->packStockType;
     }
 
-    /**
-     * @return int
-     */
     public function getOutOfStockType(): int
     {
         return $this->outOfStockType;
     }
 
-    /**
-     * @return int
-     */
     public function getQuantity(): int
     {
         return $this->quantity;
     }
 
-    /**
-     * @return int
-     */
     public function getMinimalQuantity(): int
     {
         return $this->minimalQuantity;
     }
 
-    /**
-     * @return int
-     */
     public function getLowStockThreshold(): int
     {
         return $this->lowStockThreshold;
     }
 
-    /**
-     * @return bool
-     */
     public function isLowStockAlertEnabled(): bool
     {
         return $this->lowStockAlertEnabled;
@@ -170,17 +139,11 @@ class ProductStockInformation
         return $this->localizedAvailableLaterLabels;
     }
 
-    /**
-     * @return string
-     */
     public function getLocation(): string
     {
         return $this->location;
     }
 
-    /**
-     * @return DateTimeInterface|null
-     */
     public function getAvailableDate(): ?DateTimeInterface
     {
         return $this->availableDate;
@@ -188,8 +151,6 @@ class ProductStockInformation
 
     /**
      * Dynamic quantity of the pack based on its config and the quantity of its products
-     *
-     * @return int|null
      */
     public function getPackQuantity(): ?int
     {

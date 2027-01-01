@@ -54,10 +54,6 @@ final class GetCustomerCartsHandler extends AbstractCustomerHandler implements G
     }
 
     /**
-     * @param int $customerId
-     *
-     * @return array
-     *
      * @throws LocalizationException
      */
     private function getCarts(int $customerId): array

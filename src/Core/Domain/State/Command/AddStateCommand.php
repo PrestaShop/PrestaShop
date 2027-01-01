@@ -41,13 +41,6 @@ class AddStateCommand
      */
     private $active;
 
-    /**
-     * @param int $countryId
-     * @param int $zoneId
-     * @param string $name
-     * @param string $isoCode
-     * @param bool $active
-     */
     public function __construct(
         int $countryId,
         int $zoneId,
@@ -62,41 +55,26 @@ class AddStateCommand
         $this->active = $active;
     }
 
-    /**
-     * @return CountryId
-     */
     public function getCountryId(): CountryId
     {
         return $this->countryId;
     }
 
-    /**
-     * @return ZoneId
-     */
     public function getZoneId(): ZoneId
     {
         return $this->zoneId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
     public function getIsoCode(): string
     {
         return $this->isoCode;
     }
 
-    /**
-     * @return bool
-     */
     public function isActive(): bool
     {
         return $this->active;

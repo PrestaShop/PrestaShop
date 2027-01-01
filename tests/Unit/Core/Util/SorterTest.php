@@ -14,15 +14,6 @@ use PrestaShop\PrestaShop\Core\Util\Sorter;
 
 class SorterTest extends TestCase
 {
-    /**
-     * @param array $expected
-     * @param array $array
-     * @param string $order
-     * @param string $criteria1
-     * @param string $criteria2
-     *
-     * @return void
-     */
     #[DataProvider('dataProviderNatural')]
     public function testNatural(
         array $expected,

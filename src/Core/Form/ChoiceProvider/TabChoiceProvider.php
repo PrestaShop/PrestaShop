@@ -20,9 +20,6 @@ final class TabChoiceProvider implements FormChoiceProviderInterface
      */
     private $tabs;
 
-    /**
-     * @param array $tabs
-     */
     public function __construct(array $tabs)
     {
         $this->tabs = $tabs;

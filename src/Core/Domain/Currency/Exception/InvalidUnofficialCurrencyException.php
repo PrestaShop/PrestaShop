@@ -29,9 +29,6 @@ class InvalidUnofficialCurrencyException extends CurrencyException
         $this->isoCode = $isoCode;
     }
 
-    /**
-     * @return string
-     */
     public function getIsoCode(): string
     {
         return $this->isoCode;

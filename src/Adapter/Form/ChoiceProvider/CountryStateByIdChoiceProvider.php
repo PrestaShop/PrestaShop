@@ -51,8 +51,6 @@ final class CountryStateByIdChoiceProvider implements ConfigurableFormChoiceProv
 
     /**
      * Configures array parameters and default values
-     *
-     * @param OptionsResolver $resolver
      */
     private function configureOptions(OptionsResolver $resolver)
     {
@@ -63,9 +61,6 @@ final class CountryStateByIdChoiceProvider implements ConfigurableFormChoiceProv
         $this->allowIdCountryGreaterThanZero($resolver);
     }
 
-    /**
-     * @param OptionsResolver $resolver
-     */
     private function allowIdCountryGreaterThanZero(OptionsResolver $resolver)
     {
         $resolver->setAllowedValues('id_country', function ($value) {

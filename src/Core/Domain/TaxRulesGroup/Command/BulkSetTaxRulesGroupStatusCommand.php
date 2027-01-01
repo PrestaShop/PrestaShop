@@ -25,9 +25,6 @@ class BulkSetTaxRulesGroupStatusCommand
     private $expectedStatus;
 
     /**
-     * @param array $taxRulesGroupIds
-     * @param bool $expectedStatus
-     *
      * @throws TaxRulesGroupConstraintException
      */
     public function __construct(array $taxRulesGroupIds, bool $expectedStatus)
@@ -36,9 +33,6 @@ class BulkSetTaxRulesGroupStatusCommand
         $this->setTaxRulesGroupIds($taxRulesGroupIds);
     }
 
-    /**
-     * @return bool
-     */
     public function getExpectedStatus(): bool
     {
         return $this->expectedStatus;

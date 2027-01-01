@@ -25,8 +25,6 @@ class FormHandlerChecker implements FormHandlerInterface
 
     /**
      * AddressFormDataHandlerChecker constructor.
-     *
-     * @param FormHandlerInterface $formHandler
      */
     public function __construct(FormHandlerInterface $formHandler)
     {
@@ -52,9 +50,6 @@ class FormHandlerChecker implements FormHandlerInterface
         return $this->formHandler->handleFor($id, $form);
     }
 
-    /**
-     * @return int|null
-     */
     public function getLastCreatedId(): ?int
     {
         return $this->lastCreatedId;

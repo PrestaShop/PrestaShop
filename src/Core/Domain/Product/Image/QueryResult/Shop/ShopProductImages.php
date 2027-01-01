@@ -26,9 +26,6 @@ class ShopProductImages
         $this->productImageCollection = $productImageCollection;
     }
 
-    /**
-     * @return int
-     */
     public function getShopId(): int
     {
         return $this->shopId;

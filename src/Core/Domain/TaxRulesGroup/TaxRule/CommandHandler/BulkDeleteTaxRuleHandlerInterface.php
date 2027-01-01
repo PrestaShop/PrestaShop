@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\TaxRule\Command\BulkDeleteTa
  */
 interface BulkDeleteTaxRuleHandlerInterface
 {
-    /**
-     * @param BulkDeleteTaxRuleCommand $command
-     */
     public function handle(BulkDeleteTaxRuleCommand $command): void;
 }

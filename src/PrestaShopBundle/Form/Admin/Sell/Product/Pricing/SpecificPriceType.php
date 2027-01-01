@@ -165,8 +165,6 @@ class SpecificPriceType extends TranslatorAwareType
      * Provides choices list with a selected choice only (so it can be shown during page load).
      * All the other choices are retrieved through ajax in javascript side.
      *
-     * @param FormBuilderInterface $builder
-     *
      * @return array<string, int>
      */
     private function getSelectedChoices(FormBuilderInterface $builder): array
@@ -178,11 +176,6 @@ class SpecificPriceType extends TranslatorAwareType
         ];
     }
 
-    /**
-     * @param int $combinationIdValue
-     *
-     * @return string
-     */
     private function getCombinationName(int $combinationIdValue): string
     {
         if (NoCombinationId::NO_COMBINATION_ID === $combinationIdValue) {

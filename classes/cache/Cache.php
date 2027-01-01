@@ -116,8 +116,6 @@ abstract class CacheCore
 
     /**
      * Delete multiple keys from the cache.
-     *
-     * @param array $keyArray
      */
     protected function _deleteMulti(array $keyArray)
     {
@@ -259,8 +257,6 @@ abstract class CacheCore
 
     /**
      * Delete several keys at once from the cache.
-     *
-     * @param array $keyArray
      */
     public function deleteMulti(array $keyArray)
     {

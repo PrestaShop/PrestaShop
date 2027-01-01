@@ -22,8 +22,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 trait CustomizationShopConstraintTrait
 {
     /**
-     * @param ShopConstraint $shopConstraint
-     *
      * @throws InvalidShopConstraintException
      */
     protected function checkShopConstraint(ShopConstraint $shopConstraint): void

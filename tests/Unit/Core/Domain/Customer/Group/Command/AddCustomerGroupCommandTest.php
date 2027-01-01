@@ -16,9 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\Exception\GroupConstraintEx
 
 class AddCustomerGroupCommandTest extends TestCase
 {
-    /**
-     * @param DecimalNumber $reductionPercent
-     */
     #[DataProvider('getValidValues')]
     public function testItWorksWhenProvidingValidReduction(DecimalNumber $reductionPercent): void
     {
@@ -33,9 +30,6 @@ class AddCustomerGroupCommandTest extends TestCase
         );
     }
 
-    /**
-     * @param DecimalNumber $reductionPercent
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenProvidingInvalidReduction(DecimalNumber $reductionPercent): void
     {
@@ -50,9 +44,6 @@ class AddCustomerGroupCommandTest extends TestCase
         );
     }
 
-    /**
-     * @return Generator
-     */
     public static function getValidValues(): Generator
     {
         yield [new DecimalNumber('-0.00')];
@@ -69,9 +60,6 @@ class AddCustomerGroupCommandTest extends TestCase
         yield [new DecimalNumber('100.00')];
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield [new DecimalNumber('-0.001')];

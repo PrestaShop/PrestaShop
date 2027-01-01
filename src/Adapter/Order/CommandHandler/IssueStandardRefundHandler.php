@@ -61,14 +61,6 @@ class IssueStandardRefundHandler extends AbstractOrderCommandHandler implements 
      */
     private $contextStateManager;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     * @param OrderRefundCalculator $orderRefundCalculator
-     * @param OrderSlipCreator $orderSlipCreator
-     * @param VoucherGenerator $voucherGenerator
-     * @param OrderRefundUpdater $refundUpdater
-     * @param ContextStateManager $contextStateManager
-     */
     public function __construct(
         ConfigurationInterface $configuration,
         OrderRefundCalculator $orderRefundCalculator,
@@ -118,10 +110,6 @@ class IssueStandardRefundHandler extends AbstractOrderCommandHandler implements 
         }
     }
 
-    /**
-     * @param IssueStandardRefundCommand $command
-     * @param Order $order
-     */
     private function issueStandardRefund(IssueStandardRefundCommand $command, Order $order): void
     {
         $shippingRefundAmount = new DecimalNumber((string) ($command->refundShippingCost() ? $order->total_shipping_tax_incl : 0));

@@ -58,7 +58,6 @@ final class CategoryCoverImageUploader extends AbstractImageUploader implements 
 
     /**
      * @param int $id
-     * @param UploadedFile $image
      *
      * @throws ImageOptimizationException
      * @throws ImageUploadException

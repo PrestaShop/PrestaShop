@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Theme\Command\DeleteThemeCommand;
  */
 interface DeleteThemeHandlerInterface
 {
-    /**
-     * @param DeleteThemeCommand $command
-     */
     public function handle(DeleteThemeCommand $command);
 }

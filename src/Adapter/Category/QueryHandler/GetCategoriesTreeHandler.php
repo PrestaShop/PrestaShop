@@ -45,12 +45,6 @@ final class GetCategoriesTreeHandler implements GetCategoriesTreeHandlerInterfac
      */
     private $rootCategoryId;
 
-    /**
-     * @param CategoryDisplayNameBuilder $displayNameBuilder
-     * @param ContextStateManager $contextStateManager
-     * @param ShopRepository $shopRepository
-     * @param int $rootCategoryId
-     */
     public function __construct(
         CategoryDisplayNameBuilder $displayNameBuilder,
         ContextStateManager $contextStateManager,
@@ -86,8 +80,6 @@ final class GetCategoriesTreeHandler implements GetCategoriesTreeHandlerInterfac
 
     /**
      * @param array<string, array<string, mixed>> $categories
-     * @param ShopId $shopId
-     * @param LanguageId $langId
      *
      * @return CategoryForTree[]
      */

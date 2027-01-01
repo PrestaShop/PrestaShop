@@ -32,11 +32,6 @@ class ThemeExtractor
     }
 
     /**
-     * @param Theme $theme
-     * @param string|null $locale
-     *
-     * @return MessageCatalogue
-     *
      * @throws Exception
      */
     public function extract(Theme $theme, ?string $locale = null): MessageCatalogue
@@ -57,10 +52,6 @@ class ThemeExtractor
 
     /**
      * Normalizes domains in a catalogue by removing dots
-     *
-     * @param MessageCatalogue $catalogue
-     *
-     * @return MessageCatalogue
      */
     private function normalize(MessageCatalogue $catalogue): MessageCatalogue
     {
@@ -81,11 +72,6 @@ class ThemeExtractor
         return $newCatalogue;
     }
 
-    /**
-     * @param string $domain
-     *
-     * @return string
-     */
     private function normalizeDomain(string $domain): string
     {
         return strtr($domain, ['.' => '']);

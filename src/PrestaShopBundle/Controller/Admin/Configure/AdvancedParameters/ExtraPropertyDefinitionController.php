@@ -48,11 +48,6 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
 {
     /**
      * Displays the extra property definition list grid.
-     *
-     * @param ExtraPropertyDefinitionFilters $filters
-     * @param GridFactoryInterface $gridFactory
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', 'AdminExtraPropertyDefinitions')")]
     public function indexAction(
@@ -75,13 +70,6 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
 
     /**
      * Displays and handles the extra property definition creation form.
-     *
-     * @param Request $request
-     * @param FormBuilderInterface $formBuilder
-     * @param FormHandlerInterface $formHandler
-     * @param AssociationExistenceChecker $associationChecker
-     *
-     * @return Response|RedirectResponse
      */
     #[AdminSecurity("is_granted('create', 'AdminExtraPropertyDefinitions')")]
     public function createAction(
@@ -149,14 +137,6 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
      * Module-owned definitions are not editable: the grid only ever links such rows to
      * viewAction(), but a direct URL visit is still redirected there as a safety net — detected
      * from the form's hidden module_name field, no separate query needed.
-     *
-     * @param int $extraPropertyDefinitionId
-     * @param Request $request
-     * @param FormBuilderInterface $formBuilder
-     * @param FormHandlerInterface $formHandler
-     * @param AssociationExistenceChecker $associationChecker
-     *
-     * @return Response|RedirectResponse
      */
     #[AdminSecurity("is_granted('update', 'AdminExtraPropertyDefinitions')", redirectRoute: 'admin_extra_property_definitions_index')]
     public function editAction(
@@ -223,12 +203,6 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
      * One exception to read-only: the shop association — the single field the Update command
      * accepts on module-owned definitions — is editable through a small standalone form
      * (multistore only), submitted back to this action (POST).
-     *
-     * @param int $extraPropertyDefinitionId
-     * @param Request $request
-     * @param FormBuilderInterface $formBuilder
-     *
-     * @return Response|RedirectResponse
      */
     #[AdminSecurity("is_granted('read', 'AdminExtraPropertyDefinitions')", redirectRoute: 'admin_extra_property_definitions_index')]
     public function viewAction(
@@ -297,10 +271,6 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
 
     /**
      * Deletes one extra property definition but keeps its physical SQL column.
-     *
-     * @param int $extraPropertyDefinitionId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_extra_property_definitions_index')]
     #[AdminSecurity("is_granted('delete', 'AdminExtraPropertyDefinitions')", message: 'You do not have permission to delete this.')]
@@ -311,10 +281,6 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
 
     /**
      * Deletes one extra property definition and also drops its physical SQL column.
-     *
-     * @param int $extraPropertyDefinitionId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_extra_property_definitions_index')]
     #[AdminSecurity("is_granted('delete', 'AdminExtraPropertyDefinitions')", message: 'You do not have permission to delete this.')]
@@ -323,12 +289,6 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
         return $this->doDelete($extraPropertyDefinitionId, true);
     }
 
-    /**
-     * @param int $extraPropertyDefinitionId
-     * @param bool $dropColumn
-     *
-     * @return RedirectResponse
-     */
     private function doDelete(int $extraPropertyDefinitionId, bool $dropColumn): RedirectResponse
     {
         try {
@@ -343,10 +303,6 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
 
     /**
      * Deletes multiple extra property definitions but keeps their physical SQL columns.
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_extra_property_definitions_index')]
     #[AdminSecurity("is_granted('delete', 'AdminExtraPropertyDefinitions')", message: 'You do not have permission to delete this.')]
@@ -357,10 +313,6 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
 
     /**
      * Deletes multiple extra property definitions and also drops their physical SQL columns.
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_extra_property_definitions_index')]
     #[AdminSecurity("is_granted('delete', 'AdminExtraPropertyDefinitions')", message: 'You do not have permission to delete this.')]
@@ -369,12 +321,6 @@ class ExtraPropertyDefinitionController extends PrestaShopAdminController
         return $this->doBulkDelete($request, true);
     }
 
-    /**
-     * @param Request $request
-     * @param bool $dropColumn
-     *
-     * @return RedirectResponse
-     */
     private function doBulkDelete(Request $request, bool $dropColumn): RedirectResponse
     {
         $ids = array_map('intval', $request->request->all('extra_property_definition_bulk_action'));

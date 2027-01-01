@@ -109,8 +109,6 @@ class TaxComputerTest extends KernelTestCase
     }
 
     /**
-     * @param float $taxRate
-     * @param int $countryId
      * @param int[] $stateIds
      *
      * @return int

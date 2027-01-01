@@ -21,10 +21,6 @@ class CombinationStockProperties
      */
     private $location;
 
-    /**
-     * @param StockModification|null $stockModification
-     * @param string|null $location
-     */
     public function __construct(
         ?StockModification $stockModification = null,
         ?string $location = null
@@ -33,17 +29,11 @@ class CombinationStockProperties
         $this->location = $location;
     }
 
-    /**
-     * @return StockModification|null
-     */
     public function getStockModification(): ?StockModification
     {
         return $this->stockModification;
     }
 
-    /**
-     * @return string|null
-     */
     public function getLocation(): ?string
     {
         return $this->location;

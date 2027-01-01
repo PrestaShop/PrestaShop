@@ -25,8 +25,6 @@ class GetCartForOrderCreation
     private $hideDiscounts = false;
 
     /**
-     * @param int $cartId
-     *
      * @throws CartConstraintException
      */
     public function __construct(int $cartId)
@@ -34,17 +32,11 @@ class GetCartForOrderCreation
         $this->cartId = new CartId($cartId);
     }
 
-    /**
-     * @return CartId
-     */
     public function getCartId(): CartId
     {
         return $this->cartId;
     }
 
-    /**
-     * @return bool
-     */
     public function hideDiscounts(): bool
     {
         return $this->hideDiscounts;
@@ -59,10 +51,6 @@ class GetCartForOrderCreation
      * Otherwise,
      * There is one line per product type, any gift products will be included in the quantity of charged products, but the price of gift products will appear as a discount
      * Shipping has its original price, and if it's free, the shipping value will be added as a discount
-     *
-     * @param bool $hideDiscounts
-     *
-     * @return GetCartForOrderCreation
      */
     public function setHideDiscounts(bool $hideDiscounts): self
     {

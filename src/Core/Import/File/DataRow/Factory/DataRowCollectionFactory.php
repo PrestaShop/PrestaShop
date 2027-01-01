@@ -23,9 +23,6 @@ final class DataRowCollectionFactory implements DataRowCollectionFactoryInterfac
      */
     private $fileReader;
 
-    /**
-     * @param FileReaderInterface $fileReader
-     */
     public function __construct(FileReaderInterface $fileReader)
     {
         $this->fileReader = $fileReader;

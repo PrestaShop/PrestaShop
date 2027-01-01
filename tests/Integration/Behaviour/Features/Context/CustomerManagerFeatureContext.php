@@ -138,9 +138,6 @@ class CustomerManagerFeatureContext extends AbstractPrestaShopFeatureContext
      * todo hint: move to domain context?
      *
      * @When I create not existing customer :customerReference with following properties:
-     *
-     * @param string $customerReference
-     * @param TableNode $table
      */
     public function iCreateNotExistingCustomerWithFollowingProperties(string $customerReference, TableNode $table)
     {
@@ -220,9 +217,6 @@ class CustomerManagerFeatureContext extends AbstractPrestaShopFeatureContext
     }
 
     /**
-     * @param string $customerReference
-     * @param string $methodName
-     *
      * @throws Exception
      */
     private function deleteCustomer(string $customerReference, string $methodName): void
@@ -263,8 +257,6 @@ class CustomerManagerFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @When customer ":customerReference" should be soft deleted
-     *
-     * @param string $customerReference
      */
     public function checkSoftDeleted(string $customerReference): void
     {
@@ -414,8 +406,6 @@ class CustomerManagerFeatureContext extends AbstractPrestaShopFeatureContext
     }
 
     /**
-     * @param string $methodName
-     *
      * @throws Exception
      */
     protected function validateDeleteCustomerMethod(string $methodName)

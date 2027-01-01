@@ -24,11 +24,6 @@ final class ProductCombinationQueryBuilder extends AbstractDoctrineQueryBuilder
      */
     private $searchCriteriaApplicator;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -89,11 +84,6 @@ final class ProductCombinationQueryBuilder extends AbstractDoctrineQueryBuilder
         ;
     }
 
-    /**
-     * @param ProductCombinationFilters $productCombinationFilters
-     *
-     * @return QueryBuilder
-     */
     private function getCombinationsQueryBuilder(ProductCombinationFilters $productCombinationFilters): QueryBuilder
     {
         $filters = $productCombinationFilters->getFilters();
@@ -150,12 +140,6 @@ final class ProductCombinationQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * Adds "where" condition for shop or shopGroup depending if the shop is in a shop group with shared stock
      * (reusing legacy logic from StockAvailable::addSqlShopParams)
-     *
-     * @param QueryBuilder $qb
-     * @param string $stockAlias
-     * @param int $shopId
-     *
-     * @return QueryBuilder
      */
     private function addShopCondition(QueryBuilder $qb, string $stockAlias, int $shopId): QueryBuilder
     {
@@ -182,7 +166,6 @@ final class ProductCombinationQueryBuilder extends AbstractDoctrineQueryBuilder
     }
 
     /**
-     * @param int $productId
      * @param array<int, int[]> $attributeGroups
      *
      * @return int[]

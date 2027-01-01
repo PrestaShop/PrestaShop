@@ -83,9 +83,6 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
         return $languages;
     }
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     #[DataProvider('provideShopConstraints')]
     public function testGetConfiguration(ShopConstraint $shopConstraint): void
     {
@@ -123,8 +120,6 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
     /**
      * A value stored before a language existed has no entry for it. Returning it unchanged leaves
      * that language's field empty - the same symptom this fix is about - so the default fills the gap.
-     *
-     * @param ShopConstraint $shopConstraint
      */
     #[DataProvider('provideShopConstraints')]
     public function testGetConfigurationFillsLanguagesMissingFromAStoredValue(ShopConstraint $shopConstraint): void
@@ -153,8 +148,6 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
     /**
      * The case no test covered: nothing stored for the route, so the default has to be
      * offered for every language. It rendered as an empty field instead.
-     *
-     * @param ShopConstraint $shopConstraint
      */
     #[DataProvider('provideShopConstraints')]
     public function testGetConfigurationFallsBackToTheDefaultRouteForEveryLanguage(ShopConstraint $shopConstraint): void
@@ -186,9 +179,6 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
         }
     }
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     #[DataProvider('provideShopConstraints')]
     public function testGetConfigurationAsArray(ShopConstraint $shopConstraint): void
     {
@@ -244,10 +234,6 @@ class UrlSchemaDataConfigurationTest extends AbstractConfigurationTestCase
         $this->assertSame(self::VALID_CONFIGURATION, $result);
     }
 
-    /**
-     * @param string $exception
-     * @param array $values
-     */
     #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {

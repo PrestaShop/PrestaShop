@@ -20,8 +20,6 @@ use PrestaShop\PrestaShop\Core\Repository\AbstractObjectModelRepository;
 class CurrencyRepository extends AbstractObjectModelRepository
 {
     /**
-     * @param CurrencyId $currencyId
-     *
      * @throws CoreException
      * @throws CurrencyNotFoundException
      */
@@ -31,10 +29,6 @@ class CurrencyRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param CurrencyId $currencyId
-     *
-     * @return Currency
-     *
      * @throws CoreException
      * @throws CurrencyNotFoundException
      */
@@ -50,11 +44,6 @@ class CurrencyRepository extends AbstractObjectModelRepository
         return $currency;
     }
 
-    /**
-     * @param CurrencyId $currencyId
-     *
-     * @return string
-     */
     public function getIsoCode(CurrencyId $currencyId): string
     {
         return $this->get($currencyId)->iso_code;

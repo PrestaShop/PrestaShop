@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\Command\BulkToggleCurrenciesStatu
  */
 interface BulkToggleCurrenciesStatusHandlerInterface
 {
-    /**
-     * @param BulkToggleCurrenciesStatusCommand $command
-     */
     public function handle(BulkToggleCurrenciesStatusCommand $command);
 }

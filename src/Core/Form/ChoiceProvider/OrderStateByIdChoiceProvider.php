@@ -41,9 +41,6 @@ final class OrderStateByIdChoiceProvider implements FormChoiceProviderInterface,
 
     /**
      * @param int $langId language ID
-     * @param OrderStateDataProviderInterface $orderStateDataProvider
-     * @param ColorBrightnessCalculator $colorBrightnessCalculator
-     * @param TranslatorInterface $translator
      */
     public function __construct(
         $langId,
@@ -64,8 +61,6 @@ final class OrderStateByIdChoiceProvider implements FormChoiceProviderInterface,
      * - include_deleted (bool, default true): when false, deleted order states are always excluded,
      *   even the one matching current_state
      * - current_state (int): when set, the only deleted order state kept is this one
-     *
-     * @param array $options
      *
      * @return array
      */
@@ -120,8 +115,6 @@ final class OrderStateByIdChoiceProvider implements FormChoiceProviderInterface,
 
     /**
      * Update name for deleted order states
-     *
-     * @return array
      */
     protected function updateOrderStatesNames(array $orderStates): array
     {

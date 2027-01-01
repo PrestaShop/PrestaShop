@@ -40,8 +40,6 @@ class ScopeCheckerListener
      * Check if some scopes were specified in the extraParameters, transform them into a security
      * expression understandable by the Security component and check if the operation is granted,
      * else throw an AccessDeniedException.
-     *
-     * @param RequestEvent $event
      */
     public function onKernelRequest(RequestEvent $event): void
     {

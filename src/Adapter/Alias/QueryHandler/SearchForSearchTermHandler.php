@@ -21,8 +21,6 @@ class SearchForSearchTermHandler implements SearchForSearchTermHandlerInterface
     }
 
     /**
-     * @param SearchForSearchTerm $query
-     *
      * @return string[]
      */
     public function handle(SearchForSearchTerm $query): array

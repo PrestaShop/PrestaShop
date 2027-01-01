@@ -145,11 +145,6 @@ class OthersCatalogueLayersProviderTestCase extends AbstractCatalogueLayersProvi
         $this->assertResultIsAsExpected($expected, $catalogue);
     }
 
-    /**
-     * @param array $databaseContent
-     *
-     * @return CoreCatalogueLayersProvider
-     */
     protected function getProvider(array $databaseContent = []): CoreCatalogueLayersProvider
     {
         $providerDefinition = new OthersProviderDefinition();

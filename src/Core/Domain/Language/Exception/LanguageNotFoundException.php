@@ -20,7 +20,6 @@ class LanguageNotFoundException extends LanguageException
     private $languageId;
 
     /**
-     * @param LanguageId $languageId
      * @param string $message
      * @param int $code
      * @param Exception|null $previous

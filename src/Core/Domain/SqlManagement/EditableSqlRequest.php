@@ -30,7 +30,6 @@ class EditableSqlRequest
     private $sql;
 
     /**
-     * @param SqlRequestId $requestSqlId
      * @param string $name
      * @param string $sql
      *
@@ -72,8 +71,6 @@ class EditableSqlRequest
     }
 
     /**
-     * @param SqlRequestId $sqlRequestId
-     *
      * @return EditableSqlRequest
      */
     private function setSqlRequestId(SqlRequestId $sqlRequestId)

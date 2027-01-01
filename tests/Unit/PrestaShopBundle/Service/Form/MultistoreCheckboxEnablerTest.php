@@ -29,10 +29,6 @@ class MultistoreCheckboxEnablerTest extends TypeTestCase
         parent::setUp();
     }
 
-    /**
-     * @param bool $isMultistoreUsed
-     * @param bool $isAllShopContext
-     */
     #[DataProvider('provideShouldAddMultistoreElements')]
     public function testShouldAddMultistoreElements(bool $isMultistoreUsed, bool $isAllShopContext, bool $expectedValue): void
     {
@@ -46,9 +42,6 @@ class MultistoreCheckboxEnablerTest extends TypeTestCase
         $this->assertEquals($expectedValue, $checkboxEnabler->shouldAddMultistoreElements());
     }
 
-    /**
-     * @return array
-     */
     public function provideShouldAddMultistoreElements(): array
     {
         return [
@@ -85,9 +78,6 @@ class MultistoreCheckboxEnablerTest extends TypeTestCase
         $this->assertArrayHasKey('multistore_dropdown', $multistoreFirstFieldCheckboxOptions);
     }
 
-    /**
-     * @return FormInterface
-     */
     private function getFormToTest(): FormInterface
     {
         $formFactory = Forms::createFormFactoryBuilder()
@@ -136,9 +126,6 @@ class MultistoreCheckboxEnablerTest extends TypeTestCase
         return $shopContextMock;
     }
 
-    /**
-     * @return ShopConfiguration
-     */
     private function createShopConfigurationMock(): ShopConfiguration
     {
         $stub = $this->createMock(ShopConfiguration::class);
@@ -148,9 +135,6 @@ class MultistoreCheckboxEnablerTest extends TypeTestCase
         return $stub;
     }
 
-    /**
-     * @return MultistoreConfigurationDropdownRenderer
-     */
     private function createMultistoreConfigurationDropdownRendererMock(): MultistoreConfigurationDropdownRenderer
     {
         $dropdownRenderer = $this->createMock(MultistoreConfigurationDropdownRenderer::class);

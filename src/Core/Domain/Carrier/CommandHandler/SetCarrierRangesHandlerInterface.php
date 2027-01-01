@@ -16,8 +16,5 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\ValueObject\CarrierId;
  */
 interface SetCarrierRangesHandlerInterface
 {
-    /**
-     * @param SetCarrierRangesCommand $command
-     */
     public function handle(SetCarrierRangesCommand $command): CarrierId;
 }

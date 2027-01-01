@@ -26,9 +26,6 @@ class FormListenerTestCase extends KernelTestCase
     }
 
     /**
-     * @param array $data
-     * @param FormInterface $form
-     *
      * @return MockObject|FormEvent
      */
     protected function createEventMock(array $data, FormInterface $form)
@@ -46,22 +43,13 @@ class FormListenerTestCase extends KernelTestCase
     }
 
     /**
-     * @param string $type
-     * @param array $options
      * @param mixed|null $data
-     *
-     * @return FormInterface
      */
     protected function createForm(string $type, array $options = [], $data = null): FormInterface
     {
         return self::getContainer()->get('form.factory')->create($type, $data, $options);
     }
 
-    /**
-     * @param FormInterface $form
-     * @param string $typeName
-     * @param bool $shouldExist
-     */
     protected function assertFormTypeExistsInForm(FormInterface $form, string $typeName, bool $shouldExist): void
     {
         if ($shouldExist) {
@@ -80,11 +68,6 @@ class FormListenerTestCase extends KernelTestCase
         }
     }
 
-    /**
-     * @param FormInterface $form
-     * @param string $typeName
-     * @param bool $shouldExist
-     */
     protected function assertDataExistsInForm(FormInterface $form, string $typeName, bool $shouldExist): void
     {
         $levels = explode('.', $typeName);
@@ -103,12 +86,6 @@ class FormListenerTestCase extends KernelTestCase
         }
     }
 
-    /**
-     * @param FormInterface $form
-     * @param string $typeName
-     *
-     * @return FormInterface
-     */
     protected function getFormChild(FormInterface $form, string $typeName): FormInterface
     {
         $typeNames = explode('.', $typeName);

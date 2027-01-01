@@ -44,7 +44,6 @@ final class CsvFileReader implements FileReaderInterface, ResumableFileReaderInt
     private $fileOpener;
 
     /**
-     * @param FileOpenerInterface $fileOpener
      * @param string $delimiter
      * @param int $length
      * @param string $enclosure

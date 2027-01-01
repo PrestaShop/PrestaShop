@@ -25,12 +25,6 @@ final class TaxOptionsConfiguration extends AbstractMultistoreConfiguration
      */
     private $productEcotaxResetter;
 
-    /**
-     * @param Configuration $configuration
-     * @param Context $shopContext
-     * @param FeatureInterface $multistoreFeature
-     * @param ProductEcotaxResetterInterface $productEcotaxResetter
-     */
     public function __construct(Configuration $configuration, Context $shopContext, FeatureInterface $multistoreFeature, ProductEcotaxResetterInterface $productEcotaxResetter)
     {
         parent::__construct($configuration, $shopContext, $multistoreFeature);
@@ -81,9 +75,6 @@ final class TaxOptionsConfiguration extends AbstractMultistoreConfiguration
         return [];
     }
 
-    /**
-     * @return OptionsResolver
-     */
     protected function buildResolver(): OptionsResolver
     {
         return (new OptionsResolver())

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Address\Command\DeleteAddressCommand;
  */
 interface DeleteAddressHandlerInterface
 {
-    /**
-     * @param DeleteAddressCommand $command
-     */
     public function handle(DeleteAddressCommand $command);
 }

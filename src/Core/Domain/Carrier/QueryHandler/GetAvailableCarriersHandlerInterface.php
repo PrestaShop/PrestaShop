@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\QueryResult\GetCarriersResult;
 interface GetAvailableCarriersHandlerInterface
 {
     /**
-     * @param GetAvailableCarriers $query
-     *
      * @return GetCarriersResult
      */
     public function handle(GetAvailableCarriers $query);

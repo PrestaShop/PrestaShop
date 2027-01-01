@@ -52,9 +52,6 @@ class SpecificPriceController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @return Response
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function createAction(
         Request $request,
@@ -89,9 +86,6 @@ class SpecificPriceController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @return Response
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function editAction(
         Request $request,
@@ -125,11 +119,6 @@ class SpecificPriceController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param int $specificPriceId
-     *
-     * @return JsonResponse
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function deleteAction(int $specificPriceId): JsonResponse
     {
@@ -174,8 +163,6 @@ class SpecificPriceController extends PrestaShopAdminController
     }
 
     /**
-     * @param SpecificPriceList $specificPriceListForEditing
-     *
      * @return array<int, array<string, mixed>>
      */
     private function formatSpecificPricesList(SpecificPriceList $specificPriceListForEditing): array
@@ -207,12 +194,6 @@ class SpecificPriceController extends PrestaShopAdminController
         return $list;
     }
 
-    /**
-     * @param FixedPriceInterface $fixedPrice
-     * @param string $currencyIsoCode
-     *
-     * @return string
-     */
     private function formatPrice(FixedPriceInterface $fixedPrice, string $currencyIsoCode): string
     {
         if (InitialPrice::isInitialPriceValue((string) $fixedPrice->getValue())) {
@@ -222,13 +203,6 @@ class SpecificPriceController extends PrestaShopAdminController
         return $this->getLanguageContext()->formatPrice((string) $fixedPrice->getValue(), $currencyIsoCode);
     }
 
-    /**
-     * @param string $reductionType
-     * @param DecimalNumber $reductionValue
-     * @param string $currencyIsoCode
-     *
-     * @return string
-     */
     private function formatImpact(string $reductionType, DecimalNumber $reductionValue, string $currencyIsoCode): string
     {
         if ($reductionValue->equalsZero()) {
@@ -245,9 +219,6 @@ class SpecificPriceController extends PrestaShopAdminController
     }
 
     /**
-     * @param DateTimeInterface $from
-     * @param DateTimeInterface $to
-     *
      * @return array<string, string>|null
      */
     private function formatPeriod(DateTimeInterface $from, DateTimeInterface $to): ?array

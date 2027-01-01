@@ -30,10 +30,6 @@ class LocalizationConfigurationType extends TranslatorAwareType
      */
     private $timezoneChoices;
 
-    /**
-     * @param array $languageChoices
-     * @param array $timezoneChoices
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

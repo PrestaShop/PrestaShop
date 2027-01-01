@@ -20,15 +20,6 @@ class SearchProductCombinationFeatureContext extends AbstractCombinationFeatureC
     /**
      * @When I search product ":productReference" combinations by phrase ":searchPhrase" in language ":langIso" for shop ":shopReference" limited to ":limit" results I should see following results:
      *
-     * @param string $productReference
-     * @param string $searchPhrase
-     * @param string $langIso
-     * @param string $shopReference
-     * @param int $limit
-     * @param ProductCombinationsCollection $expectedResults
-     *
-     * @return void
-     *
      * @see transformProductCombinationsResult for $expectedResults type transformation
      */
     public function searchProductCombinationsForShop(
@@ -52,14 +43,6 @@ class SearchProductCombinationFeatureContext extends AbstractCombinationFeatureC
     /**
      * @When I search product ":productReference" combinations by phrase ":searchPhrase" in language ":langIso" for all shops limited to ":limit" results I should see following results:
      *
-     * @param string $productReference
-     * @param string $searchPhrase
-     * @param string $langIso
-     * @param int $limit
-     * @param ProductCombinationsCollection $expectedResults
-     *
-     * @return void
-     *
      * @see transformProductCombinationsResult for $expectedResults type transformation
      */
     public function searchProductCombinationsForAllShops(
@@ -81,8 +64,6 @@ class SearchProductCombinationFeatureContext extends AbstractCombinationFeatureC
 
     /**
      * @Transform table:id reference,combination name
-     *
-     * @return ProductCombinationsCollection
      */
     public function transformProductCombinationsResult(TableNode $tableNode): ProductCombinationsCollection
     {
@@ -101,14 +82,6 @@ class SearchProductCombinationFeatureContext extends AbstractCombinationFeatureC
 
     /**
      * @When I list product ":productReference" combinations in language ":langIso" for shop ":shopReference" limited to ":limit" results I should see following results:
-     *
-     * @param string $productReference
-     * @param string $langIso
-     * @param string $shopReference
-     * @param int $limit
-     * @param ProductCombinationsCollection $expectedResults
-     *
-     * @return void
      *
      * @see transformProductCombinationsResult for $expectedResults type transformation
      */
@@ -130,15 +103,6 @@ class SearchProductCombinationFeatureContext extends AbstractCombinationFeatureC
     }
 
     /**
-     * @param string $productReference
-     * @param string $searchPhrase
-     * @param string $langIso
-     * @param ShopConstraint $shopConstraint
-     * @param int $limit
-     * @param ProductCombinationsCollection $expectedResults
-     *
-     * @return void
-     *
      * @see transformProductCombinationsResult for $expectedResults type transformation
      */
     private function searchProductCombinations(

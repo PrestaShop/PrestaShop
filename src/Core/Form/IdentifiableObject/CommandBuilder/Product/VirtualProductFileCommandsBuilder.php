@@ -45,10 +45,7 @@ final class VirtualProductFileCommandsBuilder implements ProductCommandsBuilderI
     }
 
     /**
-     * @param ProductId $productId
      * @param array<string, mixed> $virtualProductFileData
-     *
-     * @return AddVirtualProductFileCommand|null
      */
     public function buildAddCommand(ProductId $productId, array $virtualProductFileData): ?AddVirtualProductFileCommand
     {
@@ -77,8 +74,6 @@ final class VirtualProductFileCommandsBuilder implements ProductCommandsBuilderI
 
     /**
      * @param array<string, mixed> $virtualProductFileData
-     *
-     * @return UpdateVirtualProductFileCommand|null
      */
     private function buildUpdateCommand(array $virtualProductFileData): ?UpdateVirtualProductFileCommand
     {
@@ -118,8 +113,6 @@ final class VirtualProductFileCommandsBuilder implements ProductCommandsBuilderI
 
     /**
      * @param array<string, mixed> $virtualProductFileData
-     *
-     * @return DeleteVirtualProductFileCommand|null
      */
     private function buildDeleteCommand(array $virtualProductFileData): ?DeleteVirtualProductFileCommand
     {

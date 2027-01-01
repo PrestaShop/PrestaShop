@@ -31,9 +31,7 @@ class FeatureFormDataProvider implements FormDataProviderInterface
     private $defaultShopAssociation;
 
     /**
-     * @param CommandBusInterface $queryBus
      * @param bool $isMultistoreFeatureActive
-     * @param array $defaultShopAssociation
      */
     public function __construct(
         CommandBusInterface $queryBus,

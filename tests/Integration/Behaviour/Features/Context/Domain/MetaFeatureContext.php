@@ -122,8 +122,6 @@ class MetaFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param array $data
-     *
      * @return array
      */
     private function getWithDefaultLanguage(array $data)

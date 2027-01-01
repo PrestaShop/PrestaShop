@@ -31,17 +31,12 @@ final class AssignProductToCategoryHandler extends AbstractObjectModelHandler im
         $this->productRepository = $productRepository;
     }
 
-    /**
-     * @param AssignProductToCategoryCommand $command
-     */
     public function handle(AssignProductToCategoryCommand $command)
     {
         $this->assignProductToCategory($command);
     }
 
     /**
-     * @param AssignProductToCategoryCommand $command
-     *
      * @throws CannotAssignProductToCategoryException
      */
     private function assignProductToCategory(AssignProductToCategoryCommand $command)

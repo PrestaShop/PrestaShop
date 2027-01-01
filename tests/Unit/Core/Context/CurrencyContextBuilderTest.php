@@ -25,12 +25,6 @@ class CurrencyContextBuilderTest extends ContextBuilderTestCase
     private const FR_ID = 5;
     private const NON_EXISTENT_LANGUAGE_ID = 42;
 
-    /**
-     * @param int $languageId
-     * @param string $expectedName
-     * @param string $expectedSymbol
-     * @param string $expectedPattern
-     */
     #[DataProvider('getCurrencyValues')]
     public function testBuild(int $languageId, string $expectedName, string $expectedSymbol, string $expectedPattern): void
     {

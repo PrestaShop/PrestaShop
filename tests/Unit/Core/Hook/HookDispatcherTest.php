@@ -120,8 +120,6 @@ class HookDispatcherTest extends TestCase
 
     /**
      * The event dispatcher puts every parameter dispatched in an array.
-     *
-     * @param array $parameters
      */
     private function createRenderingHookEvent(array $parameters = []): RenderingHookEvent
     {

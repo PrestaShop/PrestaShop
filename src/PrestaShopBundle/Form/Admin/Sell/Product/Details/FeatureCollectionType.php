@@ -28,8 +28,6 @@ class FeatureCollectionType extends CollectionType
 
     /**
      * Change block prefix for theme override.
-     *
-     * @return string
      */
     public function getBlockPrefix(): string
     {

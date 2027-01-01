@@ -22,9 +22,6 @@ class DeleteFeatureCommand
         $this->featureId = new FeatureId($featureId);
     }
 
-    /**
-     * @return FeatureId
-     */
     public function getFeatureId(): FeatureId
     {
         return $this->featureId;

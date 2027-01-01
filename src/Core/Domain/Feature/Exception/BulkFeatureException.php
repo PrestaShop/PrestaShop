@@ -21,9 +21,6 @@ class BulkFeatureException extends FeatureException implements BulkCommandExcept
 
     /**
      * @param Throwable[] $exceptions
-     * @param string $message
-     * @param int $code
-     * @param Throwable|null $previous
      */
     public function __construct(
         array $exceptions,

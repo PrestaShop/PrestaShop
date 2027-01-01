@@ -118,9 +118,6 @@ class PhpParametersTest extends TestCase
      *            'a' => '127.0.0.1',\n
      *            'c_d' => '1234',\n
      *       ),\n
-     *
-     * @param string $fileContent1
-     * @param string $fileContent2
      */
     protected function assertParametersPhpFileContentAreEqual(string $fileContent1, string $fileContent2): void
     {

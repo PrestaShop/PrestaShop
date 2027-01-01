@@ -26,9 +26,6 @@ class SearchAttachment
         $this->searchPhrase = $searchPhrase;
     }
 
-    /**
-     * @return string
-     */
     public function getSearchPhrase(): string
     {
         return $this->searchPhrase;

@@ -18,26 +18,18 @@ class CartRuleId
      */
     private $cartRuleId;
 
-    /**
-     * @param int $cartRuleId
-     */
     public function __construct(int $cartRuleId)
     {
         $this->assertIsPositiveInt($cartRuleId);
         $this->cartRuleId = $cartRuleId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->cartRuleId;
     }
 
     /**
-     * @param int $value
-     *
      * @throws CartRuleConstraintException
      */
     private function assertIsPositiveInt(int $value): void

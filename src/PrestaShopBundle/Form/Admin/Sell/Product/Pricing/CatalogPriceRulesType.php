@@ -31,10 +31,6 @@ class CatalogPriceRulesType extends TranslatorAwareType
 
     /**
      * PricingType constructor.
-     *
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param LegacyContext $legacyContext
      */
     public function __construct(
         TranslatorInterface $translator,

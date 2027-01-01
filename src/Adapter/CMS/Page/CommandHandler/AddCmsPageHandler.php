@@ -45,8 +45,6 @@ final class AddCmsPageHandler extends AbstractCmsPageHandler implements AddCmsPa
     }
 
     /**
-     * @param AddCmsPageCommand $command
-     *
      * @return CMS
      */
     protected function createCmsFromCommand(AddCmsPageCommand $command)

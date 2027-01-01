@@ -19,8 +19,6 @@ class CombinationId implements CombinationIdInterface
     private $combinationId;
 
     /**
-     * @param int $combinationId
-     *
      * @throws CombinationConstraintException
      */
     public function __construct(int $combinationId)
@@ -29,17 +27,12 @@ class CombinationId implements CombinationIdInterface
         $this->combinationId = $combinationId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->combinationId;
     }
 
     /**
-     * @param int $value
-     *
      * @throws CombinationConstraintException
      */
     private function assertValueIsPositive(int $value)

@@ -45,10 +45,6 @@ class ProductIndexationUpdater
     /**
      * Checks if one of the updated fields is used for the indexation, if one of them is
      * then a new indexation is needed.
-     *
-     * @param array $updatedFields
-     *
-     * @return bool
      */
     public function isIndexationNeeded(array $updatedFields): bool
     {
@@ -74,11 +70,6 @@ class ProductIndexationUpdater
         return false;
     }
 
-    /**
-     * @param Product $product
-     *
-     * @return bool
-     */
     public function isVisibleOnSearch(Product $product): bool
     {
         return in_array(
@@ -88,8 +79,6 @@ class ProductIndexationUpdater
     }
 
     /**
-     * @param Product $product
-     *
      * @throws CannotUpdateProductException
      * @throws CoreException
      */
@@ -107,8 +96,6 @@ class ProductIndexationUpdater
     }
 
     /**
-     * @param int $productId
-     *
      * @throws CannotUpdateProductException
      * @throws CoreException
      */
@@ -148,9 +135,6 @@ class ProductIndexationUpdater
     }
 
     /**
-     * @param int $productId
-     * @param ShopConstraint $shopConstraint
-     *
      * @throws CoreException
      */
     private function removeProductIndexes(int $productId, ShopConstraint $shopConstraint): void

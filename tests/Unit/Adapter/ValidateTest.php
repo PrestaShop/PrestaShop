@@ -71,7 +71,6 @@ class ValidateTest extends TestCase
     }
 
     /**
-     * @param bool $expected
      * @param mixed $value
      */
     #[DataProvider('isUnsignedIntProvider')]
@@ -98,23 +97,12 @@ class ValidateTest extends TestCase
         ];
     }
 
-    /**
-     * @param bool $expected
-     * @param string $objectClassName
-     */
     #[DataProvider('isValidObjectClassNameDataProvider')]
     public function testisValidObjectClassName(bool $expected, string $objectClassName): void
     {
         $this->assertSame($expected, $this->validate->isValidObjectClassName($objectClassName));
     }
 
-    /**
-     * @param string $html
-     * @param bool $allowFrame
-     * @param $expectedResult
-     *
-     * @return void
-     */
     #[DataProvider('isCleanHtmlDataProvider')]
     public function testIsCleanHtml(string $html, bool $allowFrame, $expectedResult): void
     {

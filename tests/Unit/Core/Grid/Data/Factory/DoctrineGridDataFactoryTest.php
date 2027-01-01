@@ -61,9 +61,6 @@ class DoctrineGridDataFactoryTest extends TestCase
         );
     }
 
-    /**
-     * @return DoctrineQueryBuilderInterface
-     */
     private function createDoctrineQueryBuilderMock(): DoctrineQueryBuilderInterface
     {
         $result = $this->createMock(Result::class);
@@ -100,9 +97,6 @@ class DoctrineGridDataFactoryTest extends TestCase
         return $doctrineQueryBuilder;
     }
 
-    /**
-     * @return HookDispatcherInterface
-     */
     private function createHookDispatcherMock(): HookDispatcherInterface
     {
         $hookDispatcher = $this->createMock(HookDispatcherInterface::class);
@@ -114,9 +108,6 @@ class DoctrineGridDataFactoryTest extends TestCase
         return $hookDispatcher;
     }
 
-    /**
-     * @return QueryParserInterface
-     */
     private function createQueryParserMock(): QueryParserInterface
     {
         $queryParser = $this->getMockBuilder(QueryParserInterface::class)

@@ -31,7 +31,6 @@ final class CategoryGridFactoryDecorator implements GridFactoryInterface
     private $filterFormFactory;
 
     /**
-     * @param GridFactoryInterface $categoryGridFactory
      * @param GridFilterFormFactoryInterface $filterFormFactory optional
      *
      * $filterFormFactory is optional in order to comply with SemVer
@@ -71,8 +70,6 @@ final class CategoryGridFactoryDecorator implements GridFactoryInterface
     }
 
     /**
-     * @param array $filters
-     *
      * @return bool
      */
     private function isHomeCategory(array $filters)
@@ -85,7 +82,6 @@ final class CategoryGridFactoryDecorator implements GridFactoryInterface
      * Position can only be changed when grid is
      * ordered by "position" in "asc" way.
      *
-     * @param SearchCriteriaInterface $searchCriteria
      * @param GridInterface $categoryGrid
      */
     private function removePositionDragColumnIfEligible(
@@ -102,7 +98,6 @@ final class CategoryGridFactoryDecorator implements GridFactoryInterface
 
     /**
      * @param GridInterface $categoryGrid
-     * @param array $filters
      */
     private function injectCategoryIdIntoSearchTypeOptions($categoryGrid, array $filters)
     {
@@ -117,9 +112,6 @@ final class CategoryGridFactoryDecorator implements GridFactoryInterface
     }
 
     /**
-     * @param SearchCriteriaInterface $searchCriteria
-     * @param GridInterface $categoryGrid
-     *
      * @return FormInterface
      */
     private function rebuildFilterForm(

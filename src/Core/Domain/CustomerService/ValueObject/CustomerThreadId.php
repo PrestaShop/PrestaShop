@@ -30,9 +30,6 @@ class CustomerThreadId
         $this->customerThreadId = $customerThreadId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->customerThreadId;

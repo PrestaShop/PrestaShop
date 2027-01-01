@@ -58,13 +58,6 @@ class GetEditableCombinationsList
     private $orderWay;
 
     /**
-     * @param int $productId
-     * @param int $languageId
-     * @param ShopConstraint $shopConstraint
-     * @param int|null $limit
-     * @param int|null $offset
-     * @param string|null $orderBy
-     * @param string|null $orderWay
      * @param array<string, mixed> $filters
      */
     public function __construct(
@@ -87,57 +80,36 @@ class GetEditableCombinationsList
         $this->orderWay = $orderWay;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return LanguageId
-     */
     public function getLanguageId(): LanguageId
     {
         return $this->languageId;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;
     }
 
-    /**
-     * @return string|null
-     */
     public function getOrderBy(): ?string
     {
         return $this->orderBy;
     }
 
-    /**
-     * @return string|null
-     */
     public function getOrderWay(): ?string
     {
         return $this->orderWay;
     }
 
-    /**
-     * @return int|null
-     */
     public function getLimit(): ?int
     {
         return $this->limit;
     }
 
-    /**
-     * @return int|null
-     */
     public function getOffset(): ?int
     {
         return $this->offset;

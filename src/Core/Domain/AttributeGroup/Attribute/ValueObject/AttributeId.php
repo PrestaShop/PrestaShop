@@ -19,8 +19,6 @@ final class AttributeId
     private int $attributeId;
 
     /**
-     * @param int $attributeId
-     *
      * @throws AttributeConstraintException
      */
     public function __construct(int $attributeId)
@@ -29,9 +27,6 @@ final class AttributeId
         $this->attributeId = $attributeId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->attributeId;

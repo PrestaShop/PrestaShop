@@ -27,10 +27,6 @@ class PricesAssertionFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @Then product :productReference should have following prices information for shop(s) :shopReference:
-     *
-     * @param string $productReference
-     * @param string $shopReferences
-     * @param TableNode $tableNode
      */
     public function assertPriceFieldsForShops(string $productReference, string $shopReferences, TableNode $tableNode): void
     {
@@ -50,9 +46,6 @@ class PricesAssertionFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have following prices information:
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
      */
     public function assertPriceFields(string $productReference, TableNode $tableNode): void
     {
@@ -64,9 +57,6 @@ class PricesAssertionFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have following front office prices:
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
      */
     public function assertFrontOfficePriceFields(string $productReference, TableNode $tableNode): void
     {
@@ -97,8 +87,6 @@ class PricesAssertionFeatureContext extends AbstractProductFeatureContext
     /**
      * Gets product properties through the legacy front-office product assembler.
      *
-     * @param string $productReference
-     *
      * @return array<string, mixed>
      */
     private function getFrontOfficeProductProperties(string $productReference): array
@@ -118,11 +106,6 @@ class PricesAssertionFeatureContext extends AbstractProductFeatureContext
         return $productProperties;
     }
 
-    /**
-     * @param ProductPricesInformation $pricesInfo
-     * @param array $data
-     * @param string|null $shopReference
-     */
     protected function assertPricesInfos(ProductPricesInformation $pricesInfo, array $data, ?string $shopReference = null): void
     {
         $shopErrorMessage = !empty($shopReference) ? sprintf(' for shop %s', $shopReference) : '';
@@ -158,11 +141,6 @@ class PricesAssertionFeatureContext extends AbstractProductFeatureContext
         Assert::assertEmpty($data, sprintf('Some provided product price fields haven\'t been asserted%s: %s', $shopErrorMessage, var_export($data, true)));
     }
 
-    /**
-     * @param array $data
-     * @param ProductPricesInformation $pricesInfo
-     * @param string $shopErrorMessage
-     */
     private function assertTaxRulesGroup(array &$data, ProductPricesInformation $pricesInfo, string $shopErrorMessage): void
     {
         if (!isset($data['tax rules group'])) {
@@ -192,11 +170,6 @@ class PricesAssertionFeatureContext extends AbstractProductFeatureContext
         unset($data['tax rules group']);
     }
 
-    /**
-     * @param array $expectedPrices
-     * @param ProductPricesInformation $actualPrices
-     * @param string $shopErrorMessage
-     */
     protected function assertNumberPriceFields(array &$expectedPrices, ProductPricesInformation $actualPrices, string $shopErrorMessage)
     {
         $numberPriceFields = [

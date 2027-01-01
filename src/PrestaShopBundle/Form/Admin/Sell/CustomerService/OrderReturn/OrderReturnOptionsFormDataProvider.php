@@ -19,9 +19,6 @@ final class OrderReturnOptionsFormDataProvider implements FormDataProviderInterf
      */
     private $optionsDataConfiguration;
 
-    /**
-     * @param DataConfigurationInterface $optionsDataConfiguration
-     */
     public function __construct(DataConfigurationInterface $optionsDataConfiguration)
     {
         $this->optionsDataConfiguration = $optionsDataConfiguration;

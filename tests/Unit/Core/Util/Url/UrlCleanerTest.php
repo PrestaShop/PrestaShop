@@ -14,11 +14,6 @@ use PrestaShop\PrestaShop\Core\Util\Url\UrlCleaner;
 
 class UrlCleanerTest extends TestCase
 {
-    /**
-     * @param string $url
-     * @param array $removedParams
-     * @param string $expectedUrl
-     */
     #[DataProvider('getUrlsToClean')]
     public function testCleanUrl(string $url, array $removedParams, string $expectedUrl): void
     {

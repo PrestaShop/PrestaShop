@@ -26,8 +26,6 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderNotFoundException;
 final class SetInternalOrderNoteHandler extends AbstractOrderHandler implements SetInternalOrderNoteHandlerInterface
 {
     /**
-     * @param SetInternalOrderNoteCommand $command
-     *
      * @throws OrderNotFoundException
      */
     public function handle(SetInternalOrderNoteCommand $command)

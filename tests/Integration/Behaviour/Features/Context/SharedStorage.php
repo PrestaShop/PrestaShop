@@ -81,11 +81,6 @@ class SharedStorage
         $this->latestKey = $key;
     }
 
-    /**
-     * @param string $key
-     *
-     * @return bool
-     */
     public function exists(string $key): bool
     {
         return isset($this->storage[$key]);

@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\Alias\Query\SearchForSearchTerm;
 interface SearchForSearchTermHandlerInterface
 {
     /**
-     * @param SearchForSearchTerm $query
-     *
      * @return string[]
      */
     public function handle(SearchForSearchTerm $query): array;

@@ -10,10 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\OrderReturn\Command\UpdateOrderReturnState
 
 interface UpdateOrderReturnStateHandlerInterface
 {
-    /**
-     * @param UpdateOrderReturnStateCommand $command
-     *
-     * @return void
-     */
     public function handle(UpdateOrderReturnStateCommand $command): void;
 }

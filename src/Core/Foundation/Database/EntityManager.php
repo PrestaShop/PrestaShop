@@ -82,8 +82,6 @@ class EntityManager
     /**
      * Flush entity to DB.
      *
-     * @param EntityInterface $entity
-     *
      * @return $this
      */
     public function save(EntityInterface $entity)
@@ -95,8 +93,6 @@ class EntityManager
 
     /**
      * DElete entity from DB.
-     *
-     * @param EntityInterface $entity
      *
      * @return $this
      */

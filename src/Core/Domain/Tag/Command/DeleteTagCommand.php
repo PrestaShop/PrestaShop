@@ -20,17 +20,11 @@ class DeleteTagCommand
      */
     private $tagId;
 
-    /**
-     * @param int $tagId
-     */
     public function __construct(int $tagId)
     {
         $this->tagId = new TagId($tagId);
     }
 
-    /**
-     * @return TagId
-     */
     public function getTagId(): TagId
     {
         return $this->tagId;

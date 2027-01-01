@@ -18,9 +18,6 @@ final class CustomizationFieldTypeChoiceProvider implements FormChoiceProviderIn
      */
     private $translator;
 
-    /**
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         TranslatorInterface $translator
     ) {

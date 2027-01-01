@@ -46,12 +46,6 @@ class UpdateProductHandler implements UpdateProductHandlerInterface
      */
     private $cartRuleDisablerService;
 
-    /**
-     * @param ProductFillerInterface $productUpdatablePropertyFiller
-     * @param ProductRepository $productRepository
-     * @param ProductIndexationUpdater $productIndexationUpdater
-     * @param CartRuleDisablerService $cartRuleDisablerService
-     */
     public function __construct(
         ProductFillerInterface $productUpdatablePropertyFiller,
         ProductRepository $productRepository,
@@ -64,9 +58,6 @@ class UpdateProductHandler implements UpdateProductHandlerInterface
         $this->cartRuleDisablerService = $cartRuleDisablerService;
     }
 
-    /**
-     * @param UpdateProductCommand $command
-     */
     public function handle(UpdateProductCommand $command): void
     {
         $shopConstraint = $command->getShopConstraint();

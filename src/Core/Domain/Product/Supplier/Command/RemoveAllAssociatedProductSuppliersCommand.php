@@ -23,17 +23,11 @@ class RemoveAllAssociatedProductSuppliersCommand
      */
     private $productId;
 
-    /**
-     * @param int $productId
-     */
     public function __construct(int $productId)
     {
         $this->productId = new ProductId($productId);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;

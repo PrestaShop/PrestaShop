@@ -26,17 +26,11 @@ class UpdateTabStatusByClassNameCommand
         $this->status = $status;
     }
 
-    /**
-     * @return bool
-     */
     public function isStatus(): bool
     {
         return $this->status;
     }
 
-    /**
-     * @return string
-     */
     public function getClassName(): string
     {
         return $this->className;

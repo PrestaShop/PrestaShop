@@ -160,8 +160,6 @@ class CartRuleCore extends ObjectModel
 
     /**
      * Get the discount type string from id_cart_rule_type
-     *
-     * @return string|null
      */
     public function getType(): ?string
     {
@@ -565,10 +563,6 @@ class CartRuleCore extends ObjectModel
 
     /**
      * Get all (inactive too) CartRules for a given customer
-     *
-     * @param int $customerId
-     *
-     * @return array
      */
     public static function getAllCustomerCartRules(
         int $customerId
@@ -1117,7 +1111,6 @@ class CartRuleCore extends ObjectModel
     /**
      * Checks if the products chosen by the customer are usable with the cart rule.
      *
-     * @param CartCore $cart
      * @param bool $returnProducts [default=false]
      *                             If true, this method will return an array of eligible products.
      *                             Otherwise, it returns TRUE on success and string|false on errors (depending on the value of $displayError)
@@ -2024,7 +2017,6 @@ class CartRuleCore extends ObjectModel
      * Automatically add this CartRule to the Cart.
      *
      * @param Context|null $context Context instance
-     * @param bool $useOrderPrices
      */
     public static function autoAddToCart(?Context $context = null, bool $useOrderPrices = false)
     {
@@ -2099,7 +2091,6 @@ class CartRuleCore extends ObjectModel
      * Automatically remove this CartRule from the Cart.
      *
      * @param Context|null $context Context instance
-     * @param bool $useOrderPrice
      *
      * @return array Error messages
      */

@@ -34,11 +34,6 @@ class AttributeGroupController extends PrestaShopAdminController
 {
     /**
      * Displays Attribute groups page
-     *
-     * @param Request $request
-     * @param AttributeGroupFilters $attributeGroupFilters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -63,11 +58,6 @@ class AttributeGroupController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param Request $request
-     *
-     * @return Response
-     */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", message: 'You do not have permission to create this.')]
     public function createAction(
         Request $request,
@@ -100,11 +90,6 @@ class AttributeGroupController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @param int $attributeGroupId
-     *
-     * @return Response
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to update this.')]
     public function editAction(
         Request $request,
@@ -147,11 +132,6 @@ class AttributeGroupController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @param AttributeGroupFilters $filters
-     *
-     * @return CsvResponse
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to export this.')]
     public function exportAction(
         AttributeGroupFilters $filters,
@@ -185,10 +165,6 @@ class AttributeGroupController extends PrestaShopAdminController
 
     /**
      * Updates attribute groups positioning order
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_attribute_groups_index')]
     public function updatePositionAction(
@@ -267,8 +243,6 @@ class AttributeGroupController extends PrestaShopAdminController
     /**
      * Deletes multiple attribute groups by provided ids from request
      *
-     * @param Request $request
-     *
      * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_attribute_groups_index')]
@@ -290,8 +264,6 @@ class AttributeGroupController extends PrestaShopAdminController
     }
 
     /**
-     * @param Request $request
-     *
      * @return array
      */
     private function getAttributeGroupIdsFromRequest(Request $request)

@@ -45,9 +45,7 @@ class InvalidCancelProductException extends OrderException
 
     /**
      * @param int $code
-     * @param int $refundableQuantity
      * @param string $message
-     * @param Throwable|null $previous
      */
     public function __construct($code = 0, int $refundableQuantity = 0, $message = '', ?Throwable $previous = null)
     {
@@ -55,9 +53,6 @@ class InvalidCancelProductException extends OrderException
         $this->refundableQuantity = $refundableQuantity;
     }
 
-    /**
-     * @return int
-     */
     public function getRefundableQuantity(): int
     {
         return $this->refundableQuantity;

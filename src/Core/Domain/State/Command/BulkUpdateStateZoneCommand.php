@@ -25,7 +25,6 @@ class BulkUpdateStateZoneCommand
 
     /**
      * @param int[] $stateIds
-     * @param int $newZoneId
      */
     public function __construct(array $stateIds, int $newZoneId)
     {
@@ -45,9 +44,6 @@ class BulkUpdateStateZoneCommand
         return $this->stateIds;
     }
 
-    /**
-     * @return int
-     */
     public function getNewZoneId(): int
     {
         return $this->newZoneId;

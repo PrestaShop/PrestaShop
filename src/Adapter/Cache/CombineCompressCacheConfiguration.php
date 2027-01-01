@@ -141,8 +141,6 @@ class CombineCompressCacheConfiguration implements DataConfigurationInterface
 
     /**
      * Update Cache version of assets if needed.
-     *
-     * @param array $configuration
      */
     private function updateCachesVersionsIfNeeded(array $configuration)
     {

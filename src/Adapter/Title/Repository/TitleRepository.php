@@ -28,9 +28,6 @@ class TitleRepository extends AbstractObjectModelRepository
      */
     private $titleValidator;
 
-    /**
-     * @param TitleValidator $titleValidator
-     */
     public function __construct(
         TitleValidator $titleValidator
     ) {
@@ -38,10 +35,6 @@ class TitleRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param TitleId $titleId
-     *
-     * @return Gender
-     *
      * @throws CoreException
      * @throws TitleNotFoundException
      */
@@ -57,12 +50,6 @@ class TitleRepository extends AbstractObjectModelRepository
         return $title;
     }
 
-    /**
-     * @param Gender $title
-     * @param int $errorCode
-     *
-     * @return TitleId
-     */
     public function add(Gender $title, int $errorCode = 0): TitleId
     {
         $this->titleValidator->validate($title);
@@ -75,11 +62,6 @@ class TitleRepository extends AbstractObjectModelRepository
         return new TitleId($id);
     }
 
-    /**
-     * @param Gender $title
-     * @param array $propertiesToUpdate
-     * @param int $errorCode
-     */
     public function partialUpdate(
         Gender $title,
         array $propertiesToUpdate,
@@ -94,8 +76,6 @@ class TitleRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param Gender $title
-     *
      * @throws CoreException
      * @throws TitleNotFoundException
      */

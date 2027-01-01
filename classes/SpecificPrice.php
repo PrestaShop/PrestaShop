@@ -703,8 +703,6 @@ class SpecificPriceCore extends ObjectModel
      *
      * @param bool|int $id_product The product ID to duplicate, false when duplicating the current product
      * @param array $combination_associations Associations between the ids of base combinations and their duplicates
-     *
-     * @return bool
      */
     public function duplicate($id_product = false, array $combination_associations = []): bool
     {

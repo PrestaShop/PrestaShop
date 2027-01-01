@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\ToggleCmsPageStatusCommand
  */
 interface ToggleCmsPageStatusHandlerInterface
 {
-    /**
-     * @param ToggleCmsPageStatusCommand $command
-     */
     public function handle(ToggleCmsPageStatusCommand $command);
 }

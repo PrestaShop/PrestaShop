@@ -38,11 +38,6 @@ class SeoFiller implements ProductFillerInterface
      */
     private $tools;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param CategoryRepository $categoryRepository
-     * @param Tools $tools
-     */
     public function __construct(
         ProductRepository $productRepository,
         CategoryRepository $categoryRepository,
@@ -54,9 +49,6 @@ class SeoFiller implements ProductFillerInterface
     }
 
     /**
-     * @param Product $product
-     * @param UpdateProductCommand $command
-     *
      * @return array
      */
     public function fillUpdatableProperties(Product $product, UpdateProductCommand $command): array
@@ -117,9 +109,6 @@ class SeoFiller implements ProductFillerInterface
     }
 
     /**
-     * @param Product $product
-     * @param RedirectOption $redirectOption
-     *
      * @return string[] updatable properties
      *
      * @throws CategoryNotFoundException

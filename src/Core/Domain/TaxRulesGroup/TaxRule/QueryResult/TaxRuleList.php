@@ -15,7 +15,6 @@ class TaxRuleList
 {
     /**
      * @param TaxRuleForList[] $taxRules
-     * @param int $totalCount
      */
     public function __construct(
         private readonly array $taxRules,

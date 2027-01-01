@@ -16,8 +16,6 @@ use PrestaShop\PrestaShop\Core\Exception\CoreException;
 interface AddSearchTermAliasesHandlerInterface
 {
     /**
-     * @param AddSearchTermAliasesCommand $command
-     *
      * @return AliasId[]
      *
      * @throws CoreException

@@ -17,8 +17,6 @@ interface AddMetaHandlerInterface
     /**
      * Used to handle the logic required for adding meta data.
      *
-     * @param AddMetaCommand $command
-     *
      * @return MetaId
      */
     public function handle(AddMetaCommand $command);

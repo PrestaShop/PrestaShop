@@ -344,7 +344,6 @@ class CmsPageFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @param string $cmsPageReference
-     * @param array $data
      */
     private function createCmsPageUsingCommand($cmsPageReference, array $data)
     {

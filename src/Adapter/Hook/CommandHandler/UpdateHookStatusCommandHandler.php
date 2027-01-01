@@ -21,9 +21,6 @@ use PrestaShop\PrestaShop\Core\Domain\Hook\Exception\HookNotFoundException;
 #[AsCommandHandler]
 class UpdateHookStatusCommandHandler implements UpdateHookStatusCommandHandlerInterface
 {
-    /**
-     * @param UpdateHookStatusCommand $command
-     */
     public function handle(UpdateHookStatusCommand $command)
     {
         $hookId = $command->getHookId()->getValue();

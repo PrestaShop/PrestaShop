@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Zone\Command\BulkToggleZoneStatusCommand;
  */
 interface BulkToggleZoneStatusHandlerInterface
 {
-    /**
-     * @param BulkToggleZoneStatusCommand $command
-     */
     public function handle(BulkToggleZoneStatusCommand $command): void;
 }

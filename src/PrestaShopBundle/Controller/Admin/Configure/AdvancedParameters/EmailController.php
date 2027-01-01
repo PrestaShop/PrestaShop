@@ -68,10 +68,6 @@ class EmailController extends PrestaShopAdminController
 
     /**
      * Process email configuration saving.
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_emails_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'Access denied.', redirectRoute: 'admin_emails_index')]
@@ -155,10 +151,6 @@ class EmailController extends PrestaShopAdminController
 
     /**
      * Processes test email sending.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     public function sendTestAction(
         Request $request,

@@ -37,10 +37,6 @@ final class DeleteCategoryCoverImageHandler implements DeleteCategoryCoverImageH
      */
     private $configuration;
 
-    /**
-     * @param Filesystem $filesystem
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(
         Filesystem $filesystem,
         ConfigurationInterface $configuration
@@ -65,9 +61,6 @@ final class DeleteCategoryCoverImageHandler implements DeleteCategoryCoverImageH
     }
 
     /**
-     * @param CategoryId $categoryId
-     * @param Category $category
-     *
      * @throws CategoryNotFoundException
      */
     private function assertCategoryExists(CategoryId $categoryId, Category $category)
@@ -78,8 +71,6 @@ final class DeleteCategoryCoverImageHandler implements DeleteCategoryCoverImageH
     }
 
     /**
-     * @param Category $category
-     *
      * @throws CannotDeleteImageException
      */
     private function deleteCoverImage(Category $category)
@@ -90,8 +81,6 @@ final class DeleteCategoryCoverImageHandler implements DeleteCategoryCoverImageH
     }
 
     /**
-     * @param Category $category
-     *
      * @throws CannotDeleteImageException
      */
     private function deleteTemporaryThumbnailImage(Category $category)
@@ -108,8 +97,6 @@ final class DeleteCategoryCoverImageHandler implements DeleteCategoryCoverImageH
     }
 
     /**
-     * @param Category $category
-     *
      * @throws CannotDeleteImageException
      */
     private function deleteImagesForAllTypes(Category $category)

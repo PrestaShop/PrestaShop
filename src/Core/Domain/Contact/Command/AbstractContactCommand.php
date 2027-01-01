@@ -12,8 +12,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Contact\Command;
 abstract class AbstractContactCommand
 {
     /**
-     * @param array $values
-     *
      * @return bool
      */
     protected function assertIsNotEmptyAndContainsAllNonEmptyStringValues(array $values)
@@ -36,8 +34,6 @@ abstract class AbstractContactCommand
     }
 
     /**
-     * @param array $values
-     *
      * @return bool
      */
     protected function assertArrayContainsAllIntegerValues(array $values)

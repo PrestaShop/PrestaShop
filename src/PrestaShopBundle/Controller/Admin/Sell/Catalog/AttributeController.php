@@ -42,11 +42,7 @@ class AttributeController extends PrestaShopAdminController
     /**
      * Displays Attribute groups > attributes page
      *
-     * @param Request $request
      * @param int|string $attributeGroupId
-     * @param AttributeFilters $attributeFilters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_attributes_index', redirectQueryParamsToKeep: ['attributeGroupId'])]
     public function indexAction(
@@ -79,11 +75,6 @@ class AttributeController extends PrestaShopAdminController
 
     /**
      * Updates attributes positioning order
-     *
-     * @param Request $request
-     * @param int $attributeGroupId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_attributes_index', redirectQueryParamsToKeep: ['attributeGroupId'])]
     public function updatePositionAction(
@@ -202,11 +193,6 @@ class AttributeController extends PrestaShopAdminController
 
     /**
      * Deletes attribute
-     *
-     * @param int $attributeGroupId
-     * @param int $attributeId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_attributes_index', redirectQueryParamsToKeep: ['attributeGroupId'])]
     public function deleteAction(int $attributeGroupId, int $attributeId): RedirectResponse
@@ -228,9 +214,6 @@ class AttributeController extends PrestaShopAdminController
 
     /**
      * Deletes multiple attributes by provided ids from request
-     *
-     * @param int $attributeGroupId
-     * @param Request $request
      *
      * @return RedirectResponse
      */
@@ -255,8 +238,6 @@ class AttributeController extends PrestaShopAdminController
     }
 
     /**
-     * @param Request $request
-     *
      * @return array
      */
     private function getAttributeIdsFromRequest(Request $request)
@@ -270,11 +251,6 @@ class AttributeController extends PrestaShopAdminController
         return $attributeIds;
     }
 
-    /**
-     * @param AttributeFilters $filters
-     *
-     * @return CsvResponse
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to export this.')]
     public function exportAction(
         AttributeFilters $filters,

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Invoice\Command\GenerateInvoiceComma
  */
 interface GenerateOrderInvoiceHandlerInterface
 {
-    /**
-     * @param GenerateInvoiceCommand $command
-     */
     public function handle(GenerateInvoiceCommand $command);
 }

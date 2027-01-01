@@ -701,11 +701,6 @@ class OrderCore extends ObjectModel
         return $result_array;
     }
 
-    /**
-     * @param array $product
-     *
-     * @return array
-     */
     protected function setProductReduction(array $product): array
     {
         $address = Address::initialize($this->id_address_delivery, true);
@@ -1830,8 +1825,6 @@ class OrderCore extends ObjectModel
 
     /**
      * Indicates if order has any associated payments.
-     *
-     * @return bool
      */
     public function hasPayments(): bool
     {
@@ -1847,7 +1840,6 @@ class OrderCore extends ObjectModel
      * @param Currency $currency
      * @param string $date
      * @param OrderInvoice $order_invoice
-     * @param int|null $id_employee
      *
      * @return bool
      */
@@ -2641,12 +2633,6 @@ class OrderCore extends ObjectModel
         );
     }
 
-    /**
-     * @param int $productId
-     * @param int $productAttributeId
-     *
-     * @return int|null
-     */
     public function getProductSpecificPriceId(int $productId, int $productAttributeId): ?int
     {
         return SpecificPrice::exists(

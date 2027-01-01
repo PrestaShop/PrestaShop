@@ -58,9 +58,7 @@ final class GetCustomerForViewingHandler implements GetCustomerForViewingHandler
     private $locale;
 
     /**
-     * @param TranslatorInterface $translator
      * @param int $contextLangId
-     * @param Locale $locale
      */
     public function __construct(
         TranslatorInterface $translator,
@@ -101,8 +99,6 @@ final class GetCustomerForViewingHandler implements GetCustomerForViewingHandler
     }
 
     /**
-     * @param Customer $customer
-     *
      * @return GeneralInformation
      */
     private function getGeneralInformation(Customer $customer)
@@ -114,8 +110,6 @@ final class GetCustomerForViewingHandler implements GetCustomerForViewingHandler
     }
 
     /**
-     * @param Customer $customer
-     *
      * @return PersonalInformation
      */
     private function getPersonalInformation(Customer $customer)
@@ -193,11 +187,6 @@ final class GetCustomerForViewingHandler implements GetCustomerForViewingHandler
         return null;
     }
 
-    /**
-     * @param Customer $customer
-     *
-     * @return OrdersInformation
-     */
     private function getCustomerOrders(Customer $customer): OrdersInformation
     {
         $validOrders = [];
@@ -240,8 +229,6 @@ final class GetCustomerForViewingHandler implements GetCustomerForViewingHandler
     }
 
     /**
-     * @param Customer $customer
-     *
      * @return MessageInformation[]
      */
     private function getCustomerMessages(Customer $customer)
@@ -273,8 +260,6 @@ final class GetCustomerForViewingHandler implements GetCustomerForViewingHandler
     }
 
     /**
-     * @param Customer $customer
-     *
      * @return SentEmailInformation[]
      */
     private function getLastEmailsSentToCustomer(Customer $customer)
@@ -295,8 +280,6 @@ final class GetCustomerForViewingHandler implements GetCustomerForViewingHandler
     }
 
     /**
-     * @param Customer $customer
-     *
      * @return LastConnectionInformation[]
      */
     private function getLastCustomerConnections(Customer $customer)
@@ -327,8 +310,6 @@ final class GetCustomerForViewingHandler implements GetCustomerForViewingHandler
     }
 
     /**
-     * @param Customer $customer
-     *
      * @return GroupInformation[]
      */
     private function getCustomerGroups(Customer $customer)
@@ -349,9 +330,6 @@ final class GetCustomerForViewingHandler implements GetCustomerForViewingHandler
     }
 
     /**
-     * @param CustomerId $customerId
-     * @param Customer $customer
-     *
      * @throws CustomerNotFoundException
      */
     private function assertCustomerWasFound(CustomerId $customerId, Customer $customer)

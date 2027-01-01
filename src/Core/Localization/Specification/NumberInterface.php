@@ -95,8 +95,6 @@ interface NumberInterface
 
     /**
      * To array function.
-     *
-     * @return array
      */
     public function toArray(): array;
 }

@@ -21,10 +21,6 @@ class SearchProductFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @When I search for products with locale :localeReference matching :search I should get following results:
-     *
-     * @param string $localeReference
-     * @param string $search
-     * @param TableNode $tableNode
      */
     public function assertSearchProducts(string $localeReference, string $search, TableNode $tableNode): void
     {
@@ -91,9 +87,6 @@ class SearchProductFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I search for products with locale :localeReference matching :search I should get no results
-     *
-     * @param string $localeReference
-     * @param string $search
      */
     public function assertNoProductsFound(string $localeReference, string $search): void
     {

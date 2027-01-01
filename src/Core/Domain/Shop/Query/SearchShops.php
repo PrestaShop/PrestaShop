@@ -22,8 +22,6 @@ class SearchShops
 
     /**
      * SearchShops constructor.
-     *
-     * @param string $searchTerm
      */
     public function __construct(string $searchTerm)
     {
@@ -32,17 +30,12 @@ class SearchShops
         $this->searchTerm = $searchTerm;
     }
 
-    /**
-     * @return string
-     */
     public function getSearchTerm(): string
     {
         return $this->searchTerm;
     }
 
     /**
-     * @param string $searchTerm
-     *
      * @throws SearchShopException
      */
     private function assertSearchTermNotEmpty(string $searchTerm): void

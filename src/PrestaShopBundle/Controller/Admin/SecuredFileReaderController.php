@@ -45,9 +45,6 @@ class SecuredFileReaderController extends AbstractController
     /** @var string */
     private $uploadDir;
 
-    /**
-     * @param string $uploadDir
-     */
     public function __construct(string $uploadDir)
     {
         $this->uploadDir = $uploadDir;

@@ -191,8 +191,6 @@ class TabTest extends TestCase
     }
 
     /**
-     * @param array $expectedRoles
-     *
      * @throws PrestaShopDatabaseException
      */
     private function assertExpectedRoles(array $expectedRoles): void
@@ -221,8 +219,6 @@ class TabTest extends TestCase
     }
 
     /**
-     * @param array $unexpectedRoles
-     *
      * @throws PrestaShopDatabaseException
      */
     private function assertUnexpectedRoles(array $unexpectedRoles): void

@@ -75,10 +75,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I add new image :imageReference named :fileName to product :productReference
-     *
-     * @param string $imageReference
-     * @param string $fileName
-     * @param string $productReference
      */
     public function uploadImageForDefaultShop(string $imageReference, string $fileName, string $productReference): void
     {
@@ -87,13 +83,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When /^I add new image "([^"]*)" named "([^"]*)" to product "([^"]*)" for shop "([^"]*)"$/
-     *
-     * @param string $imageReference
-     * @param string $fileName
-     * @param string $productReference
-     * @param string $shopReference
-     *
-     * @return void
      *
      * @throws ShopException
      */
@@ -107,13 +96,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
     /**
      * @When /^I add new image "([^"]*)" named "([^"]*)" to product "([^"]*)" for shops "([^"]*)"$/
      *
-     * @param string $imageReference
-     * @param string $fileName
-     * @param string $productReference
-     * @param string $shopReferences
-     *
-     * @return void
-     *
      * @throws ShopException
      */
     public function uploadImageForSpecificShopCollection(string $imageReference, string $fileName, string $productReference, string $shopReferences): void
@@ -124,12 +106,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When /^I add new image "([^"]*)" named "([^"]*)" to product "([^"]*)" for all shops$/
-     *
-     * @param string $imageReference
-     * @param string $fileName
-     * @param string $productReference
-     *
-     * @return void
      */
     public function uploadImageForAllShops(string $imageReference, string $fileName, string $productReference): void
     {
@@ -211,7 +187,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
      * @Given images :imageReferences should have following types generated:
      *
      * @param string[] $imageReferences
-     * @param TableNode $tableNode
      */
     public function assertProductImageTypesGenerated(array $imageReferences, TableNode $tableNode): void
     {
@@ -242,8 +217,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I delete product image :imageReference
-     *
-     * @param string $imageReference
      */
     public function deleteProductImage(string $imageReference): void
     {
@@ -254,8 +227,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then following types for image :imageReference should be removed:
-     *
-     * @param string $imageReference
      */
     public function assertProductImageTypesRemoved(string $imageReference, TableNode $tableNode): void
     {
@@ -290,11 +261,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
         );
     }
 
-    /**
-     * @param int $imageId
-     *
-     * @return string
-     */
     private function getImageGenerationPath(int $imageId): string
     {
         $directories = str_split((string) $imageId);
@@ -303,12 +269,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
         return _PS_PRODUCT_IMG_DIR_ . $path;
     }
 
-    /**
-     * @param int $imageId
-     * @param string $imageTypeName
-     *
-     * @return string
-     */
     private function parseGeneratedImagePath(int $imageId, string $imageTypeName): string
     {
         return $this->getImageGenerationPath($imageId) . '/' . $imageId . '-' . $imageTypeName . '.jpg';
@@ -316,8 +276,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have no images
-     *
-     * @param string $productReference
      */
     public function assertProductHasNoImages(string $productReference): void
     {
@@ -329,9 +287,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have no images for shop(s) :shopReferences
-     *
-     * @param string $productReference
-     * @param string $shopReferences
      */
     public function assertProductHasNoImagesForShops(string $productReference, string $shopReferences): void
     {
@@ -346,9 +301,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have following cover :coverUrl
-     *
-     * @param string $productReference
-     * @param string $coverUrl
      */
     public function assertProductCover(string $productReference, string $coverUrl): void
     {
@@ -360,9 +312,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have following cover :coverUrl for shops :shop
-     *
-     * @param string $productReference
-     * @param string $coverUrl
      */
     public function assertProductCoverForShops(string $productReference, string $coverUrl, string $shopReferences): void
     {
@@ -376,9 +325,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have following images:
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
      */
     public function assertProductImagesForDefaultShop(string $productReference, TableNode $tableNode): void
     {
@@ -392,12 +338,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
     /**
      * @Given /^product "([^"]*)" should have following images for shop "([^"]*)":$/
      * @Given /^product "([^"]*)" should have following images for shops "([^"]*)":$/
-     *
-     * @param string $productReference
-     * @param TableNode $table
-     * @param string $shopReferences
-     *
-     * @return void
      */
     public function assertProductImagesForShops(string $productReference, TableNode $table, string $shopReferences): void
     {
@@ -448,10 +388,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Transform table:image reference,cover,shopReference
-     *
-     * @param TableNode $tableNode
-     *
-     * @return ShopProductImagesCollection
      */
     public function transformShopProductImagesCollection(TableNode $tableNode): ShopProductImagesCollection
     {
@@ -504,8 +440,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I try to get product ":productReference" images for all shops
-     *
-     * @param string $productReference
      */
     public function getProductImagesForAllShops(string $productReference): void
     {
@@ -518,8 +452,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I try to get product ":productReference" images for shop group ":shopGroupReference"
-     *
-     * @param string $productReference
      */
     public function getProductImagesForShopGroup(string $productReference): void
     {
@@ -532,9 +464,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I try to get product ":productReference" images for shop ":shopReference"
-     *
-     * @param string $productReference
-     * @param string $shopReference
      */
     public function tryToGetProductImagesForShop(string $productReference, string $shopReference): void
     {
@@ -553,11 +482,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
         $this->assertLastErrorIs(InvalidShopConstraintException::class);
     }
 
-    /**
-     * @param int $imageId
-     *
-     * @return string
-     */
     private function getImagePath(int $imageId): string
     {
         $imageFolder = implode('/', str_split((string) $imageId));
@@ -566,8 +490,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
     }
 
     /**
-     * @param string $productReference
-     *
      * @return ProductImage[]
      */
     private function getProductImages(string $productReference, ShopConstraint $shopConstraint): array
@@ -578,14 +500,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
         ));
     }
 
-    /**
-     * @param string $imageReference
-     * @param string $fileName
-     * @param string $productReference
-     * @param ShopConstraint $shopConstraint
-     *
-     * @return void
-     */
     private function uploadImageByShopConstraint(string $imageReference, string $fileName, string $productReference, ShopConstraint $shopConstraint): void
     {
         $pathName = DummyFileUploader::upload($fileName);
@@ -615,11 +529,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
         $this->assertLastErrorIs(CannotRemoveCoverException::class);
     }
 
-    /**
-     * @param TableNode $tableNode
-     *
-     * @return void
-     */
     private function assertProductImages(string $productReference, TableNode $tableNode, ShopConstraint $shopConstraint): void
     {
         $images = $this->getProductImages($productReference, $shopConstraint);
@@ -705,10 +614,6 @@ class ProductImageFeatureContext extends AbstractProductFeatureContext
         }
     }
 
-    /**
-     * @param string $imageReference
-     * @param TableNode $tableNode
-     */
     private function updateImageByShopConstraint(string $imageReference, ShopConstraint $shopConstraint, TableNode $tableNode): void
     {
         $dataRows = $this->localizeByRows($tableNode);

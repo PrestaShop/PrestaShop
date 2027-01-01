@@ -34,8 +34,6 @@ final class EditWebserviceKeyHandler extends AbstractWebserviceKeyHandler implem
     }
 
     /**
-     * @param WebserviceKeyId $webserviceKeyId
-     *
      * @return WebserviceKey
      */
     private function getLegacyWebserviceKey(WebserviceKeyId $webserviceKeyId)
@@ -49,10 +47,6 @@ final class EditWebserviceKeyHandler extends AbstractWebserviceKeyHandler implem
         return $webserviceKey;
     }
 
-    /**
-     * @param WebserviceKey $webserviceKey
-     * @param EditWebserviceKeyCommand $command
-     */
     private function updateLegacyWebserviceKeyWithCommandData(
         WebserviceKey $webserviceKey,
         EditWebserviceKeyCommand $command

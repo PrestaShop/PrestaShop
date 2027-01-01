@@ -29,9 +29,6 @@ class InvalidLegacyTranslationKeyException extends CoreException
         parent::__construct($message, $code, $previous);
     }
 
-    /**
-     * @return string
-     */
     public function getKey(): string
     {
         return $this->key;

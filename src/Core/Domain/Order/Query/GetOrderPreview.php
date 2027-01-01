@@ -15,17 +15,11 @@ class GetOrderPreview
      */
     private $orderId;
 
-    /**
-     * @param int $orderId
-     */
     public function __construct(int $orderId)
     {
         $this->orderId = new OrderId($orderId);
     }
 
-    /**
-     * @return OrderId
-     */
     public function getOrderId(): OrderId
     {
         return $this->orderId;

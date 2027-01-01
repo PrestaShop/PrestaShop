@@ -40,9 +40,6 @@ class PriceReductionListener implements EventSubscriberInterface
         ];
     }
 
-    /**
-     * @param FormEvent $event
-     */
     public function adaptReductionField(FormEvent $event): void
     {
         $data = $event->getData();

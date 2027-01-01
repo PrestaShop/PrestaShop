@@ -19,10 +19,6 @@ use Tests\Resources\DummyFileUploader;
 
 class VirtualProductFileCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     public function testBuildCommands(array $formData, array $expectedCommands): void
     {
@@ -31,9 +27,6 @@ class VirtualProductFileCommandsBuilderTest extends AbstractProductCommandBuilde
         $this->assertEquals($expectedCommands, $builtCommands);
     }
 
-    /**
-     * @return Generator
-     */
     public function getExpectedCommands(): Generator
     {
         yield [

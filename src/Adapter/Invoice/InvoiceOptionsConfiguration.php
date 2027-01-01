@@ -25,11 +25,6 @@ final class InvoiceOptionsConfiguration extends AbstractMultistoreConfiguration
 
     /**
      * AbstractMultistoreConfiguration constructor.
-     *
-     * @param Configuration $configuration
-     * @param Context $shopContext
-     * @param FeatureInterface $multistoreFeature
-     * @param FormChoiceProviderInterface $invoiceModelByNameChoiceProvider
      */
     public function __construct(
         Configuration $configuration,
@@ -89,9 +84,6 @@ final class InvoiceOptionsConfiguration extends AbstractMultistoreConfiguration
         return [];
     }
 
-    /**
-     * @return OptionsResolver
-     */
     protected function buildResolver(): OptionsResolver
     {
         $resolver = (new OptionsResolver())

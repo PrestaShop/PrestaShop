@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Webservice\ValueObject\WebserviceKeyId;
 interface AddWebserviceKeyHandlerInterface
 {
     /**
-     * @param AddWebserviceKeyCommand $command
-     *
      * @return WebserviceKeyId
      */
     public function handle(AddWebserviceKeyCommand $command);

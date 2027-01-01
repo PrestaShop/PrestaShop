@@ -20,8 +20,6 @@ class GetAttachmentForEditing
     private $attachmentId;
 
     /**
-     * @param int $attachmentIdValue
-     *
      * @throws AttachmentConstraintException
      */
     public function __construct(int $attachmentIdValue)
@@ -29,9 +27,6 @@ class GetAttachmentForEditing
         $this->attachmentId = new AttachmentId($attachmentIdValue);
     }
 
-    /**
-     * @return AttachmentId
-     */
     public function getAttachmentId(): AttachmentId
     {
         return $this->attachmentId;

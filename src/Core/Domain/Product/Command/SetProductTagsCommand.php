@@ -28,19 +28,12 @@ class SetProductTagsCommand
      */
     private $localizedTagsList;
 
-    /**
-     * @param int $productId
-     * @param array $localizedTags
-     */
     public function __construct(int $productId, array $localizedTags)
     {
         $this->productId = new ProductId($productId);
         $this->setLocalizedTagsList($localizedTags);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;

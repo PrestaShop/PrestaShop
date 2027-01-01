@@ -31,11 +31,6 @@ class BulkCombinationStockType extends TranslatorAwareType
      */
     private $stockManagementEnabled;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param bool $stockManagementEnabled
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

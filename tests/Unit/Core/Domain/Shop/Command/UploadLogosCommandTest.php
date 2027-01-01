@@ -69,9 +69,6 @@ class UploadLogosCommandTest extends TestCase
         $uploadLogosCommand->setUploadedHeaderLogo($uploadedFile);
     }
 
-    /**
-     * @param string $path
-     */
     #[DataProvider('dataProviderSetUploadedHeaderLogo')]
     public function testSetUploadedHeaderLogo(string $path): void
     {
@@ -85,9 +82,6 @@ class UploadLogosCommandTest extends TestCase
         );
     }
 
-    /**
-     * @param string $path
-     */
     #[DataProvider('dataProviderSetUploadedMailAndInvoiceLogo')]
     public function testSetUploadedMailLogo(string $path): void
     {
@@ -101,9 +95,6 @@ class UploadLogosCommandTest extends TestCase
         );
     }
 
-    /**
-     * @param string $path
-     */
     #[DataProvider('dataProviderSetUploadedMailAndInvoiceLogo')]
     public function testSetUploadedInvoiceLogo(string $path): void
     {

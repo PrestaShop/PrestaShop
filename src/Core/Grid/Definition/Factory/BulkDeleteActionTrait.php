@@ -16,9 +16,6 @@ use PrestaShop\PrestaShop\Core\Grid\Action\ModalOptions;
 trait BulkDeleteActionTrait
 {
     /**
-     * @param string $bulkDeleteRouteName
-     * @param array $options
-     *
      * @return BulkActionInterface
      */
     protected function buildBulkDeleteAction(string $bulkDeleteRouteName, array $options = [], string $actionId = 'delete_selection', ?string $actionLabel = null)
@@ -51,7 +48,6 @@ trait BulkDeleteActionTrait
      * Shortcut method to translate text.
      *
      * @param string $id
-     * @param array $options
      * @param string $domain
      *
      * @return string

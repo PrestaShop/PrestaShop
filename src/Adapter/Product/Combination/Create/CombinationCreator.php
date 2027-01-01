@@ -78,13 +78,6 @@ class CombinationCreator
      */
     private $hookDispatcher;
 
-    /**
-     * @param CombinationGeneratorInterface $combinationGenerator
-     * @param CombinationRepository $combinationRepository
-     * @param ProductRepository $productRepository
-     * @param StockAvailableRepository $stockAvailableRepository
-     * @param DefaultCombinationUpdater $defaultCombinationUpdater
-     */
     public function __construct(
         CombinationGeneratorInterface $combinationGenerator,
         CombinationRepository $combinationRepository,
@@ -106,9 +99,7 @@ class CombinationCreator
     }
 
     /**
-     * @param ProductId $productId
      * @param GroupedAttributeIds[] $groupedAttributeIdsList
-     * @param ShopConstraint $shopConstraint
      *
      * @return CombinationId[]
      *
@@ -142,8 +133,6 @@ class CombinationCreator
     /**
      * Makes sure combinations out_of_stock type has the same value as the product out_of_stock type.
      *
-     * @param Product $product
-     * @param ShopConstraint $shopConstraint
      * @param ShopId[] $shopIdsByConstraint
      */
     private function syncOutOfStockType(
@@ -182,8 +171,6 @@ class CombinationCreator
     }
 
     /**
-     * @param Product $product
-     * @param Traversable $generatedCombinations
      * @param ShopId[] $shopIds
      *
      * @return CombinationId[] the ids of newly created combinations
@@ -221,7 +208,6 @@ class CombinationCreator
     }
 
     /**
-     * @param ProductId $productId
      * @param ShopId[] $shopIds
      */
     private function updateDefaultCombination(ProductId $productId, array $shopIds): void
@@ -237,10 +223,7 @@ class CombinationCreator
     }
 
     /**
-     * @param ProductId $productId
      * @param int[] $generatedCombination
-     *
-     * @return CombinationId|null
      */
     private function findMatchingCombinationId(ProductId $productId, array $generatedCombination): ?CombinationId
     {
@@ -250,11 +233,8 @@ class CombinationCreator
     }
 
     /**
-     * @param ProductId $productId
      * @param int[] $generatedCombination
      * @param ShopId[] $shopIds
-     *
-     * @return CombinationId
      */
     private function persistCombination(
         ProductId $productId,
@@ -295,8 +275,6 @@ class CombinationCreator
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @throws CoreException
      */
     private function applySpecificPriceRules(ProductId $productId): void
@@ -310,11 +288,7 @@ class CombinationCreator
     }
 
     /**
-     * @param ProductId $productId
      * @param GroupedAttributeIds[] $groupedAttributeIdsList
-     * @param ShopConstraint $shopConstraint
-     *
-     * @return void
      *
      * @throws CannotGenerateCombinationException
      */

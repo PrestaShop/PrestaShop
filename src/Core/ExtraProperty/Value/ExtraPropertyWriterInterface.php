@@ -54,7 +54,6 @@ interface ExtraPropertyWriterInterface
      *
      * @param string $tableName Physical entity table name without prefix (ExtraPropertyDefinition::getTableName(), e.g. "product", "product_attribute")
      * @param string $primaryKeyName PK column name (e.g. "id_product")
-     * @param int $entityId
      * @param array<string, array<string, mixed>> $valuesByModule [moduleKey => [propertyName => value]]
      * @param ShopConstraint $shopConstraint Shops the per-shop values are written for
      * @param int|null $defaultLangId Language used when a lang-scoped value is a scalar; null skips scalar lang values
@@ -79,7 +78,6 @@ interface ExtraPropertyWriterInterface
      * (getExtraTableName() / getPrimaryKeyName()) — callers never carry storage details.
      *
      * @param ExtraPropertyDefinition $definition The boolean property to toggle
-     * @param int $entityId
      * @param ShopConstraint $shopConstraint Shops the toggled value is written for
      * @param int|null $langId Language of the toggled row — required for LANG-scoped
      *                         definitions, ignored otherwise
@@ -102,7 +100,6 @@ interface ExtraPropertyWriterInterface
      *
      * @param string $tableName Physical entity table name without prefix (ExtraPropertyDefinition::getTableName(), e.g. "product", "product_attribute")
      * @param string $primaryKeyName PK column name (e.g. "id_product")
-     * @param int $entityId
      */
     public function deleteAll(string $tableName, string $primaryKeyName, int $entityId): void;
 
@@ -118,7 +115,6 @@ interface ExtraPropertyWriterInterface
      *
      * @param string $tableName Physical entity table name without prefix (ExtraPropertyDefinition::getTableName(), e.g. "product", "product_attribute")
      * @param string $primaryKeyName PK column name (e.g. "id_product")
-     * @param int $entityId
      * @param int[] $shopIds Shops whose rows must be removed (non-positive ids are ignored)
      */
     public function deleteForShops(string $tableName, string $primaryKeyName, int $entityId, array $shopIds): void;

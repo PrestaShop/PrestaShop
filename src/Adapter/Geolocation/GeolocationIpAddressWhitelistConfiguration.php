@@ -19,9 +19,6 @@ final class GeolocationIpAddressWhitelistConfiguration implements DataConfigurat
      */
     private $configuration;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(ConfigurationInterface $configuration)
     {
         $this->configuration = $configuration;

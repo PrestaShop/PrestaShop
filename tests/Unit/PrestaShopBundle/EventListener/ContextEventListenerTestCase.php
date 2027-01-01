@@ -31,9 +31,6 @@ abstract class ContextEventListenerTestCase extends KernelTestCase
     /**
      * Since the listeners job is mostly to fill the builders's properties, that are private, this accessor method is convenient
      *
-     * @param $object
-     * @param string $propertyName
-     *
      * @return mixed
      */
     protected function getPrivateField($object, string $propertyName)

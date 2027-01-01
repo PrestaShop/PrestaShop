@@ -37,8 +37,6 @@ final class GetSqlRequestForEditingHandler implements GetSqlRequestForEditingHan
     }
 
     /**
-     * @param SqlRequestId $requestSqlId
-     *
      * @return RequestSql
      *
      * @throws SqlRequestNotFoundException
@@ -59,8 +57,6 @@ final class GetSqlRequestForEditingHandler implements GetSqlRequestForEditingHan
     }
 
     /**
-     * @param RequestSql $entity
-     *
      * @return EditableSqlRequest
      *
      * @throws SqlRequestException

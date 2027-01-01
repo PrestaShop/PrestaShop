@@ -23,9 +23,6 @@ abstract class AbstractObjectModelHandler
     /**
      * This function assigns stores ids to the given object. It removes previously set shop ids and adds new ids instead.
      *
-     * @param ObjectModel $objectModel
-     * @param array $shopAssociation
-     *
      * @throws PrestaShopDatabaseException
      */
     protected function associateWithShops(ObjectModel $objectModel, array $shopAssociation)
@@ -81,7 +78,6 @@ abstract class AbstractObjectModelHandler
     }
 
     /**
-     * @param ObjectModel $objectModel
      * @param array $multiStoreColumnAssociation - an array key contains shop id while values contains the mapping of
      *                                           column and its value
      */

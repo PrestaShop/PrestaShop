@@ -24,9 +24,6 @@ final class SwitchDebugModeHandler implements SwitchDebugModeHandlerInterface
      */
     private $debugMode;
 
-    /**
-     * @param DebugMode $debugMode
-     */
     public function __construct(DebugMode $debugMode)
     {
         $this->debugMode = $debugMode;

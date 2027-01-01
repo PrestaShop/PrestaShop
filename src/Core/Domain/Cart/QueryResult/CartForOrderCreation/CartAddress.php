@@ -36,13 +36,6 @@ class CartAddress
      */
     private $invoice;
 
-    /**
-     * @param int $addressId
-     * @param string $alias
-     * @param string $formattedAddress
-     * @param bool $delivery
-     * @param bool $invoice
-     */
     public function __construct(
         int $addressId,
         string $alias,
@@ -57,41 +50,26 @@ class CartAddress
         $this->invoice = $invoice;
     }
 
-    /**
-     * @return int
-     */
     public function getAddressId(): int
     {
         return $this->addressId;
     }
 
-    /**
-     * @return string
-     */
     public function getAlias(): string
     {
         return $this->alias;
     }
 
-    /**
-     * @return string
-     */
     public function getFormattedAddress(): string
     {
         return $this->formattedAddress;
     }
 
-    /**
-     * @return bool
-     */
     public function isDelivery(): bool
     {
         return $this->delivery;
     }
 
-    /**
-     * @return bool
-     */
     public function isInvoice(): bool
     {
         return $this->invoice;

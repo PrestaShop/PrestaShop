@@ -15,10 +15,6 @@ class Sorter
 
     /**
      * @param array<array<string, mixed>> $array
-     * @param string $order
-     * @param string ...$criterias
-     *
-     * @return array
      */
     public function natural(array $array, string $order, string ...$criterias): array
     {

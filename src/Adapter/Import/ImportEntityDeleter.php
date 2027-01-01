@@ -39,10 +39,7 @@ final class ImportEntityDeleter implements ImportEntityDeleterInterface
     private $imageFileDeleter;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param Configuration $configuration
-     * @param ImageFileDeleterInterface $imageFileDeleter
      */
     public function __construct(
         Connection $connection,
@@ -254,8 +251,6 @@ final class ImportEntityDeleter implements ImportEntityDeleterInterface
     /**
      * Truncate multiple tables.
      *
-     * @param array $tables
-     *
      * @throws \Doctrine\DBAL\Exception
      */
     private function truncateTables(array $tables)
@@ -267,8 +262,6 @@ final class ImportEntityDeleter implements ImportEntityDeleterInterface
 
     /**
      * Truncate tables if they exist. Truncates them one by one.
-     *
-     * @param array $tables
      *
      * @throws \Doctrine\DBAL\Exception
      */

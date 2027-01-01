@@ -15,8 +15,5 @@ namespace PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject;
  */
 interface GroupIdInterface
 {
-    /**
-     * @return int
-     */
     public function getValue(): int;
 }

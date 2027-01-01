@@ -23,9 +23,6 @@ class ShopInformation
      */
     private $context;
 
-    /**
-     * @param LegacyContext $legacyContext
-     */
     public function __construct(LegacyContext $legacyContext)
     {
         $this->context = $legacyContext->getContext();
@@ -44,9 +41,6 @@ class ShopInformation
         ];
     }
 
-    /**
-     * @return array
-     */
     public function getOverridesList(): array
     {
         return array_filter(Tools::scandir(_PS_OVERRIDE_DIR_, 'php', '', true), function ($file) {

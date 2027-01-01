@@ -33,9 +33,6 @@ class ShopConstraint
     /**
      * Constraint to target a specific shop
      *
-     * @param int $shopId
-     * @param bool $isStrict
-     *
      * @return static
      *
      * @throws ShopException
@@ -47,9 +44,6 @@ class ShopConstraint
 
     /**
      * Constraint to target a specific shop group
-     *
-     * @param int $shopGroupId
-     * @param bool $isStrict
      *
      * @return static
      *
@@ -63,8 +57,6 @@ class ShopConstraint
     /**
      * Constraint to target all shops
      *
-     * @param bool $isStrict
-     *
      * @return static
      */
     public static function allShops(bool $isStrict = false): self
@@ -73,10 +65,6 @@ class ShopConstraint
     }
 
     /**
-     * @param int|null $shopId
-     * @param int|null $shopGroupId
-     * @param bool $strict
-     *
      * @throws ShopException
      */
     protected function __construct(?int $shopId, ?int $shopGroupId, bool $strict = false)
@@ -89,8 +77,6 @@ class ShopConstraint
     /**
      * Clone the constraint, you can specify a force $strict value, if not set the same value is kept.
      *
-     * @param bool|null $strict
-     *
      * @return static
      *
      * @throws ShopException
@@ -100,33 +86,21 @@ class ShopConstraint
         return new static($this->shopId?->getValue(), $this->shopGroupId?->getValue(), $strict !== null ? $strict : $this->strict);
     }
 
-    /**
-     * @return ShopId|null
-     */
     public function getShopId(): ?ShopId
     {
         return $this->shopId;
     }
 
-    /**
-     * @return ShopGroupId|null
-     */
     public function getShopGroupId(): ?ShopGroupId
     {
         return $this->shopGroupId;
     }
 
-    /**
-     * @return bool
-     */
     public function forAllShops(): bool
     {
         return null === $this->shopId && null === $this->shopGroupId;
     }
 
-    /**
-     * @return bool
-     */
     public function isStrict(): bool
     {
         return $this->strict;

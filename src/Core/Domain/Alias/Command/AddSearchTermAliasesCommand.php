@@ -30,10 +30,6 @@ class AddSearchTermAliasesCommand
      */
     private $aliases;
 
-    /**
-     * @param string $searchTerm
-     * @param array $aliases
-     */
     public function __construct(array $aliases, string $searchTerm)
     {
         $this->assertArrayNotEmpty($aliases);
@@ -56,9 +52,6 @@ class AddSearchTermAliasesCommand
         return $this->aliases;
     }
 
-    /**
-     * @return string
-     */
     public function getSearchTerm(): string
     {
         return $this->searchTerm;

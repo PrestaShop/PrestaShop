@@ -21,18 +21,11 @@ interface ImportHandlerInterface
 {
     /**
      * Executed before import process is started.
-     *
-     * @param ImportConfigInterface $importConfig
-     * @param ImportRuntimeConfigInterface $runtimeConfig
      */
     public function setUp(ImportConfigInterface $importConfig, ImportRuntimeConfigInterface $runtimeConfig);
 
     /**
      * Imports one data row.
-     *
-     * @param ImportConfigInterface $importConfig
-     * @param ImportRuntimeConfigInterface $runtimeConfig
-     * @param DataRowInterface $dataRow
      *
      * @throws EmptyDataRowException
      * @throws SkippedIterationException
@@ -45,9 +38,6 @@ interface ImportHandlerInterface
 
     /**
      * Executed when the import process is completed.
-     *
-     * @param ImportConfigInterface $importConfig
-     * @param ImportRuntimeConfigInterface $runtimeConfig
      */
     public function tearDown(ImportConfigInterface $importConfig, ImportRuntimeConfigInterface $runtimeConfig);
 

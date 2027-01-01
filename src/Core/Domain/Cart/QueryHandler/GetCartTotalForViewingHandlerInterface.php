@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\QueryResult\CartTotalForViewing;
 interface GetCartTotalForViewingHandlerInterface
 {
     /**
-     * @param GetCartTotalForViewing $query
-     *
      * @return CartTotalForViewing
      */
     public function handle(GetCartTotalForViewing $query);

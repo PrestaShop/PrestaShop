@@ -39,8 +39,6 @@ class SetAssociatedProductCategoriesCommand
     private $shopConstraint;
 
     /**
-     * @param int $productId
-     * @param int $defaultCategoryId
      * @param int[] $categoryIds
      */
     public function __construct(
@@ -55,17 +53,11 @@ class SetAssociatedProductCategoriesCommand
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return CategoryId
-     */
     public function getDefaultCategoryId(): CategoryId
     {
         return $this->defaultCategoryId;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
@@ -79,9 +71,6 @@ class SetAssociatedProductCategoriesCommand
         return $this->categoryIds;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

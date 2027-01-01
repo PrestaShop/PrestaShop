@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Address\QueryResult\EditableManufacturerAd
 interface GetManufacturerAddressForEditingHandlerInterface
 {
     /**
-     * @param GetManufacturerAddressForEditing $query
-     *
      * @return EditableManufacturerAddress
      */
     public function handle(GetManufacturerAddressForEditing $query);

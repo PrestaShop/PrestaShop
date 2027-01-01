@@ -13,8 +13,5 @@ namespace PrestaShop\PrestaShop\Core\Domain\Supplier\ValueObject;
  */
 interface SupplierIdInterface
 {
-    /**
-     * @return int
-     */
     public function getValue(): int;
 }

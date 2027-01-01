@@ -10,10 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\State\Command\EditStateCommand;
 
 interface EditStateHandlerInterface
 {
-    /**
-     * @param EditStateCommand $command
-     *
-     * @return void
-     */
     public function handle(EditStateCommand $command): void;
 }

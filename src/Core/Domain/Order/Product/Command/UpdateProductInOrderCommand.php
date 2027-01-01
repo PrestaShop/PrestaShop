@@ -56,12 +56,6 @@ class UpdateProductInOrderCommand
     private ?array $shipmentsQuantities;
 
     /**
-     * @param int $orderId
-     * @param int $orderDetailId
-     * @param string $priceTaxIncluded
-     * @param string $priceTaxExcluded
-     * @param int $quantity
-     * @param int|null $orderInvoiceId
      * @param null|array<int, array{
      *     shipment_id: int,
      *     quantity: int
@@ -138,8 +132,6 @@ class UpdateProductInOrderCommand
     }
 
     /**
-     * @param int $quantity
-     *
      * @throws InvalidProductQuantityException
      */
     private function setQuantity(int $quantity): void

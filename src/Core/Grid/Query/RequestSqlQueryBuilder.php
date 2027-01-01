@@ -23,7 +23,6 @@ final class RequestSqlQueryBuilder extends AbstractDoctrineQueryBuilder
     private $requestSqlTable;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
      */
     public function __construct(
@@ -62,8 +61,6 @@ final class RequestSqlQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Build partial query by search criteria.
-     *
-     * @param SearchCriteriaInterface $criteria
      *
      * @return QueryBuilder
      */

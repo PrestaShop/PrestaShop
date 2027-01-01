@@ -300,9 +300,6 @@ class ThemeExporter
         return dirname($zipFilename);
     }
 
-    /**
-     * @param MessageCatalogue $catalogue
-     */
     protected function updateCatalogueMetadata(MessageCatalogue $catalogue)
     {
         foreach ($catalogue->all() as $domain => $messages) {
@@ -311,8 +308,6 @@ class ThemeExporter
     }
 
     /**
-     * @param MessageCatalogue $catalogue
-     * @param array $messages
      * @param string $domain
      */
     protected function ensureCatalogueHasRequiredMetadata(
@@ -329,8 +324,6 @@ class ThemeExporter
     }
 
     /**
-     * @param array|null $metadata
-     *
      * @return bool
      */
     protected function metadataContainNotes(?array $metadata = null)
@@ -341,8 +334,6 @@ class ThemeExporter
     }
 
     /**
-     * @param array|null $metadata
-     *
      * @return bool
      */
     protected function shouldAddFileMetadata(?array $metadata = null)
@@ -352,7 +343,6 @@ class ThemeExporter
 
     /**
      * @param string $locale
-     * @param MessageCatalogue $sourceCatalogue
      *
      * @return MessageCatalogue
      */
@@ -367,8 +357,6 @@ class ThemeExporter
     }
 
     /**
-     * @param array|null $metadata
-     *
      * @return array
      */
     protected function parseMetadataNotes(?array $metadata = null)

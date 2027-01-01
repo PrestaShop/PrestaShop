@@ -19,9 +19,6 @@ final class EmployeeOptionsFormDataProvider implements FormDataProviderInterface
      */
     private $employeeOptionsConfiguration;
 
-    /**
-     * @param DataConfigurationInterface $employeeOptionsConfiguration
-     */
     public function __construct(DataConfigurationInterface $employeeOptionsConfiguration)
     {
         $this->employeeOptionsConfiguration = $employeeOptionsConfiguration;

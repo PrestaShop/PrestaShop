@@ -32,9 +32,6 @@ class OrderProductCustomizationsForViewing
         }
     }
 
-    /**
-     * @param OrderProductCustomizationForViewing $customization
-     */
     private function addCustomization(OrderProductCustomizationForViewing $customization): void
     {
         if (Product::CUSTOMIZE_FILE === $customization->getType()) {

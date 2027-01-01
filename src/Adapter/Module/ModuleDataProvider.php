@@ -115,8 +115,6 @@ class ModuleDataProvider
     /**
      * Return installed modules along with their id, name and version
      * If a specific shop is selected, active keys are added
-     *
-     * @return array
      */
     public function getInstalled(): array
     {
@@ -203,11 +201,6 @@ class ModuleDataProvider
         return (bool) $this->getModuleIdByName($name);
     }
 
-    /**
-     * @param string $name
-     *
-     * @return bool
-     */
     public function isInstalledAndActive(string $name): bool
     {
         return (bool) $this->getModuleIdByName($name, true);

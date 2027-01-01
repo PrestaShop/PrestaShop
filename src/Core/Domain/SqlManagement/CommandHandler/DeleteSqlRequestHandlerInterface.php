@@ -15,8 +15,6 @@ interface DeleteSqlRequestHandlerInterface
 {
     /**
      * Delete SqlRequest.
-     *
-     * @param DeleteSqlRequestCommand $command
      */
     public function handle(DeleteSqlRequestCommand $command);
 }

@@ -24,7 +24,6 @@ class Filters extends ParameterBag implements SearchCriteriaInterface
     protected $needsToBePersisted = true;
 
     /**
-     * @param array $filters
      * @param string $filterId
      */
     public function __construct(array $filters = [], $filterId = '')
@@ -97,9 +96,6 @@ class Filters extends ParameterBag implements SearchCriteriaInterface
         return $this->getInt('limit') ?: null;
     }
 
-    /**
-     * @param array $parameters
-     */
     public function addFilter(array $parameters = [])
     {
         $filters = array_replace($this->getFilters(), $parameters);
@@ -136,17 +132,12 @@ class Filters extends ParameterBag implements SearchCriteriaInterface
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function needsToBePersisted(): bool
     {
         return $this->needsToBePersisted;
     }
 
     /**
-     * @param bool $needsToBePersisted
-     *
      * @return static
      */
     public function setNeedsToBePersisted(bool $needsToBePersisted): self

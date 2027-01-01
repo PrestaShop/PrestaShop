@@ -60,9 +60,6 @@ class HistoryControllerCore extends FrontController
     /**
      * Generates a URL to download the PDF invoice of a given order
      *
-     * @param Order $order
-     * @param Context $context
-     *
      * @return string
      */
     public static function getUrlToInvoice(Order $order, Context $context)
@@ -83,9 +80,6 @@ class HistoryControllerCore extends FrontController
 
     /**
      * Generates a URL to reorder a given order
-     *
-     * @param int $id_order
-     * @param Context $context
      *
      * @return string
      */

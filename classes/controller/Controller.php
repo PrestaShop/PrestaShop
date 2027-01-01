@@ -739,8 +739,6 @@ abstract class ControllerCore
 
     /**
      * Construct the dependency container.
-     *
-     * @return ContainerInterface
      */
     protected function buildContainer(): ContainerInterface
     {
@@ -787,8 +785,6 @@ abstract class ControllerCore
 
     /**
      * Check if multistore feature is enabled.
-     *
-     * @return bool
      */
     public function isMultistoreEnabled(): bool
     {

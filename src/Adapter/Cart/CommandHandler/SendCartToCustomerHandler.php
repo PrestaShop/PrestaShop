@@ -69,8 +69,6 @@ final class SendCartToCustomerHandler implements SendCartToCustomerHanlderInterf
     }
 
     /**
-     * @param CartId $cartId
-     *
      * @return Cart
      *
      * @throws CartNotFoundException
@@ -105,8 +103,6 @@ final class SendCartToCustomerHandler implements SendCartToCustomerHanlderInterf
     }
 
     /**
-     * @param Cart $cart
-     *
      * @return string
      */
     private function generateCheckoutUrl(Cart $cart)

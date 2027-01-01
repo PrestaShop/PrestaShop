@@ -19,9 +19,6 @@ final class HookDispatcher implements HookDispatcherInterface
      */
     private $hookDispatcherAdapter;
 
-    /**
-     * @param HookDispatcherAdapter $hookDispatcherAdapter
-     */
     public function __construct(HookDispatcherAdapter $hookDispatcherAdapter)
     {
         $this->hookDispatcherAdapter = $hookDispatcherAdapter;

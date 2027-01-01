@@ -20,9 +20,6 @@ final class EmailConfigurationFormDataProvider implements FormDataProviderInterf
      */
     private $emailDataConfigurator;
 
-    /**
-     * @param DataConfigurationInterface $emailDataConfigurator
-     */
     public function __construct(
         DataConfigurationInterface $emailDataConfigurator
     ) {
@@ -52,8 +49,6 @@ final class EmailConfigurationFormDataProvider implements FormDataProviderInterf
 
     /**
      * Check if SMTP is configured if SMTP mail method is selected.
-     *
-     * @param array $config
      *
      * @return array
      */

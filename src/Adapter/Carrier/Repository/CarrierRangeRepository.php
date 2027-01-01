@@ -35,8 +35,6 @@ class CarrierRangeRepository
     }
 
     /**
-     * @param CarrierId $carrierId
-     *
      * @return array<int, array<int|string>>
      *
      * @throws CarrierException
@@ -69,11 +67,6 @@ class CarrierRangeRepository
         return $qb->executeQuery()->fetchAllAssociative();
     }
 
-    /**
-     * @param CarrierId $carrierId
-     * @param CarrierRangesCollection $rangesCollection
-     * @param ShopConstraint $shopConstraint
-     */
     public function set(CarrierId $carrierId, CarrierRangesCollection $rangesCollection, ShopConstraint $shopConstraint): void
     {
         // Check shop constraint

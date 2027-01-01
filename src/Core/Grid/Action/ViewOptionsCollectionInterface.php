@@ -16,7 +16,6 @@ interface ViewOptionsCollectionInterface extends Iterator
     /**
      * Add view option to collection.
      *
-     * @param string $action
      * @param mixed $value
      *
      * @return self

@@ -134,9 +134,6 @@ class CurrencyFeatureContext extends AbstractPrestaShopFeatureContext
         }
     }
 
-    /**
-     * @param string $currencyName
-     */
     public function checkCurrencyWithNameExists(string $currencyName)
     {
         $this->checkFixtureExists($this->currencies, 'Currency', $currencyName);
@@ -285,9 +282,6 @@ class CurrencyFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given currency :currencyReference is default in :shopReference shop
-     *
-     * @param string $currencyReference
-     * @param string $shopReference
      */
     public function assertCurrencyIsDefaultInShop(string $currencyReference, string $shopReference)
     {
@@ -392,11 +386,6 @@ class CurrencyFeatureContext extends AbstractPrestaShopFeatureContext
         }
     }
 
-    /**
-     * @param string $reference
-     *
-     * @return Currency
-     */
     private function getCurrency(string $reference): Currency
     {
         return new Currency(SharedStorage::getStorage()->get($reference));

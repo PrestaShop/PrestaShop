@@ -38,9 +38,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @When I add new state :stateReference with following properties:
-     *
-     * @param string $stateReference
-     * @param TableNode $table
      */
     public function createState(string $stateReference, TableNode $table): void
     {
@@ -64,9 +61,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit state :stateReference with following properties:
-     *
-     * @param string $stateReference
-     * @param TableNode $table
      */
     public function editState(string $stateReference, TableNode $table): void
     {
@@ -100,8 +94,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete state :stateReference
-     *
-     * @param string $stateReference
      */
     public function deleteState(string $stateReference): void
     {
@@ -116,8 +108,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete states :stateReferences using bulk action
-     *
-     * @param string $stateReferences
      */
     public function bulkDeleteStates(string $stateReferences): void
     {
@@ -135,8 +125,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I toggle status of state :stateReference
-     *
-     * @param string $stateReference
      */
     public function toggleStatus(string $stateReference): void
     {
@@ -148,9 +136,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I (enable|disable) multiple states "(.+)" using bulk action$/
-     *
-     * @param string $action
-     * @param string $stateReferences
      */
     public function bulkToggleStatus(string $action, string $stateReferences): void
     {
@@ -170,9 +155,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then state :reference name should be :name
-     *
-     * @param string $stateReference
-     * @param string $name
      */
     public function assertStateName(string $stateReference, string $name): void
     {
@@ -185,9 +167,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then state :reference country should be :name
-     *
-     * @param string $stateReference
-     * @param string $name
      */
     public function assertStateCountry(string $stateReference, string $name): void
     {
@@ -206,9 +185,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then state :reference zone should be :name
-     *
-     * @param string $stateReference
-     * @param string $name
      */
     public function assertStateZone(string $stateReference, string $name): void
     {
@@ -229,9 +205,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
      * @Given /^state "(.*)" is (enabled|disabled)?$/
      *
      * @Then /^state "(.*)" should be (enabled|disabled)?$/
-     *
-     * @param string $stateReference
-     * @param string $expectedStatus
      */
     public function assertStatus(string $stateReference, string $expectedStatus): void
     {
@@ -247,9 +220,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^states "(.+)" should be (enabled|disabled)$/
-     *
-     * @param string $stateReferences
-     * @param string $expectedStatus
      */
     public function assertMultipleStatesStatus(string $stateReferences, string $expectedStatus): void
     {
@@ -260,8 +230,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^state "(.+)" should be deleted$/
-     *
-     * @param string $stateReference
      */
     public function assertStateIsDeleted(string $stateReference): void
     {
@@ -277,8 +245,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^state "(.+)" should not be deleted$/
-     *
-     * @param string $stateReference
      */
     public function assertStateIsNotDeleted(string $stateReference): void
     {
@@ -290,8 +256,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then states :stateReferences should be deleted
-     *
-     * @param string $stateReferences
      */
     public function assertStatesAreDeleted(string $stateReferences): void
     {
@@ -302,9 +266,6 @@ class StateFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I bulk update states :stateReferences to zone :zoneName
-     *
-     * @param string $stateReferences
-     * @param string $zoneName
      */
     public function bulkUpdateStatesZone(string $stateReferences, string $zoneName): void
     {

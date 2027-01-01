@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\Command\RefreshExchangeRatesComma
  */
 interface RefreshExchangeRatesHandlerInterface
 {
-    /**
-     * @param RefreshExchangeRatesCommand $command
-     */
     public function handle(RefreshExchangeRatesCommand $command);
 }

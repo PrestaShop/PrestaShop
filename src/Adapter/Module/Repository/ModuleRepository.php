@@ -53,10 +53,6 @@ class ModuleRepository extends AbstractObjectModelRepository
      */
     protected $moduleDir;
 
-    /**
-     * @param string $rootDir
-     * @param string $moduleDir
-     */
     public function __construct(string $rootDir, string $moduleDir)
     {
         $this->rootDir = $rootDir;
@@ -64,8 +60,6 @@ class ModuleRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ModuleId $moduleId
-     *
      * @throws CoreException
      * @throws ModuleNotFoundException
      */
@@ -99,8 +93,6 @@ class ModuleRepository extends AbstractObjectModelRepository
      *
      * This method must not trigger any exception because it is called during install and/or on kernel initialisation,
      * it must not block those steps in any occasion.
-     *
-     * @return array
      */
     public function getActiveModules(): array
     {
@@ -135,8 +127,6 @@ class ModuleRepository extends AbstractObjectModelRepository
 
     /**
      * Return present modules (even if those not installed in DB).
-     *
-     * @return array
      */
     public function getPresentModules(): array
     {
@@ -153,8 +143,6 @@ class ModuleRepository extends AbstractObjectModelRepository
      *
      * This method must not trigger any exception because it is called during install and/or on kernel initialisation,
      * it must not block those steps in any occasion.
-     *
-     * @return array
      */
     public function getInstalledModules(): array
     {
@@ -298,8 +286,6 @@ class ModuleRepository extends AbstractObjectModelRepository
 
     /**
      * Returns an iterable of module names
-     *
-     * @return iterable
      */
     private function getModulesFromFolder(): iterable
     {

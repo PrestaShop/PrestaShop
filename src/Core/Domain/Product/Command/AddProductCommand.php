@@ -31,11 +31,6 @@ class AddProductCommand
      */
     private $shopId;
 
-    /**
-     * @param string $productType
-     * @param int $shopId
-     * @param array $localizedNames
-     */
     public function __construct(
         string $productType,
         int $shopId,
@@ -54,17 +49,11 @@ class AddProductCommand
         return $this->localizedNames;
     }
 
-    /**
-     * @return ProductType
-     */
     public function getProductType(): ProductType
     {
         return $this->productType;
     }
 
-    /**
-     * @return ShopId
-     */
     public function getShopId(): ShopId
     {
         return $this->shopId;

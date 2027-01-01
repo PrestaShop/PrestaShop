@@ -112,15 +112,6 @@ class AddSpecificPriceCommand
     private $dateTimeTo;
 
     /**
-     * @param int $productId
-     * @param string $reductionType
-     * @param string $reductionValue
-     * @param bool $includeTax
-     * @param string $fixedPrice
-     * @param int $fromQuantity
-     * @param DateTimeInterface $dateTimeFrom
-     * @param DateTimeInterface $dateTimeTo
-     *
      * @throws DomainConstraintException
      * @throws ProductConstraintException
      */
@@ -148,61 +139,39 @@ class AddSpecificPriceCommand
         $this->dateTimeTo = $dateTimeTo;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return Reduction
-     */
     public function getReduction(): Reduction
     {
         return $this->reduction;
     }
 
-    /**
-     * @return bool
-     */
     public function includesTax(): bool
     {
         return $this->includesTax;
     }
 
-    /**
-     * @return FixedPriceInterface
-     */
     public function getFixedPrice(): FixedPriceInterface
     {
         return $this->fixedPrice;
     }
 
-    /**
-     * @return int
-     */
     public function getFromQuantity(): int
     {
         return $this->fromQuantity;
     }
 
-    /**
-     * @return DateTimeInterface
-     */
     public function getDateTimeFrom(): DateTimeInterface
     {
         return $this->dateTimeFrom;
     }
 
     /**
-     * @param DateTimeInterface $dateTimeFrom
-     *
      * @see DateTime
      * @see NullDateTime
-     *
-     * @return AddSpecificPriceCommand
      */
     public function setDateTimeFrom(DateTimeInterface $dateTimeFrom): self
     {
@@ -220,12 +189,8 @@ class AddSpecificPriceCommand
     }
 
     /**
-     * @param DateTimeInterface $dateTimeTo
-     *
      * @see DateTime
      * @see NullDateTime
-     *
-     * @return AddSpecificPriceCommand
      */
     public function setDateTimeTo(DateTimeInterface $dateTimeTo): self
     {
@@ -234,17 +199,12 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return ShopIdInterface
-     */
     public function getShopId(): ShopIdInterface
     {
         return $this->shopId;
     }
 
     /**
-     * @param int $shopId
-     *
      * @return $this
      */
     public function setShopId(int $shopId): self
@@ -258,17 +218,12 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return CombinationIdInterface
-     */
     public function getCombinationId(): CombinationIdInterface
     {
         return $this->combinationId;
     }
 
     /**
-     * @param int $combinationId
-     *
      * @return $this
      */
     public function setCombinationId(int $combinationId): self
@@ -282,17 +237,12 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return CurrencyIdInterface
-     */
     public function getCurrencyId(): CurrencyIdInterface
     {
         return $this->currencyId;
     }
 
     /**
-     * @param int $currencyId
-     *
      * @return $this
      */
     public function setCurrencyId(int $currencyId): self
@@ -306,17 +256,12 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return CountryIdInterface
-     */
     public function getCountryId(): CountryIdInterface
     {
         return $this->countryId;
     }
 
     /**
-     * @param int $countryId
-     *
      * @return $this
      *
      * @throws CountryConstraintException
@@ -332,17 +277,12 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return GroupIdInterface
-     */
     public function getGroupId(): GroupIdInterface
     {
         return $this->groupId;
     }
 
     /**
-     * @param int $groupId
-     *
      * @return $this
      */
     public function setGroupId(int $groupId): self
@@ -356,17 +296,12 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @return int
-     */
     public function getCustomerId(): int
     {
         return $this->customerId;
     }
 
     /**
-     * @param int $customerId
-     *
      * @return $this
      */
     public function setCustomerId(int $customerId): self
@@ -376,9 +311,6 @@ class AddSpecificPriceCommand
         return $this;
     }
 
-    /**
-     * @param string $value
-     */
     private function setFixedPrice(string $value): void
     {
         if (InitialPrice::isInitialPriceValue($value)) {

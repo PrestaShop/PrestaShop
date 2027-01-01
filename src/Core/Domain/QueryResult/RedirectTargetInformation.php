@@ -36,12 +36,6 @@ class RedirectTargetInformation
      */
     private $image;
 
-    /**
-     * @param int $id
-     * @param string $type
-     * @param string $name
-     * @param string $image
-     */
     public function __construct(
         int $id,
         string $type,
@@ -54,33 +48,21 @@ class RedirectTargetInformation
         $this->image = $image;
     }
 
-    /**
-     * @return int
-     */
     public function getId(): int
     {
         return $this->id;
     }
 
-    /**
-     * @return string
-     */
     public function getType(): string
     {
         return $this->type;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
     public function getImage(): string
     {
         return $this->image;

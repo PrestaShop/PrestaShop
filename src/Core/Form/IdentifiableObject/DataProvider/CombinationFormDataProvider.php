@@ -63,13 +63,6 @@ class CombinationFormDataProvider implements FormDataProviderInterface
      */
     private $featureNames = null;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     * @param ShopContext $shopContext
-     * @param LanguageContext $languageContext
-     * @param FeaturesChoiceProvider $featuresChoiceProvider
-     * @param FeatureFlagStateCheckerInterface $featureFlagStateChecker
-     */
     public function __construct(
         CommandBusInterface $queryBus,
         ShopContext $shopContext,
@@ -121,12 +114,6 @@ class CombinationFormDataProvider implements FormDataProviderInterface
         return $data;
     }
 
-    /**
-     * @param int $combinationId
-     * @param ShopConstraint $shopConstraint
-     *
-     * @return array
-     */
     private function extractFeatureValues(int $combinationId, ShopConstraint $shopConstraint): array
     {
         /** @var CombinationFeatureValue[] $featureValues */
@@ -181,9 +168,6 @@ class CombinationFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param CombinationForEditing $combinationForEditing
-     * @param ShopConstraint $shopConstraint
-     *
      * @return array<string, mixed>
      */
     private function extractStockData(CombinationForEditing $combinationForEditing, ShopConstraint $shopConstraint): array
@@ -246,11 +230,6 @@ class CombinationFormDataProvider implements FormDataProviderInterface
         );
     }
 
-    /**
-     * @param CombinationForEditing $combinationForEditing
-     *
-     * @return array
-     */
     private function extractPriceImpactData(CombinationForEditing $combinationForEditing): array
     {
         $priceImpactInformation = $combinationForEditing->getPrices();
@@ -270,11 +249,6 @@ class CombinationFormDataProvider implements FormDataProviderInterface
         ];
     }
 
-    /**
-     * @param CombinationForEditing $combinationForEditing
-     *
-     * @return array
-     */
     private function extractReferencesData(CombinationForEditing $combinationForEditing): array
     {
         $details = $combinationForEditing->getDetails();
@@ -289,8 +263,6 @@ class CombinationFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param CombinationForEditing $combinationForEditing
-     *
      * @return array<string, array<int, array<string, int|string|null>>|int>
      */
     private function extractSuppliersData(CombinationForEditing $combinationForEditing): array

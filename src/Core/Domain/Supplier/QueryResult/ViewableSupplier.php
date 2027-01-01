@@ -23,7 +23,6 @@ class ViewableSupplier
 
     /**
      * @param string $name
-     * @param array $supplierProducts
      */
     public function __construct($name, array $supplierProducts)
     {

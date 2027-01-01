@@ -26,10 +26,6 @@ class ProductAttachmentsCommandsBuilderTest extends AbstractProductCommandBuilde
         $this->commandsBuilder = new ProductAttachmentsCommandsBuilder();
     }
 
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     public function testBuildCommand(array $formData, array $expectedCommands): void
     {

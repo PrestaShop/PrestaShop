@@ -33,11 +33,6 @@ class CommandProcessor implements ProcessorInterface
     }
 
     /**
-     * @param $data
-     * @param Operation $operation
-     * @param array $uriVariables
-     * @param array $context
-     *
      * @return mixed
      *
      * @throws CQRSCommandNotFoundException
@@ -81,12 +76,6 @@ class CommandProcessor implements ProcessorInterface
 
     /**
      * Transform CQRS result into an ApiPlatform DTO object.
-     *
-     * @param mixed $commandResult
-     * @param Operation $operation
-     * @param array $uriVariables
-     *
-     * @return mixed
      */
     protected function denormalizeCommandResult(mixed $commandResult, Operation $operation, array $uriVariables): mixed
     {
@@ -119,11 +108,6 @@ class CommandProcessor implements ProcessorInterface
     /**
      * If no query class as specified the normalized data is simply what the command returned (an array, an object, ...) that is
      * denormalized to match the operation class
-     *
-     * @param array $normalizedCommandResult
-     * @param Operation $operation
-     *
-     * @return mixed
      */
     protected function denormalizeApiPlatformDTO(array $normalizedCommandResult, Operation $operation): mixed
     {
@@ -151,12 +135,6 @@ class CommandProcessor implements ProcessorInterface
     /**
      * If a query was specified it means the expected return should use it, usually it allows returning the full object like in GET
      * operation, but it could also be a different query that returns different data from the GET to return a small piece of the object for example.
-     *
-     * @param string $CQRSQueryClass
-     * @param array $normalizedCommandResult
-     * @param Operation $operation
-     *
-     * @return mixed
      */
     protected function handleCQRSQueryAndReturnResult(string $CQRSQueryClass, array $normalizedCommandResult, Operation $operation): mixed
     {
@@ -168,10 +146,6 @@ class CommandProcessor implements ProcessorInterface
 
     /**
      * Return the mapping used for normalizing AND denormalizing the CQRS command, if specified.
-     *
-     * @param Operation $operation
-     *
-     * @return array|null
      */
     protected function getCQRSCommandMapping(Operation $operation): ?array
     {

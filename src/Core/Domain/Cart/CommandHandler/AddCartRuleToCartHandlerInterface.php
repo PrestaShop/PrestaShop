@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\Command\AddCartRuleToCartCommand;
  */
 interface AddCartRuleToCartHandlerInterface
 {
-    /**
-     * @param AddCartRuleToCartCommand $command
-     */
     public function handle(AddCartRuleToCartCommand $command);
 }

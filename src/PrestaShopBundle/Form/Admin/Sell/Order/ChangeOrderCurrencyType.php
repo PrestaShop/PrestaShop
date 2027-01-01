@@ -19,9 +19,6 @@ class ChangeOrderCurrencyType extends AbstractType
      */
     private $currencyChoiceProvider;
 
-    /**
-     * @param FormChoiceProviderInterface $currencyChoiceProvider
-     */
     public function __construct(FormChoiceProviderInterface $currencyChoiceProvider)
     {
         $this->currencyChoiceProvider = $currencyChoiceProvider;
@@ -52,11 +49,6 @@ class ChangeOrderCurrencyType extends AbstractType
         ;
     }
 
-    /**
-     * @param int|null $currentCurrencyId
-     *
-     * @return array
-     */
     private function getCurrencyChoices(?int $currentCurrencyId): array
     {
         $choices = $this->currencyChoiceProvider->getChoices();

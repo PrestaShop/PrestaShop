@@ -17,12 +17,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
 
 class CategoryDisplayNameBuilderTest extends TestCase
 {
-    /**
-     * @param CategoryDisplayNameBuilder $builder
-     * @param string $categoryName
-     * @param int $categoryId
-     * @param string $expectedResult
-     */
     #[DataProvider('getDataForTestBuildsDisplayNames')]
     public function testBuildsDisplayNames(
         CategoryDisplayNameBuilder $builder,
@@ -42,9 +36,6 @@ class CategoryDisplayNameBuilderTest extends TestCase
         $this->assertSame($expectedResult, $actualResult);
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataForTestBuildsDisplayNames(): iterable
     {
         $categoryRepositoryMock = $this->mockRepository([]);
@@ -146,8 +137,6 @@ class CategoryDisplayNameBuilderTest extends TestCase
 
     /**
      * @param array<int, string[]> $breadcrumbPartsByDuplicatedIds
-     *
-     * @return CategoryRepository
      */
     private function mockRepository(array $breadcrumbPartsByDuplicatedIds): CategoryRepository
     {

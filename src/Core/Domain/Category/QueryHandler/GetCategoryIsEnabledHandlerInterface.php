@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Query\GetCategoryIsEnabled;
 interface GetCategoryIsEnabledHandlerInterface
 {
     /**
-     * @param GetCategoryIsEnabled $query
-     *
      * @return bool
      */
     public function handle(GetCategoryIsEnabled $query);

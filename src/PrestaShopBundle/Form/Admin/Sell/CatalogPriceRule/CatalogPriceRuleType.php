@@ -48,12 +48,6 @@ class CatalogPriceRuleType extends AbstractType
      */
     private $shopByIdChoices;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param bool $isMultiShopEnabled
-     * @param array $groupByIdChoices
-     * @param array $shopByIdChoices
-     */
     public function __construct(
         TranslatorInterface $translator,
         bool $isMultiShopEnabled,
@@ -162,8 +156,6 @@ class CatalogPriceRuleType extends AbstractType
 
     /**
      * Prepends 'All groups' option with id of 0 to group choices
-     *
-     * @return array
      */
     private function getModifiedGroupChoices(): array
     {

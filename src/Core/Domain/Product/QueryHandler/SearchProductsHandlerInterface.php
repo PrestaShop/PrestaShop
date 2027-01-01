@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\QueryResult\FoundProduct;
 interface SearchProductsHandlerInterface
 {
     /**
-     * @param SearchProducts $query
-     *
      * @return FoundProduct[]
      */
     public function handle(SearchProducts $query): array;

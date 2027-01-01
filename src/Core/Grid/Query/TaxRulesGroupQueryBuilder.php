@@ -26,10 +26,7 @@ class TaxRulesGroupQueryBuilder extends AbstractDoctrineQueryBuilder
     private $searchCriteriaApplicator;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param array $contextShopIds
      */
     public function __construct(
         Connection $connection,
@@ -75,10 +72,6 @@ class TaxRulesGroupQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Gets query builder with the common sql used for displaying tax rule groups list and applying filter actions.
-     *
-     * @param array $filters
-     *
-     * @return QueryBuilder
      */
     private function getQueryBuilder(array $filters): QueryBuilder
     {
@@ -103,9 +96,6 @@ class TaxRulesGroupQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Tax rule groups list filtering
-     *
-     * @param QueryBuilder $qb
-     * @param array $filters
      */
     private function applyFilters(QueryBuilder $qb, array $filters): void
     {

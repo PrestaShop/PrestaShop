@@ -22,8 +22,6 @@ class CurrencyId implements CurrencyIdInterface
     private $currencyId;
 
     /**
-     * @param int $currencyId
-     *
      * @throws CurrencyException
      */
     public function __construct(int $currencyId)
@@ -38,9 +36,6 @@ class CurrencyId implements CurrencyIdInterface
         $this->currencyId = $currencyId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->currencyId;

@@ -20,8 +20,6 @@ class GetCountryRequiredFields
     private $countryId;
 
     /**
-     * @param int $countryId
-     *
      * @throws CountryConstraintException
      */
     public function __construct(int $countryId)
@@ -29,9 +27,6 @@ class GetCountryRequiredFields
         $this->countryId = new CountryId($countryId);
     }
 
-    /**
-     * @return CountryId
-     */
     public function getCountryId(): CountryId
     {
         return $this->countryId;

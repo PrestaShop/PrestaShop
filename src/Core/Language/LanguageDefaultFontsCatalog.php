@@ -24,9 +24,6 @@ class LanguageDefaultFontsCatalog
         'ar' => 'Tahoma',
     ];
 
-    /**
-     * @param array|null $languageDefaultFonts
-     */
     public function __construct(?array $languageDefaultFonts = null)
     {
         if (null !== $languageDefaultFonts) {
@@ -35,8 +32,6 @@ class LanguageDefaultFontsCatalog
     }
 
     /**
-     * @param LanguageInterface $language
-     *
      * @return string
      */
     public function getDefaultFontByLanguage(LanguageInterface $language)

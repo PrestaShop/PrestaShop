@@ -117,8 +117,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Show & process manufacturer creation.
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function createAction(
@@ -153,10 +151,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * View single manufacturer details
-     *
-     * @param int $manufacturerId
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function viewAction(
@@ -194,10 +188,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Show & process manufacturer editing.
-     *
-     * @param int $manufacturerId
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_manufacturers_index')]
     public function editAction(
@@ -378,8 +368,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Export filtered manufacturers.
-     *
-     * @return Response
      */
     #[DemoRestricted(redirectRoute: 'admin_manufacturers_index')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_manufacturers_index')]
@@ -422,11 +410,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Deletes manufacturer logo image.
-     *
-     * @param Request $request
-     * @param int $manufacturerId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.', redirectQueryParamsToKeep: ['manufacturerId'], redirectRoute: 'admin_manufacturers_edit')]
     public function deleteLogoImageAction(Request $request, int $manufacturerId): RedirectResponse
@@ -448,8 +431,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Deletes address
-     *
-     * @param int $addressId
      *
      * @return RedirectResponse
      */
@@ -541,8 +522,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Show & process address creation.
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function createAddressAction(
@@ -586,10 +565,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Show & process address editing.
-     *
-     * @param int $addressId
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_manufacturers_index')]
     public function editAddressAction(
@@ -641,8 +616,6 @@ class ManufacturerController extends PrestaShopAdminController
 
     /**
      * Provides error messages for exceptions
-     *
-     * @return array
      */
     private function getErrorMessages(): array
     {
@@ -781,9 +754,6 @@ class ManufacturerController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @return array
-     */
     private function getManufacturerIndexToolbarButtons(): array
     {
         $toolbarButtons = [];
@@ -803,11 +773,6 @@ class ManufacturerController extends PrestaShopAdminController
         return $toolbarButtons;
     }
 
-    /**
-     * @param int $manufacturerId
-     *
-     * @return array
-     */
     private function getManufacturerViewToolbarButtons(int $manufacturerId): array
     {
         $toolbarButtons = [];

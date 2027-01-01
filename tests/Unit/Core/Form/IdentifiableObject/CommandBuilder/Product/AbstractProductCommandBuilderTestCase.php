@@ -20,9 +20,6 @@ abstract class AbstractProductCommandBuilderTestCase extends AbstractMultiShopCo
      */
     private $productId;
 
-    /**
-     * @return ProductId
-     */
     protected function getProductId(): ProductId
     {
         if (null === $this->productId) {

@@ -44,10 +44,6 @@ class MetaType extends AbstractType
      */
     private $modulePageChoices;
 
-    /**
-     * @param array $defaultPageChoices
-     * @param array $modulePageChoices
-     */
     public function __construct(
         array $defaultPageChoices,
         array $modulePageChoices,

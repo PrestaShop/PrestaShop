@@ -30,9 +30,6 @@ class ControllerPermission implements PermissionInterface
      */
     private $permission;
 
-    /**
-     * @param string $permission
-     */
     public function __construct(string $permission)
     {
         $this->assertPermissionIsSupported($permission);
@@ -40,9 +37,6 @@ class ControllerPermission implements PermissionInterface
         $this->permission = $permission;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->permission;

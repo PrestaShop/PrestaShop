@@ -51,8 +51,6 @@ class WebserviceSpecificManagementAttachmentsCore implements WebserviceSpecificM
      */
 
     /**
-     * @param WebserviceOutputBuilder $obj
-     *
      * @return WebserviceSpecificManagementInterface
      */
     public function setObjectOutput(WebserviceOutputBuilder $obj)
@@ -72,8 +70,6 @@ class WebserviceSpecificManagementAttachmentsCore implements WebserviceSpecificM
 
     /**
      * Set Webservice Object
-     *
-     * @param WebserviceRequest $obj
      */
     public function setWsObject(WebserviceRequest $obj)
     {
@@ -347,13 +343,6 @@ class WebserviceSpecificManagementAttachmentsCore implements WebserviceSpecificM
         }
     }
 
-    /**
-     * @param string $message
-     * @param array $params
-     * @param string $domain
-     *
-     * @return string
-     */
     protected function trans(string $message, array $params, string $domain): string
     {
         return Context::getContext()->getTranslator()->trans($message, $params, $domain);

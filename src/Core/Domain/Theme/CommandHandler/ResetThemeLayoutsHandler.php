@@ -22,9 +22,6 @@ final class ResetThemeLayoutsHandler implements ResetThemeLayoutsHandlerInterfac
      */
     private $themeManager;
 
-    /**
-     * @param ThemeManager $themeManager
-     */
     public function __construct(ThemeManager $themeManager)
     {
         $this->themeManager = $themeManager;

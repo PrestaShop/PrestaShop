@@ -129,8 +129,6 @@ class EditWebserviceKeyCommand
     }
 
     /**
-     * @param array $permissions
-     *
      * @return self
      */
     public function setPermissions(array $permissions)

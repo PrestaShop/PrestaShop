@@ -49,9 +49,6 @@ final class AddManufacturerHandler extends AbstractManufacturerHandler implement
     /**
      * Add manufacturer and shop association
      *
-     * @param Manufacturer $manufacturer
-     * @param AddManufacturerCommand $command
-     *
      * @throws PrestaShopDatabaseException
      */
     private function addShopAssociation(Manufacturer $manufacturer, AddManufacturerCommand $command)
@@ -62,10 +59,6 @@ final class AddManufacturerHandler extends AbstractManufacturerHandler implement
         );
     }
 
-    /**
-     * @param Manufacturer $manufacturer
-     * @param AddManufacturerCommand $command
-     */
     private function fillLegacyManufacturerWithData(Manufacturer $manufacturer, AddManufacturerCommand $command)
     {
         $manufacturer->name = $command->getName();

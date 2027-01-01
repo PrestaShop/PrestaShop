@@ -30,10 +30,6 @@ class AddOrderCustomerMessageCommand
     private $isPrivate;
 
     /**
-     * @param int $orderId
-     * @param string $message
-     * @param bool $isPrivate
-     *
      * @throws OrderException
      * @throws CustomerMessageConstraintException
      */
@@ -44,33 +40,22 @@ class AddOrderCustomerMessageCommand
         $this->isPrivate = $isPrivate;
     }
 
-    /**
-     * @return OrderId
-     */
     public function getOrderId(): OrderId
     {
         return $this->orderId;
     }
 
-    /**
-     * @return string
-     */
     public function getMessage(): string
     {
         return $this->message;
     }
 
-    /**
-     * @return bool
-     */
     public function isPrivate(): bool
     {
         return $this->isPrivate;
     }
 
     /**
-     * @param string $message
-     *
      * @throws CustomerMessageConstraintException
      */
     private function setMessage(string $message): void

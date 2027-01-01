@@ -119,8 +119,6 @@ class TypedFiltersBuilderTest extends TestCase
     }
 
     /**
-     * @param Filters|null $filters
-     *
      * @return MockObject|FiltersBuilderInterface
      */
     private function createBuilderMock(?Filters $filters)
@@ -148,8 +146,6 @@ class TypedFiltersBuilderTest extends TestCase
     }
 
     /**
-     * @param array|null $expectedConfig
-     *
      * @return MockObject|TypedFiltersBuilderInterface
      */
     private function createTypeBuilderMock(?array $expectedConfig)

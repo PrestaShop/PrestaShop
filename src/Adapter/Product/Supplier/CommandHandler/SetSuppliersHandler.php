@@ -24,9 +24,6 @@ class SetSuppliersHandler implements SetSuppliersHandlerInterface
      */
     private $productSupplierUpdater;
 
-    /**
-     * @param ProductSupplierUpdater $productSupplierUpdater
-     */
     public function __construct(
         ProductSupplierUpdater $productSupplierUpdater
     ) {

@@ -111,9 +111,6 @@ class OrderPricesForViewing
         $this->totalAmountRaw = $totalAmountRaw;
     }
 
-    /**
-     * @return string
-     */
     public function getProductsPriceFormatted(): string
     {
         return $this->productsPriceFormatted;
@@ -151,73 +148,46 @@ class OrderPricesForViewing
         return $this->shippingRefundableAmountFormatted;
     }
 
-    /**
-     * @return string
-     */
     public function getTaxesAmountFormatted(): string
     {
         return $this->taxesAmountFormatted;
     }
 
-    /**
-     * @return string
-     */
     public function getTotalAmountFormatted(): string
     {
         return $this->totalAmountFormatted;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getProductsPriceRaw(): DecimalNumber
     {
         return $this->productsPriceRaw;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getDiscountsAmountRaw(): DecimalNumber
     {
         return $this->discountsAmountRaw;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getWrappingPriceRaw(): DecimalNumber
     {
         return $this->wrappingPriceRaw;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getShippingPriceRaw(): DecimalNumber
     {
         return $this->shippingPriceRaw;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getShippingRefundableAmountRaw(): DecimalNumber
     {
         return $this->shippingRefundableAmountRaw;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getTaxesAmountRaw(): DecimalNumber
     {
         return $this->taxesAmountRaw;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getTotalAmountRaw(): DecimalNumber
     {
         return $this->totalAmountRaw;

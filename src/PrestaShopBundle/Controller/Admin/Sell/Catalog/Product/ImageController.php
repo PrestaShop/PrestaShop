@@ -51,11 +51,6 @@ class ImageController extends PrestaShopAdminController
 
     /**
      * Retrieves images for all shops, but the cover (which is multi-shop compatable) is retrieved based on $shopId
-     *
-     * @param int $productId
-     * @param int $shopId
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to update this.')]
     public function getImagesForShopAction(int $productId, int $shopId): JsonResponse
@@ -69,11 +64,6 @@ class ImageController extends PrestaShopAdminController
         return $this->json(array_map([$this, 'formatImage'], $images));
     }
 
-    /**
-     * @param int $productId
-     *
-     * @return JsonResponse
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to red or update this.')]
     public function productShopImagesAction(int $productId, Request $request): JsonResponse
     {
@@ -99,11 +89,6 @@ class ImageController extends PrestaShopAdminController
         return $this->getProductShopImagesJsonResponse($productId);
     }
 
-    /**
-     * @param Request $request
-     *
-     * @return JsonResponse
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to update this.')]
     public function addImageAction(
         Request $request,
@@ -138,12 +123,6 @@ class ImageController extends PrestaShopAdminController
         return $this->getProductImageJsonResponse($result->getIdentifiableObjectId());
     }
 
-    /**
-     * @param Request $request
-     * @param int $productImageId
-     *
-     * @return JsonResponse
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to update this.')]
     public function updateImageAction(
         Request $request,
@@ -176,11 +155,6 @@ class ImageController extends PrestaShopAdminController
         return $this->getProductImageJsonResponse($productImageId);
     }
 
-    /**
-     * @param int $productImageId
-     *
-     * @return JsonResponse
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.')]
     public function deleteImageAction(int $productImageId): JsonResponse
     {
@@ -203,11 +177,6 @@ class ImageController extends PrestaShopAdminController
         return new JsonResponse($this->formatShopImages($shopImages));
     }
 
-    /**
-     * @param int $productImageId
-     *
-     * @return JsonResponse
-     */
     private function getProductImageJsonResponse(int $productImageId): JsonResponse
     {
         $productImage = $this->dispatchQuery(new GetProductImage(
@@ -219,8 +188,6 @@ class ImageController extends PrestaShopAdminController
     }
 
     /**
-     * @param ProductImage $image
-     *
      * @return array<string, mixed>
      */
     private function formatImage(ProductImage $image): array
@@ -237,8 +204,6 @@ class ImageController extends PrestaShopAdminController
     }
 
     /**
-     * @param ShopProductImagesCollection $shopImagesCollection
-     *
      * @return array<int, array{shopId: int, shopName: string, images: array<int, array{imageId: int, isCover: bool}>}>
      */
     private function formatShopImages(ShopProductImagesCollection $shopImagesCollection): array
@@ -268,10 +233,6 @@ class ImageController extends PrestaShopAdminController
 
     /**
      * Gets an error by exception class and its code.
-     *
-     * @param Exception $e
-     *
-     * @return array
      */
     private function getErrorMessages(Exception $e): array
     {

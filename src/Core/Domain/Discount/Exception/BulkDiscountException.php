@@ -22,9 +22,6 @@ class BulkDiscountException extends DiscountException implements BulkCommandExce
 
     /**
      * @param Throwable[] $exceptions
-     * @param string $message
-     * @param int $code
-     * @param Throwable|null $previous
      */
     public function __construct(
         array $exceptions,

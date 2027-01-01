@@ -21,9 +21,6 @@ class ChangeOrdersStatusType extends AbstractType
      */
     private $orderStatusChoiceProvider;
 
-    /**
-     * @param ConfigurableFormChoiceProviderInterface $orderStatusChoiceProvider
-     */
     public function __construct(ConfigurableFormChoiceProviderInterface $orderStatusChoiceProvider)
     {
         $this->orderStatusChoiceProvider = $orderStatusChoiceProvider;

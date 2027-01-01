@@ -25,12 +25,6 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 class CustomMoneyTypeExtension extends AbstractTypeExtension
 {
-    /**
-     * @param Locale $locale
-     * @param int $defaultCurrencyId
-     * @param CurrencyRepository $currencyRepository
-     * @param LocaleNumberTransformer $localeNumberTransformer
-     */
     public function __construct(
         private Locale $locale,
         private int $defaultCurrencyId,
@@ -102,8 +96,6 @@ class CustomMoneyTypeExtension extends AbstractTypeExtension
      * Provides currency pattern understandable to symfony, but uses prestashop Locale.
      *
      * @param string $currencyCode e.g. EUR, USD
-     *
-     * @return string
      *
      * @throws InvalidArgumentException
      * @throws LocalizationException

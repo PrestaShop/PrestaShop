@@ -15,17 +15,11 @@ class ShipmentForEditing
     ) {
     }
 
-    /**
-     * @return int
-     */
     public function getCarrierId(): int
     {
         return $this->carrierId;
     }
 
-    /**
-     * @return string
-     */
     public function getTrackingNumber(): string
     {
         return $this->trackingNumber;

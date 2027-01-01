@@ -13,10 +13,6 @@ use Doctrine\DBAL\Connection;
  */
 abstract class AbstractDoctrineQueryBuilder implements DoctrineQueryBuilderInterface
 {
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     */
     public function __construct(
         protected readonly Connection $connection,
         protected readonly string $dbPrefix
@@ -26,10 +22,6 @@ abstract class AbstractDoctrineQueryBuilder implements DoctrineQueryBuilderInter
     /**
      * Escape percent in query for LIKE query
      *      '20%' => '20\%'
-     *
-     * @param string $value
-     *
-     * @return string
      */
     protected function escapePercent(string $value): string
     {

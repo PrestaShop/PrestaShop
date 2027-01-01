@@ -20,9 +20,6 @@ final class WebserviceFormDataProvider implements FormDataProviderInterface
      */
     private $webserviceConfiguration;
 
-    /**
-     * @param WebserviceConfiguration $webserviceConfiguration
-     */
     public function __construct(WebserviceConfiguration $webserviceConfiguration)
     {
         $this->webserviceConfiguration = $webserviceConfiguration;

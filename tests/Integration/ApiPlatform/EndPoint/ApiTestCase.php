@@ -85,12 +85,6 @@ abstract class ApiTestCase extends ApiPlatformTestCase
         self::$bearerTokens = null;
     }
 
-    /**
-     * @param string $method
-     * @param string $uri
-     * @param string $contentType
-     * @param bool $scopeNeeded
-     */
     #[DataProvider('getProtectedEndpoints')]
     public function testProtectedEndpoints(string $method, string $uri, string $contentType = 'application/json', bool $scopeNeeded = true): void
     {
@@ -122,8 +116,6 @@ abstract class ApiTestCase extends ApiPlatformTestCase
      *      'GET',
      *      '/product/1',
      *  ];
-     *
-     * @return iterable
      */
     public function getProtectedEndpoints(): iterable
     {
@@ -139,8 +131,6 @@ abstract class ApiTestCase extends ApiPlatformTestCase
 
     /**
      * API endpoints are only available in the OAuth application so we force using the proper kernel here.
-     *
-     * @return string
      */
     protected static function getKernelClass(): string
     {

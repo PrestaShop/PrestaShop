@@ -23,8 +23,6 @@ class QuerySorting
     private $sorting;
 
     /**
-     * @param string $sorting
-     *
      * @throws InvalidSortingException
      */
     public function __construct(string $sorting)
@@ -35,17 +33,12 @@ class QuerySorting
         $this->sorting = $sorting;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->sorting;
     }
 
     /**
-     * @param string $sorting
-     *
      * @throws InvalidSortingException
      */
     private function assertSortingSupported(string $sorting): void

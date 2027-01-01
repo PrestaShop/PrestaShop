@@ -32,12 +32,6 @@ class StoreQueryBuilder extends AbstractDoctrineQueryBuilder
      */
     private $storeRepository;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param int $languageId
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -75,11 +69,6 @@ class StoreQueryBuilder extends AbstractDoctrineQueryBuilder
             ->select('COUNT(DISTINCT s.id_store)');
     }
 
-    /**
-     * @param SearchCriteriaInterface $searchCriteria
-     *
-     * @return QueryBuilder
-     */
     protected function getCommonQueryBuilder(SearchCriteriaInterface $searchCriteria): QueryBuilder
     {
         if (!$searchCriteria instanceof ShopSearchCriteriaInterface) {
@@ -126,7 +115,6 @@ class StoreQueryBuilder extends AbstractDoctrineQueryBuilder
     }
 
     /**
-     * @param QueryBuilder $qb
      * @param array<string, int|string|bool> $filters
      */
     protected function applyFilters(QueryBuilder $qb, array $filters): void

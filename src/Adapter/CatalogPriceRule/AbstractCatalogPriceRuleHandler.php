@@ -21,10 +21,6 @@ abstract class AbstractCatalogPriceRuleHandler
 {
     /**
      * Gets legacy SpecificPriceRule
-     *
-     * @param CatalogPriceRuleId $catalogPriceRuleId
-     *
-     * @return SpecificPriceRule
      */
     protected function getSpecificPriceRule(CatalogPriceRuleId $catalogPriceRuleId): SpecificPriceRule
     {
@@ -44,8 +40,6 @@ abstract class AbstractCatalogPriceRuleHandler
     /**
      * Deletes legacy SpecificPriceRule
      *
-     * @param SpecificPriceRule $specificPriceRule
-     *
      * @return bool
      *
      * @throws CatalogPriceRuleException
@@ -60,9 +54,6 @@ abstract class AbstractCatalogPriceRuleHandler
     }
 
     /**
-     * @param DateTime $from
-     * @param DateTime $to
-     *
      * @throws CatalogPriceRuleConstraintException
      */
     protected function assertDateRangeIsNotInverse(DateTime $from, DateTime $to)

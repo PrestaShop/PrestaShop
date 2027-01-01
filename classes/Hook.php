@@ -383,10 +383,6 @@ class HookCore extends ObjectModel
 
     /**
      * Returns a list containing the canonical name for the provided hook name followed by all its aliases.
-     *
-     * @param string $hookName
-     *
-     * @return array
      */
     public static function getAllKnownNames(string $hookName): array
     {
@@ -403,8 +399,6 @@ class HookCore extends ObjectModel
      * @param Module $module Module instance
      * @param string $hookName Hook name
      * @param bool $strict [default=false] Set to TRUE to avoid checking if aliases are callable as well
-     *
-     * @return bool
      */
     public static function isHookCallableOn(
         Module $module,
@@ -426,10 +420,6 @@ class HookCore extends ObjectModel
 
     /**
      * Call a hook (or one of its alternative names) on a module.
-     *
-     * @param Module $module
-     * @param string $hookName
-     * @param array $hookArgs
      *
      * @return mixed
      */
@@ -1298,8 +1288,6 @@ class HookCore extends ObjectModel
     }
 
     /**
-     * @return HookModuleFilter
-     *
      * @throws PrestaShop\PrestaShop\Core\Exception\ContainerNotFoundException
      * @throws ServiceNotFoundException
      */
@@ -1335,7 +1323,6 @@ class HookCore extends ObjectModel
      *     ]
      * ```
      *
-     * @param Context $context
      * @param string|null $hookName Hook name (to be used when the hook registration is dynamic and context sensitive)
      *
      * @return array[][]
@@ -1619,8 +1606,6 @@ class HookCore extends ObjectModel
      * Return status from a given hook name.
      *
      * @param string $hook_name Hook name
-     *
-     * @return bool
      */
     public static function getHookStatusByName($hook_name): bool
     {

@@ -25,9 +25,6 @@ class UpdateCombinationStockAvailableCommandsBuilder implements CombinationComma
      */
     private $modifyAllNamePrefix;
 
-    /**
-     * @param string $modifyAllNamePrefix
-     */
     public function __construct(string $modifyAllNamePrefix)
     {
         $this->modifyAllNamePrefix = $modifyAllNamePrefix;

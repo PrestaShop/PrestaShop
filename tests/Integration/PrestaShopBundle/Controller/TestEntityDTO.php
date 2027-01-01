@@ -22,9 +22,6 @@ class TestEntityDTO
 
     /**
      * Address constructor.
-     *
-     * @param int|null $id
-     * @param array $variables
      */
     public function __construct(
         ?int $id,
@@ -34,17 +31,12 @@ class TestEntityDTO
         $this->variables = $variables;
     }
 
-    /**
-     * @return ?int
-     */
     public function getId(): ?int
     {
         return $this->id;
     }
 
     /**
-     * @param string $variableName
-     *
      * @return mixed
      *
      * @throws VariableNotFoundException
@@ -59,8 +51,6 @@ class TestEntityDTO
     }
 
     /**
-     * @param string $variableName
-     *
      * @return mixed
      *
      * @throws VariableNotFoundException

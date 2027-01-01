@@ -25,10 +25,6 @@ final class GroupByIdChoiceProvider implements FormChoiceProviderInterface
      */
     private $contextLangId;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     * @param int $contextLangId
-     */
     public function __construct(ConfigurationInterface $configuration, int $contextLangId)
     {
         $this->configuration = $configuration;

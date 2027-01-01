@@ -26,10 +26,6 @@ class LayoutExtension extends AbstractExtension implements GlobalsInterface
      * Constructor.
      *
      * Keeps the Context to look inside language settings.
-     *
-     * @param LegacyContext $context
-     * @param ShopConfigurationInterface $configuration
-     * @param CurrencyDataProvider $currencyDataProvider
      */
     public function __construct(
         private readonly LegacyContext $context,

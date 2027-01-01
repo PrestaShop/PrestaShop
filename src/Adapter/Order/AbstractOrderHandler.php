@@ -29,8 +29,6 @@ use Validate;
 abstract class AbstractOrderHandler
 {
     /**
-     * @param OrderId $orderId
-     *
      * @return Order
      */
     protected function getOrder(OrderId $orderId)
@@ -55,21 +53,11 @@ abstract class AbstractOrderHandler
         return $order;
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return bool
-     */
     protected function isTaxIncludedInOrder(Order $order): bool
     {
         return $this->getOrderTaxCalculationMethod($order) === PS_TAX_INC;
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return int
-     */
     protected function getOrderTaxCalculationMethod(Order $order): int
     {
         $customer = new Customer($order->id_customer);
@@ -77,11 +65,6 @@ abstract class AbstractOrderHandler
         return Group::getPriceDisplayMethod((int) $customer->id_default_group);
     }
 
-    /**
-     * @param Cart $cart
-     *
-     * @return int
-     */
     protected function getPrecisionFromCart(Cart $cart): int
     {
         $computingPrecision = new ComputingPrecision();
@@ -91,8 +74,6 @@ abstract class AbstractOrderHandler
     }
 
     /**
-     * @param int $combinationId
-     *
      * @return Combination|null
      */
     protected function getCombination(int $combinationId)
@@ -111,7 +92,6 @@ abstract class AbstractOrderHandler
     }
 
     /**
-     * @param ProductId $productId
      * @param int $langId
      *
      * @return Product
@@ -127,9 +107,6 @@ abstract class AbstractOrderHandler
         return $product;
     }
 
-    /**
-     * @return string
-     */
     protected function getNumberRoundMode(): string
     {
         return RoundModeConverter::getNumberRoundMode((int) Configuration::get('PS_PRICE_ROUND_MODE'));
@@ -143,10 +120,6 @@ abstract class AbstractOrderHandler
      *
      * However the structure of deliveryOptions is still used with comma in legacy, so
      * this method provides assurance for deliveryOption structure until major refactoring
-     *
-     * @param int $carrierId
-     *
-     * @return string
      */
     protected function formatLegacyDeliveryOptionFromCarrierId(int $carrierId): string
     {

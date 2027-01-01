@@ -39,9 +39,6 @@ class OrderReturnFormDataProvider implements FormDataProviderInterface
      */
     private $dateFormat;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     */
     public function __construct(
         CommandBusInterface $queryBus,
         RouterInterface $router,
@@ -84,11 +81,6 @@ class OrderReturnFormDataProvider implements FormDataProviderInterface
         return [];
     }
 
-    /**
-     * @param OrderReturnForEditing $orderReturnForEditing
-     *
-     * @return string
-     */
     private function buildOrderReturnInformation(OrderReturnForEditing $orderReturnForEditing): string
     {
         return $this->translator->trans(

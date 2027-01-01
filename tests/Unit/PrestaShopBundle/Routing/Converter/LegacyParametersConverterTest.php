@@ -14,11 +14,6 @@ use PrestaShopBundle\Routing\Converter\LegacyParametersConverter;
 
 class LegacyParametersConverterTest extends TestCase
 {
-    /**
-     * @param array $requestAttributes
-     * @param array $queryParameters
-     * @param array|null $expectedLegacyParameters
-     */
     #[DataProvider('getExpectedLegacyParameters')]
     public function testGetParameters(array $requestAttributes, array $queryParameters, ?array $expectedLegacyParameters)
     {

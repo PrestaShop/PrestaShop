@@ -46,10 +46,6 @@ final class AddCatalogPriceRuleHandler extends AbstractCatalogPriceRuleHandler i
     }
 
     /**
-     * @param AddCatalogPriceRuleCommand $command
-     *
-     * @return SpecificPriceRule
-     *
      * @throws PrestaShopException
      */
     private function fetchSpecificPriceRuleFromCommand(AddCatalogPriceRuleCommand $command): SpecificPriceRule

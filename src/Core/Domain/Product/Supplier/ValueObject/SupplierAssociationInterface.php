@@ -15,23 +15,11 @@ use Stringable;
 
 interface SupplierAssociationInterface extends Stringable
 {
-    /**
-     * @return ProductId|null
-     */
     public function getProductId(): ?ProductId;
 
-    /**
-     * @return CombinationIdInterface
-     */
     public function getCombinationId(): CombinationIdInterface;
 
-    /**
-     * @return SupplierId
-     */
     public function getSupplierId(): SupplierId;
 
-    /**
-     * @return ProductSupplierId|null
-     */
     public function getProductSupplierId(): ?ProductSupplierId;
 }

@@ -57,9 +57,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the logo size configuration should be :width x :height
-     *
-     * @param int $width
-     * @param int $height
      */
     public function logoSizeConfigurationShouldbe(int $width, int $height): void
     {
@@ -76,8 +73,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given shop :reference does not exist
-     *
-     * @param string $reference
      */
     public function setNonExistingShopReference(string $reference): void
     {

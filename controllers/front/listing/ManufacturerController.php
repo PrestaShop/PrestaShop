@@ -228,8 +228,6 @@ class ManufacturerControllerCore extends ProductListingFrontController
 
     /**
      * Generates structured data this page, depending on if we are displaying a manufacturer or a list of manufacturers.
-     *
-     * @return array
      */
     public function getStructuredData(): array
     {
@@ -245,8 +243,6 @@ class ManufacturerControllerCore extends ProductListingFrontController
     /**
      * Initializes a set of commonly used variables related to the current page, available for use
      * in the template. @see FrontController::assignGeneralPurposeVariables for more information.
-     *
-     * @return array
      */
     public function getTemplateVarPage(): array
     {
@@ -260,9 +256,6 @@ class ManufacturerControllerCore extends ProductListingFrontController
         return $page;
     }
 
-    /**
-     * @return Manufacturer|null
-     */
     public function getManufacturer(): ?Manufacturer
     {
         return $this->manufacturer;

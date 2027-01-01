@@ -10,8 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\Shipment\Command\MergeProductsToShipment;
 
 interface MergeProductsToShipmentHandlerInterface
 {
-    /**
-     * @param MergeProductsToShipment $command
-     */
     public function handle(MergeProductsToShipment $command);
 }

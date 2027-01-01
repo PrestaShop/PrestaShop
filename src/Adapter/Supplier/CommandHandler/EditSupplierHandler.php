@@ -55,9 +55,6 @@ final class EditSupplierHandler extends AbstractSupplierHandler implements EditS
 
     /**
      * Populates Supplier object with given data
-     *
-     * @param Supplier $supplier
-     * @param EditSupplierCommand $command
      */
     private function populateSupplierWithData(Supplier $supplier, EditSupplierCommand $command)
     {
@@ -81,9 +78,6 @@ final class EditSupplierHandler extends AbstractSupplierHandler implements EditS
 
     /**
      * Populates Supplier address with given data
-     *
-     * @param Address $address
-     * @param EditSupplierCommand $command
      */
     private function populateAddressWithData(Address $address, EditSupplierCommand $command)
     {

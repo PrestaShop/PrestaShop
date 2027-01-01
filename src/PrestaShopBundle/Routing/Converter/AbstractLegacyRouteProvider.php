@@ -81,7 +81,6 @@ abstract class AbstractLegacyRouteProvider implements LegacyRouteProviderInterfa
     /**
      * Get the route name.
      *
-     * @param array $controllerActions
      * @param string $action
      *
      * @return string|null

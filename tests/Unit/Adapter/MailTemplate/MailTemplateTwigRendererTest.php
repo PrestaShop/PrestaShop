@@ -232,7 +232,6 @@ class MailTemplateTwigRendererTest extends TestCase
 
     /**
      * @param string $expectedPath
-     * @param array $expectedVariables
      * @param string $generatedTemplate
      *
      * @return MockObject|Environment
@@ -258,7 +257,6 @@ class MailTemplateTwigRendererTest extends TestCase
     }
 
     /**
-     * @param LayoutInterface $mailLayout
      * @param string $templateType
      * @param int $transformationsCount
      *
@@ -291,9 +289,6 @@ class MailTemplateTwigRendererTest extends TestCase
     }
 
     /**
-     * @param array $variables
-     * @param LanguageInterface $expectedLanguage
-     *
      * @return MockObject|LayoutVariablesBuilderInterface
      */
     private function createVariablesBuilderMock(array $variables, LanguageInterface $expectedLanguage)
@@ -329,8 +324,6 @@ class MailTemplateTwigRendererTest extends TestCase
     }
 
     /**
-     * @param array $expectedPaths
-     *
      * @return MockObject|LayoutInterface
      */
     private function createMailLayoutMock(array $expectedPaths)

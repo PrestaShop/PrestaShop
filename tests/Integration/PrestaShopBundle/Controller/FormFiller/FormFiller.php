@@ -19,12 +19,6 @@ use Symfony\Component\DomCrawler\Form;
 
 class FormFiller
 {
-    /**
-     * @param Form $form
-     * @param array $formModifications
-     *
-     * @return Form
-     */
     public function fillForm(Form $form, array $formModifications): Form
     {
         foreach ($formModifications as $fieldName => $formValue) {
@@ -82,9 +76,6 @@ class FormFiller
     /**
      * Some fields are based on the DisablingSwitchExtension in regular FO the field are enabled by JS but here
      * we need to force this or the data will be removed from the $form->getData()
-     *
-     * @param Form $form
-     * @param FormField $formField
      */
     private function enabledAssociatedField(Form $form, FormField $formField): void
     {

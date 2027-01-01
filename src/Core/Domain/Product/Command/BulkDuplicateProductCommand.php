@@ -50,9 +50,6 @@ class BulkDuplicateProductCommand
         return $this->productIds;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

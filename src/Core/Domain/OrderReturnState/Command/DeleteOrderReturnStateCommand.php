@@ -20,17 +20,11 @@ class DeleteOrderReturnStateCommand
      */
     private $orderReturnStateId;
 
-    /**
-     * @param int $orderReturnStateId
-     */
     public function __construct(int $orderReturnStateId)
     {
         $this->orderReturnStateId = new OrderReturnStateId($orderReturnStateId);
     }
 
-    /**
-     * @return OrderReturnStateId
-     */
     public function getOrderReturnStateId(): OrderReturnStateId
     {
         return $this->orderReturnStateId;

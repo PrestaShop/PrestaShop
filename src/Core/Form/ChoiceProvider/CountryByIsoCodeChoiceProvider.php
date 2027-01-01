@@ -27,7 +27,6 @@ final class CountryByIsoCodeChoiceProvider implements FormChoiceProviderInterfac
 
     /**
      * @param int $langId
-     * @param CountryDataProvider $countryDataProvider
      */
     public function __construct(
         $langId,

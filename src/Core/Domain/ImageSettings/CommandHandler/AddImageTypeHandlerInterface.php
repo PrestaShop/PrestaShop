@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ValueObject\ImageTypeId;
  */
 interface AddImageTypeHandlerInterface
 {
-    /**
-     * @param AddImageTypeCommand $command
-     *
-     * @return ImageTypeId
-     */
     public function handle(AddImageTypeCommand $command): ImageTypeId;
 }

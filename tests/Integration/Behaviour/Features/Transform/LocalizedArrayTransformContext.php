@@ -21,8 +21,6 @@ class LocalizedArrayTransformContext implements Context
     /**
      * @Transform table:locale,value
      *
-     * @param TableNode $tableNode
-     *
      * @return array<int, string> [langId => value]
      */
     public function transformTableToLocalizedArray(TableNode $tableNode): array
@@ -37,11 +35,6 @@ class LocalizedArrayTransformContext implements Context
         return $localizedValues;
     }
 
-    /**
-     * @param string $locale
-     *
-     * @return int
-     */
     private function getIdByLocale(string $locale): int
     {
         $id = (int) Language::getIdByLocale($locale, true);

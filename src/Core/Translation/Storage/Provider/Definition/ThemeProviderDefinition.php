@@ -28,9 +28,6 @@ class ThemeProviderDefinition implements ProviderDefinitionInterface
      */
     private $themeName;
 
-    /**
-     * @param string|null $themeName
-     */
     public function __construct(?string $themeName = null)
     {
         if (null === $themeName) {
@@ -48,9 +45,6 @@ class ThemeProviderDefinition implements ProviderDefinitionInterface
         return ProviderDefinitionInterface::TYPE_THEMES;
     }
 
-    /**
-     * @return string
-     */
     public function getThemeName(): string
     {
         return $this->themeName;

@@ -445,10 +445,6 @@ class OrderDetailCore extends ObjectModel
 
     /**
      * Get a TaxCalculator adapted for the OrderDetail's product and the specified address
-     *
-     * @param Address $address
-     *
-     * @return TaxCalculator
      */
     public function getTaxCalculatorByAddress(Address $address): TaxCalculator
     {
@@ -460,8 +456,6 @@ class OrderDetailCore extends ObjectModel
 
     /**
      * Dynamically get the taxRulesGroupId instead of relying one the one saved in database
-     *
-     * @return int
      */
     public function getTaxRulesGroupId(): int
     {
@@ -554,7 +548,6 @@ class OrderDetailCore extends ObjectModel
     /**
      * Apply tax to the product.
      *
-     * @param Order $order
      * @param array $product
      */
     protected function setProductTax(Order $order, $product)
@@ -581,7 +574,6 @@ class OrderDetailCore extends ObjectModel
     /**
      * Set specific price of the product.
      *
-     * @param Order $order
      * @param array|null $product
      */
     protected function setSpecificPrice(Order $order, $product = null)
@@ -624,8 +616,6 @@ class OrderDetailCore extends ObjectModel
     /**
      * Set detailed product price to the order detail.
      *
-     * @param Order $order
-     * @param Cart $cart
      * @param array<string, int|float> $product
      */
     protected function setDetailProductPrice(Order $order, Cart $cart, $product)
@@ -720,8 +710,6 @@ class OrderDetailCore extends ObjectModel
     /**
      * Create an order detail liable to an id_order.
      *
-     * @param Order $order
-     * @param Cart $cart
      * @param array $product
      * @param int $id_order_state
      * @param int $id_order_invoice
@@ -789,8 +777,6 @@ class OrderDetailCore extends ObjectModel
     /**
      * Create a list of order detail for a specified id_order using cart.
      *
-     * @param Order $order
-     * @param Cart $cart
      * @param int $id_order_state
      * @param array $product_list
      * @param int $id_order_invoice
@@ -832,7 +818,6 @@ class OrderDetailCore extends ObjectModel
     /**
      * Set the additional shipping information.
      *
-     * @param Order $order
      * @param array $product
      */
     public function setShippingCost(Order $order, $product)

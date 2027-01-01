@@ -24,9 +24,6 @@ use Validate;
 #[AsCommandHandler]
 final class ResendOrderEmailHandler extends AbstractOrderCommandHandler implements ResendOrderEmailHandlerInterface
 {
-    /**
-     * @param ResendOrderEmailCommand $command
-     */
     public function handle(ResendOrderEmailCommand $command): void
     {
         $order = $this->getOrder($command->getOrderId());

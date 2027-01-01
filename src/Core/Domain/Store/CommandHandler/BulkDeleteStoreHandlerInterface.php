@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Store\Command\BulkDeleteStoreCommand;
  */
 interface BulkDeleteStoreHandlerInterface
 {
-    /**
-     * @param BulkDeleteStoreCommand $command
-     */
     public function handle(BulkDeleteStoreCommand $command): void;
 }

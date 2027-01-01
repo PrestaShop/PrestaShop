@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Order\QueryResult\OrderProductsForViewing;
 interface GetOrderProductsForViewingHandlerInterface
 {
     /**
-     * @param GetOrderProductsForViewing $query
-     *
      * @return OrderProductsForViewing
      */
     public function handle(GetOrderProductsForViewing $query);

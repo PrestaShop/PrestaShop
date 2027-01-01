@@ -34,9 +34,6 @@ class EditOrderAddressCommand extends AbstractEditAddressCommand
     private $addressType;
 
     /**
-     * @param int $orderId
-     * @param string $addressType
-     *
      * @throws InvalidAddressTypeException
      * @throws OrderException
      */
@@ -48,9 +45,6 @@ class EditOrderAddressCommand extends AbstractEditAddressCommand
         $this->setAddressType($addressType);
     }
 
-    /**
-     * @return OrderId
-     */
     public function getOrderId(): OrderId
     {
         return $this->orderId;
@@ -65,8 +59,6 @@ class EditOrderAddressCommand extends AbstractEditAddressCommand
     }
 
     /**
-     * @param string $addressType
-     *
      * @throws InvalidAddressTypeException
      */
     private function setAddressType(string $addressType): void

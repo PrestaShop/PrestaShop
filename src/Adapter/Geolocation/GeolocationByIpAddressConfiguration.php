@@ -19,9 +19,6 @@ final class GeolocationByIpAddressConfiguration implements DataConfigurationInte
      */
     private $configuration;
 
-    /**
-     * @param Configuration $configuration
-     */
     public function __construct(
         Configuration $configuration
     ) {

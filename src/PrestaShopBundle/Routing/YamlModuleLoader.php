@@ -74,8 +74,6 @@ class YamlModuleLoader extends Loader
     }
 
     /**
-     * @param RouteCollection $routes
-     *
      * @return RouteCollection
      */
     private function modifyRoutes(RouteCollection $routes)

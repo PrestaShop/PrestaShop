@@ -30,9 +30,6 @@ final class ExecutedCommandRegistry
      */
     private $commandTypeParser;
 
-    /**
-     * @param CommandTypeParser $commandTypeParser
-     */
     public function __construct(CommandTypeParser $commandTypeParser)
     {
         $this->commandTypeParser = $commandTypeParser;
@@ -69,17 +66,11 @@ final class ExecutedCommandRegistry
         }
     }
 
-    /**
-     * @return array
-     */
     public function getExecutedCommands(): array
     {
         return $this->registry['commands'];
     }
 
-    /**
-     * @return array
-     */
     public function getExecutedQueries(): array
     {
         return $this->registry['queries'];
@@ -87,8 +78,6 @@ final class ExecutedCommandRegistry
 
     /**
      * Returns the file and line that invoked the handle method
-     *
-     * @return array
      */
     private function getTrace(): array
     {

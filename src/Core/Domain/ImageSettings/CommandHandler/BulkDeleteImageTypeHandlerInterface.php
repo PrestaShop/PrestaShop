@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Command\BulkDeleteImageTypeC
  */
 interface BulkDeleteImageTypeHandlerInterface
 {
-    /**
-     * @param BulkDeleteImageTypeCommand $command
-     */
     public function handle(BulkDeleteImageTypeCommand $command): void;
 }

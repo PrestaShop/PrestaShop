@@ -18,12 +18,6 @@ use Tests\TestCase\AbstractConfigurationTestCase;
 
 class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
 {
-    /**
-     * @param bool $isAllShopContext
-     * @param int $shopGroupId
-     * @param int $shopId
-     * @param bool $isExpectedResultNull
-     */
     #[DataProvider('provideForGetShopConstraint')]
     public function testGetShopConstraint(bool $isAllShopContext, int $shopGroupId, int $shopId, bool $isExpectedResultNull): void
     {
@@ -58,12 +52,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         ];
     }
 
-    /**
-     * @param string $fieldName
-     * @param array $inputValues
-     * @param bool $isMultistoreUsed
-     * @param string|null $expectedMethodToBeCalled
-     */
     #[DataProvider('provideForUpdateConfigurationValue')]
     public function testUpdateConfigurationValue(string $fieldName, array $inputValues, bool $isMultistoreUsed, ?string $expectedMethodToBeCalled): void
     {
@@ -87,15 +75,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         ];
     }
 
-    /**
-     * @param bool $isAllShopContext
-     * @param string|null $expectedCalledMethod
-     * @param bool $isMultistoreUsed
-     * @param int $shopGroupId
-     * @param int $shopId
-     *
-     * @return DummyMultistoreConfiguration
-     */
     private function getTestableClass(
         bool $isAllShopContext,
         ?string $expectedCalledMethod,
@@ -110,13 +89,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         );
     }
 
-    /**
-     * @param bool $isAllShopContext
-     * @param int $shopGroupId
-     * @param int $shopId
-     *
-     * @return ShopContext
-     */
     private function createMultistoreContextMock(bool $isAllShopContext, int $shopGroupId, int $shopId): ShopContext
     {
         $stub = $this->createMock(ShopContext::class);
@@ -127,11 +99,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         return $stub;
     }
 
-    /**
-     * @param string|null $expectedMethodCalled
-     *
-     * @return ShopConfiguration
-     */
     private function createShopConfigurationMock(?string $expectedMethodCalled): ShopConfiguration
     {
         $stub = $this->createMock(ShopConfiguration::class);
@@ -147,11 +114,6 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         return $stub;
     }
 
-    /**
-     * @param int $shopGroupId
-     *
-     * @return MockObject
-     */
     private function getShopGroupMock(int $shopGroupId): MockObject
     {
         $stub = $this->createMock(stdClass::class);
@@ -160,19 +122,11 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         return $stub;
     }
 
-    /**
-     * @return MockObject
-     */
     private function getShopConstraintMock(): MockObject
     {
         return $this->createMock(ShopConstraint::class);
     }
 
-    /**
-     * @param bool $isUsed
-     *
-     * @return FeatureInterface
-     */
     private function getMultistoreFeatureMock(bool $isUsed = true): FeatureInterface
     {
         $stub = $this->createMock(FeatureInterface::class);

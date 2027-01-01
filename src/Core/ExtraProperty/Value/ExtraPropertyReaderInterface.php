@@ -47,7 +47,6 @@ interface ExtraPropertyReaderInterface
      *
      * @param string $tableName Physical entity table name without prefix (ExtraPropertyDefinition::getTableName(), e.g. "product", "product_attribute")
      * @param string $primaryKeyName PK column name (e.g. "id_product")
-     * @param int $entityId
      * @param int|null $langId Null fetches all languages (returns array keyed by id_lang)
      * @param ShopConstraint $shopConstraint Shop context — determines which row to read
      * @param ExtraPropertyDefinitionCollection|null $definitions Pre-filtered definitions; when null, all definitions for $tableName are loaded from the repository

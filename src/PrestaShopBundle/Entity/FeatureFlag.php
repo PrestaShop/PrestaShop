@@ -71,9 +71,6 @@ class FeatureFlag
      */
     private string $stability;
 
-    /**
-     * @param string $name
-     */
     public function __construct(string $name)
     {
         if ('' === $name) {

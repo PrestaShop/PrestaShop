@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\Command\UpdateCartCarrierCommand;
  */
 interface UpdateCartCarrierHandlerInterface
 {
-    /**
-     * @param UpdateCartCarrierCommand $command
-     */
     public function handle(UpdateCartCarrierCommand $command);
 }

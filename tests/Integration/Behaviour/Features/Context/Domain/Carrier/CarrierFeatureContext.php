@@ -267,9 +267,6 @@ class CarrierFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then carrier :reference should have the following properties:
-     *
-     * @param string $reference
-     * @param TableNode $tableNode
      */
     public function assertCarrierProperties(string $reference, TableNode $tableNode): void
     {
@@ -646,11 +643,6 @@ class CarrierFeatureContext extends AbstractDomainFeatureContext
         return $listedPositions;
     }
 
-    /**
-     * @param string $shippingMethod
-     *
-     * @return int
-     */
     protected function convertShippingMethodToInt(string $shippingMethod): int
     {
         $intValues = [
@@ -662,11 +654,6 @@ class CarrierFeatureContext extends AbstractDomainFeatureContext
         return $intValues[$shippingMethod];
     }
 
-    /**
-     * @param string $outOfRangeBehavior
-     *
-     * @return int
-     */
     protected function convertOutOfRangeBehaviorToInt(string $outOfRangeBehavior): int
     {
         $intValues = [

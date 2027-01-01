@@ -25,7 +25,6 @@ class SpecificPriceList
 
     /**
      * @param SpecificPriceForListing[] $specificPrices
-     * @param int $totalSpecificPricesCount
      */
     public function __construct(
         array $specificPrices,
@@ -43,9 +42,6 @@ class SpecificPriceList
         return $this->specificPrices;
     }
 
-    /**
-     * @return int
-     */
     public function getTotalSpecificPricesCount(): int
     {
         return $this->totalSpecificPricesCount;

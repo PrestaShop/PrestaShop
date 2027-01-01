@@ -68,8 +68,6 @@ class Message
     /**
      * Returns the translated string
      * UserTranslation OR FileTranslation OR Default key
-     *
-     * @return string
      */
     public function getTranslation(): string
     {
@@ -78,10 +76,6 @@ class Message
 
     /**
      * Check if data contains search word.
-     *
-     * @param array $search
-     *
-     * @return bool
      */
     public function contains(array $search): bool
     {
@@ -98,9 +92,6 @@ class Message
         return true;
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [

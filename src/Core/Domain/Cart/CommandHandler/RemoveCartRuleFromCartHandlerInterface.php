@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\Command\RemoveCartRuleFromCartCommand
  */
 interface RemoveCartRuleFromCartHandlerInterface
 {
-    /**
-     * @param RemoveCartRuleFromCartCommand $command
-     */
     public function handle(RemoveCartRuleFromCartCommand $command);
 }

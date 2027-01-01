@@ -43,10 +43,6 @@ class AddTitleCommand
 
     /**
      * @param array<string> $localizedNames
-     * @param int $gender
-     * @param UploadedFile|null $imgFile
-     * @param int|null $imgWidth
-     * @param int|null $imgHeight
      */
     public function __construct(
         array $localizedNames,
@@ -70,33 +66,21 @@ class AddTitleCommand
         return $this->localizedNames;
     }
 
-    /**
-     * @return Gender
-     */
     public function getGender(): Gender
     {
         return $this->gender;
     }
 
-    /**
-     * @return UploadedFile|null
-     */
     public function getImageFile(): ?UploadedFile
     {
         return $this->imgFile;
     }
 
-    /**
-     * @return int|null
-     */
     public function getImageWidth(): ?int
     {
         return $this->imgWidth;
     }
 
-    /**
-     * @return int|null
-     */
     public function getImageHeight(): ?int
     {
         return $this->imgHeight;

@@ -30,11 +30,6 @@ class PricingType extends TranslatorAwareType
      */
     private $defaultCurrencyIsoCode;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param string $defaultCurrencyIsoCode
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,
@@ -44,10 +39,6 @@ class PricingType extends TranslatorAwareType
         $this->defaultCurrencyIsoCode = $defaultCurrencyIsoCode;
     }
 
-    /**
-     * @param FormBuilderInterface $builder
-     * @param array $options
-     */
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder

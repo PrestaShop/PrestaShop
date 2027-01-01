@@ -15,15 +15,11 @@ interface SessionHandlerInterface
 {
     /**
      * Initialize session
-     *
-     * @return void
      */
     public function init(): void;
 
     /**
      * Return the current session
-     *
-     * @return ?SessionInterface
      */
     public function getSession(): ?SessionInterface;
 }

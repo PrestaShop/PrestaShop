@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Command\BulkDisableCustomerComman
  */
 interface BulkDisableCustomerHandlerInterface
 {
-    /**
-     * @param BulkDisableCustomerCommand $command
-     */
     public function handle(BulkDisableCustomerCommand $command);
 }

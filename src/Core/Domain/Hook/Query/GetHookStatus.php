@@ -19,17 +19,12 @@ class GetHookStatus
 
     /**
      * GetHookStatus constructor.
-     *
-     * @param int $id
      */
     public function __construct(int $id)
     {
         $this->id = new HookId($id);
     }
 
-    /**
-     * @return HookId
-     */
     public function getId(): HookId
     {
         return $this->id;

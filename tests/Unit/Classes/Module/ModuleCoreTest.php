@@ -58,9 +58,6 @@ class ModuleCoreTest extends TestCase
         $this->assertCount(3, $crawler->filter('.module_error li'));
     }
 
-    /**
-     * @return void
-     */
     public function testGetDefaultMultistoreCompatibility(): void
     {
         $module = new FakeModule();

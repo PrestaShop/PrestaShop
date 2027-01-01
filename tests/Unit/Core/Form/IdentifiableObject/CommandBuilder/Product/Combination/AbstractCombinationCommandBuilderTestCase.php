@@ -21,9 +21,6 @@ abstract class AbstractCombinationCommandBuilderTestCase extends AbstractMultiSh
      */
     private $combinationId;
 
-    /**
-     * @return CombinationId
-     */
     protected function getCombinationId(): CombinationId
     {
         if (null === $this->combinationId) {

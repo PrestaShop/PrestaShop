@@ -21,8 +21,6 @@ class OrderReturnFeatureContext extends AbstractPrestaShopFeatureContext
     /**
      * @When I add order return state :orderReturnStateReference
      *
-     * @param string $orderReturnStateReference
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -36,9 +34,6 @@ class OrderReturnFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @When I add order return :orderReturnReference from order :orderReference
-     *
-     * @param string $orderReturnReference
-     * @param string $orderReference
      *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException

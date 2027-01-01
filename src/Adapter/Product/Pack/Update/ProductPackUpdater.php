@@ -36,10 +36,6 @@ class ProductPackUpdater
      */
     private $productPackRepository;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param ProductPackRepository $productPackRepository
-     */
     public function __construct(
         ProductRepository $productRepository,
         ProductPackRepository $productPackRepository
@@ -49,7 +45,6 @@ class ProductPackUpdater
     }
 
     /**
-     * @param PackId $packId
      * @param QuantifiedProduct[] $productsForPacking
      *
      * @throws CoreException
@@ -83,8 +78,6 @@ class ProductPackUpdater
     }
 
     /**
-     * @param int $productId
-     *
      * @throws CoreException
      * @throws ProductPackConstraintException
      */

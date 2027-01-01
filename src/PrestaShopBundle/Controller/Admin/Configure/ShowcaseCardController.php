@@ -27,8 +27,6 @@ class ShowcaseCardController extends PrestaShopAdminController
      * - string $name Name of the showcase card to close
      *
      * @see ShowcaseCard
-     *
-     * @return JsonResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_metas_index')]
     #[AdminSecurity("is_granted('create', 'CONFIGURE') && is_granted('update', 'CONFIGURE')")]

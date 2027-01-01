@@ -14,8 +14,5 @@ use PrestaShop\Decimal\DecimalNumber;
  */
 interface FixedPriceInterface
 {
-    /**
-     * @return DecimalNumber
-     */
     public function getValue(): DecimalNumber;
 }

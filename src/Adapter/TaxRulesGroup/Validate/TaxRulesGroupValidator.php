@@ -17,9 +17,6 @@ use TaxRulesGroup;
  */
 class TaxRulesGroupValidator extends AbstractObjectModelValidator
 {
-    /**
-     * @param TaxRulesGroup $taxRulesGroup
-     */
     public function validate(TaxRulesGroup $taxRulesGroup): void
     {
         $this->validateTaxRulesGroupProperty(
@@ -50,10 +47,6 @@ class TaxRulesGroupValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param TaxRulesGroup $taxRulesGroup
-     * @param string $propertyName
-     * @param int $errorCode
-     *
      * @throws TaxRulesGroupConstraintException
      */
     private function validateTaxRulesGroupProperty(

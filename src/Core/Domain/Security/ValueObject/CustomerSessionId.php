@@ -21,8 +21,6 @@ class CustomerSessionId
     private $sessionId;
 
     /**
-     * @param int $sessionId
-     *
      * @throws SessionException
      */
     public function __construct(int $sessionId)
@@ -34,9 +32,6 @@ class CustomerSessionId
         $this->sessionId = $sessionId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->sessionId;

@@ -19,9 +19,6 @@ class GroupId implements GroupIdInterface
      */
     private $value;
 
-    /**
-     * @param int $groupId
-     */
     public function __construct(int $groupId)
     {
         $this->assertValueIsPositive($groupId);
@@ -36,9 +33,6 @@ class GroupId implements GroupIdInterface
         return $this->value;
     }
 
-    /**
-     * @param int $value
-     */
     private function assertValueIsPositive(int $value): void
     {
         if (0 >= $value) {

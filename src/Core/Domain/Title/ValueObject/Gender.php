@@ -22,8 +22,6 @@ class Gender
     protected $type;
 
     /**
-     * @param int $gender
-     *
      * @throws TitleConstraintException
      */
     public function __construct(int $gender)
@@ -33,10 +31,6 @@ class Gender
     }
 
     /**
-     * @param int $gender
-     *
-     * @return void
-     *
      * @throws TitleConstraintException
      */
     protected function assertIsAuthValues(int $gender): void
@@ -50,9 +44,6 @@ class Gender
         }
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->type;

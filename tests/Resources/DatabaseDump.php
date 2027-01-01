@@ -125,8 +125,6 @@ class DatabaseDump
 
     /**
      * Restore a specific table in the database.
-     *
-     * @param string $table
      */
     public function restoreTable(string $table): void
     {
@@ -184,10 +182,6 @@ class DatabaseDump
 
     /**
      * Wrapper to easily build mysql commands: sets password, port, user.
-     *
-     * @param array $arguments
-     *
-     * @return string
      */
     private function buildMySQLCommand(array $arguments = []): string
     {
@@ -198,10 +192,6 @@ class DatabaseDump
 
     /**
      * Wrapper to easily build mysql commands: sets password, port, user.
-     *
-     * @param array $arguments
-     *
-     * @return string
      */
     private function buildMySQLCommandDumpFile(string $dumpfile, array $arguments = []): string
     {
@@ -235,8 +225,6 @@ class DatabaseDump
      * Like exec, but will raise an exception if the command failed.
      *
      * @param string $command
-     *
-     * @return array
      *
      * @throws Exception
      */
@@ -310,10 +298,6 @@ class DatabaseDump
      * Get checksum of the table to compare if the conent has been modified and needs to be restored. Since the checksum
      * doesn't take the auto increment index into consideration we fetch it manually and append it to the original
      * checksum, this allows to restore the index when needed as well.
-     *
-     * @param string $table
-     *
-     * @return string
      */
     private function getTableChecksum(string $table): string
     {
@@ -410,8 +394,6 @@ class DatabaseDump
 
     /**
      * Restore a list of tables in the database
-     *
-     * @param array $tableNames
      */
     public static function restoreTables(array $tableNames): void
     {
@@ -424,8 +406,6 @@ class DatabaseDump
 
     /**
      * Restore a list of tables in the database which name match the regexp
-     *
-     * @param string $regexp
      */
     public static function restoreMatchingTables(string $regexp): void
     {

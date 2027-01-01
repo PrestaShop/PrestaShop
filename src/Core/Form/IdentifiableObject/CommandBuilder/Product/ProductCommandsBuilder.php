@@ -29,13 +29,6 @@ class ProductCommandsBuilder implements ProductCommandsBuilderInterface
         $this->commandBuilders = $commandBuilders;
     }
 
-    /**
-     * @param ProductId $productId
-     * @param array $formData
-     * @param ShopConstraint $singleShopConstraint
-     *
-     * @return array
-     */
     public function buildCommands(ProductId $productId, array $formData, ShopConstraint $singleShopConstraint): array
     {
         $commandCollection = [];

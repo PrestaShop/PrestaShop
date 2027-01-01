@@ -53,10 +53,6 @@ class EmployeeFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given I Add new employee :employeeReference to shop :shopReference with the following details:
-     *
-     * @param string $employeeReference
-     * @param string $shopReference
-     * @param TableNode $table
      */
     public function addNewEmployeeToShopWithTheFollowingDetails(
         string $employeeReference,
@@ -122,9 +118,6 @@ class EmployeeFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given I edit employee :employeeReference with the following details:
-     *
-     * @param string $employeeReference
-     * @param TableNode $table
      */
     public function editEmployeeToShopWithTheFollowingDetails(string $employeeReference, TableNode $table): void
     {
@@ -443,12 +436,6 @@ class EmployeeFeatureContext extends AbstractDomainFeatureContext
         ));
     }
 
-    /**
-     * @param array $testCaseData
-     * @param ?string $shopReference
-     *
-     * @return array
-     */
     private function mapDataWithSelectedValues(array $testCaseData, ?string $shopReference = null): array
     {
         $data = [];

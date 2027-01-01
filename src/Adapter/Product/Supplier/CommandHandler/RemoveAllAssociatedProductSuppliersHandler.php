@@ -24,9 +24,6 @@ final class RemoveAllAssociatedProductSuppliersHandler implements RemoveAllAssoc
      */
     private $productSupplierUpdater;
 
-    /**
-     * @param ProductSupplierUpdater $productSupplierUpdater
-     */
     public function __construct(
         ProductSupplierUpdater $productSupplierUpdater
     ) {

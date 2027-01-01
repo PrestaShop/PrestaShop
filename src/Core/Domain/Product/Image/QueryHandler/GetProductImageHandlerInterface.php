@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Image\QueryResult\ProductImage;
  */
 interface GetProductImageHandlerInterface
 {
-    /**
-     * @param GetProductImage $query
-     *
-     * @return ProductImage
-     */
     public function handle(GetProductImage $query): ProductImage;
 }

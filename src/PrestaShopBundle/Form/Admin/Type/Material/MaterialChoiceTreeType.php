@@ -67,9 +67,6 @@ class MaterialChoiceTreeType extends AbstractType
     }
 
     /**
-     * @param array $options
-     * @param array $selectedData
-     *
      * @return array
      */
     private function getFormattedChoicesTree(array $options, array $selectedData)
@@ -89,10 +86,8 @@ class MaterialChoiceTreeType extends AbstractType
     }
 
     /**
-     * @param array $choice
      * @param string $choiceValueName
      * @param string $choiceChildrenName
-     * @param array $selectedValues
      *
      * @return bool
      */

@@ -43,7 +43,6 @@ final class CountryByIdChoiceProvider implements FormChoiceProviderInterface, Fo
 
     /**
      * @param int $langId
-     * @param CountryDataProvider $countryDataProvider
      */
     public function __construct(
         $langId,

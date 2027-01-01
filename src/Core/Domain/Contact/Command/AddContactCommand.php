@@ -139,8 +139,6 @@ class AddContactCommand extends AbstractContactCommand
     }
 
     /**
-     * @param array $localisedTitles
-     *
      * @throws ContactConstraintException
      */
     private function assertIsLocalisedTitleValid(array $localisedTitles)

@@ -29,9 +29,6 @@ final class AddVirtualProductFileHandler implements AddVirtualProductFileHandler
      */
     private $virtualProductUpdater;
 
-    /**
-     * @param VirtualProductUpdater $virtualProductUpdater
-     */
     public function __construct(
         VirtualProductUpdater $virtualProductUpdater
     ) {
@@ -50,11 +47,6 @@ final class AddVirtualProductFileHandler implements AddVirtualProductFileHandler
         );
     }
 
-    /**
-     * @param AddVirtualProductFileCommand $command
-     *
-     * @return VirtualProductFile
-     */
     private function buildObjectModel(AddVirtualProductFileCommand $command): VirtualProductFile
     {
         $virtualProductFile = new VirtualProductFile();

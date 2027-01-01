@@ -21,10 +21,8 @@ class MissingZoneRequiredFieldsException extends ZoneException
     private $missingRequiredFields;
 
     /**
-     * @param array $missingRequiredFields
      * @param string $message
      * @param int $code
-     * @param Throwable|null $previous
      */
     public function __construct(array $missingRequiredFields, $message = '', $code = 0, ?Throwable $previous = null)
     {

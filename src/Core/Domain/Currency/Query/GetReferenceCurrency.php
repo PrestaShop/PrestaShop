@@ -22,8 +22,6 @@ class GetReferenceCurrency
     private $isoCode;
 
     /**
-     * @param string $isoCode
-     *
      * @throws CurrencyException
      */
     public function __construct(string $isoCode)
@@ -31,9 +29,6 @@ class GetReferenceCurrency
         $this->isoCode = new AlphaIsoCode($isoCode);
     }
 
-    /**
-     * @return AlphaIsoCode
-     */
     public function getIsoCode(): AlphaIsoCode
     {
         return $this->isoCode;

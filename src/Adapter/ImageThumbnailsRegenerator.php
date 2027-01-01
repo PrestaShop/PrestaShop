@@ -44,12 +44,6 @@ class ImageThumbnailsRegenerator
 
     /**
      * Delete previous resized images.
-     *
-     * @param string $dir
-     * @param array $types
-     * @param bool $isProduct
-     *
-     * @return bool
      */
     public function deletePreviousImages(string $dir, array $types, bool $isProduct = false): bool
     {
@@ -102,12 +96,6 @@ class ImageThumbnailsRegenerator
 
     /**
      * Regenerate images.
-     *
-     * @param string $dir
-     * @param array $type
-     * @param bool $productsImages
-     *
-     * @return bool|array
      */
     public function regenerateNewImages(string $dir, array $type, bool $productsImages = false): bool|array
     {
@@ -286,12 +274,6 @@ class ImageThumbnailsRegenerator
 
     /**
      * Regenerate no-pictures images.
-     *
-     * @param string $dir
-     * @param array $type
-     * @param array $languages
-     *
-     * @return bool
      */
     public function regenerateNoPictureImages(string $dir, array $type, array $languages): bool
     {

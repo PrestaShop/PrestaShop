@@ -39,7 +39,6 @@ class TypedFiltersBuilder extends AbstractFiltersBuilder
     private $config = null;
 
     /**
-     * @param FiltersBuilderInterface $defaultBuilder
      * @param iterable|TypedFiltersBuilderInterface[]|null $typedBuilders
      */
     public function __construct(
@@ -55,11 +54,6 @@ class TypedFiltersBuilder extends AbstractFiltersBuilder
         }
     }
 
-    /**
-     * @param TypedFiltersBuilderInterface $typedFiltersBuilder
-     *
-     * @return self
-     */
     public function addTypedBuilder(TypedFiltersBuilderInterface $typedFiltersBuilder): self
     {
         $this->typedBuilders[] = $typedFiltersBuilder;
@@ -101,9 +95,6 @@ class TypedFiltersBuilder extends AbstractFiltersBuilder
         return $typedBuilder ? $typedBuilder->buildFilters($filters) : $this->defaultBuilder->buildFilters($filters);
     }
 
-    /**
-     * @return TypedFiltersBuilderInterface|null
-     */
     private function findTypedBuilder(): ?TypedFiltersBuilderInterface
     {
         if (empty($this->filtersClass)) {

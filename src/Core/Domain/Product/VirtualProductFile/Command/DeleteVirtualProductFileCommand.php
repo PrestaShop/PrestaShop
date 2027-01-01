@@ -16,18 +16,12 @@ class DeleteVirtualProductFileCommand
      */
     private $virtualProductFileId;
 
-    /**
-     * @param int $virtualProductFileId
-     */
     public function __construct(
         int $virtualProductFileId
     ) {
         $this->virtualProductFileId = new VirtualProductFileId($virtualProductFileId);
     }
 
-    /**
-     * @return VirtualProductFileId
-     */
     public function getVirtualProductFileId(): VirtualProductFileId
     {
         return $this->virtualProductFileId;

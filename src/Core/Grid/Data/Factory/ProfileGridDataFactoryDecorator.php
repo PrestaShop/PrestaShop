@@ -55,8 +55,6 @@ final class ProfileGridDataFactoryDecorator implements GridDataFactoryInterface
     }
 
     /**
-     * @param RecordCollectionInterface $profiles
-     *
      * @return RecordCollection
      */
     private function applyModifications(RecordCollectionInterface $profiles)

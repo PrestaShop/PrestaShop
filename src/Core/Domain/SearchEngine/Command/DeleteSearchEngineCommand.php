@@ -22,8 +22,6 @@ class DeleteSearchEngineCommand
     private $searchEngineId;
 
     /**
-     * @param int $searchEngineId
-     *
      * @throws SearchEngineException
      */
     public function __construct(int $searchEngineId)
@@ -31,9 +29,6 @@ class DeleteSearchEngineCommand
         $this->searchEngineId = new SearchEngineId($searchEngineId);
     }
 
-    /**
-     * @return SearchEngineId
-     */
     public function getSearchEngineId(): SearchEngineId
     {
         return $this->searchEngineId;

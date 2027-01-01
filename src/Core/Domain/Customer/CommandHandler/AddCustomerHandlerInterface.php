@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId;
 interface AddCustomerHandlerInterface
 {
     /**
-     * @param AddCustomerCommand $command
-     *
      * @return CustomerId
      */
     public function handle(AddCustomerCommand $command);

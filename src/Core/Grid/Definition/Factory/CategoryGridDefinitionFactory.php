@@ -54,11 +54,6 @@ final class CategoryGridDefinitionFactory extends AbstractFilterableGridDefiniti
 
     private $categoryId = null;
 
-    /**
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param MultistoreContextCheckerInterface $multistoreContextChecker
-     * @param AccessibilityCheckerInterface $categoryForViewAccessibilityChecker
-     */
     public function __construct(
         HookDispatcherInterface $hookDispatcher,
         MultistoreContextCheckerInterface $multistoreContextChecker,

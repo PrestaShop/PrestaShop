@@ -23,7 +23,6 @@ interface StockManagerInterface
      *
      * @param int $id_product
      * @param int $id_product_attribute
-     * @param Warehouse $warehouse
      * @param int $quantity
      * @param int|null $id_stock_movement_reason
      * @param float $price_te
@@ -39,7 +38,6 @@ interface StockManagerInterface
      *
      * @param int $id_product
      * @param int $id_product_attribute
-     * @param Warehouse $warehouse
      * @param int $quantity
      * @param int $id_stock_movement_reason
      * @param bool $is_usable

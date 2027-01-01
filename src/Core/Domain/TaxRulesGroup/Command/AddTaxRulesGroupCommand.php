@@ -30,27 +30,17 @@ class AddTaxRulesGroupCommand
      */
     protected $shopAssociation = [];
 
-    /**
-     * @param string $name
-     * @param bool $enabled
-     */
     public function __construct(string $name, bool $enabled)
     {
         $this->name = $name;
         $this->enabled = $enabled;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return bool
-     */
     public function isEnabled(): bool
     {
         return $this->enabled;
@@ -66,8 +56,6 @@ class AddTaxRulesGroupCommand
 
     /**
      * @param int[] $shopAssociation
-     *
-     * @return self
      *
      * @throws TaxRulesGroupConstraintException
      */
@@ -88,11 +76,6 @@ class AddTaxRulesGroupCommand
         return $this;
     }
 
-    /**
-     * @param array $values
-     *
-     * @return bool
-     */
     protected function assertArrayContainsOnlyIntegerValues(array $values): bool
     {
         $filterAllIntegers = function ($value) {

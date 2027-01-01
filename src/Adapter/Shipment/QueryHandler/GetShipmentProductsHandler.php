@@ -37,8 +37,6 @@ class GetShipmentProductsHandler implements GetShipmentProductsHandlerInterface
     }
 
     /**
-     * @param GetShipmentProducts $query
-     *
      * @return OrderShipmentProduct[]
      */
     public function handle(GetShipmentProducts $query)

@@ -225,10 +225,6 @@ class TaxFeatureContext extends AbstractDomainFeatureContext
         }
     }
 
-    /**
-     * @param string $taxReference
-     * @param array $data
-     */
     private function createTaxUsingCommand(string $taxReference, array $data): void
     {
         $command = new AddTaxCommand(

@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\AttributeGroup\Query\GetProductAtt
 interface GetProductAttributeGroupsHandlerInterface
 {
     /**
-     * @param GetProductAttributeGroups $query
-     *
      * @return AttributeGroup[]
      */
     public function handle(GetProductAttributeGroups $query): array;

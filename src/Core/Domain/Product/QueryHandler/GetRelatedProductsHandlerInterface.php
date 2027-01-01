@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\QueryResult\RelatedProduct;
 interface GetRelatedProductsHandlerInterface
 {
     /**
-     * @param GetRelatedProducts $query
-     *
      * @return RelatedProduct[]
      */
     public function handle(GetRelatedProducts $query): array;

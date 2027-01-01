@@ -36,7 +36,6 @@ final class EditCustomerHandler extends AbstractCustomerHandler implements EditC
     private $legacyCookieKey;
 
     /**
-     * @param Hashing $hashing
      * @param string $legacyCookieKey
      */
     public function __construct(Hashing $hashing, $legacyCookieKey)
@@ -99,10 +98,6 @@ final class EditCustomerHandler extends AbstractCustomerHandler implements EditC
         }
     }
 
-    /**
-     * @param Customer $customer
-     * @param EditCustomerCommand $command
-     */
     private function updateCustomerWithCommandData(Customer $customer, EditCustomerCommand $command)
     {
         if (null !== $command->getGenderId()) {
@@ -157,10 +152,6 @@ final class EditCustomerHandler extends AbstractCustomerHandler implements EditC
         $this->updateCustomerB2bData($customer, $command);
     }
 
-    /**
-     * @param Customer $customer
-     * @param EditCustomerCommand $command
-     */
     private function updateCustomerB2bData(Customer $customer, EditCustomerCommand $command)
     {
         if (null !== $command->getCompanyName()) {
@@ -192,10 +183,6 @@ final class EditCustomerHandler extends AbstractCustomerHandler implements EditC
         }
     }
 
-    /**
-     * @param Customer $customer
-     * @param EditCustomerCommand $command
-     */
     private function assertCustomerWithUpdatedEmailDoesNotExist(Customer $customer, EditCustomerCommand $command)
     {
         // We only check this if the email is getting changed.
@@ -221,10 +208,6 @@ final class EditCustomerHandler extends AbstractCustomerHandler implements EditC
         }
     }
 
-    /**
-     * @param Customer $customer
-     * @param EditCustomerCommand $command
-     */
     private function assertCustomerCanAccessDefaultGroup(Customer $customer, EditCustomerCommand $command)
     {
         // If nothing is updated on groups, nothing to do here

@@ -112,8 +112,6 @@ class LegacyHeadTag extends HeadTag
     /**
      * Legacy controller builds the meta title differently, so we match this for backward compatibility and so that the UI
      * tests can run with their expected values.
-     *
-     * @return string
      */
     protected function getLegacyMetaTitle(): string
     {

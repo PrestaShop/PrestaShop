@@ -18,9 +18,6 @@ class SpecificPricePriorityChoiceProvider implements FormChoiceProviderInterface
      */
     private $translator;
 
-    /**
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         TranslatorInterface $translator
     ) {

@@ -75,10 +75,6 @@ class CombinationStockUpdater
         $this->hookDispatcher = $hookDispatcher;
     }
 
-    /**
-     * @param CombinationId $combinationId
-     * @param CombinationStockProperties $properties
-     */
     public function update(
         CombinationId $combinationId,
         CombinationStockProperties $properties,
@@ -92,10 +88,6 @@ class CombinationStockUpdater
         );
     }
 
-    /**
-     * @param StockAvailable $stockAvailable
-     * @param CombinationStockProperties $properties
-     */
     private function updateStockAvailable(StockAvailable $stockAvailable, CombinationStockProperties $properties): void
     {
         $updateLocation = null !== $properties->getLocation();

@@ -20,10 +20,6 @@ use Throwable;
 class ProductImageFileValidatorTest extends TestCase
 {
     /**
-     * @param string $filePath
-     * @param int $maxPhpIniUploadSize
-     * @param int $maxUploadQuotaSize
-     *
      * @throws UploadedImageConstraintException
      * @throws ImageUploadException
      */
@@ -40,11 +36,6 @@ class ProductImageFileValidatorTest extends TestCase
         $imageValidator->assertFileUploadLimits($filePath);
     }
 
-    /**
-     * @param string $filePath
-     * @param int $maxPhpIniUploadSize
-     * @param int $maxUploadQuotaSize
-     */
     #[DataProvider('getValidMaxUploadSizesForFile')]
     public function testItValidatesImageFileSuccessfully(
         string $filePath,

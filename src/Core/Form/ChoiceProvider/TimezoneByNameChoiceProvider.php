@@ -20,9 +20,6 @@ final class TimezoneByNameChoiceProvider implements FormChoiceProviderInterface
      */
     private $timezoneRepository;
 
-    /**
-     * @param TimezoneRepository $timezoneRepository
-     */
     public function __construct(TimezoneRepository $timezoneRepository)
     {
         $this->timezoneRepository = $timezoneRepository;

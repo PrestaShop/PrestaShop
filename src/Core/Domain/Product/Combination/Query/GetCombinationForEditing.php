@@ -26,9 +26,6 @@ class GetCombinationForEditing
      */
     private $shopConstraint;
 
-    /**
-     * @param int $combinationId
-     */
     public function __construct(
         int $combinationId,
         ShopConstraint $shopConstraint
@@ -37,17 +34,11 @@ class GetCombinationForEditing
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return CombinationId
-     */
     public function getCombinationId(): CombinationId
     {
         return $this->combinationId;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Country\Command\DeleteCountryCommand;
  */
 interface DeleteCountryHandlerInterface
 {
-    /**
-     * @param DeleteCountryCommand $command
-     */
     public function handle(DeleteCountryCommand $command): void;
 }

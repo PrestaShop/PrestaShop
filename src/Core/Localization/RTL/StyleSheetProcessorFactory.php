@@ -18,9 +18,6 @@ final class StyleSheetProcessorFactory implements StyleSheetProcessorFactoryInte
      */
     private $configuration;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(ConfigurationInterface $configuration)
     {
         $this->configuration = $configuration;

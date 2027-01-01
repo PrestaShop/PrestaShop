@@ -37,11 +37,6 @@ class CombinationFeatureValuesCommandsBuilder implements CombinationCommandsBuil
         return [$command];
     }
 
-    /**
-     * @param array $featuresCollection
-     *
-     * @return array
-     */
     private function formatFeatureValues(array $featuresCollection): array
     {
         $featureValues = [];
@@ -70,11 +65,6 @@ class CombinationFeatureValuesCommandsBuilder implements CombinationCommandsBuil
         return $featureValues;
     }
 
-    /**
-     * @param array $featureValueData
-     *
-     * @return bool
-     */
     private function hasCustomValues(array $featureValueData): bool
     {
         if (empty($featureValueData['custom_value']) || empty($featureValueData['is_custom'])) {

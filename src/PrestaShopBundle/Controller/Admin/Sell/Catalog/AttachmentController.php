@@ -64,8 +64,6 @@ class AttachmentController extends PrestaShopAdminController
 
     /**
      * Show "Add new" form and handle form submit.
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_attachments_index', message: 'You do not have permission to create this.')]
     public function createAction(
@@ -111,10 +109,6 @@ class AttachmentController extends PrestaShopAdminController
 
     /**
      * Show & process attachment editing.
-     *
-     * @param int $attachmentId
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_attachments_index', message: 'You do not have permission to edit this.')]
     public function editAction(
@@ -229,11 +223,6 @@ class AttachmentController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_attachments_index');
     }
 
-    /**
-     * @param int $attachmentId
-     *
-     * @return JsonResponse
-     */
     #[AdminSecurity("is_granted('read', 'AdminProducts') || is_granted('read', 'AdminAttachments')")]
     public function getAttachmentInfoAction(int $attachmentId): JsonResponse
     {
@@ -242,11 +231,6 @@ class AttachmentController extends PrestaShopAdminController
         return $this->json(['attachmentInfo' => $this->presentAttachmentInfo($attachmentInfo)]);
     }
 
-    /**
-     * @param string $searchPhrase
-     *
-     * @return JsonResponse
-     */
     #[AdminSecurity("is_granted('read', 'AdminProducts') || is_granted('read', 'AdminAttachments')")]
     public function searchAction(string $searchPhrase): JsonResponse
     {
@@ -279,8 +263,6 @@ class AttachmentController extends PrestaShopAdminController
     }
 
     /**
-     * @param AttachmentInformation $productAttachmentInfo
-     *
      * @return array<string, mixed>
      */
     private function presentAttachmentInfo(AttachmentInformation $productAttachmentInfo): array
@@ -378,11 +360,6 @@ class AttachmentController extends PrestaShopAdminController
         ];
     }
 
-    /**
-     * @param Request $request
-     *
-     * @return array
-     */
     private function getBulkAttachmentsFromRequest(Request $request): array
     {
         $attachmentIds = $request->request->all('attachment_files_bulk');
@@ -394,9 +371,6 @@ class AttachmentController extends PrestaShopAdminController
         return $attachmentIds;
     }
 
-    /**
-     * @return array
-     */
     private function getAttachmentToolbarButtons(): array
     {
         $toolbarButtons = [];

@@ -17,8 +17,6 @@ interface GridFilterFormFactoryInterface
     /**
      * Create filters form for grid definition.
      *
-     * @param GridDefinitionInterface $definition
-     *
      * @return FormInterface
      */
     public function create(GridDefinitionInterface $definition);

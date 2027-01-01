@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\FeatureValue\Command\SetProductFea
 interface SetProductFeatureValuesHandlerInterface
 {
     /**
-     * @param SetProductFeatureValuesCommand $command
-     *
      * @return FeatureValueId[]
      */
     public function handle(SetProductFeatureValuesCommand $command): array;

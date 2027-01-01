@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Supplier\Command\ToggleSupplierStatusComma
  */
 interface ToggleSupplierStatusHandlerInterface
 {
-    /**
-     * @param ToggleSupplierStatusCommand $command
-     */
     public function handle(ToggleSupplierStatusCommand $command);
 }

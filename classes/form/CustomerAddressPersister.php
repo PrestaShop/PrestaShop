@@ -130,8 +130,6 @@ class CustomerAddressPersisterCore
      * instead it is set to "deleted" (but kept in database) and a new address
      * is created.
      *
-     * @param Address $address
-     *
      * @return bool
      */
     private function updateUsedAddress(Address $address)

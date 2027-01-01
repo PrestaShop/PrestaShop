@@ -23,10 +23,6 @@ final class MailThemeConfiguration implements DataConfigurationInterface
     /** @var ThemeCatalogInterface */
     private $themeCatalog;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     * @param ThemeCatalogInterface $themeCatalog
-     */
     public function __construct(
         ConfigurationInterface $configuration,
         ThemeCatalogInterface $themeCatalog

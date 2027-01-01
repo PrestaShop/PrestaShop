@@ -35,8 +35,6 @@ final class CustomerOrderGridDataFactoryDecorator implements GridDataFactoryInte
     private $contextCurrencyIsoCode;
 
     /**
-     * @param GridDataFactoryInterface $customerOrderDoctrineGridDataFactory
-     * @param LocaleInterface $locale
      * @param string $contextCurrencyIsoCode
      */
     public function __construct(
@@ -66,8 +64,6 @@ final class CustomerOrderGridDataFactoryDecorator implements GridDataFactoryInte
     }
 
     /**
-     * @param RecordCollectionInterface $records
-     *
      * @return RecordCollection
      */
     private function applyModifications(RecordCollectionInterface $records)

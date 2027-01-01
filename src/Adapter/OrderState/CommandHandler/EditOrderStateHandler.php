@@ -31,9 +31,6 @@ final class EditOrderStateHandler extends AbstractOrderStateHandler implements E
      */
     protected $fileUploader;
 
-    /**
-     * @param OrderStateFileUploaderInterface $fileUploader
-     */
     public function __construct(
         OrderStateFileUploaderInterface $fileUploader,
         private readonly OrderStateValidator $orderStateValidator,

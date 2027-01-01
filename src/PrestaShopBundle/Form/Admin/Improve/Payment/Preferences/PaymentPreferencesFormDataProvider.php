@@ -19,9 +19,6 @@ final class PaymentPreferencesFormDataProvider implements FormDataProviderInterf
      */
     private $paymentModulePreferencesConfiguration;
 
-    /**
-     * @param DataConfigurationInterface $paymentModulePreferencesConfiguration
-     */
     public function __construct(
         DataConfigurationInterface $paymentModulePreferencesConfiguration
     ) {

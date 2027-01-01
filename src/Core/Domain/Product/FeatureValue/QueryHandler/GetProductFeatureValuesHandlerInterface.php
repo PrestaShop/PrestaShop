@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\FeatureValue\QueryResult\ProductFe
 interface GetProductFeatureValuesHandlerInterface
 {
     /**
-     * @param GetProductFeatureValues $query
-     *
      * @return ProductFeatureValue[]
      */
     public function handle(GetProductFeatureValues $query): array;

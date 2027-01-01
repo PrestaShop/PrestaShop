@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\QueryResult\OrderSummary;
 interface GetCustomerOrdersHandlerInterface
 {
     /**
-     * @param GetCustomerOrders $query
-     *
      * @return OrderSummary[]
      */
     public function handle(GetCustomerOrders $query): array;

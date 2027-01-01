@@ -13,10 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\QueryResult\Specific
 
 interface GetSpecificPriceForEditingHandlerInterface
 {
-    /**
-     * @param GetSpecificPriceForEditing $query
-     *
-     * @return SpecificPriceForEditing
-     */
     public function handle(GetSpecificPriceForEditing $query): SpecificPriceForEditing;
 }

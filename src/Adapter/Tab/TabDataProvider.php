@@ -26,10 +26,6 @@ class TabDataProvider
      */
     private $legacyContext;
 
-    /**
-     * @param LegacyContext $legacyContext
-     * @param ConfigurationInterface $legacyConfiguration
-     */
     public function __construct(LegacyContext $legacyContext, ConfigurationInterface $legacyConfiguration)
     {
         $this->legacyContext = $legacyContext;
@@ -138,8 +134,6 @@ class TabDataProvider
 
     /**
      * Reset static tab cache
-     *
-     * @return void
      */
     public function resetTabCache(): void
     {

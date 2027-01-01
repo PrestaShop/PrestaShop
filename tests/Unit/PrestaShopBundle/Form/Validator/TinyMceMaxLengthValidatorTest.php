@@ -33,9 +33,6 @@ class TinyMceMaxLengthValidatorTest extends ConstraintValidatorTestCase
 
     /**
      * @param mixed $max
-     * @param string|null $message
-     *
-     * @return TinyMceMaxLength
      */
     private function getConstraintInstance($max, ?string $message = null): TinyMceMaxLength
     {
@@ -46,7 +43,6 @@ class TinyMceMaxLengthValidatorTest extends ConstraintValidatorTestCase
     }
 
     /**
-     * @param Exception $expectedException
      * @param mixed $tinyMceMaxLength
      */
     #[DataProvider('exceptionsInvalidTinyMceMaxLengthProvider')]
@@ -74,10 +70,6 @@ class TinyMceMaxLengthValidatorTest extends ConstraintValidatorTestCase
         ];
     }
 
-    /**
-     * @param string $tinyMceText
-     * @param int $tinyMceMaxLength
-     */
     #[DataProvider('validTinyMceMaxLengthProvider')]
     public function testValidTinyMceMaxLength(string $tinyMceText, int $tinyMceMaxLength): void
     {
@@ -169,8 +161,6 @@ White Hot Ceramic Mug',
 
     /**
      * @param string $code error code
-     * @param string $tinyMceText
-     * @param int $tinyMceMaxLength
      */
     #[DataProvider('invalidTinyMceMaxLengthProvider')]
     public function testInvalidTinyMceMaxLength(string $code, string $tinyMceText, int $tinyMceMaxLength): void
@@ -206,11 +196,6 @@ White Hot Ceramic Mug',
         ];
     }
 
-    /**
-     * @param int|null $length
-     *
-     * @return string
-     */
     protected function generateRandomTinyMceText(?int $length = null): string
     {
         $fakeTextFull = 'Contrary to popular belief, Lorem Ipsum is not simply random text.

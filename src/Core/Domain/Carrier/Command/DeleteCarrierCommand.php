@@ -22,8 +22,6 @@ class DeleteCarrierCommand
     private $carrierId;
 
     /**
-     * @param int $carrierId
-     *
      * @throws CarrierConstraintException
      */
     public function __construct(int $carrierId)
@@ -31,9 +29,6 @@ class DeleteCarrierCommand
         $this->carrierId = new CarrierId($carrierId);
     }
 
-    /**
-     * @return CarrierId
-     */
     public function getCarrierId(): CarrierId
     {
         return $this->carrierId;

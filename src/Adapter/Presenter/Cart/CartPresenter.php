@@ -55,9 +55,6 @@ class CartPresenter implements PresenterInterface
     }
 
     /**
-     * @param array $products
-     * @param Cart $cart
-     *
      * @return array
      */
     public function addCustomizedData(array $products, Cart $cart)

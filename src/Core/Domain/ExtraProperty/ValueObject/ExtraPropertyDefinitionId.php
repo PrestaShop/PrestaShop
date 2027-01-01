@@ -22,8 +22,6 @@ class ExtraPropertyDefinitionId
     protected int $id;
 
     /**
-     * @param int $id
-     *
      * @throws ExtraPropertyConstraintException
      */
     public function __construct(int $id)
@@ -32,17 +30,12 @@ class ExtraPropertyDefinitionId
         $this->id = $id;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->id;
     }
 
     /**
-     * @param int $id
-     *
      * @throws ExtraPropertyConstraintException
      */
     protected function assertIsGreaterThanZero(int $id): void

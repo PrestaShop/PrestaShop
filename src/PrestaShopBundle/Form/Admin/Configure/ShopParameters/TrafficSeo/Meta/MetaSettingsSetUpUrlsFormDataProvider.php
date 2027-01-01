@@ -23,8 +23,6 @@ final class MetaSettingsSetUpUrlsFormDataProvider implements FormDataProviderInt
 
     /**
      * MetaFormDataProvider constructor.
-     *
-     * @param DataConfigurationInterface $setUpUrlDataConfiguration
      */
     public function __construct(
         DataConfigurationInterface $setUpUrlDataConfiguration

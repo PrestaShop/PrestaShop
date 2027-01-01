@@ -46,13 +46,6 @@ class ProductSupplierType extends TranslatorAwareType
      */
     private $formCloner;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param string $defaultCurrencyIsoCode
-     * @param CurrencyRepository $currencyRepository
-     * @param FormCloner $formCloner
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

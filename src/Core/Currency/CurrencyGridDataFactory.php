@@ -24,8 +24,6 @@ final class CurrencyGridDataFactory implements GridDataFactoryInterface
 
     /**
      * CurrencyGridDataFactory constructor.
-     *
-     * @param GridDataFactoryInterface $gridDataFactory
      */
     public function __construct(GridDataFactoryInterface $gridDataFactory)
     {
@@ -51,8 +49,6 @@ final class CurrencyGridDataFactory implements GridDataFactoryInterface
     /**
      * Gets record collection with extra and modified rows.
      *
-     * @param RecordCollectionInterface $records
-     *
      * @return RecordCollection
      */
     private function getModifiedRecords(RecordCollectionInterface $records)
@@ -67,8 +63,6 @@ final class CurrencyGridDataFactory implements GridDataFactoryInterface
     }
 
     /**
-     * @param array $currency
-     *
      * @return string
      */
     private function buildCurrencyName(array $currency)

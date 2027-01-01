@@ -24,9 +24,6 @@ class CoreDomainProviderDefinition extends AbstractCoreProviderDefinition
      */
     private $domainName;
 
-    /**
-     * @param string $domainName
-     */
     public function __construct(string $domainName)
     {
         $this->domainName = $domainName;
@@ -40,9 +37,6 @@ class CoreDomainProviderDefinition extends AbstractCoreProviderDefinition
         return ProviderDefinitionInterface::TYPE_CORE_DOMAIN;
     }
 
-    /**
-     * @return string
-     */
     public function getDomainName(): string
     {
         return $this->domainName;

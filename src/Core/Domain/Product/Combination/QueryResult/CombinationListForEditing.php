@@ -24,7 +24,6 @@ class CombinationListForEditing
     private $totalCombinationsCount;
 
     /**
-     * @param int $totalCombinationsCount
      * @param EditableCombinationForListing[] $combinations
      */
     public function __construct(int $totalCombinationsCount, array $combinations)
@@ -41,9 +40,6 @@ class CombinationListForEditing
         return $this->combinations;
     }
 
-    /**
-     * @return int
-     */
     public function getTotalCombinationsCount(): int
     {
         return $this->totalCombinationsCount;

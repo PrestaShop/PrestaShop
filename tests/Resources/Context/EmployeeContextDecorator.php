@@ -41,8 +41,6 @@ class EmployeeContextDecorator extends EmployeeContext
     /**
      * Once the value has been overridden it will we used instead of the initial one (even if it's null),
      * to disable this permanent override you can use resetOverriddenEmployee
-     *
-     * @param Employee|null $overriddenEmployee
      */
     public function setOverriddenEmployee(?Employee $overriddenEmployee): void
     {

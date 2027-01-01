@@ -19,10 +19,6 @@ use Symfony\Component\Security\Csrf\TokenStorage\ClearableTokenStorageInterface;
  */
 final class SessionRenewer
 {
-    /**
-     * @param ClearableTokenStorageInterface $storage
-     * @param RequestStack $requestStack
-     */
     public function __construct(
         private readonly ClearableTokenStorageInterface $storage,
         private readonly RequestStack $requestStack
@@ -31,8 +27,6 @@ final class SessionRenewer
 
     /**
      * Change PHPSESSID and clear tokens registered in session
-     *
-     * @return void
      */
     public function renew(): void
     {

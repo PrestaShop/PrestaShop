@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Webservice\QueryResult\EditableWebserviceK
 interface GetWebserviceKeyForEditingHandlerInterface
 {
     /**
-     * @param GetWebserviceKeyForEditing $query
-     *
      * @return EditableWebserviceKey
      */
     public function handle(GetWebserviceKeyForEditing $query);

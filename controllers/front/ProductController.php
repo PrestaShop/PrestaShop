@@ -1048,17 +1048,11 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
         return $specific_prices;
     }
 
-    /**
-     * @return Product|null
-     */
     public function getProduct(): ?Product
     {
         return $this->product;
     }
 
-    /**
-     * @return Category|null
-     */
     public function getCategory(): ?Category
     {
         return $this->category;
@@ -1066,8 +1060,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
     /**
      * Return id_product_attribute by id_product_attribute request parameter.
-     *
-     * @return int
      */
     protected function getIdProductAttributeByRequest(): int
     {
@@ -1079,8 +1071,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
     /**
      * Return id_product_attribute by id_product_attribute group parameter,
      * or request parameter, or the default attribute as a fallback.
-     *
-     * @return int|null
      *
      * @throws PrestaShopException
      */
@@ -1112,8 +1102,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
      * if $checkedIdProductAttribute is available.
      * If not try to return the first available attribute, if none are available
      * simply returns the input.
-     *
-     * @param int $checkedIdProductAttribute
      *
      * @return int
      */
@@ -1188,8 +1176,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
     /**
      * Return id_product_attribute by the group request parameter.
-     *
-     * @return int|null
      *
      * @throws PrestaShopException
      */
@@ -1328,11 +1314,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
         return $minimalQuantity;
     }
 
-    /**
-     * @param array $product
-     *
-     * @return float
-     */
     protected function getProductEcotax(array $product): float
     {
         $ecotax = $product['ecotax'];
@@ -1360,8 +1341,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
     }
 
     /**
-     * @param int $combinationId
-     *
      * @return array<string, mixed>|null
      */
     public function findProductCombinationById(int $combinationId)
@@ -1437,8 +1416,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
     /**
      * Generates breadcrumb according to product category tree.
      * If the product is accessed from another category than product default category, it will generate the breadcrumb according to current category.
-     *
-     * @return array
      *
      * @throws PrestaShopException
      */
@@ -1603,9 +1580,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
     /**
      * Adds complete product features to the structured product data.
-     *
-     * @param array $structuredProductData
-     * @param array $features
      */
     protected function addProductFeaturesToStructuredData(array &$structuredProductData, array $features): void
     {
@@ -1728,8 +1702,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
     /**
      * Initializes a set of commonly used variables related to the current page, available for use
      * in the template. @see FrontController::assignGeneralPurposeVariables for more information.
-     *
-     * @return array
      */
     public function getTemplateVarPage(): array
     {
@@ -1766,8 +1738,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
     }
 
     /**
-     * @param array|null $meta
-     *
      * @return string
      */
     private function getProductPageTitle(?array $meta = null)
@@ -1800,9 +1770,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
      *
      * Indicates if the provided combination exists and belongs to the product
      *
-     * @param int $productAttributeId
-     * @param int $productId
-     *
      * @return bool
      */
     protected function isValidCombination(int $productAttributeId, int $productId)
@@ -1820,8 +1787,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
     /**
      * Return information whether we are or not in quick view mode.
-     *
-     * @return bool
      */
     public function isQuickView(): bool
     {
@@ -1830,8 +1795,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
     /**
      * Set quick view mode.
-     *
-     * @param bool $enabled
      */
     public function setQuickViewMode(bool $enabled = true)
     {
@@ -1840,8 +1803,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
     /**
      * Return information whether we are or not in preview mode.
-     *
-     * @return bool
      */
     public function isPreview(): bool
     {
@@ -1850,8 +1811,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
 
     /**
      * Set preview mode.
-     *
-     * @param bool $enabled
      */
     public function setPreviewMode(bool $enabled = true)
     {

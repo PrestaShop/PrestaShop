@@ -10,8 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\Shipment\Command\SplitShipment;
 
 interface SplitShipmentHandlerInterface
 {
-    /**
-     * @param SplitShipment $command
-     */
     public function handle(SplitShipment $command): void;
 }

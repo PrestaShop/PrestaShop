@@ -20,9 +20,6 @@ class CarrierId
      */
     private $carrierId;
 
-    /**
-     * @param int $carrierId
-     */
     public function __construct(int $carrierId)
     {
         if (0 >= $carrierId) {
@@ -31,9 +28,6 @@ class CarrierId
         $this->carrierId = $carrierId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->carrierId;

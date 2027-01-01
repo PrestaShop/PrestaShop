@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Zone\Command\DeleteZoneCommand;
  */
 interface DeleteZoneHandlerInterface
 {
-    /**
-     * @param DeleteZoneCommand $command
-     */
     public function handle(DeleteZoneCommand $command): void;
 }

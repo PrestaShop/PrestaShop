@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\ProductId;
  */
 interface DuplicateProductHandlerInterface
 {
-    /**
-     * @param DuplicateProductCommand $command
-     *
-     * @return ProductId
-     */
     public function handle(DuplicateProductCommand $command): ProductId;
 }

@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\ValueObject\CatalogPriceR
  */
 interface AddCatalogPriceRuleHandlerInterface
 {
-    /**
-     * @param AddCatalogPriceRuleCommand $command
-     *
-     * @return CatalogPriceRuleId
-     */
     public function handle(AddCatalogPriceRuleCommand $command): CatalogPriceRuleId;
 }

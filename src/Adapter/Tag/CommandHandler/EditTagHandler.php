@@ -31,11 +31,6 @@ class EditTagHandler implements EditTagCommandHandlerInterface
         $this->updateLegacyTagWithCommandData($tag, $command);
     }
 
-    /**
-     * @param TagId $tagId
-     *
-     * @return Tag
-     */
     private function getLegacyTag(TagId $tagId): Tag
     {
         $tag = new Tag($tagId->getValue());

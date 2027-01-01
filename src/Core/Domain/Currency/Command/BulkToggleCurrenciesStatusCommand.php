@@ -28,7 +28,6 @@ class BulkToggleCurrenciesStatusCommand
 
     /**
      * @param int[] $currencyIds
-     * @param bool $expectedStatus
      */
     public function __construct(array $currencyIds, bool $expectedStatus)
     {

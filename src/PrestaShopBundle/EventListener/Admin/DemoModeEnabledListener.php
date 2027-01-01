@@ -74,8 +74,6 @@ class DemoModeEnabledListener
 
     /**
      * Send an error message when redirected, will only work on migrated pages.
-     *
-     * @param DemoRestricted $demoRestricted
      */
     private function showNotificationMessage(DemoRestricted $demoRestricted)
     {
@@ -93,9 +91,6 @@ class DemoModeEnabledListener
 
     /**
      * Gets query parameters by comparing them to the current request attributes.
-     *
-     * @param array $queryParametersToKeep
-     * @param Request $request
      *
      * @return array
      */

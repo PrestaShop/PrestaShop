@@ -27,7 +27,6 @@ class SetRelatedProductsCommand
     private $relatedProductIds;
 
     /**
-     * @param int $productId
      * @param int[] $relatedProductIds
      */
     public function __construct(
@@ -38,9 +37,6 @@ class SetRelatedProductsCommand
         $this->setRelatedProductIds($relatedProductIds);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;

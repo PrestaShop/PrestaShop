@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Meta\Query\GetPagesForLayoutCustomization;
  */
 interface GetPagesForLayoutCustomizationHandlerInterface
 {
-    /**
-     * @param GetPagesForLayoutCustomization $query
-     */
     public function handle(GetPagesForLayoutCustomization $query);
 }

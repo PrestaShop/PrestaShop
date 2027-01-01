@@ -33,12 +33,6 @@ class QueryProvider implements ProviderInterface
     }
 
     /**
-     * @param Operation $operation
-     * @param array $uriVariables
-     * @param array $context
-     *
-     * @return array|object|null
-     *
      * @throws ExceptionInterface
      * @throws CQRSQueryNotFoundException
      * @throws ReflectionException

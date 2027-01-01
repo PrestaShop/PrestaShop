@@ -26,8 +26,6 @@ final class EditSqlRequestHandler extends AbstractSqlRequestHandler implements E
     /**
      * {@inheritdoc}
      *
-     * @param EditSqlRequestCommand $command
-     *
      * @throws CannotEditSqlRequestException
      * @throws SqlRequestException
      * @throws SqlRequestNotFoundException

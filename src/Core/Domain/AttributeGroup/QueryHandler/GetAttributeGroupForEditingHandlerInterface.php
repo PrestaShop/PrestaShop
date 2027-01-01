@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\AttributeGroup\QueryResult\EditableAttribu
  */
 interface GetAttributeGroupForEditingHandlerInterface
 {
-    /**
-     * @param GetAttributeGroupForEditing $query
-     *
-     * @return EditableAttributeGroup
-     */
     public function handle(GetAttributeGroupForEditing $query): EditableAttributeGroup;
 }

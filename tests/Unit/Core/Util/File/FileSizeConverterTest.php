@@ -22,10 +22,6 @@ class FileSizeConverterTest extends TestCase
         $this->converter = new FileSizeConverter();
     }
 
-    /**
-     * @param int $bytes
-     * @param string $expectedResult
-     */
     #[DataProvider('sizeDataProvider')]
     public function testConvert(int $bytes, string $expectedResult)
     {

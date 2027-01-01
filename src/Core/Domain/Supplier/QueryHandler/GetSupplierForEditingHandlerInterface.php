@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Supplier\QueryResult\EditableSupplier;
 interface GetSupplierForEditingHandlerInterface
 {
     /**
-     * @param GetSupplierForEditing $query
-     *
      * @return EditableSupplier
      */
     public function handle(GetSupplierForEditing $query);

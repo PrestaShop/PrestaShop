@@ -40,10 +40,6 @@ class TranslationController extends ApiController
 
     /**
      * Show translations for 1 domain & 1 locale given & 1 theme given (optional).
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function listDomainTranslationAction(Request $request): JsonResponse
@@ -104,8 +100,6 @@ class TranslationController extends ApiController
     /**
      * Show tree for translation page with some params.
      *
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
@@ -151,8 +145,6 @@ class TranslationController extends ApiController
 
     /**
      * Route to edit translation.
-     *
-     * @param Request $request
      *
      * @return JsonResponse
      */
@@ -209,8 +201,6 @@ class TranslationController extends ApiController
     /**
      * Route to reset translation.
      *
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller')) or is_granted('update', request.get('_legacy_controller'))")]
@@ -253,8 +243,6 @@ class TranslationController extends ApiController
     }
 
     /**
-     * @param Request $request
-     *
      * @return mixed
      */
     private function guardAgainstInvalidTranslationBulkRequest(Request $request)
@@ -318,7 +306,6 @@ class TranslationController extends ApiController
      * Trigger translation of multilingual content in database according to which domains have been modified
      *
      * @param string[] $modifiedDomains List of modified domains
-     * @param Lang $lang
      *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -339,12 +326,9 @@ class TranslationController extends ApiController
     /**
      * Returns a translation domain tree
      *
-     * @param string $lang
      * @param string $type "themes", "modules", "mails", "mails_body", "back", "front" or "others"
      * @param array $search Search strings
      * @param string|null $selectedValue Depends on the type. It's a theme name if type = "themes" or a module name if type = "modules"
-     *
-     * @return array
      *
      * @throws Exception
      */
@@ -362,8 +346,6 @@ class TranslationController extends ApiController
 
     /**
      * @param string|array $search
-     *
-     * @return array
      */
     private function searchExpressionToArray($search): array
     {

@@ -34,9 +34,6 @@ trait LastExceptionTrait
      * Assert the last caught exception matches the expected class and error code, then the saved
      * exception is cleaned, so you can only assert it once.
      *
-     * @param string $expectedError
-     * @param int|null $errorCode
-     *
      * @return Exception Returns the exception in case additional assertions are needed
      */
     protected function assertLastErrorIs(string $expectedError, ?int $errorCode = null): Exception
@@ -65,8 +62,6 @@ trait LastExceptionTrait
     /**
      * This method is private because expected exception should only be handled inside this abstract class, if you need
      * to assert it you should use the assertLastError function which returns the exception if you need more assertions.
-     *
-     * @return Exception|null
      */
     private function getExpectedExceptionFromStorage(): ?Exception
     {
@@ -80,8 +75,6 @@ trait LastExceptionTrait
     /**
      * This method is private because expected exception should only be handled inside this abstract class, if you need
      * to assert it you should use the assertLastError function which returns the exception if you need more assertions.
-     *
-     * @return Exception|null
      */
     private function getLastExceptionFromStorage(): ?Exception
     {

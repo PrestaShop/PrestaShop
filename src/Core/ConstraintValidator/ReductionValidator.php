@@ -74,10 +74,6 @@ final class ReductionValidator extends ConstraintValidator
 
     /**
      * Returns true if type is defined in allowed types, false otherwise
-     *
-     * @param string $type
-     *
-     * @return bool
      */
     private function isAllowedType(string $type): bool
     {
@@ -86,8 +82,6 @@ final class ReductionValidator extends ConstraintValidator
 
     /**
      * Returns true is percentage is considered valid
-     *
-     * @param float $value
      *
      * @return bool
      */
@@ -99,8 +93,6 @@ final class ReductionValidator extends ConstraintValidator
     /**
      * Returns true if amount value is considered valid
      *
-     * @param float $value
-     *
      * @return bool
      */
     private function assertIsValidAmount(float $value)
@@ -110,10 +102,6 @@ final class ReductionValidator extends ConstraintValidator
 
     /**
      * Builds violation dependent from exception code
-     *
-     * @param string $message
-     * @param array $params
-     * @param string $errorPath
      */
     private function buildViolation(string $message, array $params, string $errorPath)
     {

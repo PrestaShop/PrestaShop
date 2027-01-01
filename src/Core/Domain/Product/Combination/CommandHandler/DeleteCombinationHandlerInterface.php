@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Command\DeleteCombinat
  */
 interface DeleteCombinationHandlerInterface
 {
-    /**
-     * @param DeleteCombinationCommand $command
-     */
     public function handle(DeleteCombinationCommand $command): void;
 }

@@ -33,12 +33,6 @@ class CombinationFeatureValue
      */
     private $custom;
 
-    /**
-     * @param int $featureId
-     * @param int $featureValueId
-     * @param array $localizedValues
-     * @param bool $custom
-     */
     public function __construct(
         int $featureId,
         int $featureValueId,
@@ -51,17 +45,11 @@ class CombinationFeatureValue
         $this->custom = $custom;
     }
 
-    /**
-     * @return int
-     */
     public function getFeatureId(): int
     {
         return $this->featureId;
     }
 
-    /**
-     * @return int
-     */
     public function getFeatureValueId(): int
     {
         return $this->featureValueId;
@@ -75,9 +63,6 @@ class CombinationFeatureValue
         return $this->localizedValues;
     }
 
-    /**
-     * @return bool
-     */
     public function isCustom(): bool
     {
         return $this->custom;

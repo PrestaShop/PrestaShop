@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\QueryResult\ViewableCustomer;
 interface GetCustomerForViewingHandlerInterface
 {
     /**
-     * @param GetCustomerForViewing $query
-     *
      * @return ViewableCustomer
      */
     public function handle(GetCustomerForViewing $query);

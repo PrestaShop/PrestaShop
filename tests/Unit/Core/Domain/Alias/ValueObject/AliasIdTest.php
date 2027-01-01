@@ -23,9 +23,6 @@ class AliasIdTest extends TestCase
         Assert::assertSame(123321, $aliasId->getValue());
     }
 
-    /**
-     * @param int $value
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(int $value): void
     {
@@ -35,9 +32,6 @@ class AliasIdTest extends TestCase
         new AliasId($value);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield [0];

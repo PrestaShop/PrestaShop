@@ -18,27 +18,16 @@ class ModalOptions
      */
     private $options;
 
-    /**
-     * @param array $options
-     */
     public function __construct(array $options = [])
     {
         $this->setOptions($options);
     }
 
-    /**
-     * @return array
-     */
     public function getOptions(): array
     {
         return $this->options;
     }
 
-    /**
-     * @param array $options
-     *
-     * @return ModalOptions
-     */
     public function setOptions(array $options): ModalOptions
     {
         $resolver = new OptionsResolver();
@@ -49,9 +38,6 @@ class ModalOptions
         return $this;
     }
 
-    /**
-     * @param OptionsResolver $resolver
-     */
     protected function configureOptions(OptionsResolver $resolver)
     {
         $resolver

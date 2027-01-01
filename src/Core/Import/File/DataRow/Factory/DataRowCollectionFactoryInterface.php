@@ -20,7 +20,6 @@ interface DataRowCollectionFactoryInterface
     /**
      * Builds a data row collection.
      *
-     * @param SplFileInfo $file
      * @param int $maxRowsInCollection maximum number of rows this collection can have. Unlimited if not provided.
      *
      * @return DataRowCollectionInterface

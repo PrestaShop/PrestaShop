@@ -27,9 +27,6 @@ class BulkDuplicateProductHandler extends AbstractBulkHandler implements BulkDup
      */
     private $productDuplicator;
 
-    /**
-     * @param ProductDuplicator $productDuplicator
-     */
     public function __construct(ProductDuplicator $productDuplicator)
     {
         $this->productDuplicator = $productDuplicator;
@@ -44,7 +41,6 @@ class BulkDuplicateProductHandler extends AbstractBulkHandler implements BulkDup
     }
 
     /**
-     * @param ProductId $productId
      * @param BulkDuplicateProductCommand $command
      *
      * @return ProductId

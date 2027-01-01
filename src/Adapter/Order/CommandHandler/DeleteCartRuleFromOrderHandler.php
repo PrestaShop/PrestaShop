@@ -47,11 +47,6 @@ final class DeleteCartRuleFromOrderHandler extends AbstractOrderHandler implemen
      */
     private $orderProductQuantityUpdater;
 
-    /**
-     * @param OrderAmountUpdater $orderAmountUpdater
-     * @param ContextStateManager $contextStateManager
-     * @param OrderProductQuantityUpdater $orderProductQuantityUpdater
-     */
     public function __construct(
         OrderAmountUpdater $orderAmountUpdater,
         OrderProductQuantityUpdater $orderProductQuantityUpdater,
@@ -117,12 +112,6 @@ final class DeleteCartRuleFromOrderHandler extends AbstractOrderHandler implemen
         }
     }
 
-    /**
-     * @param Order $order
-     * @param CartRule $cartRule
-     *
-     * @return OrderDetail|null
-     */
     private function getGiftOrderDetail(Order $order, CartRule $cartRule): ?OrderDetail
     {
         $productId = (int) $cartRule->gift_product;

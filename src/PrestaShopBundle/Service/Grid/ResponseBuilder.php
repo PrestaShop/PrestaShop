@@ -19,14 +19,6 @@ use Symfony\Component\Routing\Router;
 
 class ResponseBuilder
 {
-    /**
-     * @param GridFilterFormFactoryInterface $filterFormFactory
-     * @param Router $router
-     * @param AdminFilterRepository $adminFilterRepository
-     * @param int|null $employeeId
-     * @param int $shopId
-     * @param RequestStack $requestStack
-     */
     public function __construct(
         private readonly GridFilterFormFactoryInterface $filterFormFactory,
         private readonly Router $router,
@@ -38,11 +30,8 @@ class ResponseBuilder
     }
 
     /**
-     * @param GridDefinitionFactoryInterface $definitionFactory
-     * @param Request $request
      * @param string $filterId
      * @param string $redirectRoute
-     * @param array $queryParamsToKeep
      *
      * @return RedirectResponse
      */
@@ -94,11 +83,6 @@ class ResponseBuilder
         return new RedirectResponse($this->router->generate($redirectRoute, $redirectParams));
     }
 
-    /**
-     * @param string $filterId
-     *
-     * @return void
-     */
     private function resetPersistedFilter(string $filterId): void
     {
         if (empty($filterId)) {
@@ -117,10 +101,6 @@ class ResponseBuilder
 
     /**
      * Return true if array is empty (null values or empty array)
-     *
-     * @param array $formData
-     *
-     * @return bool
      */
     private function checkIsFormDataEmpty(array $formData): bool
     {

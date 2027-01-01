@@ -26,8 +26,6 @@ final class AddCategoryHandler extends AbstractEditCategoryHandler implements Ad
     /**
      * {@inheritdoc}
      *
-     * @param AddCategoryCommand $command
-     *
      * @return CategoryId
      */
     public function handle(AddCategoryCommand $command)
@@ -46,8 +44,6 @@ final class AddCategoryHandler extends AbstractEditCategoryHandler implements Ad
     }
 
     /**
-     * @param AddCategoryCommand $command
-     *
      * @return Category
      *
      * @throws CannotAddCategoryException

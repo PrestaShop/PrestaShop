@@ -10,10 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\Country\ValueObject\CountryId;
 
 interface CountryZipCodeRequirementsProviderInterface
 {
-    /**
-     * @param CountryId $countryId
-     *
-     * @return CountryZipCodeRequirements
-     */
     public function getCountryZipCodeRequirements(CountryId $countryId): CountryZipCodeRequirements;
 }

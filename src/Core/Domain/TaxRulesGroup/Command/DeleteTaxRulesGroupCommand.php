@@ -20,8 +20,6 @@ class DeleteTaxRulesGroupCommand
     private $taxRulesGroupId;
 
     /**
-     * @param int $taxRulesGroupId
-     *
      * @throws TaxRulesGroupConstraintException
      */
     public function __construct(int $taxRulesGroupId)
@@ -29,9 +27,6 @@ class DeleteTaxRulesGroupCommand
         $this->taxRulesGroupId = new TaxRulesGroupId($taxRulesGroupId);
     }
 
-    /**
-     * @return TaxRulesGroupId
-     */
     public function getTaxRulesGroupId(): TaxRulesGroupId
     {
         return $this->taxRulesGroupId;

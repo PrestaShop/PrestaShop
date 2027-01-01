@@ -18,17 +18,11 @@ class GetAttachment
      */
     private $attachmentId;
 
-    /**
-     * @param int $attachmentId
-     */
     public function __construct(int $attachmentId)
     {
         $this->attachmentId = new AttachmentId($attachmentId);
     }
 
-    /**
-     * @return AttachmentId
-     */
     public function getAttachmentId(): AttachmentId
     {
         return $this->attachmentId;

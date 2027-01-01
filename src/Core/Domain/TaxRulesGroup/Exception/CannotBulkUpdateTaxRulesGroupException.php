@@ -19,10 +19,8 @@ class CannotBulkUpdateTaxRulesGroupException extends TaxRulesGroupException
     private $taxRulesGroupsIds;
 
     /**
-     * @param array $taxRulesGroupsIds
      * @param string $message
      * @param int $code
-     * @param Exception|null $previous
      */
     public function __construct(array $taxRulesGroupsIds, $message = '', $code = 0, ?Exception $previous = null)
     {

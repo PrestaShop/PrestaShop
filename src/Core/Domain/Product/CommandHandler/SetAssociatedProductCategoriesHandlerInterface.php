@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Command\SetAssociatedProductCatego
  */
 interface SetAssociatedProductCategoriesHandlerInterface
 {
-    /**
-     * @param SetAssociatedProductCategoriesCommand $command
-     */
     public function handle(SetAssociatedProductCategoriesCommand $command): void;
 }

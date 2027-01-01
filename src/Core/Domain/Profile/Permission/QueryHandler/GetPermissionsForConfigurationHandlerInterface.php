@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Profile\Permission\QueryResult\Configurabl
  */
 interface GetPermissionsForConfigurationHandlerInterface
 {
-    /**
-     * @param GetPermissionsForConfiguration $query
-     *
-     * @return ConfigurablePermissions
-     */
     public function handle(GetPermissionsForConfiguration $query): ConfigurablePermissions;
 }

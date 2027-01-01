@@ -82,12 +82,7 @@ class ViewableCustomer
     private $generalInformation;
 
     /**
-     * @param CustomerId $customerId
-     * @param GeneralInformation $generalInformation
-     * @param PersonalInformation $personalInformation
-     * @param OrdersInformation $ordersInformation
      * @param CartInformation[] $cartsInformation
-     * @param ProductsInformation $productsInformation
      * @param MessageInformation[] $messagesInformation
      * @param DiscountInformation[] $discountsInformation
      * @param SentEmailInformation[] $sentEmailsInformation

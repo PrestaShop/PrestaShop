@@ -16,11 +16,6 @@ use PrestaShop\PrestaShop\Adapter\Shop\Url\ImageFolderProvider;
 
 class ImageFolderProviderTest extends TestCase
 {
-    /**
-     * @param string $baseUrl
-     * @param string $relativeImagePath
-     * @param string $expectedUrl
-     */
     #[DataProvider('getTestData')]
     public function testGetUrl(string $baseUrl, string $relativeImagePath, string $expectedUrl): void
     {

@@ -21,9 +21,6 @@ class GetCombinationIdsHandler implements GetCombinationIdsHandlerInterface
      */
     private $productCombinationQueryBuilder;
 
-    /**
-     * @param ProductCombinationQueryBuilder $productCombinationQueryBuilder
-     */
     public function __construct(
         ProductCombinationQueryBuilder $productCombinationQueryBuilder
     ) {
@@ -31,8 +28,6 @@ class GetCombinationIdsHandler implements GetCombinationIdsHandlerInterface
     }
 
     /**
-     * @param GetCombinationIds $query
-     *
      * @return CombinationId[]
      */
     public function handle(GetCombinationIds $query): array

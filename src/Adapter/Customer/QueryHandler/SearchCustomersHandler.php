@@ -31,10 +31,6 @@ final class SearchCustomersHandler implements SearchCustomersHandlerInterface
      */
     private $contextLangId;
 
-    /**
-     * @param Configuration $configuration
-     * @param int $contextLangId
-     */
     public function __construct(
         Configuration $configuration,
         int $contextLangId

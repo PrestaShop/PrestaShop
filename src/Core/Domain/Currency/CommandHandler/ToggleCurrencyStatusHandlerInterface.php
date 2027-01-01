@@ -15,8 +15,6 @@ interface ToggleCurrencyStatusHandlerInterface
 {
     /**
      * Handles currency status toggling logic.
-     *
-     * @param ToggleCurrencyStatusCommand $command
      */
     public function handle(ToggleCurrencyStatusCommand $command);
 }

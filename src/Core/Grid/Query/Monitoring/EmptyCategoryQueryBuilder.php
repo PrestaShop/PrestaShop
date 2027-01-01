@@ -44,12 +44,9 @@ final class EmptyCategoryQueryBuilder extends AbstractDoctrineQueryBuilder
     private $rootCategoryId;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicator $searchCriteriaApplicator
      * @param int $contextLangId
      * @param int $contextShopId
-     * @param MultistoreContextCheckerInterface $multistoreContextChecker
      * @param int $rootCategoryId
      */
     public function __construct(
@@ -97,8 +94,6 @@ final class EmptyCategoryQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Get generic query builder.
-     *
-     * @param array $filters
      *
      * @return QueryBuilder
      */

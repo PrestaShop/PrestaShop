@@ -46,9 +46,6 @@ class FeatureFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I update product feature :feature with following details:
-     *
-     * @param string $featureReference
-     * @param TableNode $tableNode
      */
     public function updateFeature(string $featureReference, TableNode $tableNode): void
     {
@@ -72,8 +69,6 @@ class FeatureFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete product feature :featureReference
-     *
-     * @param string $featureReference
      */
     public function deleteFeature(string $featureReference): void
     {
@@ -84,8 +79,6 @@ class FeatureFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I bulk delete product features :featureReferences
-     *
-     * @param string $featureReferences
      */
     public function bulkDeleteFeatures(string $featureReferences): void
     {
@@ -108,8 +101,6 @@ class FeatureFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product feature :featureReference should not exist
-     *
-     * @param string $featureReference
      */
     public function assertFeatureDoesNotExist(string $featureReference): void
     {
@@ -131,9 +122,6 @@ class FeatureFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product feature :featureReference should have following details:
-     *
-     * @param string $featureReference
-     * @param TableNode $expectedData
      */
     public function assertEditableFeatureDetails(string $featureReference, TableNode $expectedData): void
     {

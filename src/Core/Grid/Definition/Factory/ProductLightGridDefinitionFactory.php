@@ -25,10 +25,6 @@ class ProductLightGridDefinitionFactory extends AbstractGridDefinitionFactory
      */
     private $configuration;
 
-    /**
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(
         HookDispatcherInterface $hookDispatcher,
         ConfigurationInterface $configuration

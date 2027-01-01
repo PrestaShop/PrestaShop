@@ -42,11 +42,6 @@ class AddTitleHandler extends AbstractTitleHandler implements AddTitleHandlerInt
     }
 
     /**
-     * @param TitleId $titleId
-     * @param AddTitleCommand $command
-     *
-     * @return void
-     *
      * @throws TitleImageUploadingException
      */
     protected function uploadTitleImage(TitleId $titleId, AddTitleCommand $command): void

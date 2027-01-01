@@ -15,10 +15,6 @@ use Symfony\Component\HttpFoundation\RequestStack;
  */
 final class ImportFormDataProvider implements ImportFormDataProviderInterface
 {
-    /**
-     * @param FileFinder $importFileFinder
-     * @param RequestStack $requestStack
-     */
     public function __construct(
         private readonly FileFinder $importFileFinder,
         private readonly RequestStack $requestStack
@@ -75,8 +71,6 @@ final class ImportFormDataProvider implements ImportFormDataProviderInterface
 
     /**
      * Get selected file after confirming that it is available in file system.
-     *
-     * @param ImportConfigInterface $importConfig
      *
      * @return string|null
      */

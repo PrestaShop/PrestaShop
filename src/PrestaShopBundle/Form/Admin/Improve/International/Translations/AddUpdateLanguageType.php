@@ -22,11 +22,6 @@ class AddUpdateLanguageType extends TranslatorAwareType
      */
     private $nonInstalledLocalizationChoices;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param array $nonInstalledLocalizationChoices
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

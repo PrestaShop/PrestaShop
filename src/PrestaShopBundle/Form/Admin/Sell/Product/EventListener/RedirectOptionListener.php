@@ -31,9 +31,6 @@ class RedirectOptionListener implements EventSubscriberInterface
         ];
     }
 
-    /**
-     * @param FormEvent $event
-     */
     public function updateRedirectionOptions(FormEvent $event): void
     {
         $data = $event->getData();
@@ -72,13 +69,6 @@ class RedirectOptionListener implements EventSubscriberInterface
         $form->add($clonedForm);
     }
 
-    /**
-     * @param array $targetOptions
-     * @param string $entityType
-     * @param string $attributeName
-     *
-     * @return string
-     */
     private function getEntityAttribute(array $targetOptions, string $entityType, string $attributeName): string
     {
         $dataAttribute = sprintf('data-%s-%s', $entityType, $attributeName);

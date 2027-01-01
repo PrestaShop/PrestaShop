@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Supplier\Command\BulkEnableSupplierCommand
  */
 interface BulkEnableSupplierHandlerInterface
 {
-    /**
-     * @param BulkEnableSupplierCommand $command
-     */
     public function handle(BulkEnableSupplierCommand $command);
 }

@@ -54,8 +54,6 @@ class CommonController extends PrestaShopAdminController
      * - Created orders
      * - Registered customers
      * - New messages.
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', 'AdminOrders') || is_granted('read', 'AdminCustomers') || is_granted('read', 'AdminCustomerThreads')", message: 'You do not have permission to view this.')]
     public function notificationsAction(): JsonResponse
@@ -68,10 +66,6 @@ class CommonController extends PrestaShopAdminController
 
     /**
      * Update the last time a notification type has been seen.
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', 'AdminOrders') || is_granted('read', 'AdminCustomers') || is_granted('read', 'AdminCustomerThreads')", message: 'You do not have permission to view this.')]
     public function notificationsAckAction(Request $request): JsonResponse
@@ -97,12 +91,7 @@ class CommonController extends PrestaShopAdminController
      * The shop context of shop-scoped properties is resolved from ShopContext (not from the
      * route): the writer receives the current ShopConstraint and toggles the matching row.
      *
-     * @param Request $request
-     * @param LegacyUrlConverter $legacyUrlConverter
-     * @param string $entityName
-     * @param int $entityId
      * @param string $moduleName normalized module name, can be "_core" for core properties
-     * @param string $propertyName
      */
     #[AdminSecurity("is_granted('ROLE_EMPLOYEE')")]
     public function toggleExtraPropertyAction(
@@ -214,14 +203,11 @@ class CommonController extends PrestaShopAdminController
      * {% render controller('PrestaShopBundle\\Controller\\Admin\\CommonController::paginationAction',
      *   {'limit': limit, 'offset': offset, 'total': product_count, 'caller_parameters': pagination_parameters}) %}
      *
-     * @param Request $request
      * @param int $limit
      * @param int $offset
      * @param int $total
      * @param string $view full|quicknav To change default template used to render the content
      * @param string $prefix Indicates the params prefix (eg: ?limit=10&offset=20 -> ?scope[limit]=10&scope[offset]=20)
-     *
-     * @return Response
      */
     public function paginationAction(Request $request, ?int $limit = 10, ?int $offset = 0, ?int $total = 0, string $view = 'full', string $prefix = ''): Response
     {
@@ -314,13 +300,6 @@ class CommonController extends PrestaShopAdminController
 
     /**
      * Render a right sidebar with content from an URL, given in the "url" query parameter.
-     *
-     * @param Request $request
-     * @param Tools $tools
-     * @param string $title
-     * @param string $footer
-     *
-     * @return Response
      */
     public function renderSidebarAction(
         Request $request,
@@ -337,10 +316,6 @@ class CommonController extends PrestaShopAdminController
 
     /**
      * Renders a KPI row.
-     *
-     * @param KpiRowInterface $kpiRow
-     *
-     * @return Response
      */
     public function renderKpiRowAction(
         KpiRowInterface $kpiRow,
@@ -352,12 +327,6 @@ class CommonController extends PrestaShopAdminController
     }
 
     /**
-     * @param string $controller
-     * @param string $action
-     * @param string $filterId
-     *
-     * @return JsonResponse
-     *
      * @throws \Doctrine\ORM\OptimisticLockException
      */
     public function resetSearchAction(
@@ -389,11 +358,6 @@ class CommonController extends PrestaShopAdminController
 
     /**
      * Process Grid search.
-     *
-     * @param Request $request
-     * @param string $gridDefinitionFactoryServiceId
-     * @param string $redirectRoute
-     * @param array $redirectQueryParamsToKeep
      *
      * @return RedirectResponse
      */
@@ -442,11 +406,6 @@ class CommonController extends PrestaShopAdminController
         );
     }
 
-    /**
-     * @param Request $request
-     *
-     * @return RedirectResponse
-     */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function updatePositionAction(
         Request $request,

@@ -21,8 +21,6 @@ class SearchEngineId
     private $searchEngineId;
 
     /**
-     * @param int $searchEngineId
-     *
      * @throws SearchEngineException
      */
     public function __construct(int $searchEngineId)
@@ -31,17 +29,12 @@ class SearchEngineId
         $this->searchEngineId = $searchEngineId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->searchEngineId;
     }
 
     /**
-     * @param int $searchEngineId
-     *
      * @throws SearchEngineException
      */
     private function assertIntegerIsGreaterThanZero(int $searchEngineId): void

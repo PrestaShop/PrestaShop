@@ -48,8 +48,6 @@ final class EditCmsPageHandler extends AbstractCmsPageHandler implements EditCms
     }
 
     /**
-     * @param EditCmsPageCommand $command
-     *
      * @return CMS
      *
      * @throws CmsPageException

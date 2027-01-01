@@ -964,10 +964,6 @@ class Install extends AbstractInstall
 
     /**
      * Sort addons categories by order field.
-     *
-     * @param array $themes
-     *
-     * @return array
      */
     private function sortThemesByDisplayName(array $themes): array
     {
@@ -990,8 +986,6 @@ class Install extends AbstractInstall
      * Download module from addons and Install all modules in ~/modules/ directory.
      *
      * @param array $modules Modules to  install
-     *
-     * @return bool
      */
     public function installModules(array $modules): bool
     {

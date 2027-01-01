@@ -54,8 +54,6 @@ class ExtraPropertyDefinitionFormDataHandler implements FormDataHandlerInterface
      * {@inheritdoc}
      *
      * @param array<string, mixed> $data
-     *
-     * @return int
      */
     public function create(array $data): int
     {
@@ -152,8 +150,6 @@ class ExtraPropertyDefinitionFormDataHandler implements FormDataHandlerInterface
 
     /**
      * Decodes the JSON object submitted by the form_options textarea.
-     *
-     * @param string|null $rawValue
      *
      * @return array<string, mixed>|null
      *

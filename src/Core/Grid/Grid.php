@@ -36,12 +36,6 @@ final class Grid implements GridInterface
      */
     private $filtersForm;
 
-    /**
-     * @param GridDefinitionInterface $definition
-     * @param GridDataInterface $data
-     * @param SearchCriteriaInterface $searchCriteria
-     * @param FormInterface $filtersForm
-     */
     public function __construct(
         GridDefinitionInterface $definition,
         GridDataInterface $data,

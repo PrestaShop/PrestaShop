@@ -35,9 +35,7 @@ class ModuleGuardListener implements EventSubscriberInterface
     private $logger;
 
     /**
-     * @param FolderGuardInterface $vendorFolderGuard
      * @param string $modulesDir
-     * @param LoggerInterface $logger
      */
     public function __construct(
         FolderGuardInterface $vendorFolderGuard,
@@ -61,9 +59,6 @@ class ModuleGuardListener implements EventSubscriberInterface
         ];
     }
 
-    /**
-     * @param ModuleManagementEvent $event
-     */
     public function protectModule(ModuleManagementEvent $event)
     {
         $moduleName = $event->getModule()->get('name');

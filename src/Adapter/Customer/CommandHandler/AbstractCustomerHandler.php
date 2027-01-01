@@ -19,9 +19,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\ValueObject\CustomerId;
 abstract class AbstractCustomerHandler
 {
     /**
-     * @param CustomerId $customerId
-     * @param Customer $customer
-     *
      * @throws CustomerNotFoundException
      */
     protected function assertCustomerWasFound(CustomerId $customerId, Customer $customer)
@@ -32,8 +29,6 @@ abstract class AbstractCustomerHandler
     }
 
     /**
-     * @param Customer $customer
-     *
      * @throws MissingCustomerRequiredFieldsException
      */
     protected function assertRequiredFieldsAreNotMissing(Customer $customer)

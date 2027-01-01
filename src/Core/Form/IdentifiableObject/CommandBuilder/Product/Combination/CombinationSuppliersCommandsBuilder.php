@@ -40,8 +40,6 @@ class CombinationSuppliersCommandsBuilder implements CombinationCommandsBuilderI
     }
 
     /**
-     * @param array $productSupplierData
-     *
      * @return array<string, mixed>
      */
     private function formatProductSupplier(array $productSupplierData): array

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Pack\Command\SetPackProductsComman
  */
 interface SetPackProductsHandlerInterface
 {
-    /**
-     * @param SetPackProductsCommand $command
-     */
     public function handle(SetPackProductsCommand $command): void;
 }

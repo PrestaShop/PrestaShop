@@ -28,10 +28,6 @@ final class CountryByIdConfigurableChoiceProvider implements ConfigurableFormCho
      */
     private $langId;
 
-    /**
-     * @param int $langId
-     * @param CountryDataProvider $countryDataProvider
-     */
     public function __construct(
         int $langId,
         CountryDataProvider $countryDataProvider

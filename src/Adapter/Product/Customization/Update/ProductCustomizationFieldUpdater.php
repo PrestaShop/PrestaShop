@@ -40,11 +40,6 @@ class ProductCustomizationFieldUpdater
      */
     private $productRepository;
 
-    /**
-     * @param CustomizationFieldRepository $customizationFieldRepository
-     * @param CustomizationFieldDeleter $customizationFieldDeleter
-     * @param ProductRepository $productRepository
-     */
     public function __construct(
         CustomizationFieldRepository $customizationFieldRepository,
         CustomizationFieldDeleter $customizationFieldDeleter,
@@ -56,9 +51,7 @@ class ProductCustomizationFieldUpdater
     }
 
     /**
-     * @param ProductId $productId
      * @param LegacyCustomizationField[] $customizationFields
-     * @param ShopConstraint $shopConstraint
      */
     public function setProductCustomizationFields(
         ProductId $productId,
@@ -88,9 +81,6 @@ class ProductCustomizationFieldUpdater
         $this->refreshProductCustomizability($productId);
     }
 
-    /**
-     * @param ProductId $productId
-     */
     public function refreshProductCustomizability(ProductId $productId): void
     {
         // The modified fields are defined as multishop, but they depend on the association with customization fields
@@ -119,7 +109,6 @@ class ProductCustomizationFieldUpdater
      * Checks provided customization fields against existing ones to determine which ones to delete
      *
      * @param LegacyCustomizationField[] $providedCustomizationFields
-     * @param ProductId $productId
      *
      * @return CustomizationFieldId[] ids of customization fields which should be deleted
      */

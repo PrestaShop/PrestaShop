@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command\EditCmsPageCategor
  */
 interface EditCmsPageCategoryHandlerInterface
 {
-    /**
-     * @param EditCmsPageCategoryCommand $command
-     */
     public function handle(EditCmsPageCategoryCommand $command);
 }

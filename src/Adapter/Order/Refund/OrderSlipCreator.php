@@ -47,10 +47,6 @@ class OrderSlipCreator
      */
     private $orderSlipCreated;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         ConfigurationInterface $configuration,
         TranslatorInterface $translator
@@ -60,9 +56,6 @@ class OrderSlipCreator
     }
 
     /**
-     * @param Order $order
-     * @param OrderRefundSummary $orderRefundSummary
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      * @throws PrestaShopDatabaseException
@@ -164,14 +157,6 @@ class OrderSlipCreator
      * generating a credit slip
      *
      * @todo this copy uses array data but could probably be refactored to use OrderDetailRefund objects
-     *
-     * @param Order $order
-     * @param array $product_list
-     * @param float $shipping_cost
-     * @param float $amount
-     * @param bool $amount_choosen
-     * @param bool $add_tax
-     * @param int $precision
      *
      * @return bool
      *
@@ -347,10 +332,6 @@ class OrderSlipCreator
     }
 
     /**
-     * @param array $product
-     *
-     * @return bool
-     *
      * @throws PrestaShopDatabaseException
      */
     private function addProductOrderSlip(int $orderSlipId, array $product): bool

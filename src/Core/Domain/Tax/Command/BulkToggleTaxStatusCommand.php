@@ -55,8 +55,6 @@ class BulkToggleTaxStatusCommand
     }
 
     /**
-     * @param array $taxIds
-     *
      * @throws TaxException
      */
     private function setTaxIds(array $taxIds)

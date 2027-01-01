@@ -16,8 +16,6 @@ interface GridPresenterInterface
     /**
      * Present grid as plain array.
      *
-     * @param GridInterface $grid
-     *
      * @return array
      */
     public function present(GridInterface $grid);

@@ -36,9 +36,6 @@ class SetProductFeatureValuesCommand
      *      ['feature_id' => 2, 'feature_value_id' => 5, 'custom_values' => [1 => 'Custom']], // Updates existing custom value
      * ];
      *
-     * @param int $productId
-     * @param array $featureValues
-     *
      * @throws InvalidProductFeatureValuesFormatException
      * @throws ProductConstraintException
      */
@@ -48,9 +45,6 @@ class SetProductFeatureValuesCommand
         $this->setProductFeatures($featureValues);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
@@ -65,8 +59,6 @@ class SetProductFeatureValuesCommand
     }
 
     /**
-     * @param array $featureValues
-     *
      * @throws InvalidProductFeatureValuesFormatException
      */
     private function setProductFeatures(array $featureValues): void
@@ -90,8 +82,6 @@ class SetProductFeatureValuesCommand
     }
 
     /**
-     * @param array $featureValue
-     *
      * @throws InvalidProductFeatureValuesFormatException
      */
     private function assertFeatureValueFormat(array $featureValue): void

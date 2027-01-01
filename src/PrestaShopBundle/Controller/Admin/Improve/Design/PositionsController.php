@@ -48,10 +48,6 @@ class PositionsController extends PrestaShopAdminController
 
     /**
      * Display hooks positions.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('update', request.get('_legacy_controller')) || is_granted('create', request.get('_legacy_controller')) || is_granted('delete', request.get('_legacy_controller'))", message: 'Access denied.')]
     public function indexAction(
@@ -316,10 +312,6 @@ class PositionsController extends PrestaShopAdminController
 
     /**
      * Unhook module.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller')~'_')", message: 'Access denied.')]
     public function unhookAction(
@@ -398,8 +390,6 @@ class PositionsController extends PrestaShopAdminController
     /**
      * Toggle hook status
      *
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')~'_')", message: 'Access denied.')]
@@ -453,9 +443,6 @@ class PositionsController extends PrestaShopAdminController
         }
     }
 
-    /**
-     * @return array
-     */
     private function getErrorMessages(): array
     {
         return [

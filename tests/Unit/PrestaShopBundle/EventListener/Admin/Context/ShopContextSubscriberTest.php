@@ -66,12 +66,6 @@ class ShopContextSubscriberTest extends ContextEventListenerTestCase
         $this->assertEquals($expectedShopConstraint, $event->getRequest()->attributes->get('shopConstraint'));
     }
 
-    /**
-     * @param ?ShopConstraint $tokenShopConstraint
-     * @param ?array $employeeData
-     * @param ShopConstraint $expectedShopConstraint
-     * @param int $expectedShopId
-     */
     #[DataProvider('getMultiShopValues')]
     public function testMultiShop(?ShopConstraint $tokenShopConstraint, ?array $employeeData, ShopConstraint $expectedShopConstraint, int $expectedShopId): void
     {
@@ -226,14 +220,6 @@ class ShopContextSubscriberTest extends ContextEventListenerTestCase
         ];
     }
 
-    /**
-     * @param string|null $switchParameterValue
-     * @param ShopConstraint|null $originalTokenShopConstraint
-     * @param bool $redirectionExpected
-     * @param string $expectedCookieValue
-     * @param ShopConstraint $expectedTokenShopConstraint
-     * @param array $employeeData
-     */
     #[DataProvider('getRedirectionValues')]
     public function testMultiShopRedirection(?string $switchParameterValue, ?ShopConstraint $originalTokenShopConstraint, bool $redirectionExpected, string $expectedCookieValue, ShopConstraint $expectedTokenShopConstraint, array $employeeData = []): void
     {

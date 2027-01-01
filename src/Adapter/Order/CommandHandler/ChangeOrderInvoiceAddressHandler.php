@@ -33,10 +33,6 @@ final class ChangeOrderInvoiceAddressHandler extends AbstractOrderHandler implem
      */
     private $orderDetailTaxUpdater;
 
-    /**
-     * @param OrderAmountUpdater $orderAmountUpdater
-     * @param OrderDetailUpdater $orderDetailTaxUpdater
-     */
     public function __construct(
         OrderAmountUpdater $orderAmountUpdater,
         OrderDetailUpdater $orderDetailTaxUpdater

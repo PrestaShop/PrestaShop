@@ -30,11 +30,6 @@ class LayoutVariablesBuilder implements LayoutVariablesBuilderInterface
      */
     private $languageDefaultFonts;
 
-    /**
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param LanguageDefaultFontsCatalog $languageDefaultFonts
-     * @param array $defaultVariables
-     */
     public function __construct(
         HookDispatcherInterface $hookDispatcher,
         LanguageDefaultFontsCatalog $languageDefaultFonts,

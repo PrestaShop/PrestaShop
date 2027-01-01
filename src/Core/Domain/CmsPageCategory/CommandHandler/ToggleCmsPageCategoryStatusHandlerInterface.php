@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command\ToggleCmsPageCateg
  */
 interface ToggleCmsPageCategoryStatusHandlerInterface
 {
-    /**
-     * @param ToggleCmsPageCategoryStatusCommand $command
-     */
     public function handle(ToggleCmsPageCategoryStatusCommand $command);
 }

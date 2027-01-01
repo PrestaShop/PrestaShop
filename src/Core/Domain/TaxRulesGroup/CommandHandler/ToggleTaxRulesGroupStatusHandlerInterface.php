@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\Command\SetTaxRulesGroupStat
  */
 interface ToggleTaxRulesGroupStatusHandlerInterface
 {
-    /**
-     * @param SetTaxRulesGroupStatusCommand $command
-     */
     public function handle(SetTaxRulesGroupStatusCommand $command): void;
 }

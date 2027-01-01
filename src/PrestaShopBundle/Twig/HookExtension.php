@@ -36,9 +36,6 @@ class HookExtension extends AbstractExtension
 
     /**
      * Constructor.
-     *
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param ModuleDataProvider $moduleDataProvider
      */
     public function __construct(
         HookDispatcherInterface $hookDispatcher,

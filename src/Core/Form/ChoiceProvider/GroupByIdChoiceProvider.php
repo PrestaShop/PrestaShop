@@ -26,7 +26,6 @@ final class GroupByIdChoiceProvider implements FormChoiceProviderInterface
     private $langId;
 
     /**
-     * @param GroupDataProvider $groupDataProvider
      * @param int $langId
      */
     public function __construct(

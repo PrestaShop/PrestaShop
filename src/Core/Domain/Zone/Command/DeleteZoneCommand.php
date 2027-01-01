@@ -20,17 +20,11 @@ class DeleteZoneCommand
      */
     private $zoneId;
 
-    /**
-     * @param int $zoneId
-     */
     public function __construct(int $zoneId)
     {
         $this->zoneId = new ZoneId($zoneId);
     }
 
-    /**
-     * @return ZoneId
-     */
     public function getZoneId(): ZoneId
     {
         return $this->zoneId;

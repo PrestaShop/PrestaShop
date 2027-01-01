@@ -26,8 +26,6 @@ class GetShipmentForEditingHandler implements GetShipmentForEditingHandlerInterf
     }
 
     /**
-     * @param GetShipmentForEditing $query
-     *
      * @return ShipmentForEditing
      */
     public function handle(GetShipmentForEditing $query)

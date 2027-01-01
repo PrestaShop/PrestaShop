@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\SqlRequestSettings;
 interface GetSqlRequestSettingsHandlerInterface
 {
     /**
-     * @param GetSqlRequestSettings $query
-     *
      * @return SqlRequestSettings
      */
     public function handle(GetSqlRequestSettings $query);

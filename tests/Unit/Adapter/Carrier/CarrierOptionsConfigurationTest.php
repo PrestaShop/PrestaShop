@@ -20,9 +20,6 @@ class CarrierOptionsConfigurationTest extends AbstractConfigurationTestCase
 {
     private const SHOP_ID = 42;
 
-    /**
-     * @param ShopConstraint $shopConstraint
-     */
     #[DataProvider('provideShopConstraints')]
     public function testGetConfiguration(ShopConstraint $shopConstraint): void
     {
@@ -53,10 +50,6 @@ class CarrierOptionsConfigurationTest extends AbstractConfigurationTestCase
         );
     }
 
-    /**
-     * @param string $exception
-     * @param array $values
-     */
     #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {

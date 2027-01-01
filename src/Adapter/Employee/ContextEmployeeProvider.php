@@ -16,9 +16,6 @@ final class ContextEmployeeProvider implements ContextEmployeeProviderInterface
 {
     private ?Employee $contextEmployee;
 
-    /**
-     * @param ?Employee $contextEmployee
-     */
     public function __construct(?Employee $contextEmployee)
     {
         $this->contextEmployee = $contextEmployee;

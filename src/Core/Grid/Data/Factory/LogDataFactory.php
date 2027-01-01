@@ -46,11 +46,6 @@ final class LogDataFactory implements GridDataFactoryInterface
      */
     private $avatars = [];
 
-    /**
-     * @param GridDataFactoryInterface $dataFactory
-     * @param TranslatorInterface $translator
-     * @param AvatarProviderInterface $avatarProvider
-     */
     public function __construct(
         GridDataFactoryInterface $dataFactory,
         TranslatorInterface $translator,
@@ -79,10 +74,6 @@ final class LogDataFactory implements GridDataFactoryInterface
 
     /**
      * Modify log records.
-     *
-     * @param array $records
-     *
-     * @return array
      */
     private function modifyRecords(array $records): array
     {
@@ -97,10 +88,6 @@ final class LogDataFactory implements GridDataFactoryInterface
 
     /**
      * Format shop context for grid.
-     *
-     * @param array $record
-     *
-     * @return string
      */
     private function ShopContextFormatted(array $record): string
     {
@@ -125,11 +112,6 @@ final class LogDataFactory implements GridDataFactoryInterface
         return self::DEFAULT_EMPTY_DATA;
     }
 
-    /**
-     * @param int $idEmployee
-     *
-     * @return string
-     */
     private function getEmployeeAvatar(int $idEmployee): string
     {
         if (!isset($this->avatars[$idEmployee])) {

@@ -61,25 +61,16 @@ class RowPosition
         $this->newPosition = $newPosition;
     }
 
-    /**
-     * @return int
-     */
     public function getRowId(): int
     {
         return $this->rowId;
     }
 
-    /**
-     * @return int
-     */
     public function getOldPosition(): int
     {
         return $this->oldPosition;
     }
 
-    /**
-     * @return int
-     */
     public function getNewPosition(): int
     {
         return $this->newPosition;

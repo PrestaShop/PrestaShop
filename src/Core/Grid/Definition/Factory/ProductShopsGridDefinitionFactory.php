@@ -69,8 +69,6 @@ class ProductShopsGridDefinitionFactory extends ProductGridDefinitionFactory
 
     /**
      * Adapt the action which target multiple shop on the initial row, they here have to be shop specific.
-     *
-     * @return RowActionCollection
      */
     protected function getRowActions(): RowActionCollection
     {

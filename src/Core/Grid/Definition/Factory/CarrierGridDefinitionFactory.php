@@ -56,9 +56,6 @@ class CarrierGridDefinitionFactory extends AbstractGridDefinitionFactory
      */
     protected $showExternalModuleColumn;
 
-    /**
-     * @param HookDispatcherInterface $hookDispatcher
-     */
     public function __construct(
         HookDispatcherInterface $hookDispatcher,
         $dbPrefix,

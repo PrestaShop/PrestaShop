@@ -30,10 +30,6 @@ final class AddressFormDataHandler implements FormDataHandlerInterface
      */
     private $customerDataProvider;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     * @param CustomerDataProvider $customerDataProvider
-     */
     public function __construct(CommandBusInterface $commandBus, CustomerDataProvider $customerDataProvider)
     {
         $this->commandBus = $commandBus;

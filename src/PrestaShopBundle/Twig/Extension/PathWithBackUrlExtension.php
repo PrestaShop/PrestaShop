@@ -42,9 +42,6 @@ class PathWithBackUrlExtension extends AbstractExtension
      *
      * @param string $name - route name
      * @param array $parameters - route parameters
-     * @param bool $relative
-     *
-     * @return string
      */
     public function getPathWithBackUrl(string $name, array $parameters = [], bool $relative = false): string
     {

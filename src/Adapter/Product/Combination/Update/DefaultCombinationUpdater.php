@@ -20,11 +20,6 @@ use PrestaShop\PrestaShop\Core\Hook\HookDispatcherInterface;
  */
 class DefaultCombinationUpdater
 {
-    /**
-     * @param CombinationRepository $combinationRepository
-     * @param ProductRepository $productRepository
-     * @param HookDispatcherInterface $hookDispatcher
-     */
     public function __construct(
         private CombinationRepository $combinationRepository,
         private ProductRepository $productRepository,
@@ -41,9 +36,6 @@ class DefaultCombinationUpdater
      * Notice: Product->cache_default_attribute is updated in Product add(), update(), delete() methods.
      *
      * @see Product::updateDefaultAttribute()
-     *
-     * @param CombinationId $defaultCombinationId
-     * @param ShopConstraint $shopConstraint
      */
     public function setDefaultCombination(CombinationId $defaultCombinationId, ShopConstraint $shopConstraint): void
     {

@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\QueryResult\EditableCarrier;
  */
 interface GetCarrierForEditingHandlerInterface
 {
-    /**
-     * @param GetCarrierForEditing $query
-     *
-     * @return EditableCarrier
-     */
     public function handle(GetCarrierForEditing $query): EditableCarrier;
 }

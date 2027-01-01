@@ -65,8 +65,6 @@ class ThemeExtractor
     }
 
     /**
-     * @param ThemeProvider $themeProvider
-     *
      * @return $this
      */
     public function setThemeProvider(ThemeProvider $themeProvider)
@@ -77,11 +75,8 @@ class ThemeExtractor
     }
 
     /**
-     * @param Theme $theme
      * @param string $locale
      * @param bool $rootDir
-     *
-     * @return MessageCatalogue|null
      *
      * @throws Exception
      */
@@ -184,8 +179,6 @@ class ThemeExtractor
     }
 
     /**
-     * @param FileDumper $dumper
-     *
      * @return $this
      */
     public function addDumper(FileDumper $dumper)

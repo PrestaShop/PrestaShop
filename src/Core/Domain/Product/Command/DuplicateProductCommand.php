@@ -26,9 +26,6 @@ class DuplicateProductCommand
      */
     private $shopConstraint;
 
-    /**
-     * @param int $productId
-     */
     public function __construct(
         int $productId,
         ShopConstraint $shopConstraint
@@ -37,17 +34,11 @@ class DuplicateProductCommand
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

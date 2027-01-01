@@ -20,9 +20,6 @@ class AttributeGroupId
      */
     private $attributeGroupId;
 
-    /**
-     * @param int $attributeGroupId
-     */
     public function __construct(int $attributeGroupId)
     {
         $this->assertIntegerIsGreaterThanZero($attributeGroupId);
@@ -30,17 +27,12 @@ class AttributeGroupId
         $this->attributeGroupId = $attributeGroupId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->attributeGroupId;
     }
 
     /**
-     * @param int $attributeGroupId
-     *
      * @throws AttributeGroupConstraintException
      */
     private function assertIntegerIsGreaterThanZero(int $attributeGroupId): void

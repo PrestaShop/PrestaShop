@@ -24,10 +24,6 @@ use PrestaShopBundle\Form\Extension\DisablingSwitchExtension;
 
 class UpdateProductCommandsBuilderTest extends AbstractProductCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     #[DataProvider('getExpectedCommandsMultiShop')]
     #[DataProvider('getExpectedCommandsForCombinationsTypeProduct')]
@@ -38,9 +34,6 @@ class UpdateProductCommandsBuilderTest extends AbstractProductCommandBuilderTest
         $this->assertEquals($expectedCommands, $builtCommands);
     }
 
-    /**
-     * @return iterable
-     */
     public function getExpectedCommands(): iterable
     {
         yield [
@@ -715,9 +708,6 @@ class UpdateProductCommandsBuilderTest extends AbstractProductCommandBuilderTest
         ];
     }
 
-    /**
-     * @return iterable
-     */
     public function getExpectedCommandsMultiShop(): iterable
     {
         $localizedNames = [

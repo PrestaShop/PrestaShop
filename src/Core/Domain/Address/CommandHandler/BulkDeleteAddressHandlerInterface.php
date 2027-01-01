@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Address\Command\BulkDeleteAddressCommand;
  */
 interface BulkDeleteAddressHandlerInterface
 {
-    /**
-     * @param BulkDeleteAddressCommand $command
-     */
     public function handle(BulkDeleteAddressCommand $command);
 }

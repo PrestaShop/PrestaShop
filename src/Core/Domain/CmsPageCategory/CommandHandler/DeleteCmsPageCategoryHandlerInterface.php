@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command\DeleteCmsPageCateg
  */
 interface DeleteCmsPageCategoryHandlerInterface
 {
-    /**
-     * @param DeleteCmsPageCategoryCommand $command
-     */
     public function handle(DeleteCmsPageCategoryCommand $command);
 }

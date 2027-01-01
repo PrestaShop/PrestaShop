@@ -32,10 +32,6 @@ class ProductAttachmentUpdater
      */
     private $attachmentRepository;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param AttachmentRepository $attachmentRepository
-     */
     public function __construct(
         ProductRepository $productRepository,
         AttachmentRepository $attachmentRepository
@@ -45,9 +41,6 @@ class ProductAttachmentUpdater
     }
 
     /**
-     * @param ProductId $productId
-     * @param AttachmentId $attachmentId
-     *
      * @throws CannotUpdateProductException
      * @throws CoreException
      */
@@ -78,7 +71,6 @@ class ProductAttachmentUpdater
     /**
      * Removes previous association and sets new one with provided attachments
      *
-     * @param ProductId $productId
      * @param AttachmentId[] $attachmentIds
      *
      * @throws CannotUpdateProductException

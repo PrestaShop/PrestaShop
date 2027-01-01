@@ -40,11 +40,6 @@ class GetOrderProductsForViewing
     /**
      * Builds query for paginated results
      *
-     * @param int $orderId
-     * @param int $offset
-     * @param int $limit
-     * @param string $productsSorting
-     *
      * @return GetOrderProductsForViewing
      *
      * @throws OrderException
@@ -69,9 +64,6 @@ class GetOrderProductsForViewing
     /**
      * Builds query for getting all results
      *
-     * @param int $orderId
-     * @param string $productsSorting
-     *
      * @return GetOrderProductsForViewing
      *
      * @throws OrderException
@@ -86,33 +78,21 @@ class GetOrderProductsForViewing
         return $query;
     }
 
-    /**
-     * @return OrderId
-     */
     public function getOrderId(): OrderId
     {
         return $this->orderId;
     }
 
-    /**
-     * @return int|null
-     */
     public function getOffset(): ?int
     {
         return $this->offset;
     }
 
-    /**
-     * @return int|null
-     */
     public function getLimit(): ?int
     {
         return $this->limit;
     }
 
-    /**
-     * @return QuerySorting
-     */
     public function getProductsSorting(): QuerySorting
     {
         return $this->productsSorting;

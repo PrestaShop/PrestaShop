@@ -99,8 +99,6 @@ abstract class PaymentModuleCore extends Module
     /**
      * Add checkbox currency restrictions for a new module.
      *
-     * @param array $shops
-     *
      * @return bool
      */
     public function addCheckboxCurrencyRestrictionsForModule(array $shops = [])
@@ -123,8 +121,6 @@ abstract class PaymentModuleCore extends Module
     /**
      * Add radio currency restrictions for a new module.
      *
-     * @param array $shops
-     *
      * @return bool
      */
     public function addRadioCurrencyRestrictionsForModule(array $shops = [])
@@ -146,8 +142,6 @@ abstract class PaymentModuleCore extends Module
     /**
      * Add checkbox country restrictions for a new module.
      *
-     * @param array $shops
-     *
      * @return bool
      */
     public function addCheckboxCountryRestrictionsForModule(array $shops = [])
@@ -159,8 +153,6 @@ abstract class PaymentModuleCore extends Module
 
     /**
      * Add checkbox carrier restrictions for a new module.
-     *
-     * @param array $shops
      *
      * @return bool
      */
@@ -270,8 +262,6 @@ abstract class PaymentModuleCore extends Module
      * @param int|null $currency_special
      * @param bool $dont_touch_amount
      * @param string|bool $secure_key
-     * @param Shop|null $shop
-     * @param string|null $order_reference
      *
      * @return bool
      *
@@ -767,7 +757,6 @@ abstract class PaymentModuleCore extends Module
      * Allows specified payment modules to be used by a specific currency.
      *
      * @param int $id_currency
-     * @param array $id_module_list
      *
      * @return bool
      */

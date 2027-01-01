@@ -81,7 +81,6 @@ final class FolderThemeScanner
     }
 
     /**
-     * @param LayoutCollectionInterface $collection
      * @param string $mailThemeFolder
      */
     private function addCoreLayouts(LayoutCollectionInterface $collection, $mailThemeFolder)
@@ -98,7 +97,6 @@ final class FolderThemeScanner
     }
 
     /**
-     * @param LayoutCollectionInterface $collection
      * @param string $mailThemeFolder
      */
     private function addModulesLayouts(LayoutCollectionInterface $collection, $mailThemeFolder)
@@ -121,7 +119,6 @@ final class FolderThemeScanner
     }
 
     /**
-     * @param LayoutCollectionInterface $collection
      * @param string $folder
      * @param string $moduleName
      */
@@ -158,8 +155,6 @@ final class FolderThemeScanner
     }
 
     /**
-     * @param SplFileInfo $fileInfo
-     *
      * @return string
      */
     private function getTemplateType(SplFileInfo $fileInfo)

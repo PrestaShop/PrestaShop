@@ -27,7 +27,6 @@ class SetSpecificPricePriorityForProductCommand
     private $priorityList;
 
     /**
-     * @param int $productId
      * @param string[] $priorities
      */
     public function __construct(
@@ -38,17 +37,11 @@ class SetSpecificPricePriorityForProductCommand
         $this->priorityList = new PriorityList($priorities);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return PriorityList
-     */
     public function getPriorityList(): PriorityList
     {
         return $this->priorityList;

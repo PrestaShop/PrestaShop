@@ -17,10 +17,6 @@ class ThemeByNameWithEmailsChoiceProviderTest extends ChoiceProviderTestCase
 {
     private const DIR_THEMES = _PS_ROOT_DIR_ . '/themes';
 
-    /**
-     * @param ThemeCollection $themeCollection
-     * @param array $expectedChoices
-     */
     #[DataProvider('getExpectedChoices')]
     public function testItProvidesChoicesAsExpected(
         ThemeCollection $themeCollection,
@@ -33,9 +29,6 @@ class ThemeByNameWithEmailsChoiceProviderTest extends ChoiceProviderTestCase
         $this->assertEquals($expectedChoices, $choiceProvider->getChoices());
     }
 
-    /**
-     * @return Generator
-     */
     public function getExpectedChoices(): Generator
     {
         $themeDir = realpath(self::DIR_THEMES);

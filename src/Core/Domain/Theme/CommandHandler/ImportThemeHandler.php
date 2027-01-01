@@ -37,11 +37,6 @@ final class ImportThemeHandler implements ImportThemeHandlerInterface
      */
     private $configuration;
 
-    /**
-     * @param ThemeUploaderInterface $themeUploader
-     * @param ThemeManager $themeManager
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(
         ThemeUploaderInterface $themeUploader,
         ThemeManager $themeManager,

@@ -44,8 +44,6 @@ class BulkDisableSupplierCommand extends AbstractBulkSupplierCommand
     }
 
     /**
-     * @param array $supplierIds
-     *
      * @throws SupplierException
      */
     private function setSupplierIds(array $supplierIds)

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Command\SetRequiredFieldsForCusto
  */
 interface SetRequiredFieldsForCustomerHandlerInterface
 {
-    /**
-     * @param SetRequiredFieldsForCustomerCommand $command
-     */
     public function handle(SetRequiredFieldsForCustomerCommand $command);
 }

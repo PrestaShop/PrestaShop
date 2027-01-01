@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Category\QueryResult\CategoryForTree;
 interface GetCategoriesTreeHandlerInterface
 {
     /**
-     * @param GetCategoriesTree $query
-     *
      * @return CategoryForTree[]
      */
     public function handle(GetCategoriesTree $query): array;

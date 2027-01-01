@@ -44,12 +44,6 @@ final class SetUpUrlsDataConfiguration extends AbstractMultistoreConfiguration
 
     /**
      * SetUpUrlsDataConfiguration constructor.
-     *
-     * @param Configuration $configuration
-     * @param Context $shopContext
-     * @param FeatureInterface $multistoreFeature
-     * @param HtaccessFileGenerator $htaccessFileGenerator
-     * @param TranslatorInterface $translator
      */
     public function __construct(Configuration $configuration, Context $shopContext, FeatureInterface $multistoreFeature, HtaccessFileGenerator $htaccessFileGenerator, TranslatorInterface $translator)
     {
@@ -126,9 +120,6 @@ final class SetUpUrlsDataConfiguration extends AbstractMultistoreConfiguration
         return $errors;
     }
 
-    /**
-     * @return OptionsResolver
-     */
     protected function buildResolver(): OptionsResolver
     {
         $resolver = (new OptionsResolver())

@@ -51,8 +51,6 @@ final class InvoicesByDateDataProvider implements FormDataProviderInterface
     /**
      * Perform validations on form data.
      *
-     * @param array $data
-     *
      * @return array Array of errors if any
      */
     private function validate(array $data)

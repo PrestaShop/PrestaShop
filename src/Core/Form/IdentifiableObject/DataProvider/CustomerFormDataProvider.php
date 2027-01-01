@@ -38,9 +38,6 @@ final class CustomerFormDataProvider implements FormDataProviderInterface
     private $isB2bFeatureEnabled;
 
     /**
-     * @param CommandBusInterface $queryBus
-     * @param ConfigurationInterface $configuration
-     * @param DefaultGroupsProviderInterface $defaultGroupsProvider
      * @param bool $isB2bFeatureEnabled
      */
     public function __construct(

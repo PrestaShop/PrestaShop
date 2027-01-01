@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Command\DeleteCategoryCoverImageC
  */
 interface DeleteCategoryCoverImageHandlerInterface
 {
-    /**
-     * @param DeleteCategoryCoverImageCommand $command
-     */
     public function handle(DeleteCategoryCoverImageCommand $command);
 }

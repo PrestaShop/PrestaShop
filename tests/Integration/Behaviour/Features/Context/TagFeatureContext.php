@@ -12,8 +12,6 @@ class TagFeatureContext extends AbstractPrestaShopFeatureContext
 {
     /**
      * @When I define an uncreated tag :tagReference
-     *
-     * @param string $tagReference
      */
     public function defineUnCreatedTag(string $tagReference): void
     {

@@ -20,9 +20,6 @@ class StepList implements IteratorAggregate
      */
     private $stepNames = [];
 
-    /**
-     * @param array $stepConfig
-     */
     public function __construct(array $stepConfig)
     {
         foreach ($stepConfig as $key => $config) {
@@ -132,9 +129,6 @@ class StepList implements IteratorAggregate
         return $this->offset == count($this->steps) - 1;
     }
 
-    /**
-     * @return Traversable
-     */
     public function getIterator(): Traversable
     {
         return new ArrayIterator($this->steps);

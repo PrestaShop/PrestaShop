@@ -47,9 +47,6 @@ abstract class TranslatorAwareType extends CommonAbstractType
         return $this->translator->trans($key, $parameters, $domain);
     }
 
-    /**
-     * @return TranslatorInterface
-     */
     protected function getTranslator(): TranslatorInterface
     {
         return $this->translator;

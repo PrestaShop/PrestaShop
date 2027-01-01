@@ -75,13 +75,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
      */
     private $featureNames = null;
 
-    /**
-     * @param CommandBusInterface $queryBus
-     * @param ConfigurationInterface $configuration
-     * @param int $contextLangId
-     * @param int $defaultShopId
-     * @param int|null $contextShopId
-     */
     public function __construct(
         CommandBusInterface $queryBus,
         ConfigurationInterface $configuration,
@@ -146,11 +139,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
         ];
     }
 
-    /**
-     * @param ProductForEditing $productForEditing
-     *
-     * @return array
-     */
     private function extractCategoriesData(ProductForEditing $productForEditing): array
     {
         $categoriesInformation = $productForEditing->getCategoriesInformation();
@@ -177,8 +165,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param int $productId
-     *
      * @return array<int, array<string, int|string>>
      */
     private function extractRelatedProducts(int $productId): array
@@ -208,9 +194,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param int $productId
-     * @param ShopConstraint $shopConstraint
-     *
      * @return array<int, array<string, int|string>>
      */
     protected function extractPackedProducts(int $productId, ShopConstraint $shopConstraint): array
@@ -240,8 +223,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     *
      * @return array<string, mixed>
      */
     private function extractVirtualProductFileData(ProductForEditing $productForEditing): array
@@ -268,8 +249,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     *
      * @return array<string, mixed>
      */
     private function extractHeaderData(ProductForEditing $productForEditing): array
@@ -284,8 +263,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     *
      * @return array<string, mixed>
      */
     private function extractDescriptionData(ProductForEditing $productForEditing): array
@@ -300,9 +277,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     * @param ShopConstraint $shopConstraint
-     *
      * @return array<string, mixed>
      */
     private function extractDetailsData(ProductForEditing $productForEditing, ShopConstraint $shopConstraint): array
@@ -367,9 +341,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     * @param ShopConstraint $shopConstraint
-     *
      * @return array<string, mixed>
      */
     private function extractStockData(ProductForEditing $productForEditing, ShopConstraint $shopConstraint): array
@@ -440,8 +411,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     *
      * @return array<string, mixed>
      */
     private function extractPricingData(ProductForEditing $productForEditing): array
@@ -466,8 +435,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     *
      * @return array<string, bool|string[]>
      */
     private function getPriorityManagement(ProductForEditing $productForEditing): array
@@ -487,11 +454,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
         ];
     }
 
-    /**
-     * @param ProductForEditing $productForEditing
-     *
-     * @return array
-     */
     private function extractSEOData(ProductForEditing $productForEditing, ShopConstraint $shopConstraint): array
     {
         $seoOptions = $productForEditing->getProductSeoOptions();
@@ -523,8 +485,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     *
      * @return array{type: string, target: array|null}
      */
     private function extractRedirectOptionData(ProductForEditing $productForEditing): array
@@ -549,8 +509,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     *
      * @return array<string, mixed>
      */
     private function extractShippingData(ProductForEditing $productForEditing): array
@@ -575,8 +533,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     *
      * @return array<string, mixed>
      */
     private function extractOptionsData(ProductForEditing $productForEditing): array
@@ -595,8 +551,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     *
      * @return array<string, array<int, array<string, mixed>>>
      */
     private function extractAttachmentsData(ProductForEditing $productForEditing): array
@@ -618,9 +572,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     * @param ShopConstraint $shopConstraint
-     *
      * @return array<string, array<int, mixed>>
      */
     private function extractCustomizationsData(ProductForEditing $productForEditing, ShopConstraint $shopConstraint): array
@@ -666,8 +617,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * @param ProductForEditing $productForEditing
-     *
      * @return array{suppliers: array{default_supplier_id: int, supplier_ids: int[]}, product_suppliers: array<int, array{supplier_id: int, supplier_name: string, product_supplier_id: int, price_tax_excluded: string, reference: string, currency_id: int, combination_id: int}>}
      */
     private function extractSuppliersData(ProductForEditing $productForEditing): array
@@ -725,8 +674,6 @@ class ProductFormDataProvider implements FormDataProviderInterface
      * We need the opposite so we reformat this array. Also, we use the choice provider instead of the repository
      * for performance reason because it already handles an internal cache, so we don't need to perform the same
      * SQL query several times.
-     *
-     * @return array
      */
     private function getFeatureNames(): array
     {

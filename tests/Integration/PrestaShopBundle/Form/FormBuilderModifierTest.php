@@ -21,11 +21,6 @@ use Symfony\Component\Form\ResolvedFormTypeInterface;
  */
 class FormBuilderModifierTest extends AbstractFormTester
 {
-    /**
-     * @param string $targetFieldName
-     * @param array $childOptions
-     * @param array $expectedChildren
-     */
     #[DataProvider('getAddAfterData')]
     public function testAddAfter(string $targetFieldName, array $childOptions, array $expectedChildren)
     {
@@ -50,11 +45,6 @@ class FormBuilderModifierTest extends AbstractFormTester
         }
     }
 
-    /**
-     * @param string $targetFieldName
-     * @param array $childOptions
-     * @param array $expectedChildren
-     */
     #[DataProvider('getAddAfterData')]
     public function testAddAfterChildBuilder(string $targetFieldName, array $childOptions, array $expectedChildren)
     {
@@ -100,11 +90,6 @@ class FormBuilderModifierTest extends AbstractFormTester
         ];
     }
 
-    /**
-     * @param string $targetFieldName
-     * @param array $childOptions
-     * @param array $expectedChildren
-     */
     #[DataProvider('getAddBeforeData')]
     public function testAddBefore(string $targetFieldName, array $childOptions, array $expectedChildren)
     {
@@ -129,11 +114,6 @@ class FormBuilderModifierTest extends AbstractFormTester
         }
     }
 
-    /**
-     * @param string $targetFieldName
-     * @param array $childOptions
-     * @param array $expectedChildren
-     */
     #[DataProvider('getAddBeforeData')]
     public function testAddBeforeChildBuilder(string $targetFieldName, array $childOptions, array $expectedChildren)
     {

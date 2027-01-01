@@ -19,9 +19,6 @@ use PrestaShop\PrestaShop\Core\Domain\Notification\CommandHandler\UpdateEmployee
 #[AsCommandHandler]
 final class UpdateEmployeeNotificationLastElementHandler implements UpdateEmployeeNotificationLastElementCommandHandlerInterface
 {
-    /**
-     * @param UpdateEmployeeNotificationLastElementCommand $command
-     */
     public function handle(UpdateEmployeeNotificationLastElementCommand $command)
     {
         (new Notification())->updateEmployeeLastElement($command->getType()->getValue());

@@ -56,10 +56,6 @@ class CombinationFormDataProviderTest extends TestCase
         $this->assertEquals([], $provider->getDefaultData());
     }
 
-    /**
-     * @param array $combinationData
-     * @param array $expectedData
-     */
     #[DataProvider('getExpectedData')]
     public function testGetData(array $combinationData, array $expectedData): void
     {
@@ -144,9 +140,6 @@ class CombinationFormDataProviderTest extends TestCase
         }
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForStock(): array
     {
         $datasets = [];
@@ -281,9 +274,6 @@ class CombinationFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForPriceImpact(): array
     {
         $datasets = [];
@@ -331,9 +321,6 @@ class CombinationFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForDetails(): array
     {
         $datasets = [];
@@ -368,9 +355,6 @@ class CombinationFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForProductSuppliers(): array
     {
         $datasets = [];
@@ -430,9 +414,6 @@ class CombinationFormDataProviderTest extends TestCase
         return $datasets;
     }
 
-    /**
-     * @return array
-     */
     private function getDatasetsForImages(): array
     {
         $datasets = [];
@@ -478,8 +459,6 @@ class CombinationFormDataProviderTest extends TestCase
     }
 
     /**
-     * @param array $combinationData
-     *
      * @return MockObject|CommandBusInterface
      */
     private function createQueryBusMock(array $combinationData)
@@ -505,7 +484,6 @@ class CombinationFormDataProviderTest extends TestCase
 
     /**
      * @param GetCombinationForEditing $query
-     * @param array $combinationData
      *
      * @return CombinationForEditing|AssociatedSuppliers|ProductSupplierForEditing[]|StockMovement[]|CombinationFeatureValue[]
      */
@@ -527,11 +505,6 @@ class CombinationFormDataProviderTest extends TestCase
         throw new RuntimeException(sprintf('Query "%s" was not expected in query bus mock', $queryClass));
     }
 
-    /**
-     * @param array $combination
-     *
-     * @return CombinationForEditing
-     */
     private function createCombinationForEditing(array $combination): CombinationForEditing
     {
         return new CombinationForEditing(
@@ -547,11 +520,6 @@ class CombinationFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $combination
-     *
-     * @return CombinationPrices
-     */
     private function createPrices(array $combination): CombinationPrices
     {
         return new CombinationPrices(
@@ -568,11 +536,6 @@ class CombinationFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $combination
-     *
-     * @return CombinationStock
-     */
     private function createStock(array $combination): CombinationStock
     {
         return new CombinationStock(
@@ -587,11 +550,6 @@ class CombinationFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $combination
-     *
-     * @return CombinationDetails
-     */
     private function createDetails(array $combination): CombinationDetails
     {
         return new CombinationDetails(
@@ -604,11 +562,6 @@ class CombinationFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @param array $combinationData
-     *
-     * @return AssociatedSuppliers
-     */
     private function createAssociatedSuppliers(array $combinationData): AssociatedSuppliers
     {
         return new AssociatedSuppliers(
@@ -618,8 +571,6 @@ class CombinationFormDataProviderTest extends TestCase
     }
 
     /**
-     * @param array $combinationData
-     *
      * @return ProductSupplierForEditing[]
      */
     private function createCombinationSupplierInfos(array $combinationData): array
@@ -646,8 +597,6 @@ class CombinationFormDataProviderTest extends TestCase
     }
 
     /**
-     * @param array $combinationData
-     *
      * @return StockMovement[]
      */
     private function createStockMovementHistories(array $combinationData): array
@@ -685,8 +634,6 @@ class CombinationFormDataProviderTest extends TestCase
     }
 
     /**
-     * @param array $combinationData
-     *
      * @return CombinationFeatureValue[]
      */
     private function createCombinationFeatureValues(array $combinationData): array
@@ -708,9 +655,6 @@ class CombinationFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @return array
-     */
     private function getDefaultOutputData(): array
     {
         return [
@@ -777,9 +721,6 @@ class CombinationFormDataProviderTest extends TestCase
         );
     }
 
-    /**
-     * @return FeatureFlagStateCheckerInterface
-     */
     private function mockFeatureFlagStateChecker(): FeatureFlagStateCheckerInterface
     {
         $featureFlagStateChecker = $this->createMock(FeatureFlagStateCheckerInterface::class);
@@ -792,9 +733,6 @@ class CombinationFormDataProviderTest extends TestCase
         return $featureFlagStateChecker;
     }
 
-    /**
-     * @return ShopContext
-     */
     private function mockShopContext(): ShopContext
     {
         $shopContext = $this->getMockBuilder(ShopContext::class)

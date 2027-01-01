@@ -28,9 +28,6 @@ class ModuleTemplateLoader extends FilesystemLoader
 
     /**
      * Register namespaces in module and link them to the right paths.
-     *
-     * @param array $modulePaths
-     * @param array $namespaces
      */
     private function registerNamespacesFromConfig(array $modulePaths, array $namespaces)
     {

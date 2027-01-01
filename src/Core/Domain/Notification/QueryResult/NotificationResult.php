@@ -83,21 +83,6 @@ class NotificationResult
 
     /**
      * NotificationResult constructor.
-     *
-     * @param int $orderId
-     * @param int $customerId
-     * @param string $customerName
-     * @param int $customerMessageId
-     * @param int $customerThreadId
-     * @param string $customerViewUrl
-     * @param string $totalPaid
-     * @param string $carrier
-     * @param string $isoCode
-     * @param string $company
-     * @param string $status
-     * @param string $dateAdd
-     * @param string $customerThreadViewUrl
-     * @param string $orderViewUrl
      */
     public function __construct(
         int $orderId,
@@ -131,113 +116,71 @@ class NotificationResult
         $this->orderViewUrl = $orderViewUrl;
     }
 
-    /**
-     * @return int
-     */
     public function getOrderId(): int
     {
         return $this->orderId;
     }
 
-    /**
-     * @return int
-     */
     public function getCustomerId(): int
     {
         return $this->customerId;
     }
 
-    /**
-     * @return string
-     */
     public function getCustomerName(): string
     {
         return $this->customerName;
     }
 
-    /**
-     * @return int
-     */
     public function getCustomerMessageId(): int
     {
         return $this->customerMessageId;
     }
 
-    /**
-     * @return int
-     */
     public function getCustomerThreadId(): int
     {
         return $this->customerThreadId;
     }
 
-    /**
-     * @return string
-     */
     public function getCustomerViewUrl(): string
     {
         return $this->customerViewUrl;
     }
 
-    /**
-     * @return string
-     */
     public function getTotalPaid(): string
     {
         return $this->totalPaid;
     }
 
-    /**
-     * @return string
-     */
     public function getCarrier(): string
     {
         return $this->carrier;
     }
 
-    /**
-     * @return string
-     */
     public function getIsoCode(): string
     {
         return $this->isoCode;
     }
 
-    /**
-     * @return string
-     */
     public function getCompany(): string
     {
         return $this->company;
     }
 
-    /**
-     * @return string
-     */
     public function getStatus(): string
     {
         return $this->status;
     }
 
-    /**
-     * @return string
-     */
     public function getDateAdd(): string
     {
         return $this->dateAdd;
     }
 
-    /**
-     * @return string
-     */
     public function getCustomerThreadViewUrl(): string
     {
         return $this->customerThreadViewUrl;
     }
 
-    /**
-     * @return string
-     */
     public function getOrderViewUrl(): string
     {
         return $this->orderViewUrl;

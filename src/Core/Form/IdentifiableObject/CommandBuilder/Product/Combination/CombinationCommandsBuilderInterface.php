@@ -12,10 +12,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 interface CombinationCommandsBuilderInterface
 {
     /**
-     * @param CombinationId $combinationId
-     * @param array $formData
-     * @param ShopConstraint $singleShopConstraint
-     *
      * @return array Returns empty array if the required data for the command is absent
      */
     public function buildCommands(CombinationId $combinationId, array $formData, ShopConstraint $singleShopConstraint): array;

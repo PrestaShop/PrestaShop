@@ -56,8 +56,6 @@ class WebserviceOutputBuilderCore
      * Set the render object for set the output format.
      * Set the Content-type for the http header.
      *
-     * @param WebserviceOutputInterface $obj_render
-     *
      * @throw WebserviceException if the object render is not an instance of WebserviceOutputInterface
      *
      * @return $this

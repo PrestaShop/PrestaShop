@@ -14,10 +14,6 @@ use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\PackStockTypeChoiceProvider;
 
 class PackStockTypeChoiceProviderTest extends ChoiceProviderTestCase
 {
-    /**
-     * @param int $defaultPackStockType
-     * @param array $expectedChoices
-     */
     #[DataProvider('getExpectedChoices')]
     public function testItProvidesChoicesAsExpected(int $defaultPackStockType, array $expectedChoices): void
     {
@@ -34,9 +30,6 @@ class PackStockTypeChoiceProviderTest extends ChoiceProviderTestCase
         $this->assertEquals($expectedChoices, $choiceProvider->getChoices());
     }
 
-    /**
-     * @return Generator
-     */
     public function getExpectedChoices(): Generator
     {
         yield [

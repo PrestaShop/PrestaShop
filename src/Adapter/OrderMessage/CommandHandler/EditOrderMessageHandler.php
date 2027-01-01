@@ -23,9 +23,6 @@ use PrestaShopException;
 #[AsCommandHandler]
 final class EditOrderMessageHandler extends AbstractOrderMessageHandler implements EditOrderMessageHandlerInterface
 {
-    /**
-     * @param EditOrderMessageCommand $command
-     */
     public function handle(EditOrderMessageCommand $command): void
     {
         // The name uniqueness check only makes sense when a name is being set: a partial edit may

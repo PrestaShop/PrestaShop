@@ -58,10 +58,6 @@ abstract class AbstractCatalogueLayersProviderTestCase extends KernelTestCase
         return $this->getProvider($databaseContent)->getUserTranslatedCatalogue($locale);
     }
 
-    /**
-     * @param array $expected
-     * @param MessageCatalogue $catalogue
-     */
     protected function assertResultIsAsExpected(array $expected, MessageCatalogue $catalogue): void
     {
         $this->assertInstanceOf(MessageCatalogue::class, $catalogue);

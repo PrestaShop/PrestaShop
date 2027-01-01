@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Language\Command\ToggleLanguageStatusComma
  */
 interface ToggleLanguageStatusHandlerInterface
 {
-    /**
-     * @param ToggleLanguageStatusCommand $command
-     */
     public function handle(ToggleLanguageStatusCommand $command);
 }

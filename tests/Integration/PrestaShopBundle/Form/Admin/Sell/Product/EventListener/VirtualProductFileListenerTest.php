@@ -145,7 +145,6 @@ class VirtualProductFileListenerTest extends FormListenerTestCase
     }
 
     /**
-     * @param FormInterface $form
      * @param array<string, Constraint[]> $expectedFieldConstraints
      */
     private function assertConstraints(FormInterface $form, array $expectedFieldConstraints): void

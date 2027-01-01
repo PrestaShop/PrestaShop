@@ -18,8 +18,6 @@ class SupplierController extends ApiController
     public $supplierRepository;
 
     /**
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     public function listSuppliersAction(Request $request)

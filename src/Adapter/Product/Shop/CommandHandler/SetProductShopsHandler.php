@@ -70,7 +70,6 @@ class SetProductShopsHandler implements SetProductShopsHandlerInterface
     }
 
     /**
-     * @param ShopId $sourceShopId
      * @param ShopId[] $initialShopIds
      */
     private function assertSourceShopIsAlreadyAssociated(ShopId $sourceShopId, array $initialShopIds): void
@@ -94,7 +93,6 @@ class SetProductShopsHandler implements SetProductShopsHandlerInterface
      *
      * @param ShopId[] $searchableShopIds
      * @param ShopId[] $shopIds
-     * @param ShopId $shopToIgnore
      *
      * @return ShopId[]
      */
@@ -116,10 +114,7 @@ class SetProductShopsHandler implements SetProductShopsHandlerInterface
     }
 
     /**
-     * @param ShopId $searchableShopId
      * @param ShopId[] $shopIds
-     *
-     * @return bool
      */
     private function shopInArray(ShopId $searchableShopId, array $shopIds): bool
     {

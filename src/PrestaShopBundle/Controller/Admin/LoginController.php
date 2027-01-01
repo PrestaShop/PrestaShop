@@ -43,10 +43,6 @@ class LoginController extends PrestaShopAdminController
      * internally by the FormLoginAuthenticator
      *
      * See https://symfony.com/doc/current/security.html#form-login
-     *
-     * @param Security $security
-     *
-     * @return Response
      */
     public function loginAction(
         Request $request,
@@ -83,10 +79,6 @@ class LoginController extends PrestaShopAdminController
      * doesn't hurt to have a consistent controller here anyway.
      *
      * See https://symfony.com/doc/current/security.html#logging-out
-     *
-     * @param Security $security
-     *
-     * @return RedirectResponse
      */
     public function logoutAction(Security $security): RedirectResponse
     {

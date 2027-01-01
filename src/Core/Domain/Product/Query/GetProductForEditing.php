@@ -31,11 +31,6 @@ class GetProductForEditing
      */
     private $displayLanguageId;
 
-    /**
-     * @param int $productId
-     * @param ShopConstraint $shopConstraint
-     * @param int $displayLanguageId
-     */
     public function __construct(
         int $productId,
         ShopConstraint $shopConstraint,
@@ -46,25 +41,16 @@ class GetProductForEditing
         $this->displayLanguageId = new LanguageId($displayLanguageId);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;
     }
 
-    /**
-     * @return LanguageId
-     */
     public function getDisplayLanguageId(): LanguageId
     {
         return $this->displayLanguageId;

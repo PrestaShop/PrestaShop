@@ -62,12 +62,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
      */
     private $contextStateManager;
 
-    /**
-     * @param LocaleInterface $locale
-     * @param int $contextLangId
-     * @param Link $contextLink
-     * @param ContextStateManager $contextStateManager
-     */
     public function __construct(
         LocaleInterface $locale,
         int $contextLangId,
@@ -81,10 +75,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
     }
 
     /**
-     * @param GetCartForOrderCreation $query
-     *
-     * @return CartForOrderCreation
-     *
      * @throws CartNotFoundException
      * @throws LocalizationException
      * @throws PrestaShopException
@@ -133,8 +123,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
     }
 
     /**
-     * @param Cart $cart
-     *
      * @return CartAddress[]
      */
     private function getAddresses(Cart $cart): array
@@ -164,12 +152,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
         return array_values($cartAddresses);
     }
 
-    /**
-     * @param int $addressId
-     * @param Cart $cart
-     *
-     * @return CartAddress
-     */
     private function buildCartAddress(int $addressId, Cart $cart): CartAddress
     {
         $address = new Address($addressId);
@@ -184,11 +166,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
     }
 
     /**
-     * @param Cart $cart
-     * @param array $legacySummary
-     * @param Currency $currency
-     * @param bool $hideDiscounts
-     *
      * @return CartForOrderCreation\CartRule[]
      */
     private function extractCartRulesFromLegacySummary(Cart $cart, array $legacySummary, Currency $currency, bool $hideDiscounts = false): array
@@ -231,10 +208,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
     }
 
     /**
-     * @param Cart $cart
-     * @param array $legacySummary
-     * @param Currency $currency
-     *
      * @return CartProduct[]
      */
     private function extractProductsWithGiftSplitFromLegacySummary(Cart $cart, array $legacySummary, Currency $currency): array
@@ -262,10 +235,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
     }
 
     /**
-     * @param Cart $cart
-     * @param array $legacySummary
-     * @param Currency $currency
-     *
      * @return CartProduct[]
      */
     private function extractProductsFromLegacySummary(Cart $cart, array $legacySummary, Currency $currency): array
@@ -278,11 +247,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
         return $products;
     }
 
-    /**
-     * @param array $giftProducts
-     *
-     * @return array
-     */
     private function mergeGiftProducts(array $giftProducts): array
     {
         $mergedGifts = [];
@@ -305,10 +269,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
 
     /**
      * Forms a unique product key using combination and customization ids.
-     *
-     * @param array $product
-     *
-     * @return string
      */
     private function generateUniqueProductKey(array $product): string
     {
@@ -320,13 +280,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
         );
     }
 
-    /**
-     * @param Cart $cart
-     * @param array $legacySummary
-     * @param bool $hideDiscounts
-     *
-     * @return CartShipping|null
-     */
     private function extractShippingFromLegacySummary(Cart $cart, array $legacySummary, bool $hideDiscounts = true): ?CartShipping
     {
         $deliveryOptionsByAddress = $cart->getDeliveryOptionList();
@@ -359,9 +312,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
     /**
      * Fetch CartDeliveryOption[] DTO's from legacy array
      *
-     * @param array $deliveryOptionsByAddress
-     * @param int $deliveryAddressId
-     *
      * @return array
      */
     private function fetchCartDeliveryOptions(array $deliveryOptionsByAddress, int $deliveryAddressId)
@@ -390,12 +340,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
     }
 
     /**
-     * @param array $legacySummary
-     * @param Currency $currency
-     * @param Cart $cart
-     *
-     * @return CartSummary
-     *
      * @throws LocalizationException
      */
     private function extractSummaryFromLegacySummary(array $legacySummary, Currency $currency, Cart $cart): CartSummary
@@ -434,10 +378,7 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
     /**
      * Provides product customizations data
      *
-     * @param Cart $cart
      * @param array $product the product array from legacy summary
-     *
-     * @return Customization|null
      */
     private function getProductCustomizedData(Cart $cart, array $product): ?Customization
     {
@@ -468,9 +409,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
 
     /**
      * Provides customized fields data for product
-     *
-     * @param array $customizations
-     * @param array $product
      *
      * @return array
      */
@@ -507,13 +445,6 @@ final class GetCartForOrderCreationHandler extends AbstractCartHandler implement
         return $customizationFieldsData;
     }
 
-    /**
-     * @param Cart $cart
-     * @param Currency $currency
-     * @param array $product
-     *
-     * @return CartProduct
-     */
     private function buildCartProduct(
         Cart $cart,
         Currency $currency,

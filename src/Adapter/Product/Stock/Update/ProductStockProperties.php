@@ -27,11 +27,6 @@ class ProductStockProperties
      */
     private $location;
 
-    /**
-     * @param StockModification|null $stockModification
-     * @param OutOfStockType|null $outOfStockType
-     * @param string|null $location
-     */
     public function __construct(
         ?StockModification $stockModification = null,
         ?OutOfStockType $outOfStockType = null,
@@ -42,25 +37,16 @@ class ProductStockProperties
         $this->location = $location;
     }
 
-    /**
-     * @return StockModification|null
-     */
     public function getStockModification(): ?StockModification
     {
         return $this->stockModification;
     }
 
-    /**
-     * @return OutOfStockType|null
-     */
     public function getOutOfStockType(): ?OutOfStockType
     {
         return $this->outOfStockType;
     }
 
-    /**
-     * @return string|null
-     */
     public function getLocation(): ?string
     {
         return $this->location;

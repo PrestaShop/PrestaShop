@@ -30,22 +30,12 @@ class TaxComputer
      */
     private $taxRulesGroupRepository;
 
-    /**
-     * @param TaxRulesGroupRepository $taxRulesGroupRepository
-     */
     public function __construct(
         TaxRulesGroupRepository $taxRulesGroupRepository
     ) {
         $this->taxRulesGroupRepository = $taxRulesGroupRepository;
     }
 
-    /**
-     * @param DecimalNumber $priceTaxExcluded
-     * @param TaxRulesGroupId $taxRulesGroupId
-     * @param CountryId $countryId
-     *
-     * @return DecimalNumber
-     */
     public function computePriceWithTaxes(
         DecimalNumber $priceTaxExcluded,
         TaxRulesGroupId $taxRulesGroupId,
@@ -56,13 +46,6 @@ class TaxComputer
         return $priceTaxExcluded->times($taxRatio);
     }
 
-    /**
-     * @param DecimalNumber $priceTaxIncluded
-     * @param TaxRulesGroupId $taxRulesGroupId
-     * @param CountryId $countryId
-     *
-     * @return DecimalNumber
-     */
     public function computePriceWithoutTaxes(
         DecimalNumber $priceTaxIncluded,
         TaxRulesGroupId $taxRulesGroupId,
@@ -75,11 +58,6 @@ class TaxComputer
 
     /**
      * Returns the tax rate for a group and a specific country. The value is the decimal rate (usually a float between 0 and 1)
-     *
-     * @param TaxRulesGroupId $taxRulesGroupId
-     * @param CountryId $countryId
-     *
-     * @return DecimalNumber
      */
     public function getTaxRate(TaxRulesGroupId $taxRulesGroupId, CountryId $countryId): DecimalNumber
     {
@@ -97,12 +75,6 @@ class TaxComputer
 
     /**
      * Returns the tax rate for a group and a specific country and state. The value is the decimal rate (usually a float between 0 and 1)
-     *
-     * @param TaxRulesGroupId $taxRulesGroupId
-     * @param CountryId $countryId
-     * @param StateId $stateId
-     *
-     * @return DecimalNumber
      */
     public function getTaxRateByState(TaxRulesGroupId $taxRulesGroupId, CountryId $countryId, StateId $stateId): DecimalNumber
     {
@@ -115,12 +87,6 @@ class TaxComputer
         return new DecimalNumber((string) $taxCalculator->getTotalRate());
     }
 
-    /**
-     * @param TaxRulesGroupId $taxRulesGroupId
-     * @param CountryId $countryId
-     *
-     * @return DecimalNumber
-     */
     protected function getTaxRatio(TaxRulesGroupId $taxRulesGroupId, CountryId $countryId): DecimalNumber
     {
         $countryTaxRate = $this->getTaxRate($taxRulesGroupId, $countryId);

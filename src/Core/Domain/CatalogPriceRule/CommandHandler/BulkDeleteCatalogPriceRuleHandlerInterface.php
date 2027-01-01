@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\Command\BulkDeleteCatalog
  */
 interface BulkDeleteCatalogPriceRuleHandlerInterface
 {
-    /**
-     * @param BulkDeleteCatalogPriceRuleCommand $command
-     */
     public function handle(BulkDeleteCatalogPriceRuleCommand $command);
 }

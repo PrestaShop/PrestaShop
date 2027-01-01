@@ -31,9 +31,6 @@ class AddSpecificPriceHandler implements AddSpecificPriceHandlerInterface
      */
     private $specificPriceRepository;
 
-    /**
-     * @param SpecificPriceRepository $specificPriceRepository
-     */
     public function __construct(SpecificPriceRepository $specificPriceRepository)
     {
         $this->specificPriceRepository = $specificPriceRepository;
@@ -51,10 +48,6 @@ class AddSpecificPriceHandler implements AddSpecificPriceHandlerInterface
 
     /**
      * Creates legacy SpecificPrice object from command
-     *
-     * @param AddSpecificPriceCommand $command
-     *
-     * @return SpecificPrice
      *
      * @throws PrestaShopException
      * @throws SpecificPriceConstraintException

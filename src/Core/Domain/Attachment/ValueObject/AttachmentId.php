@@ -19,8 +19,6 @@ class AttachmentId
     private $id;
 
     /**
-     * @param int $id
-     *
      * @throws AttachmentConstraintException
      */
     public function __construct(int $id)
@@ -30,17 +28,12 @@ class AttachmentId
         $this->id = $id;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->id;
     }
 
     /**
-     * @param int $attachmentId
-     *
      * @throws AttachmentConstraintException
      */
     private function assertIsValidId(int $attachmentId): void

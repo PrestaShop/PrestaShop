@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Command\EditCategoryCommand;
  */
 interface EditCategoryHandlerInterface
 {
-    /**
-     * @param EditCategoryCommand $command
-     */
     public function handle(EditCategoryCommand $command);
 }

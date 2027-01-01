@@ -29,9 +29,6 @@ class EditSqlRequestCommand
      */
     private $sql;
 
-    /**
-     * @param int|SqlRequestId $sqlRequestId
-     */
     public function __construct(int|SqlRequestId $sqlRequestId)
     {
         $this->setSqlRequestId($sqlRequestId instanceof SqlRequestId ? $sqlRequestId : new SqlRequestId($sqlRequestId));
@@ -62,8 +59,6 @@ class EditSqlRequestCommand
     }
 
     /**
-     * @param SqlRequestId $sqlRequestId
-     *
      * @return self
      */
     private function setSqlRequestId(SqlRequestId $sqlRequestId)

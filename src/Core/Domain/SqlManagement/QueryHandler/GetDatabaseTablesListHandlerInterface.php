@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Query\GetDatabaseTablesList;
 interface GetDatabaseTablesListHandlerInterface
 {
     /**
-     * @param GetDatabaseTablesList $query
-     *
      * @return DatabaseTablesList
      */
     public function handle(GetDatabaseTablesList $query);

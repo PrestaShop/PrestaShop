@@ -59,10 +59,6 @@ class ThemeController extends PrestaShopAdminController
 {
     /**
      * Show main themes page.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to edit this.')]
     public function indexAction(
@@ -98,10 +94,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Upload shop logos.
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index')]
@@ -138,8 +130,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Export current theme.
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index', message: 'You do not have permission to view this.')]
@@ -163,10 +153,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Import new theme.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index', message: 'You do not have permission to add this.')]
@@ -227,10 +213,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Enable selected theme.
-     *
-     * @param string $themeName
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index', message: 'You do not have permission to edit this.')]
@@ -266,10 +248,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Delete selected theme.
-     *
-     * @param string $themeName
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index', message: 'You do not have permission to delete this.')]
@@ -293,10 +271,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Adapts selected theme to RTL languages.
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index', message: 'You do not have permission to edit this.')]
@@ -331,10 +305,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Reset theme's page layouts.
-     *
-     * @param string $themeName
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_themes_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_themes_index', message: 'You do not have permission to edit this.')]
@@ -355,10 +325,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Show Front Office theme's pages layout customization.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     public function customizeLayoutsAction(
         Request $request,
@@ -401,30 +367,17 @@ class ThemeController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param Request $request
-     *
-     * @return bool
-     */
     protected function canCustomizePageLayouts(Request $request): bool
     {
         return !$this->isDemoModeEnabled()
             && $this->isGranted(Permission::UPDATE, $request->attributes->get('_legacy_controller'));
     }
 
-    /**
-     * @return FormInterface
-     */
     protected function getAdaptThemeToRtlLanguageForm(): FormInterface
     {
         return $this->createForm(AdaptThemeToRTLLanguagesType::class);
     }
 
-    /**
-     * @param Exception $e
-     *
-     * @return array
-     */
     private function handleImportThemeException(Exception $e): array
     {
         return [
@@ -460,11 +413,6 @@ class ThemeController extends PrestaShopAdminController
         ];
     }
 
-    /**
-     * @param ThemeException $e
-     *
-     * @return array
-     */
     private function handleEnableThemeException(ThemeException $e): array
     {
         return [
@@ -488,11 +436,6 @@ class ThemeController extends PrestaShopAdminController
         ];
     }
 
-    /**
-     * @param ThemeException $e
-     *
-     * @return string
-     */
     private function handleDeleteThemeException(ThemeException $e): string
     {
         $errorMessages = [
@@ -506,11 +449,6 @@ class ThemeController extends PrestaShopAdminController
         return $this->getErrorMessageForException($e, $errorMessages);
     }
 
-    /**
-     * @param ThemeException $e
-     *
-     * @return string
-     */
     private function handleAdaptThemeToRTLLanguagesException(ThemeException $e): string
     {
         $errorMessages = [
@@ -522,8 +460,6 @@ class ThemeController extends PrestaShopAdminController
 
     /**
      * Gets exception or exception and its code error mapping.
-     *
-     * @return array
      */
     private function getLogoUploadErrorMessages(): array
     {

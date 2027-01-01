@@ -23,7 +23,6 @@ final class DocumentationLinkProvider implements DocumentationLinkProviderInterf
 
     /**
      * @param string $contextLangIsoCode
-     * @param array $documentationLinks
      */
     public function __construct(
         $contextLangIsoCode,

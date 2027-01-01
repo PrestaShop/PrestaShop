@@ -40,13 +40,6 @@ final class OutstandingQueryBuilder implements DoctrineQueryBuilderInterface
      */
     private $contextShopIds;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $criteriaApplicator
-     * @param int $contextLangId
-     * @param array $contextShopIds
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -87,11 +80,6 @@ final class OutstandingQueryBuilder implements DoctrineQueryBuilderInterface
         return $this->getBaseQueryBuilder($searchCriteria)->select('COUNT(oi.id_order_invoice)');
     }
 
-    /**
-     * @param SearchCriteriaInterface $criteria
-     *
-     * @return QueryBuilder
-     */
     private function getBaseQueryBuilder(SearchCriteriaInterface $criteria): QueryBuilder
     {
         $qb = $this->connection
@@ -114,9 +102,6 @@ final class OutstandingQueryBuilder implements DoctrineQueryBuilderInterface
 
     /**
      * Apply filters for query builder.
-     *
-     * @param QueryBuilder $qb
-     * @param array $filters
      */
     private function applyFilters(QueryBuilder $qb, array $filters): void
     {
@@ -184,10 +169,6 @@ final class OutstandingQueryBuilder implements DoctrineQueryBuilderInterface
         }
     }
 
-    /**
-     * @param QueryBuilder $qb
-     * @param SearchCriteriaInterface $criteria
-     */
     private function applySorting(QueryBuilder $qb, SearchCriteriaInterface $criteria): void
     {
         $sortableFields = [
@@ -207,8 +188,6 @@ final class OutstandingQueryBuilder implements DoctrineQueryBuilderInterface
     /**
      * The customer column is displayed abbreviated to keep it narrow, but a merchant searching it
      * types the real first name, so the filter has to match the full name.
-     *
-     * @return string
      */
     private function getCustomerField(bool $includeFullFirstname = true): string
     {

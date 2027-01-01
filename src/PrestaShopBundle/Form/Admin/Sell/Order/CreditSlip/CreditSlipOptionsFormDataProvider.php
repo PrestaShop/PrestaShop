@@ -19,9 +19,6 @@ final class CreditSlipOptionsFormDataProvider implements FormDataProviderInterfa
      */
     private $creditSlipOptionsConfiguration;
 
-    /**
-     * @param DataConfigurationInterface $creditSlipOptionsConfiguration
-     */
     public function __construct(DataConfigurationInterface $creditSlipOptionsConfiguration)
     {
         $this->creditSlipOptionsConfiguration = $creditSlipOptionsConfiguration;

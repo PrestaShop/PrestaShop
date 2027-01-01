@@ -56,8 +56,6 @@ class SSLMiddlewareListener
      * Registered as `kernel.request` event listener.
      *
      * If the condition needs a redirection to HTTPS, then the current process is interrupted, the headers are sent directly.
-     *
-     * @param RequestEvent $event
      */
     public function onKernelRequest(RequestEvent $event): void
     {

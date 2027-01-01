@@ -13,8 +13,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command;
 abstract class AbstractBulkCmsPageCategoryCommand
 {
     /**
-     * @param array $ids
-     *
      * @return bool
      */
     protected function assertIsEmptyOrContainsNonIntegerValues(array $ids)

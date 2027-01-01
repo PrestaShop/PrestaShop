@@ -24,10 +24,6 @@ class CheckoutProcessCore implements RenderableInterface
     /** @var Context */
     protected $context;
 
-    /**
-     * @param Context $context
-     * @param CheckoutSession $checkoutSession
-     */
     public function __construct(
         Context $context,
         CheckoutSession $checkoutSession
@@ -46,8 +42,6 @@ class CheckoutProcessCore implements RenderableInterface
     }
 
     /**
-     * @param array $requestParameters
-     *
      * @return $this
      */
     public function handleRequest(array $requestParameters = [])
@@ -68,8 +62,6 @@ class CheckoutProcessCore implements RenderableInterface
     }
 
     /**
-     * @param CheckoutStepInterface $step
-     *
      * @return self
      */
     public function addStep(CheckoutStepInterface $step)
@@ -90,9 +82,6 @@ class CheckoutProcessCore implements RenderableInterface
         return $this->steps;
     }
 
-    /**
-     * @param array $steps
-     */
     public function setSteps(array $steps)
     {
         $this->steps = $steps;
@@ -128,8 +117,6 @@ class CheckoutProcessCore implements RenderableInterface
     }
 
     /**
-     * @param array $extraParams
-     *
      * @return string
      *
      * @throws SmartyException

@@ -23,9 +23,6 @@ class CarrierThumbnailLogoProvider implements ImageProviderInterface
      */
     private $imageTagSourceParser;
 
-    /**
-     * @param ImageTagSourceParserInterface $parser
-     */
     public function __construct(ImageTagSourceParserInterface $parser)
     {
         $this->imageTagSourceParser = $parser;

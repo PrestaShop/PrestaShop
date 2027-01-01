@@ -61,11 +61,6 @@ final class GetSqlRequestExecutionResultHandler implements GetSqlRequestExecutio
 
     /**
      * Replaces sensitive data with placeholder values.
-     *
-     * @param array $records
-     * @param string $query
-     *
-     * @return array
      */
     private function hideSensitiveData(array $records, string $query): array
     {
@@ -85,10 +80,6 @@ final class GetSqlRequestExecutionResultHandler implements GetSqlRequestExecutio
     /**
      * Detect from list of sensitive attributes if function or alias are used in the sql query
      * then add alias in the list of sensitives attributes to hide.
-     *
-     * @param string $query
-     *
-     * @return array
      */
     private function getSensitiveAttributes(string $query): array
     {

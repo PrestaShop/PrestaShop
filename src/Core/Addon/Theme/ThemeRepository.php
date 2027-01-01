@@ -150,8 +150,6 @@ class ThemeRepository implements AddonRepositoryInterface
 
     /**
      * Get all parent themes names
-     *
-     * @return array
      */
     public function getParentThemes(): array
     {

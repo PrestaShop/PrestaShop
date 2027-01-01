@@ -34,8 +34,6 @@ class EditAttributeCommand
     private ?array $associatedShopIds;
 
     /**
-     * @param int $attributeId
-     *
      * @throws AttributeConstraintException
      * @throws AttributeGroupConstraintException
      */

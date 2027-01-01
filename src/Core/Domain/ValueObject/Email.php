@@ -48,8 +48,6 @@ class Email
     /**
      * Check if given email is the same as current
      *
-     * @param Email $email
-     *
      * @return bool
      */
     public function isEqualTo(Email $email)

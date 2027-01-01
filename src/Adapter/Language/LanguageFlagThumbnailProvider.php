@@ -27,7 +27,6 @@ final class LanguageFlagThumbnailProvider implements ImageProviderInterface
     private $contextShopId;
 
     /**
-     * @param ImageTagSourceParserInterface $imageTagSourceParser
      * @param int $contextShopId
      */
     public function __construct(

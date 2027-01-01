@@ -15,10 +15,6 @@ use PrestaShopException;
 class OrderRefundUpdater
 {
     /**
-     * @param OrderRefundSummary $orderRefundSummary
-     * @param bool $returnedProducts
-     * @param bool $restock
-     *
      * @throws CancelProductFromOrderException
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException

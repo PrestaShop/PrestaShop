@@ -24,9 +24,6 @@ class ZoneChoiceType extends AbstractType
      */
     private $zonesChoiceProvider;
 
-    /**
-     * @param ConfigurableFormChoiceProviderInterface $zonesChoiceProvider
-     */
     public function __construct(ConfigurableFormChoiceProviderInterface $zonesChoiceProvider)
     {
         $this->zonesChoiceProvider = $zonesChoiceProvider;

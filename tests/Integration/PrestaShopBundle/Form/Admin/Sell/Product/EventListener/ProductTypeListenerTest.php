@@ -32,11 +32,6 @@ class ProductTypeListenerTest extends FormListenerTestCase
         $this->assertSame($expectedSubscribedEvents, array_keys($subscribedEvents));
     }
 
-    /**
-     * @param string $productType
-     * @param string $formTypeName
-     * @param bool $shouldExist
-     */
     #[DataProvider('getFormTypeExpectationsBasedOnProductType')]
     public function testFormTypeExistsInFormDependingOnProductType(string $productType, string $formTypeName, bool $shouldExist): void
     {
@@ -99,9 +94,6 @@ class ProductTypeListenerTest extends FormListenerTestCase
      * When type is switched, the removed fields are not the same but the adapt function is called twice in the same
      * request (PRE_SET_DATA and PRE_SUBMIT) so we must be sure that it doesn't create error because of fields no
      * present any more
-     *
-     * @param string $initialProductType
-     * @param string $newProductType
      */
     #[DataProvider('getFormTypeSwitching')]
     public function testFormTypeSwitching(string $initialProductType, string $newProductType): void
@@ -127,11 +119,6 @@ class ProductTypeListenerTest extends FormListenerTestCase
         }
     }
 
-    /**
-     * @param string $productType
-     * @param array $movementsData
-     * @param bool $shouldExist
-     */
     #[DataProvider('getStockMovements')]
     public function testStockMovementsRemovedBasedOnItsContent(string $productType, array $movementsData, bool $shouldExist): void
     {
@@ -173,10 +160,6 @@ class ProductTypeListenerTest extends FormListenerTestCase
         yield [ProductType::TYPE_VIRTUAL, $stockMovements, true];
     }
 
-    /**
-     * @param array $formData
-     * @param bool $ecotaxExpected
-     */
     #[DataProvider('getVirtualData')]
     public function testEcotaxForVirtualProduct(array $formData, bool $ecotaxExpected): void
     {
@@ -231,12 +214,6 @@ class ProductTypeListenerTest extends FormListenerTestCase
         ];
     }
 
-    /**
-     * @param string $formType
-     * @param array $suppliers
-     * @param bool $suppliersExpected
-     * @param bool $productSuppliersExpected
-     */
     #[DataProvider('getExpectedSuppliers')]
     public function testSuppliers(string $formType, array $suppliers, bool $suppliersExpected, bool $productSuppliersExpected): void
     {
@@ -262,9 +239,6 @@ class ProductTypeListenerTest extends FormListenerTestCase
         yield 'combination type without suppliers' => [ProductType::TYPE_COMBINATIONS, [], false, false];
     }
 
-    /**
-     * @param string $productType
-     */
     #[DataProvider('getProductTypes')]
     public function testExtraModules(string $productType): void
     {
@@ -292,12 +266,6 @@ class ProductTypeListenerTest extends FormListenerTestCase
         yield 'virtual product' => [ProductType::TYPE_VIRTUAL];
     }
 
-    /**
-     * @param FormInterface $form
-     * @param string $productType
-     * @param array $extraData
-     * @param array $registeredModules
-     */
     private function adaptProductFormBasedOnProductType(FormInterface $form, string $productType, array $extraData = [], array $registeredModules = []): void
     {
         $listener = new ProductTypeListener($this->buildHookInformationProvider($registeredModules));
@@ -310,8 +278,6 @@ class ProductTypeListenerTest extends FormListenerTestCase
     }
 
     /**
-     * @param array $registeredModules
-     *
      * @return mixed|MockObject|HookInformationProvider
      */
     private function buildHookInformationProvider(array $registeredModules = [])

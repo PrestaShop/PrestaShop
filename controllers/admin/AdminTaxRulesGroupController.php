@@ -550,8 +550,6 @@ class AdminTaxRulesGroupControllerCore extends AdminController
     /**
      * Check if the tax rule could be added in the database.
      *
-     * @param TaxRule $tr
-     *
      * @return array
      */
     protected function validateTaxRule(TaxRule $tr)
@@ -561,8 +559,6 @@ class AdminTaxRulesGroupControllerCore extends AdminController
     }
 
     /**
-     * @param TaxRulesGroup $object
-     *
      * @return TaxRulesGroup
      */
     protected function updateTaxRulesGroup(TaxRulesGroup $object)

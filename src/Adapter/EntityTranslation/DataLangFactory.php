@@ -28,10 +28,6 @@ class DataLangFactory
      */
     private $translator;
 
-    /**
-     * @param string $dbPrefix
-     * @param TranslatorInterface $translator
-     */
     public function __construct(string $dbPrefix, TranslatorInterface $translator)
     {
         $this->dbPrefix = $dbPrefix;
@@ -59,8 +55,6 @@ class DataLangFactory
      * @param string $className Class name to instantiate
      * @param string $locale IETF language tag
      *
-     * @return DataLangCore
-     *
      * @throws DataLangClassNameNotFoundException
      */
     public function buildFromClassName(string $className, string $locale): DataLangCore
@@ -80,8 +74,6 @@ class DataLangFactory
      *
      * @param string $tableName Table name (accepts with and without db prefix and _lang suffix)
      * @param string $locale IETF language tag
-     *
-     * @return DataLangCore
      */
     public function buildFromTableName(string $tableName, string $locale): DataLangCore
     {
@@ -90,10 +82,6 @@ class DataLangFactory
 
     /**
      * Removes the db prefix from the table name if present
-     *
-     * @param string $tableName
-     *
-     * @return string
      */
     private function removeDbPrefixIfPresent(string $tableName): string
     {
@@ -107,10 +95,6 @@ class DataLangFactory
 
     /**
      * Adds the _lang suffix if not present
-     *
-     * @param string $tableName
-     *
-     * @return string
      */
     private function ensureLangSuffix(string $tableName): string
     {

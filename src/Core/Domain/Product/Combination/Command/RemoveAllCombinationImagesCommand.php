@@ -17,17 +17,11 @@ class RemoveAllCombinationImagesCommand
      */
     private $combinationId;
 
-    /**
-     * @param int $combinationId
-     */
     public function __construct(int $combinationId)
     {
         $this->combinationId = new CombinationId($combinationId);
     }
 
-    /**
-     * @return CombinationId
-     */
     public function getCombinationId(): CombinationId
     {
         return $this->combinationId;

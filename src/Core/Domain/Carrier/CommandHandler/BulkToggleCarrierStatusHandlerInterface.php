@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\Command\BulkToggleCarrierStatusCom
  */
 interface BulkToggleCarrierStatusHandlerInterface
 {
-    /**
-     * @param BulkToggleCarrierStatusCommand $command
-     */
     public function handle(BulkToggleCarrierStatusCommand $command);
 }

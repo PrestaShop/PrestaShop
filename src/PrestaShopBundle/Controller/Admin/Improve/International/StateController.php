@@ -47,10 +47,6 @@ class StateController extends PrestaShopAdminController
 {
     /**
      * Provides country states in json response
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('create', 'AdminAddresses') || is_granted('update', 'AdminAddresses') || is_granted('create', 'AdminCustomers') || is_granted('update', 'AdminCustomers') || is_granted('create', 'AdminManufacturers') || is_granted('update', 'AdminManufacturers') || is_granted('create', 'AdminSuppliers') || is_granted('update', 'AdminSuppliers')")]
     public function getStatesAction(
@@ -79,10 +75,6 @@ class StateController extends PrestaShopAdminController
 
     /**
      * Provides country states select input options for legacy pages
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('create', 'AdminTaxRulesGroup') || is_granted('update', 'AdminTaxRulesGroup') || is_granted('create', 'AdminStores') || is_granted('update', 'AdminStores')")]
     public function getLegacyStatesOptionsAction(
@@ -123,11 +115,6 @@ class StateController extends PrestaShopAdminController
 
     /**
      * Show states listing page
-     *
-     * @param Request $request
-     * @param StateFilters $filters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -150,10 +137,6 @@ class StateController extends PrestaShopAdminController
 
     /**
      * Deletes state
-     *
-     * @param int $stateId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_states_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_states_index')]
@@ -174,11 +157,6 @@ class StateController extends PrestaShopAdminController
 
     /**
      * Handles edit form rendering and submission
-     *
-     * @param int $stateId
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_states_index')]
     public function editAction(
@@ -227,10 +205,6 @@ class StateController extends PrestaShopAdminController
 
     /**
      * Show "Add new" form and handle form submit.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_states_index', message: 'You do not have permission to create this.')]
     public function createAction(
@@ -270,10 +244,6 @@ class StateController extends PrestaShopAdminController
 
     /**
      * Toggles state status
-     *
-     * @param int $stateId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_states_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_states_index')]
@@ -296,10 +266,6 @@ class StateController extends PrestaShopAdminController
 
     /**
      * Delete states in bulk action.
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_states_index', message: 'You do not have permission to delete this.')]
     public function deleteBulkAction(Request $request): RedirectResponse
@@ -321,10 +287,6 @@ class StateController extends PrestaShopAdminController
 
     /**
      * Enables states on bulk action
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_states_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_states_index')]
@@ -348,10 +310,6 @@ class StateController extends PrestaShopAdminController
 
     /**
      * Disables states on bulk action
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_states_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_states_index')]
@@ -375,10 +333,6 @@ class StateController extends PrestaShopAdminController
 
     /**
      * Bulk update states zone
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_states_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_states_index')]
@@ -404,9 +358,6 @@ class StateController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_states_index');
     }
 
-    /**
-     * @return array
-     */
     private function getToolbarButtons(): array
     {
         $toolbarButtons = [];
@@ -420,11 +371,6 @@ class StateController extends PrestaShopAdminController
         return $toolbarButtons;
     }
 
-    /**
-     * @param Request $request
-     *
-     * @return array
-     */
     private function getBulkStatesFromRequest(Request $request): array
     {
         $stateIds = $request->request->all('state_states_bulk');
@@ -436,9 +382,6 @@ class StateController extends PrestaShopAdminController
         return $stateIds;
     }
 
-    /**
-     * @return array
-     */
     private function getErrorMessages(): array
     {
         return [

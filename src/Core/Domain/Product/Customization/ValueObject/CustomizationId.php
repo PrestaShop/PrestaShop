@@ -18,18 +18,12 @@ class CustomizationId
      */
     private $customizationId;
 
-    /**
-     * @param int $customizationId
-     */
     public function __construct(int $customizationId)
     {
         $this->assertValueIsPositive($customizationId);
         $this->customizationId = $customizationId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->customizationId;

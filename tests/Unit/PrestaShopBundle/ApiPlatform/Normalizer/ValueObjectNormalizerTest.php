@@ -19,12 +19,6 @@ use Symfony\Component\Serializer\Mapping\Loader\AttributeLoader;
 
 class ValueObjectNormalizerTest extends TestCase
 {
-    /**
-     * @param mixed $data
-     * @param bool $expectedSupport
-     *
-     * @return void
-     */
     #[DataProvider('getSupportsNormalizationValues')]
     public function testSupportsNormalization(mixed $data, bool $expectedSupport): void
     {
@@ -41,13 +35,6 @@ class ValueObjectNormalizerTest extends TestCase
         yield 'no state id' => [new NoStateId(), true];
     }
 
-    /**
-     * @param mixed $data
-     * @param mixed $expectedNormalization
-     * @param array $context
-     *
-     * @return void
-     */
     #[DataProvider('getNormalizationValues')]
     public function testNormalize(mixed $data, mixed $expectedNormalization, array $context = []): void
     {
@@ -67,12 +54,6 @@ class ValueObjectNormalizerTest extends TestCase
         yield 'no state id as scalar' => [new NoStateId(), NoStateId::NO_STATE_ID_VALUE, [ValueObjectNormalizer::VALUE_OBJECT_RETURNED_AS_SCALAR => true]];
     }
 
-    /**
-     * @param mixed $data
-     * @param bool $expectedSupport
-     *
-     * @return void
-     */
     #[DataProvider('getSupportsDenormalizationValues')]
     public function testSupportsDenormalization(mixed $data, string $type, bool $expectedSupport): void
     {
@@ -104,14 +85,6 @@ class ValueObjectNormalizerTest extends TestCase
         yield 'no state id, string' => ['0', NoStateId::class, true];
     }
 
-    /**
-     * @param mixed $data
-     * @param string $type
-     * @param mixed $expectedDenormalize
-     * @param array $context
-     *
-     * @return void
-     */
     #[DataProvider('getSupportsDenormalizeValues')]
     public function testDenormalize(mixed $data, string $type, mixed $expectedDenormalize, array $context = []): void
     {

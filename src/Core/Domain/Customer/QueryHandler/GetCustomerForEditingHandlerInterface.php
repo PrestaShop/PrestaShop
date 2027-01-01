@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\QueryResult\EditableCustomer;
 interface GetCustomerForEditingHandlerInterface
 {
     /**
-     * @param GetCustomerForEditing $query
-     *
      * @return EditableCustomer
      */
     public function handle(GetCustomerForEditing $query);

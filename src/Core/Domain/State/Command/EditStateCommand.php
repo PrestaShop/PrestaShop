@@ -49,8 +49,6 @@ class EditStateCommand
     private $active;
 
     /**
-     * @param int $stateId
-     *
      * @throws StateConstraintException
      */
     public function __construct(int $stateId)
@@ -58,27 +56,17 @@ class EditStateCommand
         $this->stateId = new StateId($stateId);
     }
 
-    /**
-     * @return StateId
-     */
     public function getStateId(): StateId
     {
         return $this->stateId;
     }
 
-    /**
-     * @return CountryId|null
-     */
     public function getCountryId(): ?CountryId
     {
         return $this->countryId;
     }
 
     /**
-     * @param int $countryId
-     *
-     * @return EditStateCommand
-     *
      * @throws CountryConstraintException
      */
     public function setCountryId(int $countryId): EditStateCommand
@@ -88,19 +76,12 @@ class EditStateCommand
         return $this;
     }
 
-    /**
-     * @return ZoneId|null
-     */
     public function getZoneId(): ?ZoneId
     {
         return $this->zoneId;
     }
 
     /**
-     * @param int $zoneId
-     *
-     * @return EditStateCommand
-     *
      * @throws ZoneException
      */
     public function setZoneId(int $zoneId): EditStateCommand
@@ -110,19 +91,11 @@ class EditStateCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getName(): ?string
     {
         return $this->name;
     }
 
-    /**
-     * @param string $name
-     *
-     * @return EditStateCommand
-     */
     public function setName(string $name): EditStateCommand
     {
         $this->name = $name;
@@ -130,19 +103,11 @@ class EditStateCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getIsoCode(): ?string
     {
         return $this->isoCode;
     }
 
-    /**
-     * @param string $isoCode
-     *
-     * @return EditStateCommand
-     */
     public function setIsoCode(string $isoCode): EditStateCommand
     {
         $this->isoCode = $isoCode;
@@ -150,19 +115,11 @@ class EditStateCommand
         return $this;
     }
 
-    /**
-     * @return bool|null
-     */
     public function getActive(): ?bool
     {
         return $this->active;
     }
 
-    /**
-     * @param bool $active
-     *
-     * @return EditStateCommand
-     */
     public function setActive(bool $active): EditStateCommand
     {
         $this->active = $active;

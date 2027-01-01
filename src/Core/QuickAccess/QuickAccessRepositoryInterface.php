@@ -15,10 +15,6 @@ interface QuickAccessRepositoryInterface
 {
     /**
      * Returns the complete list of quick accesses.
-     *
-     * @param LanguageId $languageId
-     *
-     * @return array
      */
     public function fetchAll(LanguageId $languageId): array;
 }

@@ -26,7 +26,6 @@ class BulkToggleStateStatusCommand
     private $stateIds;
 
     /**
-     * @param bool $expectedStatus
      * @param array<int, int> $stateIds
      */
     public function __construct(bool $expectedStatus, array $stateIds)
@@ -35,9 +34,6 @@ class BulkToggleStateStatusCommand
         $this->expectedStatus = $expectedStatus;
     }
 
-    /**
-     * @return bool
-     */
     public function getExpectedStatus(): bool
     {
         return $this->expectedStatus;

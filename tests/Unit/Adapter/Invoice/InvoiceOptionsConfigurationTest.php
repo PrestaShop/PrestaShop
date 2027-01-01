@@ -67,10 +67,6 @@ class InvoiceOptionsConfigurationTest extends AbstractConfigurationTestCase
         ;
     }
 
-    /**
-     * @param string $exception
-     * @param array $values
-     */
     #[DataProvider('provideInvalidConfiguration')]
     public function testUpdateConfigurationWithInvalidConfiguration(string $exception, array $values): void
     {
@@ -106,9 +102,6 @@ class InvoiceOptionsConfigurationTest extends AbstractConfigurationTestCase
         ];
     }
 
-    /**
-     * @param array $values
-     */
     #[DataProvider('provideValidConfiguration')]
     public function testSuccessfulUpdate(array $values): void
     {

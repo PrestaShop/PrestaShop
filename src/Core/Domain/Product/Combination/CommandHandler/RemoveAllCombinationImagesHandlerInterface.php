@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Command\RemoveAllCombi
  */
 interface RemoveAllCombinationImagesHandlerInterface
 {
-    /**
-     * @param RemoveAllCombinationImagesCommand $command
-     */
     public function handle(RemoveAllCombinationImagesCommand $command): void;
 }

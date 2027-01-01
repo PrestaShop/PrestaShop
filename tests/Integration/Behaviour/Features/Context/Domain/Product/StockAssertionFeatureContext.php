@@ -147,9 +147,6 @@ class StockAssertionFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then combination ":combinationReference" should have no stock movements for shop ":shopReference"
-     *
-     * @param string $combinationReference
-     * @param string $shopReference
      */
     public function assertCombinationNoLastStockMovementsForShop(
         string $combinationReference,
@@ -248,8 +245,6 @@ class StockAssertionFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @param StockMovement[] $stockMovements
-     * @param TableNode $table
-     * @param int $shopId
      */
     private function assertStockMovementHistories(array $stockMovements, TableNode $table, int $shopId): void
     {

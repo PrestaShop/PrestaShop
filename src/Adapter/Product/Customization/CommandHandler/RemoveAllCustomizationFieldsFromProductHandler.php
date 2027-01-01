@@ -37,11 +37,6 @@ final class RemoveAllCustomizationFieldsFromProductHandler implements RemoveAllC
      */
     private $productCustomizationFieldUpdater;
 
-    /**
-     * @param CustomizationFieldDeleter $customizationFieldDeleter
-     * @param ProductRepository $productRepository
-     * @param ProductCustomizationFieldUpdater $productCustomizationFieldUpdater
-     */
     public function __construct(
         CustomizationFieldDeleter $customizationFieldDeleter,
         ProductRepository $productRepository,

@@ -20,8 +20,6 @@ trait TranslatorAwareTrait
 
     /**
      * Set translator instance.
-     *
-     * @param TranslatorInterface $translator
      */
     public function setTranslator(TranslatorInterface $translator)
     {
@@ -32,7 +30,6 @@ trait TranslatorAwareTrait
      * Shortcut method to translate text.
      *
      * @param string $id
-     * @param array $options
      * @param string $domain
      *
      * @return string

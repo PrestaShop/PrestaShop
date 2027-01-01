@@ -29,9 +29,7 @@ class EditableProfile
     private $avatarUrl;
 
     /**
-     * @param ProfileId $profileId
      * @param string[] $localizedNames
-     * @param string|null $avatarUrl
      */
     public function __construct(
         ProfileId $profileId,
@@ -61,8 +59,6 @@ class EditableProfile
 
     /**
      * @deprecated Since PrestaShop 8.1, this method only returns string (and not null values)
-     *
-     * @return string|null
      */
     public function getAvatarUrl(): ?string
     {

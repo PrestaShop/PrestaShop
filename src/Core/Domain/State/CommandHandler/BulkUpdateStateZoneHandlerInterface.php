@@ -15,8 +15,6 @@ interface BulkUpdateStateZoneHandlerInterface
 {
     /**
      * Handles command which updates zone for multiple states
-     *
-     * @param BulkUpdateStateZoneCommand $command
      */
     public function handle(BulkUpdateStateZoneCommand $command): void;
 }

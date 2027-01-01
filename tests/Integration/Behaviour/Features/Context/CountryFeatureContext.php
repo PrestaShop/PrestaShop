@@ -13,9 +13,6 @@ class CountryFeatureContext extends AbstractPrestaShopFeatureContext
 {
     /**
      * @Given country :countryReference with iso code :isoCode exists
-     *
-     * @param string $countryReference
-     * @param string $isoCode
      */
     public function assertCountryExists(string $countryReference, string $isoCode): void
     {
@@ -57,8 +54,6 @@ class CountryFeatureContext extends AbstractPrestaShopFeatureContext
     }
 
     /**
-     * @param string $countryIsoCode
-     *
      * @throws RuntimeException
      */
     public function checkCountryWithIsoCodeExists(string $countryIsoCode)
@@ -70,11 +65,6 @@ class CountryFeatureContext extends AbstractPrestaShopFeatureContext
         }
     }
 
-    /**
-     * @param string $countryIsoCode
-     *
-     * @return int
-     */
     public function getCountryWithIsoCode(string $countryIsoCode): int
     {
         $country = Country::getByIso($countryIsoCode);

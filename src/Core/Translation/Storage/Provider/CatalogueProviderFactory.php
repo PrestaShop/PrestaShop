@@ -88,18 +88,6 @@ class CatalogueProviderFactory
      */
     private $moduleCatalogueProviderFactory;
 
-    /**
-     * @param DatabaseTranslationLoader $databaseTranslationLoader
-     * @param LegacyModuleExtractorInterface $legacyModuleExtractor
-     * @param LoaderInterface $legacyFileLoader
-     * @param ThemeExtractor $themeExtractor
-     * @param ThemeRepository $themeRepository
-     * @param Filesystem $filesystem
-     * @param string $themesDirectory
-     * @param string $modulesDirectory
-     * @param string $translationsDirectory
-     * @param ExtraPropertyTranslationExtractor $extraPropertyTranslationExtractor
-     */
     public function __construct(
         DatabaseTranslationLoader $databaseTranslationLoader,
         LegacyModuleExtractorInterface $legacyModuleExtractor,
@@ -133,10 +121,6 @@ class CatalogueProviderFactory
     }
 
     /**
-     * @param ProviderDefinitionInterface $providerDefinition
-     *
-     * @return CatalogueLayersProviderInterface
-     *
      * @throws UnexpectedTranslationTypeException
      */
     public function getProvider(ProviderDefinitionInterface $providerDefinition): CatalogueLayersProviderInterface
@@ -158,11 +142,6 @@ class CatalogueProviderFactory
         throw new UnexpectedTranslationTypeException(sprintf('Could not fetch provider for given definition type "%s"', $type));
     }
 
-    /**
-     * @param ProviderDefinitionInterface $providerDefinition
-     *
-     * @return CatalogueLayersProviderInterface
-     */
     private function getCoreCatalogueProvider(ProviderDefinitionInterface $providerDefinition): CatalogueLayersProviderInterface
     {
         if (!isset($this->providers[$providerDefinition->getType()])) {
@@ -178,11 +157,6 @@ class CatalogueProviderFactory
         return $this->providers[$providerDefinition->getType()];
     }
 
-    /**
-     * @param ThemeProviderDefinition $providerDefinition
-     *
-     * @return CatalogueLayersProviderInterface
-     */
     private function getThemeCatalogueProvider(ThemeProviderDefinition $providerDefinition): CatalogueLayersProviderInterface
     {
         if (!isset($this->providers[$providerDefinition->getType()])) {

@@ -30,10 +30,6 @@ final class GenerateProductCombinationsHandler implements GenerateProductCombina
      */
     private $productSupplierUpdater;
 
-    /**
-     * @param CombinationCreator $combinationCreator
-     * @param ProductSupplierUpdater $productSupplierUpdater
-     */
     public function __construct(
         CombinationCreator $combinationCreator,
         ProductSupplierUpdater $productSupplierUpdater

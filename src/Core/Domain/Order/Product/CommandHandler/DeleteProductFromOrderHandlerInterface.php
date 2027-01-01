@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Product\Command\DeleteProductFromOrd
  */
 interface DeleteProductFromOrderHandlerInterface
 {
-    /**
-     * @param DeleteProductFromOrderCommand $command
-     */
     public function handle(DeleteProductFromOrderCommand $command);
 }

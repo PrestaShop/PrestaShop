@@ -22,10 +22,6 @@ abstract class AbstractTaxRulesGroupHandler extends AbstractObjectModelHandler
     /**
      * Gets legacy TaxRuleGroup object
      *
-     * @param TaxRulesGroupId $taxRulesGroupId
-     *
-     * @return TaxRulesGroup
-     *
      * @throws TaxRulesGroupNotFoundException
      */
     protected function getTaxRulesGroup(TaxRulesGroupId $taxRulesGroupId): TaxRulesGroup
@@ -48,10 +44,6 @@ abstract class AbstractTaxRulesGroupHandler extends AbstractObjectModelHandler
     /**
      * Deletes legacy TaxRulesGroup
      *
-     * @param TaxRulesGroup $taxRulesGroup
-     *
-     * @return bool
-     *
      * @throws CannotDeleteTaxRulesGroupException
      */
     protected function deleteTaxRulesGroup(TaxRulesGroup $taxRulesGroup): bool
@@ -65,9 +57,6 @@ abstract class AbstractTaxRulesGroupHandler extends AbstractObjectModelHandler
 
     /**
      * Set legacy tax rules group status
-     *
-     * @param TaxRulesGroup $taxRulesGroup
-     * @param bool $newStatus
      *
      * @return bool
      *

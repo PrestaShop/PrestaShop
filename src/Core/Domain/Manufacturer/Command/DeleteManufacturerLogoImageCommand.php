@@ -22,8 +22,6 @@ class DeleteManufacturerLogoImageCommand
     private $manufacturerId;
 
     /**
-     * @param int $manufacturerId
-     *
      * @throws ManufacturerConstraintException
      */
     public function __construct(int $manufacturerId)
@@ -31,9 +29,6 @@ class DeleteManufacturerLogoImageCommand
         $this->manufacturerId = new ManufacturerId($manufacturerId);
     }
 
-    /**
-     * @return ManufacturerId
-     */
     public function getManufacturerId(): ManufacturerId
     {
         return $this->manufacturerId;

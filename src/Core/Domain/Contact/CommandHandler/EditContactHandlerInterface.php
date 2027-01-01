@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Contact\Command\EditContactCommand;
  */
 interface EditContactHandlerInterface
 {
-    /**
-     * @param EditContactCommand $command
-     */
     public function handle(EditContactCommand $command);
 }

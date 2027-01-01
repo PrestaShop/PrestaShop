@@ -36,17 +36,11 @@ class UpdateCartCarrierCommand
         $this->newCarrierId = $newCarrierId;
     }
 
-    /**
-     * @return CartId
-     */
     public function getCartId(): CartId
     {
         return $this->cartId;
     }
 
-    /**
-     * @return int
-     */
     public function getNewCarrierId(): int
     {
         return $this->newCarrierId;

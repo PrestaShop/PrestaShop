@@ -33,12 +33,6 @@ class RelatedProduct
      */
     private $imageUrl;
 
-    /**
-     * @param int $productId
-     * @param string $name
-     * @param string $reference
-     * @param string $imageUrl
-     */
     public function __construct(
         int $productId,
         string $name,
@@ -51,33 +45,21 @@ class RelatedProduct
         $this->imageUrl = $imageUrl;
     }
 
-    /**
-     * @return int
-     */
     public function getProductId(): int
     {
         return $this->productId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
     public function getReference(): string
     {
         return $this->reference;
     }
 
-    /**
-     * @return string
-     */
     public function getImageUrl(): string
     {
         return $this->imageUrl;

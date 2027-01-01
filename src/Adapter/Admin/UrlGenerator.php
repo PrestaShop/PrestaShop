@@ -36,9 +36,6 @@ class UrlGenerator implements UrlGeneratorInterface
 
     /**
      * Constructor.
-     *
-     * @param LegacyContext $legacyContext
-     * @param Router $router
      */
     public function __construct(LegacyContext $legacyContext, Router $router)
     {
@@ -50,8 +47,6 @@ class UrlGenerator implements UrlGeneratorInterface
      * @param string $name
      * @param array $parameters
      * @param int $referenceType
-     *
-     * @return string
      */
     public function generate($name, $parameters = [], $referenceType = self::ABSOLUTE_PATH): string
     {

@@ -24,9 +24,6 @@ final class RemoveAllCombinationImagesHandler implements RemoveAllCombinationIma
      */
     private $combinationImagesUpdater;
 
-    /**
-     * @param CombinationImagesUpdater $combinationImagesUpdater
-     */
     public function __construct(CombinationImagesUpdater $combinationImagesUpdater)
     {
         $this->combinationImagesUpdater = $combinationImagesUpdater;

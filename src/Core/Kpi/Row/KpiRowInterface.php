@@ -15,8 +15,6 @@ interface KpiRowInterface
 {
     /**
      * Add a KPI to this row.
-     *
-     * @param KpiInterface $kpi
      */
     public function addKpi(KpiInterface $kpi);
 

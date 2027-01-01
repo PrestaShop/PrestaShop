@@ -21,8 +21,6 @@ class ShipmentId
     private $shipmentId;
 
     /**
-     * @param int $shipmentId
-     *
      * @throws ShipmentException
      */
     public function __construct(int $shipmentId)
@@ -34,9 +32,6 @@ class ShipmentId
         $this->shipmentId = $shipmentId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->shipmentId;

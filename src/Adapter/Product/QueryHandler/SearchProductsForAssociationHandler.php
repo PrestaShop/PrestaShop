@@ -29,10 +29,6 @@ class SearchProductsForAssociationHandler implements SearchProductsForAssociatio
      */
     private $productImagePathFactory;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param ProductImagePathFactory $productImagePathFactory
-     */
     public function __construct(
         ProductRepository $productRepository,
         ProductImagePathFactory $productImagePathFactory
@@ -61,11 +57,6 @@ class SearchProductsForAssociationHandler implements SearchProductsForAssociatio
         return $productsForAssociation;
     }
 
-    /**
-     * @param array $foundProduct
-     *
-     * @return ProductForAssociation
-     */
     private function createResult(array $foundProduct): ProductForAssociation
     {
         if (empty($foundProduct['id_image'])) {

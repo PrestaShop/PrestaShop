@@ -30,12 +30,6 @@ class GenerateByStatusType extends TranslatorAwareType
      */
     private $orderStateChoiceProvider;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param FormChoiceProviderInterface $orderStateChoiceProvider
-     * @param array $orderCountsByState
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

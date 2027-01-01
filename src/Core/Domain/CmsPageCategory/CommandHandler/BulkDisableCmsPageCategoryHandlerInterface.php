@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Command\BulkDisableCmsPage
  */
 interface BulkDisableCmsPageCategoryHandlerInterface
 {
-    /**
-     * @param BulkDisableCmsPageCategoryCommand $command
-     */
     public function handle(BulkDisableCmsPageCategoryCommand $command);
 }

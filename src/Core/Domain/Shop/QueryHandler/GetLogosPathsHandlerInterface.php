@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\QueryResult\LogosPaths;
 interface GetLogosPathsHandlerInterface
 {
     /**
-     * @param GetLogosPaths $query
-     *
      * @return LogosPaths
      */
     public function handle(GetLogosPaths $query);

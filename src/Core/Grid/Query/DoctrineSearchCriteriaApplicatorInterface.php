@@ -17,18 +17,12 @@ interface DoctrineSearchCriteriaApplicatorInterface
     /**
      * Apply pagination on query builder.
      *
-     * @param SearchCriteriaInterface $searchCriteria
-     * @param QueryBuilder $queryBuilder
-     *
      * @return self
      */
     public function applyPagination(SearchCriteriaInterface $searchCriteria, QueryBuilder $queryBuilder);
 
     /**
      * Apply sorting on query builder.
-     *
-     * @param SearchCriteriaInterface $searchCriteria
-     * @param QueryBuilder $queryBuilder
      *
      * @return self
      */
@@ -39,8 +33,6 @@ interface DoctrineSearchCriteriaApplicatorInterface
      * Useful when the requested sorting may lead to non-deterministic results
      * (e.g. same values across many rows), so it appends a tie-breaker.
      *
-     * @param SearchCriteriaInterface $searchCriteria
-     * @param QueryBuilder $queryBuilder
      * @param string $alias The root alias used in the query (e.g. "a")
      * @param string $primaryKey The primary key field name (e.g. "id")
      *

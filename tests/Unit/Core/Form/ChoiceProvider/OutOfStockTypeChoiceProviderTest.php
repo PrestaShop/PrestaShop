@@ -14,10 +14,6 @@ use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\OutOfStockTypeChoiceProvider;
 
 class OutOfStockTypeChoiceProviderTest extends ChoiceProviderTestCase
 {
-    /**
-     * @param bool $outOfStockAvailable
-     * @param array $expectedChoices
-     */
     #[DataProvider('getExpectedChoices')]
     public function testItProvidesChoicesAsExpected(bool $outOfStockAvailable, array $expectedChoices): void
     {
@@ -34,9 +30,6 @@ class OutOfStockTypeChoiceProviderTest extends ChoiceProviderTestCase
         $this->assertEquals($expectedChoices, $choiceProvider->getChoices());
     }
 
-    /**
-     * @return Generator
-     */
     public function getExpectedChoices(): Generator
     {
         yield [

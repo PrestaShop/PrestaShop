@@ -19,12 +19,6 @@ class MinimalQuantityException extends CartException
      */
     protected $minimalQuantity;
 
-    /**
-     * @param string $message
-     * @param int $minimalQuantity
-     * @param int $code
-     * @param Throwable|null $previous
-     */
     public function __construct(string $message, int $minimalQuantity, int $code = 0, ?Throwable $previous = null)
     {
         parent::__construct($message, $code, $previous);
@@ -32,9 +26,6 @@ class MinimalQuantityException extends CartException
         $this->minimalQuantity = $minimalQuantity;
     }
 
-    /**
-     * @return int
-     */
     public function getMinimalQuantity(): int
     {
         return $this->minimalQuantity;

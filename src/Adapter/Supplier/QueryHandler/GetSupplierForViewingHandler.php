@@ -36,10 +36,6 @@ final class GetSupplierForViewingHandler implements GetSupplierForViewingHandler
      */
     private $defaultCurrencyId;
 
-    /**
-     * @param Locale $locale
-     * @param int $defaultCurrencyId
-     */
     public function __construct(
         Locale $locale,
         int $defaultCurrencyId
@@ -65,8 +61,6 @@ final class GetSupplierForViewingHandler implements GetSupplierForViewingHandler
     }
 
     /**
-     * @param SupplierId $supplierId
-     *
      * @return Supplier
      *
      * @throws SupplierNotFoundException
@@ -85,9 +79,6 @@ final class GetSupplierForViewingHandler implements GetSupplierForViewingHandler
     }
 
     /**
-     * @param Supplier $supplier
-     * @param LanguageId $languageId
-     *
      * @return array
      *
      * @throws LocalizationException
@@ -119,9 +110,6 @@ final class GetSupplierForViewingHandler implements GetSupplierForViewingHandler
     }
 
     /**
-     * @param Product $product
-     * @param Supplier $supplier
-     *
      * @return array<string, mixed>
      *
      * @throws LocalizationException
@@ -150,10 +138,6 @@ final class GetSupplierForViewingHandler implements GetSupplierForViewingHandler
     }
 
     /**
-     * @param Product $product
-     * @param Supplier $supplier
-     * @param LanguageId $languageId
-     *
      * @return array<int, array<string, mixed>>
      *
      * @throws LocalizationException
@@ -203,8 +187,6 @@ final class GetSupplierForViewingHandler implements GetSupplierForViewingHandler
 
     /**
      * @param array<string, mixed> $attributesInfo
-     *
-     * @return string
      */
     private function buildCombinationName(array $attributesInfo): string
     {

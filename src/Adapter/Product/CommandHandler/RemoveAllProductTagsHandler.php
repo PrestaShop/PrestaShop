@@ -27,10 +27,6 @@ final class RemoveAllProductTagsHandler implements RemoveAllProductTagsHandlerIn
      */
     private $productTagUpdater;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param ProductTagUpdater $productTagUpdater
-     */
     public function __construct(
         ProductRepository $productRepository,
         ProductTagUpdater $productTagUpdater

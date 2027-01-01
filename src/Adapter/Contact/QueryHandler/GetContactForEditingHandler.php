@@ -29,9 +29,6 @@ final class GetContactForEditingHandler implements GetContactForEditingHandlerIn
      */
     private $stringArrayToIntegerArrayDataTransformer;
 
-    /**
-     * @param DataTransformerInterface $stringArrayToIntegerArrayDataTransformer
-     */
     public function __construct(DataTransformerInterface $stringArrayToIntegerArrayDataTransformer)
     {
         $this->stringArrayToIntegerArrayDataTransformer = $stringArrayToIntegerArrayDataTransformer;

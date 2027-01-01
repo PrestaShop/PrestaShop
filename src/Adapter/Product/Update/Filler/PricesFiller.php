@@ -29,10 +29,6 @@ class PricesFiller implements ProductFillerInterface
      */
     private $configuration;
 
-    /**
-     * @param NumberExtractor $numberExtractor
-     * @param Configuration $configuration
-     */
     public function __construct(
         NumberExtractor $numberExtractor,
         Configuration $configuration
@@ -78,12 +74,6 @@ class PricesFiller implements ProductFillerInterface
     /**
      * Wraps following properties filling: price, unit_price, unit_price_ratio, wholesale_price
      * as most of them (price, unit_price, unit_price_ratio) are highly coupled & depends on each other
-     *
-     * @param Product $product
-     * @param DecimalNumber|null $price
-     * @param DecimalNumber|null $unitPrice
-     * @param DecimalNumber|null $wholesalePrice
-     * @param ShopConstraint $shopConstraint
      *
      * @return string[] updatable properties
      */
@@ -132,14 +122,6 @@ class PricesFiller implements ProductFillerInterface
         return $updatableProperties;
     }
 
-    /**
-     * @param DecimalNumber|null $price
-     * @param DecimalNumber|null $ecotax
-     * @param Product $product
-     * @param ShopConstraint $shopConstraint
-     *
-     * @return DecimalNumber
-     */
     private function getProductFinalPrice(
         ?DecimalNumber $price,
         ?DecimalNumber $ecotax,
@@ -158,11 +140,6 @@ class PricesFiller implements ProductFillerInterface
         return $price->plus($ecotax);
     }
 
-    /**
-     * @param Product $product
-     * @param DecimalNumber|null $price
-     * @param DecimalNumber|null $unitPrice
-     */
     private function fillUnitPriceRatio(Product $product, ?DecimalNumber $price, ?DecimalNumber $unitPrice): void
     {
         $price = $price ?: $this->numberExtractor->extract($product, 'price');
@@ -173,11 +150,6 @@ class PricesFiller implements ProductFillerInterface
         $this->setUnitPriceRatio($product, $price, $unitPrice);
     }
 
-    /**
-     * @param Product $product
-     * @param DecimalNumber $price
-     * @param DecimalNumber $unitPrice
-     */
     private function setUnitPriceRatio(Product $product, DecimalNumber $price, DecimalNumber $unitPrice): void
     {
         // If unit price or price is zero, then reset ratio to zero too

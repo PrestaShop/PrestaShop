@@ -47,12 +47,6 @@ final class OutstandingGridDefinitionFactory extends AbstractGridDefinitionFacto
      */
     private $contextDateFormat;
 
-    /**
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param ConfigurationInterface $configuration
-     * @param int $languageId
-     * @param string $contextDateFormat
-     */
     public function __construct(
         HookDispatcherInterface $hookDispatcher,
         ConfigurationInterface $configuration,

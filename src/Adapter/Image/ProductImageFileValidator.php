@@ -31,8 +31,6 @@ class ProductImageFileValidator extends ImageValidator
     }
 
     /**
-     * @param string $filePath
-     *
      * @throws UploadedImageSizeException
      */
     public function assertFileUploadLimits(string $filePath): void

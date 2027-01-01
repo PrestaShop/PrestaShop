@@ -32,8 +32,6 @@ final class PageLayoutCustomizationFormFactory implements PageLayoutCustomizatio
     private $shopThemeName;
 
     /**
-     * @param FormFactoryInterface $formFactory
-     * @param ThemeRepository $themeRepository
      * @param string $shopThemeName
      */
     public function __construct(
@@ -61,7 +59,6 @@ final class PageLayoutCustomizationFormFactory implements PageLayoutCustomizatio
     }
 
     /**
-     * @param Theme $theme
      * @param LayoutCustomizationPage[] $customizationPages
      *
      * @return array

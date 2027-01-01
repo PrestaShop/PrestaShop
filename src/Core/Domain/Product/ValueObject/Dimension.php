@@ -18,8 +18,6 @@ class Dimension
     private $decimalValue;
 
     /**
-     * @param string $value
-     *
      * @throws DomainConstraintException
      */
     public function __construct(
@@ -28,17 +26,12 @@ class Dimension
         $this->setDecimalValue($value);
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getDecimalValue(): DecimalNumber
     {
         return $this->decimalValue;
     }
 
     /**
-     * @param string $rawValue
-     *
      * @throws DomainConstraintException
      */
     private function setDecimalValue(string $rawValue): void

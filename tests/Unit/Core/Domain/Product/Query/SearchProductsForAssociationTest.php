@@ -21,12 +21,6 @@ class SearchProductsForAssociationTest extends TestCase
     private const LANGUAGE_ID = 42;
     private const SHOP_ID = 51;
 
-    /**
-     * @param string $phrase
-     * @param int $languageId
-     * @param int $shopId
-     * @param int|null $limit
-     */
     #[DataProvider('getValidParameters')]
     public function testValidQuery(string $phrase, int $languageId, int $shopId, ?int $limit): void
     {
@@ -61,13 +55,6 @@ class SearchProductsForAssociationTest extends TestCase
         ];
     }
 
-    /**
-     * @param string $phrase
-     * @param int $languageId
-     * @param int $shopId
-     * @param int|null $limit
-     * @param int $errorCode
-     */
     #[DataProvider('getInvalidParameters')]
     public function testInvalidQuery(string $phrase, int $languageId, int $shopId, ?int $limit, string $exceptionClass, int $errorCode): void
     {

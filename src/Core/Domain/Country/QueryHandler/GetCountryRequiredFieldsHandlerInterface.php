@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Country\QueryResult\CountryRequiredFields;
  */
 interface GetCountryRequiredFieldsHandlerInterface
 {
-    /**
-     * @param GetCountryRequiredFields $query
-     *
-     * @return CountryRequiredFields
-     */
     public function handle(GetCountryRequiredFields $query): CountryRequiredFields;
 }

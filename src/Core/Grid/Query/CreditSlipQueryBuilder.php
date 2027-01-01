@@ -26,10 +26,7 @@ final class CreditSlipQueryBuilder extends AbstractDoctrineQueryBuilder
     private $contextShopIds;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param array $contextShopIds
      */
     public function __construct(
         Connection $connection,
@@ -78,8 +75,6 @@ final class CreditSlipQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * Gets query builder with the common sql for credit slip listing.
      *
-     * @param array $filters
-     *
      * @return QueryBuilder
      */
     private function getQueryBuilder(array $filters)
@@ -101,10 +96,6 @@ final class CreditSlipQueryBuilder extends AbstractDoctrineQueryBuilder
         return $qb;
     }
 
-    /**
-     * @param QueryBuilder $qb
-     * @param array $filters
-     */
     private function applyFilters(QueryBuilder $qb, array $filters)
     {
         $availableFiltersMap = [

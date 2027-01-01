@@ -30,11 +30,6 @@ class DeleteTagHandler implements DeleteTagHandlerInterface
         $tag->delete();
     }
 
-    /**
-     * @param TagId $tagId
-     *
-     * @return Tag
-     */
     protected function getLegacyTag(TagId $tagId): Tag
     {
         $tag = new Tag($tagId->getValue());

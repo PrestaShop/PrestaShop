@@ -26,9 +26,6 @@ class TagType extends AbstractType
      */
     private $languagesChoices;
 
-    /**
-     * @param array $languagesChoices
-     */
     public function __construct(
         array $languagesChoices,
         TranslatorInterface $translator,

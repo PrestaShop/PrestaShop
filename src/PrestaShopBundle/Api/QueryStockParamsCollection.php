@@ -9,8 +9,6 @@ namespace PrestaShopBundle\Api;
 class QueryStockParamsCollection extends QueryParamsCollection
 {
     /**
-     * @param array $queryParams
-     *
      * @return array|mixed
      */
     protected function parseOrderParams(array $queryParams)

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Command\BulkEnableCustomerCommand
  */
 interface BulkEnableCustomerHandlerInterface
 {
-    /**
-     * @param BulkEnableCustomerCommand $command
-     */
     public function handle(BulkEnableCustomerCommand $command);
 }

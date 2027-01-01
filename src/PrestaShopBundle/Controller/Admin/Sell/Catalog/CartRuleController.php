@@ -21,10 +21,6 @@ class CartRuleController extends PrestaShopAdminController
 {
     /**
      * Searches for cart rules by provided search phrase
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) || is_granted('create', 'AdminOrders')")]
     public function searchAction(Request $request): JsonResponse

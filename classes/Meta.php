@@ -226,8 +226,6 @@ class MetaCore extends ObjectModel
     /**
      * Delete selection.
      *
-     * @param array $selection
-     *
      * @return bool
      */
     public function deleteSelection(array $selection)
@@ -545,10 +543,6 @@ class MetaCore extends ObjectModel
 
     /**
      * Add page number to title
-     *
-     * @param string $title
-     *
-     * @return string
      */
     public static function paginateTitle(string $title): string
     {
@@ -576,10 +570,6 @@ class MetaCore extends ObjectModel
 
     /**
      * Convert HTML content to a plain text meta description fallback and trim it to the SEO field limit.
-     *
-     * @param string $description
-     *
-     * @return string
      */
     protected static function getMetaDescriptionFallback(string $description): string
     {

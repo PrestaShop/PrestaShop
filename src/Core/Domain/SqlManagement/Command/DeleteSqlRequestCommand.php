@@ -18,9 +18,6 @@ class DeleteSqlRequestCommand
      */
     private $sqlRequestId;
 
-    /**
-     * @param int|SqlRequestId $sqlRequestId
-     */
     public function __construct(int|SqlRequestId $sqlRequestId)
     {
         $this->setSqlRequestId($sqlRequestId instanceof SqlRequestId ? $sqlRequestId : new SqlRequestId($sqlRequestId));

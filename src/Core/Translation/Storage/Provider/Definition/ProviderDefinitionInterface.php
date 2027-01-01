@@ -41,9 +41,6 @@ interface ProviderDefinitionInterface
         self::TYPE_THEMES,
     ];
 
-    /**
-     * @return string
-     */
     public function getType(): string;
 
     /**

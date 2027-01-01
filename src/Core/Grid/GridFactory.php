@@ -19,12 +19,6 @@ use Symfony\Component\DependencyInjection\Container;
  */
 class GridFactory implements GridFactoryInterface
 {
-    /**
-     * @param GridDefinitionFactoryInterface $definitionFactory
-     * @param GridDataFactoryInterface $dataFactory
-     * @param GridFilterFormFactoryInterface $filterFormFactory
-     * @param HookDispatcherInterface $hookDispatcher
-     */
     public function __construct(
         protected readonly GridDefinitionFactoryInterface $definitionFactory,
         protected readonly GridDataFactoryInterface $dataFactory,

@@ -21,8 +21,6 @@ class FeatureValueId
     private $featureValueId;
 
     /**
-     * @param int $featureValueId
-     *
      * @throws InvalidFeatureValueIdException
      */
     public function __construct(int $featureValueId)
@@ -32,17 +30,12 @@ class FeatureValueId
         $this->featureValueId = $featureValueId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->featureValueId;
     }
 
     /**
-     * @param int $featureValueId
-     *
      * @throws InvalidFeatureValueIdException
      */
     private function assertIsGreaterThanZero(int $featureValueId)

@@ -16,10 +16,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Supplier\QueryResult\AssociatedSup
  */
 interface GetAssociatedSuppliersHandlerInterface
 {
-    /**
-     * @param GetAssociatedSuppliers $query
-     *
-     * @return AssociatedSuppliers
-     */
     public function handle(GetAssociatedSuppliers $query): AssociatedSuppliers;
 }

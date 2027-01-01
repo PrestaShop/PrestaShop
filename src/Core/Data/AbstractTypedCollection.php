@@ -26,8 +26,6 @@ abstract class AbstractTypedCollection extends ArrayCollection
     /**
      * AbstractTypedCollection constructor.
      *
-     * @param array $elements
-     *
      * @throws TypeException
      */
     public function __construct(array $elements = [])
@@ -53,8 +51,6 @@ abstract class AbstractTypedCollection extends ArrayCollection
     /**
      * @param mixed $offset
      * @param mixed $value
-     *
-     * @return void
      *
      * @throws TypeException
      */
@@ -121,8 +117,6 @@ abstract class AbstractTypedCollection extends ArrayCollection
     }
 
     /**
-     * @param array $elements
-     *
      * @throws TypeException
      */
     private function checkElementsType(array $elements)

@@ -24,8 +24,6 @@ final class WebserviceKeyStatusModifier
 
     /**
      * WebserviceKeyStatusModifier constructor.
-     *
-     * @param TranslatorInterface $translator
      */
     public function __construct(TranslatorInterface $translator)
     {
@@ -72,7 +70,6 @@ final class WebserviceKeyStatusModifier
     /**
      * Updates status for multiple fields.
      *
-     * @param array $columnIds
      * @param bool $status
      *
      * @return bool

@@ -23,8 +23,6 @@ class EmployeeOptionsType extends TranslatorAwareType
     private $canOptionsBeChanged;
 
     /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
      * @param bool $canOptionsBeChanged
      */
     public function __construct(

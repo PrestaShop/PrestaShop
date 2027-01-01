@@ -78,8 +78,6 @@ abstract class QueryParamsCollection
     }
 
     /**
-     * @param Request $request
-     *
      * @return $this
      */
     public function fromRequest(Request $request)
@@ -94,12 +92,6 @@ abstract class QueryParamsCollection
         return $this;
     }
 
-    /**
-     * @param array $queryParams
-     * @param array $allParams
-     *
-     * @return $this
-     */
     public function fromArray(array $queryParams, array $allParams = []): QueryParamsCollection
     {
         $queryParams = $this->excludeUnknownParams($queryParams);
@@ -115,8 +107,6 @@ abstract class QueryParamsCollection
     }
 
     /**
-     * @param array $queryParams
-     *
      * @return mixed
      */
     protected function excludeUnknownParams(array $queryParams)
@@ -138,9 +128,6 @@ abstract class QueryParamsCollection
     }
 
     /**
-     * @param array $queryParams
-     * @param Request $request
-     *
      * @return array
      */
     protected function parseFilterParams(array $queryParams, Request $request)
@@ -154,10 +141,7 @@ abstract class QueryParamsCollection
     }
 
     /**
-     * @param array $queryParams
      * @param array<array|string|int> $allParameters
-     *
-     * @return array
      */
     protected function parseFilterParamsArray(array $queryParams, array $allParameters): array
     {
@@ -190,8 +174,6 @@ abstract class QueryParamsCollection
     abstract protected function getValidFilterParams();
 
     /**
-     * @param array $queryParams
-     *
      * @return array
      */
     protected function parsePaginationParams(array $queryParams)
@@ -234,8 +216,6 @@ abstract class QueryParamsCollection
     }
 
     /**
-     * @param array $queryParams
-     *
      * @return array|mixed
      */
     protected function parseOrderParams(array $queryParams)
@@ -342,7 +322,6 @@ abstract class QueryParamsCollection
     /**
      * @param int|array<int> $value
      * @param string $column
-     * @param array $filters
      *
      * @return array
      */
@@ -482,8 +461,6 @@ abstract class QueryParamsCollection
     }
 
     /**
-     * @param array $filters
-     *
      * @return array
      */
     protected function appendSqlCategoryFilter(array $filters)
@@ -513,7 +490,6 @@ abstract class QueryParamsCollection
     }
 
     /**
-     * @param array $filters
      * @param int|array<int> $dateAdd
      *
      * @return array
@@ -559,7 +535,6 @@ abstract class QueryParamsCollection
     }
 
     /**
-     * @param array $filters
      * @param string|int $active
      *
      * @return array
@@ -589,7 +564,6 @@ abstract class QueryParamsCollection
     }
 
     /**
-     * @param array $filters
      * @param int|array<int> $attributes
      *
      * @return array
@@ -637,7 +611,6 @@ abstract class QueryParamsCollection
     }
 
     /**
-     * @param array $filters
      * @param int|array<int> $attributes
      *
      * @return array

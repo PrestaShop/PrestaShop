@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\DuplicateOrderCartCommand;
 interface DuplicateOrderCartHandlerInterface
 {
     /**
-     * @param DuplicateOrderCartCommand $command
-     *
      * @return CartId Duplicated cart id
      */
     public function handle(DuplicateOrderCartCommand $command);

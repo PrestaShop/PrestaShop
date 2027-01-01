@@ -26,17 +26,11 @@ class LegacyParametersListener
      */
     private $converter;
 
-    /**
-     * @param LegacyParametersConverter $converter
-     */
     public function __construct(LegacyParametersConverter $converter)
     {
         $this->converter = $converter;
     }
 
-    /**
-     * @param RequestEvent $event
-     */
     public function onKernelRequest(RequestEvent $event)
     {
         if (!$event->isMainRequest()) {

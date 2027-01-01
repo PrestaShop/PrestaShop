@@ -16,8 +16,5 @@ use PrestaShop\PrestaShop\Core\Domain\ExtraProperty\Command\UpdateExtraPropertyD
  */
 interface UpdateExtraPropertyDefinitionHandlerInterface
 {
-    /**
-     * @param UpdateExtraPropertyDefinitionCommand $command
-     */
     public function handle(UpdateExtraPropertyDefinitionCommand $command): void;
 }

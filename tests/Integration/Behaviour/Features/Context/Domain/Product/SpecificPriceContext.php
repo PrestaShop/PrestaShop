@@ -43,10 +43,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 {
     /**
      * @Transform table:specific price detail,value
-     *
-     * @param TableNode $tableNode
-     *
-     * @return SpecificPriceForEditing
      */
     public function transformSpecificPrice(TableNode $tableNode): SpecificPriceForEditing
     {
@@ -84,11 +80,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
         );
     }
 
-    /**
-     * @param TableNode $tableNode
-     *
-     * @return SpecificPriceList
-     */
     private function transformSpecificPriceList(TableNode $tableNode): SpecificPriceList
     {
         $dataRows = $tableNode->getColumnsHash();
@@ -120,10 +111,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 
     /**
      * @When I add a specific price :specificPriceReference to product :productReference with following details:
-     *
-     * @param string $specificPriceReference
-     * @param string $productReference
-     * @param TableNode $tableNode
      */
     public function addSpecificPrice(string $specificPriceReference, string $productReference, TableNode $tableNode): void
     {
@@ -143,9 +130,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 
     /**
      * @When I edit specific price ":specificPriceReference" with following details:
-     *
-     * @param string $specificPriceReference
-     * @param TableNode $tableNode
      */
     public function editSpecificPrice(string $specificPriceReference, TableNode $tableNode): void
     {
@@ -160,8 +144,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 
     /**
      * @When I delete specific price ":specificPriceReference"
-     *
-     * @param string $specificPriceReference
      */
     public function deleteSpecificPrice(string $specificPriceReference): void
     {
@@ -175,9 +157,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have :expectedCount specific prices
-     *
-     * @param string $productReference
-     * @param int $expectedCount
      */
     public function countProductSpecificPrices(string $productReference, int $expectedCount): void
     {
@@ -194,9 +173,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 
     /**
      * @Then specific price :specificPriceReference should have following details:
-     *
-     * @param string $specificPriceReference
-     * @param SpecificPriceForEditing $expectedSpecificPrice
      *
      * @see transformSpecificPrice for TablenNode to SpecificPrice transformation
      */
@@ -257,10 +233,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 
     /**
      * @Then product ":productReference" should have following list of specific prices in ":langIso" language:
-     *
-     * @param string $productReference
-     * @param string $langIso
-     * @param TableNode $tableNode
      */
     public function assertSpecificPriceList(string $productReference, string $langIso, TableNode $tableNode): void
     {
@@ -338,8 +310,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 
     /**
      * @Then I should get error that specific price :fieldName is invalid
-     *
-     * @param string $fieldName
      */
     public function assertConstraintError(string $fieldName): void
     {
@@ -375,11 +345,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
         );
     }
 
-    /**
-     * @param string $fieldName
-     *
-     * @return int
-     */
     private function getConstraintErrorCode(string $fieldName): int
     {
         $constraintErrorFieldMap = [
@@ -402,11 +367,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
     }
 
     /**
-     * @param int $productId
-     * @param TableNode $tableNode
-     *
-     * @return AddSpecificPriceCommand
-     *
      * @throws DomainConstraintException
      * @throws ProductConstraintException
      */
@@ -452,12 +412,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
         return $addCommand;
     }
 
-    /**
-     * @param int $specificPriceId
-     * @param TableNode $tableNode
-     *
-     * @return EditSpecificPriceCommand
-     */
     private function createEditSpecificPriceCommand(int $specificPriceId, TableNode $tableNode): EditSpecificPriceCommand
     {
         $dataRows = $tableNode->getRowsHash();
@@ -503,11 +457,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
         return $editCommand;
     }
 
-    /**
-     * @param string $input
-     *
-     * @return DateTimeInterface
-     */
     private function getDateTime(string $input): DateTimeInterface
     {
         return DateTimeUtil::buildNullableDateTime($input);
@@ -515,11 +464,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
 
     /**
      * When editing the id fields can be 0 (if we leave it empty it acts as reset action)
-     *
-     * @param array $dataRows
-     * @param string $fieldId
-     *
-     * @return int
      */
     private function getNullableIdForEdit(array $dataRows, string $fieldId): int
     {
@@ -530,12 +474,6 @@ class SpecificPriceContext extends AbstractProductFeatureContext
         return $this->getStoredId($dataRows, $fieldId);
     }
 
-    /**
-     * @param array $dataRows
-     * @param string $fieldId
-     *
-     * @return int|null
-     */
     private function getStoredId(array $dataRows, string $fieldId): ?int
     {
         if (empty($dataRows[$fieldId])) {

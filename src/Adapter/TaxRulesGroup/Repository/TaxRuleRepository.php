@@ -23,10 +23,6 @@ use TaxRule;
 class TaxRuleRepository extends AbstractObjectModelRepository
 {
     /**
-     * @param TaxRuleId $taxRuleId
-     *
-     * @return TaxRule
-     *
      * @throws CoreException
      * @throws TaxRuleNotFoundException
      */
@@ -43,8 +39,6 @@ class TaxRuleRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param TaxRuleId $taxRuleId
-     *
      * @throws CoreException
      * @throws TaxRuleNotFoundException
      */
@@ -58,10 +52,6 @@ class TaxRuleRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param TaxRule $taxRule
-     *
-     * @return TaxRuleId
-     *
      * @throws CannotAddTaxRuleException
      */
     public function add(TaxRule $taxRule): TaxRuleId
@@ -72,8 +62,6 @@ class TaxRuleRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param TaxRule $taxRule
-     *
      * @throws CannotUpdateTaxRuleException
      */
     public function update(TaxRule $taxRule): void
@@ -82,8 +70,6 @@ class TaxRuleRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param TaxRule $taxRule
-     *
      * @throws CannotDeleteTaxRuleException
      */
     public function delete(TaxRule $taxRule): void

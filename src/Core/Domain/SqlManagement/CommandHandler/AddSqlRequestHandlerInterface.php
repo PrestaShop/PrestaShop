@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\ValueObject\SqlRequestId;
 interface AddSqlRequestHandlerInterface
 {
     /**
-     * @param AddSqlRequestCommand $command
-     *
      * @return SqlRequestId
      */
     public function handle(AddSqlRequestCommand $command);

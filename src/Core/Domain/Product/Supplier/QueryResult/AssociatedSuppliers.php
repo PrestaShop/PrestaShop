@@ -24,7 +24,6 @@ class AssociatedSuppliers
     private $supplierIds;
 
     /**
-     * @param int $defaultSupplierId
      * @param int[] $supplierIds
      */
     public function __construct(int $defaultSupplierId, array $supplierIds)
@@ -33,9 +32,6 @@ class AssociatedSuppliers
         $this->supplierIds = $supplierIds;
     }
 
-    /**
-     * @return int
-     */
     public function getDefaultSupplierId(): int
     {
         return $this->defaultSupplierId;

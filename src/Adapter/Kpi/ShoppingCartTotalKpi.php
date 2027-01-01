@@ -28,9 +28,6 @@ final class ShoppingCartTotalKpi implements KpiInterface
      */
     private $options;
 
-    /**
-     * @param Locale $locale
-     */
     public function __construct(Locale $locale)
     {
         $this->locale = $locale;
@@ -61,8 +58,6 @@ final class ShoppingCartTotalKpi implements KpiInterface
 
     /**
      * Sets options for Kpi
-     *
-     * @param array $options
      */
     public function setOptions(array $options)
     {

@@ -27,7 +27,6 @@ class AddFeatureValueCommand
     private $localizedValues;
 
     /**
-     * @param int $featureId
      * @param string[] $localizedValues
      */
     public function __construct(int $featureId, array $localizedValues)
@@ -36,17 +35,11 @@ class AddFeatureValueCommand
         $this->localizedValues = $localizedValues;
     }
 
-    /**
-     * @return FeatureId
-     */
     public function getFeatureId(): FeatureId
     {
         return $this->featureId;
     }
 
-    /**
-     * @return array
-     */
     public function getLocalizedValues(): array
     {
         return $this->localizedValues;

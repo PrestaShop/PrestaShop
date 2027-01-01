@@ -27,7 +27,6 @@ class AddTaxCommand
     private $enabled;
 
     /**
-     * @param array $localizedNames
      * @param float $rate
      * @param bool $enabled
      */

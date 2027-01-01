@@ -38,11 +38,6 @@ class FeatureControllerTest extends FormGridControllerTestCase
         return $features->count();
     }
 
-    /**
-     * @param int $initialEntityCount
-     *
-     * @return int
-     */
     #[Depends('testIndex')]
     public function testCreate(int $initialEntityCount): int
     {
@@ -72,11 +67,6 @@ class FeatureControllerTest extends FormGridControllerTestCase
         return $createdFeatureId;
     }
 
-    /**
-     * @param int $featureId
-     *
-     * @return int
-     */
     #[Depends('testCreate')]
     public function testEdit(int $featureId): int
     {
@@ -96,11 +86,6 @@ class FeatureControllerTest extends FormGridControllerTestCase
         return $featureId;
     }
 
-    /**
-     * @param int $featureId
-     *
-     * @return int
-     */
     #[Depends('testIndex')]
     #[Depends('testEdit')]
     public function testFilters(int $initialEntityCount, int $featureId): int

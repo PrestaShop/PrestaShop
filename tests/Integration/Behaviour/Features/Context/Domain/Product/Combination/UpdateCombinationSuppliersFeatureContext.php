@@ -20,9 +20,6 @@ class UpdateCombinationSuppliersFeatureContext extends AbstractCombinationFeatur
 {
     /**
      * @When I update following suppliers for combination ":combinationReference":
-     *
-     * @param string $combinationReference
-     * @param TableNode $table
      */
     public function updateCombinationSuppliers(string $combinationReference, TableNode $table): void
     {
@@ -63,9 +60,6 @@ class UpdateCombinationSuppliersFeatureContext extends AbstractCombinationFeatur
 
     /**
      * @Then combination ":combinationReference" should have following suppliers:
-     *
-     * @param string $combinationReference
-     * @param TableNode $table
      */
     public function assertSuppliers(string $combinationReference, TableNode $table): void
     {
@@ -108,8 +102,6 @@ class UpdateCombinationSuppliersFeatureContext extends AbstractCombinationFeatur
 
     /**
      * @Given combination :combinationReference should not have any suppliers assigned
-     *
-     * @param string $combinationReference
      */
     public function assertNoSuppliers(string $combinationReference): void
     {
@@ -120,8 +112,6 @@ class UpdateCombinationSuppliersFeatureContext extends AbstractCombinationFeatur
     }
 
     /**
-     * @param string $combinationReference
-     *
      * @return ProductSupplierForEditing[]
      */
     private function getCombinationSuppliers(string $combinationReference): array

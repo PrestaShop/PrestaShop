@@ -40,12 +40,6 @@ class SearchProductCombinations
      */
     private $limit;
 
-    /**
-     * @param int $productId
-     * @param int $languageId
-     * @param ShopConstraint $shopConstraint
-     * @param string $searchPhrase
-     */
     public function __construct(
         int $productId,
         int $languageId,
@@ -60,41 +54,26 @@ class SearchProductCombinations
         $this->limit = $limit;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return LanguageId
-     */
     public function getLanguageId(): LanguageId
     {
         return $this->languageId;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;
     }
 
-    /**
-     * @return string
-     */
     public function getSearchPhrase(): string
     {
         return $this->searchPhrase;
     }
 
-    /**
-     * @return int
-     */
     public function getLimit(): int
     {
         return $this->limit;

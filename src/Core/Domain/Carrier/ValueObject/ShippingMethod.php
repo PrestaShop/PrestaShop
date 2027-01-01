@@ -39,8 +39,6 @@ class ShippingMethod
     private $value;
 
     /**
-     * @param int $value
-     *
      * @throws CarrierConstraintException
      */
     public function __construct(int $value)
@@ -49,17 +47,12 @@ class ShippingMethod
         $this->value = $value;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;
     }
 
     /**
-     * @param int $value
-     *
      * @throws CarrierConstraintException
      */
     private function assertValue(int $value): void

@@ -32,10 +32,7 @@ final class CatalogPriceRuleQueryBuilder extends AbstractDoctrineQueryBuilder
     private $contextIdLang;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param array $contextShopIds
      * @param int $contextIdLang
      */
     public function __construct(
@@ -93,8 +90,6 @@ final class CatalogPriceRuleQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * Gets query builder with the common sql for catalog price rule listing.
      *
-     * @param array $filters
-     *
      * @return QueryBuilder
      */
     private function getQueryBuilder(array $filters)
@@ -134,10 +129,6 @@ final class CatalogPriceRuleQueryBuilder extends AbstractDoctrineQueryBuilder
         return $qb;
     }
 
-    /**
-     * @param QueryBuilder $qb
-     * @param array $filters
-     */
     private function applyFilters(QueryBuilder $qb, array $filters)
     {
         $allowedFiltersAliasMap = [
@@ -200,8 +191,6 @@ final class CatalogPriceRuleQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * @param string $value
-     *
-     * @return int
      */
     private function findNumberOfDecimals($value): int
     {

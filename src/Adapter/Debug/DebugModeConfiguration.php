@@ -18,11 +18,8 @@ class DebugModeConfiguration implements DataConfigurationInterface
 {
     /**
      * @param DebugMode $debugMode Debug mode manager
-     * @param Configuration $configuration
      * @param string $configDefinesPath Path to the application defines path
-     * @param ClassIndexCacheClearer $classIndexCacheClearer
      * @param DebugProfiling $debugProfiling Debug profiling manager
-     * @param CacheClearerInterface $cacheClearer
      */
     public function __construct(
         private DebugMode $debugMode,
@@ -209,8 +206,6 @@ class DebugModeConfiguration implements DataConfigurationInterface
 
     /**
      * Change Debug profiling value if needed.
-     *
-     * @param bool $enableStatus
      *
      * @return int|null Status of update
      */

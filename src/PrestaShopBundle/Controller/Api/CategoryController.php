@@ -18,8 +18,6 @@ class CategoryController extends ApiController
     public $categoryRepository;
 
     /**
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     public function listCategoriesAction(Request $request)

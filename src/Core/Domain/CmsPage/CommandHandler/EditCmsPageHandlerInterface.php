@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\EditCmsPageCommand;
  */
 interface EditCmsPageHandlerInterface
 {
-    /**
-     * @param EditCmsPageCommand $command
-     */
     public function handle(EditCmsPageCommand $command);
 }

@@ -14,8 +14,6 @@ interface ConfigReaderInterface
      * Read file properties
      *
      * @param string $name The theme name
-     *
-     * @return ArrayFinder|null
      */
     public function read(string $name): ?ArrayFinder;
 }

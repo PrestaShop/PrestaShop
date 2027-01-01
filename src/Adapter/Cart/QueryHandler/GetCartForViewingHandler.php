@@ -184,10 +184,6 @@ final class GetCartForViewingHandler implements GetCartForViewingHandlerInterfac
     }
 
     /**
-     * @param array $products
-     * @param Currency $currency
-     * @param int $languageId
-     *
      * @return array
      */
     private function prepareProductForView(array $products, Currency $currency, int $languageId)
@@ -266,8 +262,6 @@ final class GetCartForViewingHandler implements GetCartForViewingHandlerInterfac
     }
 
     /**
-     * @param Cart $cart
-     *
      * @return array
      */
     private function getCartRulesForView(Cart $cart)

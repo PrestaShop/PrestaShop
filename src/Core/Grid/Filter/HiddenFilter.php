@@ -32,9 +32,6 @@ class HiddenFilter implements FilterInterface
      */
     private $column;
 
-    /**
-     * @param string $name
-     */
     public function __construct(string $name)
     {
         $this->name = $name;

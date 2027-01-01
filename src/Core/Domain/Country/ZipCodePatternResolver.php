@@ -11,23 +11,11 @@ namespace PrestaShop\PrestaShop\Core\Domain\Country;
  */
 final class ZipCodePatternResolver implements ZipCodePatternResolverInterface
 {
-    /**
-     * @param string $format
-     * @param string $isoCode
-     *
-     * @return string
-     */
     public function getRegexPattern(string $format, string $isoCode): string
     {
         return str_replace(['N', 'L', 'C'], ['[0-9]', '[a-zA-Z]', $isoCode], '/^' . $format . '$/ui');
     }
 
-    /**
-     * @param string $format
-     * @param string $isoCode
-     *
-     * @return string
-     */
     public function getHumanReadablePattern(string $format, string $isoCode): string
     {
         return str_replace(['N', 'L',  'C'], ['0', 'A', $isoCode], $format);

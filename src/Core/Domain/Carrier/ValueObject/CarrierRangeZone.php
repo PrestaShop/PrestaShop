@@ -58,8 +58,6 @@ class CarrierRangeZone
     }
 
     /**
-     * @param int $zoneId
-     *
      * @throws CarrierConstraintException
      */
     private function assertZoneId(int $zoneId)
@@ -73,8 +71,6 @@ class CarrierRangeZone
     }
 
     /**
-     * @param array $ranges
-     *
      * @throws CarrierConstraintException
      */
     private function assertRanges(array $ranges)

@@ -20,26 +20,18 @@ class ImageId
      */
     private $value;
 
-    /**
-     * @param int $value
-     */
     public function __construct(int $value)
     {
         $this->assertIntegerIsGreaterThanZero($value);
         $this->value = $value;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;
     }
 
     /**
-     * @param int $value
-     *
      * @throws ProductImageConstraintException
      */
     private function assertIntegerIsGreaterThanZero(int $value): void

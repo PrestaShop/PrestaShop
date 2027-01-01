@@ -258,9 +258,6 @@ class PasswordControllerCore extends FrontController
         }
     }
 
-    /**
-     * @return void
-     */
     public function display(): void
     {
         $this->context->smarty->assign(
@@ -277,9 +274,6 @@ class PasswordControllerCore extends FrontController
         $this->smartyOutputContent($this->template);
     }
 
-    /**
-     * @return array
-     */
     protected function getErrors(): array
     {
         $notifications = $this->prepareNotifications();
@@ -292,9 +286,6 @@ class PasswordControllerCore extends FrontController
         return $errors;
     }
 
-    /**
-     * @return array
-     */
     protected function getSuccesses(): array
     {
         $notifications = $this->prepareNotifications();

@@ -14,8 +14,6 @@ interface BackupCollectionInterface
     /**
      * Add backup to collection.
      *
-     * @param BackupInterface $backup
-     *
      * @return self
      */
     public function add(BackupInterface $backup);

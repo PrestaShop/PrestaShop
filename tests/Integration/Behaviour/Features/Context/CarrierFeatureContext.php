@@ -97,17 +97,12 @@ class CarrierFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @param string $countryName
-     *
-     * @return Country
      */
     public function getCountryWithName($countryName): Country
     {
         return $this->countries[$countryName];
     }
 
-    /**
-     * @param string $countryName
-     */
     public function checkCountryWithNameExists(string $countryName): void
     {
         $this->checkFixtureExists($this->countries, 'Country', $countryName);
@@ -129,19 +124,11 @@ class CarrierFeatureContext extends AbstractPrestaShopFeatureContext
         $this->getSharedStorage()->set($stateName, (int) $state->id);
     }
 
-    /**
-     * @param string $stateName
-     *
-     * @return State
-     */
     public function getStateWithName(string $stateName): State
     {
         return $this->states[$stateName];
     }
 
-    /**
-     * @param string $stateName
-     */
     public function checkStateWithNameExists(string $stateName): void
     {
         $this->checkFixtureExists($this->states, 'State', $stateName);
@@ -179,9 +166,6 @@ class CarrierFeatureContext extends AbstractPrestaShopFeatureContext
         $this->addresses[$addressName]->update();
     }
 
-    /**
-     * @param string $addressName
-     */
     public function checkAddressWithNameExists(string $addressName): void
     {
         $this->checkFixtureExists($this->addresses, 'Address', $addressName);
@@ -246,9 +230,6 @@ class CarrierFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given a carrier :carrierReference with name :carrierName exists
-     *
-     * @param string $carrierReference
-     * @param string $carrierName
      */
     public function checkExistingCarrier(string $carrierReference, string $carrierName)
     {

@@ -124,11 +124,6 @@ class Module implements ModuleInterface
         'date_upd' => null,
     ];
 
-    /**
-     * @param array $attributes
-     * @param array $disk
-     * @param array $database
-     */
     public function __construct(array $attributes = [], array $disk = [], array $database = [])
     {
         $this->attributes = new ParameterBag($this->attributes_default);
@@ -161,9 +156,6 @@ class Module implements ModuleInterface
         $this->attributes->set('price', (array) $this->attributes->get('price'));
     }
 
-    /**
-     * @return LegacyModule|null
-     */
     public function getInstance(): ?LegacyModule
     {
         if (!$this->hasValidInstance()) {
@@ -200,9 +192,6 @@ class Module implements ModuleInterface
         return $this->disk->get('is_valid');
     }
 
-    /**
-     * @return bool
-     */
     public function isActive(): bool
     {
         return (bool) $this->database->get('active');
@@ -440,8 +429,6 @@ class Module implements ModuleInterface
 
     /**
      * Only check if an upgrade is available
-     *
-     * @return bool
      */
     public function hasNewVersionAvailable(): bool
     {

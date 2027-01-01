@@ -26,8 +26,6 @@ final class SqlFilters
      * @param string $filterName
      * @param string $sqlField
      * @param int $comparison
-     *
-     * @return self
      */
     public function addFilter($filterName, $sqlField, $comparison = self::WHERE_STRICT): self
     {
@@ -40,9 +38,6 @@ final class SqlFilters
         return $this;
     }
 
-    /**
-     * @return array
-     */
     public function getFilters(): array
     {
         return $this->filters;

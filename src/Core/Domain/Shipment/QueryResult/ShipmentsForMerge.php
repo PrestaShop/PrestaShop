@@ -15,25 +15,16 @@ class ShipmentsForMerge
     ) {
     }
 
-    /**
-     * @return int
-     */
     public function getId(): int
     {
         return $this->id;
     }
 
-    /**
-     * @return string
-     */
     public function getShipmentName(): string
     {
         return $this->shipmentName;
     }
 
-    /**
-     * @return bool
-     */
     public function getHandleProduct(): bool
     {
         return $this->canHandleProduct;

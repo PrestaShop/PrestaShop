@@ -181,8 +181,6 @@ class CategoryControllerCore extends ProductListingFrontController
 
     /**
      * overrides layout if category is not visible.
-     *
-     * @return bool|string
      */
     public function getLayout(): bool|string
     {
@@ -319,9 +317,6 @@ class CategoryControllerCore extends ProductListingFrontController
         return $breadcrumb;
     }
 
-    /**
-     * @return Category
-     */
     public function getCategory(): Category
     {
         return $this->category;
@@ -330,8 +325,6 @@ class CategoryControllerCore extends ProductListingFrontController
     /**
      * Initializes a set of commonly used variables related to the current page, available for use
      * in the template. @see FrontController::assignGeneralPurposeVariables for more information.
-     *
-     * @return array
      */
     public function getTemplateVarPage(): array
     {
@@ -396,8 +389,6 @@ class CategoryControllerCore extends ProductListingFrontController
     /**
      * Generates structured data for this page. We use a custom implementation different from
      * ProductListingFrontController because we need to handle pages where the category cannot be loaded.
-     *
-     * @return array
      */
     public function getStructuredData(): array
     {

@@ -24,9 +24,6 @@ final class RemoveAllAssociatedProductAttachmentsHandler implements RemoveAllAss
      */
     private $productAttachmentUpdater;
 
-    /**
-     * @param ProductAttachmentUpdater $productAttachmentUpdater
-     */
     public function __construct(
         ProductAttachmentUpdater $productAttachmentUpdater
     ) {

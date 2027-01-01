@@ -696,13 +696,6 @@ class FactoryTest extends TestCase
 
     /**
      * Create LocaleData
-     *
-     * @param string $code
-     * @param string $currencyPattern
-     * @param string $percentPattern
-     * @param string $decimalPattern
-     *
-     * @return Locale
      */
     private function createLocale(
         string $code,

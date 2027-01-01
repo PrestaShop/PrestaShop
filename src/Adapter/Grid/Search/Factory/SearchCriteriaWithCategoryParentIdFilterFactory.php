@@ -55,12 +55,7 @@ final class SearchCriteriaWithCategoryParentIdFilterFactory implements Decorated
     private $requestStack;
 
     /**
-     * @param Configuration $configuration
-     * @param Context $shopContext
-     * @param FeatureInterface $multistoreFeature
-     * @param MultistoreContextCheckerInterface $multistoreContextChecker
      * @param int $contextShopCategoryId
-     * @param RequestStack $requestStack
      */
     public function __construct(
         Configuration $configuration,

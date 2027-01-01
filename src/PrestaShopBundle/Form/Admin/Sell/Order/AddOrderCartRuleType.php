@@ -37,12 +37,6 @@ class AddOrderCartRuleType extends AbstractType
      */
     private $contextLangId;
 
-    /**
-     * @param FormChoiceProviderInterface $orderDiscountTypeChoiceProvider
-     * @param ConfigurableFormChoiceProviderInterface $orderInvoiceByIdChoiceProvider
-     * @param int $contextLangId
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         FormChoiceProviderInterface $orderDiscountTypeChoiceProvider,
         ConfigurableFormChoiceProviderInterface $orderInvoiceByIdChoiceProvider,

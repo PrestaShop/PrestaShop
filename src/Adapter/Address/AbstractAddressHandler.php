@@ -19,8 +19,6 @@ use PrestaShopException;
 abstract class AbstractAddressHandler
 {
     /**
-     * @param AddressId $addressId
-     *
      * @return Address
      *
      * @throws AddressException
@@ -44,10 +42,6 @@ abstract class AbstractAddressHandler
     /**
      * Deletes legacy Address
      *
-     * @param Address $address
-     *
-     * @return bool
-     *
      * @throws AddressException
      */
     protected function deleteAddress(Address $address): bool
@@ -60,8 +54,6 @@ abstract class AbstractAddressHandler
     }
 
     /**
-     * @param Address $address
-     *
      * @throws InvalidAddressFieldException
      * @throws PrestaShopException
      */

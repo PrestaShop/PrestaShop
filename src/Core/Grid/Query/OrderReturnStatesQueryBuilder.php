@@ -26,12 +26,6 @@ final class OrderReturnStatesQueryBuilder extends AbstractDoctrineQueryBuilder
      */
     private $criteriaApplicator;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $criteriaApplicator
-     * @param int $contextLangId
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -79,8 +73,6 @@ final class OrderReturnStatesQueryBuilder extends AbstractDoctrineQueryBuilder
     }
 
     /**
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return QueryBuilder
      */
     private function getOrderReturnStatesQueryBuilder(SearchCriteriaInterface $searchCriteria)
@@ -102,9 +94,6 @@ final class OrderReturnStatesQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Apply filters to order_states query builder.
-     *
-     * @param array $filters
-     * @param QueryBuilder $qb
      */
     private function applyFilters(array $filters, QueryBuilder $qb)
     {
@@ -136,9 +125,6 @@ final class OrderReturnStatesQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Apply sorting so search query builder for order_states.
-     *
-     * @param QueryBuilder $searchQueryBuilder
-     * @param SearchCriteriaInterface $searchCriteria
      */
     private function applySorting(QueryBuilder $searchQueryBuilder, SearchCriteriaInterface $searchCriteria)
     {

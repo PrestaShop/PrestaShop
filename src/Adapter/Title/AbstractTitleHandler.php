@@ -23,10 +23,6 @@ class AbstractTitleHandler
      */
     protected $titleImageUploader;
 
-    /**
-     * @param TitleRepository $titleRepository
-     * @param TitleImageUploader $titleImageUploader
-     */
     public function __construct(TitleRepository $titleRepository, TitleImageUploader $titleImageUploader)
     {
         $this->titleRepository = $titleRepository;

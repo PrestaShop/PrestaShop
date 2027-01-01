@@ -28,9 +28,6 @@ final class ModuleMetaPageNameChoiceProvider implements FormChoiceProviderInterf
 
     /**
      * DefaultPageChoiceProvider constructor.
-     *
-     * @param RequestStack $requestStack
-     * @param MetaDataProviderInterface $dataProvider
      */
     public function __construct(
         RequestStack $requestStack,

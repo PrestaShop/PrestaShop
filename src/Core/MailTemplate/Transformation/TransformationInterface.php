@@ -17,7 +17,6 @@ interface TransformationInterface
 {
     /**
      * @param string $templateContent
-     * @param array $templateVariables
      *
      * @return string
      */
@@ -33,8 +32,6 @@ interface TransformationInterface
     public function getType();
 
     /**
-     * @param LanguageInterface $language
-     *
      * @return $this
      */
     public function setLanguage(LanguageInterface $language);

@@ -28,8 +28,6 @@ class GetProductAttributeGroups
     private $shopConstraint;
 
     /**
-     * @param int $productId
-     *
      * @throws ProductConstraintException
      */
     public function __construct(
@@ -40,17 +38,11 @@ class GetProductAttributeGroups
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

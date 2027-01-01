@@ -20,10 +20,6 @@ class OptionsAssertionFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @Transform table:product option,value
-     *
-     * @param TableNode $tableNode
-     *
-     * @return ProductOptions
      */
     public function transformOptions(TableNode $tableNode): ProductOptions
     {
@@ -42,9 +38,6 @@ class OptionsAssertionFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have following options:
-     *
-     * @param string $productReference
-     * @param ProductOptions $expectedOptions
      */
     public function assertOptionsForDefaultShop(string $productReference, ProductOptions $expectedOptions): void
     {
@@ -53,10 +46,6 @@ class OptionsAssertionFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have following options for shops :shopReferences:
-     *
-     * @param string $productReference
-     * @param ProductOptions $expectedOptions
-     * @param string $shopReferences
      */
     public function assertOptionsForShops(string $productReference, ProductOptions $expectedOptions, string $shopReferences): void
     {
@@ -67,11 +56,6 @@ class OptionsAssertionFeatureContext extends AbstractProductFeatureContext
         }
     }
 
-    /**
-     * @param string $productReference
-     * @param ProductOptions $expectedOptions
-     * @param int $shopId
-     */
     private function assertOptions(string $productReference, ProductOptions $expectedOptions, int $shopId): void
     {
         $properties = [

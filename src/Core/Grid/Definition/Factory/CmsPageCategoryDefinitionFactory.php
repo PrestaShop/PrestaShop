@@ -56,9 +56,6 @@ final class CmsPageCategoryDefinitionFactory extends AbstractFilterableGridDefin
     private $isMultiStoreFeatureUsed;
 
     /**
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param RequestStack $requestStack
-     * @param MultistoreContextCheckerInterface $multistoreContextChecker
      * @param bool $isMultiStoreFeatureUsed
      */
     public function __construct(
@@ -303,8 +300,6 @@ final class CmsPageCategoryDefinitionFactory extends AbstractFilterableGridDefin
 
     /**
      * Sets cms page category parent id directly from request attribute. On not found case, it assigns the default one.
-     *
-     * @param RequestStack $requestStack
      */
     private function setCmsPageCategoryParentId(RequestStack $requestStack)
     {

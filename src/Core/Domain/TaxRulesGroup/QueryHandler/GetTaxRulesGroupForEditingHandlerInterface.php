@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\QueryResult\EditableTaxRules
  */
 interface GetTaxRulesGroupForEditingHandlerInterface
 {
-    /**
-     * @param GetTaxRulesGroupForEditing $query
-     *
-     * @return EditableTaxRulesGroup
-     */
     public function handle(GetTaxRulesGroupForEditing $query): EditableTaxRulesGroup;
 }

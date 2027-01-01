@@ -28,9 +28,6 @@ class GetPermissionsForConfiguration
         $this->employeeProfileId = new ProfileId($employeeProfileId);
     }
 
-    /**
-     * @return ProfileId
-     */
     public function getEmployeeProfileId(): ProfileId
     {
         return $this->employeeProfileId;

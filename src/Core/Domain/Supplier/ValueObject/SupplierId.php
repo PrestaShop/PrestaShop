@@ -19,8 +19,6 @@ class SupplierId implements SupplierIdInterface
     private $value;
 
     /**
-     * @param int $supplierId
-     *
      * @throws SupplierException
      */
     public function __construct(int $supplierId)
@@ -29,17 +27,12 @@ class SupplierId implements SupplierIdInterface
         $this->value = $supplierId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;
     }
 
     /**
-     * @param int $supplierId
-     *
      * @throws SupplierException
      */
     private function assertIsIntegerGreaterThanZero(int $supplierId)

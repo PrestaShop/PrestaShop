@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Customization\ValueObject\Customiz
 interface AddCustomizationHandlerInterface
 {
     /**
-     * @param AddCustomizationCommand $command
-     *
      * @return CustomizationId|null customizationId
      */
     public function handle(AddCustomizationCommand $command): ?CustomizationId;

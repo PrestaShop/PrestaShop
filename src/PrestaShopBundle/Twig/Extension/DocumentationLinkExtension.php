@@ -20,9 +20,6 @@ class DocumentationLinkExtension extends AbstractExtension
      */
     private $documentationLinkProvider;
 
-    /**
-     * @param DocumentationLinkProviderInterface $documentationLinkProvider
-     */
     public function __construct(DocumentationLinkProviderInterface $documentationLinkProvider)
     {
         $this->documentationLinkProvider = $documentationLinkProvider;

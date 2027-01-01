@@ -26,11 +26,6 @@ class FoundCartRule
      */
     private $code;
 
-    /**
-     * @param int $cartRuleId
-     * @param string $name
-     * @param string $code
-     */
     public function __construct(
         int $cartRuleId,
         string $name,
@@ -41,25 +36,16 @@ class FoundCartRule
         $this->code = $code;
     }
 
-    /**
-     * @return int
-     */
     public function getCartRuleId(): int
     {
         return $this->cartRuleId;
     }
 
-    /**
-     * @return string
-     */
     public function getName(): string
     {
         return $this->name;
     }
 
-    /**
-     * @return string
-     */
     public function getCode(): string
     {
         return $this->code;

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Supplier\Command\RemoveAllAssociat
  */
 interface RemoveAllAssociatedProductSuppliersHandlerInterface
 {
-    /**
-     * @param RemoveAllAssociatedProductSuppliersCommand $command
-     */
     public function handle(RemoveAllAssociatedProductSuppliersCommand $command): void;
 }

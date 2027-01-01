@@ -12,8 +12,6 @@ use PrestaShop\PrestaShop\Core\Domain\Attachment\QueryResult\AttachmentInformati
 interface SearchAttachmentHandlerInterface
 {
     /**
-     * @param SearchAttachment $query
-     *
      * @return AttachmentInformation[]
      */
     public function handle(SearchAttachment $query): array;

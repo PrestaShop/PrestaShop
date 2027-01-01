@@ -101,8 +101,6 @@ final class HookDataCollector extends DataCollector
     }
 
     /**
-     * @param array $hooksList
-     *
      * @return array a better representation of arguments for HTML rendering
      */
     private function stringifyHookArguments(array &$hooksList)

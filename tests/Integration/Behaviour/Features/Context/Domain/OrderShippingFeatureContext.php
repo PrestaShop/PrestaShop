@@ -23,12 +23,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
     /**
      * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier
      * @When I update order :orderReference Tracking number to :trackingNumber and Carrier to :carrier with in-transit email :sendInTransitEmail and mark as shipped :setShippedState
-     *
-     * @param string $orderReference
-     * @param string $trackingNumber
-     * @param string $carrierReference
-     * @param bool $sendInTransitEmail
-     * @param bool $setShippedState
      */
     public function updateOrderTrackingNumberToAndCarrierTo(
         string $orderReference,
@@ -86,9 +80,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
     /**
      * @Then order :orderReference has Carrier :carrier
      *
-     * @param string $orderReference
-     * @param string $carrier
-     *
      * @throws RuntimeException
      */
     public function orderHasCarrier(string $orderReference, string $carrier)
@@ -108,8 +99,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param string $carrier
-     *
      * @return int
      *
      * @throws RuntimeException
@@ -128,8 +117,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param int $orderId
-     *
      * @return OrderCarrierForViewing[]
      */
     private function getOrderCarriersForViewing(int $orderId): array
@@ -147,9 +134,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference has Tracking number :trackingNumber
-     *
-     * @param string $orderReference
-     * @param string $trackingNumber
      *
      * @throws RuntimeException
      */
@@ -169,9 +153,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I change order :orderReference shipping address to :orderShippingAddress
-     *
-     * @param string $orderReference
-     * @param string $orderShippingAddress
      */
     public function changeOrderShippingAddressTo(string $orderReference, string $orderShippingAddress)
     {
@@ -182,9 +163,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I change order :orderReference invoice address to :orderInvoiceAddress
-     *
-     * @param string $orderReference
-     * @param string $orderInvoiceAddress
      */
     public function changeOrderInvoiceAddressTo(string $orderReference, string $orderInvoiceAddress)
     {
@@ -195,9 +173,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference shipping address should be :orderShippingAddress
-     *
-     * @param string $orderReference
-     * @param string $orderShippingAddress
      */
     public function orderShippingAddressShouldBe(string $orderReference, string $orderShippingAddress)
     {
@@ -212,9 +187,6 @@ class OrderShippingFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference invoice address should be :orderInvoiceAddress
-     *
-     * @param string $orderReference
-     * @param string $orderInvoiceAddress
      */
     public function orderInvoiceAddressShouldBe(string $orderReference, string $orderInvoiceAddress)
     {

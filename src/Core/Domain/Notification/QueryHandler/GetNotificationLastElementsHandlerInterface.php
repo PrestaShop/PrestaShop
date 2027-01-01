@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Notification\QueryResult\NotificationsResu
  */
 interface GetNotificationLastElementsHandlerInterface
 {
-    /**
-     * @param GetNotificationLastElements $query
-     *
-     * @return NotificationsResults
-     */
     public function handle(GetNotificationLastElements $query): NotificationsResults;
 }

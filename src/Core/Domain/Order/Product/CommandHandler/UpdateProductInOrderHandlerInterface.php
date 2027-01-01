@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Product\Command\UpdateProductInOrder
  */
 interface UpdateProductInOrderHandlerInterface
 {
-    /**
-     * @param UpdateProductInOrderCommand $command
-     */
     public function handle(UpdateProductInOrderCommand $command);
 }

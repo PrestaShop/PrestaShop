@@ -231,9 +231,6 @@ class StoreControllerTest extends GridControllerTestCase
         $this->resetGridFilters();
     }
 
-    /**
-     * @return int
-     */
     #[Depends('testToggleStatus')]
     public function testDelete(): int
     {

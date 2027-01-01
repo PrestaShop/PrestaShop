@@ -25,7 +25,6 @@ final class DataMatchSaver
     private $dbPrefix;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
      */
     public function __construct(Connection $connection, $dbPrefix)

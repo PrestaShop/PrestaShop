@@ -32,10 +32,6 @@ class ResponseBuilderTest extends TestCase
     private const ERROR_MESSAGE = 'An error occurred.';
     private const ERROR_LABEL = 'Field label';
 
-    /**
-     * @param array $data
-     * @param array $redirectParams
-     */
     #[DataProvider('dataProviderBuildSearchResponse')]
     public function testBuildSearchResponse(array $data, array $redirectParams): void
     {
@@ -50,10 +46,6 @@ class ResponseBuilderTest extends TestCase
         self::assertEquals($redirectParams, $query);
     }
 
-    /**
-     * @param array $data
-     * @param array $redirectParams
-     */
     #[DataProvider('dataProviderBuildSearchResponse')]
     public function testInvalidBuildSearchResponse(array $data, array $redirectParams): void
     {

@@ -107,7 +107,6 @@ class CMSCategoryCore extends ObjectModel
      * @param int $currentDepth specify the current depth in the tree (don't use it, only for rucursivity!)
      * @param int|null $id_lang Specify the id of the language used
      * @param array|null $excluded_ids_array specify a list of ids to exclude of results
-     * @param Link|null $link
      *
      * @return array Subcategories lite tree
      */

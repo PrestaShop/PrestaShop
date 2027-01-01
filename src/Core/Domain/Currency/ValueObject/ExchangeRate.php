@@ -18,8 +18,6 @@ class ExchangeRate
 
     /**
      * Get the default exchange rate as a DecimalNumber
-     *
-     * @return DecimalNumber
      */
     public static function getDefaultExchangeRate(): DecimalNumber
     {

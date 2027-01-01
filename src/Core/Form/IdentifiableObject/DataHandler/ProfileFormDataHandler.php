@@ -28,10 +28,6 @@ final class ProfileFormDataHandler implements FormDataHandlerInterface
      */
     private $imageUploader;
 
-    /**
-     * @param CommandBusInterface $bus
-     * @param ImageUploaderInterface $imageUploader
-     */
     public function __construct(
         CommandBusInterface $bus,
         ImageUploaderInterface $imageUploader

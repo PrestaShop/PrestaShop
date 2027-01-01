@@ -38,10 +38,6 @@ class EmployeeProvider implements UserProviderInterface
      * Fetch the Employee entity that matches the given username.
      * Cache system doesn't support "@" character, so we rely on a sha1 expression.
      *
-     * @param string $identifier
-     *
-     * @return UserInterface
-     *
      * @throws UserNotFoundException
      */
     public function loadUserByIdentifier(string $identifier): UserInterface
@@ -57,8 +53,6 @@ class EmployeeProvider implements UserProviderInterface
 
     /**
      * Reload an Employee based on the serialized one and returns a fresh instance.
-     *
-     * @param UserInterface $user
      *
      * @return UserInterface
      */

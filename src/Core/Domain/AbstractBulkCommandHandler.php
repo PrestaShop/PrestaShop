@@ -19,7 +19,6 @@ abstract class AbstractBulkCommandHandler
     protected $exceptions;
 
     /**
-     * @param array $ids
      * @param string $exceptionToCatch when cought this exception will allow the loop to continue
      *                                 and show bulk error at the end of the loop, instead of breaking it on first error.
      *                                 All other exceptions will cause the loop to immediately stop and throw the exception.
@@ -55,13 +54,10 @@ abstract class AbstractBulkCommandHandler
 
     /**
      * @param Throwable[] $caughtExceptions
-     *
-     * @return BulkCommandExceptionInterface
      */
     abstract protected function buildBulkException(array $caughtExceptions): BulkCommandExceptionInterface;
 
     /**
-     * @param mixed $id
      * @param mixed|null $command
      */
     abstract protected function handleSingleAction(mixed $id, mixed $command): void;
@@ -70,8 +66,6 @@ abstract class AbstractBulkCommandHandler
      * Should return true if provided $id type is supported by actions, false otherwise
      *
      * @param mixed $id
-     *
-     * @return bool
      */
     abstract protected function supports($id): bool;
 }

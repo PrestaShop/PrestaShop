@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\ChangeOrderCurrencyCommand;
  */
 interface ChangeOrderCurrencyHandlerInterface
 {
-    /**
-     * @param ChangeOrderCurrencyCommand $command
-     */
     public function handle(ChangeOrderCurrencyCommand $command);
 }

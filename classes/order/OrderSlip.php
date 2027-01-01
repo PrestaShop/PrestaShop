@@ -176,8 +176,6 @@ class OrderSlipCore extends ObjectModel
 
     /**
      * Get resume of all shipping refund for one order.
-     *
-     * @param int $idOrder
      */
     public static function getShippingSlipResume(int $idOrder)
     {

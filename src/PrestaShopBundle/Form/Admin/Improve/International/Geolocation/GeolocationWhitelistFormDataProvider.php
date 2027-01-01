@@ -26,10 +26,6 @@ final class GeolocationWhitelistFormDataProvider implements FormDataProviderInte
      */
     private $validator;
 
-    /**
-     * @param DataConfigurationInterface $dataConfiguration
-     * @param ValidatorInterface $validator
-     */
     public function __construct(
         DataConfigurationInterface $dataConfiguration,
         ValidatorInterface $validator

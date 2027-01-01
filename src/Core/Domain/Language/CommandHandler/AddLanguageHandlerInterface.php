@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Language\ValueObject\LanguageId;
 interface AddLanguageHandlerInterface
 {
     /**
-     * @param AddLanguageCommand $command
-     *
      * @return LanguageId Added language's identity
      */
     public function handle(AddLanguageCommand $command);

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Supplier\Command\BulkDeleteSupplierCommand
  */
 interface BulkDeleteSupplierHandlerInterface
 {
-    /**
-     * @param BulkDeleteSupplierCommand $command
-     */
     public function handle(BulkDeleteSupplierCommand $command);
 }

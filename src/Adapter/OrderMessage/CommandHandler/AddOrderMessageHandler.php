@@ -24,8 +24,6 @@ use PrestaShopException;
 final class AddOrderMessageHandler implements AddOrderMessageHandlerInterface
 {
     /**
-     * @param AddOrderMessageCommand $command
-     *
      * @return OrderMessageId
      */
     public function handle(AddOrderMessageCommand $command): OrderMessageId

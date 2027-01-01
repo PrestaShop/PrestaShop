@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Category\QueryResult\EditableCategory;
 interface GetCategoryForEditingHandlerInterface
 {
     /**
-     * @param GetCategoryForEditing $query
-     *
      * @return EditableCategory
      */
     public function handle(GetCategoryForEditing $query);

@@ -42,8 +42,6 @@ abstract class AbstractAttributeHandler
     }
 
     /**
-     * @param ProductAttribute $attribute
-     *
      * @return bool
      *
      * @throws AttributeException

@@ -21,9 +21,6 @@ use PrestaShopException;
 #[AsCommandHandler]
 final class DeleteOrderMessageHandler extends AbstractOrderMessageHandler implements DeleteOrderMessageHandlerInterface
 {
-    /**
-     * @param DeleteOrderMessageCommand $command
-     */
     public function handle(DeleteOrderMessageCommand $command): void
     {
         $orderMessage = $this->getOrderMessage($command->getOrderMessageId());

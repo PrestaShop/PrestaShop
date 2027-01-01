@@ -40,9 +40,6 @@ class CategoryViewDataProvider
     private $shopContext;
 
     /**
-     * @param ConfigurationInterface $configuration
-     * @param FeatureInterface $multishopFeature
-     * @param Context $shopContext
      * @param int $contextLangId
      */
     public function __construct(

@@ -55,15 +55,6 @@ final class FormBuilder implements FormBuilderInterface
      */
     private $extraPropertiesFormBuilderModifier;
 
-    /**
-     * @param FormFactoryInterface $formFactory
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param FormDataProviderInterface $dataProvider
-     * @param string $formType
-     * @param FormRegistryInterface $registry
-     * @param FormOptionsProviderInterface|null $optionsProvider
-     * @param ExtraPropertiesFormBuilderModifier|null $extraPropertiesFormBuilderModifier
-     */
     public function __construct(
         FormFactoryInterface $formFactory,
         HookDispatcherInterface $hookDispatcher,
@@ -146,7 +137,6 @@ final class FormBuilder implements FormBuilderInterface
     /**
      * @param string $formType
      * @param array $data
-     * @param array $options
      * @param int|null $id
      *
      * @return FormInterface
@@ -173,11 +163,6 @@ final class FormBuilder implements FormBuilderInterface
         return $formBuilder->getForm();
     }
 
-    /**
-     * @param string $hookName
-     *
-     * @return string
-     */
     private function camelize(string $hookName): string
     {
         return Container::camelize($hookName);

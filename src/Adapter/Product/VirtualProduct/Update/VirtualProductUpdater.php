@@ -40,11 +40,6 @@ class VirtualProductUpdater
      */
     private $virtualProductFileRepository;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param VirtualProductFileUploader $virtualProductFileUploader
-     * @param VirtualProductFileRepository $virtualProductFileRepository
-     */
     public function __construct(
         ProductRepository $productRepository,
         VirtualProductFileUploader $virtualProductFileUploader,
@@ -55,10 +50,6 @@ class VirtualProductUpdater
         $this->virtualProductFileRepository = $virtualProductFileRepository;
     }
 
-    /**
-     * @param VirtualProductFile $virtualProductFile
-     * @param string|null $newFilePath
-     */
     public function updateFile(VirtualProductFile $virtualProductFile, ?string $newFilePath): void
     {
         if ($newFilePath) {
@@ -72,12 +63,6 @@ class VirtualProductUpdater
     /**
      * Add virtual product file to a product
      * Legacy object ProductDownload is referred as VirtualProductFile in Core
-     *
-     * @param ProductId $productId
-     * @param string $filePath
-     * @param VirtualProductFile $virtualProductFile
-     *
-     * @return VirtualProductFileId
      *
      * @throws InvalidProductTypeException
      * @throws VirtualProductFileConstraintException
@@ -106,9 +91,6 @@ class VirtualProductUpdater
         return $this->virtualProductFileRepository->add($virtualProductFile);
     }
 
-    /**
-     * @param VirtualProductFileId $virtualProductFileId
-     */
     public function deleteFile(VirtualProductFileId $virtualProductFileId): void
     {
         $virtualProductFile = $this->virtualProductFileRepository->get($virtualProductFileId);
@@ -118,8 +100,6 @@ class VirtualProductUpdater
     }
 
     /**
-     * @param ProductId $productId
-     *
      * @throws InvalidProductTypeException
      */
     public function deleteFileForProduct(ProductId $productId): void

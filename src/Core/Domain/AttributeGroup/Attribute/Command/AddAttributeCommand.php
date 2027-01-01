@@ -42,7 +42,6 @@ class AddAttributeCommand
     private $pathName;
 
     /**
-     * @param array $localizedNames
      * @param int[] $associatedShopIds
      *
      * @throws AttributeConstraintException
@@ -61,9 +60,6 @@ class AddAttributeCommand
         return $this->attributeGroupId;
     }
 
-    /**
-     * @return array
-     */
     public function getLocalizedNames(): array
     {
         return $this->localizedNames;

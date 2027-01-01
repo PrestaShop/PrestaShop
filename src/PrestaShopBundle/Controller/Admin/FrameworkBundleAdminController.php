@@ -59,10 +59,6 @@ class FrameworkBundleAdminController extends AbstractController
      * done on controllers that extend this class which should not be used anymore and be replaced by PrestaShopAdminController
      * controller by controller along with a refacto to do proper dependency injection.
      *
-     * @param ContainerInterface $container
-     *
-     * @return ContainerInterface|null
-     *
      * Note: this annotation is a MUST-HAVE, we have to keep it
      *
      * @required
@@ -124,8 +120,6 @@ class FrameworkBundleAdminController extends AbstractController
      * having to refactor the controller completely with proper dependncy injection, but it's a temporary solution that
      * will disappear with this fix.
      *
-     * @param string $id
-     *
      * @throws \Psr\Container\ContainerExceptionInterface
      * @throws \Psr\Container\NotFoundExceptionInterface
      */
@@ -159,9 +153,6 @@ class FrameworkBundleAdminController extends AbstractController
      */
     protected $layoutTitle;
 
-    /**
-     * @return ShopConfigurationInterface
-     */
     protected function getConfiguration(): ShopConfigurationInterface
     {
         return $this->get('prestashop.adapter.legacy.configuration');
@@ -171,8 +162,6 @@ class FrameworkBundleAdminController extends AbstractController
      * Returns form errors for JS implementation.
      *
      * Parse all errors mapped by id html field
-     *
-     * @param FormInterface $form
      *
      * @return array<array<string>> Errors
      *
@@ -283,8 +272,6 @@ class FrameworkBundleAdminController extends AbstractController
     }
 
     /**
-     * @return string
-     *
      * //@todo: is there a better way using currency iso_code?
      */
     protected function getContextCurrencyIso(): string
@@ -294,8 +281,6 @@ class FrameworkBundleAdminController extends AbstractController
 
     /**
      * Get the locale based on the context
-     *
-     * @return LocaleInterface
      */
     protected function getContextLocale(): LocaleInterface
     {
@@ -385,8 +370,6 @@ class FrameworkBundleAdminController extends AbstractController
 
     /**
      * Return errors as flash error messages.
-     *
-     * @param array $errorMessages
      *
      * @throws LogicException
      */
@@ -513,8 +496,6 @@ class FrameworkBundleAdminController extends AbstractController
     /**
      * Present provided grid.
      *
-     * @param GridInterface $grid
-     *
      * @return array
      */
     protected function presentGrid(GridInterface $grid)
@@ -543,7 +524,6 @@ class FrameworkBundleAdminController extends AbstractController
     }
 
     /**
-     * @param array $errors
      * @param int $httpStatusCode
      *
      * @return JsonResponse
@@ -573,9 +553,6 @@ class FrameworkBundleAdminController extends AbstractController
         return $this->getContext()->shop->id;
     }
 
-    /**
-     * @param FormInterface $form
-     */
     protected function addFlashFormErrors(FormInterface $form)
     {
         foreach ($form->getErrors(true) as $formError) {
@@ -585,9 +562,6 @@ class FrameworkBundleAdminController extends AbstractController
 
     /**
      * Get error by exception from given messages
-     *
-     * @param Exception $e
-     * @param array $messages
      *
      * @return string
      */

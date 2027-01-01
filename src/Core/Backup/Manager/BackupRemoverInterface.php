@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Backup\BackupInterface;
 interface BackupRemoverInterface
 {
     /**
-     * @param BackupInterface $backup
-     *
      * @return bool True if backup were removed successfully or False otherwise
      */
     public function remove(BackupInterface $backup): bool;

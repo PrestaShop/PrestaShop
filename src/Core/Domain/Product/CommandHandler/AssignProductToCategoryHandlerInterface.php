@@ -10,8 +10,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Command\AssignProductToCategoryCom
 
 interface AssignProductToCategoryHandlerInterface
 {
-    /**
-     * @param AssignProductToCategoryCommand $command
-     */
     public function handle(AssignProductToCategoryCommand $command);
 }

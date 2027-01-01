@@ -32,8 +32,6 @@ final class TranslationsKpi implements KpiInterface
     private $sourceLink;
 
     /**
-     * @param TranslatorInterface $translator
-     * @param ConfigurationInterface $configuration
      * @param string $sourceLink a link to refresh KPI
      */
     public function __construct(

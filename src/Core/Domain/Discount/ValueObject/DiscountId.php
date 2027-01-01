@@ -24,8 +24,6 @@ class DiscountId
     }
 
     /**
-     * @param int $value
-     *
      * @throws DiscountConstraintException
      */
     private function assertIsPositiveInt(int $value): void

@@ -35,9 +35,7 @@ class UserTranslatedCatalogueFinder extends AbstractCatalogueFinder
      * You will need to give theme if you want only the translations linked to a specific theme.
      * If not given, the translations returns will be the ones with 'theme IS NULL'
      *
-     * @param DatabaseTranslationLoader $databaseTranslationReader
      * @param array<int, string> $translationDomains
-     * @param string|null $themeName
      */
     public function __construct(
         DatabaseTranslationLoader $databaseTranslationReader,
@@ -55,10 +53,6 @@ class UserTranslatedCatalogueFinder extends AbstractCatalogueFinder
 
     /**
      * Returns the translation catalogue for the provided locale
-     *
-     * @param string $locale
-     *
-     * @return MessageCatalogue
      */
     public function getCatalogue(string $locale): MessageCatalogue
     {

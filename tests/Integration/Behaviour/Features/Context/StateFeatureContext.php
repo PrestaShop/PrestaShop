@@ -14,8 +14,6 @@ class StateFeatureContext extends AbstractPrestaShopFeatureContext
 {
     /**
      * @When I define an uncreated state :stateReference
-     *
-     * @param string $stateReference
      */
     public function defineUnCreatedState(string $stateReference): void
     {

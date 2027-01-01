@@ -47,15 +47,6 @@ class RedirectOptionType extends TranslatorAwareType
      */
     private $homeCategoryId;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param RouterInterface $router
-     * @param DataTransformerInterface $targetTransformer
-     * @param EventSubscriberInterface $eventSubscriber
-     * @param string $employeeIsoCode
-     * @param int $homeCategoryId
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,
@@ -181,9 +172,6 @@ class RedirectOptionType extends TranslatorAwareType
         ;
     }
 
-    /**
-     * @return array
-     */
     private function getRedirectionAlertMessages(): array
     {
         $formatParameters = [

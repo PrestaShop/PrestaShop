@@ -51,8 +51,6 @@ class RedirectType
     private $value;
 
     /**
-     * @param string $type
-     *
      * @throws CategoryConstraintException
      */
     public function __construct(string $type)
@@ -61,41 +59,27 @@ class RedirectType
         $this->value = $type;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->value;
     }
 
-    /**
-     * @return bool
-     */
     public function isTypeNotFound(): bool
     {
         return $this->getValue() === static::TYPE_NOT_FOUND;
     }
 
-    /**
-     * @return bool
-     */
     public function isTypeGone(): bool
     {
         return $this->getValue() === static::TYPE_GONE;
     }
 
-    /**
-     * @return bool
-     */
     public function isCategoryType(): bool
     {
         return in_array($this->value, [static::TYPE_PERMANENT, static::TYPE_TEMPORARY]);
     }
 
     /**
-     * @param string $type
-     *
      * @throws CategoryConstraintException
      */
     private function assertRedirectTypeIsAvailable(string $type): void

@@ -22,9 +22,6 @@ final class CommandsAndQueriesDataCollector extends DataCollector
      */
     private $executedCommandRegistry;
 
-    /**
-     * @param ExecutedCommandRegistry $executedCommandRegistry
-     */
     public function __construct(ExecutedCommandRegistry $executedCommandRegistry)
     {
         $this->executedCommandRegistry = $executedCommandRegistry;

@@ -26,7 +26,6 @@ final class CarrierByReferenceChoiceProvider implements FormChoiceProviderInterf
     private $langId;
 
     /**
-     * @param CarrierDataProvider $carrierDataProvider
      * @param int $langId
      */
     public function __construct(CarrierDataProvider $carrierDataProvider, $langId)

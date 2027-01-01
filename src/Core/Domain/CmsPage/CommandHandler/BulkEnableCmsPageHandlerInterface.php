@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\BulkEnableCmsPageCommand;
  */
 interface BulkEnableCmsPageHandlerInterface
 {
-    /**
-     * @param BulkEnableCmsPageCommand $command
-     */
     public function handle(BulkEnableCmsPageCommand $command);
 }

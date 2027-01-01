@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\SearchEngine\QueryResult\SearchEngineForEd
  */
 interface GetSearchEngineForEditingHandlerInterface
 {
-    /**
-     * @param GetSearchEngineForEditing $query
-     *
-     * @return SearchEngineForEditing
-     */
     public function handle(GetSearchEngineForEditing $query): SearchEngineForEditing;
 }

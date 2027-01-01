@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shipment\QueryResult\ShipmentForEditing;
 interface GetShipmentForEditingHandlerInterface
 {
     /**
-     * @param GetShipmentForEditing $query
-     *
      * @return ShipmentForEditing
      */
     public function handle(GetShipmentForEditing $query);

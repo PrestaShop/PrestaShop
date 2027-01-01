@@ -18,26 +18,18 @@ class FeatureId
      */
     private $featureId;
 
-    /**
-     * @param int $featureId
-     */
     public function __construct(int $featureId)
     {
         $this->assertIsGreaterThanZero($featureId);
         $this->featureId = $featureId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->featureId;
     }
 
     /**
-     * @param int $featureId
-     *
      * @throws FeatureConstraintException
      */
     private function assertIsGreaterThanZero(int $featureId): void

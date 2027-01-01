@@ -53,8 +53,6 @@ final class AddRootCategoryHandler extends AbstractEditCategoryHandler implement
     /**
      * Creates legacy root category
      *
-     * @param AddRootCategoryCommand $command
-     *
      * @return Category
      *
      * @throws CannotAddCategoryException

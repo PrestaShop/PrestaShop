@@ -24,9 +24,6 @@ final class SetAssociatedProductCategoriesHandler implements SetAssociatedProduc
      */
     private $productCategoryUpdater;
 
-    /**
-     * @param ProductCategoryUpdater $productCategoryUpdater
-     */
     public function __construct(
         ProductCategoryUpdater $productCategoryUpdater
     ) {

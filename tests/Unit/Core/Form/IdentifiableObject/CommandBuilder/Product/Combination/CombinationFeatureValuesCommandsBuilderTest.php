@@ -17,10 +17,6 @@ use PrestaShop\PrestaShop\Core\Form\IdentifiableObject\CommandBuilder\Product\Co
 
 class CombinationFeatureValuesCommandsBuilderTest extends AbstractCombinationCommandBuilderTestCase
 {
-    /**
-     * @param array $formData
-     * @param array $expectedCommands
-     */
     #[DataProvider('getExpectedCommands')]
     public function testBuildCommand(array $formData, array $expectedCommands): void
     {
@@ -188,10 +184,6 @@ class CombinationFeatureValuesCommandsBuilderTest extends AbstractCombinationCom
         ];
     }
 
-    /**
-     * @param array $formData
-     * @param string $exceptionClass
-     */
     #[DataProvider('getInvalidCommands')]
     public function testInvalidBuildCommand(array $formData, string $exceptionClass): void
     {

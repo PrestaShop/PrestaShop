@@ -92,8 +92,6 @@ final class DoctrineFilterApplicator implements DoctrineFilterApplicatorInterfac
 
     /**
      * @param array<string, int> $value
-     *
-     * @return int
      */
     private function computeMinMaxCase(array $value): int
     {

@@ -23,9 +23,6 @@ class ReferenceTest extends TestCase
         Assert::assertSame('ref5-01', $reference->getValue());
     }
 
-    /**
-     * @param string $value
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(string $value): void
     {
@@ -35,9 +32,6 @@ class ReferenceTest extends TestCase
         new Reference($value);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield ['123456789012345678901234567890123456789012345678901234567890---65'];

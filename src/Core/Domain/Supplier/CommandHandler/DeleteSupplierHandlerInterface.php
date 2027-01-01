@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Supplier\Command\DeleteSupplierCommand;
  */
 interface DeleteSupplierHandlerInterface
 {
-    /**
-     * @param DeleteSupplierCommand $command
-     */
     public function handle(DeleteSupplierCommand $command);
 }

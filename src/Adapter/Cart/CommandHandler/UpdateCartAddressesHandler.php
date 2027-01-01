@@ -26,17 +26,11 @@ final class UpdateCartAddressesHandler extends AbstractCartHandler implements Up
      */
     private $updateCartCarrierHandler;
 
-    /**
-     * @param UpdateCartCarrierHandlerInterface $updateCartCarrierHandler
-     */
     public function __construct(UpdateCartCarrierHandlerInterface $updateCartCarrierHandler)
     {
         $this->updateCartCarrierHandler = $updateCartCarrierHandler;
     }
 
-    /**
-     * @param UpdateCartAddressesCommand $command
-     */
     public function handle(UpdateCartAddressesCommand $command)
     {
         $cart = $this->getCart($command->getCartId());
@@ -51,9 +45,6 @@ final class UpdateCartAddressesHandler extends AbstractCartHandler implements Up
 
     /**
      * Fetches updatable fields from command to cart
-     *
-     * @param Cart $cart
-     * @param UpdateCartAddressesCommand $command
      */
     private function fillCartWithCommandData(Cart $cart, UpdateCartAddressesCommand $command): void
     {

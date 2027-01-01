@@ -27,7 +27,6 @@ class BulkDeleteTaxRuleCommand
     private array $taxRuleIds;
 
     /**
-     * @param int $taxRulesGroupId
      * @param int[] $taxRuleIds
      */
     public function __construct(int $taxRulesGroupId, array $taxRuleIds)
@@ -36,9 +35,6 @@ class BulkDeleteTaxRuleCommand
         $this->setTaxRuleIds($taxRuleIds);
     }
 
-    /**
-     * @return TaxRulesGroupId
-     */
     public function getTaxRulesGroupId(): TaxRulesGroupId
     {
         return $this->taxRulesGroupId;

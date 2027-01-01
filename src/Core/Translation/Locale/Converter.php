@@ -20,9 +20,6 @@ final class Converter
      */
     private $translationsMappingFile;
 
-    /**
-     * @param string $translationsMappingFile
-     */
     public function __construct(string $translationsMappingFile)
     {
         $this->translationsMappingFile = $translationsMappingFile;
@@ -56,8 +53,6 @@ final class Converter
 
     /**
      * Get the PrestaShop locale from real locale (like "fr-FR")
-     *
-     * @param string $locale
      *
      * @return string The PrestaShop locale (like "fr_FR")
      */

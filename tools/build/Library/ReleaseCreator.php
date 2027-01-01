@@ -231,11 +231,6 @@ class ReleaseCreator
     /**
      * Set the release wanted version, and some options.
      *
-     * @param string|null $version
-     * @param bool $useInstaller
-     * @param bool $useZip
-     * @param string $destinationDir
-     * @param bool $keepTests
      * @param string $distribution Distribution type for app/metadata.json (e.g. open_source). When set, metadata file is generated.
      */
     public function __construct(?string $version = null, bool $useInstaller = true, bool $useZip = true, string $destinationDir = '', bool $keepTests = false, string $distribution = '')
@@ -786,10 +781,6 @@ class ReleaseCreator
     /**
      * Delete unwanted files and folders in the PrestaShop tmp directory.
      *
-     * @param array $filesList
-     * @param array $filesRemoveList
-     * @param array $foldersRemoveList
-     * @param array $patternsRemoveList
      * @param string $folder
      * @return $this
      * @throws BuildException
@@ -982,7 +973,6 @@ class ReleaseCreator
     /**
      * Return the checksum of the files and folders given as parameter.
      *
-     * @param array $files
      * @return string
      */
     protected function generateXMLDirectoryChecksum(array $files)

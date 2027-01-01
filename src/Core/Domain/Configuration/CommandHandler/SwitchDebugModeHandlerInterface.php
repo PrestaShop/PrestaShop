@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Configuration\Command\SwitchDebugModeComma
  */
 interface SwitchDebugModeHandlerInterface
 {
-    /**
-     * @param SwitchDebugModeCommand $command
-     */
     public function handle(SwitchDebugModeCommand $command);
 }

@@ -187,7 +187,6 @@ class ToolsCore
      *
      * @param string $url Desired URL
      * @param string $base_uri Base URI (optional)
-     * @param Link|null $link
      * @param string|array $headers A list of headers to send before redirection
      */
     public static function redirect($url, $base_uri = __PS_BASE_URI__, ?Link $link = null, $headers = null)
@@ -246,10 +245,6 @@ class ToolsCore
      * Sanitize an url used in the Admin (back office context) to make sure it is correctly written to be
      * used for redirection. If the provided URL is not absolute the shop url is prepended, if the admin
      * folder is absent it is also prepended. Absolute urls are left untouched.
-     *
-     * @param string $url
-     *
-     * @return string
      */
     public static function sanitizeAdminUrl(string $url): string
     {
@@ -668,8 +663,6 @@ class ToolsCore
      * $context->cookie->id_lang = default language id from config.inc.php
      * $context->language = default language from config.inc.php
      *
-     * @param Context|null $context
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -793,8 +786,6 @@ class ToolsCore
     /**
      * Return current locale
      *
-     * @param Context $context
-     *
      * @return LocaleInterface
      *
      * @throws Exception
@@ -841,7 +832,6 @@ class ToolsCore
      * @param float|null $price Product price
      * @param array|Currency|int|null $currency Current currency object
      * @param bool $to_currency convert to currency or from currency to default currency
-     * @param Context|null $context
      *
      * @return float|null Price
      */
@@ -1232,7 +1222,6 @@ class ToolsCore
      * Get token to prevent CSRF.
      *
      * @param bool|string $page
-     * @param Context|null $context
      *
      * @return string
      */
@@ -2498,9 +2487,6 @@ class ToolsCore
 
     protected static $_cache_nb_media_servers = null;
 
-    /**
-     * @return bool
-     */
     public static function hasMediaServer(): bool
     {
         if (self::$_cache_nb_media_servers === null && defined('_MEDIA_SERVER_1_') && defined('_MEDIA_SERVER_2_') && defined('_MEDIA_SERVER_3_')) {
@@ -2518,11 +2504,6 @@ class ToolsCore
         return self::$_cache_nb_media_servers > 0;
     }
 
-    /**
-     * @param string $filename
-     *
-     * @return string
-     */
     public static function getMediaServer(string $filename): string
     {
         if (self::hasMediaServer()) {
@@ -4376,31 +4357,16 @@ exit;
         exit;
     }
 
-    /**
-     * @param array $fallbackParameters
-     */
     public static function setFallbackParameters(array $fallbackParameters): void
     {
         static::$fallbackParameters = $fallbackParameters;
     }
 
-    /**
-     * @param string $file_to_refresh
-     * @param string $external_file
-     *
-     * @return bool
-     */
     public static function refreshFile(string $file_to_refresh, string $external_file): bool
     {
         return (bool) static::copy($external_file, _PS_ROOT_DIR_ . $file_to_refresh);
     }
 
-    /**
-     * @param string $file
-     * @param int $timeout
-     *
-     * @return bool
-     */
     public static function isFileFresh(string $file, int $timeout = self::CACHE_LIFETIME_SECONDS): bool
     {
         if (($time = @filemtime(_PS_ROOT_DIR_ . $file)) && filesize(_PS_ROOT_DIR_ . $file) > 0) {
@@ -4410,9 +4376,6 @@ exit;
         return false;
     }
 
-    /**
-     * @return bool
-     */
     public static function isCountryFromBrowserAvailable(): bool
     {
         $languageAvailable = static::getCountryIsoCodeFromHeader();
@@ -4424,9 +4387,6 @@ exit;
             && Validate::isLanguageIsoCode($languageAvailable);
     }
 
-    /**
-     * @return string|null
-     */
     public static function getCountryIsoCodeFromHeader(): ?string
     {
         if (!isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
@@ -4445,8 +4405,6 @@ exit;
      * @param string $targetKey Key to search for
      * @param string $newDataKey Key for an added data
      * @param array $newDataArray New data to insert
-     *
-     * @return array
      */
     public static function arrayInsertElementAfterKey(array $array, string $targetKey, string $newDataKey, array $newDataArray): array
     {

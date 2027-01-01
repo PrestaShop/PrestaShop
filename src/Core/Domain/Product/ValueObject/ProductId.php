@@ -19,8 +19,6 @@ class ProductId
     private $productId;
 
     /**
-     * @param int $productId
-     *
      * @throws ProductConstraintException
      */
     public function __construct(int $productId)
@@ -29,17 +27,11 @@ class ProductId
         $this->productId = $productId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->productId;
     }
 
-    /**
-     * @param int $productId
-     */
     private function assertIntegerIsGreaterThanZero(int $productId): void
     {
         if ($productId > 0) {

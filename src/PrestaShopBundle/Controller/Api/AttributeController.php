@@ -18,8 +18,6 @@ class AttributeController extends ApiController
     public $featureAttributeRepository;
 
     /**
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     public function listAttributesAction(Request $request)

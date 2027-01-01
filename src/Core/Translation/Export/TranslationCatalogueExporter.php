@@ -82,9 +82,6 @@ class TranslationCatalogueExporter
      *   ...
      * ]
      *
-     * @param array $selections
-     * @param string $locale
-     *
      * @return string The zip file with catalogues exported
      *
      * @throws TranslationFilesNotFoundException

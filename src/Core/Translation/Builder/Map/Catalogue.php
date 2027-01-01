@@ -27,11 +27,6 @@ class Catalogue
      */
     private $domains = [];
 
-    /**
-     * @param Domain $domain
-     *
-     * @return Catalogue
-     */
     public function addDomain(Domain $domain): self
     {
         if (!array_key_exists($domain->getDomainName(), $this->domains)) {
@@ -42,10 +37,6 @@ class Catalogue
     }
 
     /** Returns a single Domain DTO.
-     *
-     * @param string $domainName
-     *
-     * @return Domain|null
      */
     public function getDomain(string $domainName): ?Domain
     {
@@ -78,11 +69,6 @@ class Catalogue
         }, 0);
     }
 
-    /**
-     * @param bool $withMetadata
-     *
-     * @return array
-     */
     public function toArray(bool $withMetadata = true): array
     {
         $data = [];
@@ -119,8 +105,6 @@ class Catalogue
 
     /**
      * Updates counters of this subtree by adding the sum of children's counters
-     *
-     * @param array $subtree
      *
      * @return array Array of [sum of count, sum of missing_translations]
      */

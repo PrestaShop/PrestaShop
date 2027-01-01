@@ -32,11 +32,6 @@ class LocalizationConfiguration implements DataConfigurationInterface
      */
     private $currencyManager;
 
-    /**
-     * @param Configuration $configuration
-     * @param LanguageActivatorInterface $languageActivator
-     * @param CurrencyManager $currencyManager
-     */
     public function __construct(
         Configuration $configuration,
         LanguageActivatorInterface $languageActivator,

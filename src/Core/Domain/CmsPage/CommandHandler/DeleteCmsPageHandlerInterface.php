@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPage\Command\DeleteCmsPageCommand;
  */
 interface DeleteCmsPageHandlerInterface
 {
-    /**
-     * @param DeleteCmsPageCommand $command
-     */
     public function handle(DeleteCmsPageCommand $command);
 }

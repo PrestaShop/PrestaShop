@@ -159,11 +159,6 @@ class ProductGridDataFactoryDecorator implements GridDataFactoryInterface
 
     /**
      * Applies modifications for product grid.
-     *
-     * @param array $products
-     * @param ShopSearchCriteriaInterface $searchCriteria
-     *
-     * @return array
      */
     private function applyModification(array $products, ShopSearchCriteriaInterface $searchCriteria): array
     {
@@ -265,8 +260,6 @@ class ProductGridDataFactoryDecorator implements GridDataFactoryInterface
 
     /**
      * Returns language iso code based on locale, en-US => en
-     *
-     * @return string
      */
     private function getLanguageIsoCode(): string
     {
@@ -275,9 +268,6 @@ class ProductGridDataFactoryDecorator implements GridDataFactoryInterface
 
     /**
      * @param ShopId[] $shopIds
-     * @param ShopSearchCriteriaInterface $searchCriteria
-     *
-     * @return array
      */
     private function getShopsNames(array $shopIds, ShopSearchCriteriaInterface $searchCriteria): array
     {

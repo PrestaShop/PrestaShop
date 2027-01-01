@@ -56,9 +56,6 @@ class FormEventCounterSubscriber implements EventSubscriberInterface
         $this->incrementEvent(FormEvents::SUBMIT);
     }
 
-    /**
-     * @param string $eventName
-     */
     private function incrementEvent(string $eventName): void
     {
         if (!isset($this->eventCalls[$eventName])) {

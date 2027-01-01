@@ -184,8 +184,6 @@ class PDFCore
 
     /**
      * Get the PDF filename based on the objects.
-     *
-     * @return string
      */
     public function getFilename(): string
     {
@@ -198,8 +196,6 @@ class PDFCore
 
     /**
      * Set the PDF filename based on the objects.
-     *
-     * @return bool
      */
     public function setFilename(): bool
     {

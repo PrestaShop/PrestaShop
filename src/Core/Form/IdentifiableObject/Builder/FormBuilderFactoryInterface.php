@@ -17,7 +17,6 @@ interface FormBuilderFactoryInterface
 {
     /**
      * @param string $formType
-     * @param FormDataProviderInterface $dataProvider
      *
      * @return FormBuilderInterface
      */

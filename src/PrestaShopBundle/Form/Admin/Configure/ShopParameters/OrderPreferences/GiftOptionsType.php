@@ -45,12 +45,7 @@ class GiftOptionsType extends TranslatorAwareType
     private $configuration;
 
     /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param ConfigurationInterface $configuration
      * @param string $defaultCurrencyIsoCode
-     * @param array $taxChoices
-     * @param RouterInterface $router
      */
     public function __construct(
         TranslatorInterface $translator,

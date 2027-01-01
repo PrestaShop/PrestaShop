@@ -55,11 +55,6 @@ final class GetOrderPreviewHandler implements GetOrderPreviewHandlerInterface
      */
     private $addressFormatter;
 
-    /**
-     * @param LocaleRepository $localeRepository
-     * @param string $locale
-     * @param AddressFormatterInterface|null $addressFormatter
-     */
     public function __construct(
         LocaleRepository $localeRepository,
         string $locale,
@@ -90,10 +85,6 @@ final class GetOrderPreviewHandler implements GetOrderPreviewHandlerInterface
     }
 
     /**
-     * @param OrderId $orderId
-     *
-     * @return Order
-     *
      * @throws OrderNotFoundException
      */
     private function getOrder(OrderId $orderId): Order
@@ -106,11 +97,6 @@ final class GetOrderPreviewHandler implements GetOrderPreviewHandlerInterface
         return $order;
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return OrderPreviewInvoiceDetails
-     */
     private function getInvoiceDetails(Order $order): OrderPreviewInvoiceDetails
     {
         $customer = new Customer($order->id_customer);
@@ -180,8 +166,6 @@ final class GetOrderPreviewHandler implements GetOrderPreviewHandlerInterface
     }
 
     /**
-     * @param Order $order
-     *
      * @return OrderPreviewProductDetail[]
      */
     private function getProductDetails(Order $order): array
@@ -230,11 +214,6 @@ final class GetOrderPreviewHandler implements GetOrderPreviewHandlerInterface
         return $productDetails;
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return int
-     */
     private function getOrderTaxCalculationMethod(Order $order): int
     {
         $customer = new Customer($order->id_customer);

@@ -56,13 +56,6 @@ class CombinationFeatureValueUpdater
      */
     private $featureValueRepository;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param CombinationRepository $combinationRepository
-     * @param FeatureRepository $featureRepository
-     * @param FeatureValueRepository $featureValueRepository
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -78,7 +71,6 @@ class CombinationFeatureValueUpdater
     }
 
     /**
-     * @param CombinationId $combinationId
      * @param CombinationFeatureValue[] $combinationFeatureValues
      *
      * @return FeatureValueId[]
@@ -122,9 +114,6 @@ class CombinationFeatureValueUpdater
     }
 
     /**
-     * @param CombinationId $combinationId
-     * @param array $combinationFeatureValues
-     *
      * @return FeatureValueId[]
      *
      * @throws DBALException
@@ -193,8 +182,6 @@ class CombinationFeatureValueUpdater
     }
 
     /**
-     * @param CombinationFeatureValue $combinationFeatureValue
-     *
      * @throws CannotUpdateFeatureValueException
      * @throws CoreException
      * @throws FeatureValueNotFoundException
@@ -211,8 +198,6 @@ class CombinationFeatureValueUpdater
     }
 
     /**
-     * @param CombinationFeatureValue $combinationFeatureValue
-     *
      * @throws CannotAddFeatureValueException
      * @throws CoreException
      */

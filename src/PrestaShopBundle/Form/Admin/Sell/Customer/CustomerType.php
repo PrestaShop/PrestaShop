@@ -66,15 +66,8 @@ class CustomerType extends TranslatorAwareType
     private $groupByIdChoiceProvider;
 
     /**
-     * @param TranslatorInterface $translator
-     * @param GroupByIdChoiceProvider $groupByIdChoiceProvider
-     * @param array $locales
-     * @param array $riskChoices
      * @param bool $isB2bFeatureEnabled
      * @param bool $isPartnerOffersEnabled
-     * @param ConfigurationInterface $configuration
-     * @param FormCloner $formCloner
-     * @param FormBuilderModifier $formBuilderModifier
      */
     public function __construct(
         TranslatorInterface $translator,

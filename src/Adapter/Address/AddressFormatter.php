@@ -15,11 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Address\ValueObject\AddressId;
 
 class AddressFormatter implements AddressFormatterInterface
 {
-    /**
-     * @param AddressId $addressId
-     *
-     * @return string
-     */
     public function format(AddressId $addressId): string
     {
         return AddressFormat::generateAddress(

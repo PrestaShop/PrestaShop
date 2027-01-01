@@ -84,7 +84,6 @@ class EditableManufacturerAddress
     private $dni;
 
     /**
-     * @param AddressId $addressId
      * @param string $lastName
      * @param string $firstName
      * @param string $address

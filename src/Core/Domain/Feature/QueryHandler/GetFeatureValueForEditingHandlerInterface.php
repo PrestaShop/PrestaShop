@@ -11,10 +11,5 @@ use PrestaShop\PrestaShop\Core\Domain\Feature\QueryResult\EditableFeatureValue;
 
 interface GetFeatureValueForEditingHandlerInterface
 {
-    /**
-     * @param GetFeatureValueForEditing $query
-     *
-     * @return EditableFeatureValue
-     */
     public function handle(GetFeatureValueForEditing $query): EditableFeatureValue;
 }

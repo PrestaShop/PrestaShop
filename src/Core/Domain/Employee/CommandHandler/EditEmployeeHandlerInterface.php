@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\Command\EditEmployeeCommand;
  */
 interface EditEmployeeHandlerInterface
 {
-    /**
-     * @param EditEmployeeCommand $command
-     */
     public function handle(EditEmployeeCommand $command);
 }

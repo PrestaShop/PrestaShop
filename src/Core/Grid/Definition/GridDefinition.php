@@ -57,11 +57,6 @@ final class GridDefinition implements GridDefinitionInterface
     /**
      * @param string $id Unique grid identifier
      * @param string $name
-     * @param ColumnCollectionInterface $columns
-     * @param FilterCollectionInterface $filters
-     * @param GridActionCollectionInterface $gridActions
-     * @param BulkActionCollectionInterface $bulkActions
-     * @param ViewOptionsCollectionInterface $viewOptions
      */
     public function __construct(
         $id,
@@ -165,25 +160,16 @@ final class GridDefinition implements GridDefinitionInterface
         $this->columns = $columns;
     }
 
-    /**
-     * @param GridActionCollectionInterface $gridActions
-     */
     public function setGridActions(GridActionCollectionInterface $gridActions)
     {
         $this->gridActions = $gridActions;
     }
 
-    /**
-     * @param BulkActionCollectionInterface $bulkActions
-     */
     public function setBulkActions(BulkActionCollectionInterface $bulkActions)
     {
         $this->bulkActions = $bulkActions;
     }
 
-    /**
-     * @param FilterCollectionInterface $filters
-     */
     public function setFilters(FilterCollectionInterface $filters)
     {
         $this->filters = $filters;

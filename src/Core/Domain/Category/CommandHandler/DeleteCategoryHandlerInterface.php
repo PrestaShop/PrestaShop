@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Command\DeleteCategoryCommand;
  */
 interface DeleteCategoryHandlerInterface
 {
-    /**
-     * @param DeleteCategoryCommand $command
-     */
     public function handle(DeleteCategoryCommand $command);
 }

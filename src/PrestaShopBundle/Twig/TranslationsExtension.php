@@ -60,7 +60,6 @@ class TranslationsExtension extends AbstractExtension
     /**
      * Returns concatenated edit translation forms.
      *
-     * @param array $translationsTree
      * @param string|null $themeName
      *
      * @return string
@@ -113,7 +112,6 @@ class TranslationsExtension extends AbstractExtension
     /**
      * Returns a tree of translations key values.
      *
-     * @param array $translationsTree
      * @param string|null $themeName
      *
      * @return string

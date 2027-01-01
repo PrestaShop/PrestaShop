@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Command\RemoveAllProductTagsComman
  */
 interface RemoveAllProductTagsHandlerInterface
 {
-    /**
-     * @param RemoveAllProductTagsCommand $command
-     */
     public function handle(RemoveAllProductTagsCommand $command): void;
 }

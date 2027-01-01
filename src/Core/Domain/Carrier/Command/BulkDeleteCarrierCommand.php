@@ -40,8 +40,6 @@ class BulkDeleteCarrierCommand
     }
 
     /**
-     * @param array $carrierIds
-     *
      * @throws CarrierConstraintException
      */
     private function setCarrierIds(array $carrierIds): void

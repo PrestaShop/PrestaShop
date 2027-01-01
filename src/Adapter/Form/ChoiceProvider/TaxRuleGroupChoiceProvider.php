@@ -82,9 +82,6 @@ final class TaxRuleGroupChoiceProvider implements FormChoiceProviderInterface, F
         return $taxRates;
     }
 
-    /**
-     * @return array
-     */
     private function getRules(): array
     {
         return TaxRulesGroup::getTaxRulesGroupsForOptions();

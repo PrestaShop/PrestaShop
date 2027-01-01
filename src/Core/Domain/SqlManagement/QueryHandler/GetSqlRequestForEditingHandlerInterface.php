@@ -12,8 +12,6 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Query\GetSqlRequestForEditin
 interface GetSqlRequestForEditingHandlerInterface
 {
     /**
-     * @param GetSqlRequestForEditing $query
-     *
      * @return EditableSqlRequest
      */
     public function handle(GetSqlRequestForEditing $query);

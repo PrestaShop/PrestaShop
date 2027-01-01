@@ -34,15 +34,6 @@ class IssuePartialRefundCommand extends AbstractRefundCommand
      *      ],
      * ];
      *
-     * @param int $orderId
-     * @param array $orderDetailRefunds
-     * @param string $shippingCostRefundAmount
-     * @param bool $restockRefundedProducts
-     * @param bool $generateVoucher
-     * @param bool $generateCreditSlip
-     * @param int $voucherRefundType
-     * @param string|null $voucherRefundAmount
-     *
      * @throws InvalidCancelProductException
      * @throws OrderException
      */
@@ -72,9 +63,6 @@ class IssuePartialRefundCommand extends AbstractRefundCommand
         }
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getShippingCostRefundAmount(): DecimalNumber
     {
         return $this->shippingCostRefundAmount;

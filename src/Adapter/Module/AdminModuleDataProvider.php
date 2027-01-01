@@ -84,9 +84,6 @@ class AdminModuleDataProvider implements ModuleInterface
         $this->apiClientContext = $apiClientContext ?? new ApiClientContext(null);
     }
 
-    /**
-     * @param Router $router
-     */
     public function setRouter(Router $router)
     {
         $this->router = $router;
@@ -168,11 +165,6 @@ class AdminModuleDataProvider implements ModuleInterface
     /**
      * Generates a list with actions and their respective URLs, depending on if the module is installed or not,
      * enabled, upgradable and other variables.
-     *
-     * @param ModuleCollection $modules
-     * @param string|null $specific_action
-     *
-     * @return ModuleCollection
      */
     public function setActionUrls(ModuleCollection $modules, ?string $specific_action = null): ModuleCollection
     {
@@ -257,9 +249,6 @@ class AdminModuleDataProvider implements ModuleInterface
     }
 
     /**
-     * @param array $modules
-     * @param array $filters
-     *
      * @return array
      */
     protected function applyModuleFilters(array $modules, array $filters)

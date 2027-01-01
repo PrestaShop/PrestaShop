@@ -78,8 +78,6 @@ class AdminFilterRepository extends EntityRepository
     /**
      * Removes filters from ps_admin_filter `filters` column using provided AdminFilter entity.
      *
-     * @param AdminFilter $adminFilter
-     *
      * @throws OptimisticLockException
      */
     public function unsetFilters(AdminFilter $adminFilter)
@@ -98,8 +96,6 @@ class AdminFilterRepository extends EntityRepository
 
     /**
      * Updates and persists modification to a filter (that was previously modified).
-     *
-     * @param AdminFilter $adminFilter
      */
     public function updateFilter(AdminFilter $adminFilter): void
     {
@@ -112,7 +108,6 @@ class AdminFilterRepository extends EntityRepository
      *
      * @param int $employeeId
      * @param int $shopId
-     * @param array $filters
      * @param string $filterId
      *
      * @throws OptimisticLockException

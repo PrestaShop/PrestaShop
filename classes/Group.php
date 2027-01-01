@@ -450,8 +450,6 @@ class GroupCore extends ObjectModel
 
     /**
      * Delete all specific prices associated to this group.
-     *
-     * @return bool
      */
     public function truncateSpecificPrices(): bool
     {
@@ -464,8 +462,6 @@ class GroupCore extends ObjectModel
 
     /**
      * Delete all specific price rules associated to this group.
-     *
-     * @return bool
      */
     public function truncateSpecificPriceRules(): bool
     {

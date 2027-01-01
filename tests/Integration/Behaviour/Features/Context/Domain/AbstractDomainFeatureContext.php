@@ -61,13 +61,6 @@ abstract class AbstractDomainFeatureContext extends AbstractPrestaShopFeatureCon
         return Currency::getIsoCodeById($this->getDefaultCurrencyId());
     }
 
-    /**
-     * @param string $dirImage
-     * @param string $imageName
-     * @param int $objectId
-     *
-     * @return string
-     */
     protected function pretendImageUploaded(string $dirImage, string $imageName, int $objectId): string
     {
         // @todo: refactor CategoryCoverUploader. Move uploaded file in Form handler instead of Uploader and use the uploader here in tests

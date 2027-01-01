@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Command\BulkDeleteComb
  */
 interface BulkDeleteCombinationHandlerInterface
 {
-    /**
-     * @param BulkDeleteCombinationCommand $command
-     */
     public function handle(BulkDeleteCombinationCommand $command): void;
 }

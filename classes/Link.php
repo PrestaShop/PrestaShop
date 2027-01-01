@@ -114,7 +114,6 @@ class LinkCore
      * @param bool $relativeProtocol
      * @param bool $withIdInAnchor
      * @param array $extraParams
-     * @param bool $addAnchor
      *
      * @return string
      *
@@ -703,7 +702,6 @@ class LinkCore
      *
      * @param string $module Module name
      * @param string $controller
-     * @param array $params
      * @param bool|null $ssl
      * @param int|null $idLang
      * @param int|null $idShop
@@ -851,8 +849,6 @@ class LinkCore
      * - RouteNotFoundException If the named route doesn't exist
      * - MissingMandatoryParametersException When some parameters are missing that are mandatory for the route
      * - InvalidParameterException When a parameter value for a placeholder is not correct because it does not match the requirement
-     *
-     * @param array $tab
      *
      * @return string
      */
@@ -1421,7 +1417,6 @@ class LinkCore
      * Returns a language prefix for the URL if needed.
      *
      * @param int|null $idLang
-     * @param Context|null $context
      * @param int|null $idShop
      *
      * @return string

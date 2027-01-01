@@ -23,8 +23,6 @@ class RedirectTarget
     private $value;
 
     /**
-     * @param int $value
-     *
      * @throws ProductConstraintException
      */
     public function __construct(int $value)
@@ -38,17 +36,12 @@ class RedirectTarget
         return $this->value === static::NO_TARGET;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;
     }
 
     /**
-     * @param int $value
-     *
      * @throws ProductConstraintException
      */
     private function assertTargetValueIsValid(int $value): void

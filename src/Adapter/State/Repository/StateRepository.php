@@ -21,10 +21,6 @@ use State;
 class StateRepository extends AbstractMultiShopObjectModelRepository
 {
     /**
-     * @param StateId $stateId
-     *
-     * @return State
-     *
      * @throws AttributeNotFoundException
      * @throws CoreException
      */

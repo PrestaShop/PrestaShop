@@ -37,7 +37,6 @@ final class HookableKpiRowFactory implements KpiRowFactoryInterface
 
     /**
      * @param KpiInterface[] $kpis
-     * @param HookDispatcherInterface $hookDispatcher
      * @param string $identifier
      */
     public function __construct(
@@ -76,8 +75,6 @@ final class HookableKpiRowFactory implements KpiRowFactoryInterface
 
     /**
      * Set options for kpi row
-     *
-     * @param array $options
      */
     public function setOptions(array $options)
     {
@@ -85,8 +82,6 @@ final class HookableKpiRowFactory implements KpiRowFactoryInterface
     }
 
     /**
-     * @param array $kpis
-     *
      * @return bool true if valid, else throw an exception
      *
      * @throws InvalidArgumentException

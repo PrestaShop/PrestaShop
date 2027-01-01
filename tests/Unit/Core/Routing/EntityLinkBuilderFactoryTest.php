@@ -33,8 +33,6 @@ class EntityLinkBuilderFactoryTest extends TestCase
     }
 
     /**
-     * @param array $managedEntities
-     *
      * @return MockObject|EntityLinkBuilderInterface
      */
     private function getEntityLinkBuilderMock(array $managedEntities)

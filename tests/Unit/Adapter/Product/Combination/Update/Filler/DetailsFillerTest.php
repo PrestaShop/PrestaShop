@@ -15,12 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Command\UpdateCombinat
 
 class DetailsFillerTest extends CombinationFillerTestCase
 {
-    /**
-     * @param Combination $combination
-     * @param UpdateCombinationCommand $command
-     * @param array $expectedUpdatableProperties
-     * @param Combination $expectedProduct
-     */
     #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     public function testFillsUpdatableProperties(
         Combination $combination,
@@ -37,9 +31,6 @@ class DetailsFillerTest extends CombinationFillerTestCase
         );
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUpdatablePropertiesFilling(): iterable
     {
         $command = $this->getEmptyCommand()
@@ -88,9 +79,6 @@ class DetailsFillerTest extends CombinationFillerTestCase
         ];
     }
 
-    /**
-     * @return DetailsFiller
-     */
     private function getFiller(): DetailsFiller
     {
         return new DetailsFiller();

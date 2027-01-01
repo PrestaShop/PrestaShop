@@ -171,8 +171,6 @@ class SearchEnginesController extends PrestaShopAdminController
 
     /**
      * Gets error messages for exceptions.
-     *
-     * @return array
      */
     private function getErrorMessages(): array
     {
@@ -199,8 +197,6 @@ class SearchEnginesController extends PrestaShopAdminController
 
     /**
      * Get search engine IDs from request for bulk actions.
-     *
-     * @param Request $request
      *
      * @return int[]
      */

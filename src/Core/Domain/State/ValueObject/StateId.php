@@ -19,8 +19,6 @@ class StateId implements StateIdInterface
     private $id;
 
     /**
-     * @param int $id
-     *
      * @throws StateConstraintException
      */
     public function __construct(int $id)
@@ -29,17 +27,12 @@ class StateId implements StateIdInterface
         $this->id = $id;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->id;
     }
 
     /**
-     * @param int $value
-     *
      * @throws StateConstraintException
      */
     private function assertPositiveInt(int $value)

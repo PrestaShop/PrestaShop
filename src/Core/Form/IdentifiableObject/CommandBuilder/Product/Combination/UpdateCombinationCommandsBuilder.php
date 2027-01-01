@@ -28,9 +28,6 @@ class UpdateCombinationCommandsBuilder implements CombinationCommandsBuilderInte
      */
     private $modifyAllNamePrefix;
 
-    /**
-     * @param string $modifyAllNamePrefix
-     */
     public function __construct(string $modifyAllNamePrefix)
     {
         $this->modifyAllNamePrefix = $modifyAllNamePrefix;

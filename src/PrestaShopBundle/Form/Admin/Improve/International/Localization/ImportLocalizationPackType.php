@@ -24,11 +24,6 @@ class ImportLocalizationPackType extends TranslatorAwareType
      */
     private $localizationPackChoices;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param array $localizationPackChoices
-     */
     public function __construct(
         TranslatorInterface $translator,
         array $locales,

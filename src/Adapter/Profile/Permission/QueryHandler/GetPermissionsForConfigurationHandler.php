@@ -57,9 +57,6 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
      */
     protected $nonConfigurableTabs;
 
-    /**
-     * @param AuthorizationCheckerInterface $authorizationChecker
-     */
     public function __construct(
         AuthorizationCheckerInterface $authorizationChecker,
         int $languageId,
@@ -142,9 +139,6 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
         return $profiles;
     }
 
-    /**
-     * @return array
-     */
     private function getTabsForPermissionsConfiguration(): array
     {
         $nonConfigurableTabs = $this->getNonConfigurableTabs();
@@ -183,13 +177,6 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
         return $this->buildTabsTree($tabs);
     }
 
-    /**
-     * @param array $tabs
-     * @param int $parentId
-     * @param int $nestingLevel
-     *
-     * @return array
-     */
     private function buildTabsTree(array &$tabs, int $parentId = 0, int $nestingLevel = 0): array
     {
         if (self::MAX_NESTING_LEVEL < $nestingLevel) {
@@ -214,11 +201,6 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
         return $children;
     }
 
-    /**
-     * @param array $profiles
-     *
-     * @return array
-     */
     private function getTabPermissionsForProfiles(array $profiles): array
     {
         $permissions = [];
@@ -236,16 +218,6 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
         return $permissions;
     }
 
-    /**
-     * @param int $employeeProfileId
-     * @param bool $hasEmployeeEditPermission
-     * @param array $profileTabPermissions
-     * @param array $profiles
-     * @param array $tabs
-     * @param array $permissions
-     *
-     * @return array
-     */
     private function getBulkConfigurationForProfiles(
         int $employeeProfileId,
         bool $hasEmployeeEditPermission,
@@ -327,11 +299,6 @@ class GetPermissionsForConfigurationHandler implements GetPermissionsForConfigur
         return $bulkConfiguration;
     }
 
-    /**
-     * @param array $profiles
-     *
-     * @return array
-     */
     private function getModulePermissionsForProfiles(array $profiles): array
     {
         $profilePermissionsForModules = [];

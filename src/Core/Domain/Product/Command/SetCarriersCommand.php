@@ -34,9 +34,7 @@ class SetCarriersCommand
     private $carrierReferenceIds;
 
     /**
-     * @param int $productId
      * @param int[] $carrierReferenceIds List of carrier reference IDs (instead of usual primary id as most entities)
-     * @param ShopConstraint $shopConstraint
      *
      * @throws ProductConstraintException
      */
@@ -50,17 +48,11 @@ class SetCarriersCommand
         $this->setCarrierReferenceIds($carrierReferenceIds);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

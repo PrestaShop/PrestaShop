@@ -27,9 +27,6 @@ class EditSpecificPriceHandler implements EditSpecificPriceHandlerInterface
      */
     private $specificPriceRepository;
 
-    /**
-     * @param SpecificPriceRepository $specificPriceRepository
-     */
     public function __construct(
         SpecificPriceRepository $specificPriceRepository
     ) {
@@ -50,9 +47,6 @@ class EditSpecificPriceHandler implements EditSpecificPriceHandlerInterface
     }
 
     /**
-     * @param EditSpecificPriceCommand $command
-     * @param SpecificPrice $specificPrice
-     *
      * @return string[]
      */
     protected function fillUpdatableProperties(EditSpecificPriceCommand $command, SpecificPrice $specificPrice): array

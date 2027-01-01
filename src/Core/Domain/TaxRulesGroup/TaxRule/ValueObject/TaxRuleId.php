@@ -21,8 +21,6 @@ class TaxRuleId
     private int $id;
 
     /**
-     * @param int $id
-     *
      * @throws TaxRuleConstraintException
      */
     public function __construct(int $id)
@@ -31,17 +29,12 @@ class TaxRuleId
         $this->id = $id;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->id;
     }
 
     /**
-     * @param int $value
-     *
      * @throws TaxRuleConstraintException
      */
     private function assertPositiveInt(int $value): void

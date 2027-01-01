@@ -89,8 +89,6 @@ class OrderMessageContext extends AbstractDomainFeatureContext
     /**
      * @Then order :orderReference must have no customer message
      *
-     * @param string $orderReference
-     *
      * @throws RuntimeException
      */
     public function orderMustHaveNoCustomerMessage(string $orderReference): void
@@ -107,9 +105,6 @@ class OrderMessageContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference must have customer message with content :messageContent
-     *
-     * @param string $orderReference
-     * @param string $messageContent
      *
      * @throws RuntimeException
      */
@@ -133,9 +128,6 @@ class OrderMessageContext extends AbstractDomainFeatureContext
 
     /**
      * @Then order :orderReference must have a customer message created by employee :employeeEmail
-     *
-     * @param string $orderReference
-     * @param string $employeeEmail
      *
      * @throws RuntimeException
      */
@@ -162,9 +154,6 @@ class OrderMessageContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the messages of order :orderReference should be, from the most recent:
-     *
-     * @param string $orderReference
-     * @param TableNode $table
      *
      * @throws RuntimeException
      */

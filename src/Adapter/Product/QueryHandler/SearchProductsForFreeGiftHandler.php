@@ -75,8 +75,6 @@ class SearchProductsForFreeGiftHandler implements SearchProductsForFreeGiftHandl
     }
 
     /**
-     * @param array $product
-     *
      * @return array{bool, string|null}
      */
     private function checkEligibility(array $product): array

@@ -25,9 +25,6 @@ class GetAliasForEditing
         $this->aliasId = new AliasId($aliasId);
     }
 
-    /**
-     * @return AliasId
-     */
     public function getAliasId(): AliasId
     {
         return $this->aliasId;

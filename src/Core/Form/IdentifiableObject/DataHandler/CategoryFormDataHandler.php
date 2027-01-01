@@ -25,9 +25,6 @@ final class CategoryFormDataHandler implements FormDataHandlerInterface
      */
     private $commandBus;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     */
     public function __construct(
         CommandBusInterface $commandBus
     ) {
@@ -59,10 +56,6 @@ final class CategoryFormDataHandler implements FormDataHandlerInterface
 
     /**
      * Creates add category command from form data
-     *
-     * @param array $data
-     *
-     * @return AddCategoryCommand
      *
      * @throws CategoryConstraintException
      */
@@ -98,11 +91,6 @@ final class CategoryFormDataHandler implements FormDataHandlerInterface
 
     /**
      * Creates edit category command from
-     *
-     * @param int $categoryId
-     * @param array $data
-     *
-     * @return EditCategoryCommand
      *
      * @throws CategoryConstraintException
      */

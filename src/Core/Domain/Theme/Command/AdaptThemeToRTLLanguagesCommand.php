@@ -19,8 +19,6 @@ class AdaptThemeToRTLLanguagesCommand
     private $themeName;
 
     /**
-     * @param string|ThemeName $themeName
-     *
      * @deprecated Since 9.2 - The parameter $themeName will not support ThemeName as type in 10.0
      */
     public function __construct(string|ThemeName $themeName)

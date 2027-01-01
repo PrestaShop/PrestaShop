@@ -16,8 +16,5 @@ use PrestaShop\PrestaShop\Core\Domain\ExtraProperty\Command\DeleteExtraPropertyD
  */
 interface DeleteExtraPropertyDefinitionHandlerInterface
 {
-    /**
-     * @param DeleteExtraPropertyDefinitionCommand $command
-     */
     public function handle(DeleteExtraPropertyDefinitionCommand $command): void;
 }

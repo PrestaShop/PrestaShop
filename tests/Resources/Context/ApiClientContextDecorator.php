@@ -41,8 +41,6 @@ class ApiClientContextDecorator extends ApiClientContext
     /**
      * Once the value has been overridden it will we used instead of the initial one (even if it's null),
      * to disable this permanent override you can use resetOverriddenEmployee
-     *
-     * @param ApiClient|null $overriddenApiClient
      */
     public function setOverriddenApiClient(?ApiClient $overriddenApiClient): void
     {

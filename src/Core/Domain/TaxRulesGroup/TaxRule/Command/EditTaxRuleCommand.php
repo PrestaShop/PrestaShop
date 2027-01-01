@@ -51,35 +51,21 @@ class EditTaxRuleCommand
      */
     private ?string $description = null;
 
-    /**
-     * @param int $taxRuleId
-     */
     public function __construct(int $taxRuleId)
     {
         $this->taxRuleId = new TaxRuleId($taxRuleId);
     }
 
-    /**
-     * @return TaxRuleId
-     */
     public function getTaxRuleId(): TaxRuleId
     {
         return $this->taxRuleId;
     }
 
-    /**
-     * @return int|null
-     */
     public function getCountryId(): ?int
     {
         return $this->countryId;
     }
 
-    /**
-     * @param int $countryId
-     *
-     * @return self
-     */
     public function setCountryId(int $countryId): self
     {
         $this->countryId = $countryId;
@@ -87,19 +73,11 @@ class EditTaxRuleCommand
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
     public function getStateId(): ?int
     {
         return $this->stateId;
     }
 
-    /**
-     * @param int $stateId
-     *
-     * @return self
-     */
     public function setStateId(int $stateId): self
     {
         $this->stateId = $stateId;
@@ -107,19 +85,11 @@ class EditTaxRuleCommand
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
     public function getTaxId(): ?int
     {
         return $this->taxId;
     }
 
-    /**
-     * @param int $taxId
-     *
-     * @return self
-     */
     public function setTaxId(int $taxId): self
     {
         $this->taxId = $taxId;
@@ -127,19 +97,12 @@ class EditTaxRuleCommand
         return $this;
     }
 
-    /**
-     * @return int|null
-     */
     public function getBehavior(): ?int
     {
         return $this->behavior;
     }
 
     /**
-     * @param int $behavior
-     *
-     * @return self
-     *
      * @throws TaxRuleConstraintException
      */
     public function setBehavior(int $behavior): self
@@ -156,19 +119,11 @@ class EditTaxRuleCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getZipCode(): ?string
     {
         return $this->zipCode;
     }
 
-    /**
-     * @param string $zipCode
-     *
-     * @return self
-     */
     public function setZipCode(string $zipCode): self
     {
         $this->zipCode = $zipCode;
@@ -176,19 +131,11 @@ class EditTaxRuleCommand
         return $this;
     }
 
-    /**
-     * @return string|null
-     */
     public function getDescription(): ?string
     {
         return $this->description;
     }
 
-    /**
-     * @param string $description
-     *
-     * @return self
-     */
     public function setDescription(string $description): self
     {
         $this->description = $description;

@@ -24,11 +24,6 @@ use PrestaShopException;
 abstract class AbstractObjectModelRepository
 {
     /**
-     * @param int $id
-     * @param string $objectTableName
-     * @param string $exceptionClass
-     * @param int $errorCode
-     *
      * @throws CoreException
      */
     protected function assertObjectModelExists(int $id, string $objectTableName, string $exceptionClass, int $errorCode = 0): void
@@ -61,12 +56,6 @@ abstract class AbstractObjectModelRepository
     }
 
     /**
-     * @param int $id
-     * @param string $objectModelClass
-     * @param string $exceptionClass
-     *
-     * @return ObjectModel
-     *
      * @throws CoreException
      */
     protected function getObjectModel(int $id, string $objectModelClass, string $exceptionClass): ObjectModel
@@ -74,13 +63,6 @@ abstract class AbstractObjectModelRepository
         return $this->fetchObjectModel($id, $objectModelClass, $exceptionClass, null);
     }
 
-    /**
-     * @param ObjectModel $objectModel
-     * @param string $exceptionClass
-     * @param int $errorCode
-     *
-     * @return int
-     */
     protected function addObjectModel(ObjectModel $objectModel, string $exceptionClass, int $errorCode = 0): int
     {
         try {
@@ -106,10 +88,6 @@ abstract class AbstractObjectModelRepository
     }
 
     /**
-     * @param ObjectModel $objectModel
-     * @param string $exceptionClass
-     * @param int $errorCode
-     *
      * @throws CoreException
      */
     protected function updateObjectModel(ObjectModel $objectModel, string $exceptionClass, int $errorCode = 0): void
@@ -142,11 +120,6 @@ abstract class AbstractObjectModelRepository
     }
 
     /**
-     * @param ObjectModel $objectModel
-     * @param array $propertiesToUpdate
-     * @param string $exceptionClass
-     * @param int $errorCode
-     *
      * @throws CoreException
      */
     protected function partiallyUpdateObjectModel(
@@ -160,10 +133,6 @@ abstract class AbstractObjectModelRepository
     }
 
     /**
-     * @param ObjectModel $objectModel
-     * @param string $exceptionClass
-     * @param int $errorCode
-     *
      * @throws CoreException
      */
     protected function deleteObjectModel(ObjectModel $objectModel, string $exceptionClass, int $errorCode = 0): void
@@ -190,10 +159,6 @@ abstract class AbstractObjectModelRepository
     }
 
     /**
-     * @param ObjectModel $objectModel
-     * @param string $exceptionClass
-     * @param int $errorCode
-     *
      * @throws CoreException
      */
     protected function softDeleteObjectModel(ObjectModel $objectModel, string $exceptionClass, int $errorCode = 0): void
@@ -229,8 +194,6 @@ abstract class AbstractObjectModelRepository
      *     ],
      * ];
      *
-     * @param array $propertiesToUpdate
-     *
      * @return array<string, mixed>
      */
     protected function formatPropertiesToUpdate(array $propertiesToUpdate): array
@@ -258,13 +221,6 @@ abstract class AbstractObjectModelRepository
     }
 
     /**
-     * @param int $id
-     * @param string $objectModelClass
-     * @param string $exceptionClass
-     * @param int|null $shopId
-     *
-     * @return ObjectModel
-     *
      * @throws CoreException
      */
     protected function fetchObjectModel(int $id, string $objectModelClass, string $exceptionClass, ?int $shopId): ObjectModel
@@ -292,12 +248,6 @@ abstract class AbstractObjectModelRepository
 
     /**
      * This method can be overridden in case your ObjectModel has a special constructor
-     *
-     * @param int $id
-     * @param string $objectModelClass
-     * @param int|null $shopId
-     *
-     * @return ObjectModel
      */
     protected function constructObjectModel(int $id, string $objectModelClass, ?int $shopId): ObjectModel
     {

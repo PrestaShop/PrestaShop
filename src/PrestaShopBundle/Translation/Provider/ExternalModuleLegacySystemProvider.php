@@ -224,8 +224,6 @@ class ExternalModuleLegacySystemProvider extends AbstractProvider implements Use
      * Replaces dots in the catalogue's domain names
      * and filters out domains not corresponding to the one from this module
      *
-     * @param MessageCatalogueInterface $catalogue
-     *
      * @return MessageCatalogue
      */
     private function filterDomains(MessageCatalogueInterface $catalogue)

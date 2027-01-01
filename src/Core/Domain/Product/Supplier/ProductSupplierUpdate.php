@@ -37,12 +37,6 @@ class ProductSupplierUpdate
      */
     private $priceTaxExcluded;
 
-    /**
-     * @param SupplierAssociationInterface $association
-     * @param int $currencyId
-     * @param string $reference
-     * @param string $priceTaxExcluded
-     */
     public function __construct(
         SupplierAssociationInterface $association,
         int $currencyId,
@@ -55,33 +49,21 @@ class ProductSupplierUpdate
         $this->priceTaxExcluded = $priceTaxExcluded;
     }
 
-    /**
-     * @return SupplierAssociationInterface
-     */
     public function getAssociation(): SupplierAssociationInterface
     {
         return $this->association;
     }
 
-    /**
-     * @return CurrencyId
-     */
     public function getCurrencyId(): CurrencyId
     {
         return $this->currencyId;
     }
 
-    /**
-     * @return string
-     */
     public function getReference(): string
     {
         return $this->reference;
     }
 
-    /**
-     * @return string
-     */
     public function getPriceTaxExcluded(): string
     {
         return $this->priceTaxExcluded;

@@ -39,7 +39,6 @@ class TranslateType extends CommonAbstractType
     private $defaultShopLanguageId;
 
     /**
-     * @param UrlGeneratorInterface $urlGenerator
      * @param bool $saveFormLocaleChoice
      * @param int $defaultFormLanguageId
      * @param int $defaultShopLanguageId
@@ -121,8 +120,6 @@ class TranslateType extends CommonAbstractType
 
     /**
      * Get default locale.
-     *
-     * @param array $locales
      *
      * @return array
      */

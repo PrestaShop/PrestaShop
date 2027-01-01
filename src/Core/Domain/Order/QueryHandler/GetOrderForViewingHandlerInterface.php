@@ -11,10 +11,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\QueryResult\OrderForViewing;
 
 interface GetOrderForViewingHandlerInterface
 {
-    /**
-     * @param GetOrderForViewing $query
-     *
-     * @return OrderForViewing
-     */
     public function handle(GetOrderForViewing $query): OrderForViewing;
 }

@@ -152,8 +152,6 @@ class TagFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete the tag :tagReference
-     *
-     * @param string $tagReference
      */
     public function deleteTag(string $tagReference): void
     {
@@ -169,8 +167,6 @@ class TagFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete tags :tagReferences using bulk action
-     *
-     * @param string $tagReferences
      */
     public function bulkDeleteTags(string $tagReferences): void
     {
@@ -196,8 +192,6 @@ class TagFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the tag "(.+)" should be deleted$/
-     *
-     * @param string $tagReference
      */
     public function assertTagIsDeleted(string $tagReference): void
     {
@@ -208,8 +202,6 @@ class TagFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^the tag "(.+)" should not be deleted$/
-     *
-     * @param string $tagReference
      */
     public function assertTagIsNotDeleted(string $tagReference): void
     {
@@ -220,8 +212,6 @@ class TagFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then tags :tagReferences should be deleted
-     *
-     * @param string $tagReferences
      */
     public function assertTagsAreDeleted(string $tagReferences): void
     {

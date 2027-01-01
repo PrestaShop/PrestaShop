@@ -60,13 +60,6 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
      */
     private $tools;
 
-    /**
-     * @param int $contextLangId
-     * @param LocaleInterface $contextLocale
-     * @param Tools $tools
-     * @param CurrencyDataProvider $currencyDataProvider
-     * @param ContextStateManager $contextStateManager
-     */
     public function __construct(
         int $contextLangId,
         LocaleInterface $contextLocale,
@@ -83,8 +76,6 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
 
     /**
      * {@inheritdoc}
-     *
-     * @param SearchProducts $query
      *
      * @return array
      */
@@ -115,12 +106,6 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
         return $foundProducts;
     }
 
-    /**
-     * @param SearchProducts $query
-     * @param Currency $currency
-     *
-     * @return array
-     */
     private function searchProducts(SearchProducts $query, Currency $currency): array
     {
         $computingPrecision = new ComputingPrecision();
@@ -157,15 +142,6 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
         return $foundProducts;
     }
 
-    /**
-     * @param Product $product
-     * @param string $isoCodeCurrency
-     * @param int $computingPrecision
-     * @param Order|null $order
-     * @param Address|null $address
-     *
-     * @return FoundProduct
-     */
     private function createFoundProductFromLegacy(
         Product $product,
         string $isoCodeCurrency,
@@ -195,8 +171,6 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
     }
 
     /**
-     * @param Product $product
-     *
      * @return ProductCustomizationField[]
      */
     private function getProductCustomizationFields(Product $product): array
@@ -222,14 +196,6 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
         return $customizationFields;
     }
 
-    /**
-     * @param Product $product
-     * @param string $currencyIsoCode
-     * @param int $computingPrecision
-     * @param Order|null $order
-     *
-     * @return array
-     */
     private function getProductCombinations(
         Product $product,
         string $currencyIsoCode,
@@ -271,12 +237,6 @@ final class SearchProductsHandler extends AbstractOrderHandler implements Search
     }
 
     /**
-     * @param int $productId
-     * @param int|null $productAttributeId
-     * @param bool $withTaxes
-     * @param int $computingPrecision
-     * @param Order|null $order
-     *
      * @return float|null
      */
     private function getProductPriceForOrder(

@@ -24,7 +24,6 @@ class LocalizedTags
     private $tags;
 
     /**
-     * @param int $languageId
      * @param string[] $tags
      */
     public function __construct(int $languageId, array $tags)
@@ -33,9 +32,6 @@ class LocalizedTags
         $this->tags = $tags;
     }
 
-    /**
-     * @return int
-     */
     public function getLanguageId(): int
     {
         return $this->languageId;

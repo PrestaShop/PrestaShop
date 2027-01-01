@@ -18,8 +18,6 @@ class OrderDetailsId
     private $orderDetailsId;
 
     /**
-     * @param array $orderDetailsId
-     *
      * @throws Exception
      */
     public function __construct(array $orderDetailsId)
@@ -31,9 +29,6 @@ class OrderDetailsId
         $this->orderDetailsId = $orderDetailsId;
     }
 
-    /**
-     * @return array
-     */
     public function getValue(): array
     {
         return $this->orderDetailsId;

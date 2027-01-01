@@ -17,9 +17,6 @@ class TabId implements TabIdInterface
      */
     private $tabId;
 
-    /**
-     * @param int $tabId
-     */
     public function __construct(int $tabId)
     {
         $this->assertTabIdIsGreaterThanZero($tabId);
@@ -27,17 +24,12 @@ class TabId implements TabIdInterface
         $this->tabId = $tabId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->tabId;
     }
 
     /**
-     * @param int $tabId
-     *
      * @throws InvalidTabValueIdException
      */
     private function assertTabIdIsGreaterThanZero(int $tabId): void

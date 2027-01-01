@@ -25,9 +25,6 @@ class CombinationListener implements EventSubscriberInterface
         ];
     }
 
-    /**
-     * @param FormEvent $event
-     */
     public function adaptCombinationForm(FormEvent $event): void
     {
         $form = $event->getForm();

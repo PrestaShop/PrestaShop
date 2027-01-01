@@ -106,10 +106,6 @@ class LegacyControllerContextBuilder
 
     /**
      * This function is designed to locate the object model corresponding to the current Legacy Controller.
-     *
-     * @param string $controllerName
-     *
-     * @return string|null
      */
     private function getClassName(string $controllerName): ?string
     {

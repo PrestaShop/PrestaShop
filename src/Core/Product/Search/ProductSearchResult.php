@@ -34,8 +34,6 @@ class ProductSearchResult
     private $currentSortOrder;
 
     /**
-     * @param array $products
-     *
      * @return $this
      */
     public function setProducts(array $products)
@@ -74,8 +72,6 @@ class ProductSearchResult
     }
 
     /**
-     * @param FacetCollection $facetCollection
-     *
      * @return $this
      */
     public function setFacetCollection(FacetCollection $facetCollection)
@@ -114,8 +110,6 @@ class ProductSearchResult
     }
 
     /**
-     * @param SortOrder $sortOrder
-     *
      * @return $this
      */
     public function addAvailableSortOrder(SortOrder $sortOrder)
@@ -134,8 +128,6 @@ class ProductSearchResult
     }
 
     /**
-     * @param array $sortOrders
-     *
      * @return $this
      */
     public function setAvailableSortOrders(array $sortOrders)
@@ -150,8 +142,6 @@ class ProductSearchResult
     }
 
     /**
-     * @param SortOrder $currentSortOrder
-     *
      * @return $this
      */
     public function setCurrentSortOrder(SortOrder $currentSortOrder)

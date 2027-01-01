@@ -11,8 +11,5 @@ namespace PrestaShop\PrestaShop\Core\Domain\Product\Combination\ValueObject;
  */
 interface CombinationIdInterface
 {
-    /**
-     * @return int
-     */
     public function getValue(): int;
 }

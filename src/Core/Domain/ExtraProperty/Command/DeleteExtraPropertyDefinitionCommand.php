@@ -25,7 +25,6 @@ class DeleteExtraPropertyDefinitionCommand
     protected ExtraPropertyDefinitionId $id;
 
     /**
-     * @param int $id
      * @param bool $dropColumn When true, the physical column in {entity}_extra table is also dropped
      *                         (data loss). Defaults to keeping the column, like the bulk command
      *                         and the BO plain delete action.
@@ -35,17 +34,11 @@ class DeleteExtraPropertyDefinitionCommand
         $this->id = new ExtraPropertyDefinitionId($id);
     }
 
-    /**
-     * @return ExtraPropertyDefinitionId
-     */
     public function getId(): ExtraPropertyDefinitionId
     {
         return $this->id;
     }
 
-    /**
-     * @return bool
-     */
     public function shouldDropColumn(): bool
     {
         return $this->dropColumn;

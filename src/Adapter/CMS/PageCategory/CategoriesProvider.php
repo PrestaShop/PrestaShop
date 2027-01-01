@@ -28,7 +28,6 @@ class CategoriesProvider
 
     /**
      * @param int $contextLanguageId
-     * @param array $contextShopIds
      */
     public function __construct(
         $contextLanguageId,

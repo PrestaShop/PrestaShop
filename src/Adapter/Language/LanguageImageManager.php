@@ -107,7 +107,6 @@ class LanguageImageManager
     /**
      * Deletes images associated with the language
      *
-     * @param int $langId
      * @param string $isoCode 2-letter ISO code
      */
     public function deleteImages(int $langId, string $isoCode): void
@@ -130,29 +129,17 @@ class LanguageImageManager
 
     /**
      * @param string $locale IETF language tag
-     *
-     * @return string
      */
     private function getFlagCountryCodeFromLocale(string $locale): string
     {
         return strtolower(explode('-', $locale)[1]);
     }
 
-    /**
-     * @param string $countryCode
-     *
-     * @return string
-     */
     private function getFlagPath(string $countryCode): string
     {
         return sprintf(static::FLAGS_SOURCE, $countryCode);
     }
 
-    /**
-     * @param int $langId
-     *
-     * @return string
-     */
     private function getFlagDestination(int $langId): string
     {
         return sprintf(static::FLAGS_DESTINATION, $langId);
@@ -160,8 +147,6 @@ class LanguageImageManager
 
     /**
      * Removes a file if it exists
-     *
-     * @param string $file
      */
     private function unlinkIfExists(string $file): void
     {
@@ -170,12 +155,6 @@ class LanguageImageManager
         }
     }
 
-    /**
-     * @param string $isoCode
-     * @param string|null $imageTypeName
-     *
-     * @return string
-     */
     private function getPlaceholderImageFilename(string $isoCode, ?string $imageTypeName = null): string
     {
         if (null !== $imageTypeName) {

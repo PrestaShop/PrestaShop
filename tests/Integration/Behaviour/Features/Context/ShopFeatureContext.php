@@ -47,8 +47,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given single shop :shopReference context is loaded
-     *
-     * @param string $shopReference
      */
     public function loadSingleShopContext(string $shopReference): void
     {
@@ -67,8 +65,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given /^I (enable|disable) multishop feature/
-     *
-     * @param bool $enable
      */
     public function toggleMultiShopFeature(bool $enable): void
     {
@@ -77,9 +73,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given shop :reference with name :shopName exists
-     *
-     * @param string $reference
-     * @param string $shopName
      */
     public function shopWithNameExists(string $reference, string $shopName): void
     {
@@ -94,9 +87,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given shop group :reference with name :shopGroupName exists
-     *
-     * @param string $reference
-     * @param string $shopName
      */
     public function shopGroupWithNameExists(string $reference, string $shopName): void
     {
@@ -111,10 +101,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given /^I add a shop group "(.+)" with name "(.+?)"(?: and color "(.+)")?$/
-     *
-     * @param string $reference
-     * @param string $groupName
-     * @param string|null $color
      */
     public function addShopGroup(string $reference, string $groupName, ?string $color = null): void
     {
@@ -135,8 +121,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given Shop group :reference shares its stock
-     *
-     * @param string $reference
      */
     public function setStockShareForGroup(string $reference): void
     {
@@ -171,10 +155,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given /^I copy "(.+)" shop data from "(.+)" to "(.+)"$/
-     *
-     * @param string $what
-     * @param string $from
-     * @param string $to
      */
     public function copyShopData(string $what, string $from, string $to): void
     {
@@ -194,10 +174,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given I add a shop :reference with name :shopName and color :color for the group :shopGroupReference
-     *
-     * @param string $reference
-     * @param string $shopName
-     * @param string $shopGroupReference
      */
     public function addShop(string $reference, string $shopName, string $color, string $shopGroupReference): void
     {
@@ -219,9 +195,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I set :categoryReference as default category for shop :reference
-     *
-     * @param string $categoryReference
-     * @param string $shopReference
      */
     public function defineShopDefaultCategory(string $categoryReference, string $shopReference): void
     {
@@ -248,8 +221,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given /^shop context "(.+)" is loaded$/
-     *
-     * @param string $shopName
      */
     public function specificShopContextIsLoaded(string $shopName): void
     {
@@ -258,8 +229,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^I should have (\d) shop group(s)$/
-     *
-     * @param int $expectedCount
      */
     public function checkShopGroupCount(int $expectedCount): void
     {
@@ -279,8 +248,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then /^I should have (\d) shop(?:|s) in group "(.+)"$/
-     *
-     * @param int $expectedCount
      */
     public function checkShopCount(int $expectedCount, string $shopGroupName): void
     {
@@ -303,9 +270,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param int $context
-     * @param int $shopId
-     *
      * @throws PrestaShopException
      */
     private function setShopContext(int $context, int $shopId): void
@@ -319,8 +283,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given I add a shop url to shop :shopReference
-     *
-     * @param string $shopReference
      */
     public function addShopUrl(string $shopReference): void
     {
@@ -339,10 +301,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Transform table:name,group_name,color,group_color,is_shop_group
-     *
-     * @param TableNode $shopsTable
-     *
-     * @return array
      */
     public function transformShops(TableNode $shopsTable): array
     {
@@ -374,9 +332,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I search for the term :searchTerm I should get the following results:
-     *
-     * @param string $searchTerm
-     * @param array $expectedShops
      */
     public function assertFoundShops(string $searchTerm, array $expectedShops): void
     {
@@ -440,8 +395,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I search for the term :searchTerm I should not get any results
-     *
-     * @param string $searchTerm
      */
     public function assertNoShopWasFound(string $searchTerm)
     {
@@ -466,9 +419,6 @@ class ShopFeatureContext extends AbstractDomainFeatureContext
         }
     }
 
-    /**
-     * @param bool $enable
-     */
     private static function toggleMultiShop(bool $enable): void
     {
         $container = CommonFeatureContext::getContainer();

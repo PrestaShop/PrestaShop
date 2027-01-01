@@ -20,26 +20,17 @@ class CustomerId implements CustomerIdInterface
      */
     private $customerId;
 
-    /**
-     * @param int $customerId
-     */
     public function __construct(int $customerId)
     {
         $this->assertIntegerIsGreaterThanZero($customerId);
         $this->customerId = $customerId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->customerId;
     }
 
-    /**
-     * @param int $customerId
-     */
     private function assertIntegerIsGreaterThanZero(int $customerId): void
     {
         if (0 >= $customerId) {

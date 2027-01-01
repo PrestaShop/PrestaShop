@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Command\BulkDeleteCategoriesComma
  */
 interface BulkDeleteCategoriesHandlerInterface
 {
-    /**
-     * @param BulkDeleteCategoriesCommand $command
-     */
     public function handle(BulkDeleteCategoriesCommand $command);
 }

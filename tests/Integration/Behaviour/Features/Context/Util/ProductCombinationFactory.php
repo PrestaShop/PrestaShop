@@ -18,7 +18,6 @@ use StockAvailable;
 class ProductCombinationFactory
 {
     /**
-     * @param int $productId
      * @param CombinationDetails[] $combinationDetailsList
      *
      * @return Combination[]

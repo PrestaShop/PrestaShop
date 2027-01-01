@@ -21,8 +21,6 @@ abstract class AbstractManufacturerHandler extends AbstractObjectModelHandler
     /**
      * Gets legacy Manufacturer
      *
-     * @param ManufacturerId $manufacturerId
-     *
      * @return Manufacturer
      *
      * @throws ManufacturerException

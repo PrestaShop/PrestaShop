@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\QueryResult\ExchangeRate;
 interface GetCurrencyExchangeRateHandlerInterface
 {
     /**
-     * @param GetCurrencyExchangeRate $query
-     *
      * @return ExchangeRate
      */
     public function handle(GetCurrencyExchangeRate $query);

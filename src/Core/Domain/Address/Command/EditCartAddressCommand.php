@@ -34,9 +34,6 @@ class EditCartAddressCommand extends AbstractEditAddressCommand
     private $addressType;
 
     /**
-     * @param int $cartId
-     * @param string $addressType
-     *
      * @throws InvalidAddressTypeException
      * @throws CartConstraintException
      */
@@ -48,25 +45,17 @@ class EditCartAddressCommand extends AbstractEditAddressCommand
         $this->setAddressType($addressType);
     }
 
-    /**
-     * @return CartId
-     */
     public function getCartId(): CartId
     {
         return $this->cartId;
     }
 
-    /**
-     * @return string
-     */
     public function getAddressType(): string
     {
         return $this->addressType;
     }
 
     /**
-     * @param string $addressType
-     *
      * @throws InvalidAddressTypeException
      */
     private function setAddressType(string $addressType): void

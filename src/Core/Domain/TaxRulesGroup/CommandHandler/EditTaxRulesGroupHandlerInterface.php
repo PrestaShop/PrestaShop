@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\TaxRulesGroup\Command\EditTaxRulesGroupCom
  */
 interface EditTaxRulesGroupHandlerInterface
 {
-    /**
-     * @param EditTaxRulesGroupCommand $command
-     */
     public function handle(EditTaxRulesGroupCommand $command): void;
 }

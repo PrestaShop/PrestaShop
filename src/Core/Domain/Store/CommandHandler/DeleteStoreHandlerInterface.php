@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Store\Command\DeleteStoreCommand;
  */
 interface DeleteStoreHandlerInterface
 {
-    /**
-     * @param DeleteStoreCommand $command
-     */
     public function handle(DeleteStoreCommand $command): void;
 }

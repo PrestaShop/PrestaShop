@@ -47,11 +47,6 @@ class GetSpecificPriceListHandler implements GetSpecificPriceListHandlerInterfac
      */
     private $combinationNameBuilder;
 
-    /**
-     * @param SpecificPriceRepository $specificPriceRepository
-     * @param AttributeRepository $attributeRepository
-     * @param CombinationNameBuilderInterface $combinationNameBuilder
-     */
     public function __construct(
         SpecificPriceRepository $specificPriceRepository,
         AttributeRepository $attributeRepository,
@@ -87,7 +82,6 @@ class GetSpecificPriceListHandler implements GetSpecificPriceListHandlerInterfac
 
     /**
      * @param array<int, array<string, string|null>> $specificPrices
-     * @param LanguageId $languageId
      *
      * @return SpecificPriceForListing[]
      */
@@ -132,8 +126,6 @@ class GetSpecificPriceListHandler implements GetSpecificPriceListHandlerInterfac
 
     /**
      * @param array<string, string|null> $specificPrice
-     *
-     * @return string|null
      */
     private function buildCustomerFullName(array $specificPrice): ?string
     {
@@ -147,7 +139,6 @@ class GetSpecificPriceListHandler implements GetSpecificPriceListHandlerInterfac
 
     /**
      * @param array<int, array<string, string|null>> $specificPrices
-     * @param LanguageId $languageId
      *
      * @return array<int, CombinationAttributeInformation[]>
      */

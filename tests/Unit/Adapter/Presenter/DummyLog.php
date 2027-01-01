@@ -15,9 +15,6 @@ class DummyLog
         ++$this->pingCounter;
     }
 
-    /**
-     * @return int
-     */
     public function getPingCounter(): int
     {
         return $this->pingCounter;

@@ -37,11 +37,8 @@ final class AttributeGroupQueryBuilder extends AbstractDoctrineQueryBuilder
     private $contextShopIds;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
      * @param int $contextLangId
-     * @param MultistoreContextCheckerInterface $multistoreContextChecker
      * @param int[] $contextShopIds
      */
     public function __construct(
@@ -62,8 +59,6 @@ final class AttributeGroupQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * Get query that searches grid rows.
      *
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return QueryBuilder
      */
     public function getSearchQueryBuilder(SearchCriteriaInterface $searchCriteria)
@@ -83,8 +78,6 @@ final class AttributeGroupQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * Get query that counts grid rows.
      *
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return QueryBuilder
      */
     public function getCountQueryBuilder(SearchCriteriaInterface $searchCriteria)
@@ -96,8 +89,6 @@ final class AttributeGroupQueryBuilder extends AbstractDoctrineQueryBuilder
     }
 
     /**
-     * @param array $filters
-     *
      * @return QueryBuilder
      */
     private function getQueryBuilder(array $filters)
@@ -149,10 +140,6 @@ final class AttributeGroupQueryBuilder extends AbstractDoctrineQueryBuilder
         return $qb;
     }
 
-    /**
-     * @param array $filters
-     * @param QueryBuilder $qb
-     */
     private function applyFilters(array $filters, QueryBuilder $qb)
     {
         $allowedFiltersMap = [

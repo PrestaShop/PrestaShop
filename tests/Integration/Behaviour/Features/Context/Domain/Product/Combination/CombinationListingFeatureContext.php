@@ -21,9 +21,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
     /**
      * @Then I should see following combinations in paginated list of product ":productReference":
      * @Then I should see following combinations in filtered list of product ":productReference":
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
      */
     public function assertCombinationsList(string $productReference, TableNode $tableNode): void
     {
@@ -33,10 +30,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
     /**
      * @Then I should see following combinations in paginated list of product ":productReference" for shops ":shopReferences":
      * @Then I should see following combinations in filtered list of product ":productReference" for shops ":shopReferences":
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
-     * @param string $shopReferences
      */
     public function assertCombinationsListForShops(string $productReference, TableNode $tableNode, string $shopReferences): void
     {
@@ -51,9 +44,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
 
     /**
      * @Then product :productReference should have following combinations:
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
      */
     public function assertWholeListForDefaultShop(string $productReference, TableNode $tableNode): void
     {
@@ -62,10 +52,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
 
     /**
      * @Then product :productReference should have the following combinations for shop(s) :shopReferences:
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
-     * @param string $shopReferences
      */
     public function assertWholeListForShops(string $productReference, TableNode $tableNode, string $shopReferences): void
     {
@@ -82,8 +68,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
 
     /**
      * @Then combinations list of product ":productReference" should be empty
-     *
-     * @param string $productReference
      */
     public function assertNoCombinationsInPage(string $productReference): void
     {
@@ -92,8 +76,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
 
     /**
      * @Then combinations list of product ":productReference" should be empty for shops ":shopReferences"
-     *
-     * @param string $productReference
      */
     public function assertNoCombinationsInPageForShops(string $productReference, string $shopReferences): void
     {
@@ -104,8 +86,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
 
     /**
      * @Then product :productReference should have no combinations
-     *
-     * @param string $productReference
      */
     public function assertProductHasNoCombinations(string $productReference): void
     {
@@ -114,8 +94,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
 
     /**
      * @Then product :productReference should have no combinations for shops :shopReferences
-     *
-     * @param string $productReference
      */
     public function assertProductHasNoCombinationsInShops(string $productReference, string $shopReferences): void
     {
@@ -132,8 +110,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
 
     /**
      * @Given product ":productReference" combinations list search criteria is set to defaults
-     *
-     * @param string $productReference
      */
     public function cleanSearchCriteriaForDefaultShop(string $productReference): void
     {
@@ -142,9 +118,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
 
     /**
      * @Given product ":productReference" combinations list search criteria is set to defaults for shops ":shopReferences"
-     *
-     * @param string $productReference
-     * @param string $shopReferences
      */
     public function cleanSearchCriteriaForShops(string $productReference, string $shopReferences): void
     {
@@ -157,9 +130,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
 
     /**
      * @When I search product ":productReference" combinations list by following search criteria:
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
      */
     public function storeSearchCriteriaForDefaultShop(string $productReference, TableNode $tableNode): void
     {
@@ -174,10 +144,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
 
     /**
      * @When I search product ":productReference" combinations list by following search criteria for shop ":shopReference":
-     *
-     * @param string $productReference
-     * @param TableNode $tableNode
-     * @param string $shopReference
      */
     public function storeSearchCriteriaForShop(string $productReference, TableNode $tableNode, string $shopReference): void
     {
@@ -195,9 +161,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
     }
 
     /**
-     * @param string $productReference
-     * @param array $dataRows
-     * @param int $shopId
      * @param bool $wholeList if true then search criteria won't be applied
      */
     private function assertCombinations(
@@ -230,19 +193,12 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
         }
     }
 
-    /**
-     * @param string $productReference
-     * @param int $shopId
-     *
-     * @return string
-     */
     private function getSearchCriteriaKey(string $productReference, int $shopId): string
     {
         return sprintf('combination_list_search_criteria_%s_%s', $productReference, $shopId);
     }
 
     /**
-     * @param array $expectedDataRows
      * @param EditableCombinationForListing[] $listCombinations
      *
      * @return array<string, int> combinations [id reference => id] list
@@ -346,8 +302,6 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
     }
 
     /**
-     * @param string $combinationDataRow
-     *
      * @return CombinationAttributeInformation[]
      */
     private function parseAttributesInfo(string $combinationDataRow): array

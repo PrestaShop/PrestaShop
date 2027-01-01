@@ -29,7 +29,6 @@ class EditableOrderMessage
     private $localizedMessage;
 
     /**
-     * @param OrderMessageId $orderMessageId
      * @param string[] $localizedName
      * @param string[] $localizedMessage
      */
@@ -40,9 +39,6 @@ class EditableOrderMessage
         $this->localizedMessage = $localizedMessage;
     }
 
-    /**
-     * @return OrderMessageId
-     */
     public function getOrderMessageId(): OrderMessageId
     {
         return $this->orderMessageId;

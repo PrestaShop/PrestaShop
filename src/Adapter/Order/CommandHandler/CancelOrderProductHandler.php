@@ -48,10 +48,6 @@ final class CancelOrderProductHandler extends AbstractOrderCommandHandler implem
 
     /**
      * CancelOrderProductHandler constructor.
-     *
-     * @param OrderProductQuantityUpdater $orderProductQuantityUpdater
-     * @param LoggerInterface $logger
-     * @param TranslatorInterface $translator
      */
     public function __construct(
         OrderProductQuantityUpdater $orderProductQuantityUpdater,
@@ -127,9 +123,6 @@ final class CancelOrderProductHandler extends AbstractOrderCommandHandler implem
         }
     }
 
-    /**
-     * @param Order $order
-     */
     private function cancelOrder(Order $order)
     {
         $history = new OrderHistory();
@@ -148,8 +141,6 @@ final class CancelOrderProductHandler extends AbstractOrderCommandHandler implem
     }
 
     /**
-     * @param array $orderDetails
-     *
      * @throws InvalidCancelProductException
      */
     private function assertCancelableProductQuantities(array $orderDetails)
@@ -168,9 +159,6 @@ final class CancelOrderProductHandler extends AbstractOrderCommandHandler implem
     }
 
     /**
-     * @param Order $order
-     * @param array $orderDetails
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      * @throws \PrestaShop\PrestaShop\Core\Domain\Order\Exception\OrderException

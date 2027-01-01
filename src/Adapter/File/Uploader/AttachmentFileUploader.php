@@ -33,10 +33,6 @@ class AttachmentFileUploader implements AttachmentFileUploaderInterface
      */
     protected $uploadSizeConfiguration;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     * @param UploadSizeConfigurationInterface $uploadSizeConfiguration
-     */
     public function __construct(
         ConfigurationInterface $configuration,
         UploadSizeConfigurationInterface $uploadSizeConfiguration
@@ -47,8 +43,6 @@ class AttachmentFileUploader implements AttachmentFileUploaderInterface
 
     /**
      * {@inheritdoc}
-     *
-     * @param bool $throwExceptionOnFailure
      *
      * @throws AttachmentConstraintException
      * @throws AttachmentNotFoundException
@@ -69,9 +63,6 @@ class AttachmentFileUploader implements AttachmentFileUploaderInterface
     }
 
     /**
-     * @param int $attachmentId
-     * @param bool $throwExceptionOnFailure
-     *
      * @throws AttachmentNotFoundException
      * @throws CannotUnlinkAttachmentException
      */
@@ -98,10 +89,6 @@ class AttachmentFileUploader implements AttachmentFileUploaderInterface
     }
 
     /**
-     * @param string $filePath
-     * @param string $uniqid
-     * @param int $fileSize
-     *
      * @throws AttachmentConstraintException
      * @throws AttachmentUploadFailedException
      */
@@ -126,8 +113,6 @@ class AttachmentFileUploader implements AttachmentFileUploaderInterface
     }
 
     /**
-     * @param int $fileSize
-     *
      * @throws AttachmentConstraintException
      */
     protected function checkFileAllowedForUpload(int $fileSize): void

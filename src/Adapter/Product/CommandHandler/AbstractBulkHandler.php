@@ -50,8 +50,6 @@ abstract class AbstractBulkHandler
 
     /**
      * This uses the base bulk exception class, but you can override this in your handler.
-     *
-     * @return BulkProductException
      */
     protected function buildBulkException(): BulkProductException
     {
@@ -59,7 +57,6 @@ abstract class AbstractBulkHandler
     }
 
     /**
-     * @param ProductId $productId
      * @param mixed|null $command
      *
      * @return mixed

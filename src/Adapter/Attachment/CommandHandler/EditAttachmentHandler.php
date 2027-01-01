@@ -30,10 +30,6 @@ final class EditAttachmentHandler extends AbstractAttachmentHandler implements E
      */
     protected $fileUploader;
 
-    /**
-     * @param ValidatorInterface $validator
-     * @param AttachmentFileUploaderInterface $fileUploader
-     */
     public function __construct(ValidatorInterface $validator, AttachmentFileUploaderInterface $fileUploader)
     {
         parent::__construct($validator);
@@ -67,9 +63,6 @@ final class EditAttachmentHandler extends AbstractAttachmentHandler implements E
     }
 
     /**
-     * @param Attachment $attachment
-     * @param EditAttachmentCommand $command
-     *
      * @throws AttachmentConstraintException
      * @throws AttachmentException
      * @throws AttachmentNotFoundException

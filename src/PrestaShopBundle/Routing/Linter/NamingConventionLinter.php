@@ -44,8 +44,6 @@ final class NamingConventionLinter implements RouteLinterInterface
     }
 
     /**
-     * @param Route $route
-     *
      * @return array
      */
     private function getControllerAndMethodName(Route $route)

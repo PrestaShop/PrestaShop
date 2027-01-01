@@ -35,9 +35,6 @@ class EditCartAddressHandler implements EditCartAddressHandlerInterface
      */
     private $addressHandler;
 
-    /**
-     * @param EditCustomerAddressHandlerInterface $addressHandler
-     */
     public function __construct(EditCustomerAddressHandlerInterface $addressHandler)
     {
         $this->addressHandler = $addressHandler;
@@ -82,10 +79,6 @@ class EditCartAddressHandler implements EditCartAddressHandlerInterface
     }
 
     /**
-     * @param EditCartAddressCommand $cartCommand
-     *
-     * @return EditCustomerAddressCommand
-     *
      * @throws AddressConstraintException
      * @throws CountryConstraintException
      * @throws StateConstraintException

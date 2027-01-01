@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\CustomerService\QueryResult\CustomerThread
 interface GetCustomerThreadForViewingHandlerInterface
 {
     /**
-     * @param GetCustomerThreadForViewing $query
-     *
      * @return CustomerThreadView
      */
     public function handle(GetCustomerThreadForViewing $query);

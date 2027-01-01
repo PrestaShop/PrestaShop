@@ -28,9 +28,6 @@ class InstallModuleCommand
         $this->technicalName = new ModuleTechnicalName($technicalName);
     }
 
-    /**
-     * @return ModuleTechnicalName
-     */
     public function getTechnicalName(): ModuleTechnicalName
     {
         return $this->technicalName;

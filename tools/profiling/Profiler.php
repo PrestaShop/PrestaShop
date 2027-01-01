@@ -79,11 +79,6 @@ class Profiler
 
     /**
      * Sort array by query time
-     *
-     * @param array $a
-     * @param array $b
-     *
-     * @return int
      */
     public function sortByQueryTime(array $a, array $b): int
     {
@@ -96,8 +91,6 @@ class Profiler
 
     /**
      * Stamp the profiling
-     *
-     * @param string $block
      */
     public function stamp(string $block)
     {
@@ -151,9 +144,6 @@ class Profiler
 
     /**
      * Intercept hook and register its data
-     *
-     * @param string $hookName
-     * @param array $params
      */
     public function interceptHook(string $hookName, array $params)
     {
@@ -174,8 +164,6 @@ class Profiler
 
     /**
      * Intercept module
-     *
-     * @param array $params
      */
     public function interceptModule(array $params)
     {
@@ -270,8 +258,6 @@ class Profiler
 
     /**
      * Format performance details for modules
-     *
-     * @return array
      */
     public function getFormattedModulePerfs(): array
     {
@@ -301,8 +287,6 @@ class Profiler
 
     /**
      * Prepare and return smarty variables
-     *
-     * @return array
      */
     public function getSmartyVariables(): array
     {

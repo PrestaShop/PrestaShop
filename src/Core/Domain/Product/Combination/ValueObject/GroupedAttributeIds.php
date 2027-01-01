@@ -29,9 +29,6 @@ class GroupedAttributeIds
     private $attributeIds = [];
 
     /**
-     * @param int $attributeGroupId
-     * @param array $attributeIds
-     *
      * @throws AttributeConstraintException
      * @throws AttributeGroupConstraintException
      */
@@ -43,9 +40,6 @@ class GroupedAttributeIds
         $this->setAttributeIds($attributeIds);
     }
 
-    /**
-     * @return AttributeGroupId
-     */
     public function getAttributeGroupId(): AttributeGroupId
     {
         return $this->attributeGroupId;

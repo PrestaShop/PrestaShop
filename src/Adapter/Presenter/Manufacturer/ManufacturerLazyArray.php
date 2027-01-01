@@ -107,10 +107,6 @@ class ManufacturerLazyArray extends AbstractLazyArray
 
     /**
      * Checks if an image exists for our manufacturer.
-     *
-     * @param int|string $idImage
-     *
-     * @return bool
      */
     private function doesManufacturerImageExist(int|string $idImage): bool
     {

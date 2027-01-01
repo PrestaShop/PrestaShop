@@ -12,18 +12,12 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 class I18nControllerTest extends ApiTestCase
 {
-    /**
-     * @param array $params
-     */
     #[DataProvider('getBadListTranslations')]
     public function testItShouldReturnBadResponseWhenRequestingListOfTranslations(array $params): void
     {
         $this->assertBadRequest('api_i18n_translations_list', $params);
     }
 
-    /**
-     * @return array
-     */
     public function getBadListTranslations(): array
     {
         return [
@@ -36,18 +30,12 @@ class I18nControllerTest extends ApiTestCase
         ];
     }
 
-    /**
-     * @param array $params
-     */
     #[DataProvider('getGoodListTranslations')]
     public function testItShouldReturnOkResponseWhenRequestingListOfTranslations(array $params): void
     {
         $this->assertOkRequest('api_i18n_translations_list', $params);
     }
 
-    /**
-     * @return array
-     */
     public function getGoodListTranslations(): array
     {
         return [

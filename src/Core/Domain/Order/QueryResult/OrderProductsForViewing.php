@@ -23,9 +23,6 @@ class OrderProductsForViewing
         }
     }
 
-    /**
-     * @param OrderProductForViewing $productForViewing
-     */
     private function addProductForViewing(OrderProductForViewing $productForViewing): void
     {
         $this->products[] = $productForViewing;

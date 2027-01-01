@@ -24,9 +24,6 @@ class UpdateProductTypeHandler implements UpdateProductTypeHandlerInterface
      */
     private $productTypeUpdater;
 
-    /**
-     * @param ProductTypeUpdater $productTypeUpdater
-     */
     public function __construct(
         ProductTypeUpdater $productTypeUpdater
     ) {

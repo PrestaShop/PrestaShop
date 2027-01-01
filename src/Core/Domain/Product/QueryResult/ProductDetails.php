@@ -38,13 +38,6 @@ class ProductDetails
      */
     private $reference;
 
-    /**
-     * @param string $isbn
-     * @param string $upc
-     * @param string $gtin
-     * @param string $mpn
-     * @param string $reference
-     */
     public function __construct(
         string $isbn,
         string $upc,
@@ -59,25 +52,16 @@ class ProductDetails
         $this->reference = $reference;
     }
 
-    /**
-     * @return string
-     */
     public function getIsbn(): string
     {
         return $this->isbn;
     }
 
-    /**
-     * @return string
-     */
     public function getUpc(): string
     {
         return $this->upc;
     }
 
-    /**
-     * @return string
-     */
     public function getEan13(): string
     {
         return $this->getGtin();
@@ -88,17 +72,11 @@ class ProductDetails
         return $this->gtin;
     }
 
-    /**
-     * @return string
-     */
     public function getMpn(): string
     {
         return $this->mpn;
     }
 
-    /**
-     * @return string
-     */
     public function getReference(): string
     {
         return $this->reference;

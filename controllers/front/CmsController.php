@@ -188,8 +188,6 @@ class CmsControllerCore extends FrontController
     /**
      * Initializes a set of commonly used variables related to the current page, available for use
      * in the template. @see FrontController::assignGeneralPurposeVariables for more information.
-     *
-     * @return array
      */
     public function getTemplateVarPage(): array
     {
@@ -243,17 +241,11 @@ class CmsControllerCore extends FrontController
         return $categoryCms;
     }
 
-    /**
-     * @return CMS|null
-     */
     public function getCms(): ?CMS
     {
         return $this->cms;
     }
 
-    /**
-     * @return CMSCategory|null
-     */
     public function getCmsCategory(): ?CMSCategory
     {
         return $this->cms_category;

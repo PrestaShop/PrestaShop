@@ -42,8 +42,6 @@ final class CustomizationFieldsCommandsBuilder implements ProductCommandsBuilder
     }
 
     /**
-     * @param array $customizationsFormData
-     *
      * @return array<int, array<string, mixed>>
      */
     private function buildCustomizationFields(array $customizationsFormData): array

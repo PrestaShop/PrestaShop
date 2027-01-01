@@ -42,11 +42,6 @@ class ZoneController extends PrestaShopAdminController
 {
     /**
      * Show all zones.
-     *
-     * @param Request $request
-     * @param ZoneFilters $zoneFilters
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -67,10 +62,6 @@ class ZoneController extends PrestaShopAdminController
 
     /**
      * Provides filters functionality.
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function searchAction(
@@ -88,10 +79,6 @@ class ZoneController extends PrestaShopAdminController
 
     /**
      * Show "Add new" zone form and handles its submit.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_zones_index', message: 'You need permission to create new zone.')]
     public function createAction(
@@ -126,11 +113,6 @@ class ZoneController extends PrestaShopAdminController
 
     /**
      * Displays zone edit for and handles its submit.
-     *
-     * @param int $zoneId
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_zones_index', message: 'You need permission to edit this.')]
     public function editAction(
@@ -186,10 +168,6 @@ class ZoneController extends PrestaShopAdminController
 
     /**
      * Deletes zone.
-     *
-     * @param int $zoneId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_zones_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_zones_index', message: 'You need permission to delete this.')]
@@ -209,10 +187,6 @@ class ZoneController extends PrestaShopAdminController
 
     /**
      * Toggles zone active status.
-     *
-     * @param int $zoneId
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_zones_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_zones_index', message: 'You do not have permission to edit this.')]
@@ -233,10 +207,6 @@ class ZoneController extends PrestaShopAdminController
 
     /**
      * Deletes zones in bulk action
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_zones_index')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_zones_index')]
@@ -260,11 +230,6 @@ class ZoneController extends PrestaShopAdminController
 
     /**
      * Bulk toggles zones status.
-     *
-     * @param string $status
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_zones_index')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_zones_index')]
@@ -288,10 +253,6 @@ class ZoneController extends PrestaShopAdminController
 
     /**
      * Returns zone error messages mapping.
-     *
-     * @param Exception $e
-     *
-     * @return array
      */
     private function getErrorMessages(Exception $e): array
     {
@@ -338,10 +299,6 @@ class ZoneController extends PrestaShopAdminController
 
     /**
      * Collects zone IDs from request.
-     *
-     * @param Request $request
-     *
-     * @return array
      */
     private function getBulkZonesFromRequest(Request $request): array
     {
@@ -350,9 +307,6 @@ class ZoneController extends PrestaShopAdminController
         return array_map('intval', $zoneIds);
     }
 
-    /**
-     * @return array
-     */
     private function getZoneToolbarButtons(): array
     {
         return [

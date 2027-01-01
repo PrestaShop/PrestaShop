@@ -35,11 +35,6 @@ class CombinationSupplierAssociation implements SupplierAssociationInterface
      */
     private $productSupplierId;
 
-    /**
-     * @param int $combinationId
-     * @param int $supplierId
-     * @param int|null $productSupplierId
-     */
     public function __construct(int $combinationId, int $supplierId, ?int $productSupplierId = null)
     {
         $this->combinationId = new CombinationId($combinationId);

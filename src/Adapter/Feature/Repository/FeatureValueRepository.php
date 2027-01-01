@@ -44,11 +44,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
      */
     private $dbPrefix;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param FeatureValueValidator $featureValueValidator
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -60,11 +55,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param FeatureValue $featureValue
-     * @param int $errorCode
-     *
-     * @return FeatureValueId
-     *
      * @throws CannotAddFeatureValueException
      * @throws InvalidFeatureValueIdException
      * @throws CoreException
@@ -78,8 +68,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param FeatureValue $featureValue
-     *
      * @throws CannotUpdateFeatureValueException
      * @throws CoreException
      */
@@ -93,10 +81,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param FeatureValueId $featureValueId
-     *
-     * @return FeatureValue
-     *
      * @throws FeatureValueNotFoundException
      */
     public function get(FeatureValueId $featureValueId): FeatureValue
@@ -112,8 +96,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param FeatureValueId $featureValueId
-     *
      * @throws FeatureValueNotFoundException
      * @throws CoreException
      */
@@ -127,11 +109,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param int|null $limit
-     * @param int|null $offset
-     * @param array|null $filters
-     *
      * @return array<int, array<string, mixed>>
      */
     public function getProductFeatureValues(ProductId $productId, ?int $limit = null, ?int $offset = null, ?array $filters = []): array
@@ -169,12 +146,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
         return array_values($featureValues);
     }
 
-    /**
-     * @param CombinationId $combinationId
-     * @param ShopId $shopId
-     *
-     * @return array
-     */
     public function getAllCombinationFeatureValues(CombinationId $combinationId, ShopId $shopId): array
     {
         $qb = $this->connection->createQueryBuilder();
@@ -205,12 +176,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
         return array_values($featureValues);
     }
 
-    /**
-     * @param int $langId
-     * @param array $filters
-     *
-     * @return array
-     */
     public function getFeatureValuesByLang(int $langId, array $filters): array
     {
         $qb = $this->getFeatureValuesQueryBuilder(array_merge($filters, ['id_lang' => $langId]))
@@ -224,13 +189,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
         return $qb->execute()->fetchAllAssociative();
     }
 
-    /**
-     * @param int|null $limit
-     * @param int|null $offset
-     * @param array|null $filters
-     *
-     * @return array
-     */
     public function getFeatureValues(?int $limit = null, ?int $offset = null, ?array $filters = []): array
     {
         $qb = $this->getFeatureValuesQueryBuilder($filters)
@@ -255,22 +213,11 @@ class FeatureValueRepository extends AbstractObjectModelRepository
         return array_values($indexedFeatureValues);
     }
 
-    /**
-     * @param ProductId $productId
-     * @param array|null $filters
-     *
-     * @return int
-     */
     public function getProductFeatureValuesCount(ProductId $productId, ?array $filters = []): int
     {
         return $this->getFeatureValuesCount(array_merge($filters, ['id_product' => $productId->getValue()]));
     }
 
-    /**
-     * @param array|null $filters
-     *
-     * @return int
-     */
     public function getFeatureValuesCount(?array $filters = []): int
     {
         $qb = $this->getFeatureValuesQueryBuilder($filters)
@@ -289,7 +236,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
      * Get features information by feature value IDs
      *
      * @param int[] $featureValueIds
-     * @param int $langId
      *
      * @return array<int, array{id_feature: int, feature_name: string|null, feature_value_name: string|null}>
      */
@@ -323,12 +269,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
         return $featuresInfo;
     }
 
-    /**
-     * @param array $featureValuesIds
-     * @param array $filters
-     *
-     * @return array
-     */
     private function getFeatureValueLocalizedValues(array $featureValuesIds, array $filters): array
     {
         $qb = $this->connection->createQueryBuilder();
@@ -349,11 +289,6 @@ class FeatureValueRepository extends AbstractObjectModelRepository
         return $qb->executeQuery()->fetchAllAssociative();
     }
 
-    /**
-     * @param array|null $filters
-     *
-     * @return QueryBuilder
-     */
     private function getFeatureValuesQueryBuilder(?array $filters): QueryBuilder
     {
         $qb = $this->connection->createQueryBuilder();

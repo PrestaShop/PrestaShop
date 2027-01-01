@@ -83,73 +83,46 @@ class EditableTaxRule
         $this->description = $description;
     }
 
-    /**
-     * @return TaxRuleId
-     */
     public function getTaxRuleId(): TaxRuleId
     {
         return $this->taxRuleId;
     }
 
-    /**
-     * @return TaxRulesGroupId
-     */
     public function getTaxRulesGroupId(): TaxRulesGroupId
     {
         return $this->taxRulesGroupId;
     }
 
-    /**
-     * @return int
-     */
     public function getCountryId(): int
     {
         return $this->countryId;
     }
 
-    /**
-     * @return int
-     */
     public function getStateId(): int
     {
         return $this->stateId;
     }
 
-    /**
-     * @return string
-     */
     public function getZipcodeFrom(): string
     {
         return $this->zipcodeFrom;
     }
 
-    /**
-     * @return string
-     */
     public function getZipcodeTo(): string
     {
         return $this->zipcodeTo;
     }
 
-    /**
-     * @return int
-     */
     public function getTaxId(): int
     {
         return $this->taxId;
     }
 
-    /**
-     * @return int
-     */
     public function getBehavior(): int
     {
         return $this->behavior;
     }
 
-    /**
-     * @return string
-     */
     public function getDescription(): string
     {
         return $this->description;

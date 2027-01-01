@@ -39,11 +39,6 @@ final class CurrencyCommandValidator
      */
     private $defaultCurrencyId;
 
-    /**
-     * @param LocaleRepository $localeRepoCLDR
-     * @param CurrencyDataProviderInterface $currencyDataProvider
-     * @param int $defaultCurrencyId
-     */
     public function __construct(
         LocaleRepository $localeRepoCLDR,
         CurrencyDataProviderInterface $currencyDataProvider,
@@ -55,8 +50,6 @@ final class CurrencyCommandValidator
     }
 
     /**
-     * @param string $isoCode
-     *
      * @throws InvalidUnofficialCurrencyException
      */
     public function assertCurrencyIsNotInReference(string $isoCode)
@@ -75,8 +68,6 @@ final class CurrencyCommandValidator
     /**
      * Throws an error if currency is available in the database (soft deleted currencies don't count)
      *
-     * @param string $isoCode
-     *
      * @throws CurrencyConstraintException
      */
     public function assertCurrencyIsNotAvailableInDatabase(string $isoCode)
@@ -91,8 +82,6 @@ final class CurrencyCommandValidator
     /**
      * Prevents from default currency being disabled.
      *
-     * @param EditCurrencyCommand|EditUnofficialCurrencyCommand $command
-     *
      * @throws CannotDisableDefaultCurrencyException
      */
     public function assertDefaultCurrencyIsNotBeingDisabled(EditCurrencyCommand|EditUnofficialCurrencyCommand $command)
@@ -105,9 +94,6 @@ final class CurrencyCommandValidator
     /**
      * On each shop there might be different default currency. This function prevents from removing shop association
      * from each shop and checks that the shop is not being disabled as well.
-     *
-     * @param Currency $currency
-     * @param EditCurrencyCommand|EditUnofficialCurrencyCommand $command
      *
      * @throws DefaultCurrencyInMultiShopException
      */

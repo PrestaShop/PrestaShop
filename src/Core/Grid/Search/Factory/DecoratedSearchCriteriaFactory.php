@@ -16,8 +16,6 @@ interface DecoratedSearchCriteriaFactory
     /**
      * Create new search criteria.
      *
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return SearchCriteriaInterface
      */
     public function createFrom(SearchCriteriaInterface $searchCriteria);

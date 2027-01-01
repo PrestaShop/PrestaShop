@@ -31,7 +31,6 @@ abstract class AbstractLanguageHandler extends AbstractObjectModelHandler
     /**
      * Copies "No picture" image for specific language
      *
-     * @param IsoCode $isoCode
      * @param string $noPictureImagePath
      */
     protected function copyNoPictureImage(IsoCode $isoCode, $noPictureImagePath)
@@ -139,8 +138,6 @@ abstract class AbstractLanguageHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param LanguageId $languageId
-     *
      * @return Language
      */
     protected function getLegacyLanguageObject(LanguageId $languageId)
@@ -154,9 +151,6 @@ abstract class AbstractLanguageHandler extends AbstractObjectModelHandler
         return $language;
     }
 
-    /**
-     * @param Language $language
-     */
     protected function assertLanguageIsNotInUse(Language $language)
     {
         if ($language->id === (int) Context::getContext()->language->id) {
@@ -165,7 +159,6 @@ abstract class AbstractLanguageHandler extends AbstractObjectModelHandler
     }
 
     /**
-     * @param Language $language
      * @param ToggleLanguageStatusCommandInterface $command
      */
     protected function assertLanguageIsNotDefault(Language $language, ?ToggleLanguageStatusCommandInterface $command = null)

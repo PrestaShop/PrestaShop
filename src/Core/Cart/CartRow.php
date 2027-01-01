@@ -120,12 +120,6 @@ class CartRow
 
     /**
      * @param array $rowData array item given by Cart::getProducts()
-     * @param PriceCalculator $priceCalculator
-     * @param AddressFactory $addressFactory
-     * @param CustomerDataProvider $customerDataProvider
-     * @param CacheAdapter $cacheAdapter
-     * @param GroupDataProvider $groupDataProvider
-     * @param Database $databaseAdapter
      * @param bool $useEcotax
      * @param int $precision
      * @param string $roundType see self::ROUND_MODE_*
@@ -243,8 +237,6 @@ class CartRow
 
     /**
      * run initial row calculation.
-     *
-     * @param CartCore $cart
      *
      * @throws CoreException
      */
@@ -406,8 +398,6 @@ class CartRow
     /**
      * substract discount from the row
      * if discount exceeds amount, we keep 0 (no use of negative amounts).
-     *
-     * @param AmountImmutable $amount
      */
     public function applyFlatDiscount(AmountImmutable $amount)
     {

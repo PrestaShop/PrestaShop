@@ -21,12 +21,6 @@ use Product;
 
 class SeoFillerTest extends ProductFillerTestCase
 {
-    /**
-     * @param Product $product
-     * @param UpdateProductCommand $command
-     * @param array $expectedUpdatableProperties
-     * @param Product $expectedProduct
-     */
     #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     public function testFillsUpdatableProperties(
         Product $product,
@@ -177,12 +171,6 @@ class SeoFillerTest extends ProductFillerTestCase
         $seoFiller->fillUpdatableProperties($product, $command);
     }
 
-    /**
-     * @param bool $redirectProductExists
-     * @param bool $redirectCategoryExists
-     *
-     * @return SeoFiller
-     */
     private function getFiller(bool $redirectProductExists, bool $redirectCategoryExists): SeoFiller
     {
         return new SeoFiller(
@@ -192,11 +180,6 @@ class SeoFillerTest extends ProductFillerTestCase
         );
     }
 
-    /**
-     * @param bool $redirectProductExists
-     *
-     * @return ProductRepository
-     */
     private function mockProductRepository(bool $redirectProductExists): ProductRepository
     {
         $mock = $this->createMock(ProductRepository::class);
@@ -209,11 +192,6 @@ class SeoFillerTest extends ProductFillerTestCase
         return $mock;
     }
 
-    /**
-     * @param bool $redirectCategoryExists
-     *
-     * @return CategoryRepository
-     */
     private function mockCategoryRepository(bool $redirectCategoryExists): CategoryRepository
     {
         $mock = $this->createMock(CategoryRepository::class);
@@ -226,9 +204,6 @@ class SeoFillerTest extends ProductFillerTestCase
         return $mock;
     }
 
-    /**
-     * @return Tools
-     */
     private function mockTools(): Tools
     {
         $toolsMock = $this->getMockBuilder(Tools::class)

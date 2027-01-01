@@ -20,9 +20,6 @@ final class GeolocationOptionsFormDataProvider implements FormDataProviderInterf
      */
     private $dataConfiguration;
 
-    /**
-     * @param DataConfigurationInterface $dataConfiguration
-     */
     public function __construct(DataConfigurationInterface $dataConfiguration)
     {
         $this->dataConfiguration = $dataConfiguration;

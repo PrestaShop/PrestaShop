@@ -20,10 +20,6 @@ use Symfony\Component\HttpFoundation\Request;
 
 class ProductCombinationFiltersBuilderTest extends TestCase
 {
-    /**
-     * @param string $filtersClass
-     * @param bool $expectedSupport
-     */
     #[DataProvider('getSupportsValues')]
     public function testSupports(string $filtersClass, bool $expectedSupport)
     {
@@ -84,11 +80,6 @@ class ProductCombinationFiltersBuilderTest extends TestCase
         ];
     }
 
-    /**
-     * @param int $productId
-     *
-     * @return Request
-     */
     private function buildRequestMock(int $productId, int $shopId): Request
     {
         $requestMock = $this->getMockBuilder(Request::class)

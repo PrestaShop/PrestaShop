@@ -25,7 +25,6 @@ class TimezoneRepository implements RepositoryInterface
     private $timezoneTable;
 
     /**
-     * @param Connection $connection
      * @param string $tablePrefix
      */
     public function __construct(Connection $connection, $tablePrefix)

@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\QueryResult\CartView;
 interface GetCartForViewingHandlerInterface
 {
     /**
-     * @param GetCartForViewing $query
-     *
      * @return CartView
      */
     public function handle(GetCartForViewing $query);

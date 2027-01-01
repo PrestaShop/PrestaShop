@@ -16,17 +16,11 @@ class SearchCartRules
      */
     private $searchPhrase;
 
-    /**
-     * @param string $searchPhrase
-     */
     public function __construct(string $searchPhrase)
     {
         $this->searchPhrase = $searchPhrase;
     }
 
-    /**
-     * @return string
-     */
     public function getSearchPhrase(): string
     {
         return $this->searchPhrase;

@@ -30,17 +30,11 @@ class EditFeatureCommand
      */
     private $associatedShopIds;
 
-    /**
-     * @param int $featureId
-     */
     public function __construct(int $featureId)
     {
         $this->featureId = new FeatureId($featureId);
     }
 
-    /**
-     * @return FeatureId
-     */
     public function getFeatureId(): FeatureId
     {
         return $this->featureId;
@@ -56,8 +50,6 @@ class EditFeatureCommand
 
     /**
      * @param string[] $localizedNames
-     *
-     * @return EditFeatureCommand
      */
     public function setLocalizedNames(array $localizedNames): self
     {
@@ -83,8 +75,6 @@ class EditFeatureCommand
 
     /**
      * @param int[] $associatedShopIds
-     *
-     * @return EditFeatureCommand
      */
     public function setAssociatedShopIds(array $associatedShopIds): self
     {

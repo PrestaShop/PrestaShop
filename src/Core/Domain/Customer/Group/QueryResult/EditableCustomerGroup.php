@@ -52,11 +52,7 @@ class EditableCustomerGroup
     private ?array $authorizedModuleIds;
 
     /**
-     * @param int $id
      * @param array<int, string> $localizedNames array of names indexed by language id
-     * @param DecimalNumber $reduction
-     * @param bool $displayPriceTaxExcluded
-     * @param bool $showPrices
      * @param array<int> $shopIds
      * @param EditableCategoryReduction[] $categoryReductions
      * @param int[]|null $authorizedModuleIds null when they were not read for a shop of the group
@@ -81,9 +77,6 @@ class EditableCustomerGroup
         $this->authorizedModuleIds = $authorizedModuleIds;
     }
 
-    /**
-     * @return int
-     */
     public function getId(): int
     {
         return $this->id;
@@ -97,25 +90,16 @@ class EditableCustomerGroup
         return $this->localizedNames;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getReduction(): DecimalNumber
     {
         return $this->reduction;
     }
 
-    /**
-     * @return bool
-     */
     public function displayPriceTaxExcluded(): bool
     {
         return $this->displayPriceTaxExcluded;
     }
 
-    /**
-     * @return bool
-     */
     public function showPrices(): bool
     {
         return $this->showPrices;

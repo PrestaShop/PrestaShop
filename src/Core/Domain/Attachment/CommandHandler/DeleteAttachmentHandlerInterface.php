@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Attachment\Command\DeleteAttachmentCommand
  */
 interface DeleteAttachmentHandlerInterface
 {
-    /**
-     * @param DeleteAttachmentCommand $command
-     */
     public function handle(DeleteAttachmentCommand $command);
 }

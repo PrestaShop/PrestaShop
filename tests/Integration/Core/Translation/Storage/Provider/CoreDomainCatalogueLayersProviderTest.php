@@ -252,10 +252,6 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
         return $this->getProvider($domain, $databaseContent)->getUserTranslatedCatalogue($locale);
     }
 
-    /**
-     * @param array $expected
-     * @param MessageCatalogue $catalogue
-     */
     private function assertResultIsAsExpected(array $expected, MessageCatalogue $catalogue): void
     {
         $this->assertInstanceOf(MessageCatalogue::class, $catalogue);
@@ -277,12 +273,6 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
         }
     }
 
-    /**
-     * @param string $domain
-     * @param array $databaseContent
-     *
-     * @return CoreCatalogueLayersProvider
-     */
     private function getProvider(string $domain, array $databaseContent = [], ?ExtraPropertyTranslationExtractor $extraPropertyTranslationExtractor = null): CoreCatalogueLayersProvider
     {
         $providerDefinition = new CoreDomainProviderDefinition($domain);

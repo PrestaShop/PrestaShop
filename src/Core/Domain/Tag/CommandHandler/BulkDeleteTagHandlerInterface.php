@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Tag\Command\BulkDeleteTagCommand;
  */
 interface BulkDeleteTagHandlerInterface
 {
-    /**
-     * @param BulkDeleteTagCommand $command
-     */
     public function handle(BulkDeleteTagCommand $command): void;
 }

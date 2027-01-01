@@ -55,8 +55,6 @@ class ConfigReader implements ConfigReaderInterface
      *
      * @param string $name The module name
      * @param string $isoCode The current iso code format fr_FR
-     *
-     * @return string|null
      */
     protected function findConfigFile(string $name, string $isoCode): ?string
     {

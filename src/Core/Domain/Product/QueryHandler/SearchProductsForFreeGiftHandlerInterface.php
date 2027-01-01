@@ -18,8 +18,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\QueryResult\ProductForFreeGift;
 interface SearchProductsForFreeGiftHandlerInterface
 {
     /**
-     * @param SearchProductsForFreeGift $query
-     *
      * @return ProductForFreeGift[]
      */
     public function handle(SearchProductsForFreeGift $query): array;

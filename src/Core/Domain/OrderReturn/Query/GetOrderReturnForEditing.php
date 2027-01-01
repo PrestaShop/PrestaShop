@@ -22,8 +22,6 @@ class GetOrderReturnForEditing
     private $orderReturnId;
 
     /**
-     * @param int $orderReturnId
-     *
      * @throws OrderReturnConstraintException
      */
     public function __construct(int $orderReturnId)
@@ -31,9 +29,6 @@ class GetOrderReturnForEditing
         $this->orderReturnId = new OrderReturnId($orderReturnId);
     }
 
-    /**
-     * @return OrderReturnId
-     */
     public function getOrderReturnId(): OrderReturnId
     {
         return $this->orderReturnId;

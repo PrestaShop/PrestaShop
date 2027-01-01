@@ -56,8 +56,6 @@ class AddCmsPageCategoryCommand extends AbstractCmsPageCategoryCommand
     private $shopAssociation;
 
     /**
-     * @param array $localisedName
-     * @param array $localisedFriendlyUrl
      * @param int $parentId
      * @param bool $isDisplayed
      *

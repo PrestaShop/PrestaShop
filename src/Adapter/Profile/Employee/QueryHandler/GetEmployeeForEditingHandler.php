@@ -30,9 +30,6 @@ final class GetEmployeeForEditingHandler extends AbstractObjectModelHandler impl
      */
     private $imageTagSourceParser;
 
-    /**
-     * @param ImageTagSourceParserInterface|null $imageTagSourceParser
-     */
     public function __construct(?ImageTagSourceParserInterface $imageTagSourceParser = null)
     {
         $this->imageTagSourceParser = $imageTagSourceParser ?? new ImageTagSourceParser();
@@ -67,11 +64,6 @@ final class GetEmployeeForEditingHandler extends AbstractObjectModelHandler impl
         );
     }
 
-    /**
-     * @param int $imageId
-     *
-     * @return array|null
-     */
     private function getAvatarUrl(int $imageId): ?array
     {
         $imagePath = _PS_EMPLOYEE_IMG_DIR_ . $imageId . '.jpg';

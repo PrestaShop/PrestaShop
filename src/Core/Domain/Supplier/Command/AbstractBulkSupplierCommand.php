@@ -13,8 +13,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Supplier\Command;
 abstract class AbstractBulkSupplierCommand
 {
     /**
-     * @param array $ids
-     *
      * @return bool
      */
     protected function assertIsEmptyOrContainsNonIntegerValues(array $ids)

@@ -39,8 +39,6 @@ class BulkDeleteSqlRequestCommand
     }
 
     /**
-     * @param array $sqlRequestIds
-     *
      * @return self
      *
      * @throws SqlRequestException

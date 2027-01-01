@@ -391,8 +391,6 @@ class CacheProviderTest extends TestCase
     }
 
     /**
-     * @param array $legacyRoutes
-     *
      * @return MockObject|LegacyRouteProviderInterface
      */
     private function buildMockRouterProvider(array $legacyRoutes)

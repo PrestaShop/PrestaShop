@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Alias\QueryResult\AliasForEditing;
  */
 interface GetAliasesBySearchTermForEditingHandlerInterface
 {
-    /**
-     * @param GetAliasesBySearchTermForEditing $query
-     *
-     * @return AliasForEditing
-     */
     public function handle(GetAliasesBySearchTermForEditing $query): AliasForEditing;
 }

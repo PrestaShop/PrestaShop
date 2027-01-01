@@ -27,10 +27,6 @@ final class CountryZipCodeRequirementsProvider implements CountryZipCodeRequirem
      */
     private $patternResolver;
 
-    /**
-     * @param LegacyContext $context
-     * @param ZipCodePatternResolver $patternResolver
-     */
     public function __construct(LegacyContext $context, ZipCodePatternResolver $patternResolver)
     {
         $this->langId = (int) $context->getLanguage()->id;

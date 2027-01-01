@@ -1076,13 +1076,8 @@ class CartCore extends ObjectModel
     }
 
     /**
-     * @param array $productRow
-     * @param int $productQuantity
      * @param int|null $addressId Customer's address id (for tax calculation)
-     * @param Context $shopContext
      * @param array|false|null $specificPriceOutput
-     *
-     * @return array
      */
     private function getCartPrices(
         array $productRow,
@@ -1148,18 +1143,8 @@ class CartCore extends ObjectModel
     }
 
     /**
-     * @param int $productId
-     * @param int $combinationId
-     * @param int $customizationId
-     * @param bool $withTaxes
-     * @param bool $useReduction
-     * @param bool $withEcoTax
-     * @param int $productQuantity
      * @param int|null $addressId Customer's address id (for tax calculation)
-     * @param Context $shopContext
      * @param array|false|null $specificPriceOutput
-     *
-     * @return float|null
      */
     private function getCartPriceFromCatalog(
         int $productId,
@@ -1196,14 +1181,8 @@ class CartCore extends ObjectModel
     }
 
     /**
-     * @param array $productRow
-     * @param int $orderId
-     * @param int $productQuantity
      * @param int|null $addressId Customer's address id (for tax calculation)
-     * @param Context $shopContext
      * @param array|false|null $specificPriceOutput
-     *
-     * @return array
      */
     private function getOrderPrices(
         array $productRow,
@@ -1403,7 +1382,6 @@ class CartCore extends ObjectModel
      * Add a CartRule to the Cart.
      *
      * @param int $id_cart_rule CartRule ID
-     * @param bool $useOrderPrices
      *
      * @return bool Whether the CartRule has been successfully added
      */
@@ -1653,11 +1631,8 @@ class CartCore extends ObjectModel
      * @param int|false $id_customization Customization ID
      * @param string $operator Indicate if quantity must be increased or decreased
      * @param int $id_address_delivery Delivery Address ID - unused
-     * @param Shop|null $shop
      * @param bool $auto_add_cart_rule
      * @param bool $skipAvailabilityCheckOutOfStock
-     * @param bool $preserveGiftRemoval
-     * @param bool $useOrderPrices
      *
      * @return bool|int Whether the quantity has been successfully updated
      */
@@ -1938,7 +1913,6 @@ class CartCore extends ObjectModel
      * Remove the CartRule from the Cart.
      *
      * @param int $id_cart_rule CartRule ID
-     * @param bool $useOrderPrices
      *
      * @return bool Whether the Cart rule has been successfully removed
      */
@@ -2489,10 +2463,6 @@ class CartCore extends ObjectModel
      * 1. Type priority (product > cart/order > shipping > gift)
      * 2. Priority field (lower number = higher priority)
      * 3. Creation date (older = higher priority)
-     *
-     * @param array $cartRules
-     *
-     * @return array
      */
     protected function sortCartRulesByPriority(array $cartRules): array
     {
@@ -3393,7 +3363,6 @@ class CartCore extends ObjectModel
      * Set the delivery option and Carrier ID, if there is only one Carrier.
      *
      * @param array $delivery_option Delivery option array
-     * @param bool $useOrderPrices
      */
     public function setDeliveryOption($delivery_option = null, bool $useOrderPrices = false)
     {
@@ -3610,7 +3579,6 @@ class CartCore extends ObjectModel
      *
      * @param int $id_carrier Carrier ID (default : current carrier)
      * @param bool $use_tax
-     * @param Country|null $default_country
      * @param array|null $product_list list of product concerned by the shipping.
      *                                 If null, all the product of the cart are used to calculate the shipping cost
      * @param int|null $id_zone Zone ID
@@ -3657,7 +3625,6 @@ class CartCore extends ObjectModel
      *
      * @param int $id_carrier Carrier ID (default : current carrier)
      * @param bool $use_tax
-     * @param Country|null $default_country
      * @param array|null $product_list list of product concerned by the shipping.
      *                                 If null, all the product of the cart are used to calculate the shipping cost
      * @param int|null $id_zone Zone ID
@@ -4196,9 +4163,6 @@ class CartCore extends ObjectModel
      *
      * Returns useful raw information about the cart.
      * Products, Discounts, Prices ... are returned in an array without any modification.
-     *
-     * @param int $id_lang
-     * @param bool $refresh
      *
      * @return array Cart details
      *
@@ -5125,8 +5089,6 @@ class CartCore extends ObjectModel
     }
 
     /**
-     * @return Country
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -5141,11 +5103,6 @@ class CartCore extends ObjectModel
 
     /**
      * Alter raw cart details to adapt to display use case.
-     *
-     * @param array $summary
-     * @param bool $refresh
-     *
-     * @return array
      */
     private function alterSummaryForDisplay(array $summary, bool $refresh = false): array
     {

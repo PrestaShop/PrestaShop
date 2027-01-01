@@ -25,7 +25,6 @@ class ImportMatchRepository implements RepositoryInterface
     private $importMatchTable;
 
     /**
-     * @param Connection $connection
      * @param string $tablePrefix
      */
     public function __construct(Connection $connection, $tablePrefix)

@@ -24,8 +24,6 @@ use PrestaShopException;
 final class GetLastEmptyCustomerCartHandler implements GetLastEmptyCustomerCartHandlerInterface
 {
     /**
-     * @param GetLastEmptyCustomerCart $query
-     *
      * @return CartId
      *
      * @throws CartException

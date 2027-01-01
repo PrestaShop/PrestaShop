@@ -36,9 +36,6 @@ class SetCombinationFeatureValuesCommand
      *      ['feature_id' => 2, 'feature_value_id' => 5, 'custom_values' => [1 => 'Custom']], // Updates existing custom value
      * ];
      *
-     * @param int $combinationId
-     * @param array $featureValues
-     *
      * @throws InvalidProductFeatureValuesFormatException
      * @throws ProductConstraintException
      */
@@ -48,9 +45,6 @@ class SetCombinationFeatureValuesCommand
         $this->setCombinationFeatures($featureValues);
     }
 
-    /**
-     * @return CombinationId
-     */
     public function getCombinationId(): CombinationId
     {
         return $this->combinationId;
@@ -65,8 +59,6 @@ class SetCombinationFeatureValuesCommand
     }
 
     /**
-     * @param array $featureValues
-     *
      * @throws InvalidProductFeatureValuesFormatException
      */
     private function setCombinationFeatures(array $featureValues): void
@@ -90,8 +82,6 @@ class SetCombinationFeatureValuesCommand
     }
 
     /**
-     * @param array $featureValue
-     *
      * @throws InvalidProductFeatureValuesFormatException
      */
     private function assertFeatureValueFormat(array $featureValue): void

@@ -16,10 +16,6 @@ use ReflectionException;
 class CartProductPresenter extends ProductPresenter
 {
     /**
-     * @param ProductPresentationSettings $settings
-     * @param array $product
-     * @param Language $language
-     *
      * @return CartProductLazyArray
      *
      * @throws ReflectionException

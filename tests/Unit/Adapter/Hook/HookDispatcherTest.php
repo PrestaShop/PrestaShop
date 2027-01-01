@@ -42,9 +42,6 @@ class HookDispatcherTest extends TestCase
         ;
     }
 
-    /**
-     * @param string $eventName
-     */
     #[DataProvider('getHookEventNames')]
     public function testItCallsHookDispatcherWithCaseInsensitiveEventNames(string $eventName): void
     {

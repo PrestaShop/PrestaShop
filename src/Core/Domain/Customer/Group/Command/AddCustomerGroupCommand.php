@@ -40,9 +40,6 @@ class AddCustomerGroupCommand
 
     /**
      * @param string[] $localizedNames
-     * @param DecimalNumber $reductionPercent
-     * @param bool $displayPriceTaxExcluded
-     * @param bool $showPrices
      * @param array<int> $shopIds
      */
     public function __construct(
@@ -71,25 +68,16 @@ class AddCustomerGroupCommand
         return $this->localizedNames;
     }
 
-    /**
-     * @return bool
-     */
     public function displayPriceTaxExcluded(): bool
     {
         return $this->displayPriceTaxExcluded;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getReductionPercent(): DecimalNumber
     {
         return $this->reductionPercent;
     }
 
-    /**
-     * @return bool
-     */
     public function showPrices(): bool
     {
         return $this->showPrices;

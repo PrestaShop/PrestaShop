@@ -17,8 +17,6 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\Exception\CartException;
 interface DeleteCartHandlerInterface
 {
     /**
-     * @param DeleteCartCommand $command
-     *
      * @throw CartException
      */
     public function handle(DeleteCartCommand $command): void;

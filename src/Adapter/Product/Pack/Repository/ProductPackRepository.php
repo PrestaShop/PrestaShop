@@ -56,10 +56,6 @@ class ProductPackRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param PackId $productId
-     * @param LanguageId $languageId
-     * @param ShopConstraint $shopConstraint
-     *
      * @return array<array<string, string>>
      *                                      e.g [
      *                                      ['id_product_item' => '1', 'id_product_attribute_item' => '1', 'name' => 'Product name', 'reference' => 'demo15', 'quantity' => '1'],
@@ -114,9 +110,6 @@ class ProductPackRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param PackId $packId
-     * @param QuantifiedProduct $productForPacking
-     *
      * @throws CoreException
      * @throws ProductPackException
      */
@@ -149,8 +142,6 @@ class ProductPackRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param PackId $packId
-     *
      * @throws CoreException
      * @throws ProductPackException
      */
@@ -175,11 +166,6 @@ class ProductPackRepository extends AbstractObjectModelRepository
         }
     }
 
-    /**
-     * @param ProductId $productId
-     *
-     * @return array
-     */
     public function getPacksContaining(ProductId $productId): array
     {
         $this->assertProductExists($productId);
@@ -271,12 +257,6 @@ class ProductPackRepository extends AbstractObjectModelRepository
 
     /**
      * Builds string with ids, that will help to identify objects that was being updated in case of error
-     *
-     * @param string $messageBody
-     * @param QuantifiedProduct $product
-     * @param int $packId
-     *
-     * @return string
      */
     private function appendIdsToMessage(string $messageBody, QuantifiedProduct $product, int $packId): string
     {
@@ -292,9 +272,6 @@ class ProductPackRepository extends AbstractObjectModelRepository
         );
     }
 
-    /**
-     * @param ProductId $productId
-     */
     protected function assertProductExists(ProductId $productId): void
     {
         $this->assertObjectModelExists($productId->getValue(), 'product', ProductNotFoundException::class);

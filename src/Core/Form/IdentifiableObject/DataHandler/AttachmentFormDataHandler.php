@@ -23,9 +23,6 @@ final class AttachmentFormDataHandler implements FormDataHandlerInterface
      */
     private $commandBus;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     */
     public function __construct(CommandBusInterface $commandBus)
     {
         $this->commandBus = $commandBus;
@@ -60,11 +57,6 @@ final class AttachmentFormDataHandler implements FormDataHandlerInterface
 
     /**
      * Creates edit attachment command from
-     *
-     * @param AttachmentId $attachmentId
-     * @param array $data
-     *
-     * @return EditAttachmentCommand
      */
     private function createEditAttachmentCommand(
         AttachmentId $attachmentId,
@@ -90,8 +82,6 @@ final class AttachmentFormDataHandler implements FormDataHandlerInterface
     }
 
     /**
-     * @param array $data
-     *
      * @return AddAttachmentCommand
      */
     private function createAddAttachmentCommand(array $data)

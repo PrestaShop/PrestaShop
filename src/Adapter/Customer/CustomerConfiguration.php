@@ -62,9 +62,6 @@ class CustomerConfiguration extends AbstractMultistoreConfiguration
         return [];
     }
 
-    /**
-     * @return OptionsResolver
-     */
     protected function buildResolver(): OptionsResolver
     {
         $resolver = (new OptionsResolver())

@@ -18,9 +18,6 @@ class GetCarrierRanges
 {
     private CarrierId $carrierId;
 
-    /**
-     * @param int $carrierId
-     */
     public function __construct(
         int $carrierId,
         private readonly ShopConstraint $shopConstraint
@@ -28,9 +25,6 @@ class GetCarrierRanges
         $this->carrierId = new CarrierId($carrierId);
     }
 
-    /**
-     * @return CarrierId
-     */
     public function getCarrierId(): CarrierId
     {
         return $this->carrierId;

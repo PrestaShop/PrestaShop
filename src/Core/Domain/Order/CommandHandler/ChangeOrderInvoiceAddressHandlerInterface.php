@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\ChangeOrderInvoiceAddressCom
  */
 interface ChangeOrderInvoiceAddressHandlerInterface
 {
-    /**
-     * @param ChangeOrderInvoiceAddressCommand $command
-     */
     public function handle(ChangeOrderInvoiceAddressCommand $command);
 }

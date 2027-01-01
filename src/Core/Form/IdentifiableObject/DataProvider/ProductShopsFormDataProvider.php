@@ -28,10 +28,6 @@ class ProductShopsFormDataProvider implements FormDataProviderInterface
      */
     private $contextShopId;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param int|null $contextShopId
-     */
     public function __construct(
         ProductRepository $productRepository,
         ?int $contextShopId

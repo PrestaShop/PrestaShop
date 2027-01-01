@@ -24,7 +24,6 @@ class ProductImageSetting
     private $shopIds;
 
     /**
-     * @param int $productImageId
      * @param int[] $shopIds
      */
     public function __construct(int $productImageId, array $shopIds)
@@ -38,9 +37,6 @@ class ProductImageSetting
         );
     }
 
-    /**
-     * @return ImageId
-     */
     public function getImageId(): ImageId
     {
         return $this->productImageId;

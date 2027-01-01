@@ -44,9 +44,6 @@ class ProductPriceHistoryDisplayer
         return $this->formatBreakdownAsArray($productPrice->getBreakdown());
     }
 
-    /**
-     * @return string
-     */
     public function formatBreakdownAsString(PriceBreakdown $breakdown): string
     {
         if ($breakdown->count() === 0) {

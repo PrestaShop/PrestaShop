@@ -65,7 +65,6 @@ class DataTransfer
     }
 
     /**
-     * @param array $array
      * @param object $object
      * @param bool $throwException false: skip bad data / true: throws Exceptions
      *

@@ -22,9 +22,6 @@ class DeleteCustomerThreadCommand
         $this->customerThreadId = new CustomerThreadId($customerThreadId);
     }
 
-    /**
-     * @return CustomerThreadId
-     */
     public function getCustomerThreadId(): CustomerThreadId
     {
         return $this->customerThreadId;

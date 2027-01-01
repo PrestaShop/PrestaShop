@@ -16,12 +16,6 @@ use Product;
 
 class StockInformationFillerTest extends ProductFillerTestCase
 {
-    /**
-     * @param Product $product
-     * @param UpdateProductCommand $command
-     * @param array $expectedUpdatableProperties
-     * @param Product $expectedProduct
-     */
     #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     public function testFillsUpdatableProperties(
         Product $product,
@@ -38,9 +32,6 @@ class StockInformationFillerTest extends ProductFillerTestCase
         );
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUpdatablePropertiesFilling(): iterable
     {
         $product = $this->mockDefaultProduct();

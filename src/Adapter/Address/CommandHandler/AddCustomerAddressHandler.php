@@ -44,11 +44,6 @@ final class AddCustomerAddressHandler extends AbstractAddressHandler implements 
         return new AddressId((int) $address->id);
     }
 
-    /**
-     * @param AddCustomerAddressCommand $command
-     *
-     * @return Address
-     */
     private function createAddressFromCommand(AddCustomerAddressCommand $command): Address
     {
         $address = new Address();

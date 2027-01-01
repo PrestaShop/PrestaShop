@@ -319,8 +319,6 @@ class ContextCore
      *
      * Used to decide whether extra properties must be filtered on displayFront
      * (see ExtraPropertiesBag::createForEntity()).
-     *
-     * @return bool
      */
     public static function isFrontOfficeContext(): bool
     {

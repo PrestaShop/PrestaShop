@@ -51,7 +51,6 @@ class CommandField
     /**
      * Returns a new command field for single shop
      *
-     * @param string $commandSetter
      * @param array<int, DataField> $dataFields
      *
      * @return static
@@ -64,7 +63,6 @@ class CommandField
     /**
      * Returns a new command field for multiple shops
      *
-     * @param string $commandSetter
      * @param array<int, DataField> $dataFields
      *
      * @return static
@@ -74,9 +72,6 @@ class CommandField
         return new static($commandSetter, $dataFields, true);
     }
 
-    /**
-     * @return string
-     */
     public function getCommandSetter(): string
     {
         return $this->commandSetter;
@@ -90,9 +85,6 @@ class CommandField
         return $this->dataFields;
     }
 
-    /**
-     * @return bool
-     */
     public function isMultiShopField(): bool
     {
         return $this->isMultiShopField;

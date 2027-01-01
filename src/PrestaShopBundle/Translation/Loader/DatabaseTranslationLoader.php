@@ -24,9 +24,6 @@ class DatabaseTranslationLoader implements LoaderInterface
     /** @var EntityManagerInterface */
     protected $entityManager;
 
-    /**
-     * @param EntityManagerInterface $entityManager
-     */
     public function __construct(EntityManagerInterface $entityManager)
     {
         $this->entityManager = $entityManager;
@@ -37,8 +34,6 @@ class DatabaseTranslationLoader implements LoaderInterface
      * @param string $locale
      * @param string $domain
      * @param string|null $theme
-     *
-     * @return MessageCatalogue
      *
      * @todo: this method doesn't match the interface
      */
@@ -83,10 +78,6 @@ class DatabaseTranslationLoader implements LoaderInterface
         return $catalogue;
     }
 
-    /**
-     * @param QueryBuilder $queryBuilder
-     * @param Lang $currentLang
-     */
     private function addLangConstraint(QueryBuilder $queryBuilder, Lang $currentLang)
     {
         $queryBuilder->andWhere('t.lang =:lang')
@@ -94,7 +85,6 @@ class DatabaseTranslationLoader implements LoaderInterface
     }
 
     /**
-     * @param QueryBuilder $queryBuilder
      * @param string|null $theme
      */
     private function addThemeConstraint(QueryBuilder $queryBuilder, $theme)
@@ -109,7 +99,6 @@ class DatabaseTranslationLoader implements LoaderInterface
     }
 
     /**
-     * @param QueryBuilder $queryBuilder
      * @param string $domain
      */
     private function addDomainConstraint(QueryBuilder $queryBuilder, $domain)

@@ -30,7 +30,6 @@ class UpdateProductSuppliersCommand
     private $productSuppliers;
 
     /**
-     * @param int $productId
      * @param array<int, array<string, mixed>> $productSuppliers
      *
      * @see UpdateProductSuppliersCommand::setProductSuppliers() for $productSuppliers structure
@@ -41,9 +40,6 @@ class UpdateProductSuppliersCommand
         $this->productId = new ProductId($productId);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
@@ -59,7 +55,6 @@ class UpdateProductSuppliersCommand
 
     /**
      * @param array<int, array<string, mixed>> $productSuppliers
-     * @param int $productId
      */
     private function setProductSuppliers(array $productSuppliers, int $productId): void
     {

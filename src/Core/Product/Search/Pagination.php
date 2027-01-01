@@ -19,8 +19,6 @@ class Pagination
     private $page;
 
     /**
-     * @param int $pagesCount
-     *
      * @return $this
      */
     public function setPagesCount(int $pagesCount): self
@@ -39,8 +37,6 @@ class Pagination
     }
 
     /**
-     * @param int $page
-     *
      * @return $this
      */
     public function setPage(int $page): self

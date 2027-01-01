@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Theme\Command\ImportThemeCommand;
  */
 interface ImportThemeHandlerInterface
 {
-    /**
-     * @param ImportThemeCommand $command
-     */
     public function handle(ImportThemeCommand $command);
 }

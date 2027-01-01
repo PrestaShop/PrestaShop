@@ -45,8 +45,6 @@ class ConfigYamlLoader extends FileLoader
 
     /**
      * Returns the parsed config after the YAML file has been loaded.
-     *
-     * @return array
      */
     public function getConfig(): array
     {
@@ -56,7 +54,6 @@ class ConfigYamlLoader extends FileLoader
     /**
      * Parses all imports.
      *
-     * @param array $content
      * @param string $file
      */
     private function parseImports(array $content, $file)

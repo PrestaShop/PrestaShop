@@ -26,10 +26,6 @@ class ProductTypeChoiceProvider implements FormChoiceProviderInterface, FormChoi
      */
     private $combinationFeature;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param FeatureInterface $combinationFeature
-     */
     public function __construct(
         TranslatorInterface $translator,
         FeatureInterface $combinationFeature
@@ -82,12 +78,6 @@ class ProductTypeChoiceProvider implements FormChoiceProviderInterface, FormChoi
         return $choices;
     }
 
-    /**
-     * @param string $id
-     * @param string $domain
-     *
-     * @return string
-     */
     private function trans(string $id, string $domain): string
     {
         return $this->translator->trans($id, [], $domain);

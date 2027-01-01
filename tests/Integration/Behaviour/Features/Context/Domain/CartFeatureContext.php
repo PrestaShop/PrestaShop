@@ -108,9 +108,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
      * @When I create an empty cart :cartReference for customer :customerReference
      *
      * @Given customer :customerReference has an empty cart :cartReference
-     *
-     * @param string $cartReference
-     * @param string $customerReference
      */
     public function createEmptyCartForCustomer(string $cartReference, string $customerReference)
     {
@@ -138,9 +135,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I update the cart :cartReference currency to :currencyReference
-     *
-     * @param string $cartReference
-     * @param string $currencyReference
      */
     public function updateCartCurrency(string $cartReference, string $currencyReference)
     {
@@ -159,10 +153,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I add (\d+) product(?:s)? "(.+)" to the cart "(.+)"$/
-     *
-     * @param int $quantity
-     * @param string $productName
-     * @param string $cartReference
      */
     public function addProductsToCart(int $quantity, string $productName, string $cartReference)
     {
@@ -187,11 +177,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When /^I add (\d+) combination(?:s)? "(.+)" from product "(.+)" to the cart "(.+)"$/
-     *
-     * @param int $quantity
-     * @param string $combinationReference
-     * @param string $productReference
-     * @param string $cartReference
      */
     public function addCombinationsToCart(int $quantity, string $combinationReference, string $productReference, string $cartReference)
     {
@@ -214,10 +199,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I update product :productName in the cart :cartReference to :price
-     *
-     * @param string $productName
-     * @param string $cartReference
-     * @param float $price
      */
     public function updateProductPriceInCart(string $productName, string $cartReference, float $price): void
     {
@@ -232,10 +213,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product :productName in cart :cartReference should have specific price :price
-     *
-     * @param string $productName
-     * @param string $cartReference
-     * @param float $price
      */
     public function checkCartProductSpecificPrice(string $productName, string $cartReference, float $price): void
     {
@@ -277,10 +254,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I update quantity of product :productName in the cart :cartReference to :quantity
-     *
-     * @param int $quantity
-     * @param string $productName
-     * @param string $cartReference
      */
     public function updateProductQuantityInCart(int $quantity, string $productName, string $cartReference)
     {
@@ -408,10 +381,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
      * @When I select :countryIsoCode address as delivery and invoice address for customer :customerReference in cart :cartReference
      *
      * @Given cart :cartReference delivery and invoice address country for customer :customerReference is :countryIsoCode
-     *
-     * @param string $countryIsoCode
-     * @param string $customerReference
-     * @param string $cartReference
      */
     public function selectAddressAsDeliveryAndInvoiceAddress(string $countryIsoCode, string $customerReference, string $cartReference)
     {
@@ -445,11 +414,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Given cart :cartReference delivery and invoice address for customer :customeReferenceis is in :stateName state of :countryIsoCode country
-     *
-     * @param string $cartReference
-     * @param string $customerReference
-     * @param string $countryIsoCode
-     * @param string $stateName
      */
     public function selectDeliveryAndInvoiceAddressWithState(
         string $cartReference,
@@ -492,9 +456,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I select carrier :carrierReference for cart :cartReference
-     *
-     * @param string $cartReference
-     * @param string $carrierReference
      */
     public function selectCarrierForCart(string $cartReference, string $carrierReference)
     {
@@ -515,9 +476,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then cart :cartReference should have :carrierReference as a carrier
-     *
-     * @param string $cartReference
-     * @param string $carrierReference
      */
     public function checkCartCarrier(string $cartReference, string $carrierReference)
     {
@@ -545,8 +503,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I set Free shipping to the cart :cartReference
-     *
-     * @param string $cartReference
      */
     public function setFreeShippingToCart(string $cartReference)
     {
@@ -560,9 +516,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I declare cart :cartReference is a gift with message :message
-     *
-     * @param string $cartReference
-     * @param string $message
      */
     public function sendAsAGift(string $cartReference, string $message)
     {
@@ -581,10 +534,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I use a voucher :voucherCode for a discount of :discountAmount on the cart :cartReference
-     *
-     * @param string $voucherCode
-     * @param float $discountAmount
-     * @param string $cartReference
      *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
@@ -606,9 +555,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I use a voucher :voucherCode on the cart :cartReference
-     *
-     * @param string $voucherCode
-     * @param string $cartReference
      */
     public function useDiscountByCodeOnCart(string $voucherCode, string $cartReference)
     {
@@ -628,10 +574,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I use a voucher :voucherCode which provides a gift product :productName on the cart :cartReference
-     *
-     * @param string $voucherCode
-     * @param string $giftProductName
-     * @param string $cartReference
      */
     public function useGiftProductVoucherOnCart(string $voucherCode, string $giftProductName, string $cartReference)
     {
@@ -689,9 +631,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete voucher :voucherCode from cart :cartReference
-     *
-     * @param string $voucherCode
-     * @param string $cartReference
      */
     public function deleteGiftCartRule(string $voucherCode, string $cartReference)
     {
@@ -716,9 +655,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then cart :cartReference should not contain product :productName unless it is a gift
-     *
-     * @param string $cartReference
-     * @param string $productName
      */
     public function assertCartContainsOnlyGiftProduct(string $cartReference, string $productName)
     {
@@ -780,9 +716,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
     /**
      * @Then cart :cartReference should contain product :productName
      * @Then cart :cartReference contains product :productName
-     *
-     * @param string $cartReference
-     * @param string $productName
      */
     public function assertCartContainsProduct(string $cartReference, string $productName)
     {
@@ -796,10 +729,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then product :productName quantity in cart :cartReference should be :quantity excluding gift products
-     *
-     * @param string $cartReference
-     * @param string $productName
-     * @param int $quantity
      */
     public function assertPaidProductQuantity(string $cartReference, string $productName, int $quantity)
     {
@@ -808,22 +737,12 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then gifted product :productName quantity in cart :cartReference should be :quantity
-     *
-     * @param string $cartReference
-     * @param string $productName
-     * @param int $quantity
      */
     public function assertGiftedProductQuantity(string $cartReference, string $productName, int $quantity)
     {
         $this->assertProductQuantity($cartReference, $productName, $quantity, true);
     }
 
-    /**
-     * @param string $cartReference
-     * @param string $productName
-     * @param int $quantity
-     * @param bool $isGift
-     */
     public function assertProductQuantity(string $cartReference, string $productName, int $quantity, bool $isGift)
     {
         $productId = $this->getProductIdByName($productName);
@@ -844,9 +763,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
      * @Then cart :cartReference should contain gift product :productName
      *
      * @Given cart :cartReference contains gift product :productName
-     *
-     * @param string $cartReference
-     * @param string $productName
      */
     public function assertCartContainsGiftProduct(string $cartReference, string $productName)
     {
@@ -882,9 +798,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
      * @Then cart :cartReference should not contain gift product :productName
      *
      * @Given cart :cartReference does not contain gift product :productName
-     *
-     * @param string $cartReference
-     * @param string $productName
      */
     public function assertCartDoesNotContainGiftProduct(string $cartReference, string $productName)
     {
@@ -1000,9 +913,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then cart :cartReference should contain :quantity products
-     *
-     * @param string $cartReference
-     * @param int $quantity
      */
     public function assertCartNumberOfProducts(string $cartReference, int $quantity)
     {
@@ -1021,9 +931,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then cart :cartReference should contain :quantity products excluding gifts
-     *
-     * @param string $cartReference
-     * @param int $quantity
      */
     public function assertCartNumberOfProductsExcludingGifts(string $cartReference, int $quantity)
     {
@@ -1064,12 +971,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
         $this->assertLastErrorIs(PackOutOfStockException::class);
     }
 
-    /**
-     * @param string $cartReference
-     * @param string $productName
-     *
-     * @return bool
-     */
     private function productIsInCart(string $cartReference, string $productName): bool
     {
         $productId = (int) $this->getSharedStorage()->get($productName);
@@ -1084,12 +985,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
         return false;
     }
 
-    /**
-     * @param string $cartReference
-     * @param bool $hideDiscounts
-     *
-     * @return CartForOrderCreation
-     */
     private function getCartForOrderCreationByReference(string $cartReference, bool $hideDiscounts = true): CartForOrderCreation
     {
         $cartId = $this->getSharedStorage()->get($cartReference);
@@ -1100,11 +995,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
         );
     }
 
-    /**
-     * @param string $voucherCode
-     *
-     * @return CartRule
-     */
     private function createCommonCartRule(string $voucherCode): CartRule
     {
         $cartRule = new CartRule();
@@ -1125,8 +1015,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param string $productName
-     *
      * @return int
      */
     private function getProductIdByName(string $productName)
@@ -1149,9 +1037,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
         return $product->getProductId();
     }
 
-    /**
-     * @param CartRule $cartRule
-     */
     private function addCartRule(CartRule $cartRule): void
     {
         if (!$cartRule->add()) {
@@ -1161,8 +1046,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then I should get error that minimum quantity of :minQuantity must be added to cart
-     *
-     * @param int $minQuantity
      */
     public function assertLastErrorIsMinimumQuantityWhichMustBeAddedToCart(int $minQuantity)
     {
@@ -1193,10 +1076,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then my cart :cartReference should have the following details:
-     *
-     * @param TableNode $tableNode
-     *
-     * @return void
      */
     public function assertCartDetailsAfterDiscount(string $cartReference, TableNode $tableNode): void
     {
@@ -1255,10 +1134,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then my cart :cartReference should have the following details, without hiding auto discounts:
-     *
-     * @param TableNode $tableNode
-     *
-     * @return void
      */
     public function assertCartDetailsAfterDiscountWihoutHidingAutoDiscounts(string $cartReference, TableNode $tableNode): void
     {
@@ -1281,8 +1156,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I create an empty anonymous cart :cartReference
-     *
-     * @param string $cartReference
      */
     public function createEmptyAnonymousCart(string $cartReference)
     {
@@ -1295,9 +1168,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I assign customer :customerReference to cart :cartReference
-     *
-     * @param string $customerReference
-     * @param string $cartReference
      */
     public function assignCustomerToCart(string $customerReference, string $cartReference)
     {
@@ -1311,11 +1181,6 @@ class CartFeatureContext extends AbstractDomainFeatureContext
         Context::getContext()->cart = $cart;
     }
 
-    /**
-     * @param string $reference
-     *
-     * @return Currency
-     */
     private function getCurrency(string $reference): Currency
     {
         return new Currency(SharedStorage::getStorage()->get($reference));

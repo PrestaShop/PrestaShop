@@ -130,14 +130,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
      */
     private $shipmentRepository;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param int $contextLanguageId
-     * @param Locale $locale
-     * @param Context $context
-     * @param CustomerDataProvider $customerDataProvider
-     * @param GetOrderProductsForViewingHandlerInterface $getOrderProductsForViewingHandler
-     */
     public function __construct(
         TranslatorInterface $translator,
         int $contextLanguageId,
@@ -225,11 +217,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
         );
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return OrderCustomerForViewing
-     */
     private function getOrderCustomer(Order $order, OrderInvoiceAddressForViewing $invoiceAddress): OrderCustomerForViewing
     {
         $currency = new Currency($order->id_currency);
@@ -293,11 +280,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
         );
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return OrderShippingAddressForViewing
-     */
     public function getOrderShippingAddress(Order $order): OrderShippingAddressForViewing
     {
         $address = new Address($order->id_address_delivery);
@@ -330,11 +312,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
         );
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return OrderInvoiceAddressForViewing
-     */
     private function getOrderInvoiceAddress(Order $order): OrderInvoiceAddressForViewing
     {
         $address = new Address($order->id_address_invoice);
@@ -367,11 +344,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
         );
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return OrderHistoryForViewing
-     */
     private function getOrderHistory(Order $order): OrderHistoryForViewing
     {
         $history = $order->getHistory($this->contextLanguageId);
@@ -399,10 +371,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
     }
 
     /**
-     * @param Order $order
-     *
-     * @return OrderDocumentsForViewing
-     *
      * @throws LocalizationException
      */
     private function getOrderDocuments(Order $order): OrderDocumentsForViewing
@@ -552,10 +520,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
     }
 
     /**
-     * @param Order $order
-     *
-     * @return OrderShippingForViewing
-     *
      * @throws LocalizationException
      */
     private function getOrderShipping(Order $order): OrderShippingForViewing
@@ -622,11 +586,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
         );
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return OrderReturnsForViewing
-     */
     private function getOrderReturns(Order $order): OrderReturnsForViewing
     {
         if ($order->isVirtual() || $this->configuration->getBoolean('PS_ORDER_RETURN') === false) {
@@ -658,10 +617,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
     }
 
     /**
-     * @param Order $order
-     *
-     * @return OrderPaymentsForViewing
-     *
      * @throws LocalizationException
      */
     private function getOrderPayments(Order $order): OrderPaymentsForViewing
@@ -724,11 +679,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
         );
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return OrderMessagesForViewing
-     */
     private function getOrderMessages(Order $order): OrderMessagesForViewing
     {
         $orderMessagesForOrderPage = $this->customerDataProvider->getCustomerMessages(
@@ -763,10 +713,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
     }
 
     /**
-     * @param Order $order
-     *
-     * @return OrderPricesForViewing
-     *
      * @throws LocalizationException
      */
     private function getOrderPrices(Order $order): OrderPricesForViewing
@@ -821,10 +767,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
     }
 
     /**
-     * @param Order $order
-     *
-     * @return OrderDiscountsForViewing
-     *
      * @throws LocalizationException
      */
     private function getOrderDiscounts(Order $order): OrderDiscountsForViewing
@@ -847,11 +789,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
         return new OrderDiscountsForViewing($discountsForViewing);
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return OrderSourcesForViewing
-     */
     private function getOrderSources(Order $order): OrderSourcesForViewing
     {
         $sourcesData = ConnectionsSource::getOrderSources($order->id);
@@ -869,9 +806,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
         return new OrderSourcesForViewing($sources);
     }
 
-    /**
-     * @return LinkedOrdersForViewing
-     */
     private function getLinkedOrders(Order $order): LinkedOrdersForViewing
     {
         $brothersData = $order->getBrother();
@@ -901,11 +835,6 @@ final class GetOrderForViewingHandler extends AbstractOrderHandler implements Ge
     }
 
     /**
-     * @param OrderId $orderId
-     * @param string $productsOrder
-     *
-     * @return OrderProductsForViewing
-     *
      * @throws OrderException
      * @throws InvalidSortingException
      */

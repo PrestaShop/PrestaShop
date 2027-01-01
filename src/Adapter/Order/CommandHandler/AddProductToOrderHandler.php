@@ -235,11 +235,6 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
     }
 
     /**
-     * @param Order $order
-     * @param OrderInvoice|null $invoice
-     * @param Cart $cart
-     * @param array $cartProducts
-     *
      * @throws PrestaShopDatabaseException
      * @throws PrestaShopException
      */
@@ -260,7 +255,6 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
      * add some gift for example) So we update products which have been modified in the cart and
      * update the related OrderDetail
      *
-     * @param Order $order
      * @param CartProductUpdate[] $updatedProducts
      *
      * @throws OrderException
@@ -298,8 +292,6 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
     /**
      * @param CartProductUpdate[] $creationUpdates
      * @param CartProductUpdate[] $cartProducts
-     *
-     * @return array
      */
     private function getCreatedCartProducts(
         array $creationUpdates,
@@ -324,11 +316,6 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
 
     /**
      * Find a specific product among the product array
-     *
-     * @param array $productList
-     * @param array $searchedProduct
-     *
-     * @return array|null
      */
     private function getMatchingProduct(array $productList, array $searchedProduct): ?array
     {
@@ -346,8 +333,6 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
     }
 
     /**
-     * @param Cart $cart
-     * @param Product $product
      * @param Combination|null $combination
      * @param int $quantity
      */
@@ -396,11 +381,6 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
     }
 
     /**
-     * @param AddProductToOrderCommand $command
-     * @param Order $order
-     * @param Cart $cart
-     * @param array $products
-     *
      * @return OrderInvoice|null
      */
     private function createNewOrEditExistingInvoice(
@@ -422,10 +402,7 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
      * @todo: Most of this method can be simplified, since OrderAmountUpdater computes everything
      *        the invoice computation here should be removable, as well as $order->addCartRule
      *
-     * @param Order $order
-     * @param Cart $cart
      * @param bool $isFreeShipping
-     * @param array $newProducts
      */
     private function createNewInvoice(Order $order, Cart $cart, $isFreeShipping, array $newProducts)
     {
@@ -519,8 +496,6 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
      * @todo: this whole method should be removable as well since ALL invoices are updated by OrderAmountUpdater
      *
      * @param int $orderInvoiceId
-     * @param Cart $cart
-     * @param array $newProducts
      *
      * @return OrderInvoice
      */
@@ -553,10 +528,6 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
     }
 
     /**
-     * @param Product $product
-     * @param AddProductToOrderCommand $command
-     * @param int $shopId
-     *
      * @throws ProductOutOfStockException
      */
     private function checkProductInStock(Product $product, AddProductToOrderCommand $command, int $shopId): void
@@ -577,9 +548,6 @@ final class AddProductToOrderHandler extends AbstractOrderHandler implements Add
     }
 
     /**
-     * @param Order $order
-     * @param AddProductToOrderCommand $command
-     *
      * @throws DuplicateProductInOrderException
      * @throws DuplicateProductInOrderInvoiceException
      */

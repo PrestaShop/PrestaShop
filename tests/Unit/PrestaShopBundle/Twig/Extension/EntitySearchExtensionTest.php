@@ -16,11 +16,6 @@ use Symfony\Component\Form\FormView;
 
 class EntitySearchExtensionTest extends TestCase
 {
-    /**
-     * @param FormView $form
-     * @param string $fieldName
-     * @param string $expectedValue
-     */
     #[DataProvider('getEntityFieldData')]
     public function testGetEntityFieldValue(FormView $form, string $fieldName, string $expectedValue): void
     {

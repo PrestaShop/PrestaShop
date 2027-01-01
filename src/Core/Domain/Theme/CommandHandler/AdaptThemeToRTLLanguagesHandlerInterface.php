@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Theme\Command\AdaptThemeToRTLLanguagesComm
  */
 interface AdaptThemeToRTLLanguagesHandlerInterface
 {
-    /**
-     * @param AdaptThemeToRTLLanguagesCommand $command
-     */
     public function handle(AdaptThemeToRTLLanguagesCommand $command);
 }

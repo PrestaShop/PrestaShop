@@ -29,7 +29,6 @@ class ProductSupplierOptions
     private $productSuppliers;
 
     /**
-     * @param int $defaultSupplierId
      * @param ProductSupplierForEditing[] $productSuppliers
      */
     public function __construct(
@@ -42,9 +41,6 @@ class ProductSupplierOptions
         $this->productSuppliers = $productSuppliers;
     }
 
-    /**
-     * @return int
-     */
     public function getDefaultSupplierId(): int
     {
         return $this->defaultSupplierId;

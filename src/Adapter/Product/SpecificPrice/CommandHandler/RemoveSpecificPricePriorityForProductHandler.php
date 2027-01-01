@@ -20,18 +20,12 @@ class RemoveSpecificPricePriorityForProductHandler implements RemoveSpecificPric
      */
     private $specificPricePriorityUpdater;
 
-    /**
-     * @param SpecificPricePriorityUpdater $specificPricePriorityUpdater
-     */
     public function __construct(
         SpecificPricePriorityUpdater $specificPricePriorityUpdater
     ) {
         $this->specificPricePriorityUpdater = $specificPricePriorityUpdater;
     }
 
-    /**
-     * @param RemoveSpecificPricePriorityForProductCommand $command
-     */
     public function handle(RemoveSpecificPricePriorityForProductCommand $command): void
     {
         $this->specificPricePriorityUpdater->removePrioritiesForProduct($command->getProductId());

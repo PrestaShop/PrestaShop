@@ -85,10 +85,6 @@ class CarrierFormDataProvider implements FormDataProviderInterface
 
     /**
      * Function to format ranges data.
-     *
-     * @param CarrierRangesCollection $carrierRangesCollection
-     *
-     * @return array
      */
     private function formatRangesData(CarrierRangesCollection $carrierRangesCollection): array
     {
@@ -114,10 +110,6 @@ class CarrierFormDataProvider implements FormDataProviderInterface
 
     /**
      * Function to format ranges costs data.
-     *
-     * @param CarrierRangesCollection $carrierRangesCollection
-     *
-     * @return array
      */
     private function formatRangesCostsData(EditableCarrier $carrier, CarrierRangesCollection $carrierRangesCollection): array
     {

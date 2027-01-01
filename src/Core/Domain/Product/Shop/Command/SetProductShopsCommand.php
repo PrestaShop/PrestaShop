@@ -51,17 +51,11 @@ class SetProductShopsCommand
         }, $shopIds);
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return ShopId
-     */
     public function getSourceShopId(): ShopId
     {
         return $this->sourceShopId;
@@ -76,7 +70,6 @@ class SetProductShopsCommand
     }
 
     /**
-     * @param int $sourceShopId
      * @param int[] $shopIds
      */
     private function assertSourceShopExistsInShops(int $sourceShopId, array $shopIds): void

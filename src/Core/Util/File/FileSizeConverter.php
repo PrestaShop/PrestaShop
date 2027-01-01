@@ -11,12 +11,6 @@ namespace PrestaShop\PrestaShop\Core\Util\File;
  */
 class FileSizeConverter
 {
-    /**
-     * @param int $bytes
-     * @param int $precision
-     *
-     * @return string
-     */
     public function convert(int $bytes, int $precision = 2): string
     {
         $units = ['B', 'kB', 'MB', 'GB', 'TB'];

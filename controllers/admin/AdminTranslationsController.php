@@ -757,11 +757,7 @@ class AdminTranslationsControllerCore extends AdminController
      * This method check each file (tpl or php file), get its sentences to translate,
      * compare with posted values and write in iso code translation file.
      *
-     * @param string $file_name
-     * @param array $files
      * @param string $theme_name
-     * @param string $module_name
-     * @param string|bool $dir
      *
      * @throws PrestaShopException
      */
@@ -872,10 +868,7 @@ class AdminTranslationsControllerCore extends AdminController
      * compare with global $_MODULES array and fill AdminTranslations::modules_translations array
      * With key as English sentences and values as their iso code translations.
      *
-     * @param array $files
      * @param string $theme_name
-     * @param string $module_name
-     * @param string|bool $dir
      */
     protected function findAndFillTranslations(array $files, ?string $theme_name, string $module_name, string|bool $dir = false)
     {
@@ -1042,7 +1035,6 @@ class AdminTranslationsControllerCore extends AdminController
     /**
      * This method parse a file by type of translation and type file.
      *
-     * @param string $content
      * @param string $type_translation front, back, errors, modules...
      * @param string|bool $type_file (tpl|php)
      * @param string $module_name name of the module
@@ -2168,9 +2160,6 @@ class AdminTranslationsControllerCore extends AdminController
     /**
      * Get content of the mail file.
      *
-     * @param string $dir
-     * @param string $file
-     *
      * @return string|false
      */
     protected function getMailContent(string $dir, string $file)
@@ -2188,9 +2177,6 @@ class AdminTranslationsControllerCore extends AdminController
      * Display mails in html format.
      * This was create for factorize the html displaying.
      *
-     * @param array $mails
-     * @param array $all_subject_mail
-     * @param Language $obj_lang
      * @param string $id_html Use for set html id attribute for the block
      * @param string $title Set the title for the block
      * @param string|bool $name_for_module Is not false define add a name for distinguish mails module
@@ -2649,10 +2635,6 @@ class AdminTranslationsControllerCore extends AdminController
     /**
      * Get list of subjects of mails.
      *
-     * @param string $dir
-     * @param string $file
-     * @param array $subject_mail
-     *
      * @return array : list of subjects of mails
      */
     protected function getSubjectMail(string $dir, string $file, array $subject_mail)
@@ -2724,7 +2706,6 @@ class AdminTranslationsControllerCore extends AdminController
      * @param array $array_files by reference - array which saved files to parse
      * @param string $module_name module name
      * @param string $lang_file full path of translation file
-     * @param bool $is_default
      */
     protected function recursiveGetModuleFiles(
         string $path,
@@ -2868,8 +2849,6 @@ class AdminTranslationsControllerCore extends AdminController
      * @param string $file_type Type of file
      * @param array $lang_array Contains expression in the chosen language
      * @param string $tab name      To use with the md5 key
-     * @param array $tabs_array
-     * @param array $count_missing
      *
      * @return array Array          Containing all datas needed for building the translation form
      */
@@ -3017,8 +2996,6 @@ class AdminTranslationsControllerCore extends AdminController
 
     /**
      * Checks if theme exists.
-     *
-     * @param string $theme
      *
      * @return bool
      */

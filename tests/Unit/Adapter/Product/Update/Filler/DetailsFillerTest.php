@@ -14,12 +14,6 @@ use Product;
 
 class DetailsFillerTest extends ProductFillerTestCase
 {
-    /**
-     * @param Product $product
-     * @param UpdateProductCommand $command
-     * @param array $expectedUpdatableProperties
-     * @param Product $expectedProduct
-     */
     #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     public function testFillsUpdatableProperties(
         Product $product,
@@ -36,9 +30,6 @@ class DetailsFillerTest extends ProductFillerTestCase
         );
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUpdatablePropertiesFilling(): iterable
     {
         $command = $this->getEmptyCommand()
@@ -84,9 +75,6 @@ class DetailsFillerTest extends ProductFillerTestCase
         ];
     }
 
-    /**
-     * @return DetailsFiller
-     */
     private function getFiller(): DetailsFiller
     {
         return new DetailsFiller();

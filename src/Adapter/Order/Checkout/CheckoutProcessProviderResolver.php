@@ -21,11 +21,6 @@ class CheckoutProcessProviderResolver
     /**
      * Returns the checkout process provided by modules when exactly one valid provider is available,
      * or null to keep the native checkout.
-     *
-     * @param CheckoutSession $session
-     * @param TranslatorComponent $translator
-     *
-     * @return CheckoutProcess|null
      */
     public function resolve(CheckoutSession $session, TranslatorComponent $translator): ?CheckoutProcess
     {

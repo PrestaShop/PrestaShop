@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\Carrier\Command\ToggleCarrierIsFreeCommand
  */
 interface ToggleCarrierIsFreeHandlerInterface
 {
-    /**
-     * @param ToggleCarrierIsFreeCommand $command
-     */
     public function handle(ToggleCarrierIsFreeCommand $command);
 }

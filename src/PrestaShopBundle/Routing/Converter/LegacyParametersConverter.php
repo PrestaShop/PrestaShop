@@ -22,11 +22,6 @@ class LegacyParametersConverter
      * Example with $request being a Symfony Request:
      *
      * $legacyParameters = $converter->getParameters($request->attributes->all(), $request->query->all());
-     *
-     * @param array $requestAttributes
-     * @param array $queryParameters
-     *
-     * @return array|null
      */
     public function getParameters(array $requestAttributes, array $queryParameters): ?array
     {

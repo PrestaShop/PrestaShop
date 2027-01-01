@@ -77,9 +77,6 @@ class ModuleTemplateLoaderTest extends TestCase
         );
     }
 
-    /**
-     * @return array
-     */
     public static function getSourceContextsProvider(): array
     {
         return [

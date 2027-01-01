@@ -233,8 +233,6 @@ class CombinationItemType extends TranslatorAwareType
 
     /**
      * @param FormInterface[] $children
-     *
-     * @return array
      */
     protected function getPlaceholderData(array $children): array
     {

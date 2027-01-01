@@ -39,12 +39,6 @@ class SearchProductsForAssociation
      */
     private $limit;
 
-    /**
-     * @param string $phrase
-     * @param int $languageId
-     * @param int $shopId
-     * @param int|null $limit
-     */
     public function __construct(string $phrase, int $languageId, int $shopId, ?int $limit = null)
     {
         if (null !== $limit && $limit <= 0) {
@@ -63,33 +57,21 @@ class SearchProductsForAssociation
         $this->languageId = new LanguageId($languageId);
     }
 
-    /**
-     * @return string
-     */
     public function getPhrase(): string
     {
         return $this->phrase;
     }
 
-    /**
-     * @return ShopId
-     */
     public function getShopId(): ShopId
     {
         return $this->shopId;
     }
 
-    /**
-     * @return LanguageId
-     */
     public function getLanguageId(): LanguageId
     {
         return $this->languageId;
     }
 
-    /**
-     * @return int|null
-     */
     public function getLimit(): ?int
     {
         return $this->limit;

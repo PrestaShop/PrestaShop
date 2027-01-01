@@ -38,34 +38,23 @@ class CustomizationFieldType
      */
     private $value;
 
-    /**
-     * @param int $value
-     */
     public function __construct(int $value)
     {
         $this->assertAvailableType($value);
         $this->value = $value;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;
     }
 
-    /**
-     * @return bool
-     */
     public function isTextType(): bool
     {
         return $this->value === self::TYPE_TEXT;
     }
 
     /**
-     * @param int $value
-     *
      * @throws CustomizationFieldConstraintException
      */
     private function assertAvailableType(int $value): void

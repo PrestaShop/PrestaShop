@@ -38,11 +38,6 @@ final class FormBuilderFactory implements FormBuilderFactoryInterface
      */
     private $extraPropertiesFormBuilderModifier;
 
-    /**
-     * @param FormFactoryInterface $formFactory
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param FormRegistryInterface $registry
-     */
     public function __construct(
         FormFactoryInterface $formFactory,
         HookDispatcherInterface $hookDispatcher,
@@ -57,8 +52,6 @@ final class FormBuilderFactory implements FormBuilderFactoryInterface
 
     /**
      * @param string $formType
-     * @param FormDataProviderInterface $dataProvider
-     * @param FormOptionsProviderInterface|null $optionProvider
      *
      * @return FormBuilder
      */

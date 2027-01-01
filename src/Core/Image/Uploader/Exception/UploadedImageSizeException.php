@@ -16,14 +16,6 @@ class UploadedImageSizeException extends ImageUploadException
      */
     private $allowedSizeBytes;
 
-    /**
-     * @param int $allowedSizeBytes
-     * @param string|null $message
-     * @param int $code
-     * @param Throwable|null $previous
-     *
-     * @return self
-     */
     public static function build(
         int $allowedSizeBytes,
         ?string $message = null,
@@ -45,20 +37,11 @@ class UploadedImageSizeException extends ImageUploadException
         );
     }
 
-    /**
-     * @return int
-     */
     public function getAllowedSizeBytes(): int
     {
         return $this->allowedSizeBytes;
     }
 
-    /**
-     * @param int $allowedSizeBytes
-     * @param string $message
-     * @param int $code
-     * @param Throwable|null $previous
-     */
     private function __construct(
         int $allowedSizeBytes,
         string $message = '',

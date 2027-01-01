@@ -16,8 +16,6 @@ class ImageTypeRepository extends EntityRepository
     /**
      * Get an image type by its name.
      *
-     * @param string $typeName
-     *
      * @return ImageType|null return null if feature flag cannot be found
      */
     public function getByName(string $typeName): ?ImageType
@@ -27,10 +25,6 @@ class ImageTypeRepository extends EntityRepository
 
     /**
      * Save an image type into database.
-     *
-     * @param ImageType $imageType
-     *
-     * @return ImageType
      */
     public function save(ImageType $imageType): ImageType
     {
@@ -42,10 +36,6 @@ class ImageTypeRepository extends EntityRepository
 
     /**
      * Delete an image type into database.
-     *
-     * @param ImageType $imageType
-     *
-     * @return void
      */
     public function delete(ImageType $imageType): void
     {

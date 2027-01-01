@@ -24,9 +24,6 @@ class OrderStateFileUploader implements OrderStateFileUploaderInterface
      */
     protected $uploadSizeConfiguration;
 
-    /**
-     * @param UploadSizeConfigurationInterface $uploadSizeConfiguration
-     */
     public function __construct(UploadSizeConfigurationInterface $uploadSizeConfiguration)
     {
         $this->uploadSizeConfiguration = $uploadSizeConfiguration;
@@ -34,8 +31,6 @@ class OrderStateFileUploader implements OrderStateFileUploaderInterface
 
     /**
      * {@inheritdoc}
-     *
-     * @param bool $throwExceptionOnFailure
      *
      * @throws OrderStateConstraintException
      * @throws OrderStateUploadFailedException
@@ -51,9 +46,6 @@ class OrderStateFileUploader implements OrderStateFileUploaderInterface
     }
 
     /**
-     * @param string $filePath
-     * @param int $id
-     *
      * @throws OrderStateUploadFailedException
      */
     protected function uploadFile(string $filePath, int $id): void
@@ -66,8 +58,6 @@ class OrderStateFileUploader implements OrderStateFileUploaderInterface
     }
 
     /**
-     * @param int $fileSize
-     *
      * @throws OrderStateConstraintException
      */
     protected function checkFileAllowedForUpload(int $fileSize): void

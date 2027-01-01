@@ -22,8 +22,6 @@ class ManufacturerRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ManufacturerId $manufacturerId
-     *
      * @throws ManufacturerNotFoundException
      */
     public function assertManufacturerExists(ManufacturerId $manufacturerId): void

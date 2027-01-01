@@ -20,17 +20,11 @@ class ToggleCarrierStatusCommand
      */
     private $carrierId;
 
-    /**
-     * @param int $carrierId
-     */
     public function __construct(int $carrierId)
     {
         $this->carrierId = new CarrierId($carrierId);
     }
 
-    /**
-     * @return CarrierId
-     */
     public function getCarrierId(): CarrierId
     {
         return $this->carrierId;

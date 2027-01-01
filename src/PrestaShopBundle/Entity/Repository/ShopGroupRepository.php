@@ -21,8 +21,6 @@ class ShopGroupRepository extends \Doctrine\ORM\EntityRepository
     /**
      * Get a list of shop groups for a given search term
      *
-     * @param string $searchTerm
-     *
      * @return ShopGroup[]
      */
     public function findBySearchTerm(string $searchTerm): array

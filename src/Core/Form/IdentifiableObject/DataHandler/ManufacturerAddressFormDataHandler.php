@@ -22,9 +22,6 @@ final class ManufacturerAddressFormDataHandler implements FormDataHandlerInterfa
      */
     private $commandBus;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     */
     public function __construct(CommandBusInterface $commandBus)
     {
         $this->commandBus = $commandBus;
@@ -68,9 +65,6 @@ final class ManufacturerAddressFormDataHandler implements FormDataHandlerInterfa
 
     /**
      * Fills EditManufacturerAddressCommand with form data
-     *
-     * @param EditManufacturerAddressCommand $command
-     * @param array $data
      *
      * @throws AddressConstraintException
      */

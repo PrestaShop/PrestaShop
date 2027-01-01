@@ -34,9 +34,6 @@ class CategoryPresenter
 
     /**
      * @param array|Category $category Category object or an array
-     * @param Language $language
-     *
-     * @return CategoryLazyArray
      */
     public function present(array|Category $category, Language $language): CategoryLazyArray
     {

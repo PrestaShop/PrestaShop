@@ -90,9 +90,6 @@ class OrderControllerCore extends FrontController
         $this->bootstrap();
     }
 
-    /**
-     * @return CheckoutProcess
-     */
     public function getCheckoutProcess(): CheckoutProcess
     {
         return $this->checkoutProcess;
@@ -115,9 +112,6 @@ class OrderControllerCore extends FrontController
         return $breadcrumb;
     }
 
-    /**
-     * @return CheckoutSession
-     */
     public function getCheckoutSession(): CheckoutSession
     {
         /** @var FeatureFlagStateCheckerInterface $featureFlagManager */
@@ -159,8 +153,6 @@ class OrderControllerCore extends FrontController
 
     /**
      * Persists cart-related data in checkout session.
-     *
-     * @param CheckoutProcess $process
      */
     protected function saveDataToPersist(CheckoutProcess $process)
     {
@@ -177,8 +169,6 @@ class OrderControllerCore extends FrontController
 
     /**
      * Restores from checkout session some previously persisted cart-related data.
-     *
-     * @param CheckoutProcess $process
      */
     protected function restorePersistedData(CheckoutProcess $process)
     {
@@ -365,8 +355,6 @@ class OrderControllerCore extends FrontController
 
     /**
      * Return default TOS link for checkout footer
-     *
-     * @return string|bool
      */
     protected function getDefaultTermsAndConditions(): string|bool
     {
@@ -390,7 +378,6 @@ class OrderControllerCore extends FrontController
     }
 
     /**
-     * @param CheckoutSession $session
      * @param TranslatorComponent $translator
      *
      * @return CheckoutProcess

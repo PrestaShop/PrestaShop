@@ -30,8 +30,6 @@ final class TaxFormDataHandler implements FormDataHandlerInterface
     /**
      * Create object from form data.
      *
-     * @param array $data
-     *
      * @return mixed
      */
     public function create(array $data)

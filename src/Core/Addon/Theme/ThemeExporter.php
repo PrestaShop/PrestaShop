@@ -45,8 +45,6 @@ class ThemeExporter
     }
 
     /**
-     * @param Theme $theme
-     *
      * @return false|string
      */
     public function export(Theme $theme)
@@ -66,10 +64,6 @@ class ThemeExporter
         return realpath($finalFile);
     }
 
-    /**
-     * @param string $themeDir
-     * @param string $cacheDir
-     */
     private function copyTheme(string $themeDir, string $cacheDir): void
     {
         // Dot files (.eslintrc, .env.example...) are part of the theme, but .env may hold secrets
@@ -84,7 +78,6 @@ class ThemeExporter
     }
 
     /**
-     * @param array $moduleList
      * @param string $cacheDir
      */
     private function copyModuleDependencies(array $moduleList, $cacheDir)
@@ -103,7 +96,6 @@ class ThemeExporter
     }
 
     /**
-     * @param Theme $theme
      * @param string $cacheDir
      */
     protected function copyTranslations(Theme $theme, $cacheDir)
@@ -130,12 +122,6 @@ class ThemeExporter
         $this->fileSystem->mirror($cataloguesDir, $translationsDir);
     }
 
-    /**
-     * @param string $sourceDir
-     * @param string $destinationFileName
-     *
-     * @return bool
-     */
     private function createZip(string $sourceDir, string $destinationFileName): bool
     {
         $zip = new ZipArchive();

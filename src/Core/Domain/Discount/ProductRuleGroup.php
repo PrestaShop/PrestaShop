@@ -31,9 +31,7 @@ class ProductRuleGroup
     }
 
     /**
-     * @param int $quantity
      * @param ProductRule[] $rules
-     * @param ProductRuleGroupType $type
      */
     public function __construct(
         private readonly int $quantity,

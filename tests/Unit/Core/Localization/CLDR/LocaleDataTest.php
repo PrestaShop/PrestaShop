@@ -25,11 +25,6 @@ class LocaleDataTest extends TestCase
         $this->localeData = new LocaleData();
     }
 
-    /**
-     * @param array|null $decimalPatternsInitial
-     * @param array|null $decimalPatternsOverride
-     * @param array|null $decimalPatternsExpected
-     */
     #[DataProvider('providerDecimalPatterns')]
     public function testOverrideWithDecimalPatterns(
         ?array $decimalPatternsInitial,
@@ -82,11 +77,6 @@ class LocaleDataTest extends TestCase
         ];
     }
 
-    /**
-     * @param array|null $decimalPatternsInitial
-     * @param array|null $decimalPatternsOverride
-     * @param array|null $decimalPatternsExpected
-     */
     #[DataProvider('providerPercentPatterns')]
     public function testOverrideWithPercentPatterns(
         ?array $decimalPatternsInitial,

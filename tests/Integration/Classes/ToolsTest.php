@@ -29,13 +29,6 @@ class ToolsTest extends TestCase
         $this->assertContains('controller=get-file', $robotsContent['GB']);
     }
 
-    /**
-     * @param string $url
-     * @param string $expected
-     * @param string $physicalUri
-     *
-     * @return void
-     */
     #[DataProvider('getUrlsToSanitize')]
     public function testSanitizeAdminUrl(string $url, string $expected, string $physicalUri = ''): void
     {

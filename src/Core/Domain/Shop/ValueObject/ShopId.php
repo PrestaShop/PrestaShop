@@ -19,8 +19,6 @@ class ShopId implements ShopIdInterface
     private $shopId;
 
     /**
-     * @param int $shopId
-     *
      * @throws ShopException
      */
     public function __construct(int $shopId)
@@ -30,17 +28,12 @@ class ShopId implements ShopIdInterface
         $this->shopId = $shopId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->shopId;
     }
 
     /**
-     * @param int $shopId
-     *
      * @throws ShopException
      */
     private function assertIsGreaterThanZero(int $shopId): void

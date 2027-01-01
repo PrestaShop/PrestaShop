@@ -78,11 +78,6 @@ class StringModifierTest extends TestCase
         }
     }
 
-    /**
-     * @param string $string
-     * @param int $length
-     * @param string $expectedOutput
-     */
     #[DataProvider('getTooLongStringsForEndCutting')]
     public function testItCutsStringEndIfItIsTooLong(string $string, int $length, string $expectedOutput): void
     {
@@ -90,10 +85,6 @@ class StringModifierTest extends TestCase
         $this->assertEquals($expectedOutput, $output);
     }
 
-    /**
-     * @param string $string
-     * @param int $length
-     */
     #[DataProvider('getNotTooLongStringsForEndCutting')]
     public function testItDoesNotCutStringEndIfItsNotTooLong(string $string, int $length): void
     {
@@ -101,9 +92,6 @@ class StringModifierTest extends TestCase
         $this->assertEquals($string, $output);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getTooLongStringsForEndCutting(): Generator
     {
         yield ['test', 3, 'tes'];
@@ -111,9 +99,6 @@ class StringModifierTest extends TestCase
         yield ['hello world 899', 13, 'hello world 8'];
     }
 
-    /**
-     * @return Generator
-     */
     public static function getNotTooLongStringsForEndCutting(): Generator
     {
         yield ['test', 4];

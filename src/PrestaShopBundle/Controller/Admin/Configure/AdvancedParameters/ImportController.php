@@ -42,10 +42,6 @@ class ImportController extends PrestaShopAdminController
 {
     /**
      * Show import form & handle forwarding to legacy controller.
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse|Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function importAction(
@@ -105,10 +101,6 @@ class ImportController extends PrestaShopAdminController
 
     /**
      * Handle import file upload via AJAX, sending authorization errors in JSON.
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
      */
     public function uploadAction(
         Request $request,
@@ -155,10 +147,6 @@ class ImportController extends PrestaShopAdminController
 
     /**
      * Delete import file.
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_import')]
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_import')]
@@ -176,10 +164,6 @@ class ImportController extends PrestaShopAdminController
 
     /**
      * Download import file from history.
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse|BinaryFileResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_import')]
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller')) && is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", message: 'You do not have permission to update this.', redirectRoute: 'admin_import')]
@@ -199,10 +183,6 @@ class ImportController extends PrestaShopAdminController
 
     /**
      * Download import sample file.
-     *
-     * @param string $sampleName
-     *
-     * @return RedirectResponse|BinaryFileResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_import')]
     public function downloadSampleAction(
@@ -223,10 +203,6 @@ class ImportController extends PrestaShopAdminController
 
     /**
      * Get available entity fields.
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", redirectRoute: 'admin_import')]
     public function getAvailableEntityFieldsAction(
@@ -246,10 +222,6 @@ class ImportController extends PrestaShopAdminController
 
     /**
      * Process the import.
-     *
-     * @param Request $request
-     *
-     * @return JsonResponse
      */
     #[DemoRestricted(redirectRoute: 'admin_import')]
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller')) && is_granted('create', request.get('_legacy_controller')) && is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_import')]
@@ -289,10 +261,6 @@ class ImportController extends PrestaShopAdminController
 
     /**
      * Get generic template parameters.
-     *
-     * @param Request $request
-     *
-     * @return array
      */
     protected function getTemplateParams(Request $request): array
     {
@@ -312,8 +280,6 @@ class ImportController extends PrestaShopAdminController
      * Checks permissions of import form in step 1.
      *
      * @param string $legacyController
-     *
-     * @return bool
      */
     private function checkImportFormSubmitPermissions($legacyController): bool
     {
@@ -352,10 +318,6 @@ class ImportController extends PrestaShopAdminController
 
     /**
      * Check if the import directory exists and is accessible.
-     *
-     * @param ImportDirectory $importDir
-     *
-     * @return bool
      */
     private function checkImportDirectory(ImportDirectory $importDir): bool
     {
@@ -389,10 +351,6 @@ class ImportController extends PrestaShopAdminController
     /**
      * Forwards submitted form data to legacy import page.
      * To be removed in 1.7.7 version.
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     private function forwardRequestToLegacyResponse(Request $request, LegacyContext $legacyContext): RedirectResponse
     {

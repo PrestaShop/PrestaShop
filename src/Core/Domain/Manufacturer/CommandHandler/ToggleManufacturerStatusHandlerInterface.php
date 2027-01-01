@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Command\ToggleManufacturerSta
  */
 interface ToggleManufacturerStatusHandlerInterface
 {
-    /**
-     * @param ToggleManufacturerStatusCommand $command
-     */
     public function handle(ToggleManufacturerStatusCommand $command);
 }

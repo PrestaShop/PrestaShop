@@ -20,17 +20,11 @@ class DeleteCustomerSessionCommand
      */
     private $sessionId;
 
-    /**
-     * @param int $sessionId
-     */
     public function __construct(int $sessionId)
     {
         $this->sessionId = new CustomerSessionId($sessionId);
     }
 
-    /**
-     * @return CustomerSessionId
-     */
     public function getCustomerSessionId(): CustomerSessionId
     {
         return $this->sessionId;

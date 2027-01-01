@@ -17,10 +17,5 @@ use PrestaShop\PrestaShop\Core\Domain\ExtraProperty\QueryResult\EditableExtraPro
  */
 interface GetExtraPropertyDefinitionForEditingHandlerInterface
 {
-    /**
-     * @param GetExtraPropertyDefinitionForEditing $query
-     *
-     * @return EditableExtraPropertyDefinition
-     */
     public function handle(GetExtraPropertyDefinitionForEditing $query): EditableExtraPropertyDefinition;
 }

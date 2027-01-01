@@ -39,11 +39,6 @@ class GetTagForEditingHandler implements GetTagForEditingHandlerInterface
      */
     private $productImagePathFactory;
 
-    /**
-     * @param ProductRepository $productRepository
-     * @param ProductImageRepository $productImageRepository
-     * @param ProductImagePathFactory $productImagePathFactory
-     */
     public function __construct(
         ProductRepository $productRepository,
         ProductImageRepository $productImageRepository,
@@ -70,11 +65,6 @@ class GetTagForEditingHandler implements GetTagForEditingHandlerInterface
         );
     }
 
-    /**
-     * @param TagId $tagId
-     *
-     * @return Tag
-     */
     protected function getLegacyTagObject(TagId $tagId): Tag
     {
         $tag = new Tag($tagId->getValue());

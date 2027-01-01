@@ -81,8 +81,6 @@ final class ExtraPropertyDefinitionCollection implements Countable, IteratorAggr
 
     /**
      * Returns the first definition, or null when the collection is empty.
-     *
-     * @return ExtraPropertyDefinition|null
      */
     public function first(): ?ExtraPropertyDefinition
     {

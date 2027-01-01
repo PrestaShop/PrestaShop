@@ -58,8 +58,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
      * @BeforeScenario @restore-cart-rules-before-scenario
      *
      * @AfterScenario @restore-cart-rules-after-scenario
-     *
-     * @return void
      */
     public static function restoreCartRules(): void
     {
@@ -85,9 +83,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @When there is a cart rule :cartRuleReference with following properties:
-     *
-     * @param string $cartRuleReference
-     * @param TableNode $node
      */
     public function createCartRuleIfNotExists(string $cartRuleReference, TableNode $node): void
     {
@@ -235,11 +230,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @When I update quantity for cart rule :cartRuleReference to :quantity
-     *
-     * @param string $cartRuleReference
-     * @param int $quantity
-     *
-     * @return void
      */
     public function setCartRuleQuantity(string $cartRuleReference, int $quantity): void
     {
@@ -264,11 +254,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @When I restrict following carriers :carrierReferences for cart rule :cartRuleReference
-     *
-     * @param string $cartRuleReference
-     * @param string $carrierReferences
-     *
-     * @return void
      */
     public function setRestrictedCarriers(string $cartRuleReference, string $carrierReferences): void
     {
@@ -411,8 +396,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @When /^I use the discount "(.+)"$/
-     *
-     * @param string $cartRuleName
      */
     public function iAddCartRuleNamedToMyCart(string $cartRuleName): void
     {
@@ -422,10 +405,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @When /^I apply the voucher code "(.+)"$/
-     *
-     * @param string $code
-     *
-     * @return void
      */
     public function applyCartRuleByCode(string $code): void
     {
@@ -450,10 +429,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Then I should get cart rule validation error saying :expectedMessage
-     *
-     * @param string $expectedMessage
-     *
-     * @return void
      */
     public function assertCartRuleValidationError(string $expectedMessage): void
     {
@@ -465,8 +440,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Then I should get cart rule validation error
-     *
-     * @return void
      */
     public function assertGenericCartRuleValidationError(): void
     {
@@ -475,10 +448,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given discount code :cartRuleReference is not applied to my cart
-     *
-     * @param string $code
-     *
-     * @return void
      */
     public function assertDiscountCodeIsNotAppliedToCurrentCart(string $code): void
     {
@@ -495,10 +464,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
     /**
      * @Given cart rule :referenceOrCode is applied to my cart
      * @Given discount :referenceOrCode is applied to my cart
-     *
-     * @param string $referenceOrCode
-     *
-     * @return void
      */
     public function assertCartRuleIsAppliedToCurrentCart(string $referenceOrCode): void
     {
@@ -527,9 +492,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
         }
     }
 
-    /**
-     * @param string $cartRuleName
-     */
     public function checkCartRuleWithNameExists(string $cartRuleName): void
     {
         $this->checkFixtureExists($this->cartRules, 'Cart rule', $cartRuleName);
@@ -567,8 +529,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Then the current cart should have the following contextual reductions:
-     *
-     * @param TableNode $table
      */
     public function checkCartRuleContextualValue(TableNode $table)
     {
@@ -603,8 +563,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Then usage limit per user for cart rule :cartRuleReference is detected
-     *
-     * @param string $cartRuleReference
      */
     public function checkCartRuleUsageLimitIsDetected(string $cartRuleReference)
     {
@@ -624,8 +582,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
      * Legacy cart rule validation returns errors as strings (CartRule::checkVBalidity()),
      * so to identify lastError in steps we will use this custom map,
      * which will eventually allow us to reuse LastExceptionTrait and assert exceptions by codes
-     *
-     * @return int
      */
     private function getCartRuleValidityCodeByMessage(string $message): int
     {
@@ -670,10 +626,6 @@ class CartRuleFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * This method is temporary. We will get rid of it once all old cart rule creation/edition steps are cleaned up
-     *
-     * @param string $reference
-     *
-     * @return CartRule
      */
     private function loadCartRule(string $reference): CartRule
     {

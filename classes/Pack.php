@@ -209,7 +209,6 @@ class PackCore extends Product
      *
      * @param int $idProduct
      * @param int $wantedQuantity
-     * @param Cart|null $cart
      *
      * @return bool
      *

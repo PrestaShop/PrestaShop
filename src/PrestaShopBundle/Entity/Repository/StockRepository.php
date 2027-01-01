@@ -42,12 +42,6 @@ class StockRepository extends StockManagementRepository
     /**
      * StockRepository constructor.
      *
-     * @param ContainerInterface $container
-     * @param Connection $connection
-     * @param EntityManager $entityManager
-     * @param ContextAdapter $contextAdapter
-     * @param ImageManager $imageManager
-     * @param StockManager $stockManager
      * @param string $tablePrefix
      */
     public function __construct(
@@ -76,8 +70,6 @@ class StockRepository extends StockManagementRepository
     }
 
     /**
-     * @param MovementsCollection $movements
-     *
      * @return array
      */
     public function bulkUpdateStock(MovementsCollection $movements)
@@ -90,7 +82,6 @@ class StockRepository extends StockManagementRepository
     }
 
     /**
-     * @param Movement $movement
      * @param bool $syncStock
      *
      * @return mixed
@@ -140,8 +131,6 @@ class StockRepository extends StockManagementRepository
     }
 
     /**
-     * @param ProductIdentity $productIdentity
-     *
      * @return mixed
      */
     private function selectStockBy(ProductIdentity $productIdentity)
@@ -169,8 +158,6 @@ class StockRepository extends StockManagementRepository
     }
 
     /**
-     * @param QueryParamsCollection $queryParams
-     *
      * @return mixed
      */
     public function getData(QueryParamsCollection $queryParams)
@@ -187,7 +174,6 @@ class StockRepository extends StockManagementRepository
     /**
      * @param int $offset
      * @param int $limit
-     * @param QueryParamsCollection $queryParams
      *
      * @return array
      */
@@ -289,8 +275,6 @@ class StockRepository extends StockManagementRepository
     }
 
     /**
-     * @param QueryParamsCollection $queryParams
-     *
      * @return string
      */
     protected function andWhere(QueryParamsCollection $queryParams)
@@ -307,8 +291,6 @@ class StockRepository extends StockManagementRepository
     }
 
     /**
-     * @param array $rows
-     *
      * @return array
      */
     protected function addAdditionalData(array $rows)
@@ -335,8 +317,6 @@ class StockRepository extends StockManagementRepository
 
     /**
      * Compute the number of combinations associated with a product.
-     *
-     * @param array $row
      *
      * @return string
      */

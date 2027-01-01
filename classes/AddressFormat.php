@@ -401,7 +401,6 @@ class AddressFormatCore extends ObjectModel
     /**
      * Generates the full address text.
      *
-     * @param Address $address
      * @param array $patternRules A defined rules array to avoid some pattern
      * @param string $newLine A string containing the newLine format
      * @param string $separator A string containing the separator format

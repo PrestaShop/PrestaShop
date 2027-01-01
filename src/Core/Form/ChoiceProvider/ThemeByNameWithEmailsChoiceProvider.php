@@ -21,9 +21,6 @@ final class ThemeByNameWithEmailsChoiceProvider implements FormChoiceProviderInt
      */
     private $themeCollection;
 
-    /**
-     * @param ThemeCollection $themeCollection
-     */
     public function __construct(ThemeCollection $themeCollection)
     {
         $this->themeCollection = $themeCollection;

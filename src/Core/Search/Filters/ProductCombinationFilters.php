@@ -54,17 +54,11 @@ class ProductCombinationFilters extends ShopFilters
         $this->needsToBePersisted = false;
     }
 
-    /**
-     * @return int
-     */
     public function getProductId(): int
     {
         return $this->productId;
     }
 
-    /**
-     * @return int
-     */
     public function getShopId(): int
     {
         return $this->getShopConstraint()->getShopId()->getValue();
@@ -84,11 +78,6 @@ class ProductCombinationFilters extends ShopFilters
         ];
     }
 
-    /**
-     * @param int $productId
-     *
-     * @return string
-     */
     public static function generateFilterId(int $productId): string
     {
         return self::FILTER_PREFIX . $productId;

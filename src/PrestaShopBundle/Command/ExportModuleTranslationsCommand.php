@@ -172,10 +172,6 @@ class ExportModuleTranslationsCommand extends Command
     /**
      * Performs the core export logic for a single locale
      *
-     * @param string $moduleName
-     * @param string $locale
-     * @param bool $autoInstall
-     *
      * @return string The path to the final exported file
      *
      * @throws Exception
@@ -225,10 +221,6 @@ class ExportModuleTranslationsCommand extends Command
     /**
      * Renames the exported zip file to include the module name for better identification
      *
-     * @param string $originalPath
-     * @param string $moduleName
-     * @param string $locale
-     *
      * @return string The new file path
      *
      * @throws Exception
@@ -250,8 +242,6 @@ class ExportModuleTranslationsCommand extends Command
 
     /**
      * Validates that the specified module exists and uses the new translation system
-     *
-     * @param string $moduleName
      *
      * @throws Exception
      */
@@ -285,10 +275,6 @@ class ExportModuleTranslationsCommand extends Command
     /**
      * Resolves locale from ISO code or returns the locale as-is if it's already a full locale
      *
-     * @param string $localeOrIso
-     *
-     * @return string
-     *
      * @throws Exception
      */
     private function resolveLocale(string $localeOrIso): string
@@ -314,8 +300,6 @@ class ExportModuleTranslationsCommand extends Command
     /**
      * Validates that the specified locale exists in the system
      *
-     * @param string $locale
-     *
      * @throws Exception
      */
     private function validateLocale(string $locale): void
@@ -333,10 +317,6 @@ class ExportModuleTranslationsCommand extends Command
 
     /**
      * Automatically installs the exported translations to the module's directory
-     *
-     * @param string $zipFilePath
-     * @param string $moduleName
-     * @param string $locale
      *
      * @throws Exception
      */

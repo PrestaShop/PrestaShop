@@ -113,7 +113,6 @@ class SqlManagerFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param DatabaseTableFields $fields
      * @param string $expected
      */
     private function assertDatabaseFieldsContain(DatabaseTableFields $fields, $expected)

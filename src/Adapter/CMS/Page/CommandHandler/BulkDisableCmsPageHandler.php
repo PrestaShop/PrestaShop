@@ -24,8 +24,6 @@ final class BulkDisableCmsPageHandler extends AbstractCmsPageHandler implements 
     /**
      * {@inheritdoc}
      *
-     * @param BulkDisableCmsPageCommand $command
-     *
      * @throws CannotDisableCmsPageException
      * @throws CmsPageException
      * @throws CmsPageNotFoundException
@@ -40,8 +38,6 @@ final class BulkDisableCmsPageHandler extends AbstractCmsPageHandler implements 
     }
 
     /**
-     * @param BulkDisableCmsPageCommand $command
-     *
      * @throws CannotDisableCmsPageException
      * @throws PrestaShopException
      * @throws PrestaShopDatabaseException

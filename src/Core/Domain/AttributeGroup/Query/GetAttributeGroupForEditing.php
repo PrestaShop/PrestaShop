@@ -20,17 +20,11 @@ class GetAttributeGroupForEditing
      */
     private $attributeGroupId;
 
-    /**
-     * @param int $attributeGroupId
-     */
     public function __construct(int $attributeGroupId)
     {
         $this->attributeGroupId = new AttributeGroupId($attributeGroupId);
     }
 
-    /**
-     * @return AttributeGroupId
-     */
     public function getAttributeGroupId(): AttributeGroupId
     {
         return $this->attributeGroupId;

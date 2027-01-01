@@ -19,8 +19,6 @@ class CccReducerCore
 
     /**
      * @param string $cacheDir
-     * @param ConfigurationInterface $configuration
-     * @param Filesystem $filesystem
      */
     public function __construct($cacheDir, ConfigurationInterface $configuration, Filesystem $filesystem)
     {

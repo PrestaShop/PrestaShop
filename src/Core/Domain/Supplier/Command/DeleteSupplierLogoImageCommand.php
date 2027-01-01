@@ -22,8 +22,6 @@ class DeleteSupplierLogoImageCommand
     private $supplierId;
 
     /**
-     * @param int $supplierId
-     *
      * @throws SupplierException
      */
     public function __construct(int $supplierId)
@@ -31,9 +29,6 @@ class DeleteSupplierLogoImageCommand
         $this->supplierId = new SupplierId($supplierId);
     }
 
-    /**
-     * @return SupplierId
-     */
     public function getSupplierId(): SupplierId
     {
         return $this->supplierId;

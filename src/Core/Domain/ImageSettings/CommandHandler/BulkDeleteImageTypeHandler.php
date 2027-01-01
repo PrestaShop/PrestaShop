@@ -46,9 +46,6 @@ class BulkDeleteImageTypeHandler extends AbstractBulkCommandHandler implements B
 
     /**
      * @param ImageTypeId $id
-     * @param mixed $command
-     *
-     * @return void
      *
      * @throws ImageTypeNotFoundException
      */

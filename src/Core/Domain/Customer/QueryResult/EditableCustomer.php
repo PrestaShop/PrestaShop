@@ -113,12 +113,7 @@ class EditableCustomer
     private $isGuest;
 
     /**
-     * @param CustomerId $customerId
      * @param int $genderId
-     * @param FirstName $firstName
-     * @param LastName $lastName
-     * @param Email $email
-     * @param Birthday $birthday
      * @param bool $isEnabled
      * @param bool $isPartnerOffersSubscribed
      * @param bool $isNewsletterSubscribed
@@ -131,7 +126,6 @@ class EditableCustomer
      * @param float $allowedOutstandingAmount
      * @param int $maxPaymentDays
      * @param int $riskId
-     * @param bool $isGuest
      */
     public function __construct(
         CustomerId $customerId,
@@ -319,9 +313,6 @@ class EditableCustomer
         return $this->isNewsletterSubscribed;
     }
 
-    /**
-     * @return bool
-     */
     public function isGuest(): bool
     {
         return $this->isGuest;

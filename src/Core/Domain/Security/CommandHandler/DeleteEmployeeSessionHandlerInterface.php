@@ -15,8 +15,6 @@ interface DeleteEmployeeSessionHandlerInterface
 {
     /**
      * Delete session.
-     *
-     * @param DeleteEmployeeSessionCommand $command
      */
     public function handle(DeleteEmployeeSessionCommand $command): void;
 }

@@ -33,8 +33,6 @@ class OrderReturnLazyArray extends AbstractLazyArray
      * OrderReturnLazyArray constructor.
      *
      * @param string $prefix
-     * @param Link $link
-     * @param array $orderReturn
      *
      * @throws ReflectionException
      */

@@ -31,9 +31,7 @@ final class CustomerQueryBuilder extends AbstractDoctrineQueryBuilder
     private $criteriaApplicator;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $criteriaApplicator
      * @param int $contextLangId
      * @param int[] $contextShopIds
      */
@@ -84,8 +82,6 @@ final class CustomerQueryBuilder extends AbstractDoctrineQueryBuilder
     }
 
     /**
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return QueryBuilder
      */
     private function getCustomerQueryBuilder(SearchCriteriaInterface $searchCriteria)
@@ -120,9 +116,6 @@ final class CustomerQueryBuilder extends AbstractDoctrineQueryBuilder
         return $queryBuilder;
     }
 
-    /**
-     * @param QueryBuilder $queryBuilder
-     */
     private function appendTotalSpentQuery(QueryBuilder $queryBuilder)
     {
         $totalSpentQueryBuilder = $this->connection->createQueryBuilder()
@@ -138,8 +131,6 @@ final class CustomerQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Append "last visit" column to customers query builder.
-     *
-     * @param QueryBuilder $queryBuilder
      */
     private function appendLastVisitQuery(QueryBuilder $queryBuilder)
     {
@@ -156,9 +147,6 @@ final class CustomerQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Apply filters to customers query builder.
-     *
-     * @param array $filters
-     * @param QueryBuilder $qb
      */
     private function applyFilters(array $filters, QueryBuilder $qb)
     {
@@ -223,9 +211,6 @@ final class CustomerQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Apply sorting so search query builder for customers.
-     *
-     * @param QueryBuilder $searchQueryBuilder
-     * @param SearchCriteriaInterface $searchCriteria
      */
     private function applySorting(QueryBuilder $searchQueryBuilder, SearchCriteriaInterface $searchCriteria)
     {

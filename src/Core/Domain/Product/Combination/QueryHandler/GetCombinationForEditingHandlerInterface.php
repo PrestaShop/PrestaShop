@@ -17,10 +17,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\QueryResult\Combinatio
 interface GetCombinationForEditingHandlerInterface
 {
     /**
-     * @param GetCombinationForEditing $query
-     *
-     * @return CombinationForEditing
-     *
      * @throws CombinationNotFoundException
      * @throws CombinationShopAssociationNotFoundException
      */

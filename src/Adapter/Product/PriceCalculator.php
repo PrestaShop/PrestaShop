@@ -37,7 +37,6 @@ class PriceCalculator
      *                                        this variable is filled with the corresponding SpecificPrice object
      * @param bool $withEcotax insert ecotax in price output
      * @param bool $useGroupReduction
-     * @param Context|null $context
      * @param bool $useCustomerPrice
      * @param int|null $idCustomization
      *
@@ -168,8 +167,6 @@ class PriceCalculator
      * @param bool $withTaxes With or without taxes
      * @param bool $useReduction With or without reduction
      * @param bool $withEcoTax With or without ecto tax
-     *
-     * @return float|null
      *
      * @throws PrestaShopDatabaseException
      */

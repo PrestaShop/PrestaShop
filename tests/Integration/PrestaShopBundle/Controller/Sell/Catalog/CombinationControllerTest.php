@@ -34,9 +34,6 @@ class CombinationControllerTest extends FormGridControllerTestCase
         ProductResetter::resetProducts();
     }
 
-    /**
-     * @return int
-     */
     public function testCreate(): int
     {
         $this->client->disableReboot();
@@ -59,8 +56,6 @@ class CombinationControllerTest extends FormGridControllerTestCase
     }
 
     /**
-     * @param int $productId
-     *
      * @return int[]
      */
     #[Depends('testCreate')]
@@ -96,11 +91,6 @@ class CombinationControllerTest extends FormGridControllerTestCase
         return $generatedCombinations;
     }
 
-    /**
-     * @param array $generatedCombinations
-     *
-     * @return array
-     */
     #[Depends('testGenerateCombinations')]
     public function testEditDefaultCombination(array $generatedCombinations): array
     {
@@ -159,11 +149,6 @@ class CombinationControllerTest extends FormGridControllerTestCase
         return $generatedCombinations;
     }
 
-    /**
-     * @param array $generatedCombinations
-     *
-     * @return array
-     */
     #[Depends('testEditDefaultCombination')]
     public function testEditNotDefaultCombination(array $generatedCombinations): array
     {
@@ -183,11 +168,6 @@ class CombinationControllerTest extends FormGridControllerTestCase
         return $generatedCombinations;
     }
 
-    /**
-     * @param array $generatedCombinations
-     *
-     * @return array
-     */
     #[Depends('testEditNotDefaultCombination')]
     public function testEditFromList(array $generatedCombinations): array
     {
@@ -230,11 +210,6 @@ class CombinationControllerTest extends FormGridControllerTestCase
         return $generatedCombinations;
     }
 
-    /**
-     * @param array $generatedCombinations
-     *
-     * @return array
-     */
     #[Depends('testEditFromList')]
     public function testDefaultFromList(array $generatedCombinations): array
     {
@@ -279,10 +254,6 @@ class CombinationControllerTest extends FormGridControllerTestCase
 
     /**
      * Combination form is specific because it has no submit button, so we fetch it differently from other forms.
-     *
-     * @param int $combinationId
-     *
-     * @return Form
      */
     private function getCombinationForm(int $combinationId): Form
     {
@@ -297,9 +268,6 @@ class CombinationControllerTest extends FormGridControllerTestCase
 
     /**
      * Combination form is specific because it has no submit button, so we fetch it differently from other forms.
-     *
-     * @param int $productId
-     * @param array $formData
      */
     private function updateCombinationFromList(int $productId, array $formData): void
     {

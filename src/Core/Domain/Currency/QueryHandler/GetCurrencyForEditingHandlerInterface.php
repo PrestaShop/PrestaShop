@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\Query\GetCurrencyForEditing;
 interface GetCurrencyForEditingHandlerInterface
 {
     /**
-     * @param GetCurrencyForEditing $query
-     *
      * @return \PrestaShop\PrestaShop\Core\Domain\Currency\QueryResult\EditableCurrency
      */
     public function handle(GetCurrencyForEditing $query);

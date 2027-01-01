@@ -38,12 +38,6 @@ class CombinationIdChoiceProvider implements ConfigurableFormChoiceProviderInter
      */
     private $languageId;
 
-    /**
-     * @param CombinationRepository $combinationRepository
-     * @param AttributeRepository $attributeRepository
-     * @param CombinationNameBuilderInterface $combinationNameBuilder
-     * @param int $languageId
-     */
     public function __construct(
         CombinationRepository $combinationRepository,
         AttributeRepository $attributeRepository,

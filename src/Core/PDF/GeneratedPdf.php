@@ -11,10 +11,6 @@ namespace PrestaShop\PrestaShop\Core\PDF;
  */
 final class GeneratedPdf
 {
-    /**
-     * @param string $content
-     * @param string $fileName
-     */
     public function __construct(
         private readonly string $content,
         private readonly string $fileName

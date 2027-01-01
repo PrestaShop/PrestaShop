@@ -19,9 +19,6 @@ class CategoriesListener implements EventSubscriberInterface
      */
     private $formCloner;
 
-    /**
-     * @param FormCloner $formCloner
-     */
     public function __construct(
         FormCloner $formCloner
     ) {
@@ -38,9 +35,6 @@ class CategoriesListener implements EventSubscriberInterface
         ];
     }
 
-    /**
-     * @param FormEvent $event
-     */
     public function updateDefaultCategoryChoices(FormEvent $event): void
     {
         $form = $event->getForm();

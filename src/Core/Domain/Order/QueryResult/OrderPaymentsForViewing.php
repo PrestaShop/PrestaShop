@@ -32,8 +32,6 @@ class OrderPaymentsForViewing
 
     /**
      * @param OrderPaymentForViewing[] $payments
-     * @param string|null $amountToPay
-     * @param string|null $paidAmount
      * @param int[] $paymentMismatchOrderIds
      */
     public function __construct(
@@ -59,33 +57,21 @@ class OrderPaymentsForViewing
         return $this->payments;
     }
 
-    /**
-     * @return string|null
-     */
     public function getAmountToPay(): ?string
     {
         return $this->amountToPay;
     }
 
-    /**
-     * @return string|null
-     */
     public function getPaidAmount(): ?string
     {
         return $this->paidAmount;
     }
 
-    /**
-     * @return array
-     */
     public function getPaymentMismatchOrderIds(): array
     {
         return $this->paymentMismatchOrderIds;
     }
 
-    /**
-     * @param OrderPaymentForViewing $payment
-     */
     private function add(OrderPaymentForViewing $payment): void
     {
         $this->payments[] = $payment;

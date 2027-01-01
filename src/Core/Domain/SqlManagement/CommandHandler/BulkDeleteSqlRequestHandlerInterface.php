@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Command\BulkDeleteSqlRequest
  */
 interface BulkDeleteSqlRequestHandlerInterface
 {
-    /**
-     * @param BulkDeleteSqlRequestCommand $command
-     */
     public function handle(BulkDeleteSqlRequestCommand $command);
 }

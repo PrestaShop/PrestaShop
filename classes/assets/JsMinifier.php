@@ -9,7 +9,6 @@ use MatthiasMullie\Minify\JS;
 class JsMinifierCore
 {
     /**
-     * @param array $files
      * @param string $destination
      *
      * @return string

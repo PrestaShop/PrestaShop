@@ -37,8 +37,6 @@ class CountryZipCodeFormat
     }
 
     /**
-     * @param string $zipCodeFormat
-     *
      * @throws CountryConstraintException
      */
     protected function assertIsValidZipCodeFormat(string $zipCodeFormat): void

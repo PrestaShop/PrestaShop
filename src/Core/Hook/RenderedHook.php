@@ -21,10 +21,6 @@ final class RenderedHook implements RenderedHookInterface
      */
     private $content;
 
-    /**
-     * @param HookInterface $hook
-     * @param array $content
-     */
     public function __construct(HookInterface $hook, array $content = [])
     {
         $this->hook = $hook;
@@ -61,8 +57,6 @@ final class RenderedHook implements RenderedHookInterface
      * The content is expected to hold strings (['module_name' => 'rendered_content', ...]),
      * but a legacy module may return an array from a rendering hook. Such values are
      * concatenated recursively so they never trigger an "Array to string conversion" warning.
-     *
-     * @param array $content
      *
      * @return string
      */

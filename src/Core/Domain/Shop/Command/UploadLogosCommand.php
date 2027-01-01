@@ -47,8 +47,6 @@ class UploadLogosCommand
     }
 
     /**
-     * @param UploadedFile $uploadedHeaderLogo
-     *
      * @throws NotSupportedLogoImageExtensionException
      * @throws FileUploadException
      */
@@ -69,8 +67,6 @@ class UploadLogosCommand
     }
 
     /**
-     * @param UploadedFile $uploadedInvoiceLogo
-     *
      * @throws NotSupportedMailAndInvoiceImageExtensionException
      * @throws FileUploadException
      */
@@ -91,8 +87,6 @@ class UploadLogosCommand
     }
 
     /**
-     * @param UploadedFile $uploadedMailLogo
-     *
      * @throws NotSupportedMailAndInvoiceImageExtensionException
      * @throws FileUploadException
      */
@@ -113,8 +107,6 @@ class UploadLogosCommand
     }
 
     /**
-     * @param UploadedFile $uploadedFavicon
-     *
      * @throws NotSupportedFaviconExtensionException
      * @throws FileUploadException
      */
@@ -130,8 +122,6 @@ class UploadLogosCommand
     }
 
     /**
-     * @param UploadedFile $uploadedFile
-     *
      * @throws NotSupportedLogoImageExtensionException
      */
     private function assertIsValidLogoImageExtension(UploadedFile $uploadedFile): void
@@ -147,8 +137,6 @@ class UploadLogosCommand
     }
 
     /**
-     * @param UploadedFile $uploadedFile
-     *
      * @throws NotSupportedMailAndInvoiceImageExtensionException
      */
     private function assertIsValidMailAndInvoiceImageExtension(UploadedFile $uploadedFile): void
@@ -165,8 +153,6 @@ class UploadLogosCommand
 
     /**
      * Checks if native file validation does not fail.
-     *
-     * @param UploadedFile $uploadedFile
      *
      * @throws FileUploadException
      */

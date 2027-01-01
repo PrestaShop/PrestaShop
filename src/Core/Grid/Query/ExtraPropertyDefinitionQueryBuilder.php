@@ -35,13 +35,6 @@ final class ExtraPropertyDefinitionQueryBuilder extends AbstractDoctrineQueryBui
      */
     protected string $definitionTable;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param ShopListResolverInterface $shopListResolver
-     * @param FeatureInterface $multistoreFeature
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -153,8 +146,6 @@ final class ExtraPropertyDefinitionQueryBuilder extends AbstractDoctrineQueryBui
      * Builds the base query with FROM and WHERE clauses applied from active filters.
      *
      * @param array<string, mixed> $filters
-     *
-     * @return QueryBuilder
      */
     protected function buildBaseQuery(array $filters): QueryBuilder
     {

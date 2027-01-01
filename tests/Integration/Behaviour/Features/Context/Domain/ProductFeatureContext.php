@@ -22,9 +22,6 @@ class ProductFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @Then I set tax rule group :taxRulesGroupReference to product :productReference
-     *
-     * @param string $taxRulesGroupReference
-     * @param string $productName
      */
     public function setProductTaxRulesGroup(string $taxRulesGroupReference, string $productName)
     {
@@ -88,9 +85,6 @@ class ProductFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then there is a product :productReference with name :productName
-     *
-     * @param string $productReference
-     * @param string $productName
      */
     public function storeProductReferenceByName(string $productReference, string $productName): void
     {
@@ -156,11 +150,6 @@ class ProductFeatureContext extends AbstractDomainFeatureContext
         return $this->getContainer()->get(ProductRepository::class);
     }
 
-    /**
-     * @param string $productName
-     *
-     * @return int
-     */
     private function getProductIdByName(string $productName): int
     {
         /** @var FoundProduct[] */

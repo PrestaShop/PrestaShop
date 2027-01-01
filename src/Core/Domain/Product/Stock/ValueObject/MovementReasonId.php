@@ -29,8 +29,6 @@ class MovementReasonId
     private $value;
 
     /**
-     * @param int $movementReasonId
-     *
      * @throws MovementReasonConstraintException
      */
     public function __construct(int $movementReasonId)
@@ -40,17 +38,11 @@ class MovementReasonId
         $this->value = $movementReasonId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;
     }
 
-    /**
-     * @param int $value
-     */
     private function assertIsGreaterThanZero(int $value): void
     {
         if (0 >= $value) {

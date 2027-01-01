@@ -29,8 +29,6 @@ class FixedPrice implements FixedPriceInterface
     }
 
     /**
-     * @param string $value
-     *
      * @throws SpecificPriceConstraintException
      */
     private function setValue(string $value): void

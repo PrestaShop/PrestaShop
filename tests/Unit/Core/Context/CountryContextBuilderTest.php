@@ -24,10 +24,6 @@ class CountryContextBuilderTest extends ContextBuilderTestCase
     private const FR_ID = 5;
     private const NON_EXISTENT_LANGUAGE_ID = 42;
 
-    /**
-     * @param int $languageId
-     * @param string $expectedName
-     */
     #[DataProvider('getCountryValues')]
     public function testBuild(int $languageId, string $expectedName): void
     {

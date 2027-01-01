@@ -29,7 +29,6 @@ class EditableFeature
     private $shopAssociationIds;
 
     /**
-     * @param FeatureId $featureId
      * @param string[] $name
      * @param int[] $shopAssociationIds
      */

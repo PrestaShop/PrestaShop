@@ -42,10 +42,6 @@ class OrderDetailUpdater
      */
     private $shopConfiguration;
 
-    /**
-     * @param ContextStateManager $contextStateManager
-     * @param ShopConfigurationInterface $shopConfiguration
-     */
     public function __construct(
         ContextStateManager $contextStateManager,
         ShopConfigurationInterface $shopConfiguration
@@ -55,11 +51,6 @@ class OrderDetailUpdater
     }
 
     /**
-     * @param OrderDetail $orderDetail
-     * @param Order $order
-     * @param DecimalNumber $priceTaxExcluded
-     * @param DecimalNumber $priceTaxIncluded
-     *
      * @throws OrderException
      */
     public function updateOrderDetail(
@@ -101,12 +92,6 @@ class OrderDetailUpdater
     }
 
     /**
-     * @param Order $order
-     * @param int $productId
-     * @param int $combinationId
-     * @param DecimalNumber $priceTaxExcluded
-     * @param DecimalNumber $priceTaxIncluded
-     *
      * @throws OrderException
      */
     public function updateOrderDetailsForProduct(
@@ -136,9 +121,6 @@ class OrderDetailUpdater
         }
     }
 
-    /**
-     * @param Order $order
-     */
     public function updateOrderDetailsTaxes(Order $order): void
     {
         [$roundType, $computingPrecision, $taxAddress] = $this->prepareOrderContext($order);
@@ -255,11 +237,6 @@ class OrderDetailUpdater
         }
     }
 
-    /**
-     * @param Order $order
-     *
-     * @return array
-     */
     private function prepareOrderContext(Order $order): array
     {
         $shopConstraint = ShopConstraint::shop((int) $order->id_shop);
@@ -285,12 +262,6 @@ class OrderDetailUpdater
     }
 
     /**
-     * @param OrderDetail $orderDetail
-     * @param DecimalNumber $priceTaxExcluded
-     * @param DecimalNumber $priceTaxIncluded
-     * @param int $roundType
-     * @param int $computingPrecision
-     *
      * @throws OrderException
      */
     private function applyOrderDetailPriceUpdate(
@@ -333,15 +304,6 @@ class OrderDetailUpdater
     }
 
     /**
-     * @param Order $order
-     * @param int $productId
-     * @param int $combinationId
-     * @param DecimalNumber $priceTaxExcluded
-     * @param DecimalNumber $priceTaxIncluded
-     * @param int $roundType
-     * @param int $computingPrecision
-     * @param Address $taxAddress
-     *
      * @throws OrderException
      */
     private function applyUpdatesForProduct(
@@ -390,13 +352,6 @@ class OrderDetailUpdater
         }
     }
 
-    /**
-     * @param Order $order
-     * @param int $productId
-     * @param int $combinationId
-     *
-     * @return array
-     */
     private function getOrderDetailsForProduct(
         Order $order,
         int $productId,
@@ -420,14 +375,6 @@ class OrderDetailUpdater
      * Since prices in input are sometimes rounded they don't precisely match, so in this case
      * if the price is different from catalog we use price included as a base and recompute the
      * price tax excluded with additional precision.
-     *
-     * @param DecimalNumber $priceTaxIncluded
-     * @param DecimalNumber $priceTaxExcluded
-     * @param Order $order
-     * @param OrderDetail $orderDetail
-     * @param Address $taxAddress
-     *
-     * @return DecimalNumber
      */
     private function getPrecisePriceTaxExcluded(
         DecimalNumber $priceTaxIncluded,
@@ -460,14 +407,6 @@ class OrderDetailUpdater
      * Since prices in input are sometimes rounded they don't precisely match, so in this case
      * if the price is the same as the catalog we use price excluded as a base and recompute the
      * price tax included with additional precision.
-     *
-     * @param DecimalNumber $priceTaxIncluded
-     * @param DecimalNumber $priceTaxExcluded
-     * @param Order $order
-     * @param OrderDetail $orderDetail
-     * @param Address $taxAddress
-     *
-     * @return DecimalNumber
      */
     private function getPrecisePriceTaxIncluded(
         DecimalNumber $priceTaxIncluded,
@@ -489,13 +428,6 @@ class OrderDetailUpdater
         return $priceTaxExcluded->times($taxFactor);
     }
 
-    /**
-     * @param Order $order
-     * @param OrderDetail $orderDetail
-     * @param Address $taxAddress
-     *
-     * @return DecimalNumber
-     */
     private function getProductRegularPrice(
         Order $order,
         OrderDetail $orderDetail,
@@ -524,11 +456,6 @@ class OrderDetailUpdater
 
     /**
      * Get a TaxCalculator adapted for the OrderDetail's product and the specified address
-     *
-     * @param Address $address
-     * @param OrderDetail $orderDetail
-     *
-     * @return TaxCalculator
      */
     private function getTaxCalculatorByAddress(Address $address, OrderDetail $orderDetail): TaxCalculator
     {
@@ -539,10 +466,6 @@ class OrderDetailUpdater
 
     /**
      * Get a TaxCalculator adapted for Ecotax
-     *
-     * @param Address $address
-     *
-     * @return TaxCalculator
      */
     private function getTaxCalculatorForEcotax(Address $address): TaxCalculator
     {

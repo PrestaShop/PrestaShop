@@ -32,8 +32,6 @@ class EditableFeatureValue
     private $localizedValues;
 
     /**
-     * @param FeatureValueId $featureValueId
-     * @param FeatureId $featureId
      * @param string[] $localizedValues
      */
     public function __construct(
@@ -46,17 +44,11 @@ class EditableFeatureValue
         $this->localizedValues = $localizedValues;
     }
 
-    /**
-     * @return FeatureValueId
-     */
     public function getFeatureValueId(): FeatureValueId
     {
         return $this->featureValueId;
     }
 
-    /**
-     * @return FeatureId
-     */
     public function getFeatureId(): FeatureId
     {
         return $this->featureId;

@@ -60,8 +60,6 @@ class FileUploader implements FileUploaderInterface
     /**
      * Validate file size
      *
-     * @param array $file
-     *
      * @throws InvalidFileException
      * @throws MaximumSizeExceededException
      */
@@ -78,8 +76,6 @@ class FileUploader implements FileUploaderInterface
 
     /**
      * Validate if file is an uploaded file
-     *
-     * @param array $file
      *
      * @throws InvalidFileException
      * @throws FileUploadException
@@ -100,8 +96,6 @@ class FileUploader implements FileUploaderInterface
 
     /**
      * Generate file name from uniqid
-     *
-     * @return string
      */
     protected function generateFileName(): string
     {

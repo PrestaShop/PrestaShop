@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\CmsPageCategory\Query\GetCmsPageCategoryNa
 interface GetCmsPageCategoryNameForListingHandlerInterface
 {
     /**
-     * @param GetCmsPageCategoryNameForListing $query
-     *
      * @return string
      */
     public function handle(GetCmsPageCategoryNameForListing $query);

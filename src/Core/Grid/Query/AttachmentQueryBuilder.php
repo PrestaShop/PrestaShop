@@ -21,12 +21,6 @@ final class AttachmentQueryBuilder extends AbstractDoctrineQueryBuilder
      */
     private $searchCriteriaApplicator;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
-     * @param LanguageContext $languageContext
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -73,10 +67,6 @@ final class AttachmentQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Gets query builder with the common sql used for displaying webservice list and applying filter actions.
-     *
-     * @param array $filters
-     *
-     * @return QueryBuilder
      */
     private function getQueryBuilder(array $filters): QueryBuilder
     {
@@ -110,9 +100,6 @@ final class AttachmentQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Apply filters to attachments query builder.
-     *
-     * @param array $filters
-     * @param QueryBuilder $qb
      */
     private function applyFilters(QueryBuilder $qb, array $filters)
     {

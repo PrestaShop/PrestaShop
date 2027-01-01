@@ -34,9 +34,6 @@ final class SearchShopsHandler implements SearchShopsHandlerInterface
 
     /**
      * SearchShopsHandler constructor.
-     *
-     * @param ShopRepository $shopRepository
-     * @param ShopGroupRepository $shopGroupRepository
      */
     public function __construct(ShopRepository $shopRepository, ShopGroupRepository $shopGroupRepository)
     {

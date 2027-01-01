@@ -31,9 +31,6 @@ class RedirectOptionListener implements EventSubscriberInterface
         ];
     }
 
-    /**
-     * @param FormEvent $event
-     */
     public function updateRedirectionOptions(FormEvent $event): void
     {
         $data = $event->getData();

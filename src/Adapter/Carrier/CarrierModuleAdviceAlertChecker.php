@@ -17,8 +17,6 @@ class CarrierModuleAdviceAlertChecker
 {
     /**
      * Should this show modules advice alert on carriers page?
-     *
-     * @return bool
      */
     public function isAlertDisplayed(): bool
     {

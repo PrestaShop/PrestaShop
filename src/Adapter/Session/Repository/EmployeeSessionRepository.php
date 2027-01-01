@@ -40,11 +40,6 @@ class EmployeeSessionRepository extends AbstractObjectModelRepository
      */
     private $cookieLifetime;
 
-    /**
-     * @param Connection $connection
-     * @param string $dbPrefix
-     * @param int $cookieLifetime
-     */
     public function __construct(
         Connection $connection,
         string $dbPrefix,
@@ -55,11 +50,6 @@ class EmployeeSessionRepository extends AbstractObjectModelRepository
         $this->cookieLifetime = $cookieLifetime;
     }
 
-    /**
-     * @param EmployeeSessionId $sessionId
-     *
-     * @return EmployeeSession
-     */
     public function get(EmployeeSessionId $sessionId): EmployeeSession
     {
         /** @var EmployeeSession $session */
@@ -89,17 +79,12 @@ class EmployeeSessionRepository extends AbstractObjectModelRepository
         return $qb->executeQuery()->fetchOne();
     }
 
-    /**
-     * @param EmployeeSessionId $employeeSessionId
-     */
     public function delete(EmployeeSessionId $employeeSessionId): void
     {
         $this->deleteObjectModel($this->get($employeeSessionId), CannotDeleteEmployeeSessionException::class);
     }
 
     /**
-     * @param array $employeeSessionIds
-     *
      * @throws CannotBulkDeleteEmployeeSessionException
      */
     public function bulkDelete(array $employeeSessionIds): void
@@ -125,8 +110,6 @@ class EmployeeSessionRepository extends AbstractObjectModelRepository
 
     /**
      * Clear outdated employee sessions
-     *
-     * @return void
      *
      * @throws CannotClearEmployeeSessionException
      */

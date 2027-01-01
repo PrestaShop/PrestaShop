@@ -233,7 +233,6 @@ class TagCore extends ObjectModel
      * Get Products.
      *
      * @param bool $associated
-     * @param Context|null $context
      *
      * @return array|false|mysqli_result|PDOStatement|resource|null
      */
@@ -310,9 +309,6 @@ class TagCore extends ObjectModel
 
     /**
      * Delete tags for product in specific language
-     *
-     * @param int $productId
-     * @param int $langId
      *
      * @return bool
      */

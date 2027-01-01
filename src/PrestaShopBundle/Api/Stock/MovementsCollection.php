@@ -13,8 +13,6 @@ class MovementsCollection
     private $movements = [];
 
     /**
-     * @param array $stockMovementsParams
-     *
      * @return $this
      */
     public function fromArray(array $stockMovementsParams)
@@ -44,8 +42,6 @@ class MovementsCollection
     }
 
     /**
-     * @param callable $callback
-     *
      * @return array
      */
     public function map(callable $callback)

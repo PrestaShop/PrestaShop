@@ -24,9 +24,6 @@ class UpdateHookStatusCommand
 
     /**
      * UpdateHookStatusCommand constructor.
-     *
-     * @param int $id
-     * @param bool $active
      */
     public function __construct(int $id, bool $active)
     {
@@ -34,17 +31,11 @@ class UpdateHookStatusCommand
         $this->active = $active;
     }
 
-    /**
-     * @return HookId
-     */
     public function getHookId(): HookId
     {
         return $this->id;
     }
 
-    /**
-     * @return bool
-     */
     public function isActive(): bool
     {
         return $this->active;

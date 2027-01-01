@@ -26,10 +26,6 @@ class PaymentModulesPresenter
      */
     private $paymentModuleListProvider;
 
-    /**
-     * @param PresenterInterface $modulePresenter
-     * @param PaymentModuleListProvider $paymentModuleListProvider
-     */
     public function __construct(
         PresenterInterface $modulePresenter,
         PaymentModuleListProvider $paymentModuleListProvider
@@ -40,8 +36,6 @@ class PaymentModulesPresenter
 
     /**
      * Get presented payment modules.
-     *
-     * @return array
      */
     public function present(): array
     {

@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Address\ValueObject\AddressId;
 interface AddManufacturerAddressHandlerInterface
 {
     /**
-     * @param AddManufacturerAddressCommand $command
-     *
      * @return AddressId
      */
     public function handle(AddManufacturerAddressCommand $command);

@@ -255,8 +255,6 @@ class EditCmsPageCommand
     }
 
     /**
-     * @param array|null $shopAssociation
-     *
      * @return self
      */
     public function setShopAssociation(?array $shopAssociation = null)

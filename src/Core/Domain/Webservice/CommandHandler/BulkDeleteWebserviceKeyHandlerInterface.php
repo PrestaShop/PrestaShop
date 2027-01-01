@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Webservice\Command\BulkDeleteWebserviceKey
  */
 interface BulkDeleteWebserviceKeyHandlerInterface
 {
-    /**
-     * @param BulkDeleteWebserviceKeyCommand $command
-     */
     public function handle(BulkDeleteWebserviceKeyCommand $command): void;
 }

@@ -39,13 +39,6 @@ class CartProductUpdate
      */
     private $created;
 
-    /**
-     * @param int $productId
-     * @param int $combinationId
-     * @param int $deltaQuantity
-     * @param bool $created
-     * @param int $customizationId
-     */
     public function __construct(int $productId, int $combinationId, int $deltaQuantity, bool $created, int $customizationId = 0)
     {
         $this->productId = new ProductId($productId);
@@ -55,11 +48,6 @@ class CartProductUpdate
         $this->created = $created;
     }
 
-    /**
-     * @param CartProductUpdate $cartProductUpdate
-     *
-     * @return bool
-     */
     public function productMatches(CartProductUpdate $cartProductUpdate): bool
     {
         if ($this->getProductId()->getValue() !== $cartProductUpdate->getProductId()->getValue()) {
@@ -74,41 +62,27 @@ class CartProductUpdate
         return $combinationIdValue === $checkedCombinationIdValue && $customizationIdValue === $checkedCustomizationIdValue;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return CombinationId|null
-     */
     public function getCombinationId(): ?CombinationId
     {
         return $this->combinationId;
     }
 
-    /**
-     * @return CustomizationId|null
-     */
     public function getCustomizationId(): ?CustomizationId
     {
         return $this->customizationId;
     }
 
-    /**
-     * @return int
-     */
     public function getDeltaQuantity(): int
     {
         return $this->deltaQuantity;
     }
 
     /**
-     * @param int $deltaQuantity
-     *
      * @return $this
      */
     public function setDeltaQuantity(int $deltaQuantity): self
@@ -118,17 +92,11 @@ class CartProductUpdate
         return $this;
     }
 
-    /**
-     * @return bool
-     */
     public function isCreated(): bool
     {
         return $this->created;
     }
 
-    /**
-     * @return array
-     */
     public function toArray(): array
     {
         return [

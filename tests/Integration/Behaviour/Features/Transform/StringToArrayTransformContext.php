@@ -18,10 +18,6 @@ class StringToArrayTransformContext implements Context
 {
     /**
      * @Transform /^\[.*?\]$/
-     *
-     * @param string $string
-     *
-     * @return array
      */
     public function transformStringArrayToArray(string $string): array
     {

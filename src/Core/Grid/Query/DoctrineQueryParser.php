@@ -82,8 +82,6 @@ final class DoctrineQueryParser implements QueryParserInterface
     }
 
     /**
-     * @param array $value
-     *
      * @return string
      */
     private function parseArrayParameter(array $value)

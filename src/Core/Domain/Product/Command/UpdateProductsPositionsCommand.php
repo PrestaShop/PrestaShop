@@ -47,9 +47,6 @@ class UpdateProductsPositionsCommand
 
     /**
      * UpdateProductPositionCommand constructor.
-     *
-     * @param array $positions
-     * @param int $categoryId
      */
     public function __construct(array $positions, int $categoryId)
     {
@@ -65,9 +62,6 @@ class UpdateProductsPositionsCommand
         return $this->positions;
     }
 
-    /**
-     * @return CategoryId
-     */
     public function getCategoryId(): CategoryId
     {
         return $this->categoryId;

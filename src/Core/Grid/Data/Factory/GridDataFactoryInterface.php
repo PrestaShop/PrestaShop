@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Grid\Search\SearchCriteriaInterface;
 interface GridDataFactoryInterface
 {
     /**
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return GridData
      */
     public function getData(SearchCriteriaInterface $searchCriteria);

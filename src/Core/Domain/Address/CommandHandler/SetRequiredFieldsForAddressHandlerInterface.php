@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Address\Command\SetRequiredFieldsForAddres
  */
 interface SetRequiredFieldsForAddressHandlerInterface
 {
-    /**
-     * @param SetRequiredFieldsForAddressCommand $command
-     */
     public function handle(SetRequiredFieldsForAddressCommand $command);
 }

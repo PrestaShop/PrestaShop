@@ -34,9 +34,6 @@ interface LayoutCollectionInterface extends IteratorAggregate, \Countable
     public function remove($layout);
 
     /**
-     * @param LayoutInterface $oldLayout
-     * @param LayoutInterface $newLayout
-     *
      * @return bool
      */
     public function replace(LayoutInterface $oldLayout, LayoutInterface $newLayout);
@@ -49,8 +46,5 @@ interface LayoutCollectionInterface extends IteratorAggregate, \Countable
      */
     public function getLayout($layoutName, $moduleName);
 
-    /**
-     * @param LayoutCollectionInterface $collection
-     */
     public function merge(LayoutCollectionInterface $collection);
 }

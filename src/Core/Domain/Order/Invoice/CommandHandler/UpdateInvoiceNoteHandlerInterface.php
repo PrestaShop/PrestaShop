@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Invoice\Command\UpdateInvoiceNoteCom
  */
 interface UpdateInvoiceNoteHandlerInterface
 {
-    /**
-     * @param UpdateInvoiceNoteCommand $command
-     */
     public function handle(UpdateInvoiceNoteCommand $command): void;
 }

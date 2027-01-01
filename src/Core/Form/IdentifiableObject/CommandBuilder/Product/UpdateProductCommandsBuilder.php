@@ -26,9 +26,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
      */
     private $modifyAllNamePrefix;
 
-    /**
-     * @param string $modifyAllNamePrefix
-     */
     public function __construct(string $modifyAllNamePrefix)
     {
         $this->modifyAllNamePrefix = $modifyAllNamePrefix;
@@ -61,11 +58,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
         return $commandBuilder->buildCommands($formData, $shopCommand, $allShopsCommand);
     }
 
-    /**
-     * @param CommandBuilderConfig $config
-     *
-     * @return self
-     */
     private function configureBasicInformation(CommandBuilderConfig $config): self
     {
         $config
@@ -77,11 +69,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
         return $this;
     }
 
-    /**
-     * @param CommandBuilderConfig $config
-     *
-     * @return self
-     */
     private function configureOptions(CommandBuilderConfig $config, array $formData): self
     {
         $config
@@ -102,11 +89,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
         return $this;
     }
 
-    /**
-     * @param CommandBuilderConfig $config
-     *
-     * @return self
-     */
     private function configurePrices(CommandBuilderConfig $config): self
     {
         $config
@@ -122,11 +104,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
         return $this;
     }
 
-    /**
-     * @param CommandBuilderConfig $config
-     *
-     * @return self
-     */
     private function configureSeo(CommandBuilderConfig $config): self
     {
         $config
@@ -145,11 +122,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
         return $this;
     }
 
-    /**
-     * @param CommandBuilderConfig $config
-     *
-     * @return self
-     */
     private function configureDetails(CommandBuilderConfig $config): self
     {
         $config
@@ -163,11 +135,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
         return $this;
     }
 
-    /**
-     * @param CommandBuilderConfig $config
-     *
-     * @return self
-     */
     private function configureShipping(CommandBuilderConfig $config): self
     {
         $config
@@ -235,9 +202,6 @@ class UpdateProductCommandsBuilder implements ProductCommandsBuilderInterface
      * but at least it won't throw the error.
      *
      * @param array<string, mixed> $formData
-     * @param UpdateProductCommand $singleShopCommand
-     *
-     * @return void
      */
     private function setNameDependingOnStatus(array $formData, UpdateProductCommand $singleShopCommand): void
     {

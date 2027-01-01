@@ -43,10 +43,6 @@ class AddCartRuleToOrderCommand
     private $orderInvoiceId;
 
     /**
-     * @param int $orderId
-     * @param string $cartRuleName
-     * @param string $cartRuleType
-     * @param string|null $value
      * @param int|null $orderInvoiceId
      */
     public function __construct(
@@ -66,41 +62,26 @@ class AddCartRuleToOrderCommand
         $this->orderInvoiceId = $orderInvoiceId ? new OrderInvoiceId($orderInvoiceId) : null;
     }
 
-    /**
-     * @return OrderId
-     */
     public function getOrderId(): OrderId
     {
         return $this->orderId;
     }
 
-    /**
-     * @return string
-     */
     public function getCartRuleName(): string
     {
         return $this->cartRuleName;
     }
 
-    /**
-     * @return string
-     */
     public function getCartRuleType(): string
     {
         return $this->cartRuleType;
     }
 
-    /**
-     * @return DecimalNumber|null
-     */
     public function getDiscountValue(): ?DecimalNumber
     {
         return $this->value;
     }
 
-    /**
-     * @return OrderInvoiceId|null
-     */
     public function getOrderInvoiceId(): ?OrderInvoiceId
     {
         return $this->orderInvoiceId;

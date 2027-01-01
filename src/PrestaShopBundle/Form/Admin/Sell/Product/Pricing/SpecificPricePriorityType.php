@@ -19,9 +19,6 @@ class SpecificPricePriorityType extends CollectionType
      */
     private $priorityChoiceProvider;
 
-    /**
-     * @param FormChoiceProviderInterface $priorityChoiceProvider
-     */
     public function __construct(
         FormChoiceProviderInterface $priorityChoiceProvider
     ) {

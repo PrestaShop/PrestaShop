@@ -26,10 +26,6 @@ final class LanguageGridDataFactory implements GridDataFactoryInterface
      */
     private $languageFlagThumbnailProvider;
 
-    /**
-     * @param GridDataFactoryInterface $doctrineLanguageDataFactory
-     * @param ImageProviderInterface $languageFlagThumbnailProvider
-     */
     public function __construct(
         GridDataFactoryInterface $doctrineLanguageDataFactory,
         ImageProviderInterface $languageFlagThumbnailProvider
@@ -57,8 +53,6 @@ final class LanguageGridDataFactory implements GridDataFactoryInterface
     }
 
     /**
-     * @param array $languages
-     *
      * @return array
      */
     private function applyModification(array $languages)

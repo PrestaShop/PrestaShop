@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\Command\SetSpecificP
  */
 interface SetSpecificPricePriorityForProductHandlerInterface
 {
-    /**
-     * @param SetSpecificPricePriorityForProductCommand $command
-     */
     public function handle(SetSpecificPricePriorityForProductCommand $command): void;
 }

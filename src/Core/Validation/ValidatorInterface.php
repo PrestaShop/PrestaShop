@@ -12,7 +12,6 @@ interface ValidatorInterface
      * Check if HTML is clean.
      *
      * @param string $html
-     * @param array $options
      *
      * @return bool
      */

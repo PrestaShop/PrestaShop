@@ -44,10 +44,6 @@ class UpdateOrderReturnStateHandler implements UpdateOrderReturnStateHandlerInte
 
     /**
      * UpdateOrderReturnStateHandler constructor.
-     *
-     * @param OrderReturnRepository $orderReturnRepository
-     * @param OrderReturnStateRepository $orderReturnStateRepository
-     * @param TranslatorInterface $translator
      */
     public function __construct(
         OrderReturnRepository $orderReturnRepository,
@@ -80,8 +76,6 @@ class UpdateOrderReturnStateHandler implements UpdateOrderReturnStateHandlerInte
     /**
      * Sends the "order return status has changed" email to the customer, in the order's language
      * and shop context.
-     *
-     * @param OrderReturn $orderReturn
      */
     private function sendStateChangeEmail(OrderReturn $orderReturn): void
     {
@@ -127,11 +121,6 @@ class UpdateOrderReturnStateHandler implements UpdateOrderReturnStateHandlerInte
     }
 
     /**
-     * @param OrderReturn $orderReturn
-     * @param UpdateOrderReturnStateCommand $command
-     *
-     * @return OrderReturn
-     *
      * @throws OrderReturnException
      */
     private function updateOrderReturnWithCommandData(OrderReturn $orderReturn, UpdateOrderReturnStateCommand $command): OrderReturn

@@ -50,9 +50,6 @@ class Fees
      */
     protected $orderId;
 
-    /**
-     * @param int|null $orderId
-     */
     public function __construct(?int $orderId = null)
     {
         $this->shippingFees = new AmountImmutable();
@@ -60,8 +57,6 @@ class Fees
     }
 
     /**
-     * @param CartCore $cart
-     * @param CartRowCollection $cartRowCollection
      * @param int $computePrecision
      * @param int|null $id_carrier
      */

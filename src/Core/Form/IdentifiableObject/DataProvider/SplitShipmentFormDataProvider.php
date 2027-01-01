@@ -49,7 +49,6 @@ class SplitShipmentFormDataProvider extends ShipmentFormDataProvider
     }
 
     /**
-     * @param int $shipmentId
      * @param array<array{selected: string, selected_quantity: string, order_detail_id: string}> $productsFromQuery
      *
      * @return array<array{
@@ -114,8 +113,6 @@ class SplitShipmentFormDataProvider extends ShipmentFormDataProvider
      *      product_reference: string,
      *      product_image_path: string
      *  }> $products
-     *
-     * @return bool
      */
     private function checkFormValidity(array $products): bool
     {

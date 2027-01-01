@@ -34,9 +34,6 @@ class CurrencyDatabase extends AbstractDataLayer implements CurrencyDataLayerInt
      */
     protected $isWritable = false;
 
-    /**
-     * @param CurrencyDataProvider $dataProvider
-     */
     public function __construct(
         CurrencyDataProvider $dataProvider
     ) {

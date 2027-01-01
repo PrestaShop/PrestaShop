@@ -45,12 +45,6 @@ class SearchCombinationsForAssociation
     protected $filters;
 
     /**
-     * @param string $phrase
-     * @param int $languageId
-     * @param int $shopId
-     * @param array $filters
-     * @param int|null $limit
-     *
      * @throws ProductConstraintException
      * @throws ShopException
      */
@@ -79,33 +73,21 @@ class SearchCombinationsForAssociation
         $this->filters = $filters;
     }
 
-    /**
-     * @return string
-     */
     public function getPhrase(): string
     {
         return $this->phrase;
     }
 
-    /**
-     * @return ShopId
-     */
     public function getShopId(): ShopId
     {
         return $this->shopId;
     }
 
-    /**
-     * @return LanguageId
-     */
     public function getLanguageId(): LanguageId
     {
         return $this->languageId;
     }
 
-    /**
-     * @return int|null
-     */
     public function getLimit(): ?int
     {
         return $this->limit;

@@ -40,9 +40,6 @@ class ContactType extends TranslatorAwareType
     private $singleDefaultLanguageArrayToFilledArrayDataTransformer;
 
     /**
-     * @param TranslatorInterface $translator
-     * @param array $locales
-     * @param DataTransformerInterface $singleDefaultLanguageArrayToFilledArrayDataTransformer
      * @param bool $isShopFeatureEnabled
      */
     public function __construct(

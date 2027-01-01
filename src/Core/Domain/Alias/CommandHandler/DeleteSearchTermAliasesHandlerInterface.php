@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Alias\Command\DeleteSearchTermAliasesComma
  */
 interface DeleteSearchTermAliasesHandlerInterface
 {
-    /**
-     * @param DeleteSearchTermAliasesCommand $command
-     */
     public function handle(DeleteSearchTermAliasesCommand $command): void;
 }

@@ -61,12 +61,6 @@ class TranslationRouteFinder
      */
     private $featureFlagStateChecker;
 
-    /**
-     * @param TranslationService $translationService
-     * @param Link $link
-     * @param ModuleRepositoryInterface $moduleRepository
-     * @param FeatureFlagStateCheckerInterface $featureFlagStateChecker
-     */
     public function __construct(
         TranslationService $translationService,
         Link $link,

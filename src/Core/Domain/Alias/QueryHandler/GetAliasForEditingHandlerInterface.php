@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\Alias\QueryResult\AliasForEditing;
  */
 interface GetAliasForEditingHandlerInterface
 {
-    /**
-     * @param GetAliasForEditing $query
-     *
-     * @return AliasForEditing
-     */
     public function handle(GetAliasForEditing $query): AliasForEditing;
 }

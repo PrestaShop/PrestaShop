@@ -105,8 +105,6 @@ interface ImportRuntimeConfigInterface
     /**
      * Set notices that occurred during the import process.
      *
-     * @param array $notices
-     *
      * @return array
      */
     public function setNotices(array $notices);
@@ -114,16 +112,12 @@ interface ImportRuntimeConfigInterface
     /**
      * Set warnings that occurred during the import process.
      *
-     * @param array $warnings
-     *
      * @return array
      */
     public function setWarnings(array $warnings);
 
     /**
      * Set errors that occurred during the import process.
-     *
-     * @param array $errors
      *
      * @return array
      */

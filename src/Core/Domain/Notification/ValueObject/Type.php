@@ -25,8 +25,6 @@ class Type
     private $type;
 
     /**
-     * @param string $type
-     *
      * @throws NotificationException
      */
     public function __construct(string $type)
@@ -36,17 +34,12 @@ class Type
         $this->type = $type;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->type;
     }
 
     /**
-     * @param string $type
-     *
      * @throws NotificationException
      */
     private function assertIsValidType(string $type)

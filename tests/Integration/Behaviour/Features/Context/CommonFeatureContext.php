@@ -365,8 +365,6 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Given I restore tables :tableNames
-     *
-     * @param string $tableNames
      */
     public function restoreTables(string $tableNames): void
     {
@@ -376,9 +374,6 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Then :firstReference and :secondReference have different values
-     *
-     * @param string $firstReference
-     * @param string $secondReference
      */
     public function assertDifferentValues(string $firstReference, string $secondReference): void
     {
@@ -396,9 +391,6 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
 
     /**
      * @Then :firstReference and :secondReference have same value
-     *
-     * @param string $firstReference
-     * @param string $secondReference
      */
     public function assertSameValue(string $firstReference, string $secondReference): void
     {
@@ -501,9 +493,6 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
     /**
      * This method is private because expected exception should only be handled inside this abstract class, the expected
      * exception is automatically stored after each step.
-     *
-     * @param Exception $e
-     * @param StepNode $step
      */
     private function setExpectedException(Exception $e, StepNode $step): void
     {
@@ -514,8 +503,6 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
     /**
      * This method is private because last exception should only be accessed inside this abstract class, you can only
      * use setLastException from inherited classes.
-     *
-     * @return Exception|null
      */
     private function getLastException(): ?Exception
     {
@@ -529,8 +516,6 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
     /**
      * This method is private because expected exception should only be handled inside this abstract class, if you need
      * to assert it you should use the assertLastError function which returns the exception if you need more assertions.
-     *
-     * @return Exception|null
      */
     private function getExpectedException(): ?Exception
     {
@@ -544,8 +529,6 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
     /**
      * This method is private because expected exception step should only be handled inside this abstract class, it is
      * only necessary to throw the unexpected exception in the next step only.
-     *
-     * @return StepNode|null
      */
     private function getExpectedExceptionStep(): ?StepNode
     {

@@ -28,9 +28,6 @@ class CountryControllerTest extends FormGridControllerTestCase
         return $countries->count();
     }
 
-    /**
-     * @param int $initialEntityCount
-     */
     #[Depends('testIndex')]
     public function testCreate(int $initialEntityCount): int
     {
@@ -73,9 +70,6 @@ class CountryControllerTest extends FormGridControllerTestCase
         return $countryId;
     }
 
-    /**
-     * @param int $countryId
-     */
     #[Depends('testCreate')]
     public function testEdit(int $countryId): int
     {
@@ -117,11 +111,6 @@ class CountryControllerTest extends FormGridControllerTestCase
         return $countryId;
     }
 
-    /**
-     * @param int $countryId
-     *
-     * @return int
-     */
     #[Depends('testEdit')]
     public function testFilters(int $countryId): int
     {
@@ -146,11 +135,6 @@ class CountryControllerTest extends FormGridControllerTestCase
         return $countryId;
     }
 
-    /**
-     * @param int $countryId
-     *
-     * @return int
-     */
     #[Depends('testFilters')]
     public function testEditCountryWithoutZoneRequiresToChooseOne(int $countryId): int
     {
@@ -181,9 +165,6 @@ class CountryControllerTest extends FormGridControllerTestCase
         return $countryId;
     }
 
-    /**
-     * @param int $countryId
-     */
     #[Depends('testEditCountryWithoutZoneRequiresToChooseOne')]
     public function testDelete(int $countryId): void
     {

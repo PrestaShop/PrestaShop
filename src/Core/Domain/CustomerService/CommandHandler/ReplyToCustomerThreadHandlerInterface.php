@@ -17,8 +17,6 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\Exception\EmployeeNotFoundExcepti
 interface ReplyToCustomerThreadHandlerInterface
 {
     /**
-     * @param ReplyToCustomerThreadCommand $command
-     *
      * @throws CustomerServiceException
      * @throws CustomerThreadNotFoundException
      * @throws EmployeeNotFoundException

@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Employee\Command\BulkUpdateEmployeeStatusC
  */
 interface BulkUpdateEmployeeStatusHandlerInterface
 {
-    /**
-     * @param BulkUpdateEmployeeStatusCommand $command
-     */
     public function handle(BulkUpdateEmployeeStatusCommand $command);
 }

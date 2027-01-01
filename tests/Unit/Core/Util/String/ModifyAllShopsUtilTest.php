@@ -13,11 +13,6 @@ use PrestaShop\PrestaShop\Core\Util\String\ModifyAllShopsUtil;
 
 class ModifyAllShopsUtilTest extends TestCase
 {
-    /**
-     * @param string $fieldPath
-     * @param string $prefix
-     * @param string $expectedResult
-     */
     #[DataProvider('getTestPrefixFieldPathData')]
     public function testPrefixFieldPath(string $fieldPath, string $prefix, string $expectedResult): void
     {

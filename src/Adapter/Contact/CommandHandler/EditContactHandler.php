@@ -34,9 +34,6 @@ final class EditContactHandler extends AbstractObjectModelHandler implements Edi
      */
     private $validator;
 
-    /**
-     * @param ValidatorInterface $validator
-     */
     public function __construct(ValidatorInterface $validator)
     {
         $this->validator = $validator;
@@ -85,8 +82,6 @@ final class EditContactHandler extends AbstractObjectModelHandler implements Edi
     /**
      * Validates that values does not contain script tags or javascript events.
      *
-     * @param array $localisedDescriptions
-     *
      * @throws ContactConstraintException
      */
     private function assertDescriptionContainsCleanHtmlValues(array $localisedDescriptions)
@@ -102,8 +97,6 @@ final class EditContactHandler extends AbstractObjectModelHandler implements Edi
 
     /**
      * Checks if the localised titles array contains value for the default language.
-     *
-     * @param array $localisedTitle
      *
      * @throws ContactConstraintException
      */

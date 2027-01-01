@@ -70,9 +70,6 @@ class FormThemeExtension extends AbstractTypeExtension
      */
     protected $formRenderer;
 
-    /**
-     * @param FormRendererInterface $formRenderer
-     */
     public function __construct(FormRendererInterface $formRenderer)
     {
         $this->formRenderer = $formRenderer;

@@ -21,9 +21,6 @@ final class DataRowCollectionPresenter implements DataRowCollectionPresenterInte
      */
     private $dataRowPresenter;
 
-    /**
-     * @param DataRowPresenterInterface $dataRowPresenter
-     */
     public function __construct(DataRowPresenterInterface $dataRowPresenter)
     {
         $this->dataRowPresenter = $dataRowPresenter;
@@ -52,7 +49,6 @@ final class DataRowCollectionPresenter implements DataRowCollectionPresenterInte
      * Normalize the data row by adding empty data cells until the expected row size is reached.
      * This allows all rows to be equal in size.
      *
-     * @param DataRowInterface $dataRow
      * @param int $expectedRowSize number of columns this row will reach
      */
     private function normalizeDataRow(DataRowInterface $dataRow, $expectedRowSize)

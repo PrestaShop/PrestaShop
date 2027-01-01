@@ -145,9 +145,6 @@ class FrontofficeCatalogueLayersProviderTestCase extends AbstractCatalogueLayers
         $this->assertEmpty($messages);
     }
 
-    /**
-     * @param array $databaseContent
-     */
     protected function getProvider(array $databaseContent = []): CoreCatalogueLayersProvider
     {
         $providerDefinition = new FrontofficeProviderDefinition();

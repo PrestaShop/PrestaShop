@@ -141,9 +141,6 @@ class ModuleManagerBuilder
         return self::$modulesRepository;
     }
 
-    /**
-     * @param bool $isDebug
-     */
     private function __construct(bool $isDebug = _PS_MODE_DEV_)
     {
         $this->isDebug = $isDebug;

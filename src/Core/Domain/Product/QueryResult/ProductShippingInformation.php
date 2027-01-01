@@ -61,13 +61,7 @@ class ProductShippingInformation
     private $localizedDeliveryTimeOutOfStockNotes;
 
     /**
-     * @param DecimalNumber $width
-     * @param DecimalNumber $height
-     * @param DecimalNumber $depth
-     * @param DecimalNumber $weight
-     * @param DecimalNumber $additionalShippingCost
      * @param int[] $carrierReferences
-     * @param int $deliveryTimeNotesType
      * @param string[] $localizedDeliveryTimeInStockNotes
      * @param string[] $localizedDeliveryTimeOutOfStockNotes
      */
@@ -93,41 +87,26 @@ class ProductShippingInformation
         $this->localizedDeliveryTimeOutOfStockNotes = $localizedDeliveryTimeOutOfStockNotes;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getWidth(): DecimalNumber
     {
         return $this->width;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getHeight(): DecimalNumber
     {
         return $this->height;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getDepth(): DecimalNumber
     {
         return $this->depth;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getWeight(): DecimalNumber
     {
         return $this->weight;
     }
 
-    /**
-     * @return DecimalNumber
-     */
     public function getAdditionalShippingCost(): DecimalNumber
     {
         return $this->additionalShippingCost;
@@ -141,9 +120,6 @@ class ProductShippingInformation
         return $this->carrierReferences;
     }
 
-    /**
-     * @return int
-     */
     public function getDeliveryTimeNoteType(): int
     {
         return $this->deliveryTimeNotesType;

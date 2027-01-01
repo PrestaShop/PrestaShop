@@ -40,13 +40,6 @@ class BulkCombinationFormDataHandler implements FormDataHandlerInterface
      */
     private $defaultShopId;
 
-    /**
-     * @param CommandBusInterface $commandBus
-     * @param BulkCombinationFormDataFormatter $bulkCombinationFormDataFormatter
-     * @param CombinationCommandsBuilderInterface $commandsBuilder
-     * @param int $contextShopId
-     * @param int $defaultShopId
-     */
     public function __construct(
         CommandBusInterface $commandBus,
         BulkCombinationFormDataFormatter $bulkCombinationFormDataFormatter,

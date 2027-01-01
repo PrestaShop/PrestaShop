@@ -31,9 +31,6 @@ class ChangePasswordType extends AbstractType
      */
     private $configuration;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(ConfigurationInterface $configuration, TranslatorInterface $translator)
     {
         $this->configuration = $configuration;
@@ -115,12 +112,6 @@ class ChangePasswordType extends AbstractType
         ;
     }
 
-    /**
-     * @param int $maxLength
-     * @param int|null $minLength
-     *
-     * @return Length
-     */
     private function getLengthConstraint(int $maxLength, ?int $minLength = null): Length
     {
         $options = [
@@ -136,11 +127,6 @@ class ChangePasswordType extends AbstractType
         return new Length($options);
     }
 
-    /**
-     * @param int $minLength
-     *
-     * @return string
-     */
     private function getMinLengthValidationMessage(int $minLength): string
     {
         return $this->trans(
@@ -150,11 +136,6 @@ class ChangePasswordType extends AbstractType
         );
     }
 
-    /**
-     * @param int $maxLength
-     *
-     * @return string
-     */
     private function getMaxLengthValidationMessage(int $maxLength): string
     {
         return $this->trans(

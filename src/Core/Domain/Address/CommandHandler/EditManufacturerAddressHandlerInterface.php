@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Address\Command\EditManufacturerAddressCom
  */
 interface EditManufacturerAddressHandlerInterface
 {
-    /**
-     * @param EditManufacturerAddressCommand $command
-     */
     public function handle(EditManufacturerAddressCommand $command);
 }

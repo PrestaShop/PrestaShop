@@ -14,10 +14,5 @@ use PrestaShop\PrestaShop\Core\Domain\SearchEngine\ValueObject\SearchEngineId;
  */
 interface AddSearchEngineHandlerInterface
 {
-    /**
-     * @param AddSearchEngineCommand $command
-     *
-     * @return SearchEngineId
-     */
     public function handle(AddSearchEngineCommand $command): SearchEngineId;
 }

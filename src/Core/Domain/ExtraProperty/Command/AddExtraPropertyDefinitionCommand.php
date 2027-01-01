@@ -39,9 +39,6 @@ class AddExtraPropertyDefinitionCommand
     /**
      * @param string $entityName Entity table name (e.g. 'product', 'customer')
      * @param string $propertyName Property identifier (e.g. 'internal_code')
-     * @param ExtraPropertyType $type
-     * @param ExtraPropertyScope $scope
-     * @param ExtraPropertySqlIndex $sqlIndex
      * @param bool $displayFront Whether to include in FO presenters
      * @param bool $required Whether the field is marked required in the BO form and in the Admin API (OpenAPI) schema
      * @param bool $nullable Whether the storage column allows NULL

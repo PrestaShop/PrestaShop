@@ -331,17 +331,11 @@ class OrderConfirmationControllerCore extends FrontController
         return $breadcrumb;
     }
 
-    /**
-     * @return Order
-     */
     public function getOrder(): Order
     {
         return $this->order;
     }
 
-    /**
-     * @return Customer
-     */
     public function getCustomer(): Customer
     {
         return $this->customer;

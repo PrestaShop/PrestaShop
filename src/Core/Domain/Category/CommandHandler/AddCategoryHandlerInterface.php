@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Command\AddCategoryCommand;
  */
 interface AddCategoryHandlerInterface
 {
-    /**
-     * @param AddCategoryCommand $command
-     */
     public function handle(AddCategoryCommand $command);
 }

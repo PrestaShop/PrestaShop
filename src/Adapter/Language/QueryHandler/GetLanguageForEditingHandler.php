@@ -43,11 +43,6 @@ final class GetLanguageForEditingHandler implements GetLanguageForEditingHandler
         );
     }
 
-    /**
-     * @param LanguageId $languageId
-     *
-     * @return Language
-     */
     private function getLegacyLanguageObject(LanguageId $languageId): Language
     {
         $language = new Language($languageId->getValue());

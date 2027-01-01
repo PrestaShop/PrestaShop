@@ -29,10 +29,6 @@ class TaxRuleGridDataFactory implements GridDataFactoryInterface
      */
     private $translator;
 
-    /**
-     * @param GridDataFactoryInterface $doctrineTaxRuleDataFactory
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         GridDataFactoryInterface $doctrineTaxRuleDataFactory,
         TranslatorInterface $translator
@@ -59,11 +55,6 @@ class TaxRuleGridDataFactory implements GridDataFactoryInterface
         );
     }
 
-    /**
-     * @param array $records
-     *
-     * @return array
-     */
     private function applyModification(array $records): array
     {
         foreach ($records as $i => $record) {

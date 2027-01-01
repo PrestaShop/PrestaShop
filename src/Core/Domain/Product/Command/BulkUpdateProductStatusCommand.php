@@ -57,17 +57,11 @@ class BulkUpdateProductStatusCommand
         return $this->productIds;
     }
 
-    /**
-     * @return bool
-     */
     public function getNewStatus(): bool
     {
         return $this->newStatus;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

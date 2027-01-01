@@ -50,13 +50,9 @@ final class CategoryQueryBuilder extends AbstractDoctrineQueryBuilder
     private $multistoreFeature;
 
     /**
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicator $searchCriteriaApplicator
      * @param int $contextLangId
      * @param int $contextShopId
-     * @param MultistoreContextCheckerInterface $multistoreContextChecker
-     * @param FeatureInterface $multistoreFeature
      * @param int|null $rootCategoryId
      */
     public function __construct(
@@ -116,8 +112,6 @@ final class CategoryQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Get generic query builder.
-     *
-     * @param array $filters
      *
      * @return QueryBuilder
      */
@@ -219,8 +213,6 @@ final class CategoryQueryBuilder extends AbstractDoctrineQueryBuilder
     }
 
     /**
-     * @param array $filters
-     *
      * @return bool
      */
     private function isSearchRequestOnHomeCategory(array $filters)

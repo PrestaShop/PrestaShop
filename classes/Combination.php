@@ -182,8 +182,6 @@ class CombinationCore extends ObjectModel
 
     /**
      * Delete association with Pack.
-     *
-     * @return bool
      */
     protected function deleteFromPack(): bool
     {
@@ -299,8 +297,6 @@ class CombinationCore extends ObjectModel
 
     /**
      * Delete product combination from cart.
-     *
-     * @return bool
      */
     protected function deleteCartProductCombination(): bool
     {

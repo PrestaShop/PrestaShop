@@ -24,9 +24,6 @@ class NamingConventionException extends LinterException
         parent::__construct($message, $code, $previous);
     }
 
-    /**
-     * @return string
-     */
     public function getExpectedRouteName(): string
     {
         return $this->expectedRouteName;

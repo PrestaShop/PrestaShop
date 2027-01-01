@@ -59,14 +59,6 @@ final class IssuePartialRefundHandler extends AbstractOrderCommandHandler implem
      */
     private $contextStateManager;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     * @param OrderRefundCalculator $orderRefundCalculator
-     * @param OrderSlipCreator $orderSlipCreator
-     * @param VoucherGenerator $voucherGenerator
-     * @param OrderRefundUpdater $refundUpdater
-     * @param ContextStateManager $contextStateManager
-     */
     public function __construct(
         ConfigurationInterface $configuration,
         OrderRefundCalculator $orderRefundCalculator,
@@ -106,10 +98,6 @@ final class IssuePartialRefundHandler extends AbstractOrderCommandHandler implem
         }
     }
 
-    /**
-     * @param IssuePartialRefundCommand $command
-     * @param Order $order
-     */
     private function issuePartialRefund(IssuePartialRefundCommand $command, Order $order): void
     {
         $orderRefundSummary = $this->orderRefundCalculator->computeOrderRefund(

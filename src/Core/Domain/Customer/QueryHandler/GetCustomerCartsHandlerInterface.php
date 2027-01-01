@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\QueryResult\CartSummary;
 interface GetCustomerCartsHandlerInterface
 {
     /**
-     * @param GetCustomerCarts $query
-     *
      * @return CartSummary[]
      */
     public function handle(GetCustomerCarts $query): array;

@@ -35,11 +35,6 @@ class CartSummaryType extends AbstractType
      */
     private $translator;
 
-    /**
-     * @param ConfigurableFormChoiceProviderInterface $orderStatesChoiceProvider
-     * @param FormChoiceProviderInterface $paymentModulesChoiceProvider
-     * @param TranslatorInterface $translator
-     */
     public function __construct(
         ConfigurableFormChoiceProviderInterface $orderStatesChoiceProvider,
         FormChoiceProviderInterface $paymentModulesChoiceProvider,
@@ -88,8 +83,6 @@ class CartSummaryType extends AbstractType
 
     /**
      * Gets payment module choices
-     *
-     * @return array
      */
     private function getPaymentModuleChoices(): array
     {

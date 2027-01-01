@@ -14,9 +14,6 @@ class SupplierFeatureContext extends AbstractPrestaShopFeatureContext
 {
     /**
      * @Given /^supplier "(.+)" with name "(.+)" exists$/
-     *
-     * @param string $reference
-     * @param string $supplierName
      */
     public function existsByName(string $reference, string $supplierName): void
     {

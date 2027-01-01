@@ -38,10 +38,6 @@ class CombinationFormDataHandler implements FormDataHandlerInterface
      */
     private $defaultShopId;
 
-    /**
-     * @param CommandBusInterface $bus
-     * @param CombinationCommandsBuilderInterface $commandsBuilder
-     */
     public function __construct(
         CommandBusInterface $bus,
         CombinationCommandsBuilderInterface $commandsBuilder,

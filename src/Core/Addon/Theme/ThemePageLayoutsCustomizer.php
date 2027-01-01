@@ -28,11 +28,6 @@ class ThemePageLayoutsCustomizer implements ThemePageLayoutsCustomizerInterface
      */
     private $smartyCacheClearer;
 
-    /**
-     * @param Theme $theme
-     * @param ThemeManager $themeManager
-     * @param CacheClearerInterface $smartyCacheClearer
-     */
     public function __construct(Theme $theme, ThemeManager $themeManager, CacheClearerInterface $smartyCacheClearer)
     {
         $this->theme = $theme;

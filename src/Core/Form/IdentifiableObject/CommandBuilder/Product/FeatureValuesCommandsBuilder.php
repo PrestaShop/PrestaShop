@@ -37,11 +37,6 @@ final class FeatureValuesCommandsBuilder implements ProductCommandsBuilderInterf
         return [$command];
     }
 
-    /**
-     * @param array $featuresCollection
-     *
-     * @return array
-     */
     private function formatFeatureValues(array $featuresCollection): array
     {
         $featureValues = [];
@@ -70,11 +65,6 @@ final class FeatureValuesCommandsBuilder implements ProductCommandsBuilderInterf
         return $featureValues;
     }
 
-    /**
-     * @param array $featureValueData
-     *
-     * @return bool
-     */
     private function hasCustomValues(array $featureValueData): bool
     {
         if (empty($featureValueData['custom_value']) || empty($featureValueData['is_custom'])) {

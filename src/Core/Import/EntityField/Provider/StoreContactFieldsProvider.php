@@ -22,9 +22,6 @@ final class StoreContactFieldsProvider implements EntityFieldsProviderInterface
      */
     private $translator;
 
-    /**
-     * @param TranslatorInterface $translator
-     */
     public function __construct(TranslatorInterface $translator)
     {
         $this->translator = $translator;

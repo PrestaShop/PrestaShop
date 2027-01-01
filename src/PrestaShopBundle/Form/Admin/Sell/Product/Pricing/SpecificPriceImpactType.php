@@ -150,10 +150,6 @@ class SpecificPriceImpactType extends TranslatorAwareType
      * or if its value equals -1 no fixed price is defined.
      *
      * However, the most trustable value is the one from the checkbox, so it is used as priority when present.
-     *
-     * @param array|null $impactData
-     *
-     * @return bool
      */
     private function isUsingFixedPrice(?array $impactData): bool
     {
@@ -188,10 +184,6 @@ class SpecificPriceImpactType extends TranslatorAwareType
      * or if its value equals 0 no reduction is defined.
      *
      * However, the most trustable value is the one from the checkbox, so it is used as priority when present.
-     *
-     * @param array|null $impactData
-     *
-     * @return bool
      */
     private function isUsingReduction(?array $impactData): bool
     {

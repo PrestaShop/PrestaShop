@@ -26,7 +26,6 @@ class BulkUpdateStoreStatusCommand
     private $storeIds;
 
     /**
-     * @param bool $expectedStatus
      * @param array<int, int> $storeIds
      */
     public function __construct(bool $expectedStatus, array $storeIds)
@@ -53,9 +52,6 @@ class BulkUpdateStoreStatusCommand
         }
     }
 
-    /**
-     * @return bool
-     */
     public function getExpectedStatus(): bool
     {
         return $this->expectedStatus;

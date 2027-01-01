@@ -20,9 +20,6 @@ final class EntityFieldsProviderFinder implements EntityFieldsProviderFinderInte
      */
     private $entityFieldsProviders;
 
-    /**
-     * @param array $entityFieldsProviders
-     */
     public function __construct(array $entityFieldsProviders)
     {
         $this->entityFieldsProviders = $entityFieldsProviders;

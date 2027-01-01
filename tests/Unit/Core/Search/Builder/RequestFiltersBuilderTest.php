@@ -158,7 +158,6 @@ class RequestFiltersBuilderTest extends TestCase
     }
 
     /**
-     * @param array $parameters
      * @param string $requestScope
      * @param bool $postQuery
      *

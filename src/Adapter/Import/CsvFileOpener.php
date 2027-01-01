@@ -24,9 +24,6 @@ final class CsvFileOpener implements FileOpenerInterface
      */
     private $excelToCsvConverter;
 
-    /**
-     * @param FileConverterInterface $excelToCsvConverter
-     */
     public function __construct(FileConverterInterface $excelToCsvConverter)
     {
         $this->excelToCsvConverter = $excelToCsvConverter;

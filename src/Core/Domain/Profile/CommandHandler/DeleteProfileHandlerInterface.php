@@ -15,8 +15,6 @@ interface DeleteProfileHandlerInterface
 {
     /**
      * Delete profile.
-     *
-     * @param DeleteProfileCommand $command
      */
     public function handle(DeleteProfileCommand $command);
 }

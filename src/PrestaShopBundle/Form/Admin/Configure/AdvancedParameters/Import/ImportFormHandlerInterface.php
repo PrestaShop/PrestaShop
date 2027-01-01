@@ -16,16 +16,12 @@ interface ImportFormHandlerInterface
     /**
      * Get the import form.
      *
-     * @param ImportConfigInterface $importConfig
-     *
      * @return mixed
      */
     public function getForm(ImportConfigInterface $importConfig);
 
     /**
      * Save the form's data.
-     *
-     * @param array $data
      *
      * @return array of errors
      */

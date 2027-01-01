@@ -32,9 +32,7 @@ class EditableTitle
     protected int $height;
 
     /**
-     * @param int $titleId
      * @param array<string> $localizedNames
-     * @param int $gender
      */
     public function __construct(
         int $titleId,
@@ -50,9 +48,6 @@ class EditableTitle
         $this->height = $height;
     }
 
-    /**
-     * @return int
-     */
     public function getTitleId(): int
     {
         return $this->titleId;
@@ -66,9 +61,6 @@ class EditableTitle
         return $this->localizedNames;
     }
 
-    /**
-     * @return int
-     */
     public function getGender(): int
     {
         return $this->gender;

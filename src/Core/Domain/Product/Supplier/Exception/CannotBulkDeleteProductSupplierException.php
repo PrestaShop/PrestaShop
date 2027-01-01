@@ -24,7 +24,6 @@ class CannotBulkDeleteProductSupplierException extends ProductSupplierException
      * @param int[] $productSupplierIds ids of product supplier which cannot be deleted
      * @param string $message
      * @param int $code
-     * @param Throwable|null $previous
      */
     public function __construct(array $productSupplierIds, $message = '', $code = 0, ?Throwable $previous = null)
     {

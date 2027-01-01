@@ -28,11 +28,6 @@ class PackedProduct
      */
     private $combinationId;
 
-    /**
-     * @param int $productId
-     * @param int $quantity
-     * @param int $combinationId
-     */
     public function __construct(
         int $productId,
         int $quantity,
@@ -43,25 +38,16 @@ class PackedProduct
         $this->combinationId = $combinationId;
     }
 
-    /**
-     * @return int
-     */
     public function getProductId(): int
     {
         return $this->productId;
     }
 
-    /**
-     * @return int
-     */
     public function getQuantity(): int
     {
         return $this->quantity;
     }
 
-    /**
-     * @return int
-     */
     public function getCombinationId(): int
     {
         return $this->combinationId;

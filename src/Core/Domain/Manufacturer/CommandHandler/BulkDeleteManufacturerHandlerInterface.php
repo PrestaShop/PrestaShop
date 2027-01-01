@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Manufacturer\Command\BulkDeleteManufacture
  */
 interface BulkDeleteManufacturerHandlerInterface
 {
-    /**
-     * @param BulkDeleteManufacturerCommand $command
-     */
     public function handle(BulkDeleteManufacturerCommand $command);
 }

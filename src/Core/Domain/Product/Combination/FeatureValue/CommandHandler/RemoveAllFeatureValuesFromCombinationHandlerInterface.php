@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\FeatureValue\Command\R
  */
 interface RemoveAllFeatureValuesFromCombinationHandlerInterface
 {
-    /**
-     * @param RemoveAllFeatureValuesFromCombinationCommand $command
-     */
     public function handle(RemoveAllFeatureValuesFromCombinationCommand $command): void;
 }

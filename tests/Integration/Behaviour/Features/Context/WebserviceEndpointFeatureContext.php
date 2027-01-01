@@ -365,14 +365,6 @@ class WebserviceEndpointFeatureContext extends AbstractPrestaShopFeatureContext
     /**
      * Request Webservice directly with a call to the dispatcher file
      * So we need to define some $_SERVER & $_GET variables.
-     *
-     * @param string $output
-     * @param string $wsKey
-     * @param string $requestMethod
-     * @param string $url
-     * @param string $postFields
-     *
-     * @return string
      */
     private function requestWebservice(
         string $output,

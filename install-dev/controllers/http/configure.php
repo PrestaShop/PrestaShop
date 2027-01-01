@@ -135,8 +135,6 @@ class InstallControllerHttpConfigure extends InstallControllerHttp implements Ht
 
     /**
      * Get list of timezones
-     *
-     * @return array
      */
     public function getTimezones(): array
     {
@@ -159,8 +157,6 @@ class InstallControllerHttpConfigure extends InstallControllerHttp implements Ht
      * Get a timezone associated to an iso
      *
      * @param string $iso
-     *
-     * @return string
      */
     public function getTimezoneByIso($iso): string
     {
@@ -255,10 +251,6 @@ class InstallControllerHttpConfigure extends InstallControllerHttp implements Ht
 
     /**
      * Helper to display error for a field
-     *
-     * @param string $field
-     *
-     * @return string|null
      */
     public function displayError(string $field): ?string
     {

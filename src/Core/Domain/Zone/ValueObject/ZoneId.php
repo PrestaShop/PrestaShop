@@ -21,8 +21,6 @@ class ZoneId
     private $zoneId;
 
     /**
-     * @param int $zoneId
-     *
      * @throws ZoneException
      */
     public function __construct(int $zoneId)
@@ -31,17 +29,12 @@ class ZoneId
         $this->zoneId = $zoneId;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->zoneId;
     }
 
     /**
-     * @param int $zoneId
-     *
      * @throws ZoneException
      */
     private function assertIntegerIsGreaterThanZero(int $zoneId): void

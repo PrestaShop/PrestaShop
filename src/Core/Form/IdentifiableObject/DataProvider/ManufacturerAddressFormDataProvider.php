@@ -27,7 +27,6 @@ final class ManufacturerAddressFormDataProvider implements FormDataProviderInter
     private $defaultCountryId;
 
     /**
-     * @param CommandBusInterface $queryBus
      * @param int $defaultCountryId
      */
     public function __construct(

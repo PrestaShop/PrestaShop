@@ -43,10 +43,7 @@ final class BulkDeleteProductHandler extends AbstractBulkHandler implements Bulk
     }
 
     /**
-     * @param ProductId $productId
      * @param BulkDeleteProductCommand|null $command
-     *
-     * @return void
      */
     protected function handleSingleAction(ProductId $productId, $command = null): void
     {

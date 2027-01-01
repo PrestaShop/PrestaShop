@@ -27,10 +27,6 @@ class InvalidConfigurationDataError
 
     /**
      * InvalidConfigurationDataError constructor.
-     *
-     * @param int $errorCode
-     * @param string $fieldName
-     * @param int|null $languageId
      */
     public function __construct(int $errorCode, string $fieldName, ?int $languageId = null)
     {
@@ -39,25 +35,16 @@ class InvalidConfigurationDataError
         $this->languageId = $languageId;
     }
 
-    /**
-     * @return int
-     */
     public function getErrorCode(): int
     {
         return $this->errorCode;
     }
 
-    /**
-     * @return string
-     */
     public function getFieldName(): string
     {
         return $this->fieldName;
     }
 
-    /**
-     * @return int|null
-     */
     public function getLanguageId(): ?int
     {
         return $this->languageId;

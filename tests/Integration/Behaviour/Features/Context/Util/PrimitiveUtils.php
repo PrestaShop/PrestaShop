@@ -147,8 +147,6 @@ class PrimitiveUtils
     }
 
     /**
-     * @param array $array
-     *
      * @return array
      */
     public static function castArrayElementsIntoString(array $array)
@@ -219,10 +217,6 @@ class PrimitiveUtils
     }
 
     /**
-     * @param int $length
-     *
-     * @return string
-     *
      * @throws Exception
      */
     public static function generateRandomString(int $length): string

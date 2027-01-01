@@ -53,14 +53,8 @@ class EditableCmsPageCategory
     private $shopIds;
 
     /**
-     * @param array $localisedName
      * @param bool $isDisplayed
      * @param int $parentId
-     * @param array $localisedDescription
-     * @param array $localisedMetaDescription
-     * @param array $metaTitle
-     * @param array $localisedFriendlyUrl
-     * @param array $shopIds
      *
      * @throws CmsPageCategoryException
      */

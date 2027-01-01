@@ -15,9 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Group\ValueObject\GroupId;
 
 class GroupIdTest extends TestCase
 {
-    /**
-     * @param int $value
-     */
     #[DataProvider('getValidValues')]
     public function testCreateWithPositiveValue(int $value): void
     {
@@ -26,9 +23,6 @@ class GroupIdTest extends TestCase
         $this->assertEquals($value, $groupId->getValue());
     }
 
-    /**
-     * @param int $value
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenProvidingInvalidValue(int $value): void
     {
@@ -38,9 +32,6 @@ class GroupIdTest extends TestCase
         new GroupId($value);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getValidValues(): Generator
     {
         yield [
@@ -52,9 +43,6 @@ class GroupIdTest extends TestCase
         ];
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield [

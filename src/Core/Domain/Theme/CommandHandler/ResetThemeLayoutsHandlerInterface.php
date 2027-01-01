@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Theme\Command\ResetThemeLayoutsCommand;
  */
 interface ResetThemeLayoutsHandlerInterface
 {
-    /**
-     * @param ResetThemeLayoutsCommand $command
-     */
     public function handle(ResetThemeLayoutsCommand $command);
 }

@@ -65,8 +65,6 @@ class ForwardCustomerThreadCommand
     }
 
     /**
-     * @param int $customerThreadId
-     * @param string $comment
      * @param int|null $employeeId Forward to another employee. Mutually exclusive with $email.
      * @param string|null $email Forward to someone else by email. Mutually exclusive with $employeeId.
      *

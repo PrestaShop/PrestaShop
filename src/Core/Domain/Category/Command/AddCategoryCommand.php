@@ -318,33 +318,21 @@ class AddCategoryCommand
         return $this;
     }
 
-    /**
-     * @return UploadedFile|null
-     */
     public function getCoverImage(): ?UploadedFile
     {
         return $this->coverImage;
     }
 
-    /**
-     * @param UploadedFile|null $coverImage
-     */
     public function setCoverImage(?UploadedFile $coverImage): void
     {
         $this->coverImage = $coverImage;
     }
 
-    /**
-     * @return UploadedFile|null
-     */
     public function getThumbnailImage(): ?UploadedFile
     {
         return $this->thumbnailImage;
     }
 
-    /**
-     * @param UploadedFile|null $thumbnailImage
-     */
     public function setThumbnailImage(?UploadedFile $thumbnailImage): void
     {
         $this->thumbnailImage = $thumbnailImage;

@@ -36,9 +36,6 @@ class ModuleProviderDefinition extends AbstractCoreProviderDefinition
         return ProviderDefinitionInterface::TYPE_MODULES;
     }
 
-    /**
-     * @return string
-     */
     public function getModuleName(): string
     {
         return $this->moduleName;

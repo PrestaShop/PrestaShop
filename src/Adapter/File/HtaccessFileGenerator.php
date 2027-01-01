@@ -32,8 +32,6 @@ class HtaccessFileGenerator
     /**
      * HtaccessFileGenerator constructor.
      *
-     * @param CacheClearerInterface $cacheClearer
-     * @param Tools $tools
      * @param bool $multipleViewsConfiguration
      */
     public function __construct(CacheClearerInterface $cacheClearer, Tools $tools, $multipleViewsConfiguration)

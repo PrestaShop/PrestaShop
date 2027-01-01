@@ -18,9 +18,6 @@ use Tests\Resources\DummyFileUploader;
 
 class VirtualProductFileValidatorTest extends TestCase
 {
-    /**
-     * @param string $filePath
-     */
     #[DataProvider('getInvalidPaths')]
     public function testItThrowsExceptionWhenProvidedPathIsNotLeadingToAFile(string $filePath): void
     {
@@ -38,9 +35,6 @@ class VirtualProductFileValidatorTest extends TestCase
         $validator->validate(DummyFileUploader::getDummyFilesPath() . 'app_icon.png');
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidPaths(): Generator
     {
         yield [__DIR__];

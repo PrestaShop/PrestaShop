@@ -15,8 +15,6 @@ interface ModuleInterface
     public function hasValidInstance(): bool;
 
     /**
-     * @param string $name
-     *
      * @return mixed
      */
     public function get(string $name);
@@ -44,9 +42,6 @@ interface ModuleInterface
      */
     public function onDisable(): bool;
 
-    /**
-     * @return bool
-     */
     public function onReset(): bool;
 
     /**

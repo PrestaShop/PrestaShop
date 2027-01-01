@@ -27,10 +27,6 @@ class NullDateTimeTest extends TestCase
         Assert::assertEquals($expected, $actual);
     }
 
-    /**
-     * @param string $format
-     * @param string $expected
-     */
     #[DataProvider('getValidDataForDateFormatting')]
     public function testItFormatsDateTimeToString(string $format, string $expected): void
     {
@@ -39,9 +35,6 @@ class NullDateTimeTest extends TestCase
         Assert::assertEquals($expected, $nullDateTime->format($format));
     }
 
-    /**
-     * @param string $format
-     */
     #[DataProvider('getUnsupportedDateFormats')]
     public function testItThrowsExceptionWhenUnsupportedFormatIsProvided(string $format): void
     {
@@ -161,18 +154,12 @@ class NullDateTimeTest extends TestCase
         NullDateTime::createFromInterface(new DateTime());
     }
 
-    /**
-     * @return iterable
-     */
     public static function getValidDataForDateFormatting(): iterable
     {
         yield ['Y-m-d', '0000-00-00'];
         yield ['Y-m-d H:i:s', '0000-00-00 00:00:00'];
     }
 
-    /**
-     * @return iterable
-     */
     public static function getSupportedDateFormats(): iterable
     {
         yield [
@@ -183,9 +170,6 @@ class NullDateTimeTest extends TestCase
         ];
     }
 
-    /**
-     * @return iterable
-     */
     public static function getUnsupportedDateFormats(): iterable
     {
         yield ['d-m-Y'];
@@ -195,9 +179,6 @@ class NullDateTimeTest extends TestCase
         yield ['undefined'];
     }
 
-    /**
-     * @param string $method
-     */
     private function expectUnusableMethodException(string $method): void
     {
         $this->expectException(RuntimeException::class);

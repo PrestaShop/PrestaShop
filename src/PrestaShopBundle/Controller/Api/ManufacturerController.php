@@ -18,8 +18,6 @@ class ManufacturerController extends ApiController
     public $manufacturerRepository;
 
     /**
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     public function listManufacturersAction(Request $request)

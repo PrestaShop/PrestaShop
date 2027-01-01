@@ -16,12 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\Command\UpdateCombinat
 
 class StockInformationFillerTest extends CombinationFillerTestCase
 {
-    /**
-     * @param Combination $combination
-     * @param UpdateCombinationCommand $command
-     * @param array $expectedUpdatableProperties
-     * @param Combination $expectedProduct
-     */
     #[DataProvider('getDataToTestUpdatablePropertiesFilling')]
     public function testFillsUpdatableProperties(
         Combination $combination,
@@ -38,9 +32,6 @@ class StockInformationFillerTest extends CombinationFillerTestCase
         );
     }
 
-    /**
-     * @return iterable
-     */
     public function getDataToTestUpdatablePropertiesFilling(): iterable
     {
         $combination = $this->mockDefaultCombination();
@@ -99,9 +90,6 @@ class StockInformationFillerTest extends CombinationFillerTestCase
         ];
     }
 
-    /**
-     * @return StockInformationFiller
-     */
     private function getFiller(): StockInformationFiller
     {
         return new StockInformationFiller();

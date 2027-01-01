@@ -53,11 +53,6 @@ class AddressControllerTest extends FormGridControllerTestCase
         return $adresses->count();
     }
 
-    /**
-     * @param int $initialEntityCount
-     *
-     * @return int
-     */
     #[Depends('testIndex')]
     public function testCreate(int $initialEntityCount): int
     {
@@ -91,11 +86,6 @@ class AddressControllerTest extends FormGridControllerTestCase
         return $addressId;
     }
 
-    /**
-     * @param int $addressId
-     *
-     * @return int
-     */
     #[Depends('testCreate')]
     public function testEdit(int $addressId): int
     {
@@ -123,11 +113,6 @@ class AddressControllerTest extends FormGridControllerTestCase
         return $addressId;
     }
 
-    /**
-     * @param int $addressId
-     *
-     * @return int
-     */
     #[Depends('testEdit')]
     public function testFilters(int $addressId): int
     {
@@ -153,9 +138,6 @@ class AddressControllerTest extends FormGridControllerTestCase
         return $addressId;
     }
 
-    /**
-     * @param int $addressId
-     */
     #[Depends('testFilters')]
     public function testDelete(int $addressId): void
     {

@@ -20,9 +20,6 @@ use PrestaShop\PrestaShop\Core\Domain\Customer\Exception\CustomerNotFoundExcepti
 #[AsCommandHandler]
 final class SetPrivateNoteAboutCustomerHandler implements SetPrivateNoteAboutCustomerHandlerInterface
 {
-    /**
-     * @param SetPrivateNoteAboutCustomerCommand $command
-     */
     public function handle(SetPrivateNoteAboutCustomerCommand $command)
     {
         $customerId = $command->getCustomerId();

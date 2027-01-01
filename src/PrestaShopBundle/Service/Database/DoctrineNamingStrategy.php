@@ -20,8 +20,6 @@ class DoctrineNamingStrategy extends UnderscoreNamingStrategy
      * Constructor.
      *
      * Prefix is given by injection, set in app/config/parameters.yml.
-     *
-     * @param string $prefix
      */
     public function __construct(
         private Reader $reader,
@@ -64,8 +62,6 @@ class DoctrineNamingStrategy extends UnderscoreNamingStrategy
      *
      * @param string $sourceEntity
      * @param string|null $propertyName
-     *
-     * @return string|null
      */
     private function getPrestashopTable($sourceEntity, $propertyName = null): ?string
     {

@@ -35,11 +35,6 @@ class OrderMessageController extends PrestaShopAdminController
 {
     /**
      * Show list of Order messages
-     *
-     * @param OrderMessageFilters $filters
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function indexAction(
@@ -67,10 +62,6 @@ class OrderMessageController extends PrestaShopAdminController
 
     /**
      * Create new order message
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))", redirectRoute: 'admin_order_messages_index')]
     public function createAction(
@@ -112,11 +103,6 @@ class OrderMessageController extends PrestaShopAdminController
 
     /**
      * Edit existing order message
-     *
-     * @param int $orderMessageId
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", redirectRoute: 'admin_order_messages_index')]
     public function editAction(
@@ -160,10 +146,6 @@ class OrderMessageController extends PrestaShopAdminController
 
     /**
      * Delete single order message
-     *
-     * @param int $orderMessageId
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_order_messages_index')]
     public function deleteAction(int $orderMessageId): RedirectResponse
@@ -181,10 +163,6 @@ class OrderMessageController extends PrestaShopAdminController
 
     /**
      * Delete order messages in bulk action
-     *
-     * @param Request $request
-     *
-     * @return RedirectResponse
      */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))", redirectRoute: 'admin_order_messages_index')]
     public function bulkDeleteAction(Request $request): RedirectResponse
@@ -209,10 +187,6 @@ class OrderMessageController extends PrestaShopAdminController
 
     /**
      * Get user friendly errors for exception
-     *
-     * @param Exception|null $e
-     *
-     * @return array
      */
     private function getErrorMessages(?Exception $e = null): array
     {

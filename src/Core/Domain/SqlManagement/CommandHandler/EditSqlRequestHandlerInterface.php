@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Command\EditSqlRequestComman
  */
 interface EditSqlRequestHandlerInterface
 {
-    /**
-     * @param EditSqlRequestCommand $command
-     */
     public function handle(EditSqlRequestCommand $command);
 }

@@ -32,9 +32,6 @@ final class GetCurrencyForEditingHandler implements GetCurrencyForEditingHandler
      */
     private $patternTransformer;
 
-    /**
-     * @param int $contextShopId
-     */
     public function __construct(
         int $contextShopId,
         PatternTransformer $patternTransformer

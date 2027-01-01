@@ -24,7 +24,6 @@ class MailVariablesTransformation extends AbstractTransformation
 
     /**
      * @param string $type
-     * @param array $replaceVariables
      *
      * @throws InvalidArgumentException
      */

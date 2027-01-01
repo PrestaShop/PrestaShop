@@ -23,12 +23,6 @@ class CheckoutPaymentStepCore extends AbstractCheckoutStep
      */
     public $paymentOptionsFinder;
 
-    /**
-     * @param Context $context
-     * @param TranslatorInterface $translator
-     * @param PaymentOptionsFinder $paymentOptionsFinder
-     * @param ConditionsToApproveFinder $conditionsToApproveFinder
-     */
     public function __construct(
         Context $context,
         TranslatorInterface $translator,
@@ -56,8 +50,6 @@ class CheckoutPaymentStepCore extends AbstractCheckoutStep
     }
 
     /**
-     * @param array $extraParams
-     *
      * @return string
      */
     public function render(array $extraParams = [])

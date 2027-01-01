@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Tag\Command\DeleteTagCommand;
  */
 interface DeleteTagHandlerInterface
 {
-    /**
-     * @param DeleteTagCommand $command
-     */
     public function handle(DeleteTagCommand $command): void;
 }

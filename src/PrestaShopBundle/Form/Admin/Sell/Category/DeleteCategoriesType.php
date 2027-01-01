@@ -23,9 +23,6 @@ class DeleteCategoriesType extends AbstractType
      */
     private $categoryDeleteModelChoices;
 
-    /**
-     * @param array $categoryDeleteModelChoices
-     */
     public function __construct(array $categoryDeleteModelChoices)
     {
         $this->categoryDeleteModelChoices = $categoryDeleteModelChoices;

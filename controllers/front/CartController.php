@@ -32,8 +32,6 @@ class CartControllerCore extends FrontController
 
     /**
      * This is not a public page, so the canonical redirection is disabled.
-     *
-     * @param string $canonicalURL
      */
     public function canonicalRedirection(string $canonicalURL = ''): void
     {
@@ -569,8 +567,6 @@ class CartControllerCore extends FrontController
     }
 
     /**
-     * @param array $productInCart
-     *
      * @return bool
      */
     public function productInCartMatchesCriteria(array $productInCart)
@@ -587,8 +583,6 @@ class CartControllerCore extends FrontController
     /**
      * Initializes a set of commonly used variables related to the current page, available for use
      * in the template. @see FrontController::assignGeneralPurposeVariables for more information.
-     *
-     * @return array
      */
     public function getTemplateVarPage(): array
     {
@@ -609,9 +603,6 @@ class CartControllerCore extends FrontController
      * If there is no items available (no stock), answer is yes.
      * If there is items available, but the Cart already contains more than the quantity,
      * answer is yes.
-     *
-     * @param Product $product
-     * @param int $qtyToCheck
      *
      * @return bool
      */
@@ -649,8 +640,6 @@ class CartControllerCore extends FrontController
      * Check if the products in the cart are available.
      * This is a general check that is handy when you want to check whole cart,
      * for example when loading the cart or order page.
-     *
-     * @return bool|string
      */
     protected function areProductsAvailable(): bool|string
     {

@@ -43,9 +43,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I add new brand address :manufacturerAddressReference with following details:
-     *
-     * @param string $manufacturerAddressReference
-     * @param TableNode $table
      */
     public function addNewBrandAddressWithFollowingDetails(string $manufacturerAddressReference, TableNode $table)
     {
@@ -71,9 +68,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then brand address :manufacturerAddressReference should have following details:
-     *
-     * @param string $manufacturerAddressReference
-     * @param TableNode $table
      */
     public function manufacturerAddressShouldHaveFollowingDetails(string $manufacturerAddressReference, TableNode $table)
     {
@@ -92,9 +86,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I add new address to customer :customerReference with following details:
-     *
-     * @param string $customerReference
-     * @param TableNode $table
      */
     public function addNewAddressToCustomerWithFollowingDetails(string $customerReference, TableNode $table)
     {
@@ -129,9 +120,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit address :addressReference with following details:
-     *
-     * @param string $addressReference
-     * @param TableNode $table
      */
     public function editAddressToCustomerWithFollowingDetails(string $addressReference, TableNode $table)
     {
@@ -152,10 +140,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit :addressType address for order :orderReference with following details:
-     *
-     * @param string $addressType
-     * @param string $orderReference
-     * @param TableNode $table
      */
     public function editOrderAddressWithFollowingDetails(string $addressType, string $orderReference, TableNode $table)
     {
@@ -181,10 +165,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit :addressType address for cart :cartReference with following details:
-     *
-     * @param string $addressType
-     * @param string $cartReference
-     * @param TableNode $table
      */
     public function editCartAddressWithFollowingDetails(string $addressType, string $cartReference, TableNode $table)
     {
@@ -208,10 +188,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
         }
     }
 
-    /**
-     * @param AbstractEditAddressCommand $editAddressCommand
-     * @param array $testCaseData
-     */
     private function updateEditCommandFields(AbstractEditAddressCommand $editAddressCommand, array $testCaseData)
     {
         if (!empty($testCaseData['Address alias'])) {
@@ -250,10 +226,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then address :addressReference is assigned to an order :orderReference for :customerReference
-     *
-     * @param string $addressReference
-     * @param string $orderReference
-     * @param string $customerReference
      */
     public function assignAddressToOrder(string $addressReference, string $orderReference, string $customerReference)
     {
@@ -323,10 +295,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then address :addressReference is assigned to a cart :cartReference for :customerReference
-     *
-     * @param string $addressReference
-     * @param string $cartReference
-     * @param string $customerReference
      */
     public function assignAddressToCart(string $addressReference, string $cartReference, string $customerReference)
     {
@@ -372,10 +340,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then customer :customerReference should have address :addressReference with following details:
-     *
-     * @param string $customerReference
-     * @param string $addressReference
-     * @param TableNode $table
      */
     public function customerShouldHaveAddressWithFollowingDetails(
         string $customerReference,
@@ -422,9 +386,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then customer :customerReference should have :addressCount addresses
-     *
-     * @param string $customerReference
-     * @param int $expectedCount
      */
     public function checkCustomerAddressCount(string $customerReference, int $expectedCount)
     {
@@ -447,9 +408,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then customer :customerReference should have :addressCount deleted addresses
-     *
-     * @param string $customerReference
-     * @param int $expectedCount
      */
     public function checkCustomerDeletedAddressCount(string $customerReference, int $expectedCount)
     {
@@ -470,12 +428,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
         );
     }
 
-    /**
-     * @param array $testCaseData
-     * @param int $addressId
-     *
-     * @return EditableManufacturerAddress
-     */
     private function mapEditableManufacturerAddress(array $testCaseData, int $addressId): EditableManufacturerAddress
     {
         /** @var ManufacturerNameByIdChoiceProvider $manufacturerProvider */
@@ -506,8 +458,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete address :addressReference
-     *
-     * @param string $addressReference
      */
     public function deleteAddress(string $addressReference)
     {
@@ -517,8 +467,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then brand address :addressReference does not exist
-     *
-     * @param string $addressReference
      */
     public function brandAddressDoesNotExist(string $addressReference)
     {
@@ -533,8 +481,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I bulk delete addresses :addressesReferences
-     *
-     * @param string $addressesReferences
      */
     public function BulkDeleteAddresses(string $addressesReferences)
     {
@@ -549,9 +495,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit brand address :manufacturerAddressReference with following details:
-     *
-     * @param string $manufacturerAddressReference
-     * @param TableNode $table
      */
     public function editBrandAddressWithFollowingDetails(string $manufacturerAddressReference, TableNode $table): void
     {
@@ -571,11 +514,6 @@ class AddressFeatureContext extends AbstractDomainFeatureContext
     }
 
     /**
-     * @param int $countryId
-     * @param array $testCaseData
-     *
-     * @return int|null
-     *
      * @throws RuntimeException
      */
     private function getStateId(int $countryId, array $testCaseData): ?int

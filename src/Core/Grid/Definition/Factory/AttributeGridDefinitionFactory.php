@@ -49,9 +49,7 @@ final class AttributeGridDefinitionFactory extends AbstractFilterableGridDefinit
     private $attributeGroupViewDataProvider;
 
     /**
-     * @param HookDispatcherInterface $hookDispatcher
      * @param int $attributeGroupId
-     * @param AttributeGroupViewDataProviderInterface $attributeGroupViewDataProvider
      */
     public function __construct(
         HookDispatcherInterface $hookDispatcher,

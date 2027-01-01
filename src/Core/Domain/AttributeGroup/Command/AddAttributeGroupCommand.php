@@ -39,8 +39,6 @@ class AddAttributeGroupCommand
 
     /**
      * @param string[] $localizedNames
-     * @param array $localizedPublicNames
-     * @param string $type
      * @param int[] $associatedShopIds
      *
      * @throws AttributeGroupConstraintException
@@ -85,9 +83,6 @@ class AddAttributeGroupCommand
         return $this->localizedPublicNames;
     }
 
-    /**
-     * @return AttributeGroupType
-     */
     public function getType(): AttributeGroupType
     {
         return $this->type;

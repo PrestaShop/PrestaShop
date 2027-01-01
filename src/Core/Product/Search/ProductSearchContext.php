@@ -142,11 +142,6 @@ class ProductSearchContext
         return $this->idShopGroup;
     }
 
-    /**
-     * @param int $idShopGroup
-     *
-     * @return self
-     */
     public function setIdShopGroup(int $idShopGroup): self
     {
         $this->idShopGroup = $idShopGroup;
@@ -162,11 +157,6 @@ class ProductSearchContext
         return $this->stockSharingBetweenShopGroupEnabled;
     }
 
-    /**
-     * @param bool $stockSharingBetweenShopGroupEnabled
-     *
-     * @return self
-     */
     public function setStockSharingBetweenShopGroupEnabled(bool $stockSharingBetweenShopGroupEnabled): self
     {
         $this->stockSharingBetweenShopGroupEnabled = $stockSharingBetweenShopGroupEnabled;

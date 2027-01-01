@@ -20,8 +20,6 @@ class UpdateEmployeeNotificationLastElementCommand
     private $type;
 
     /**
-     * @param string $type
-     *
      * @throws NotificationException
      */
     public function __construct(string $type)

@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Product\Combination\ValueObject\Combinatio
 interface GenerateProductCombinationsHandlerInterface
 {
     /**
-     * @param GenerateProductCombinationsCommand $command
-     *
      * @return CombinationId[]
      */
     public function handle(GenerateProductCombinationsCommand $command): array;

@@ -28,8 +28,6 @@ class ThemeCollection implements ArrayAccess, Countable, IteratorAggregate
 
     /**
      * Initializes a new AddonsCollection.
-     *
-     * @param array $addons
      */
     public function __construct(array $addons = [])
     {
@@ -61,9 +59,6 @@ class ThemeCollection implements ArrayAccess, Countable, IteratorAggregate
         return $this->addons;
     }
 
-    /**
-     * @return ArrayIterator|Traversable
-     */
     public function getIterator(): Traversable
     {
         return new ArrayIterator($this->addons);
@@ -242,8 +237,6 @@ class ThemeCollection implements ArrayAccess, Countable, IteratorAggregate
 
     /**
      * Gets the sum of addons of the collection.
-     *
-     * @return int
      */
     public function count(): int
     {

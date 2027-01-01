@@ -32,7 +32,6 @@ class DbQueryTest extends TestCase
 
     /**
      * @param mixed $type
-     * @param string $expectedType
      */
     #[DataProvider('providerType')]
     public function testType($type, string $expectedType): void
@@ -44,7 +43,6 @@ class DbQueryTest extends TestCase
 
     /**
      * @param mixed $fields
-     * @param array $expectedSelect
      */
     #[DataProvider('providerSelect')]
     public function testSelect($fields, array $expectedSelect): void
@@ -54,11 +52,6 @@ class DbQueryTest extends TestCase
         $this->assertSame($expectedSelect, $dbQuery->getQuery()['select']);
     }
 
-    /**
-     * @param string $table
-     * @param string|null $alias
-     * @param array $expectedValue
-     */
     #[DataProvider('providerFrom')]
     public function testFrom(string $table, ?string $alias, array $expectedValue): void
     {
@@ -67,11 +60,6 @@ class DbQueryTest extends TestCase
         $this->assertSame($expectedValue, $dbQuery->getQuery()['from']);
     }
 
-    /**
-     * @param DbQuery $table
-     * @param string|null $alias
-     * @param array $expectedValue
-     */
     #[DataProvider('providerFromWithDbQuery')]
     public function testFromWithDbQuery(DbQuery $table, ?string $alias, array $expectedValue): void
     {
@@ -80,10 +68,6 @@ class DbQueryTest extends TestCase
         $this->assertSame($expectedValue, $dbQuery->getQuery()['from']);
     }
 
-    /**
-     * @param DbQuery $dbQuery
-     * @param string $expectedValue
-     */
     #[DataProvider('providerBuild')]
     public function testBuild(DbQuery $dbQuery, string $expectedValue): void
     {

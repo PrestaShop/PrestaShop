@@ -31,20 +31,12 @@ class CartProductsComparator
      */
     private $knownUpdates = [];
 
-    /**
-     * @param Cart $cart
-     */
     public function __construct(Cart $cart)
     {
         $this->cart = $cart;
         $this->savedProducts = $cart->getProducts(true);
     }
 
-    /**
-     * @param array $knownUpdates
-     *
-     * @return CartProductsComparator
-     */
     public function setKnownUpdates(array $knownUpdates): self
     {
         $this->knownUpdates = $knownUpdates;
@@ -98,8 +90,6 @@ class CartProductsComparator
      * Returns the list of updates for products that were not in the cart previously
      *
      * @param array[] $newProducts
-     *
-     * @return array
      */
     private function getAllAdditionalProducts(array $newProducts): array
     {
@@ -180,12 +170,6 @@ class CartProductsComparator
         return $filteredUpdates;
     }
 
-    /**
-     * @param array $products
-     * @param array $searchedProduct
-     *
-     * @return array|null
-     */
     private function getMatchingProduct(array $products, array $searchedProduct): ?array
     {
         return array_reduce($products, function ($carry, $item) use ($searchedProduct) {

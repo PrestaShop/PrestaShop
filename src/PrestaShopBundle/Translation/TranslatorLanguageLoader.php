@@ -37,11 +37,6 @@ class TranslatorLanguageLoader
         $this->xliffFileLoader = new XliffFileLoader();
     }
 
-    /**
-     * @param bool $isAdminContext
-     *
-     * @return self
-     */
     public function setIsAdminContext(bool $isAdminContext): self
     {
         $this->isAdminContext = $isAdminContext;
@@ -195,11 +190,6 @@ class TranslatorLanguageLoader
         }
     }
 
-    /**
-     * @param Theme|null $theme
-     *
-     * @return array
-     */
     protected function getTranslationResourcesDirectories(?Theme $theme = null): array
     {
         $locations = ['core' => self::TRANSLATION_DIR];

@@ -16,8 +16,6 @@ class PositionsController extends ApiController
     /**
      * Update positions.
      *
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]

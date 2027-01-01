@@ -83,10 +83,6 @@ class FeatureController extends PrestaShopAdminController
 
     /**
      * Create feature action.
-     *
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('create', request.get('_legacy_controller'))")]
     public function createAction(
@@ -126,11 +122,6 @@ class FeatureController extends PrestaShopAdminController
 
     /**
      * Edit feature action.
-     *
-     * @param int $featureId
-     * @param Request $request
-     *
-     * @return Response
      */
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))")]
     public function editAction(
@@ -177,11 +168,6 @@ class FeatureController extends PrestaShopAdminController
         ]);
     }
 
-    /**
-     * @param FeatureFilters $filters
-     *
-     * @return CsvResponse
-     */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
     public function exportAction(
         FeatureFilters $filters,
@@ -216,11 +202,6 @@ class FeatureController extends PrestaShopAdminController
             ->setFileName('features_' . date('Y-m-d_His') . '.csv');
     }
 
-    /**
-     * @param int $featureId
-     *
-     * @return Response
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function deleteAction(int $featureId): Response
     {
@@ -235,11 +216,6 @@ class FeatureController extends PrestaShopAdminController
         return $this->redirectToRoute('admin_features_index');
     }
 
-    /**
-     * @param Request $request
-     *
-     * @return Response
-     */
     #[AdminSecurity("is_granted('delete', request.get('_legacy_controller'))")]
     public function bulkDeleteAction(Request $request): Response
     {
@@ -256,8 +232,6 @@ class FeatureController extends PrestaShopAdminController
 
     /**
      * @param array<string, mixed> $parameters
-     *
-     * @return Response
      */
     private function renderEditForm(array $parameters = []): Response
     {
@@ -346,8 +320,6 @@ class FeatureController extends PrestaShopAdminController
 
     /**
      * Check if Features functionality is enabled in the shop.
-     *
-     * @return bool
      */
     private function isFeatureEnabled(): bool
     {

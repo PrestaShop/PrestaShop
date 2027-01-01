@@ -50,11 +50,6 @@ class AddFeatureValueHandler implements AddFeatureValueHandlerInterface
         return $this->featureValueRepository->add($this->fillObjectWithCommand($command));
     }
 
-    /**
-     * @param AddFeatureValueCommand $command
-     *
-     * @return FeatureValue
-     */
     private function fillObjectWithCommand(AddFeatureValueCommand $command): FeatureValue
     {
         $featureValue = new FeatureValue();

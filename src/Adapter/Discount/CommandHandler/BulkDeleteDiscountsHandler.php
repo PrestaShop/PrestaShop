@@ -38,8 +38,6 @@ final class BulkDeleteDiscountsHandler extends AbstractBulkCommandHandler implem
     /**
      * @param DiscountId $id
      * @param BulkDeleteDiscountsCommand $command
-     *
-     * @return void
      */
     protected function handleSingleAction(mixed $id, mixed $command): void
     {

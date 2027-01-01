@@ -42,8 +42,6 @@ class OutOfStockType
     private $value;
 
     /**
-     * @param int $outOfStockType
-     *
      * @throws ProductStockConstraintException
      */
     public function __construct(int $outOfStockType)
@@ -51,17 +49,12 @@ class OutOfStockType
         $this->setOutOfStockType($outOfStockType);
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;
     }
 
     /**
-     * @param int $outOfStockType
-     *
      * @throws ProductStockConstraintException
      */
     private function setOutOfStockType(int $outOfStockType): void

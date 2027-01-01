@@ -73,11 +73,8 @@ class CoreCatalogueLayersProvider implements CatalogueLayersProviderInterface
     private $extraPropertyTranslationExtractor;
 
     /**
-     * @param DatabaseTranslationLoader $databaseTranslationLoader
-     * @param string $resourceDirectory
      * @param array<int, string> $filenameFilters
      * @param array<int, string> $translationDomains
-     * @param ExtraPropertyTranslationExtractor $extraPropertyTranslationExtractor
      */
     public function __construct(
         DatabaseTranslationLoader $databaseTranslationLoader,
@@ -146,8 +143,6 @@ class CoreCatalogueLayersProvider implements CatalogueLayersProviderInterface
     }
 
     /**
-     * @return DefaultCatalogueFinder
-     *
      * @throws TranslationFilesNotFoundException
      */
     private function getDefaultCatalogueFinder(): DefaultCatalogueFinder
@@ -163,8 +158,6 @@ class CoreCatalogueLayersProvider implements CatalogueLayersProviderInterface
     }
 
     /**
-     * @return FileTranslatedCatalogueFinder
-     *
      * @throws TranslationFilesNotFoundException
      */
     private function getFileTranslatedCatalogueFinder(): FileTranslatedCatalogueFinder
@@ -179,9 +172,6 @@ class CoreCatalogueLayersProvider implements CatalogueLayersProviderInterface
         return $this->fileTranslatedCatalogueFinder;
     }
 
-    /**
-     * @return UserTranslatedCatalogueFinder
-     */
     private function getUserTranslatedCatalogueFinder(): UserTranslatedCatalogueFinder
     {
         if (null === $this->userTranslatedCatalogueFinder) {

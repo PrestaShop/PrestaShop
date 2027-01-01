@@ -39,10 +39,6 @@ class ShopGroupRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ShopGroupId $shopGroupId
-     *
-     * @return ShopGroup
-     *
      * @throws ShopGroupNotFoundException
      */
     public function get(ShopGroupId $shopGroupId): ShopGroup
@@ -58,10 +54,6 @@ class ShopGroupRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ShopId $shopId
-     *
-     * @return ShopGroup
-     *
      * @throws ShopGroupNotFoundException
      * @throws ShopNotFoundException
      */
@@ -71,10 +63,6 @@ class ShopGroupRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ShopId $shopId
-     *
-     * @return ShopGroupId
-     *
      * @throws ShopNotFoundException
      */
     public function getShopGroupIdByShopId(ShopId $shopId): ShopGroupId
@@ -96,8 +84,6 @@ class ShopGroupRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ShopGroupId $shopGroupId
-     *
      * @throws ShopGroupNotFoundException
      */
     public function assertShopGroupExists(ShopGroupId $shopGroupId): void
@@ -110,8 +96,6 @@ class ShopGroupRepository extends AbstractObjectModelRepository
     }
 
     /**
-     * @param ShopGroupId $shopGroupId
-     *
      * @return ShopId[]
      */
     public function getShopsFromGroup(ShopGroupId $shopGroupId): array

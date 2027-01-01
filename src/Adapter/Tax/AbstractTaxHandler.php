@@ -22,8 +22,6 @@ abstract class AbstractTaxHandler
     /**
      * Gets legacy Tax
      *
-     * @param TaxId $taxId
-     *
      * @return Tax
      */
     protected function getTax(TaxId $taxId)

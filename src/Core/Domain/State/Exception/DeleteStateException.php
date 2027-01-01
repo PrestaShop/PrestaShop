@@ -28,9 +28,6 @@ class DeleteStateException extends StateException
     public const FAILED_BULK_DELETE = 2;
 
     /**
-     * @param StateIdInterface $stateId
-     * @param Throwable|null $previous
-     *
      * @return static
      */
     public static function createDeleteFailure(StateIdInterface $stateId, ?Throwable $previous = null): self
@@ -43,9 +40,6 @@ class DeleteStateException extends StateException
     }
 
     /**
-     * @param StateId $stateId
-     * @param Throwable|null $previous
-     *
      * @return static
      */
     public static function createBulkDeleteFailure(StateId $stateId, ?Throwable $previous = null): self

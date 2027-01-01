@@ -75,9 +75,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param ProductId $productId
-     * @param ShopConstraint $shopConstraint
-     *
      * @return ProductId new product id
      *
      * @throws CannotDuplicateProductException
@@ -117,12 +114,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
         return new ProductId((int) $newProduct->id);
     }
 
-    /**
-     * @param ProductId $sourceProductId
-     * @param ShopConstraint $shopConstraint
-     *
-     * @return Product
-     */
     private function duplicateProduct(ProductId $sourceProductId, ShopConstraint $shopConstraint): Product
     {
         $sourceDefaultShopId = $this->productRepository->getProductDefaultShopId($sourceProductId);
@@ -250,10 +241,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     /**
      * Duplicates related product entities & associations
      *
-     * @param int $oldProductId
-     * @param int $newProductId
-     * @param ShopConstraint $shopConstraint
-     *
      * @throws CannotDuplicateProductException
      * @throws CoreException
      */
@@ -282,11 +269,7 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
      * @param int[] $shopIds
-     * @param string $productType
-     * @param array $combinationMatching
      */
     private function duplicateStock(int $oldProductId, int $newProductId, array $shopIds, string $productType, array $combinationMatching): void
     {
@@ -327,9 +310,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     * @param ShopId $targetShopId
      * @param array<int, int> $combinationMatching
      */
     private function duplicateCombinationsStock(int $oldProductId, int $newProductId, ShopId $targetShopId, array $combinationMatching): void
@@ -369,10 +349,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
         }
     }
 
-    /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     */
     private function duplicateCategories(int $oldProductId, int $newProductId): void
     {
         $oldRows = $this->getRows('category_product', ['id_product' => $oldProductId], CannotDuplicateProductException::FAILED_DUPLICATE_CATEGORIES);
@@ -405,9 +381,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     *
      * @throws CannotDuplicateProductException
      * @throws CoreException
      */
@@ -424,8 +397,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
      * @param int[] $shopIds
      *
      * @return array<int, int> Combination matching (key is the old ID, value is the new one)
@@ -516,9 +487,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     *
      * @throws CannotDuplicateProductException
      * @throws CoreException
      */
@@ -528,9 +496,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     *
      * @throws CannotDuplicateProductException
      * @throws CoreException
      */
@@ -554,9 +519,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     *
      * @throws CannotDuplicateProductException
      * @throws CoreException
      */
@@ -689,10 +651,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     * @param array $combinationMatching
-     *
      * @throws CannotDuplicateProductException
      * @throws CoreException
      */
@@ -713,9 +671,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     *
      * @throws CannotDuplicateProductException
      * @throws CoreException
      */
@@ -727,9 +682,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     *
      * @throws CannotDuplicateProductException
      */
     private function duplicateCustomizationFields(int $oldProductId, int $newProductId): void
@@ -766,10 +718,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
         $this->bulkInsert('customization_field_lang', $newCustomizationFieldsLang, CannotDuplicateProductException::FAILED_DUPLICATE_CUSTOMIZATION_FIELDS);
     }
 
-    /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     */
     private function duplicateTags(int $oldProductId, int $newProductId): void
     {
         $this->duplicateProductTable(
@@ -781,9 +729,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     *
      * @throws CannotDuplicateProductException
      * @throws CoreException
      */
@@ -806,11 +751,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     * @param array $combinationMatching
-     * @param ShopConstraint $shopConstraint
-     *
      * @throws CannotDuplicateProductException
      * @throws CoreException
      */
@@ -861,8 +801,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
      * @param int[] $shopIds
      *
      * @throws CannotDuplicateProductException
@@ -880,9 +818,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $oldProductId
-     * @param int $newProductId
-     *
      * @throws CannotDuplicateProductException
      * @throws CoreException
      */
@@ -892,9 +827,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     }
 
     /**
-     * @param int $newProductId
-     * @param int $oldProductId
-     *
      * @throws CannotUpdateProductException
      * @throws CoreException
      */
@@ -919,11 +851,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     /**
      * Fetch all rows related to a product on a specific table and duplicate it by replacing only the column id_product.
      *
-     * @param string $table
-     * @param int $oldProductId
-     * @param int $newProductId
-     * @param int $errorCode
-     *
      * @throws InvalidArgumentException
      * @throws CannotDuplicateProductException
      */
@@ -940,11 +867,7 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     /**
      * Fetch all rows related to a product on a specific table for a set of shop IDs and duplicate it by replacing only the column id_product.
      *
-     * @param string $table
-     * @param int $oldProductId
-     * @param int $newProductId
      * @param int[] $shopIds
-     * @param int $errorCode
      *
      * @throws InvalidArgumentException
      * @throws CannotDuplicateProductException
@@ -964,12 +887,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
 
     /**
      * Bulk insert one row, the values is an associative array defining each column in the row.
-     *
-     * @param string $table
-     * @param array $rowValues
-     * @param int $errorCode
-     *
-     * @return int
      */
     private function insertRow(string $table, array $rowValues, int $errorCode): int
     {
@@ -981,10 +898,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     /**
      * Bulk insert some row values, all row must be formatted with the exact same keys and in the same order
      * so that the defined column match the values for each row.
-     *
-     * @param string $table
-     * @param array $multipleRowValues
-     * @param int $errorCode
      */
     private function bulkInsert(string $table, array $multipleRowValues, int $errorCode): void
     {
@@ -1034,11 +947,6 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
 
     /**
      * Replace columns values in every row.
-     *
-     * @param array $rows
-     * @param array $replacements
-     *
-     * @return array
      */
     private function replaceInRows(array $rows, array $replacements): array
     {
@@ -1053,12 +961,7 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
     /**
      * Returns all the columns of a specific table, you can add criteria to filter, prefix is automatically added.
      *
-     * @param string $table
-     * @param array $criteria
-     * @param int $errorCode
      * @param array<string, string|array<string|int>> $orderBy
-     *
-     * @return array
      */
     private function getRows(string $table, array $criteria, int $errorCode, array $orderBy = []): array
     {

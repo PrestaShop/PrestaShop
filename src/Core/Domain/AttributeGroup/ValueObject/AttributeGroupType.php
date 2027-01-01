@@ -25,8 +25,6 @@ class AttributeGroupType
     private $type;
 
     /**
-     * @param string $type
-     *
      * @throws InvalidAttributeGroupTypeException
      */
     public function __construct(string $type)
@@ -36,19 +34,12 @@ class AttributeGroupType
         $this->type = $type;
     }
 
-    /**
-     * @return string
-     */
     public function getValue(): string
     {
         return $this->type;
     }
 
     /**
-     * @param string $type
-     *
-     * @return void
-     *
      * @throws InvalidAttributeGroupTypeException
      */
     private function assertTypeExists(string $type): void

@@ -17,17 +17,11 @@ class DeleteImagesFromTypeCommand
 {
     private ImageTypeId $imageTypeId;
 
-    /**
-     * @param int $imageTypeId
-     */
     public function __construct(int $imageTypeId)
     {
         $this->imageTypeId = new ImageTypeId($imageTypeId);
     }
 
-    /**
-     * @return ImageTypeId
-     */
     public function getImageTypeId(): ImageTypeId
     {
         return $this->imageTypeId;

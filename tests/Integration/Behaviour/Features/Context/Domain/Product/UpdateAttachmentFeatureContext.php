@@ -20,7 +20,6 @@ class UpdateAttachmentFeatureContext extends AbstractProductFeatureContext
     /**
      * @Then product :productReference should have following attachments associated:
      *
-     * @param string $productReference
      * @param AttachmentInformation[] $attachmentsInfo
      *
      * @see transformAttachmentsInfo()
@@ -47,8 +46,6 @@ class UpdateAttachmentFeatureContext extends AbstractProductFeatureContext
     /**
      * @Transform table:attachment reference,title,description,file name,type,size
      *
-     * @param TableNode $tableNode
-     *
      * @return AttachmentInformation[]
      */
     public function transformAttachmentsInformation(TableNode $tableNode): array
@@ -72,8 +69,6 @@ class UpdateAttachmentFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @Then product :productReference should have no attachments associated
-     *
-     * @param string $productReference
      */
     public function assertProductHasNoAttachmentsAssociated(string $productReference)
     {
@@ -88,7 +83,6 @@ class UpdateAttachmentFeatureContext extends AbstractProductFeatureContext
      *
      * attachmentReferences transformation handled by @see StringToArrayTransformContext
      *
-     * @param string $productReference
      * @param string[] $attachmentReferences
      */
     public function setAssociatedProductAttachments(string $productReference, array $attachmentReferences): void
@@ -107,8 +101,6 @@ class UpdateAttachmentFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I remove product :productReference attachments association
-     *
-     * @param string $productReference
      */
     public function removeProductAttachmentsAssociation(string $productReference)
     {

@@ -24,25 +24,10 @@ use PrestaShop\PrestaShop\Core\ExtraProperty\Definition\ExtraPropertyType;
 class EditableExtraPropertyDefinition
 {
     /**
-     * @param int $id
-     * @param string $entityName
      * @param string|null $moduleName Null for core fields; non-null = module-owned (read-only)
-     * @param string $propertyName
-     * @param ExtraPropertyType $type
-     * @param ExtraPropertyScope $scope
-     * @param ExtraPropertySqlIndex $sqlIndex
-     * @param bool $nullable
      * @param int|null $size Varchar size for string fields
-     * @param int|float|string|bool|null $defaultValue
      * @param list<string>|null $enumValues Allowed values for CHOICE type
-     * @param bool $displayFront
-     * @param bool $required
-     * @param string|null $labelWording
-     * @param string|null $labelDomain
-     * @param string|null $descriptionWording
-     * @param string|null $descriptionDomain
      * @param string|null $constraints Validation constraints in the extra property DSL (canonical render, one constraint per line); null = no validation
-     * @param string|null $formType
      * @param array<string, mixed>|null $formOptions
      * @param list<string>|null $associatedForms
      * @param list<string>|null $associatedGrids

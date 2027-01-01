@@ -48,8 +48,6 @@ class PackStockType
     private $value;
 
     /**
-     * @param int $value
-     *
      * @throws ProductPackConstraintException
      */
     public function __construct(int $value)
@@ -57,17 +55,12 @@ class PackStockType
         $this->setStockType($value);
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;
     }
 
     /**
-     * @param int $stockType
-     *
      * @throws ProductPackConstraintException
      */
     private function setStockType(int $stockType): void

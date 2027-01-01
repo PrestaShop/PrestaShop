@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shipment\QueryResult\ShipmentForViewing;
 interface GetShipmentForViewingHandlerInterface
 {
     /**
-     * @param GetShipmentForViewing $query
-     *
      * @return ShipmentForViewing
      */
     public function handle(GetShipmentForViewing $query);

@@ -68,7 +68,6 @@ class AddCmsPageCommand
      * @param string[] $localizedContent
      * @param bool $indexedForSearch
      * @param bool $displayed
-     * @param array $shopAssociation
      *
      * @throws CmsPageCategoryException
      */

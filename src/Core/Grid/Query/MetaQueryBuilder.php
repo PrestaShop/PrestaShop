@@ -32,9 +32,7 @@ final class MetaQueryBuilder extends AbstractDoctrineQueryBuilder
     /**
      * MetaQueryBuilder constructor.
      *
-     * @param Connection $connection
      * @param string $dbPrefix
-     * @param DoctrineSearchCriteriaApplicatorInterface $searchCriteriaApplicator
      * @param int $contextIdLang
      * @param int $contextIdShop
      */
@@ -79,8 +77,6 @@ final class MetaQueryBuilder extends AbstractDoctrineQueryBuilder
 
     /**
      * Gets query builder with common sql for meta table.
-     *
-     * @param array $filters
      *
      * @return \Doctrine\DBAL\Query\QueryBuilder
      */

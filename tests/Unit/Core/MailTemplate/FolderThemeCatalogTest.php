@@ -213,8 +213,6 @@ class FolderThemeCatalogTest extends TestCase
     }
 
     /**
-     * @param LayoutCollectionInterface $collection
-     *
      * @return LayoutInterface[]
      */
     private function filterCoreLayouts(LayoutCollectionInterface $collection)
@@ -231,8 +229,6 @@ class FolderThemeCatalogTest extends TestCase
     }
 
     /**
-     * @param LayoutCollectionInterface $collection
-     *
      * @return LayoutInterface[]
      */
     private function filterModulesLayouts(LayoutCollectionInterface $collection)

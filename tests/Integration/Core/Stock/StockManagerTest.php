@@ -444,8 +444,6 @@ class FakeStockAvailable4759 extends StockAvailable
     }
 
     /**
-     * @param $null_values
-     *
      * @return bool|int|string|void
      */
     public function update($null_values = false)

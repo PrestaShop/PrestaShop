@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\IssueReturnProductCommand;
  */
 interface IssueReturnProductHandlerInterface
 {
-    /**
-     * @param IssueReturnProductCommand $command
-     */
     public function handle(IssueReturnProductCommand $command): void;
 }

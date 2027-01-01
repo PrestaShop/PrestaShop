@@ -240,9 +240,6 @@ class AttachmentCore extends ObjectModel
     }
 
     /**
-     * @param int $productId
-     * @param int $attachmentId
-     *
      * @return bool true if success
      */
     public static function associateProductAttachment(int $productId, int $attachmentId): bool
@@ -340,8 +337,6 @@ class AttachmentCore extends ObjectModel
      * Set products ids of current attachment for association.
      *
      * @param array<int, array{id: int|string }> $products Products ids
-     *
-     * @return bool
      */
     public function setWsProducts(array $products): bool
     {

@@ -17,12 +17,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class DetailsTypeTest extends TestCase
 {
-    /**
-     * @param bool $isFeatureEnabled
-     * @param array $expectedChildren
-     *
-     * @return void
-     */
     #[DataProvider('providerBuildForm')]
     public function testBuildForm(bool $isFeatureEnabled, array $expectedChildren): void
     {

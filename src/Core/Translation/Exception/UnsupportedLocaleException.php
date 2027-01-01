@@ -17,8 +17,6 @@ final class UnsupportedLocaleException extends NotFoundResourceException
     /**
      * @param string $filePath the expected file path of the translations
      * @param string $locale the translation locale
-     *
-     * @return self
      */
     public static function fileNotFound(string $filePath, string $locale): self
     {

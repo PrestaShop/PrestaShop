@@ -29,7 +29,6 @@ class LocalizedTags
     private $tags;
 
     /**
-     * @param int $langId
      * @param string[] $tags
      *
      * @throws ProductConstraintException
@@ -40,17 +39,11 @@ class LocalizedTags
         $this->setTags($tags);
     }
 
-    /**
-     * @return bool
-     */
     public function isEmpty(): bool
     {
         return empty($this->tags);
     }
 
-    /**
-     * @return LanguageId
-     */
     public function getLanguageId(): LanguageId
     {
         return $this->languageId;
@@ -65,8 +58,6 @@ class LocalizedTags
     }
 
     /**
-     * @param array $tags
-     *
      * @throws ProductConstraintException
      */
     private function setTags(array $tags): void
@@ -85,8 +76,6 @@ class LocalizedTags
     }
 
     /**
-     * @param string $tag
-     *
      * @throws ProductConstraintException
      */
     private function assertTagIsValid(string $tag): void

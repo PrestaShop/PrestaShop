@@ -12,8 +12,5 @@ use PrestaShop\PrestaShop\Core\Domain\Shipment\Command\FulfillShipmentCommand;
 
 interface FulfillShipmentCommandHandlerInterface
 {
-    /**
-     * @param FulfillShipmentCommand $command
-     */
     public function handle(FulfillShipmentCommand $command): void;
 }

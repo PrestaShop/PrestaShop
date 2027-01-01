@@ -20,9 +20,6 @@ final class ModuleByNameChoiceProvider implements FormChoiceProviderInterface
      */
     private $installedModules;
 
-    /**
-     * @param ModuleCollection $installedModules
-     */
     public function __construct(ModuleCollection $installedModules)
     {
         $this->installedModules = $installedModules;

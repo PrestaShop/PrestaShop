@@ -62,11 +62,6 @@ class DisabledEndpointsTest extends ApiTestCase
         }
     }
 
-    /**
-     * @param bool $isDebug
-     * @param bool $expectedEndpointStatus
-     * @param bool $forceExperimentalEndpoints
-     */
     #[DataProvider('getConfigurations')]
     public function testDisabledEndpoints(bool $isDebug, bool $forceExperimentalEndpoints, bool $expectedEndpointStatus): void
     {

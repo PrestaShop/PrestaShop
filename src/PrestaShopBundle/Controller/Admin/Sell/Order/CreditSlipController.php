@@ -32,9 +32,6 @@ class CreditSlipController extends PrestaShopAdminController
     /**
      * Show credit slips listing page.
      *
-     * @param Request $request
-     * @param CreditSlipFilters $creditSlipFilters
-     *
      * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
@@ -79,8 +76,6 @@ class CreditSlipController extends PrestaShopAdminController
     /**
      * Generates PDF of requested credit slip by provided id
      *
-     * @param int $creditSlipId
-     *
      * @return Response
      */
     #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))")]
@@ -110,8 +105,6 @@ class CreditSlipController extends PrestaShopAdminController
 
     /**
      * Generates PDF of credit slips found by requested date range
-     *
-     * @param Request $request
      *
      * @return Response
      */

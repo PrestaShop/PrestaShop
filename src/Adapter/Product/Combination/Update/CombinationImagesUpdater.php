@@ -38,8 +38,6 @@ class CombinationImagesUpdater
     }
 
     /**
-     * @param CombinationId $combinationId
-     *
      * @throws DBALException
      * @throws InvalidArgumentException
      */
@@ -52,7 +50,6 @@ class CombinationImagesUpdater
     }
 
     /**
-     * @param CombinationId $combinationId
      * @param ImageId[] $imageIds
      *
      * @throws DBALException

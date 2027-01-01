@@ -41,11 +41,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
         }
     }
 
-    /**
-     * @param string $reference
-     *
-     * @return int
-     */
     protected function referenceToId(string $reference): int
     {
         if (!$this->getSharedStorage()->exists($reference)) {
@@ -57,10 +52,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
 
     /**
      * Same as referenceToId for the identities that are not integers.
-     *
-     * @param string $reference
-     *
-     * @return string
      */
     protected function referenceToUuid(string $reference): string
     {
@@ -72,8 +63,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
     }
 
     /**
-     * @param string $references
-     *
      * @return int[]
      */
     protected function referencesToIds(string $references): array
@@ -99,8 +88,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
     /**
      * Same as referencesToIds for the identities that are not integers.
      *
-     * @param string $references
-     *
      * @return string[]
      */
     protected function referencesToUuids(string $references): array
@@ -123,21 +110,11 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
         return $uuids;
     }
 
-    /**
-     * @param TableNode $tableNode
-     *
-     * @return array
-     */
     protected function localizeByRows(TableNode $tableNode): array
     {
         return $this->parseLocalizedRow($tableNode->getRowsHash());
     }
 
-    /**
-     * @param TableNode $table
-     *
-     * @return array
-     */
     protected function localizeByColumns(TableNode $table): array
     {
         $rows = [];
@@ -153,11 +130,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
         return $rows;
     }
 
-    /**
-     * @param array $row
-     *
-     * @return array
-     */
     protected function parseLocalizedRow(array $row): array
     {
         $parsedRow = [];
@@ -184,11 +156,6 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
         return $parsedRow;
     }
 
-    /**
-     * @param string $localizedValue
-     *
-     * @return array
-     */
     protected function localizeByCell(string $localizedValue): array
     {
         $localizedValues = [];
@@ -202,17 +169,11 @@ abstract class AbstractPrestaShopFeatureContext implements BehatContext
         return $localizedValues;
     }
 
-    /**
-     * @return int
-     */
     protected function getDefaultLangId(): int
     {
         return (int) $this->getConfiguration()->get('PS_LANG_DEFAULT');
     }
 
-    /**
-     * @return int
-     */
     protected function getDefaultShopId(): int
     {
         return (int) $this->getConfiguration()->get('PS_SHOP_DEFAULT');

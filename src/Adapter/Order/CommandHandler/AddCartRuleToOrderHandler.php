@@ -43,10 +43,6 @@ final class AddCartRuleToOrderHandler extends AbstractOrderHandler implements Ad
      */
     private $contextStateManager;
 
-    /**
-     * @param OrderAmountUpdater $orderAmountUpdater
-     * @param ContextStateManager $contextStateManager
-     */
     public function __construct(OrderAmountUpdater $orderAmountUpdater, ContextStateManager $contextStateManager)
     {
         $this->orderAmountUpdater = $orderAmountUpdater;
@@ -76,11 +72,6 @@ final class AddCartRuleToOrderHandler extends AbstractOrderHandler implements Ad
     }
 
     /**
-     * @param AddCartRuleToOrderCommand $command
-     * @param Order $order
-     *
-     * @return void
-     *
      * @throws InvalidCartRuleDiscountValueException
      * @throws OrderException
      * @throws PrestaShopException
@@ -143,8 +134,6 @@ final class AddCartRuleToOrderHandler extends AbstractOrderHandler implements Ad
     }
 
     /**
-     * @param AddCartRuleToOrderCommand $command
-     *
      * @throws InvalidCartRuleDiscountValueException
      */
     private function assertPercentCartRule(AddCartRuleToOrderCommand $command): void
@@ -168,10 +157,6 @@ final class AddCartRuleToOrderHandler extends AbstractOrderHandler implements Ad
     }
 
     /**
-     * @param AddCartRuleToOrderCommand $command
-     * @param Order $order
-     * @param OrderInvoice|null $orderInvoice
-     *
      * @throws InvalidCartRuleDiscountValueException
      */
     private function assertAmountCartRule(AddCartRuleToOrderCommand $command, Order $order, ?OrderInvoice $orderInvoice): void
@@ -213,10 +198,6 @@ final class AddCartRuleToOrderHandler extends AbstractOrderHandler implements Ad
     }
 
     /**
-     * @param AddCartRuleToOrderCommand $command
-     * @param Order $order
-     * @param OrderInvoice|null $orderInvoice
-     *
      * @throws InvalidCartRuleDiscountValueException
      */
     private function assertFreeShippingCartRule(AddCartRuleToOrderCommand $command, Order $order, ?OrderInvoice $orderInvoice): void

@@ -34,7 +34,6 @@ final class GetCmsPageForEditingHandler extends AbstractCmsPageHandler implement
     private $langId;
 
     /**
-     * @param Link $link
      * @param int $langId
      */
     public function __construct(Link $link, $langId)
@@ -44,8 +43,6 @@ final class GetCmsPageForEditingHandler extends AbstractCmsPageHandler implement
     }
 
     /**
-     * @param GetCmsPageForEditing $query
-     *
      * @return EditableCmsPage
      *
      * @throws CmsPageException

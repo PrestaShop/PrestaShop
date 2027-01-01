@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Cart\Command\UpdateCartAddressesCommand;
  */
 interface UpdateCartAddressesHandlerInterface
 {
-    /**
-     * @param UpdateCartAddressesCommand $command
-     */
     public function handle(UpdateCartAddressesCommand $command);
 }

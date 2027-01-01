@@ -63,8 +63,6 @@ class CacheClearLocker
      *
      * @param string $environment Kernel environment (prod, dev, test)
      * @param string $appId Kernel application ID (admin, admin-api, front)
-     *
-     * @return void
      */
     public static function unlock(string $environment, string $appId): void
     {
@@ -84,8 +82,6 @@ class CacheClearLocker
      *
      * @param string $environment Kernel environment (prod, dev, test)
      * @param string $appId Kernel application ID (admin, admin-api, front)
-     *
-     * @return void
      */
     public static function waitUntilUnlocked(string $environment, string $appId): void
     {
@@ -144,8 +140,6 @@ class CacheClearLocker
      *
      * @param string $environment Kernel environment (prod, dev, test)
      * @param string $appId Kernel application ID (admin, admin-api, front)
-     *
-     * @return string
      */
     protected static function getClearCacheLockPath(string $environment, string $appId): string
     {

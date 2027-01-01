@@ -19,9 +19,6 @@ final class BulkCountryException extends CountryException implements BulkCommand
 
     /**
      * @param Throwable[] $exceptions
-     * @param string $message
-     * @param int $code
-     * @param Throwable|null $previous
      */
     public function __construct(
         private readonly array $exceptions,

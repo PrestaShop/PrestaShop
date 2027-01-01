@@ -19,8 +19,6 @@ abstract class AbstractCmsPageCategoryCommand
     /**
      * Checks if given names matches pattern.
      *
-     * @param array $names
-     *
      * @throws CmsPageCategoryConstraintException
      */
     protected function assertCategoryName(array $names)
@@ -33,8 +31,6 @@ abstract class AbstractCmsPageCategoryCommand
     }
 
     /**
-     * @param array $localisedMetaTitles
-     *
      * @throws CmsPageCategoryConstraintException
      */
     protected function assertIsGenericNameForMetaTitle(array $localisedMetaTitles)
@@ -47,8 +43,6 @@ abstract class AbstractCmsPageCategoryCommand
     }
 
     /**
-     * @param array $localisedMetaDescription
-     *
      * @throws CmsPageCategoryConstraintException
      */
     protected function assertIsGenericNameForMetaDescription(array $localisedMetaDescription)
@@ -61,8 +55,6 @@ abstract class AbstractCmsPageCategoryCommand
     }
 
     /**
-     * @param array $localisedNames
-     *
      * @return bool|string
      */
     private function assertIsGenericName(array $localisedNames)

@@ -52,8 +52,6 @@ class PdfOrderReturnControllerCore extends FrontController
     }
 
     /**
-     * @return void
-     *
      * @throws PrestaShopException
      */
     public function display(): void

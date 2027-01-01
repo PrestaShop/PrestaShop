@@ -24,9 +24,6 @@ final class SetRelatedProductsHandler implements SetRelatedProductsHandlerInterf
      */
     private $relatedProductsUpdater;
 
-    /**
-     * @param RelatedProductsUpdater $relatedProductsUpdater
-     */
     public function __construct(
         RelatedProductsUpdater $relatedProductsUpdater
     ) {

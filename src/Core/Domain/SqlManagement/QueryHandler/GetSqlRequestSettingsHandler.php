@@ -20,9 +20,6 @@ final class GetSqlRequestSettingsHandler implements GetSqlRequestSettingsHandler
 {
     private ConfigurationInterface $configuration;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(ConfigurationInterface $configuration)
     {
         $this->configuration = $configuration;
@@ -44,10 +41,6 @@ final class GetSqlRequestSettingsHandler implements GetSqlRequestSettingsHandler
 
     /**
      * File encodings are saved as integer values in databases.
-     *
-     * @param int|null $rawValue
-     *
-     * @return string
      */
     private function getFileEncoding(?int $rawValue): string
     {

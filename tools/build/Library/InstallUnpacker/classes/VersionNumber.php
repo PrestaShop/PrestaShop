@@ -91,8 +91,6 @@ class VersionNumber
     }
 
     /**
-     * @param VersionNumber $otherNumber
-     *
      * @return int 1 if this version number is higher, -1 if lower, 0 if equal
      */
     public function compare(VersionNumber $otherNumber)

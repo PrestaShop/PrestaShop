@@ -72,11 +72,6 @@ class DisablingSwitchExtension extends AbstractTypeExtension
         }
     }
 
-    /**
-     * @param FormView $view
-     * @param FormInterface $form
-     * @param array $options
-     */
     public function buildView(FormView $view, FormInterface $form, array $options): void
     {
         $switchableParent = $this->getSwitchableParent($form);
@@ -101,9 +96,6 @@ class DisablingSwitchExtension extends AbstractTypeExtension
         }
     }
 
-    /**
-     * @param OptionsResolver $resolver
-     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver
@@ -147,10 +139,6 @@ class DisablingSwitchExtension extends AbstractTypeExtension
     /**
      * Go up in the form parents until a collection is detected, if the rendered form name matches the prototype_name
      * config from the parent, it means the prototype is being rendered not an actual form field.
-     *
-     * @param FormInterface $form
-     *
-     * @return bool
      */
     private function isRenderingPrototype(FormInterface $form): bool
     {
@@ -171,10 +159,6 @@ class DisablingSwitchExtension extends AbstractTypeExtension
      * The switch option may be defined on a compound input, so we need to get back the parent with the option to get
      * back the appropriate options and be able to check the disabled status even for children. For non-compound forms
      * the switchable parent is actually itself.
-     *
-     * @param FormInterface $form
-     *
-     * @return FormInterface|null
      */
     private function getSwitchableParent(FormInterface $form): ?FormInterface
     {

@@ -15,8 +15,5 @@ namespace PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject;
  */
 interface ShopIdInterface
 {
-    /**
-     * @return int
-     */
     public function getValue(): int;
 }

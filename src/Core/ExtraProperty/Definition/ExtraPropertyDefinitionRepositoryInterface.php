@@ -52,8 +52,6 @@ interface ExtraPropertyDefinitionRepositoryInterface
      * @param string $entityName Normalized entity name
      * @param string|null $moduleName Module technical name, or null for core fields
      * @param string $fieldName Property name
-     *
-     * @return ExtraPropertyDefinition|null
      */
     public function findDefinitionByModuleAndField(
         string $entityName,
@@ -70,8 +68,6 @@ interface ExtraPropertyDefinitionRepositoryInterface
      * findDefinitionByModuleAndField(). Write-path callers should use
      * getUnprotectedDefinitionById() instead, which also enforces the module-owned guard.
      *
-     * @param int $id
-     *
      * @return ExtraPropertyDefinition|null null when no row matches this id
      */
     public function getDefinitionById(int $id): ?ExtraPropertyDefinition;
@@ -82,8 +78,6 @@ interface ExtraPropertyDefinitionRepositoryInterface
      * Centralizes the "not found" / "module owned" guard that every BO write handler
      * (Delete, Edit) needs before mutating a definition, so callers get a single call
      * instead of repeating both checks.
-     *
-     * @param int $id
      *
      * @throws ExtraPropertyDefinitionNotFoundException When no row matches this id
      * @throws ProtectedModuleExtraPropertyDefinitionException When the definition is owned by a module

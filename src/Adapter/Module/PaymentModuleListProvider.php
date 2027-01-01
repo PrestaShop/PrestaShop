@@ -30,11 +30,6 @@ final class PaymentModuleListProvider implements PaymentModuleListProviderInterf
      */
     private $shopId;
 
-    /**
-     * @param ModuleRepositoryInterface $moduleRepository
-     * @param ModuleEntityRepository $moduleEntityRepository
-     * @param int $shopId
-     */
     public function __construct(
         ModuleRepositoryInterface $moduleRepository,
         ModuleEntityRepository $moduleEntityRepository,

@@ -201,11 +201,6 @@ class NullDateTime extends DateTimeImmutable
         throw self::buildUnusableMethodException('createFromInterface');
     }
 
-    /**
-     * @param string $method
-     *
-     * @return RuntimeException
-     */
     private static function buildUnusableMethodException(string $method): RuntimeException
     {
         return new RuntimeException(sprintf(

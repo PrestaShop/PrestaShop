@@ -15,8 +15,5 @@ use PrestaShop\PrestaShop\Core\Domain\Shipment\Command\SwitchShipmentCarrierComm
  */
 interface SwitchShipmentCarrierHandlerInterface
 {
-    /**
-     * @param SwitchShipmentCarrierCommand $command
-     */
     public function handle(SwitchShipmentCarrierCommand $command): void;
 }

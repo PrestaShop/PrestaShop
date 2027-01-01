@@ -96,11 +96,6 @@ class UpdateStockFeatureContext extends AbstractProductFeatureContext
         }
     }
 
-    /**
-     * @param string $productReference
-     * @param TableNode $table
-     * @param ShopConstraint $shopConstraint
-     */
     private function updateProductStock(
         string $productReference,
         TableNode $table,
@@ -123,7 +118,6 @@ class UpdateStockFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @param array<string, mixed> $data
-     * @param UpdateProductStockAvailableCommand $command
      */
     private function setUpdateStockCommandData(array $data, UpdateProductStockAvailableCommand $command): void
     {

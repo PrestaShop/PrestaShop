@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\BulkChangeOrderStatusCommand
  */
 interface BulkChangeOrderStatusHandlerInterface
 {
-    /**
-     * @param BulkChangeOrderStatusCommand $command
-     */
     public function handle(BulkChangeOrderStatusCommand $command);
 }

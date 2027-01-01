@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\ImageSettings\Command\DeleteImagesFromType
  */
 interface DeleteImagesFromTypeHandlerInterface
 {
-    /**
-     * @param DeleteImagesFromTypeCommand $command
-     */
     public function handle(DeleteImagesFromTypeCommand $command): void;
 }

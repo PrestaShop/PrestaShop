@@ -42,12 +42,6 @@ class ProductLightGridDataFactoryDecorator implements GridDataFactoryInterface
      */
     private $stockManagementEnabled;
 
-    /**
-     * @param GridDataFactoryInterface $productGridDataFactory
-     * @param Repository $localeRepository
-     * @param string $contextLocale
-     * @param int $defaultCurrencyId
-     */
     public function __construct(
         GridDataFactoryInterface $productGridDataFactory,
         Repository $localeRepository,
@@ -64,8 +58,6 @@ class ProductLightGridDataFactoryDecorator implements GridDataFactoryInterface
     }
 
     /**
-     * @param SearchCriteriaInterface $searchCriteria
-     *
      * @return GridData
      */
     public function getData(SearchCriteriaInterface $searchCriteria)
@@ -83,10 +75,6 @@ class ProductLightGridDataFactoryDecorator implements GridDataFactoryInterface
 
     /**
      * Applies modifications for product grid.
-     *
-     * @param array $products
-     *
-     * @return array
      */
     private function applyModification(array $products): array
     {

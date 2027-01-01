@@ -172,9 +172,6 @@ class TagController extends PrestaShopAdminController
         return $tagIds;
     }
 
-    /**
-     * @return array
-     */
     protected function getToolbarButtons(): array
     {
         $toolbarButtons = [];

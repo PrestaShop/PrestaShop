@@ -419,8 +419,6 @@ class CategoryCore extends ObjectModel
 
     /**
      * Resets all entries where this category was used as a redirection target
-     *
-     * @return bool
      */
     public function deleteRedirections(): bool
     {
@@ -660,10 +658,6 @@ class CategoryCore extends ObjectModel
     }
 
     /**
-     * @param int $categoryId
-     *
-     * @return int
-     *
      * @throws PrestaShopDatabaseException
      */
     public static function getParentId(int $categoryId): int
@@ -1642,8 +1636,6 @@ class CategoryCore extends ObjectModel
      *
      * @param int[] $categoryIds
      *
-     * @return bool
-     *
      * @throws PrestaShopDatabaseException
      */
     public static function categoriesExists(array $categoryIds): bool
@@ -2412,8 +2404,6 @@ class CategoryCore extends ObjectModel
     /**
      * Add some categories to a shop.
      *
-     * @param array $categories
-     *
      * @return bool Indicates whether the Categories were successfully added to the given Shop
      */
     public static function addToShop(array $categories, $idShop)
@@ -2456,17 +2446,12 @@ class CategoryCore extends ObjectModel
     /**
      * Indicates whether a category is ROOT for the shop.
      * The root category is the one with no parent. It's a virtual category.
-     *
-     * @return bool
      */
     public function isRootCategory(): bool
     {
         return 0 === (int) $this->id_parent;
     }
 
-    /**
-     * @return string
-     */
     private function getGroupsCacheId(): string
     {
         return 'Category::getGroups_' . (int) $this->id;

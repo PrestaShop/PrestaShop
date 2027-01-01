@@ -32,8 +32,6 @@ class SupplierRepository
     private $tablePrefix;
 
     /**
-     * @param Connection $connection
-     * @param ContextAdapter $contextAdapter
      * @param string $tablePrefix
      *
      * @throws NotImplementedException

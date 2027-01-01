@@ -31,7 +31,6 @@ final class ManufacturerFormDataProvider implements FormDataProviderInterface
     private $defaultShopAssociation;
 
     /**
-     * @param CommandBusInterface $bus
      * @param bool $multistoreEnabled
      * @param int[] $defaultShopAssociation
      */

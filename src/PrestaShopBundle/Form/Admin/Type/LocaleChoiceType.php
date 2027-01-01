@@ -40,8 +40,6 @@ class LocaleChoiceType extends AbstractType
 
     /**
      * Get locales to be used in form type.
-     *
-     * @return array
      */
     protected function getLocaleChoices(): array
     {

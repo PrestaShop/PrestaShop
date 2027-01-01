@@ -87,9 +87,6 @@ class ContainerBuilder
         return self::$containers[$containerName];
     }
 
-    /**
-     * @param EnvironmentInterface $environment
-     */
     public function __construct(EnvironmentInterface $environment)
     {
         $this->environment = $environment;
@@ -194,8 +191,6 @@ class ContainerBuilder
     }
 
     /**
-     * @param LegacyContainerBuilder $container
-     *
      * @throws Exception
      */
     private function loadServicesFromConfig(LegacyContainerBuilder $container)
@@ -215,8 +210,6 @@ class ContainerBuilder
      * Needs to be done as earlier as possible in application lifecycle. Unfortunately this can't
      * be done in a compiler pass because they are only executed on compilation and this needs to
      * be done at each container instanciation.
-     *
-     * @param array $installedModules
      *
      * @throws Exception
      */

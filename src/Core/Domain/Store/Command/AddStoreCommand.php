@@ -50,8 +50,6 @@ class AddStoreCommand
     /**
      * @param array<int, string> $localizedNames
      * @param array<int, string> $localizedAddress1
-     * @param int $countryId
-     * @param string $city
      */
     public function __construct(
         array $localizedNames,

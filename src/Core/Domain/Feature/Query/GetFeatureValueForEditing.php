@@ -22,8 +22,6 @@ class GetFeatureValueForEditing
     private $featureValueId;
 
     /**
-     * @param int $featureValueId
-     *
      * @throws InvalidFeatureValueIdException
      */
     public function __construct(int $featureValueId)
@@ -31,9 +29,6 @@ class GetFeatureValueForEditing
         $this->featureValueId = new FeatureValueId($featureValueId);
     }
 
-    /**
-     * @return FeatureValueId
-     */
     public function getFeatureValueId(): FeatureValueId
     {
         return $this->featureValueId;

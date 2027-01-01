@@ -41,8 +41,6 @@ final class BulkUpdateDiscountsStatusHandler extends AbstractBulkCommandHandler 
     /**
      * @param DiscountId $id
      * @param BulkUpdateDiscountsStatusCommand $command
-     *
-     * @return void
      */
     protected function handleSingleAction(mixed $id, mixed $command): void
     {

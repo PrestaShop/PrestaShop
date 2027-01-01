@@ -29,8 +29,6 @@ class TranslationFinder
      * @param string $locale the Symfony (not the PrestaShop one) locale
      * @param string|null $pattern a regular expression
      *
-     * @return MessageCatalogue
-     *
      * @throws FileNotFoundException
      */
     public function getCatalogueFromPaths(array $paths, string $locale, ?string $pattern = null): MessageCatalogue
@@ -40,11 +38,6 @@ class TranslationFinder
         return $this->buildCatalogueFromFiles($translationFiles, $locale);
     }
 
-    /**
-     * @param MessageCatalogueInterface $catalogue
-     *
-     * @return MessageCatalogue
-     */
     private function removeTrailingLocaleFromDomains(MessageCatalogueInterface $catalogue): MessageCatalogue
     {
         $messages = $catalogue->all();
@@ -65,9 +58,6 @@ class TranslationFinder
 
     /**
      * @param string[] $paths
-     * @param string|null $pattern
-     *
-     * @return Finder
      *
      * @throws FileNotFoundException
      */
@@ -92,12 +82,6 @@ class TranslationFinder
         return $translationFiles;
     }
 
-    /**
-     * @param Finder $translationFiles
-     * @param string $locale
-     *
-     * @return MessageCatalogue
-     */
     private function buildCatalogueFromFiles(Finder $translationFiles, string $locale): MessageCatalogue
     {
         $messageCatalogue = new MessageCatalogue($locale);
@@ -118,12 +102,6 @@ class TranslationFinder
         return $messageCatalogue;
     }
 
-    /**
-     * @param SplFileInfo $file
-     * @param string $locale
-     *
-     * @return string
-     */
     private function getDomainFromFile(SplFileInfo $file, string $locale): string
     {
         $basename = $file->getBasename('.xlf');

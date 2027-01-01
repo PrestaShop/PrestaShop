@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Product\SpecificPrice\Command\EditSpecific
  */
 interface EditSpecificPriceHandlerInterface
 {
-    /**
-     * @param EditSpecificPriceCommand $command
-     */
     public function handle(EditSpecificPriceCommand $command): void;
 }

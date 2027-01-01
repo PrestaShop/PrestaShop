@@ -25,9 +25,6 @@ class LowStockThreshold
         $this->value = $thresholdValue;
     }
 
-    /**
-     * @return int
-     */
     public function getValue(): int
     {
         return $this->value;

@@ -20,9 +20,6 @@ class ProfileChoiceType extends AbstractType
      */
     private $profileChoices;
 
-    /**
-     * @param array $profileChoices
-     */
     public function __construct(array $profileChoices)
     {
         $this->profileChoices = $profileChoices;

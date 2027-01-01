@@ -24,8 +24,6 @@ use PrestaShop\PrestaShop\Core\Util\DateTime\DateTime as DateTimeUtils;
 final class GetCatalogPriceRuleForEditingHandler extends AbstractCatalogPriceRuleHandler implements GetCatalogPriceRuleForEditingHandlerInterface
 {
     /**
-     * @param GetCatalogPriceRuleForEditing $query
-     *
      * @return EditableCatalogPriceRule
      */
     public function handle(GetCatalogPriceRuleForEditing $query): EditableCatalogPriceRule

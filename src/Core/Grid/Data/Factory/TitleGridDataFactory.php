@@ -35,11 +35,6 @@ class TitleGridDataFactory implements GridDataFactoryInterface
      */
     private $titleImageThumbnailProvider;
 
-    /**
-     * @param GridDataFactoryInterface $doctrineTitleDataFactory
-     * @param TranslatorInterface $translator
-     * @param ImageProviderInterface $titleImageThumbnailProvider
-     */
     public function __construct(
         GridDataFactoryInterface $doctrineTitleDataFactory,
         TranslatorInterface $translator,
@@ -68,11 +63,6 @@ class TitleGridDataFactory implements GridDataFactoryInterface
         );
     }
 
-    /**
-     * @param array $titles
-     *
-     * @return array
-     */
     private function applyModification(array $titles): array
     {
         foreach ($titles as $i => $title) {

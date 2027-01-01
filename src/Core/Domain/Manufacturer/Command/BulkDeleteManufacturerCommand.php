@@ -38,8 +38,6 @@ class BulkDeleteManufacturerCommand
     }
 
     /**
-     * @param array $manufacturerIds
-     *
      * @throws ManufacturerConstraintException
      */
     private function setManufacturerIds(array $manufacturerIds)

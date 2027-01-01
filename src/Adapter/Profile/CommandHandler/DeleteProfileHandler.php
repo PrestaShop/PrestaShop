@@ -37,7 +37,6 @@ final class DeleteProfileHandler extends AbstractProfileHandler implements Delet
 
     /**
      * @param int $superAdminProfileId
-     * @param ContextEmployeeProviderInterface $contextEmployeeProvider
      */
     public function __construct($superAdminProfileId, ContextEmployeeProviderInterface $contextEmployeeProvider)
     {

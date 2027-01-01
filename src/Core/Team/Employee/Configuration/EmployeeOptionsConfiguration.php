@@ -24,9 +24,6 @@ final class EmployeeOptionsConfiguration implements DataConfigurationInterface
      */
     private $optionsChecker;
 
-    /**
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(ConfigurationInterface $configuration, OptionsCheckerInterface $optionsChecker)
     {
         $this->configuration = $configuration;

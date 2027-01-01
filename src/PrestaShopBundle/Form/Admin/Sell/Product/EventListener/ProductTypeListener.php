@@ -27,9 +27,6 @@ class ProductTypeListener implements EventSubscriberInterface
      */
     private $hookInformationProvider;
 
-    /**
-     * @param HookInformationProvider $hookInformationProvider
-     */
     public function __construct(HookInformationProvider $hookInformationProvider)
     {
         $this->hookInformationProvider = $hookInformationProvider;
@@ -46,9 +43,6 @@ class ProductTypeListener implements EventSubscriberInterface
         ];
     }
 
-    /**
-     * @param FormEvent $event
-     */
     public function adaptProductForm(FormEvent $event): void
     {
         $data = $event->getData();

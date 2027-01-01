@@ -13,8 +13,5 @@ use PrestaShop\PrestaShop\Core\Domain\Order\Command\SendProcessOrderEmailCommand
  */
 interface SendProcessOrderEmailHandlerInterface
 {
-    /**
-     * @param SendProcessOrderEmailCommand $command
-     */
     public function handle(SendProcessOrderEmailCommand $command): void;
 }

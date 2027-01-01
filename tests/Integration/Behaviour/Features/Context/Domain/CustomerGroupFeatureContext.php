@@ -41,9 +41,6 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
     /**
      * @When I create a customer group :customerGroupReference with the following details:
      *
-     * @param string $customerGroupReference
-     * @param TableNode $tableNode
-     *
      * @throws Exception
      */
     public function createCustomerGroupUsingCommand(string $customerGroupReference, TableNode $tableNode)
@@ -69,9 +66,6 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I update customer group :customerGroupReference with the following details:
-     *
-     * @param string $customerGroupReference
-     * @param TableNode $tableNode
      *
      * @throws Exception
      */
@@ -276,8 +270,6 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete customer group :customerGroupReference
-     *
-     * @param string $customerGroupReference
      */
     public function deleteCustomerGroupUsingCommand(string $customerGroupReference)
     {
@@ -479,11 +471,6 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
         Assert::assertNotNull($caughtException, sprintf('Customer group %s should not exist', $customerGroupReference));
     }
 
-    /**
-     * @param string $customerGroupReference
-     *
-     * @return EditableCustomerGroup
-     */
     private function getCustomerGroupForEditing(string $customerGroupReference): EditableCustomerGroup
     {
         return $this->getQueryBus()->handle(new GetCustomerGroupForEditing($this->getSharedStorage()->get($customerGroupReference), null));

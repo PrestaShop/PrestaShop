@@ -35,17 +35,11 @@ interface ExtraPropertyDefinitionWriterInterface
      * a non-empty list = the stored rows are replaced.
      *
      * @param ExtraPropertyDefinition $definition Typed definition as declared by the module
-     *
-     * @return int|false
      */
     public function save(ExtraPropertyDefinition $definition): int|false;
 
     /**
      * Deletes one definition row by primary key.
-     *
-     * @param int $id
-     *
-     * @return bool
      */
     public function delete(int $id): bool;
 
@@ -54,8 +48,6 @@ interface ExtraPropertyDefinitionWriterInterface
      *
      * The repository resolves the primary key internally from the definition's
      * (entity_name, module_name, property_name) combination — unique across scopes.
-     *
-     * @param ExtraPropertyDefinition $definition
      *
      * @return bool True on success — including when no matching row exists (already deleted);
      *              false only when the delete statement itself fails

@@ -23,9 +23,6 @@ class UpcTest extends TestCase
         Assert::assertSame('12345678901', $reference->getValue());
     }
 
-    /**
-     * @param string $value
-     */
     #[DataProvider('getInvalidValues')]
     public function testItThrowsExceptionWhenInvalidValueIsProvided(string $value): void
     {
@@ -35,9 +32,6 @@ class UpcTest extends TestCase
         new Upc($value);
     }
 
-    /**
-     * @return Generator
-     */
     public static function getInvalidValues(): Generator
     {
         yield ['1234567890013'];

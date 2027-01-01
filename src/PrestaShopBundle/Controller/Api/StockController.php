@@ -32,8 +32,6 @@ class StockController extends ApiController
     }
 
     /**
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     public function listProductsAction(Request $request)
@@ -68,8 +66,6 @@ class StockController extends ApiController
     }
 
     /**
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     public function editProductAction(Request $request)
@@ -101,8 +97,6 @@ class StockController extends ApiController
     }
 
     /**
-     * @param Request $request
-     *
      * @return JsonResponse
      */
     public function bulkEditProductsAction(Request $request)
@@ -130,8 +124,6 @@ class StockController extends ApiController
     }
 
     /**
-     * @param Request $request
-     *
      * @return CsvResponse|JsonResponse
      */
     public function listProductsExportAction(Request $request)
@@ -173,11 +165,6 @@ class StockController extends ApiController
             ->setFileName('stock_' . date('Y-m-d_His') . '.csv');
     }
 
-    /**
-     * @param Request $request
-     *
-     * @return void
-     */
     private function guardAgainstMissingDeltaParameter(Request $request): void
     {
         $message = 'The "delta" parameter is required';
@@ -193,12 +180,6 @@ class StockController extends ApiController
         }
     }
 
-    /**
-     * @param string $content
-     * @param string $message
-     *
-     * @return array
-     */
     private function guardAgainstInvalidRequestContent(string $content, string $message): array
     {
         $decodedContent = $this->guardAgainstInvalidJsonBody($content);
@@ -210,9 +191,6 @@ class StockController extends ApiController
         return $decodedContent;
     }
 
-    /**
-     * @param Request $request
-     */
     private function guardAgainstInvalidBulkEditionRequest(Request $request): void
     {
         if (strlen($request->getContent()) == 0) {
@@ -224,9 +202,6 @@ class StockController extends ApiController
         $this->guardAgainstMissingParametersInBulkEditionRequest($request);
     }
 
-    /**
-     * @param Request $request
-     */
     private function guardAgainstMissingParametersInBulkEditionRequest(Request $request): void
     {
         $decodedContent = $this->guardAgainstInvalidJsonBody($request->getContent());

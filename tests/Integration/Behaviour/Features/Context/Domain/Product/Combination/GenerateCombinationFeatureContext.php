@@ -22,9 +22,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
 {
     /**
      * @When I generate combinations for product :productReference using following attributes:
-     *
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function generateCombinationsForDefaultShop(string $productReference, TableNode $table): void
     {
@@ -34,10 +31,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
     /**
      * @When I generate combinations in shop :shopReference for product :productReference using following attributes:
      * @When I generate combinations for product :productReference in shop :shopReference using following attributes:
-     *
-     * @param string $shopReference
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function generateCombinationsForShop(string $shopReference, string $productReference, TableNode $table): void
     {
@@ -50,10 +43,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
 
     /**
      * @When I generate combinations for product :productReference in shops :shopReferences using following attributes:
-     *
-     * @param string $shopReferences
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function generateCombinationsForShopCollection(string $shopReferences, string $productReference, TableNode $table): void
     {
@@ -66,9 +55,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
 
     /**
      * @When I generate combinations for product :productReference in all shops using following attributes:
-     *
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function generateCombinationsForAllShops(string $productReference, TableNode $table): void
     {
@@ -81,9 +67,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
 
     /**
      * @Then combination :combinationReference should be named :combinationName
-     *
-     * @param string $combinationReference
-     * @param string $combinationName
      */
     public function assertCombinationName(string $combinationReference, string $combinationName): void
     {
@@ -102,9 +85,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
 
     /**
      * @Then product :productReference default combination should be :combinationReference
-     *
-     * @param string $productReference
-     * @param string $combinationReference
      */
     public function assertDefaultCombinationForDefaultShop(string $productReference, string $combinationReference): void
     {
@@ -113,10 +93,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
 
     /**
      * @Then product :productReference default combination for shop :shopReference should be :combinationReference
-     *
-     * @param string $productReference
-     * @param string $shopReference
-     * @param string $combinationReference
      */
     public function assertDefaultCombinationForShop(
         string $productReference,
@@ -130,11 +106,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
         );
     }
 
-    /**
-     * @param string $productReference
-     * @param string $combinationReference
-     * @param int $shopId
-     */
     private function assertDefaultCombination(
         string $productReference,
         string $combinationReference,
@@ -157,8 +128,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
     /**
      * @Given product :productReference should not have a default combination
      * @Given product :productReference does not have a default combination
-     *
-     * @param string $productReference
      */
     public function assertProductHasNoCachedDefaultCombination(string $productReference): void
     {
@@ -167,8 +136,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
 
     /**
      * @Given product :productReference should not have a default combination for shop ":shopReference"
-     *
-     * @param string $productReference
      */
     public function assertProductHasNoCachedDefaultCombinationForShop(string $productReference, string $shopReference): void
     {
@@ -179,10 +146,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
         );
     }
 
-    /**
-     * @param string $productReference
-     * @param int $combinationId
-     */
     private function assertCachedDefaultCombinationId(string $productReference, int $combinationId, int $shopId): void
     {
         $product = new Product(
@@ -199,11 +162,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
         );
     }
 
-    /**
-     * @param array $groupedReferences
-     *
-     * @return array
-     */
     private function parseGroupedAttributeIds(array $groupedReferences): array
     {
         $groupedAttributeIds = [];
@@ -219,11 +177,6 @@ class GenerateCombinationFeatureContext extends AbstractCombinationFeatureContex
         return $groupedAttributeIds;
     }
 
-    /**
-     * @param string $productReference
-     * @param TableNode $table
-     * @param ShopConstraint $shopConstraint
-     */
     private function generateCombinations(string $productReference, TableNode $table, ShopConstraint $shopConstraint): void
     {
         $tableData = $table->getRowsHash();

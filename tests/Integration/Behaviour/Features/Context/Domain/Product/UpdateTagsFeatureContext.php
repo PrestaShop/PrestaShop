@@ -21,9 +21,6 @@ class UpdateTagsFeatureContext extends AbstractProductFeatureContext
 {
     /**
      * @When I update product :productReference tags with following values:
-     *
-     * @param string $productReference
-     * @param TableNode $table
      */
     public function updateProductTags(string $productReference, TableNode $table): void
     {
@@ -44,8 +41,6 @@ class UpdateTagsFeatureContext extends AbstractProductFeatureContext
 
     /**
      * @When I remove all product :productReference tags
-     *
-     * @param string $productReference
      */
     public function removeAllTags(string $productReference)
     {

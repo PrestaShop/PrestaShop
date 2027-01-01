@@ -46,11 +46,7 @@ final class FormHandler implements FormHandlerInterface
     private $extraPropertiesFormDataPersister;
 
     /**
-     * @param FormDataHandlerInterface $dataHandler
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param TranslatorInterface $translator
      * @param bool $isDemoModeEnabled
-     * @param ExtraPropertiesFormDataPersister $extraPropertiesFormDataPersister
      */
     public function __construct(
         FormDataHandlerInterface $dataHandler,
@@ -83,7 +79,6 @@ final class FormHandler implements FormHandlerInterface
     }
 
     /**
-     * @param FormInterface $form
      * @param int|null $id
      *
      * @return FormHandlerResultInterface
@@ -116,7 +111,6 @@ final class FormHandler implements FormHandlerInterface
     }
 
     /**
-     * @param FormInterface $form
      * @param int $id
      *
      * @return FormHandlerResultInterface
@@ -150,8 +144,6 @@ final class FormHandler implements FormHandlerInterface
     }
 
     /**
-     * @param FormInterface $form
-     *
      * @return FormHandlerResult
      */
     private function handleFormCreate(FormInterface $form)

@@ -22,12 +22,6 @@ class NullDispatcher implements EventDispatcherInterface, HookDispatcherInterfac
     {
     }
 
-    /**
-     * @param object $event
-     * @param string|null $eventName
-     *
-     * @return object
-     */
     public function dispatch(object $event, ?string $eventName = null): object
     {
         return $event;
@@ -75,8 +69,6 @@ class NullDispatcher implements EventDispatcherInterface, HookDispatcherInterfac
     }
 
     /**
-     * @param HookInterface $hook
-     *
      * @return RenderedHookInterface|void
      */
     public function dispatchRendering(HookInterface $hook)
@@ -85,7 +77,6 @@ class NullDispatcher implements EventDispatcherInterface, HookDispatcherInterfac
 
     /**
      * @param string $hookName
-     * @param array $hookParameters
      *
      * @return RenderedHookInterface|void
      */

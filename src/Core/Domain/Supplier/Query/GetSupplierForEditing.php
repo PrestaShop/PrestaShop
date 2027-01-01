@@ -21,8 +21,6 @@ class GetSupplierForEditing
     private $supplierId;
 
     /**
-     * @param int $supplierId
-     *
      * @throws SupplierException
      */
     public function __construct(int $supplierId)

@@ -28,17 +28,11 @@ class UninstallModuleCommand
         $this->technicalName = new ModuleTechnicalName($technicalName);
     }
 
-    /**
-     * @return ModuleTechnicalName
-     */
     public function getTechnicalName(): ModuleTechnicalName
     {
         return $this->technicalName;
     }
 
-    /**
-     * @return bool
-     */
     public function deleteFiles(): bool
     {
         return $this->deleteFiles;

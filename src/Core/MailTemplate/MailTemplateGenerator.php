@@ -30,10 +30,6 @@ class MailTemplateGenerator
     /** @var Filesystem */
     private $fileSystem;
 
-    /**
-     * @param MailTemplateRendererInterface $renderer
-     * @param LoggerInterface|null $logger
-     */
     public function __construct(
         MailTemplateRendererInterface $renderer,
         ?LoggerInterface $logger = null
@@ -44,8 +40,6 @@ class MailTemplateGenerator
     }
 
     /**
-     * @param ThemeInterface $theme
-     * @param LanguageInterface $language
      * @param string $coreOutputFolder
      * @param string $modulesOutputFolder
      * @param bool $overwriteTemplates [default=false]
@@ -104,7 +98,6 @@ class MailTemplateGenerator
     }
 
     /**
-     * @param LayoutInterface $layout
      * @param string $templateType
      * @param string $outputFolder
      *

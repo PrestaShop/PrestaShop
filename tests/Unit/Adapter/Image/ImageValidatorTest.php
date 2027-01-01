@@ -32,10 +32,6 @@ class ImageValidatorTest extends TestCase
         $this->imageValidator = new ImageValidator($iniConfiguration->getUploadMaxSizeInBytes());
     }
 
-    /**
-     * @param string $filePath
-     * @param int $maxUploadSize
-     */
     #[DataProvider('getInvalidMaxUploadSizesForFile')]
     public function testItThrowsExceptionWhenFileSizeIsLargerThanMaxUploadSize(string $filePath, int $maxUploadSize)
     {
@@ -47,9 +43,6 @@ class ImageValidatorTest extends TestCase
     }
 
     /**
-     * @param string $filePath
-     * @param array|null $allowedTypes
-     *
      * @throws UploadedImageConstraintException
      * @throws ImageUploadException
      */
@@ -62,9 +55,6 @@ class ImageValidatorTest extends TestCase
         $this->imageValidator->assertIsValidImageType($filePath, $allowedTypes);
     }
 
-    /**
-     * @param string $filePath
-     */
     #[DataProvider('getInvalidPathsToAFile')]
     public function testItThrowsExceptionWhenFileDoesNotExistByProvidedPath(string $filePath): void
     {

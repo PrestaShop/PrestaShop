@@ -29,10 +29,6 @@ class GetProductCustomizationFields
      */
     private $shopConstraint;
 
-    /**
-     * @param int $productId
-     * @param ShopConstraint $shopConstraint
-     */
     public function __construct(
         int $productId,
         ShopConstraint $shopConstraint
@@ -42,17 +38,11 @@ class GetProductCustomizationFields
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

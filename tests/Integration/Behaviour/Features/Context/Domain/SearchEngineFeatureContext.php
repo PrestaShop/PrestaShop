@@ -26,9 +26,6 @@ class SearchEngineFeatureContext extends AbstractDomainFeatureContext
 {
     /**
      * @When I add a new search engine :searchEngineReference with following properties:
-     *
-     * @param string $searchEngineReference
-     * @param TableNode $table
      */
     public function createSearchEngine(string $searchEngineReference, TableNode $table): void
     {
@@ -44,9 +41,6 @@ class SearchEngineFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I edit the search engine :searchEngineReference with following properties:
-     *
-     * @param string $searchEngineReference
-     * @param TableNode $table
      */
     public function editSearchEngine(string $searchEngineReference, TableNode $table): void
     {
@@ -71,8 +65,6 @@ class SearchEngineFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete the search engine :searchEngineReference
-     *
-     * @param string $searchEngineReference
      */
     public function deleteSearchEngine(string $searchEngineReference): void
     {
@@ -84,8 +76,6 @@ class SearchEngineFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @When I delete search engines: :searchEngineReferences using bulk action.
-     *
-     * @param string $searchEngineReferences
      */
     public function bulkDeleteSearchEngine(string $searchEngineReferences): void
     {
@@ -99,9 +89,6 @@ class SearchEngineFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the search engine :searchEngineReference server value should be :server
-     *
-     * @param string $searchEngineReference
-     * @param string $server
      */
     public function assertSearchEngineServer(string $searchEngineReference, string $server): void
     {
@@ -115,9 +102,6 @@ class SearchEngineFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the search engine :searchEngineReference query key value should be :queryKey
-     *
-     * @param string $searchEngineReference
-     * @param string $queryKey
      */
     public function assertSearchEngineQueryKey(string $searchEngineReference, string $queryKey): void
     {
@@ -131,8 +115,6 @@ class SearchEngineFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then the search engine :searchEngineReference should be deleted
-     *
-     * @param string $searchEngineReference
      */
     public function assertSearchEngineIsDeleted(string $searchEngineReference): void
     {
@@ -151,8 +133,6 @@ class SearchEngineFeatureContext extends AbstractDomainFeatureContext
 
     /**
      * @Then search engines: :searchEngineReferences should be deleted.
-     *
-     * @param string $searchEngineReferences
      */
     public function assertSearchEnginesAreDeleted(string $searchEngineReferences): void
     {

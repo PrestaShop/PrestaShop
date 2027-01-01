@@ -55,8 +55,6 @@ final class UploadQuotaDataProvider implements FormDataProviderInterface
 
     /**
      * Perform validations on form data.
-     *
-     * @param array $data
      */
     private function validate(array $data): void
     {

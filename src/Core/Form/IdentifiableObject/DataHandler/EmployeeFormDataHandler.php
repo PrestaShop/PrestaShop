@@ -241,8 +241,6 @@ final class EmployeeFormDataHandler implements FormDataHandlerInterface
     /**
      * Checks if all required fields are present in form data for changing the password.
      *
-     * @param array $formData
-     *
      * @return bool
      */
     private function shouldChangePassword(array $formData)

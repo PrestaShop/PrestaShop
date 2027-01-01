@@ -37,10 +37,6 @@ final class DeleteCategoryThumbnailImageHandler implements DeleteCategoryThumbna
      */
     private $configuration;
 
-    /**
-     * @param Filesystem $filesystem
-     * @param ConfigurationInterface $configuration
-     */
     public function __construct(
         Filesystem $filesystem,
         ConfigurationInterface $configuration
@@ -65,9 +61,6 @@ final class DeleteCategoryThumbnailImageHandler implements DeleteCategoryThumbna
     }
 
     /**
-     * @param CategoryId $categoryId
-     * @param Category $category
-     *
      * @throws CategoryNotFoundException
      */
     private function assertCategoryExists(CategoryId $categoryId, Category $category)
@@ -78,8 +71,6 @@ final class DeleteCategoryThumbnailImageHandler implements DeleteCategoryThumbna
     }
 
     /**
-     * @param Category $category
-     *
      * @throws CannotDeleteImageException
      */
     private function deleteThumbnailImage(Category $category)
@@ -96,8 +87,6 @@ final class DeleteCategoryThumbnailImageHandler implements DeleteCategoryThumbna
     }
 
     /**
-     * @param Category $category
-     *
      * @throws CannotDeleteImageException
      */
     private function deleteTemporaryThumbnailImage(Category $category)
@@ -114,8 +103,6 @@ final class DeleteCategoryThumbnailImageHandler implements DeleteCategoryThumbna
     }
 
     /**
-     * @param Category $category
-     *
      * @throws CannotDeleteImageException
      */
     private function deleteImagesForAllTypes(Category $category)

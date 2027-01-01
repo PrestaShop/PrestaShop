@@ -31,10 +31,6 @@ final class AddressZipCodeValidator extends ConstraintValidator
      */
     private $requirementsProvider;
 
-    /**
-     * @param TranslatorInterface $translator
-     * @param CountryZipCodeRequirementsProviderInterface $requirementsProvider
-     */
     public function __construct(
         TranslatorInterface $translator,
         CountryZipCodeRequirementsProviderInterface $requirementsProvider

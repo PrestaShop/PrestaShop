@@ -41,11 +41,6 @@ class MailTemplateTwigRenderer implements MailTemplateRendererInterface
     private $hasGiftWrapping;
 
     /**
-     * @param Environment $twig
-     * @param LayoutVariablesBuilderInterface $variablesBuilder
-     * @param HookDispatcherInterface $hookDispatcher
-     * @param bool $hasGiftWrapping
-     *
      * @throws TypeException
      */
     public function __construct(
@@ -62,9 +57,6 @@ class MailTemplateTwigRenderer implements MailTemplateRendererInterface
     }
 
     /**
-     * @param LayoutInterface $layout
-     * @param LanguageInterface $language
-     *
      * @return string
      *
      * @throws TypeException
@@ -77,9 +69,6 @@ class MailTemplateTwigRenderer implements MailTemplateRendererInterface
     }
 
     /**
-     * @param LayoutInterface $layout
-     * @param LanguageInterface $language
-     *
      * @return string
      *
      * @throws FileNotFoundException
@@ -91,8 +80,6 @@ class MailTemplateTwigRenderer implements MailTemplateRendererInterface
     }
 
     /**
-     * @param LayoutInterface $layout
-     * @param LanguageInterface $language
      * @param string $templateType
      *
      * @return string
@@ -133,7 +120,6 @@ class MailTemplateTwigRenderer implements MailTemplateRendererInterface
     }
 
     /**
-     * @param LayoutInterface $mailLayout
      * @param string $templateType
      *
      * @return TransformationCollection

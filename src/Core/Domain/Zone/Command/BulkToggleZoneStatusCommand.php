@@ -26,7 +26,6 @@ class BulkToggleZoneStatusCommand
     private $zoneIds;
 
     /**
-     * @param bool $expectedStatus
      * @param array<int, int> $zoneIds
      */
     public function __construct(bool $expectedStatus, array $zoneIds)
@@ -35,9 +34,6 @@ class BulkToggleZoneStatusCommand
         $this->expectedStatus = $expectedStatus;
     }
 
-    /**
-     * @return bool
-     */
     public function getExpectedStatus(): bool
     {
         return $this->expectedStatus;

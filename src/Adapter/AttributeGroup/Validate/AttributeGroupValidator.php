@@ -26,8 +26,6 @@ class AttributeGroupValidator extends AbstractObjectModelValidator
     }
 
     /**
-     * @param AttributeGroup $attributeGroup
-     *
      * @throws CoreException
      */
     public function validate(AttributeGroup $attributeGroup): void

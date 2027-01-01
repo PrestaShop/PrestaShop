@@ -15,8 +15,6 @@ interface CombinationGeneratorInterface
 {
     /**
      * @param array[] $attributesByGroups
-     *
-     * @return Iterator
      */
     public function generate(array $attributesByGroups): Iterator;
 }

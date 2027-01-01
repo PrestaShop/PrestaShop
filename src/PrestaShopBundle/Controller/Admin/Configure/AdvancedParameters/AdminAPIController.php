@@ -242,9 +242,6 @@ class AdminAPIController extends PrestaShopAdminController
         $this->addFlash('client_secret', $secret);
     }
 
-    /**
-     * @return array
-     */
     private function getApiClientsToolbarButtons(): array
     {
         $toolbarButtons = [];

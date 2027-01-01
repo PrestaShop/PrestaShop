@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\CatalogPriceRule\QueryResult\EditableCatal
 interface GetCatalogPriceRuleForEditingHandlerInterface
 {
     /**
-     * @param GetCatalogPriceRuleForEditing $query
-     *
      * @return EditableCatalogPriceRule
      */
     public function handle(GetCatalogPriceRuleForEditing $query);

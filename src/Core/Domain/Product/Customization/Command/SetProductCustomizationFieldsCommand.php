@@ -37,7 +37,6 @@ class SetProductCustomizationFieldsCommand
     private $shopConstraint;
 
     /**
-     * @param int $productId
      * @param array{'type': int, "localized_names": array<int, string>, "is_required": bool, "added_by_module": bool, "id"?: int|null}[] $customizationFields
      */
     public function __construct(
@@ -51,9 +50,6 @@ class SetProductCustomizationFieldsCommand
         $this->shopConstraint = $shopConstraint;
     }
 
-    /**
-     * @return ProductId
-     */
     public function getProductId(): ProductId
     {
         return $this->productId;
@@ -67,9 +63,6 @@ class SetProductCustomizationFieldsCommand
         return $this->customizationFields;
     }
 
-    /**
-     * @return ShopConstraint
-     */
     public function getShopConstraint(): ShopConstraint
     {
         return $this->shopConstraint;

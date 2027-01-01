@@ -34,10 +34,6 @@ class UpdateOrderShippingDetailsCommand
     private $currentOrderCarrierId;
 
     /**
-     * @param int $orderId
-     * @param int $currentOrderCarrierId
-     * @param int $newCarrierId
-     * @param string|null $trackingNumber
      * @param bool $setShippedState whether to mark the order as shipped
      * @param bool $sendInTransitEmail whether to email the customer when the tracking number changes
      */
@@ -55,33 +51,21 @@ class UpdateOrderShippingDetailsCommand
         $this->currentOrderCarrierId = $currentOrderCarrierId;
     }
 
-    /**
-     * @return OrderId
-     */
     public function getOrderId(): OrderId
     {
         return $this->orderId;
     }
 
-    /**
-     * @return int
-     */
     public function getNewCarrierId(): int
     {
         return $this->newCarrierId;
     }
 
-    /**
-     * @return string|null
-     */
     public function getShippingTrackingNumber(): ?string
     {
         return $this->trackingNumber;
     }
 
-    /**
-     * @return int
-     */
     public function getCurrentOrderCarrierId(): int
     {
         return $this->currentOrderCarrierId;

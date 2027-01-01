@@ -50,9 +50,6 @@ class SEOOptionsDataConfiguration extends AbstractMultistoreConfiguration
         return $errors;
     }
 
-    /**
-     * @return OptionsResolver
-     */
     protected function buildResolver(): OptionsResolver
     {
         $resolver = (new OptionsResolver())

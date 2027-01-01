@@ -99,19 +99,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
      */
     private $productImageUrlFactory;
 
-    /**
-     * @param CombinationRepository $combinationRepository
-     * @param CombinationNameBuilderInterface $combinationNameBuilder
-     * @param StockAvailableRepository $stockAvailableRepository
-     * @param AttributeRepository $attributeRepository
-     * @param ProductRepository $productRepository
-     * @param ProductImageRepository $productImageRepository
-     * @param NumberExtractor $numberExtractor
-     * @param TaxComputer $taxComputer
-     * @param int $contextLanguageId
-     * @param ShopConfigurationInterface $configuration
-     * @param ProductImagePathFactory $productImageUrlFactory
-     */
     public function __construct(
         CombinationRepository $combinationRepository,
         CombinationNameBuilderInterface $combinationNameBuilder,
@@ -162,11 +149,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
         );
     }
 
-    /**
-     * @param CombinationId $combinationId
-     *
-     * @return string
-     */
     private function getCombinationName(CombinationId $combinationId): string
     {
         $attributesInformation = $this->attributeRepository->getAttributesInfoByCombinationIds(
@@ -177,11 +159,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
         return $this->combinationNameBuilder->buildName($attributesInformation[$combinationId->getValue()]);
     }
 
-    /**
-     * @param Combination $combination
-     *
-     * @return CombinationDetails
-     */
     private function getDetails(Combination $combination): CombinationDetails
     {
         return new CombinationDetails(
@@ -196,13 +173,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
         );
     }
 
-    /**
-     * @param Combination $combination
-     * @param Product $product
-     * @param ShopConstraint $shopConstraint
-     *
-     * @return CombinationPrices
-     */
     private function getPrices(Combination $combination, Product $product, ShopConstraint $shopConstraint): CombinationPrices
     {
         $taxEnabled = (bool) $this->configuration->get('PS_TAX', null, $shopConstraint);
@@ -256,11 +226,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
         );
     }
 
-    /**
-     * @param Combination $combination
-     *
-     * @return CombinationStock
-     */
     private function getStock(Combination $combination): CombinationStock
     {
         $stockAvailable = $this->stockAvailableRepository->getForCombination(
@@ -281,8 +246,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
     }
 
     /**
-     * @param Combination $combination
-     *
      * @return int[]
      */
     private function getImages(Combination $combination): array
@@ -300,12 +263,6 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
         }, $combinationImageIds[$combinationIdValue]);
     }
 
-    /**
-     * @param array $imageIds
-     * @param ProductId $productId
-     *
-     * @return string
-     */
     private function getCoverUrl(array $imageIds, ProductId $productId, ShopConstraint $shopConstraint): string
     {
         if (!empty($imageIds)) {
