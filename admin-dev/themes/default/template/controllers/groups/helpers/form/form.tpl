@@ -22,100 +22,20 @@
 {block name="field"}
 	{if $input['type'] == 'group_discount_category'}
 	<div {if !$form_id}class="hide"{/if}>
-		<script type="text/javascript">
-		$(function() {
-			$("#group_discount_category").fancybox({
-				beforeLoad: function () {
-					$('#group_discount_category_fancybox').show();
-					$('#group_discount_category_fancybox .tree-panel-heading-controls').css('margin', '-40px 0px 20px');
-					$('#group_discount_category_fancybox .form-horizontal').css('padding', '10px');
-					initFancyBox();
-				},
-				beforeClose: function () {
-					$('#group_discount_category_fancybox').hide();
-				}
-			});
-		});
-
-		function deleteCategoryReduction(id_category)
-		{
-			$('#group_discount_category_table tr#'+id_category).fadeOut('slow', function () {
-				$(this).remove();
-			});
-
-		}
-
-		function addCategoryReduction()
-		{
-			exist = false;
-			$('.category_reduction').each( function () {
-				if ($(this).attr('name') == 'category_reduction['+$('[name="id_category"]:checked').val()+']')
-				{
-					exist = true;
-					jAlert('{l s='This category already exists for this group.' js=1 d='Admin.Shopparameters.Feature'}');
-					return false;
-				}
-			});
-
-			if (exist)
-				return;
-			$.ajax({
-				type:"POST",
-				url: "index.php",
-				async: true,
-				dataType: "json",
-				data : {
-					ajax: "1",
-					token: "{getAdminToken tab='AdminGroups'}",
-					controller: "AdminGroups",
-					action: "addCategoryReduction",
-					category_reduction: $('#category_reduction_fancybox').val() ,
-					id_category: $('[name="id_category"]:checked').val()
-				},
-				success : function(jsonData) {
-					if (jsonData.hasError)
-					{
-						var errors = '';
-						for (error in jsonData.errors)
-							//IE6 bug fix
-							if (error != 'indexOf')
-								errors += $('<div />').html(jsonData.errors[error]).text() + "\n";
-						jAlert(errors);
-					}
-					else
-					{
-						$('#group_discount_category_table').append('<tr class="alt_row" id="'+jsonData.id_category+'"><td>'+jsonData.catPath+'</td><td>{l s='Discount' d='Admin.Global'}' + ' ' + jsonData.discount+'{l s='%'}</td><td><a href="#" onclick="deleteCategoryReduction('+jsonData.id_category+');" class="btn btn-default"><i class="icon-trash"></i> {l s='Delete' d='Admin.Actions'}</a></td></tr>');
-						var input_hidden = document.createElement("input");
-						input_hidden.setAttribute('type', 'hidden');
-						input_hidden.setAttribute('value', jsonData.discount);
-						input_hidden.setAttribute('name', 'category_reduction['+jsonData.id_category+']');
-						input_hidden.setAttribute('class', 'category_reduction');
-
-						$('#group_discount_category_table tr#'+jsonData.id_category+' > td:last').append(input_hidden);
-						$.fancybox.close();
-					}
-				}
-			});
-
-			return false;
-		}
-
-		function initFancyBox()
-		{
-			$('[name="id_category"]:checked').removeAttr('checked');
-			$('#category_reduction_fancybox').val('0.00');
-		}
-		</script>
-
 		<div class="col-lg-8">
 			<a class="btn btn-default" href="#group_discount_category_fancybox" id="group_discount_category">{l s='Add a category discount' d='Admin.Shopparameters.Feature'}</a>
-			<table class="table" id="group_discount_category_table">
+			<table class="table" id="group_discount_category_table"
+				data-token="{getAdminToken tab='AdminGroups'}"
+				data-duplicate-message="{l s='This category already exists for this group.' d='Admin.Shopparameters.Feature'}"
+				data-discount-label="{l s='Discount' d='Admin.Global'}"
+				data-percent-label="{l s='%'}"
+				data-delete-label="{l s='Delete' d='Admin.Actions'}">
 				{foreach $input['values'] key=key item=category }
 					<tr class="alt_row" id="{$category.id_category}">
 						<td>{$category.path}</td>
 						<td>{l s='Discount: %.2f%%' sprintf=[$category.reduction] d='Admin.Shopparameters.Feature'}</td>
 						<td>
-							<a href="#" onclick="deleteCategoryReduction({$category.id_category});"class="btn btn-default">
+							<a href="#" class="btn btn-default js-delete-category-reduction">
 								<i class="icon-trash"></i> {l s='Delete' d='Admin.Actions'}
 							</a>
 							<input type="hidden" class="category_reduction" name="category_reduction[{$category.id_category}]" value="{$category.reduction}">
@@ -141,7 +61,7 @@
 				</div>
 				<div class="form-group">
 					<div class="col-lg-12">
-						<button type="button" onclick="addCategoryReduction();" class="btn btn-default pull-right">{l s='Add' d='Admin.Actions'}</button>
+						<button type="button" class="btn btn-default pull-right js-add-category-reduction">{l s='Add' d='Admin.Actions'}</button>
 					</div>
 				</div>
 			</div>
@@ -150,18 +70,6 @@
 	</div>
 	{elseif $input['type'] == 'modules'}
 	<div {if !$form_id}class="hide"{/if}>
-		<script type="text/javascript">
-			$(function() {
-				$('#authorized-modules').find('[value="0"]').on('click', function() {
-					$(this).parent().parent().find('input[type=hidden]').attr('name', 'modulesBoxUnauth[]');
-				});
-
-				$('#authorized-modules').find('[value="1"]').on('click', function() {
-					$(this).parent().parent().find('input[type=hidden]').attr('name', 'modulesBoxAuth[]');
-				});
-			});
-		</script>
-
 		<div class="col-lg-9" id="authorized-modules">
 			{foreach $input['values']['auth_modules'] key=key item=module }
 			<div class="form-group">

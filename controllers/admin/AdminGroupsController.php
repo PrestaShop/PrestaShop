@@ -331,6 +331,8 @@ class AdminGroupsControllerCore extends AdminController
             return;
         }
 
+        $this->addJS(_PS_JS_DIR_ . 'admin/groups.js');
+
         $this->fields_form = [
             'legend' => [
                 'title' => $this->trans('Customer group', [], 'Admin.Shopparameters.Feature'),
