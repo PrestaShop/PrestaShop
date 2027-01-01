@@ -82,7 +82,7 @@ class TreeTest extends TestCase
             return isset($element['children']) ? $element['children'] : [];
         };
 
-        $getId = function ($element) {
+        $getId = function ($element): int {
             return (int) $element['element_id'];
         };
 

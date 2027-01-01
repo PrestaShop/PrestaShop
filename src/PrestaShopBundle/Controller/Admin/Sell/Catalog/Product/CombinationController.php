@@ -575,7 +575,7 @@ class CombinationController extends PrestaShopAdminController
         }
 
         return $this->json([
-            'combination_ids' => array_map(function (CombinationId $combinationId) { return $combinationId->getValue(); }, $combinationsIds),
+            'combination_ids' => array_map(function (CombinationId $combinationId): int { return $combinationId->getValue(); }, $combinationsIds),
         ]);
     }
 

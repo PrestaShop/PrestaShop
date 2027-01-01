@@ -59,7 +59,7 @@ class GetCombinationForEditingHandlerTest extends TestCase
 
         $configuration = $this->createMock(ShopConfigurationInterface::class);
         $configuration->expects($this->exactly(3))->method('get')->willReturnCallback(
-            function (string $key, $default, ShopConstraint $constraint) use ($shopConstraint, $taxEnabled) {
+            function (string $key, $default, ShopConstraint $constraint) use ($shopConstraint, $taxEnabled): bool|int {
                 self::assertTrue($shopConstraint->isEqual($constraint), $key . ' must use the query shop constraint.');
 
                 return match ($key) {

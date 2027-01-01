@@ -190,7 +190,7 @@ class OrderMessageController extends PrestaShopAdminController
     public function bulkDeleteAction(Request $request): RedirectResponse
     {
         try {
-            $orderMessageIds = array_map(static function ($orderMessageId) {
+            $orderMessageIds = array_map(static function ($orderMessageId): int {
                 return (int) $orderMessageId;
             }, $request->request->all('order_message_order_messages_bulk'));
 

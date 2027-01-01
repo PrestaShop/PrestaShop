@@ -114,7 +114,7 @@ class TranslationsTreeBuilder
         }
 
         if (isset($current['children'])) {
-            usort($current['children'], function (array $child1, array $child2) {
+            usort($current['children'], function (array $child1, array $child2): int {
                 return strcmp($child1['name'], $child2['name']);
             });
         }

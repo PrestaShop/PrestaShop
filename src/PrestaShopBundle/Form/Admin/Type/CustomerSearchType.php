@@ -40,7 +40,7 @@ class CustomerSearchType extends EntitySearchInputType
             'disabling_switch' => true,
             'switch_state_on_disable' => 'on',
             'disabling_switch_event' => null,
-            'disabled_value' => function ($data) {
+            'disabled_value' => function ($data): bool {
                 return empty($data[0]['id_customer']);
             },
             'placeholder' => $this->trans('Search customer', 'Admin.Actions'),
@@ -55,7 +55,7 @@ class CustomerSearchType extends EntitySearchInputType
 
         $resolver->setAllowedTypes('exclude_guests', 'bool');
 
-        $resolver->setNormalizer('remote_url', function ($options) {
+        $resolver->setNormalizer('remote_url', function ($options): string {
             return $this->buildSearchUrl($options['exclude_guests']);
         });
     }

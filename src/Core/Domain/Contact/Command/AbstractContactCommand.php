@@ -18,7 +18,7 @@ abstract class AbstractContactCommand
      */
     protected function assertIsNotEmptyAndContainsAllNonEmptyStringValues(array $values)
     {
-        $filterNonEmptyStrings = function ($value) {
+        $filterNonEmptyStrings = function ($value): bool {
             return is_string($value) && $value;
         };
 
@@ -42,7 +42,7 @@ abstract class AbstractContactCommand
      */
     protected function assertArrayContainsAllIntegerValues(array $values)
     {
-        $filterAllIntegers = function ($value) {
+        $filterAllIntegers = function ($value): bool {
             return is_int($value);
         };
 

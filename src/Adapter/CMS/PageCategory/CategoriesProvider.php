@@ -35,7 +35,7 @@ class CategoriesProvider
         array $contextShopIds
     ) {
         $this->contextLanguageId = (int) $contextLanguageId;
-        $this->contextShopIds = array_map(function ($item) { return (int) $item; }, $contextShopIds);
+        $this->contextShopIds = array_map(function ($item): int { return (int) $item; }, $contextShopIds);
     }
 
     /**

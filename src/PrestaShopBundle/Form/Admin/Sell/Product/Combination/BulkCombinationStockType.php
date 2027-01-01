@@ -54,7 +54,7 @@ class BulkCombinationStockType extends TranslatorAwareType
                     'label' => $this->trans('Edit quantity', 'Admin.Catalog.Feature'),
                     'disabling_switch' => true,
                     'disabling_switch_event' => 'combinationSwitchDeltaQuantity',
-                    'disabled_value' => function (?array $data) {
+                    'disabled_value' => function (?array $data): bool {
                         return empty($data['quantity']) && empty($data['delta']);
                     },
                     'modify_all_shops' => true,

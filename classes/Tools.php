@@ -3129,7 +3129,7 @@ exit;
             return [];
         }
 
-        $directoryList = array_map(function ($path) {
+        $directoryList = array_map(function ($path): string {
             return substr($path, strrpos($path, '/') + 1);
         }, $directoryList);
 
@@ -3584,7 +3584,7 @@ exit;
 
         $dir = _PS_ROOT_DIR_ . '/var/cache/' . $env . '/';
 
-        register_shutdown_function(function () use ($dir) {
+        register_shutdown_function(function () use ($dir): void {
             $fs = new Filesystem();
             $fs->remove($dir);
             Hook::exec('actionClearSf2Cache');
@@ -4250,7 +4250,7 @@ exit;
             return;
         }
 
-        $sort_function = function ($a, $b) use ($column) {
+        $sort_function = function ($a, $b) use ($column): int {
             return $b[$column] > $a[$column] ? 1 : -1;
         };
 

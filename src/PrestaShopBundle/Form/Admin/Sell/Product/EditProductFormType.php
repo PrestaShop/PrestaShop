@@ -161,7 +161,7 @@ class EditProductFormType extends TranslatorAwareType
             ->setAllowedTypes('virtual_product_file_id', ['null', 'int'])
             ->setAllowedTypes('active', ['bool'])
             ->setAllowedTypes('has_multiple_shops', 'bool')
-            ->setNormalizer('toolbar_buttons', function (Options $options, $toolbarButtons) {
+            ->setNormalizer('toolbar_buttons', function (Options $options, $toolbarButtons): array {
                 return array_merge(
                     $this->toolbarButtonsProvider->getToolbarButtonsOptions(['productId' => $options->offsetGet('product_id')]),
                     $toolbarButtons

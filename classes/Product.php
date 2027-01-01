@@ -5950,7 +5950,7 @@ class ProductCore extends ObjectModel
         }
 
         // Preserve the position-based ordering used by the front office
-        usort($mergedFeatures, function ($a, $b) {
+        usort($mergedFeatures, function ($a, $b): int {
             return (int) $a['position'] <=> (int) $b['position'];
         });
 
@@ -6504,7 +6504,7 @@ class ProductCore extends ObjectModel
             AND `id_product` = ' . (int) $this->id
         );
 
-        return array_map(function ($result) {
+        return array_map(function ($result): int {
             return (int) $result['id_customization_field'];
         }, $results);
     }

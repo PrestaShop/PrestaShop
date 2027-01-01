@@ -134,7 +134,7 @@ class LayoutVariablesBuilderTest extends TestCase
             ->method('dispatchWithParameters')
             ->with(
                 $this->equalTo(LayoutVariablesBuilderInterface::BUILD_MAIL_LAYOUT_VARIABLES_HOOK),
-                $this->callback(function (array $hookParameters) use ($expectedVariables, $mailLayout) {
+                $this->callback(function (array $hookParameters) use ($expectedVariables, $mailLayout): bool {
                     $this->assertEquals($expectedVariables, $hookParameters['mailLayoutVariables']);
                     $this->assertInstanceOf(LayoutInterface::class, $hookParameters['mailLayout']);
                     $this->assertEquals($mailLayout, $hookParameters['mailLayout']);
@@ -218,7 +218,7 @@ class LayoutVariablesBuilderTest extends TestCase
             ->with(
                 $this->isInstanceOf(LanguageInterface::class)
             )
-            ->willReturnCallback(function (LanguageInterface $language) {
+            ->willReturnCallback(function (LanguageInterface $language): string {
                 if (in_array($language->getIsoCode(), ['ar', 'fa'])) {
                     return 'Tahoma';
                 }

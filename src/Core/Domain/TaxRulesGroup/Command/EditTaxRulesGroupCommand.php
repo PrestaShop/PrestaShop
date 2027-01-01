@@ -133,7 +133,7 @@ class EditTaxRulesGroupCommand
      */
     protected function assertArrayContainsOnlyIntegerValues(array $values): bool
     {
-        $filterAllIntegers = function ($value) {
+        $filterAllIntegers = function ($value): bool {
             return is_int($value);
         };
 

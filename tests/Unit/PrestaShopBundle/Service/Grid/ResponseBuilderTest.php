@@ -177,7 +177,7 @@ class ResponseBuilderTest extends TestCase
         );
 
         $mockRouter = $this->createMock(Router::class);
-        $mockRouter->method('generate')->willReturnCallback(function (string $name, array $parameters = []) {
+        $mockRouter->method('generate')->willReturnCallback(function (string $name, array $parameters = []): string {
             return $name . '?' . http_build_query($parameters);
         });
 

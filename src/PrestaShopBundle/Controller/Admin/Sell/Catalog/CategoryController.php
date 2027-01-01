@@ -554,7 +554,7 @@ class CategoryController extends PrestaShopAdminController
             try {
                 $categoriesDeleteData = $deleteCategoriesForm->getData();
                 $idParent = (int) $categoriesDeleteData['categories_to_delete_parent'];
-                $categoryIds = array_map(function ($categoryId) {
+                $categoryIds = array_map(function ($categoryId): int {
                     return (int) $categoryId;
                 }, $categoriesDeleteData['categories_to_delete']);
 

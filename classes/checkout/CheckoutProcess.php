@@ -115,7 +115,7 @@ class CheckoutProcessCore implements RenderableInterface
      */
     public function getCheckoutStepsForTemplate()
     {
-        return array_map(function (CheckoutStepInterface $step) {
+        return array_map(function (CheckoutStepInterface $step): array {
             return [
                 'identifier' => $step->getIdentifier(),
                 'title' => $step->getTitle(),

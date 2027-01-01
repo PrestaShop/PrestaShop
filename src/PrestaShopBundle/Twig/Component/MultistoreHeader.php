@@ -51,7 +51,7 @@ class MultistoreHeader extends AbstractMultistoreHeader
         if (!$this->isLockedToAllShopContext()) {
             $this->groupList = array_filter(
                 $this->entityManager->getRepository(ShopGroup::class)->findBy(['active' => true]),
-                function (ShopGroup $shopGroup) {
+                function (ShopGroup $shopGroup): bool {
                     return !$shopGroup->getShops()->isEmpty() && $this->employeeContext->hasAuthorizationOnShopGroup($shopGroup->getId());
                 },
             );

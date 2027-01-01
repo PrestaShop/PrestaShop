@@ -36,7 +36,7 @@ abstract class AbstractCatalogueLayersProviderTestCase extends KernelTestCase
     {
         $extractor = $this->createMock(ExtraPropertyTranslationExtractor::class);
         $extractor->method('extract')
-            ->willReturnCallback(function (string $locale) {
+            ->willReturnCallback(function (string $locale): MessageCatalogue {
                 return new MessageCatalogue($locale);
             });
 

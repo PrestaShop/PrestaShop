@@ -184,7 +184,7 @@ final class EmployeeFormDataHandler implements FormDataHandlerInterface
         if (isset($data['shop_association'])) {
             $shopAssociation = $data['shop_association'] ?: [];
             $command->setShopAssociation(
-                array_map(function ($shopId) { return (int) $shopId; }, $shopAssociation)
+                array_map(function ($shopId): int { return (int) $shopId; }, $shopAssociation)
             );
         }
 

@@ -61,7 +61,7 @@ class OrderReturnFormDataProviderTest extends TestCase
 
         $routerMock
             ->method('generate')
-            ->willReturnCallback(function ($route, $arguments) {
+            ->willReturnCallback(function ($route, $arguments): string {
                 return $this->createResultBasedOnQuery($route, $arguments);
             });
 

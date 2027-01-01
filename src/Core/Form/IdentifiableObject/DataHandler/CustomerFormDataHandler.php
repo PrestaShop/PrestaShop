@@ -91,7 +91,7 @@ final class CustomerFormDataHandler implements FormDataHandlerInterface
         // Default data from the form
         $password = $data['password'];
         $defaultGroupId = (int) $data['default_group_id'];
-        $groupIds = array_map(function ($groupId) {
+        $groupIds = array_map(function ($groupId): int {
             return (int) $groupId;
         }, $data['group_ids']);
         $isEnabled = (bool) $data['is_enabled'];
@@ -153,7 +153,7 @@ final class CustomerFormDataHandler implements FormDataHandlerInterface
      */
     private function buildCustomerEditCommand($customerId, array $data)
     {
-        $groupIds = array_map(function ($groupId) {
+        $groupIds = array_map(function ($groupId): int {
             return (int) $groupId;
         }, $data['group_ids']);
 

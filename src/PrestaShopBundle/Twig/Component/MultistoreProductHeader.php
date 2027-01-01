@@ -58,7 +58,7 @@ class MultistoreProductHeader extends AbstractMultistoreHeader
         $productShops = $this->productRepository->getAssociatedShopIds(new ProductId($productId));
 
         if (!empty($productShops)) {
-            $productShopIds = array_map(function (ShopId $shopId) {
+            $productShopIds = array_map(function (ShopId $shopId): int {
                 return $shopId->getValue();
             }, $productShops);
 

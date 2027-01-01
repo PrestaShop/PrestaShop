@@ -156,7 +156,7 @@ class MenuBuilder
     public function buildNavigationTabs(Tab $tab): array
     {
         // Get siblings tabs, filter them based on the employee authorizations
-        $currentLevelTabs = array_filter($this->tabRepository->findByParentId($tab->getIdParent()), function (Tab $tab) {
+        $currentLevelTabs = array_filter($this->tabRepository->findByParentId($tab->getIdParent()), function (Tab $tab): bool {
             return LegacyTab::checkTabRights($tab->getId())
                 && $tab->isEnabled()
                 && $tab->getClassName() !== 'AdminCarrierWizard';

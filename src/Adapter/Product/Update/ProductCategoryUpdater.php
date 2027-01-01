@@ -192,7 +192,7 @@ class ProductCategoryUpdater
         $categoryIds[] = $defaultCategoryId->getValue();
         $categoryIds = array_unique($categoryIds, SORT_REGULAR);
 
-        return array_map(static function (int $categoryId) {
+        return array_map(static function (int $categoryId): CategoryId {
             return new CategoryId($categoryId);
         }, $categoryIds);
     }

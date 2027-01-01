@@ -38,7 +38,7 @@ class LocalizationExtension extends AbstractExtension
         return [
             new TwigFunction(
                 'format_date',
-                function ($date) {
+                function ($date): string {
                     return (new DateTime($date))->format($this->languageContext->getDateFormat());
                 }
             ),

@@ -840,7 +840,7 @@ class ProductLazyArray extends AbstractLazyArray
             return [];
         }
 
-        return array_map(function (array $color) {
+        return array_map(function (array $color): array {
             $color['add_to_cart_url'] = $this->link->getAddToCartURL(
                 $color['id_product'],
                 $color['id_product_attribute']

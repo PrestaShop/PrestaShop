@@ -45,7 +45,7 @@ class StateControllerTest extends SymfonyIntegrationTestCase
         $deleteStateHandler = $this->createMock(DeleteStateHandlerInterface::class);
         $deleteStateHandler
             ->method('handle')
-            ->willReturnCallback(function (DeleteStateCommand $command) {
+            ->willReturnCallback(function (DeleteStateCommand $command): never {
                 throw new DeleteStateException(
                     'Delete failed',
                     DeleteStateException::FAILED_DELETE

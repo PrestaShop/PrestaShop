@@ -86,7 +86,7 @@ final class LanguageFormDataHandler implements FormDataHandlerInterface
 
         if (isset($data['shop_association'])) {
             $shopAssociation = $data['shop_association'] ?: [];
-            $shopAssociation = array_map(function ($shopId) { return (int) $shopId; }, $shopAssociation);
+            $shopAssociation = array_map(function ($shopId): int { return (int) $shopId; }, $shopAssociation);
 
             $command->setShopAssociation($shopAssociation);
         }

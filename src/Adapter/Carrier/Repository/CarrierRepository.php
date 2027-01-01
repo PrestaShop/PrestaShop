@@ -116,7 +116,7 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
     {
         $shops = parent::getObjectModelAssociatedShopIds($carrierId->getValue(), 'carrier');
 
-        return array_map(static function (int $shopId) {
+        return array_map(static function (int $shopId): ShopId {
             return new ShopId((int) $shopId);
         }, $shops);
     }
@@ -145,7 +145,7 @@ class CarrierRepository extends AbstractMultiShopObjectModelRepository
             ->setParameter('carrierId', $carrierId->getValue())
         ;
 
-        return array_map(static function (array $shop) {
+        return array_map(static function (array $shop): ShopId {
             return new ShopId((int) $shop['id_shop']);
         }, $qb->executeQuery()->fetchAllAssociative());
     }

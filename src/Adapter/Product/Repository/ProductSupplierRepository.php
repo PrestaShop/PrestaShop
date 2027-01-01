@@ -244,7 +244,7 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
             return [];
         }
 
-        return array_map(function (array $row) use ($productId, $supplierId) {
+        return array_map(function (array $row) use ($productId, $supplierId): ProductSupplierAssociation {
             return new ProductSupplierAssociation(
                 $productId->getValue(),
                 (int) $row['id_product_attribute'],
@@ -411,7 +411,7 @@ class ProductSupplierRepository extends AbstractObjectModelRepository
      */
     public function getUselessProductSupplierIds(ProductId $productId, array $expectedSuppliersId): array
     {
-        $supplierIds = array_map(function (SupplierId $supplierId) {
+        $supplierIds = array_map(function (SupplierId $supplierId): string {
             return (string) $supplierId->getValue();
         }, $expectedSuppliersId);
 

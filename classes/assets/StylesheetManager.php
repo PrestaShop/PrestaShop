@@ -126,7 +126,7 @@ class StylesheetManagerCore extends AbstractAssetManager
         foreach ($this->list as &$items) {
             Tools::uasort(
                 $items,
-                function ($a, $b) {
+                function ($a, $b): int {
                     if ($a['priority'] === $b['priority']) {
                         return 0;
                     }

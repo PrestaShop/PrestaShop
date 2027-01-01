@@ -130,7 +130,7 @@ class OrderStateController extends PrestaShopAdminController
             'templatesPreviewUrl' => _MAIL_DIR_,
             'enableSidebar' => true,
             'languages' => array_map(
-                function (array $language) {
+                function (array $language): array {
                     return [
                         'id' => $language['iso_code'],
                         'value' => sprintf('%s - %s', $language['iso_code'], $language['name']), ];
@@ -184,7 +184,7 @@ class OrderStateController extends PrestaShopAdminController
             'templatesPreviewUrl' => _MAIL_DIR_,
             'enableSidebar' => true,
             'languages' => array_map(
-                function (array $language) {
+                function (array $language): array {
                     return [
                         'id' => $language['iso_code'],
                         'value' => sprintf('%s - %s', $language['iso_code'], $language['name']), ];
@@ -439,7 +439,7 @@ class OrderStateController extends PrestaShopAdminController
     {
         $orderReturnStateIds = $request->request->all('order_return_states_order_return_states_bulk');
 
-        return array_map(static function (string $orderReturnStateId) {
+        return array_map(static function (string $orderReturnStateId): int {
             return (int) $orderReturnStateId;
         }, $orderReturnStateIds);
     }

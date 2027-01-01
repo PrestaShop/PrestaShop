@@ -64,11 +64,11 @@ class NavBar
 
         $controllerName = $this->menuBuilder->getLegacyControllerClassName();
 
-        $filteredTabs = array_filter($tabs, function ($tab) {
+        $filteredTabs = array_filter($tabs, function ($tab): bool {
             return $this->isValidTab($tab);
         });
 
-        $processedTabs = array_map(function ($tab) use ($currentId, $level, $controllerName) {
+        $processedTabs = array_map(function ($tab) use ($currentId, $level, $controllerName): array {
             return $this->processTab($tab, $currentId, $level, $controllerName);
         }, $filteredTabs);
 

@@ -57,7 +57,7 @@ class ConfigFreeShippingCriteriaProviderTest extends TestCase
     {
         $context = $this->createContext(2, 5); // currencyId = 2, zoneId = 5
 
-        $this->configuration->method('get')->willReturnCallback(function ($key) {
+        $this->configuration->method('get')->willReturnCallback(function ($key): string|false {
             if ($key === 'PS_SHIPPING_FREE_PRICE') {
                 return '100.00';
             }
@@ -81,7 +81,7 @@ class ConfigFreeShippingCriteriaProviderTest extends TestCase
 
         $this->hookManager->expects($this->exactly(2))
             ->method('exec')
-            ->willReturnCallback(function (string $hookName, array $params) {
+            ->willReturnCallback(function (string $hookName, array $params): void {
                 if ($hookName === 'actionOverrideShippingFreePrice') {
                     $this->assertEquals(120.0, $params['shippingFreePrice']);
                     $this->assertEquals(5, $params['id_zone']);
@@ -110,7 +110,7 @@ class ConfigFreeShippingCriteriaProviderTest extends TestCase
         $zoneIdsPassedToHooks = [];
         $this->hookManager->expects($this->exactly(2))
             ->method('exec')
-            ->willReturnCallback(function (string $hookName, array $params) use (&$zoneIdsPassedToHooks) {
+            ->willReturnCallback(function (string $hookName, array $params) use (&$zoneIdsPassedToHooks): void {
                 $zoneIdsPassedToHooks[$hookName] = $params['id_zone'];
             });
 
@@ -139,7 +139,7 @@ class ConfigFreeShippingCriteriaProviderTest extends TestCase
     {
         $context = $this->createContext(2, 5);
 
-        $this->configuration->method('get')->willReturnCallback(function ($key) {
+        $this->configuration->method('get')->willReturnCallback(function ($key): string|false {
             if ($key === 'PS_SHIPPING_FREE_PRICE') {
                 return '100.00';
             }
@@ -154,7 +154,7 @@ class ConfigFreeShippingCriteriaProviderTest extends TestCase
         $this->currencyRepository->method('get')->willReturn($currency);
         $this->tools->method('convertPrice')->willReturn(120.0);
 
-        $this->hookManager->method('exec')->willReturnCallback(function (string $hookName, array $params) {
+        $this->hookManager->method('exec')->willReturnCallback(function (string $hookName, array $params): void {
             if ($hookName === 'actionOverrideShippingFreePrice') {
                 $params['shippingFreePrice'] = 42.0;
             } elseif ($hookName === 'actionOverrideShippingFreeWeight') {

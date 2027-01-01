@@ -70,10 +70,10 @@ class GridExtension extends AbstractExtension
     public function getTests()
     {
         return [
-            new TwigTest('formview', static function ($value) {
+            new TwigTest('formview', static function ($value): bool {
                 return $value instanceof FormView;
             }),
-            new TwigTest('form', static function ($value) {
+            new TwigTest('form', static function ($value): bool {
                 return $value instanceof FormInterface;
             }),
         ];

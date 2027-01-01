@@ -141,7 +141,7 @@ class FormClonerTest extends AbstractFormTester
     {
         $listener = [
             'event' => FormEvents::SUBMIT,
-            'callback' => function (FormEvent $formEvent) {
+            'callback' => function (FormEvent $formEvent): void {
                 // Empty listener
             },
         ];

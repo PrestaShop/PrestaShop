@@ -80,7 +80,7 @@ class MergeProductsToShipmentHandler implements MergeProductsToShipmentHandlerIn
             );
         }
 
-        $productsToMove = array_map(function ($product) {
+        $productsToMove = array_map(function ($product): ShipmentProduct {
             return (new ShipmentProduct())
                 ->setOrderDetailId($product['id_order_detail'])
                 ->setQuantity($product['quantity']);

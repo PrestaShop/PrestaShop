@@ -95,7 +95,7 @@ class SetAssociatedProductCategoriesCommand
         $this->assertCategoryIdsAreNotEmpty($categoryIds);
 
         $this->categoryIds = array_map(
-            function ($id) {
+            function ($id): CategoryId {
                 return new CategoryId($id);
             }, $categoryIds
         );

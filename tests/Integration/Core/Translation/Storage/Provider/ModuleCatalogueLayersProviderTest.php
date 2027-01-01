@@ -79,7 +79,7 @@ class ModuleCatalogueLayersProviderTest extends KernelTestCase
         $this->legacyModuleExtractor = $this->createMock(LegacyModuleExtractorInterface::class);
         $this->legacyModuleExtractor->method('extract')
             ->withAnyParameters()
-            ->willReturnCallback(function (string $moduleName, string $locale) {
+            ->willReturnCallback(function (string $moduleName, string $locale): MessageCatalogue {
                 return new MessageCatalogue($locale);
             });
 
@@ -88,7 +88,7 @@ class ModuleCatalogueLayersProviderTest extends KernelTestCase
         // by default the extra property registry contributes nothing, so the existing expectations are unchanged
         $this->extraPropertyTranslationExtractor = $this->createMock(ExtraPropertyTranslationExtractor::class);
         $this->extraPropertyTranslationExtractor->method('extract')
-            ->willReturnCallback(function (string $locale) {
+            ->willReturnCallback(function (string $locale): MessageCatalogue {
                 return new MessageCatalogue($locale);
             });
     }
@@ -305,7 +305,7 @@ class ModuleCatalogueLayersProviderTest extends KernelTestCase
     {
         $extraPropertyTranslationExtractor = $this->createMock(ExtraPropertyTranslationExtractor::class);
         $extraPropertyTranslationExtractor->method('extract')
-            ->willReturnCallback(function (string $locale) {
+            ->willReturnCallback(function (string $locale): MessageCatalogue {
                 $catalogue = new MessageCatalogue($locale);
                 // belongs to the translated module: must be kept (normalized to ModulesTranslationtestAdmin)
                 $catalogue->set('A registry label', 'A registry label', 'Modules.Translationtest.Admin');

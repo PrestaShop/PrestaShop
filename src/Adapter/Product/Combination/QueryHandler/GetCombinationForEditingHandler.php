@@ -295,7 +295,7 @@ class GetCombinationForEditingHandler implements GetCombinationForEditingHandler
             return [];
         }
 
-        return array_map(function (ImageId $imageId) {
+        return array_map(function (ImageId $imageId): int {
             return $imageId->getValue();
         }, $combinationImageIds[$combinationIdValue]);
     }

@@ -23,7 +23,7 @@ class SearchIndexationCommandTest extends TestCase
         $commandBus
             ->expects($this->once())
             ->method('handle')
-            ->with($this->callback(function ($command) {
+            ->with($this->callback(function ($command): bool {
                 return $command instanceof SearchIndexationCommandBus
                     && $command->isFull() === false
                     && $command->getShopConstraint()->getShopId() === null
@@ -43,7 +43,7 @@ class SearchIndexationCommandTest extends TestCase
         $commandBus
             ->expects($this->once())
             ->method('handle')
-            ->with($this->callback(function ($command) {
+            ->with($this->callback(function ($command): bool {
                 return $command instanceof SearchIndexationCommandBus
                     && $command->isFull() === true
                     && $command->getShopConstraint()->getShopId() === null
@@ -65,7 +65,7 @@ class SearchIndexationCommandTest extends TestCase
         $commandBus
             ->expects($this->once())
             ->method('handle')
-            ->with($this->callback(function ($command) {
+            ->with($this->callback(function ($command): bool {
                 return $command instanceof SearchIndexationCommandBus
                     && $command->isFull() === false
                     && $command->getShopConstraint()->getShopId()?->getValue() === 1
@@ -87,7 +87,7 @@ class SearchIndexationCommandTest extends TestCase
         $commandBus
             ->expects($this->once())
             ->method('handle')
-            ->with($this->callback(function ($command) {
+            ->with($this->callback(function ($command): bool {
                 return $command instanceof SearchIndexationCommandBus
                     && $command->isFull() === false
                     && $command->getShopConstraint()->getShopId() === null
@@ -109,7 +109,7 @@ class SearchIndexationCommandTest extends TestCase
         $commandBus
             ->expects($this->once())
             ->method('handle')
-            ->with($this->callback(function ($command) {
+            ->with($this->callback(function ($command): bool {
                 return $command instanceof SearchIndexationCommandBus
                     && $command->isFull() === false
                     && $command->getShopConstraint()->getShopId() === null
@@ -132,7 +132,7 @@ class SearchIndexationCommandTest extends TestCase
         $commandBus
             ->expects($this->once())
             ->method('handle')
-            ->with($this->callback(function ($command) {
+            ->with($this->callback(function ($command): bool {
                 return $command instanceof SearchIndexationCommandBus
                     && $command->isFull() === true
                     && $command->getShopConstraint()->getShopId()?->getValue() === 1
@@ -157,7 +157,7 @@ class SearchIndexationCommandTest extends TestCase
         $commandBus
             ->expects($this->once())
             ->method('handle')
-            ->with($this->callback(function ($command) {
+            ->with($this->callback(function ($command): bool {
                 return $command instanceof SearchIndexationCommandBus
                     && $command->isFull() === false
                     && $command->getShopConstraint()->getShopId() === null

@@ -192,7 +192,7 @@ class ProductPackRepository extends AbstractObjectModelRepository
 
         $packs = $qb->executeQuery()->fetchAllAssociative();
 
-        return array_map(function (array $packData) {
+        return array_map(function (array $packData): PackId {
             return new PackId((int) $packData['id_product_pack']);
         }, $packs);
     }

@@ -75,7 +75,7 @@ class TermsAndConditions
     {
         $index = 0;
 
-        $formattedText = preg_replace_callback('/\[(.*?)\]/', function (array $match) use (&$index) {
+        $formattedText = preg_replace_callback('/\[(.*?)\]/', function (array $match) use (&$index): string {
             $textToReplace = $match[1];
 
             $thereIsAMatchingLink = isset($this->links[$index]);

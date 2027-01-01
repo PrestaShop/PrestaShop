@@ -24,10 +24,10 @@ class ProductCalculatorTest extends TestCase
     {
         $executionOrder = [];
 
-        $calculator1 = $this->createCalculator(function () use (&$executionOrder) {
+        $calculator1 = $this->createCalculator(function () use (&$executionOrder): void {
             $executionOrder[] = 'first';
         });
-        $calculator2 = $this->createCalculator(function () use (&$executionOrder) {
+        $calculator2 = $this->createCalculator(function () use (&$executionOrder): void {
             $executionOrder[] = 'second';
         });
 
@@ -51,7 +51,7 @@ class ProductCalculatorTest extends TestCase
 
     public function testCalculatorsMutateProductPrice(): void
     {
-        $calculator = $this->createCalculator(function (ProductPriceInterface $pp) {
+        $calculator = $this->createCalculator(function (ProductPriceInterface $pp): void {
             $pp->setUnitPrice(TaxablePrice::fromTaxExcluded(new DecimalNumber('42'), TaxRate::zero()));
         });
 

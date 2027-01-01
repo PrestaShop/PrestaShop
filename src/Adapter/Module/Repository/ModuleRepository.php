@@ -261,7 +261,7 @@ class ModuleRepository extends AbstractObjectModelRepository
             return [];
         }
 
-        $modules = array_filter($content['packages'], function (array $package) {
+        $modules = array_filter($content['packages'], function (array $package): bool {
             return self::COMPOSER_PACKAGE_TYPE === $package['type'] && !empty($package['name']);
         });
         $modules = array_map(function (array $package) {

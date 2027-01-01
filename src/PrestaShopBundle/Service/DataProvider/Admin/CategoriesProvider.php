@@ -204,7 +204,7 @@ class CategoriesProvider
     {
         uasort(
             $categories,
-            function ($a, $b) {
+            function ($a, $b): int {
                 return ($a['order'] ?? 0) <=> ($b['order'] ?? 0);
             }
         );

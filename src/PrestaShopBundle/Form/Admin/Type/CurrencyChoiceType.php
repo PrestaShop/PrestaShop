@@ -57,7 +57,7 @@ class CurrencyChoiceType extends AbstractType
             return $currencies;
         });
 
-        $resolver->addNormalizer('attr', function (Options $options, array $attr) {
+        $resolver->addNormalizer('attr', function (Options $options, array $attr): array {
             $attr['data-default-currency-symbol'] = $this->currencyDataProvider->getDefaultCurrencySymbol();
             $attr['data-minimumResultsForSearch'] = '7';
             $attr['data-toggle'] = 'select2';

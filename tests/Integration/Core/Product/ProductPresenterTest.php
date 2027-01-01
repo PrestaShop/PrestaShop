@@ -81,7 +81,7 @@ class ProductPresenterTest extends KernelTestCase
 
         $priceFormatter = $this->createMock(PriceFormatter::class);
         $priceFormatter->method('convertAmount')->withAnyParameters()->willReturnArgument(0);
-        $priceFormatter->method('format')->withAnyParameters()->willReturnCallback(function (?float $price) {
+        $priceFormatter->method('format')->withAnyParameters()->willReturnCallback(function (?float $price): string {
             return '#' . $price;
         });
 

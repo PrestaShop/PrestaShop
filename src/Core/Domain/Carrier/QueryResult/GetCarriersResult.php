@@ -48,6 +48,6 @@ class GetCarriersResult
      */
     public function getAvailableCarriersToArray(): array
     {
-        return array_map(function (CarrierSummary $carrier) { return $carrier->toArray(); }, $this->availableCarriers);
+        return array_map(function (CarrierSummary $carrier): array { return $carrier->toArray(); }, $this->availableCarriers);
     }
 }

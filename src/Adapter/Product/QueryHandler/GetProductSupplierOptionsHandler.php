@@ -55,7 +55,7 @@ class GetProductSupplierOptionsHandler extends AbstractProductSupplierHandler im
         if ($productType->getValue() !== ProductType::TYPE_COMBINATIONS) {
             $productSuppliers = $this->getProductSuppliersInfo($query->getProductId());
         }
-        $supplierIntIds = array_map(function (SupplierId $supplierId) {
+        $supplierIntIds = array_map(function (SupplierId $supplierId): int {
             return $supplierId->getValue();
         }, $supplierIds);
 

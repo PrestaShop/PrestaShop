@@ -51,7 +51,7 @@ class SuppliersType extends TranslatorAwareType
                 'required' => false,
                 // placeholder false is important to avoid empty option in select input despite required being false
                 'placeholder' => false,
-                'choice_attr' => function ($choice, $name) {
+                'choice_attr' => function ($choice, $name): array {
                     return ['data-label' => $name];
                 },
                 'label' => $this->trans('Choose the suppliers associated with this product', 'Admin.Catalog.Feature'),

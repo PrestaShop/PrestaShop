@@ -260,7 +260,7 @@ class Profiler
         }
 
         /* @phpstan-ignore-next-line */
-        uasort(ObjectModel::$debug_list, function ($a, $b) { return (count($a) < count($b)) ? 1 : -1; });
+        uasort(ObjectModel::$debug_list, function ($a, $b): int { return (count($a) < count($b)) ? 1 : -1; });
         /* @phpstan-ignore-next-line */
         arsort(Db::getInstance()->tables);
         /* @phpstan-ignore-next-line */

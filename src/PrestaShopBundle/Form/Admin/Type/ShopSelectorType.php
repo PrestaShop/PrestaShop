@@ -67,7 +67,7 @@ class ShopSelectorType extends AbstractType
     {
         parent::buildForm($builder, $options);
         $builder->addModelTransformer(new CallbackTransformer(
-            function ($selection) {
+            function ($selection): ?array {
                 if (is_array($selection)) {
                     return array_map(function (int $shopId) {
                         return $this->shopRepository->find($shopId);
@@ -78,9 +78,9 @@ class ShopSelectorType extends AbstractType
 
                 return null;
             },
-            function ($selection) {
+            function ($selection): array|int|null {
                 if (is_array($selection)) {
-                    return array_map(function (Shop $shop) {
+                    return array_map(function (Shop $shop): int {
                         return $shop->getId();
                     }, $selection);
                 }

@@ -492,7 +492,7 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
             ->setParameter('productId', $productId->getValue())
         ;
 
-        return array_map(static function (array $shop) {
+        return array_map(static function (array $shop): ShopId {
             return new ShopId((int) $shop['id_shop']);
         }, $qb->executeQuery()->fetchAllAssociative());
     }
@@ -521,7 +521,7 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
             ->setParameter('productId', $productId->getValue())
         ;
 
-        return array_map(static function (array $shop) {
+        return array_map(static function (array $shop): ShopId {
             return new ShopId((int) $shop['id_shop']);
         }, $qb->executeQuery()->fetchAllAssociative());
     }

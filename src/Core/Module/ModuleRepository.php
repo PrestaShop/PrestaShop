@@ -103,14 +103,14 @@ class ModuleRepository implements ModuleRepositoryInterface
 
     public function getInstalledModules(): ModuleCollection
     {
-        return $this->getList()->filter(static function (Module $module) {
+        return $this->getList()->filter(static function (Module $module): bool {
             return $module->isInstalled();
         });
     }
 
     public function getMustBeConfiguredModules(): ModuleCollection
     {
-        return $this->getList()->filter(static function (Module $module) {
+        return $this->getList()->filter(static function (Module $module): bool {
             return $module->isConfigurable() && $module->isActive() && $module->hasValidInstance() && !empty($module->getInstance()->warning);
         });
     }
@@ -292,7 +292,7 @@ class ModuleRepository implements ModuleRepositoryInterface
             $modulesFromHook = array_values($modulesFromHook ?? []);
 
             // Merge hooks from modules if it's an array and not empty
-            $filteredModulesFromHook = array_filter($modulesFromHook, function ($item) { return is_array($item); });
+            $filteredModulesFromHook = array_filter($modulesFromHook, function ($item): bool { return is_array($item); });
             $this->modulesFromHook = empty($filteredModulesFromHook) ? [] : array_merge(...$filteredModulesFromHook);
         }
 

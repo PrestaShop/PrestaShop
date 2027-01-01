@@ -44,7 +44,7 @@ class DiscountUsabilityType extends TranslatorAwareType
                 'disabling_switch_label' => $this->trans('No limit', 'Admin.Catalog.Feature'),
                 'switch_state_on_disable' => 'on',
                 'default_empty_data' => null,
-                'disabled_value' => function ($data) {
+                'disabled_value' => function ($data): bool {
                     return null === $data;
                 },
                 'constraints' => [
@@ -69,7 +69,7 @@ class DiscountUsabilityType extends TranslatorAwareType
                 'disabling_switch_label' => $this->trans('No limit', 'Admin.Catalog.Feature'),
                 'switch_state_on_disable' => 'on',
                 'default_empty_data' => null,
-                'disabled_value' => function ($data) {
+                'disabled_value' => function ($data): bool {
                     return null === $data;
                 },
                 'constraints' => [

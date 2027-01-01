@@ -120,7 +120,7 @@ final class InvoiceOptionsConfiguration extends AbstractMultistoreConfiguration
             ->setAllowedTypes('year_position', ['integer'])
             ->setAllowedValues('year_position', [0, 1])
             ->setAllowedTypes('invoice_number', ['integer'])
-            ->setAllowedValues('invoice_number', function (int $value) {
+            ->setAllowedValues('invoice_number', function (int $value): bool {
                 return $value >= 0;
             })
             ->setAllowedTypes('legal_free_text', ['array'])

@@ -259,7 +259,7 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
      */
     private function duplicateRelations(int $oldProductId, int $newProductId, ShopConstraint $shopConstraint, string $productType): void
     {
-        $shopIds = array_map(static function (ShopId $shopId) {
+        $shopIds = array_map(static function (ShopId $shopId): int {
             return $shopId->getValue();
         }, $this->productRepository->getShopIdsByConstraint(new ProductId($oldProductId), $shopConstraint));
 
@@ -565,7 +565,7 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
         $oldProductFeatures = $this->getRows('feature_product', ['id_product' => $oldProductId], CannotDuplicateProductException::FAILED_DUPLICATE_FEATURES);
 
         // Custom values need to be copied and assigned to new products
-        $featureValuesIds = array_map(static function (array $oldProductFeature) {
+        $featureValuesIds = array_map(static function (array $oldProductFeature): int {
             return (int) $oldProductFeature['id_feature_value'];
         }, $oldProductFeatures);
         $customFeatureValues = $this->getRows('feature_value', ['id_feature_value' => $featureValuesIds, 'custom' => 1], CannotDuplicateProductException::FAILED_DUPLICATE_FEATURES);
@@ -639,7 +639,7 @@ class ProductDuplicator extends AbstractMultiShopObjectModelRepository
         }
 
         // Custom values need to be copied and assigned to new combinations
-        $featureValuesIds = array_map(static function (array $oldCombinationFeature) {
+        $featureValuesIds = array_map(static function (array $oldCombinationFeature): int {
             return (int) $oldCombinationFeature['id_feature_value'];
         }, $oldCombinationFeatures);
         $customFeatureValues = $this->getRows('feature_value', ['id_feature_value' => $featureValuesIds, 'custom' => 1], CannotDuplicateProductException::FAILED_DUPLICATE_FEATURES);

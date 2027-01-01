@@ -115,7 +115,7 @@ abstract class GridControllerTestCase extends SymfonyIntegrationTestCase
 
         // If no rows are found the collection is empty
         if ($entitiesRows->count()) {
-            $entities = $entitiesRows->each(function ($tr, $i) {
+            $entities = $entitiesRows->each(function ($tr, $i): TestEntityDTO {
                 return $this->parseEntityFromRow($tr, $i);
             });
 

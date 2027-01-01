@@ -193,7 +193,7 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
     {
         $extraPropertyTranslationExtractor = $this->createMock(ExtraPropertyTranslationExtractor::class);
         $extraPropertyTranslationExtractor->method('extract')
-            ->willReturnCallback(function (string $locale) {
+            ->willReturnCallback(function (string $locale): MessageCatalogue {
                 $catalogue = new MessageCatalogue($locale);
                 // belongs to this core domain: must be kept (normalized to AdminActions)
                 $catalogue->set('A core registry label', 'A core registry label', 'Admin.Actions');
@@ -221,7 +221,7 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
     {
         $extractor = $this->createMock(ExtraPropertyTranslationExtractor::class);
         $extractor->method('extract')
-            ->willReturnCallback(function (string $locale) {
+            ->willReturnCallback(function (string $locale): MessageCatalogue {
                 $catalogue = new MessageCatalogue($locale);
                 $catalogue->set('Core only label', 'Core only label', 'Admin.Coreextrafield.Test');
 
@@ -307,7 +307,7 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
     {
         $extractor = $this->createMock(ExtraPropertyTranslationExtractor::class);
         $extractor->method('extract')
-            ->willReturnCallback(function (string $locale) {
+            ->willReturnCallback(function (string $locale): MessageCatalogue {
                 return new MessageCatalogue($locale);
             });
 

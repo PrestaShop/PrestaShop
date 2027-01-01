@@ -445,7 +445,7 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
     public function getCombinationIds(ProductId $productId, ShopConstraint $shopConstraint): array
     {
         $shopIds = $this->productRepository->getShopIdsByConstraint($productId, $shopConstraint);
-        $shopIds = array_map(function (ShopId $shopId) {
+        $shopIds = array_map(function (ShopId $shopId): int {
             return $shopId->getValue();
         }, $shopIds);
 
@@ -464,7 +464,7 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
         $combinationIds = $qb->executeQuery()->fetchAllAssociative();
 
         return array_map(
-            function (array $combination) { return new CombinationId((int) $combination['id_product_attribute']); },
+            function (array $combination): CombinationId { return new CombinationId((int) $combination['id_product_attribute']); },
             $combinationIds
         );
     }
@@ -612,7 +612,7 @@ class CombinationRepository extends AbstractMultiShopObjectModelRepository
             ->addGroupBy('id_shop')
         ;
 
-        return array_map(static function (array $shop) {
+        return array_map(static function (array $shop): ShopId {
             return new ShopId((int) $shop['id_shop']);
         }, $qb->executeQuery()->fetchAllAssociative());
     }

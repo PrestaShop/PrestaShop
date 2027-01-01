@@ -158,7 +158,7 @@ class SupplierController extends PrestaShopAdminController
 
         try {
             $suppliersToDelete = array_map(
-                function ($item) {
+                function ($item): int {
                     return (int) $item;
                 },
                 $suppliersToDelete
@@ -191,7 +191,7 @@ class SupplierController extends PrestaShopAdminController
 
         try {
             $suppliersToDisable = array_map(
-                function ($item) {
+                function ($item): int {
                     return (int) $item;
                 },
                 $suppliersToDisable
@@ -223,7 +223,7 @@ class SupplierController extends PrestaShopAdminController
 
         try {
             $suppliersToEnable = array_map(
-                function ($item) {
+                function ($item): int {
                     return (int) $item;
                 },
                 $suppliersToEnable

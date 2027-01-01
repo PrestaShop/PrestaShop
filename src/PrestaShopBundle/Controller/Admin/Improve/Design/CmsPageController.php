@@ -464,7 +464,7 @@ class CmsPageController extends PrestaShopAdminController
         $cmsCategoriesToDelete = $request->request->all('cms_page_category_bulk');
 
         try {
-            $cmsCategoriesToDelete = array_map(function ($item) { return (int) $item; }, $cmsCategoriesToDelete);
+            $cmsCategoriesToDelete = array_map(function ($item): int { return (int) $item; }, $cmsCategoriesToDelete);
 
             $this->dispatchCommand(
                 new BulkDeleteCmsPageCategoryCommand($cmsCategoriesToDelete)
@@ -603,7 +603,7 @@ class CmsPageController extends PrestaShopAdminController
     {
         $cmsCategoriesToEnable = $request->request->all('cms_page_category_bulk');
         try {
-            $cmsCategoriesToEnable = array_map(function ($item) { return (int) $item; }, $cmsCategoriesToEnable);
+            $cmsCategoriesToEnable = array_map(function ($item): int { return (int) $item; }, $cmsCategoriesToEnable);
 
             $this->dispatchCommand(
                 new BulkEnableCmsPageCategoryCommand($cmsCategoriesToEnable)
@@ -637,7 +637,7 @@ class CmsPageController extends PrestaShopAdminController
         $cmsCategoriesToDisable = $request->request->all('cms_page_category_bulk');
         try {
             $cmsCategoriesToDisable = array_map(
-                function ($item) {
+                function ($item): int {
                     return (int) $item;
                 },
                 $cmsCategoriesToDisable
@@ -702,7 +702,7 @@ class CmsPageController extends PrestaShopAdminController
         $cmsPagesToDisable = $request->request->all('cms_page_bulk');
 
         try {
-            $cmsPagesToDisable = array_map(function ($item) { return (int) $item; }, $cmsPagesToDisable);
+            $cmsPagesToDisable = array_map(function ($item): int { return (int) $item; }, $cmsPagesToDisable);
 
             $this->dispatchCommand(
                 new BulkDisableCmsPageCommand($cmsPagesToDisable)
@@ -737,7 +737,7 @@ class CmsPageController extends PrestaShopAdminController
 
         try {
             $cmsPagesToDisable = array_map(
-                function ($item) {
+                function ($item): int {
                     return (int) $item;
                 },
                 $cmsPagesToDisable
@@ -778,7 +778,7 @@ class CmsPageController extends PrestaShopAdminController
 
         try {
             $cmsPagesToDisable = array_map(
-                function ($item) {
+                function ($item): int {
                     return (int) $item;
                 },
                 $cmsPagesToDisable

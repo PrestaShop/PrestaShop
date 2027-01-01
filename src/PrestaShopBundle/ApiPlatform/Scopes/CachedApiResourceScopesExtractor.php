@@ -37,7 +37,7 @@ class CachedApiResourceScopesExtractor implements ApiResourceScopesExtractorInte
     {
         return $this->getCachedResourceOrUseFallback(
             md5(self::class) . 'all_resources',
-            function () {
+            function (): array {
                 return $this->decorated->getAllApiResourceScopes();
             }
         );
@@ -47,7 +47,7 @@ class CachedApiResourceScopesExtractor implements ApiResourceScopesExtractorInte
     {
         return $this->getCachedResourceOrUseFallback(
             md5(self::class) . 'enabled_resources',
-            function () {
+            function (): array {
                 return $this->decorated->getEnabledApiResourceScopes();
             }
         );

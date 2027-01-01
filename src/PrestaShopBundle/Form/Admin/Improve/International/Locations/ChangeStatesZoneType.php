@@ -42,8 +42,8 @@ class ChangeStatesZoneType extends AbstractType
                 static function ($stateIds) {
                     return $stateIds;
                 },
-                static function (array $stateIds) {
-                    return array_map(static function ($stateId) {
+                static function (array $stateIds): array {
+                    return array_map(static function ($stateId): int {
                         return (int) $stateId;
                     }, $stateIds);
                 }

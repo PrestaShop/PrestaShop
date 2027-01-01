@@ -214,7 +214,7 @@ class AdminShopControllerCore extends AdminController
     public function displayAjaxGetCategoriesFromRootCategory()
     {
         if (Tools::isSubmit('id_category')) {
-            $getId = function ($category) {
+            $getId = function ($category): int {
                 return (int) $category['id_category'];
             };
 

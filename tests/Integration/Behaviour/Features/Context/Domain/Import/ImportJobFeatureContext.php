@@ -668,7 +668,7 @@ class ImportJobFeatureContext extends AbstractDomainFeatureContext
      */
     private function castOptions(array $options): array
     {
-        return array_map(static function (string $value) {
+        return array_map(static function (string $value): bool|int|string {
             if (in_array($value, ['true', 'false'], true)) {
                 return 'true' === $value;
             }

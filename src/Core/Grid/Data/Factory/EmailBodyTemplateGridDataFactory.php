@@ -100,7 +100,7 @@ final class EmailBodyTemplateGridDataFactory implements GridDataFactoryInterface
             return $templates;
         }
 
-        usort($templates, static function (array $a, array $b) use ($orderBy, $orderWay) {
+        usort($templates, static function (array $a, array $b) use ($orderBy, $orderWay): int {
             $result = strcmp((string) ($a[$orderBy] ?? ''), (string) ($b[$orderBy] ?? ''));
 
             return strtolower($orderWay ?? 'asc') === 'desc' ? -$result : $result;

@@ -185,7 +185,7 @@ class LegacyContext
     {
         $languages = $this->getLegacyLanguages($active, $id_shop, $ids_only);
         $defaultLanguageFirst = $this->getLanguage();
-        usort($languages, function ($a, $b) use ($defaultLanguageFirst) {
+        usort($languages, function ($a, $b) use ($defaultLanguageFirst): int {
             if ($a['id_lang'] == $defaultLanguageFirst->id) {
                 return -1; // $a is the default one.
             }

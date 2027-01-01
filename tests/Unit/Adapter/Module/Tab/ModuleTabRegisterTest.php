@@ -157,7 +157,7 @@ class ModuleTabRegisterTest extends TestCase
         // option that will add an undeclared controller
         $moduleRoutingLoader
             ->method('import')
-            ->willReturnCallback(function ($routingFile, $type) {
+            ->willReturnCallback(function ($routingFile, $type): RouteCollection {
                 $routeCollection = new RouteCollection();
                 $simpleRoute = new Route('/nowhere', [
                     '_controller' => 'PrestaShop\\Module\\Test\\SymfonyController::someAction',
@@ -194,7 +194,7 @@ class ModuleTabRegisterTest extends TestCase
     #[DataProvider('providerTabs')]
     public function testNonWorkingTabsThrowException(string $moduleName, array $tabs): void
     {
-        $filteredTabs = array_filter($tabs, function ($tab) {return array_key_exists('exception', $tab); });
+        $filteredTabs = array_filter($tabs, function ($tab): bool {return array_key_exists('exception', $tab); });
         if (empty($filteredTabs)) {
             $this->expectNotToPerformAssertions();
         }

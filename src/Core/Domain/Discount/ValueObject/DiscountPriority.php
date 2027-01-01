@@ -89,7 +89,7 @@ class DiscountPriority
      */
     public static function sortByPriority(array $discounts): array
     {
-        usort($discounts, function ($a, $b) {
+        usort($discounts, function ($a, $b): int {
             return self::compareDiscounts($a, $b);
         });
 

@@ -1837,7 +1837,7 @@ class ProductController extends PrestaShopAdminController
             'modalTitle' => $this->trans('Select a store', [], 'Admin.Catalog.Feature'),
             'shopSelectorForm' => $this->createForm(ShopSelectorType::class)->createView(),
             'productId' => $productId,
-            'productShopIds' => array_map(static function (ShopId $shopId) {
+            'productShopIds' => array_map(static function (ShopId $shopId): int {
                 return $shopId->getValue();
             }, $productRepository->getAssociatedShopIds(new ProductId($productId))),
         ]);

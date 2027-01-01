@@ -238,7 +238,7 @@ class MailTemplateGeneratorTest extends TestCase
         $renderer
             ->expects($this->exactly($expectedHtmlRendered))
             ->method('renderHtml')
-            ->will($this->returnCallback(function (LayoutInterface $layout, LanguageInterface $language) {
+            ->will($this->returnCallback(function (LayoutInterface $layout, LanguageInterface $language): string {
                 return implode('_', [$layout->getName(), 'html', $layout->getModuleName(), $language->getIsoCode()]);
             }))
         ;
@@ -249,7 +249,7 @@ class MailTemplateGeneratorTest extends TestCase
         $renderer
             ->expects($this->exactly($expectedTxtRendered))
             ->method('renderTxt')
-            ->will($this->returnCallback(function (LayoutInterface $layout, LanguageInterface $language) {
+            ->will($this->returnCallback(function (LayoutInterface $layout, LanguageInterface $language): string {
                 return implode('_', [$layout->getName(), 'txt', $layout->getModuleName(), $language->getIsoCode()]);
             }))
         ;

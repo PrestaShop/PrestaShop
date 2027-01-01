@@ -119,7 +119,7 @@ class BusinessEntityFormDataHandlerTest extends TestCase
         $commandBus = $this->createMock(CommandBusInterface::class);
         $commandBus->expects($this->once())
             ->method('handle')
-            ->willReturnCallback(function ($command) use (&$dispatched) {
+            ->willReturnCallback(function ($command) use (&$dispatched): BusinessEntityId {
                 $dispatched = $command;
 
                 return new BusinessEntityId(12);

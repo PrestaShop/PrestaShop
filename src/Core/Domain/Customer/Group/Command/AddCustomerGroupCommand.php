@@ -58,7 +58,7 @@ class AddCustomerGroupCommand
         $this->reductionPercent = $reductionPercent;
         $this->displayPriceTaxExcluded = $displayPriceTaxExcluded;
         $this->showPrices = $showPrices;
-        $this->shopIds = array_map(function (int $shopId) {
+        $this->shopIds = array_map(function (int $shopId): ShopId {
             return new ShopId($shopId);
         }, $shopIds);
     }

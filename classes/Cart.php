@@ -587,7 +587,7 @@ class CartCore extends ObjectModel
                 $result = $this->sortCartRulesByPriority($result);
 
                 // Extract only IDs for return
-                $result = array_map(function ($row) {
+                $result = array_map(function ($row): array {
                     return ['id_cart_rule' => $row['id_cart_rule']];
                 }, $result);
             } else {
@@ -2429,7 +2429,7 @@ class CartCore extends ObjectModel
     protected function countProductLines($products)
     {
         $productsLines = [];
-        array_map(function ($product) use (&$productsLines) {
+        array_map(function ($product) use (&$productsLines): void {
             $productIndex = $product['id_product'] . '-' . $product['id_product_attribute'];
 
             if (!array_key_exists($productIndex, $productsLines)) {
@@ -2503,7 +2503,7 @@ class CartCore extends ObjectModel
         // Use DiscountPriority static methods to sort the cart rules
         if (class_exists(DiscountPriority::class)) {
             // Convert cart rule rows to the format expected by DiscountPriority
-            $discountsForSort = array_map(function ($cartRule) {
+            $discountsForSort = array_map(function ($cartRule): array {
                 return [
                     'id_cart_rule' => $cartRule['id_cart_rule'],
                     'discount_type' => $cartRule['discount_type'] ?? null,
@@ -2530,7 +2530,7 @@ class CartCore extends ObjectModel
         }
 
         // Fallback: sort by priority field only (legacy behavior)
-        usort($cartRules, function ($a, $b) {
+        usort($cartRules, function ($a, $b): int {
             return ($a['priority'] ?? 0) <=> ($b['priority'] ?? 0);
         });
 

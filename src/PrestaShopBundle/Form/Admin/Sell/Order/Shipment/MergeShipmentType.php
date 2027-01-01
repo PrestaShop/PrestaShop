@@ -56,7 +56,7 @@ class MergeShipmentType extends AbstractType
                     'Admin.Orderscustomers.Feature'
                 );
             },
-            'choice_attr' => function ($shipment) {
+            'choice_attr' => function ($shipment): array {
                 if (!empty($shipment->getTrackingNumber())) {
                     return ['disabled' => 'disabled'];
                 }

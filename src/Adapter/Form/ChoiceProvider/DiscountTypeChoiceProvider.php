@@ -23,7 +23,7 @@ class DiscountTypeChoiceProvider implements FormChoiceProviderInterface
     public function getChoices()
     {
         $discountTypes = $this->repository->getAllActiveTypes($this->languageContext->getId());
-        $discountTypes = array_filter($discountTypes, static function (array $discountType) {
+        $discountTypes = array_filter($discountTypes, static function (array $discountType): bool {
             // Order level type is hidden for now
             return $discountType['discount_type'] !== DiscountType::ORDER_LEVEL;
         });

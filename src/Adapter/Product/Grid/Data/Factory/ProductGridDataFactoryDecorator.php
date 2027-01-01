@@ -250,7 +250,7 @@ class ProductGridDataFactoryDecorator implements GridDataFactoryInterface
             // Transform list of IDs into list of names
             if ($searchCriteria->getShopConstraint()->forAllShops() || null !== $searchCriteria->getShopConstraint()->getShopGroupId()) {
                 $shopIds = $this->productRepository->getAssociatedShopIds(new ProductId((int) $product['id_product']));
-                $products[$i]['associated_shops_ids'] = array_map(static function (ShopId $shopId) {
+                $products[$i]['associated_shops_ids'] = array_map(static function (ShopId $shopId): int {
                     return $shopId->getValue();
                 }, $shopIds);
                 $products[$i]['associated_shops'] = $this->getShopsNames(

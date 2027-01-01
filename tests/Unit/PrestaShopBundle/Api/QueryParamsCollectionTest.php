@@ -462,7 +462,7 @@ AND EXISTS(SELECT 1
             'features',
         ];
 
-        array_walk($validQueryParams, function ($name) use ($testedParams, &$params) {
+        array_walk($validQueryParams, function ($name) use ($testedParams, &$params): void {
             if (array_key_exists($name, $testedParams) && null !== $testedParams[$name]) {
                 $params[$name] = $testedParams[$name];
             }

@@ -96,7 +96,7 @@ class Pagination
     {
         $links = [];
 
-        $addPageLink = function ($page) use (&$links) {
+        $addPageLink = function ($page) use (&$links): void {
             static $lastPage = null;
 
             if ($page < 1 || $page > $this->getPagesCount()) {

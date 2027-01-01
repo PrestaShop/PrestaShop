@@ -46,7 +46,7 @@ class RegistrationControllerCore extends FrontController
         if (Tools::isSubmit('submitCreate')) {
             $hookResult = array_reduce(
                 Hook::exec('actionSubmitAccountBefore', [], null, true),
-                function ($carry, $item) {
+                function ($carry, $item): bool {
                     return $carry && $item;
                 },
                 true
