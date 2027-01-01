@@ -141,6 +141,7 @@ class ExtraPropertiesGridDefinitionModifier
                     'field' => $columnId,
                     'sortable' => true,
                     'clickable' => false,
+                    'date_only' => true,
                 ]);
         }
 
