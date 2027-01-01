@@ -109,7 +109,7 @@ class PDFCore
     /**
      * Render PDF.
      *
-     * @param bool $display
+     * @param bool|string $display see PDFGenerator::render()
      *
      * @return string|void
      *
@@ -142,8 +142,8 @@ class PDFCore
         }
 
         if ($render) {
-            // clean the output buffer
-            if (ob_get_level() && ob_get_length() > 0) {
+            // clean the output buffer only when the PDF is sent to the browser
+            if (!in_array($display, [false, 'S', 'F'], true) && ob_get_level() && ob_get_length() > 0) {
                 ob_clean();
             }
 
