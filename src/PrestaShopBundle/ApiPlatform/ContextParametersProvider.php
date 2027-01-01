@@ -21,6 +21,11 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopId;
  */
 class ContextParametersProvider
 {
+    /**
+     * Request parameters that select the shop context, they are never data of the resource.
+     */
+    public const SHOP_CONTEXT_PARAMETERS = ['shopId', 'shopGroupId', 'shopIds', 'allShops'];
+
     public function __construct(
         protected readonly ShopContext $shopContext,
         protected readonly LanguageContext $languageContext,
