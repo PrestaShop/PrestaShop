@@ -8,6 +8,7 @@ use PrestaShop\PrestaShop\Core\Domain\Category\CategorySettings;
 use PrestaShop\PrestaShop\Core\Domain\Category\SeoSettings;
 use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\RedirectType;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\RedirectType as ProductRedirectType;
+use PrestaShop\PrestaShop\Core\Image\ImageFormatConfiguration;
 
 /**
  * Class CategoryCore.
@@ -395,6 +396,7 @@ class CategoryCore extends ObjectModel
             $cat->deleteRedirections();
             if (!$cat->hasMultishopEntries()) {
                 $cat->deleteImage();
+                $cat->deleteThumbnailImages();
                 $cat->cleanGroups();
                 $cat->cleanAssoProducts();
                 // Delete associated restrictions on cart rules
@@ -415,6 +417,31 @@ class CategoryCore extends ObjectModel
         Hook::exec('actionCategoryDelete', ['category' => $this, 'deleted_children' => $deletedChildren]);
 
         return true;
+    }
+
+    /**
+     * Removes the files of the thumbnail picture. Not part of deleteImage():
+     * deleting or replacing the cover calls it too, and keeps the thumbnail.
+     */
+    private function deleteThumbnailImages(): void
+    {
+        $files = [
+            $this->image_dir . $this->id . '_thumb.jpg',
+            _PS_TMP_IMG_DIR_ . 'category_' . $this->id . '_thumb.jpg',
+        ];
+        foreach (ImageType::getImagesTypes() as $imageType) {
+            $name = $this->image_dir . $this->id . '_thumb-' . stripslashes($imageType['name']);
+            foreach (ImageFormatConfiguration::SUPPORTED_FORMATS as $imageFormat) {
+                $files[] = $name . '.' . $imageFormat;
+                $files[] = $name . '2x.' . $imageFormat;
+            }
+        }
+
+        foreach ($files as $file) {
+            if (file_exists($file)) {
+                unlink($file);
+            }
+        }
     }
 
     /**
