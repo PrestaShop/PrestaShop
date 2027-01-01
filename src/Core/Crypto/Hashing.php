@@ -109,6 +109,17 @@ class Hashing
                         $passwd = 'wrongPassword';
                     }
 
+                    /*
+                     * Argon2id hashes are handled by the argon2id
+                     * method; password_verify() would otherwise run a
+                     * second full Argon2id verification here. Imported
+                     * $2a$/$2b$ hashes are not affected and keep
+                     * verifying as before.
+                     */
+                    if (str_starts_with((string) $hash, '$argon2id$')) {
+                        return false;
+                    }
+
                     return password_verify($passwd, $hash);
                 },
             ],
@@ -122,5 +133,59 @@ class Hashing
                 },
             ],
         ];
+
+        /*
+         * Argon2id becomes the first method when PHP was compiled with
+         * Argon2 support, so new hashes use it and existing bcrypt/MD5
+         * hashes are transparently rehashed at login (see isFirstHash()).
+         * The defined() check is required: without Argon2 support the
+         * PASSWORD_ARGON2ID constant does not exist at all, and bcrypt
+         * simply remains the first method as before.
+         */
+        if (defined('PASSWORD_ARGON2ID')) {
+            $this->hashMethods = [
+                'argon2id' => [
+                    /*
+                     * OWASP minimum parameters instead of the PHP
+                     * defaults (m=65536, t=4): Hashing::hash() is also
+                     * called for CSRF tokens (Tools::getToken()) and
+                     * cache keys (Tools::hashIV()), where the defaults
+                     * would multiply the cost of every front page.
+                     * These parameters cost about as much as the
+                     * current bcrypt default.
+                     */
+                    'option' => [
+                        'memory_cost' => 19456,
+                        'time_cost' => 2,
+                        'threads' => 1,
+                    ],
+                    'hash' => function ($passwd, $staticSalt, $option) {
+                        /* @phpstan-ignore-next-line */
+                        return password_hash($passwd, PASSWORD_ARGON2ID, $option);
+                    },
+                    'verify' => function ($passwd, $hash, $staticSalt) {
+                        /*
+                         * Same enumeration guard as bcrypt above: run a real
+                         * Argon2id verification against a dummy hash when
+                         * there is no, or an invalid hash. The dummy is a
+                         * syntactically valid Argon2id hash matching no known
+                         * password, and the password is replaced as well.
+                         *
+                         * The algorithm check matters because
+                         * password_verify() accepts every algorithm: without
+                         * it, a bcrypt hash would count as a first hash and
+                         * would never be rehashed to Argon2id.
+                         */
+                        if (empty($hash)) {
+                            $hash = '$argon2id$v=19$m=19456,t=2,p=1$ZHVtbXktc2FsdC0xMjM0NQ$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+                            $passwd = 'wrongPassword';
+                        }
+
+                        return 'argon2id' === password_get_info($hash)['algoName']
+                            && password_verify($passwd, $hash);
+                    },
+                ],
+            ] + $this->hashMethods;
+        }
     }
 }

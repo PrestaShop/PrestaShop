@@ -699,8 +699,10 @@ class ValidateCore
 
     /**
      * Check if hashed password is valid
-     * PrestaShop supports both MD5 and `PASSWORD_BCRYPT` (PHP API)
-     * The lengths are 32 (MD5) or 60 (`PASSWORD_BCRYPT`)
+     * PrestaShop supports MD5, `PASSWORD_BCRYPT` and `PASSWORD_ARGON2ID`
+     * (PHP API). The lengths are 32 (MD5) or 60 (`PASSWORD_BCRYPT`);
+     * Argon2id hashes are recognised by their `$argon2id$` prefix because
+     * their length depends on the hashing options.
      * Anything else is invalid.
      *
      * @param string $hashedPasswd Password to validate
@@ -709,7 +711,9 @@ class ValidateCore
      */
     public static function isHashedPassword($hashedPasswd)
     {
-        return Tools::strlen($hashedPasswd) == 32 || Tools::strlen($hashedPasswd) == 60;
+        return Tools::strlen($hashedPasswd) == 32
+            || Tools::strlen($hashedPasswd) == 60
+            || (is_string($hashedPasswd) && str_starts_with($hashedPasswd, '$argon2id$'));
     }
 
     /**
