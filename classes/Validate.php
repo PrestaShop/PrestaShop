@@ -77,10 +77,10 @@ class ValidateCore
     {
         if (!$url || $url == 'http://') {
             $errors[] = Context::getContext()->getTranslator()->trans('Please specify module URL', [], 'Admin.Modules.Notification');
-        } elseif (substr($url, -4) != '.tar' && substr($url, -4) != '.zip' && substr($url, -4) != '.tgz' && substr($url, -7) != '.tar.gz') {
+        } elseif (!str_ends_with($url, '.tar') && !str_ends_with($url, '.zip') && !str_ends_with($url, '.tgz') && !str_ends_with($url, '.tar.gz')) {
             $errors[] = Context::getContext()->getTranslator()->trans('Unknown archive type.', [], 'Admin.Modules.Notification');
         } else {
-            if (strpos($url, 'http') === false) {
+            if (!str_contains($url, 'http')) {
                 $url = 'http://' . $url;
             }
             if (!is_array(@get_headers($url))) {
@@ -560,7 +560,7 @@ class ValidateCore
         $rloCharacters = "\xE2\x80\xAE";
 
         // Check if the RLO character is in the string
-        if (strpos($html, $rloCharacters) !== false) {
+        if (str_contains($html, $rloCharacters)) {
             // RLO character found, potential RLO attack
             return false;
         }
@@ -628,9 +628,9 @@ class ValidateCore
                 $attributeName = strtolower($attribute->localName);
                 // References are decoded in values, and browsers ignore whitespaces in URL schemes (java&#9;script:)
                 $value = strtolower(preg_replace('/[\x00-\x20]+/', '', $attribute->value));
-                if (strpos($attributeName, 'on') === 0
-                    || strpos($value, 'script:') !== false
-                    || ($elementName === 'use' && $attributeName === 'href' && strpos($value, 'data:') === 0)
+                if (str_starts_with($attributeName, 'on')
+                    || str_contains($value, 'script:')
+                    || ($elementName === 'use' && $attributeName === 'href' && str_starts_with($value, 'data:'))
                 ) {
                     return false;
                 }

@@ -93,7 +93,7 @@ final class SafeZipExtractor
 
     private function isSafeEntryName(string $entryName): bool
     {
-        if ('' === $entryName || false !== strpos($entryName, "\0")) {
+        if ('' === $entryName || str_contains($entryName, "\0")) {
             return false;
         }
 

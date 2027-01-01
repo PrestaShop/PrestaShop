@@ -1074,8 +1074,8 @@ class MailCore extends ObjectModel
         }
 
         // Either the placeholder, or the content id itself for a template that writes the img tag.
-        return false !== strpos($templateHtml, '{shop_logo}')
-            || false !== strpos($templateHtml, 'cid:shop_logo');
+        return str_contains($templateHtml, '{shop_logo}')
+            || str_contains($templateHtml, 'cid:shop_logo');
     }
 
     /**

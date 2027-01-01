@@ -125,7 +125,7 @@ class ConfigurationTestCore
     public static function test_apache_mod_rewrite()
     {
         if (isset($_SERVER['SERVER_SOFTWARE'])
-            && strpos(strtolower($_SERVER['SERVER_SOFTWARE']), 'apache') === false || !function_exists('apache_get_modules')) {
+            && !str_contains(strtolower($_SERVER['SERVER_SOFTWARE']), 'apache') || !function_exists('apache_get_modules')) {
             return true;
         }
 

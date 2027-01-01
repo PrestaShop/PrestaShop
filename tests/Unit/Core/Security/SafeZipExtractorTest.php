@@ -261,7 +261,7 @@ final class SafeZipExtractorTest extends TestCase
         $zip = new ZipArchive();
         $zip->open($archive, ZipArchive::CREATE);
         foreach ($entries as $name => $content) {
-            if ('' !== $name && '/' === substr($name, -1)) {
+            if ('' !== $name && str_ends_with($name, '/')) {
                 $zip->addEmptyDir(rtrim($name, '/'));
             } else {
                 $zip->addFromString($name, $content);

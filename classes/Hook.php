@@ -185,7 +185,7 @@ class HookCore extends ObjectModel
         }
 
         // All other cases - we check if the hook name starts with "display" or not
-        return strpos($hook_name, 'display') === 0;
+        return str_starts_with($hook_name, 'display');
     }
 
     /**

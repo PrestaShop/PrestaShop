@@ -245,7 +245,7 @@ class AddressFormatCore extends ObjectModel
      */
     private function getFieldTabName($field)
     {
-        if (strpos($field, ':') === false) {
+        if (!str_contains($field, ':')) {
             // When there is no ':' separator, the field is in the Address tab
             return 'Address';
         }
@@ -607,7 +607,7 @@ class AddressFormatCore extends ObjectModel
         if (empty($out)) {
             $out = $this->getFormatDB((int) Configuration::get('PS_COUNTRY_DEFAULT'));
         }
-        if (Country::isNeedDniByCountryId($idCountry) && false === strpos($out, 'dni')) {
+        if (Country::isNeedDniByCountryId($idCountry) && !str_contains($out, 'dni')) {
             $out .= AddressFormat::FORMAT_NEW_LINE . 'dni';
         }
 

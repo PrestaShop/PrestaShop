@@ -563,7 +563,7 @@ class WebserviceOutputBuilderCore
         $field = $this->overrideSpecificField($ws_params['objectsNodeName'], $field_name, $field, $object, $ws_params);
 
         // don't display informations for a not existant id
-        if (substr($field['sqlId'], 0, 3) == 'id_' && !$field['value']) {
+        if (str_starts_with($field['sqlId'], 'id_') && !$field['value']) {
             if ($field['value'] === null) {
                 $field['value'] = '';
             }

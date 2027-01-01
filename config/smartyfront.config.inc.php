@@ -259,7 +259,7 @@ function smartyTranslate($params, $smarty)
     $string = str_replace('\'', '\\\'', $params['s']);
     $key = $basename.'_'.md5($string);
 
-    if (isset($smarty->source) && (strpos($smarty->source->filepath, DIRECTORY_SEPARATOR.'override'.DIRECTORY_SEPARATOR) !== false)) {
+    if (isset($smarty->source) && (str_contains($smarty->source->filepath, DIRECTORY_SEPARATOR.'override'.DIRECTORY_SEPARATOR))) {
         $key = 'override_'.$key;
     }
 

@@ -786,7 +786,7 @@ class DispatcherCore
          * both slashed and non-slashed variant of the URL. The user will be automatically redirected
          * to the proper canonical variant in the controller, but he won't get a 404.
          */
-        if (substr($regexp, -1) == '/') {
+        if (str_ends_with($regexp, '/')) {
             // If the expression ends with a slash, we make it optional.
             $regexp .= '?';
         } else {
@@ -1314,11 +1314,11 @@ class DispatcherCore
         foreach ($modules as $mod) {
             foreach (Dispatcher::getControllersInDirectory(_PS_MODULE_DIR_ . $mod->name . '/controllers/') as $controller) {
                 if ($type == 'admin') {
-                    if (strpos($controller, 'Admin') !== false) {
+                    if (str_contains($controller, 'Admin')) {
                         $modules_controllers[$mod->name][] = $controller;
                     }
                 } elseif ($type == 'front') {
-                    if (strpos($controller, 'Admin') === false) {
+                    if (!str_contains($controller, 'Admin')) {
                         $modules_controllers[$mod->name][] = $controller;
                     }
                 } else {

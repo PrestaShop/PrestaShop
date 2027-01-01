@@ -1787,10 +1787,10 @@ class AdminControllerCore extends Controller
             // ${1} in the replacement string of the regexp is required,
             // because the token may begin with a number and mix up with it (e.g. $17)
             $url = preg_replace('/([&?]token=)[^&]*(&.*)?$/', '${1}' . $this->token . '$2', $_SERVER['REQUEST_URI']);
-            if (false === strpos($url, '?token=') && false === strpos($url, '&token=')) {
+            if (!str_contains($url, '?token=') && !str_contains($url, '&token=')) {
                 $url .= '&token=' . $this->token;
             }
-            if (strpos($url, '?') === false) {
+            if (!str_contains($url, '?')) {
                 $url = str_replace('&token', '?controller=AdminDashboard&token', $url);
             }
 

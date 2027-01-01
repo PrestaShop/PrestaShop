@@ -197,10 +197,10 @@ class ToolsCore
         }
 
         if (!preg_match('@^https?://@i', $url) && $link) {
-            if (strpos($url, $base_uri) === 0) {
+            if (str_starts_with($url, $base_uri)) {
                 $url = substr($url, strlen($base_uri));
             }
-            if (strpos($url, 'index.php?controller=') === 0) {
+            if (str_starts_with($url, 'index.php?controller=')) {
                 $url = substr($url, strlen('index.php?controller='));
                 if (Configuration::get('PS_REWRITING_SETTINGS')) {
                     $url = Tools::strReplaceFirst('&', '?', $url);
@@ -1767,7 +1767,7 @@ class ToolsCore
         $tmp = $value * $precision_factor;
         $tmp2 = (string) $tmp;
         // If the current value has already the desired precision
-        if (strpos($tmp2, '.') === false) {
+        if (!str_contains($tmp2, '.')) {
             return $value;
         }
         if ($tmp2[strlen($tmp2) - 1] == 0) {
@@ -1791,7 +1791,7 @@ class ToolsCore
         $tmp = $value * $precision_factor;
         $tmp2 = (string) $tmp;
         // If the current value has already the desired precision
-        if (strpos($tmp2, '.') === false) {
+        if (!str_contains($tmp2, '.')) {
             return $value;
         }
         if ($tmp2[strlen($tmp2) - 1] == 0) {
@@ -1853,7 +1853,7 @@ class ToolsCore
 
             if (
                 preg_match('/(.*-----BEGIN CERTIFICATE-----.*-----END CERTIFICATE-----){50}$/Uims', $ca_cert_content)
-                && substr(rtrim($ca_cert_content), -1) == '-'
+                && str_ends_with(rtrim($ca_cert_content), '-')
             ) {
                 file_put_contents(_PS_CACHE_CA_CERT_FILE_, $ca_cert_content);
             }
@@ -2023,7 +2023,7 @@ class ToolsCore
         $port = isset($parts['port']) ? (int) $parts['port'] : static::UNTRUSTED_URL_ALLOWED_SCHEMES[$scheme];
         $ip = $publicIps[0];
 
-        return $host . ':' . $port . ':' . (strpos($ip, ':') === false ? $ip : '[' . $ip . ']');
+        return $host . ':' . $port . ':' . (!str_contains($ip, ':') ? $ip : '[' . $ip . ']');
     }
 
     /**
@@ -3289,7 +3289,7 @@ exit;
         }
 
         // Specific ubuntu usecase: php version returns 5.2.4-2ubuntu5.2
-        if (strpos($version, '-') !== false) {
+        if (str_contains($version, '-')) {
             $version = substr($version, 0, strpos($version, '-'));
         }
 
@@ -3451,7 +3451,7 @@ exit;
      */
     public static function url($begin, $end)
     {
-        return $begin . ((strpos($begin, '?') !== false) ? '&' : '?') . $end;
+        return $begin . ((str_contains($begin, '?')) ? '&' : '?') . $end;
     }
 
     /**
@@ -3711,9 +3711,9 @@ exit;
                 $apache_module_list = apache_get_modules();
             }
 
-            // we need strpos (example, evasive can be evasive20)
+            // Use partial matching (e.g. evasive can be evasive20)
             foreach ($apache_module_list as $module) {
-                if (strpos($module, $name) !== false) {
+                if (str_contains($module, $name)) {
                     return true;
                 }
             }
@@ -4480,7 +4480,7 @@ exit;
         $url = Tools::getCurrentUrlProtocolPrefix() . $_SERVER['HTTP_HOST'] . $uriWithoutParams;
         $params = [];
         $paramsFromUri = '';
-        if (strpos($_SERVER['REQUEST_URI'], '?') !== false) {
+        if (str_contains($_SERVER['REQUEST_URI'], '?')) {
             $paramsFromUri = explode('?', $_SERVER['REQUEST_URI'])[1];
         }
         parse_str($paramsFromUri, $params);

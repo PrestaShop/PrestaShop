@@ -1265,7 +1265,7 @@ class LanguageCore extends ObjectModel implements LanguageInterface
             $content = Tools::file_get_contents($url, false, null, static::PACK_DOWNLOAD_TIMEOUT);
 
             // If we managed to download the pack successfully and it's a valid zip file, we stop
-            if (!empty($content) && strpos($content, "\x50\x4b\x03\x04") !== false) {
+            if (!empty($content) && str_contains($content, "\x50\x4b\x03\x04")) {
                 break;
             }
 

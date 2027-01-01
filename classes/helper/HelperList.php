@@ -684,7 +684,7 @@ class HelperListCore extends Helper
             }
 
             $value_key = $prefix . $this->list_id . 'Filter_' . (array_key_exists('filter_key', $params) ? $params['filter_key'] : $key);
-            if ($key == 'active' && strpos($key, '!') !== false) {
+            if ($key == 'active' && str_contains($key, '!')) {
                 $keys = explode('!', $params['filter_key']);
                 $value_key = $keys[1];
             }

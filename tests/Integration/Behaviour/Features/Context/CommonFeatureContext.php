@@ -621,7 +621,7 @@ class CommonFeatureContext extends AbstractPrestaShopFeatureContext
     private static function rebootKernel(): void
     {
         $realCacheDir = self::$kernel->getContainer()->getParameter('kernel.cache_dir');
-        $warmupDir = substr($realCacheDir, 0, -1) . ('_' === substr($realCacheDir, -1) ? '-' : '_');
+        $warmupDir = substr($realCacheDir, 0, -1) . (str_ends_with($realCacheDir, '_') ? '-' : '_');
         self::$kernel->reboot($warmupDir);
         // The rebooted container has fresh context builders
         self::prepareContextBuilders();
