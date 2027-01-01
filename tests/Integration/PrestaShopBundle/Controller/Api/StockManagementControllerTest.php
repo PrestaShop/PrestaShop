@@ -88,7 +88,7 @@ class StockManagementControllerTest extends ApiTestCase
     /**
      * @return array
      */
-    public function getProductsStockParams(): array
+    public static function getProductsStockParams(): array
     {
         return [
             [
@@ -131,7 +131,7 @@ class StockManagementControllerTest extends ApiTestCase
     /**
      * @return array
      */
-    public function getProductsCombinationsParams(): array
+    public static function getProductsCombinationsParams(): array
     {
         return [
             [
@@ -477,7 +477,7 @@ class StockManagementControllerTest extends ApiTestCase
         $this->assertOkResponseOnList('api_stock_list_movements', $params, $expectedTotalPages);
     }
 
-    public function getMovementsStockParams(): array
+    public static function getMovementsStockParams(): array
     {
         return [
             // @TODO when entity manager can save movements in db

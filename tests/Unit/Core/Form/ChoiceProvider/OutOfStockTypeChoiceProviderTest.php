@@ -37,7 +37,7 @@ class OutOfStockTypeChoiceProviderTest extends ChoiceProviderTestCase
     /**
      * @return Generator
      */
-    public function getExpectedChoices(): Generator
+    public static function getExpectedChoices(): Generator
     {
         yield [
             false,

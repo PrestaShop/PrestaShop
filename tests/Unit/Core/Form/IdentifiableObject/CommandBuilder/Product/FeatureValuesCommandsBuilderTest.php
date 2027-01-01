@@ -371,7 +371,7 @@ class FeatureValuesCommandsBuilderTest extends AbstractProductCommandBuilderTest
         $builder->buildCommands($this->getProductId(), $formData, $this->getSingleShopConstraint());
     }
 
-    public function getInvalidCommands(): Generator
+    public static function getInvalidCommands(): Generator
     {
         yield 'feature collection without empty values' => [
             [

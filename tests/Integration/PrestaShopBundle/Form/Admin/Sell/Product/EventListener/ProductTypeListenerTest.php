@@ -46,7 +46,7 @@ class ProductTypeListenerTest extends FormListenerTestCase
         $this->assertFormTypeExistsInForm($form, $formTypeName, $shouldExist);
     }
 
-    public function getFormTypeExpectationsBasedOnProductType(): iterable
+    public static function getFormTypeExpectationsBasedOnProductType(): iterable
     {
         // Since data is empty all product types remove this field see testSuppliers for more details
         yield 'product_supplier in standard context' => [ProductType::TYPE_STANDARD, 'options.product_suppliers', false];
@@ -111,7 +111,7 @@ class ProductTypeListenerTest extends FormListenerTestCase
         $this->adaptProductFormBasedOnProductType($form, $newProductType);
     }
 
-    public function getFormTypeSwitching(): iterable
+    public static function getFormTypeSwitching(): iterable
     {
         $productTypes = [
             ProductType::TYPE_STANDARD,
@@ -149,7 +149,7 @@ class ProductTypeListenerTest extends FormListenerTestCase
         $this->assertFormTypeExistsInForm($form, 'stock.quantities.stock_movements', $shouldExist);
     }
 
-    public function getStockMovements(): iterable
+    public static function getStockMovements(): iterable
     {
         yield [ProductType::TYPE_STANDARD, [], false];
         yield [ProductType::TYPE_COMBINATIONS, [], false];
@@ -189,7 +189,7 @@ class ProductTypeListenerTest extends FormListenerTestCase
         $this->assertFormTypeExistsInForm($form, 'pricing.retail_price.ecotax_tax_included', $ecotaxExpected);
     }
 
-    public function getVirtualData(): iterable
+    public static function getVirtualData(): iterable
     {
         yield 'no initial type defined, virtual type defined, ecotax removed' => [
             [
@@ -249,7 +249,7 @@ class ProductTypeListenerTest extends FormListenerTestCase
         $this->assertFormTypeExistsInForm($form, 'options.product_suppliers', $productSuppliersExpected);
     }
 
-    public function getExpectedSuppliers(): iterable
+    public static function getExpectedSuppliers(): iterable
     {
         yield 'standard type with suppliers' => [ProductType::TYPE_STANDARD, [42, 69], true, true];
         yield 'virtual type with suppliers' => [ProductType::TYPE_VIRTUAL, [42, 69], true, true];
@@ -284,7 +284,7 @@ class ProductTypeListenerTest extends FormListenerTestCase
         $this->assertFormTypeExistsInForm($form, 'extra_modules', true);
     }
 
-    public function getProductTypes(): iterable
+    public static function getProductTypes(): iterable
     {
         yield 'combinations product' => [ProductType::TYPE_COMBINATIONS];
         yield 'standard product' => [ProductType::TYPE_STANDARD];

@@ -386,9 +386,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         return $businessIdentifier->getId();
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testTheDuplicateCheckEndpointReportsAnIdentifierHeldByAnotherEntity(): void
     {
         $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
@@ -410,9 +408,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         $this->assertSame(self::VAT_IDENTIFIER_LABEL, $payload['duplicates'][0]['label']);
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testTheDuplicateCheckEndpointOnlyReportsTheIdentifiersTheEditedEntityDoesNotCarryYet(): void
     {
         $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
@@ -431,9 +427,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         );
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testTheDuplicateCheckEndpointIgnoresANegativeBusinessEntityId(): void
     {
         $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
@@ -451,9 +445,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         );
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testTheDuplicateCheckEndpointIgnoresANegativeCountryId(): void
     {
         $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
@@ -467,9 +459,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         $this->assertSame(['duplicates' => []], json_decode($this->client->getResponse()->getContent(), true));
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testTheDuplicateCheckEndpointUsesTheCountryOfTheEntityBeingEditedWhenNoneIsSent(): void
     {
         $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
@@ -486,9 +476,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         );
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testTheDuplicateCheckEndpointIgnoresAnIdentifierThatIsNotScalar(): void
     {
         $this->assertSame(1, self::resolveIdentifierId(self::VAT_IDENTIFIER_LABEL), 'An array cast to int gives 1, the VAT id, so a missing guard would report the stored VAT number.');
@@ -521,9 +509,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         );
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testTheDuplicateCheckEndpointReportsNothingWhenAValueIsTooLongToBeStored(): void
     {
         $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
@@ -541,9 +527,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         $this->assertSame([], json_decode($this->client->getResponse()->getContent(), true)['duplicates']);
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testTheDuplicateCheckEndpointChecksEverySubmittedIdentifier(): void
     {
         $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [
@@ -562,9 +546,7 @@ class BusinessEntityControllerTest extends GridControllerTestCase
         );
     }
 
-    /**
-     * @depends testIndex
-     */
+    #[Depends('testIndex')]
     public function testTheDuplicateCheckEndpointTrimsTheSubmittedValue(): void
     {
         $this->client->request('POST', $this->router->generate('admin_business_entities_check_duplicate_identifiers'), [

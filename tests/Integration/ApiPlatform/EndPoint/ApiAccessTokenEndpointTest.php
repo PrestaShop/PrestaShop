@@ -32,7 +32,7 @@ class ApiAccessTokenEndpointTest extends ApiTestCase
         parent::tearDownAfterClass();
     }
 
-    public function getContentType(): iterable
+    public static function getContentType(): iterable
     {
         yield 'form-urlencoded' => [
             'application/x-www-form-urlencoded',

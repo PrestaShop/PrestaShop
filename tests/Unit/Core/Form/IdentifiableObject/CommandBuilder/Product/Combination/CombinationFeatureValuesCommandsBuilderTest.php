@@ -200,7 +200,7 @@ class CombinationFeatureValuesCommandsBuilderTest extends AbstractCombinationCom
         $builder->buildCommands($this->getCombinationId(), $formData, $this->getSingleShopConstraint());
     }
 
-    public function getInvalidCommands(): Generator
+    public static function getInvalidCommands(): Generator
     {
         yield 'feature collection without values' => [
             [

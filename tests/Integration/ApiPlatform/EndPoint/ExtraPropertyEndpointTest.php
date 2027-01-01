@@ -143,7 +143,7 @@ final class ExtraPropertyEndpointTest extends ApiTestCase
         }
     }
 
-    public function getProtectedEndpoints(): iterable
+    public static function getProtectedEndpoints(): iterable
     {
         yield 'get product endpoint' => ['GET', '/products/' . self::PRODUCT_ID];
         yield 'update product endpoint' => ['PATCH', '/products/' . self::PRODUCT_ID];

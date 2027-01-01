@@ -112,7 +112,7 @@ class DisabledEndpointsTest extends ApiTestCase
         $this->assertEquals($expectedEndpointStatus, $foundScope);
     }
 
-    public function getConfigurations(): iterable
+    public static function getConfigurations(): iterable
     {
         yield 'debug mode on, force config is off (not relevant anyway), endpoint is enabled' => [
             true,

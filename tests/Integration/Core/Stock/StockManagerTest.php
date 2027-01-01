@@ -85,7 +85,7 @@ class StockManagerTest extends KernelTestCase
         }
     }
 
-    public function dataProviderUpdatePackQuantity(): array
+    public static function dataProviderUpdatePackQuantity(): array
     {
         return [
             [ // nominal case
@@ -180,7 +180,7 @@ class StockManagerTest extends KernelTestCase
         }
     }
 
-    public function dataProviderUpdateProductQuantity(): array
+    public static function dataProviderUpdateProductQuantity(): array
     {
         return [
             [ // nominal case: pack not decreased
@@ -275,7 +275,7 @@ class StockManagerTest extends KernelTestCase
         }
     }
 
-    public function dataProviderUpdateQuantity(): array
+    public static function dataProviderUpdateQuantity(): array
     {
         return [
             [ // nominal case: pack decreased with sub products

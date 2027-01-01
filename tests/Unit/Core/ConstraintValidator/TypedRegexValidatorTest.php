@@ -422,7 +422,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         }
     }
 
-    public function getDataForTestHTMLType(): iterable
+    public static function getDataForTestHTMLType(): iterable
     {
         yield ['whatever', false, true];
         yield ['whatever', true, true];
@@ -458,7 +458,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return array[]
      */
-    public function getDataForLinkRewriteTest(): array
+    public static function getDataForLinkRewriteTest(): array
     {
         return [
             ['okay', '0', true],
@@ -473,7 +473,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return string[][]
      */
-    public function getInvalidCharactersForNameType(): array
+    public static function getInvalidCharactersForNameType(): array
     {
         return [
             ['0'], ['2'], ['<'], ['>'], ['?'], ['#'], ['%'], [','], [';'], ['+'], ['¤'], [':'], ['!'], ['='], ['#'],
@@ -484,7 +484,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return string[][]
      */
-    public function getInvalidCharactersForCatalogNameType(): array
+    public static function getInvalidCharactersForCatalogNameType(): array
     {
         return [
             ['<'], ['>'], ['{'], ['}'],
@@ -494,7 +494,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return string[][]
      */
-    public function getInvalidCharactersForGenericNameType(): array
+    public static function getInvalidCharactersForGenericNameType(): array
     {
         return [
             ['<'], ['>'], ['{'], ['}'],
@@ -504,7 +504,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return string[][]
      */
-    public function getInvalidCharactersForCityNameType(): array
+    public static function getInvalidCharactersForCityNameType(): array
     {
         return [
             ['!'], ['>'], ['<'], [';'], ['?'], ['='], ['+'], ['@'], ['#'], ['"'], ['°'], ['{'], ['}'], ['_'],
@@ -515,7 +515,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return string[][]
      */
-    public function getInvalidCharactersForAddressType(): array
+    public static function getInvalidCharactersForAddressType(): array
     {
         return [
             ['!'], ['>'], ['<'], ['?'], ['='], ['+'], ['@'], ['{'], ['}'], ['_'], ['$'], ['%'],
@@ -525,7 +525,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return string[][]
      */
-    public function getInvalidCharactersForPostCodeType(): array
+    public static function getInvalidCharactersForPostCodeType(): array
     {
         return [
             ['<'], ['>'], ['?'], ['#'], ['%'], [','], [';'], ['+'], ['¤'], [':'], ['!'], ['='], ['#'],
@@ -536,7 +536,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return string[][]
      */
-    public function getInvalidCharactersForPhoneNumberType(): array
+    public static function getInvalidCharactersForPhoneNumberType(): array
     {
         return [
             ['<'], ['>'], ['?'], ['#'], ['%'], [','], [';'], ['¤'], [':'], ['!'], ['='], ['#'],
@@ -547,7 +547,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return string[][]
      */
-    public function getInvalidCharactersForMessageType(): array
+    public static function getInvalidCharactersForMessageType(): array
     {
         return [
             ['<'], ['>'], ['{'], ['}'],
@@ -557,7 +557,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return string[][]
      */
-    public function getInvalidCharactersForLanguageIsoCodeType(): array
+    public static function getInvalidCharactersForLanguageIsoCodeType(): array
     {
         return [
             ['a'], ['ž'], ['abcd'], ['2'], ['26'], ['ABCE'],
@@ -567,7 +567,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return string[][]
      */
-    public function getInvalidCharactersForLanguageCodeType(): array
+    public static function getInvalidCharactersForLanguageCodeType(): array
     {
         return [
             ['az-acc'], ['1'], ['12-22'], ['ži-as'],
@@ -577,7 +577,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return Generator
      */
-    public function getInvalidCharactersForUpc(): Generator
+    public static function getInvalidCharactersForUpc(): Generator
     {
         yield ['1234567890013'];
         yield ['what'];
@@ -612,7 +612,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return Generator
      */
-    public function getInvalidCharactersForEan13(): Generator
+    public static function getInvalidCharactersForEan13(): Generator
     {
         yield ['10000000000014'];
         yield ['what'];
@@ -647,7 +647,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return Generator
      */
-    public function getInvalidCharactersForIsbn(): Generator
+    public static function getInvalidCharactersForIsbn(): Generator
     {
         yield ['12345678901234567890123412345678901234-33'];
         yield ['what'];
@@ -681,7 +681,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return Generator
      */
-    public function getInvalidCharactersForReference(): Generator
+    public static function getInvalidCharactersForReference(): Generator
     {
         yield ['='];
         yield ['{'];
@@ -694,7 +694,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return Generator
      */
-    public function getInvalidCharactersForUrl(): Generator
+    public static function getInvalidCharactersForUrl(): Generator
     {
         yield ['!'];
         yield ['"'];
@@ -712,7 +712,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return Generator
      */
-    public function getInvalidCharactersForModuleName(): Generator
+    public static function getInvalidCharactersForModuleName(): Generator
     {
         yield ['~'];
         yield ['ˇ'];
@@ -747,7 +747,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
         yield ['|'];
     }
 
-    public function getInvalidCharactersForStateIsoCode(): Generator
+    public static function getInvalidCharactersForStateIsoCode(): Generator
     {
         yield ['FRANC'];
         yield ['~'];
@@ -786,7 +786,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return Generator
      */
-    public function getInvalidCharactersForWebServiceKey(): Generator
+    public static function getInvalidCharactersForWebServiceKey(): Generator
     {
         yield ['~'];
         yield ['ˇ'];
@@ -822,7 +822,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return Generator
      */
-    public function getInvalidZipCodeFormats(): Generator
+    public static function getInvalidZipCodeFormats(): Generator
     {
         yield ['A'];
         yield ['NNA'];
@@ -860,7 +860,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return Generator
      */
-    public function getInvalidCharactersForDiscountCode(): Generator
+    public static function getInvalidCharactersForDiscountCode(): Generator
     {
         yield ['!'];
         yield ['@'];
@@ -891,7 +891,7 @@ class TypedRegexValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return array[]
      */
-    public function getDataForDiscountCodeTest(): array
+    public static function getDataForDiscountCodeTest(): array
     {
         return [
             ['CODE123', true],

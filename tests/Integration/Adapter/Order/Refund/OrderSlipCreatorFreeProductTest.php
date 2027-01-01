@@ -12,6 +12,7 @@ use Configuration;
 use Db;
 use Mail;
 use Order;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Order\Refund\OrderRefundSummary;
 use PrestaShop\PrestaShop\Adapter\Order\Refund\OrderSlipCreator;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\InvalidCancelProductException;
@@ -89,9 +90,8 @@ class OrderSlipCreatorFreeProductTest extends KernelTestCase
     /**
      * A product that cost money and comes to nothing, here because a voucher is larger than what is
      * refunded, is not a free product going back and has to stay refused.
-     *
-     * @dataProvider provideRefundedAmountsForAPaidProduct
      */
+    #[DataProvider('provideRefundedAmountsForAPaidProduct')]
     public function testAPaidProductRefundedToNothingIsStillRefused(float $refundedAmount): void
     {
         $this->expectException(InvalidCancelProductException::class);
@@ -99,7 +99,7 @@ class OrderSlipCreatorFreeProductTest extends KernelTestCase
         $this->orderSlipCreator->create($this->order, $this->summary($this->aProductGoingBack(12.0), $refundedAmount));
     }
 
-    public function provideRefundedAmountsForAPaidProduct(): iterable
+    public static function provideRefundedAmountsForAPaidProduct(): iterable
     {
         yield 'zero' => [0.0];
         yield 'below zero' => [-2.5];

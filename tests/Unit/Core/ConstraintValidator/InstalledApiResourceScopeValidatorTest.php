@@ -32,7 +32,7 @@ class InstalledApiResourceScopeValidatorTest extends ConstraintValidatorTestCase
         $this->validator->validate($incorrectType, new InstalledApiResourceScope());
     }
 
-    public function getIncorrectTypes(): iterable
+    public static function getIncorrectTypes(): iterable
     {
         yield 'string value' => ['scope'];
         yield 'integer value' => [1];
@@ -49,7 +49,7 @@ class InstalledApiResourceScopeValidatorTest extends ConstraintValidatorTestCase
         $this->assertNoViolation();
     }
 
-    public function getCorrectValues(): iterable
+    public static function getCorrectValues(): iterable
     {
         yield 'empty array' => [[]];
         yield 'array of core scope' => [['core_scope']];
@@ -67,7 +67,7 @@ class InstalledApiResourceScopeValidatorTest extends ConstraintValidatorTestCase
         ;
     }
 
-    public function getIncorrectValues(): iterable
+    public static function getIncorrectValues(): iterable
     {
         yield 'only invalid value' => [['invalid_scope'], ['invalid_scope']];
         yield 'one valid then one invalid value' => [['core_scope', 'invalid_scope'], ['invalid_scope']];

@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Admin;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Tests\Integration\Utility\ContextMockerTrait;
 use Tests\Integration\Utility\LoginTrait;
@@ -17,9 +18,7 @@ class ProfilerAccessTest extends WebTestCase
     use ContextMockerTrait;
     use LoginTrait;
 
-    /**
-     * @dataProvider getProfilerUrls
-     */
+    #[DataProvider('getProfilerUrls')]
     public function testProfilerRequiresLoggedInEmployee(string $url): void
     {
         self::mockContext();
@@ -29,7 +28,7 @@ class ProfilerAccessTest extends WebTestCase
         $this->assertResponseRedirects('/login');
     }
 
-    public function getProfilerUrls(): iterable
+    public static function getProfilerUrls(): iterable
     {
         yield ['/_profiler/latest'];
         yield ['/_profiler/open?file=composer.json'];

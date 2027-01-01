@@ -12,6 +12,7 @@ use Context;
 use Controller;
 use Customer;
 use PasswordControllerCore;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Crypto\Hashing;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Tools;
@@ -68,9 +69,7 @@ class PasswordControllerCoreTest extends KernelTestCase
         parent::tearDown();
     }
 
-    /**
-     * @dataProvider invalidEmailProvider
-     */
+    #[DataProvider('invalidEmailProvider')]
     public function testAnInvalidEmailIsRejected(array $get, array $post): void
     {
         $_GET = $get;
@@ -120,11 +119,10 @@ class PasswordControllerCoreTest extends KernelTestCase
     }
 
     /**
-     * @dataProvider invalidPasswordProvider
-     *
      * @param array|string $password
      * @param array|string $confirmation
      */
+    #[DataProvider('invalidPasswordProvider')]
     public function testANonStringPasswordIsRejected($password, $confirmation, string $expectedError): void
     {
         $customer = $this->createCustomerWithResetToken();

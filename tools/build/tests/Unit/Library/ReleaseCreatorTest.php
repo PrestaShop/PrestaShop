@@ -4,6 +4,7 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -32,9 +33,7 @@ class ReleaseCreatorTest extends TestCase
     // New pattern — .neon files OUTSIDE vendor that SHOULD be excluded
     // -------------------------------------------------------------------------
 
-    /**
-     * @dataProvider providePhpstanNeonFilesOutsideVendor
-     */
+    #[DataProvider('providePhpstanNeonFilesOutsideVendor')]
     public function testNewPhpstanPatternMatchesNeonFilesOutsideVendor(string $path): void
     {
         $this->assertTrue(
@@ -60,9 +59,7 @@ class ReleaseCreatorTest extends TestCase
     // New pattern — vendor .neon files that SHOULD NOT be excluded
     // -------------------------------------------------------------------------
 
-    /**
-     * @dataProvider providePhpstanNeonFilesInsideVendor
-     */
+    #[DataProvider('providePhpstanNeonFilesInsideVendor')]
     public function testNewPhpstanPatternDoesNotMatchVendorNeonFiles(string $path): void
     {
         $this->assertFalse(
@@ -86,9 +83,7 @@ class ReleaseCreatorTest extends TestCase
     // New pattern — non-.neon phpstan artifacts that SHOULD NOT be excluded
     // -------------------------------------------------------------------------
 
-    /**
-     * @dataProvider provideNonNeonPhpstanFiles
-     */
+    #[DataProvider('provideNonNeonPhpstanFiles')]
     public function testNewPhpstanPatternDoesNotMatchNonNeonFiles(string $path): void
     {
         $this->assertFalse(
@@ -111,9 +106,7 @@ class ReleaseCreatorTest extends TestCase
     // AI tool configuration files that SHOULD be excluded
     // -------------------------------------------------------------------------
 
-    /**
-     * @dataProvider provideAiToolFiles
-     */
+    #[DataProvider('provideAiToolFiles')]
     public function testAiToolFilesAreRemovedFromTheRelease(string $path): void
     {
         $patterns = (new ReflectionClass(ReleaseCreator::class))->getDefaultProperties()['patternsRemoveList'];
@@ -139,9 +132,7 @@ class ReleaseCreatorTest extends TestCase
     // Regression: old pattern was too broad
     // -------------------------------------------------------------------------
 
-    /**
-     * @dataProvider provideNonNeonPhpstanFiles
-     */
+    #[DataProvider('provideNonNeonPhpstanFiles')]
     public function testOldPhpstanPatternWronglyMatchedNonNeonFiles(string $path): void
     {
         $this->assertTrue(
@@ -150,9 +141,7 @@ class ReleaseCreatorTest extends TestCase
         );
     }
 
-    /**
-     * @dataProvider providePhpstanNeonFilesInsideVendor
-     */
+    #[DataProvider('providePhpstanNeonFilesInsideVendor')]
     public function testOldPhpstanPatternWronglyMatchedVendorFiles(string $path): void
     {
         $this->assertTrue(

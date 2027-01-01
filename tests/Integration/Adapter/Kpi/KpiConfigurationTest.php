@@ -85,7 +85,7 @@ class KpiConfigurationTest extends KernelTestCase
         }
     }
 
-    public function provideKpiAdapters(): array
+    public static function provideKpiAdapters(): array
     {
         return [
             [ConversionRateKpi::class],

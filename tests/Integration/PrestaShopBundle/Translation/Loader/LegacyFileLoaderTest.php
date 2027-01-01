@@ -63,7 +63,7 @@ class LegacyFileLoaderTest extends KernelTestCase
         return $this->translationsFolder;
     }
 
-    public function provideTestCases()
+    public static function provideTestCases()
     {
         return [
             'French' => [

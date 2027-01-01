@@ -10,6 +10,7 @@ namespace Tests\Integration\Core\Grid\Query;
 
 use Customer;
 use Doctrine\DBAL\ArrayParameterType;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Context\LanguageContext;
@@ -97,11 +98,10 @@ class CustomerGroupsQueryBuilderTest extends KernelTestCase
     }
 
     /**
-     * @dataProvider provideFilters
-     *
      * @param array<string, mixed> $filters
      * @param string[] $expectedGroups
      */
+    #[DataProvider('provideFilters')]
     public function testFilters(array $filters, array $expectedGroups): void
     {
         $searchCriteria = new SearchCriteria($filters, 'id_group', 'asc', 0, 50);

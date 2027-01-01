@@ -61,7 +61,7 @@ class TaxComputerTest extends KernelTestCase
         $this->assertEquals(new DecimalNumber($priceWithoutTaxes), $computedPrice);
     }
 
-    public function getComputePriceData()
+    public static function getComputePriceData()
     {
         $countryId = Country::getByIso('fr');
         $country = new Country($countryId);

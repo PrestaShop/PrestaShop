@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\PrestaShopBundle\Controller\Admin;
 
 use AdminController;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\LegacyContext;
@@ -75,9 +76,8 @@ class LegacyControllerTest extends TestCase
     /**
      * A controller that only has its own tab slug is not always associated to a tab (AdminSearch): its read access
      * is the default viewAccess, based on this slug.
-     *
-     * @dataProvider provideAccess
      */
+    #[DataProvider('provideAccess')]
     public function testOverriddenTabSlugRelyOnViewAccessForReadAction(bool $isAllowed): void
     {
         $legacyController = $this->createLegacyController();
@@ -100,9 +100,7 @@ class LegacyControllerTest extends TestCase
         self::assertSame($adminController, $this->initController($legacyController, $adminController, Permission::DELETE));
     }
 
-    /**
-     * @dataProvider provideAccess
-     */
+    #[DataProvider('provideAccess')]
     public function testControllerWithoutOverrideIsCheckedOnItsTab(bool $isAllowed): void
     {
         $legacyController = $this->createLegacyController();

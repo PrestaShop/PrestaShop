@@ -153,7 +153,7 @@ class MultiShopProductControllerTest extends GridControllerTestCase
         }
     }
 
-    public function getMultiShopListParameters(): iterable
+    public static function getMultiShopListParameters(): iterable
     {
         yield 'list for default shop context' => [
             'shop_context' => [
@@ -314,7 +314,7 @@ class MultiShopProductControllerTest extends GridControllerTestCase
         }
     }
 
-    public function getProductShopPreviewsParameters(): iterable
+    public static function getProductShopPreviewsParameters(): iterable
     {
         yield 'test previews for product on all shops with all shops context' => [
             'shop_context' => [],

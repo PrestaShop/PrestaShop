@@ -9,6 +9,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Core\Form\ChoiceProvider;
 
 use Generator;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Core\Form\ChoiceProvider\OrderStateByIdChoiceProvider;
 use PrestaShop\PrestaShop\Core\Order\OrderStateDataProviderInterface;
 use PrestaShop\PrestaShop\Core\Util\ColorBrightnessCalculator;
@@ -17,9 +18,7 @@ class OrderStateByIdChoiceProviderTest extends ChoiceProviderTestCase
 {
     private const LANG_ID = 1;
 
-    /**
-     * @dataProvider getChoicesProvider
-     */
+    #[DataProvider('getChoicesProvider')]
     public function testGetChoices(array $options, array $expectedChoices): void
     {
         $orderStateDataProvider = $this->createMock(OrderStateDataProviderInterface::class);

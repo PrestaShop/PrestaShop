@@ -10,6 +10,7 @@ namespace Tests\Integration\Adapter\Attachment;
 
 use Attachment;
 use Configuration;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PrestaShop\PrestaShop\Adapter\Attachment\AttachmentRepository;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
@@ -49,9 +50,7 @@ final class AttachmentRepositoryTest extends KernelTestCase
         parent::tearDown();
     }
 
-    /**
-     * @dataProvider getPhrases
-     */
+    #[DataProvider('getPhrases')]
     public function testSearchMatchesWildcardCharactersAsTyped(string $phrase, string $expectedName): void
     {
         $this->assertSame([$this->attachmentIds[$expectedName]], $this->search($phrase));

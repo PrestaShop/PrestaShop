@@ -125,7 +125,7 @@ abstract class ApiTestCase extends ApiPlatformTestCase
      *
      * @return iterable
      */
-    public function getProtectedEndpoints(): iterable
+    public static function getProtectedEndpoints(): iterable
     {
         // Before we could return a EmptyIterator but now PHPUnit forces at least one element in the iterable
         yield 'infos endpoint' => [

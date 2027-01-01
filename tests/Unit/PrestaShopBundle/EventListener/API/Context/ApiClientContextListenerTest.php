@@ -49,7 +49,7 @@ class ApiClientContextListenerTest extends ContextEventListenerTestCase
         $this->assertEquals(42, $apiClientContext->getApiClient()->getShopId());
     }
 
-    public function getExpectedClients(): iterable
+    public static function getExpectedClients(): iterable
     {
         yield 'client with scopes' => [
             42,

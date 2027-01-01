@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Core\Domain\Order\ValueObject;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Order\Exception\InvalidCancelProductException;
 use PrestaShop\PrestaShop\Core\Domain\Order\ValueObject\OrderDetailRefund;
@@ -27,9 +28,7 @@ class OrderDetailRefundTest extends TestCase
         self::assertTrue($refund->getRefundedAmount()->equalsZero());
     }
 
-    /**
-     * @dataProvider getAmountsThatCostSomething
-     */
+    #[DataProvider('getAmountsThatCostSomething')]
     public function testAnAmountIsStillAccepted(string $amount): void
     {
         $refund = OrderDetailRefund::createPartialRefund(1, 1, $amount);
@@ -37,9 +36,7 @@ class OrderDetailRefundTest extends TestCase
         self::assertTrue($refund->getRefundedAmount()->isGreaterThanZero());
     }
 
-    /**
-     * @dataProvider getAmountsThatMakeNoSense
-     */
+    #[DataProvider('getAmountsThatMakeNoSense')]
     public function testANegativeAmountIsStillRefused(string $amount): void
     {
         $this->expectException(InvalidCancelProductException::class);

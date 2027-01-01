@@ -49,7 +49,7 @@ class MultistoreCheckboxEnablerTest extends TypeTestCase
     /**
      * @return array
      */
-    public function provideShouldAddMultistoreElements(): array
+    public static function provideShouldAddMultistoreElements(): array
     {
         return [
             [true, false, true],

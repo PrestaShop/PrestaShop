@@ -7,6 +7,7 @@
 namespace Tests\Unit\Core\MailTemplate;
 
 use DOMNode;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Language\LanguageInterface;
 use PrestaShop\PrestaShop\Core\MailTemplate\MailTemplateInterface;
@@ -32,9 +33,7 @@ class CSSInlineTransformationTest extends TestCase
         $this->assertEquals($transformation, $transformation->setLanguage($languageMock));
     }
 
-    /**
-     * @dataProvider getEmptyContent
-     */
+    #[DataProvider('getEmptyContent')]
     public function testApplyWithEmptyContent(string $templateContent): void
     {
         $transformation = new CSSInlineTransformation();

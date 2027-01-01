@@ -16,7 +16,7 @@ class CustomerNameValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return array
      */
-    public function getInvalidCharacters()
+    public static function getInvalidCharacters()
     {
         return [
             ['0'], ['1'], ['2'], ['3'], ['4'],
@@ -34,7 +34,7 @@ class CustomerNameValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return array
      */
-    public function getValidCharactersWithSpaces()
+    public static function getValidCharactersWithSpaces()
     {
         return [
             ['. '], ['。 '],
@@ -44,7 +44,7 @@ class CustomerNameValidatorTest extends ConstraintValidatorTestCase
     /**
      * @return array
      */
-    public function getValidCharacters()
+    public static function getValidCharacters()
     {
         return [
             ['.'], ['。'],

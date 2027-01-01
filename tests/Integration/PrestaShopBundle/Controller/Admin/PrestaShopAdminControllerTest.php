@@ -78,7 +78,7 @@ class PrestaShopAdminControllerTest extends SymfonyIntegrationTestCase
      *               - with the pages content
      *               - and the route name for each page
      */
-    public function getDataProvider(): array
+    public static function getDataProvider(): array
     {
         return [
             // @todo: something is missing for Vuejs application in translations page.

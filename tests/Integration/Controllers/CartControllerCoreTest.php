@@ -15,6 +15,7 @@ use Context;
 use Currency;
 use CustomizationField;
 use Language;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Product;
 use ReflectionClass;
 use ReflectionProperty;
@@ -89,9 +90,7 @@ final class CartControllerCoreTest extends KernelTestCase
         parent::tearDown();
     }
 
-    /**
-     * @dataProvider provideChangeModes
-     */
+    #[DataProvider('provideChangeModes')]
     public function testMissingRequiredCustomizationDoesNotAddProduct(string $mode, string $errorKey): void
     {
         Configuration::updateValue('PS_CUSTOMIZATION_FEATURE_ACTIVE', true);

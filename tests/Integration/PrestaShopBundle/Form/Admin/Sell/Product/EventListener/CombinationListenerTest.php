@@ -52,7 +52,7 @@ class CombinationListenerTest extends FormListenerTestCase
         $this->assertFormTypeExistsInForm($form, 'stock.quantities.stock_movements', $shouldExist);
     }
 
-    public function getStockMovements(): iterable
+    public static function getStockMovements(): iterable
     {
         yield [[], false];
 

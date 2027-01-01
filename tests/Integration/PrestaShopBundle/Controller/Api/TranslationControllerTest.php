@@ -43,7 +43,7 @@ class TranslationControllerTest extends ApiTestCase
     /**
      * @return array<array<string|int, array<string, string>>>
      */
-    public function getBadLocales(): array
+    public static function getBadLocales(): array
     {
         return [
             [
@@ -58,7 +58,7 @@ class TranslationControllerTest extends ApiTestCase
     /**
      * @return array<array<int, array<string, string>>>
      */
-    public function getGoodLocales(): array
+    public static function getGoodLocales(): array
     {
         return [
             [
@@ -91,7 +91,7 @@ class TranslationControllerTest extends ApiTestCase
     /**
      * @return array<array<int, array<string, string>>>
      */
-    public function getBadDomainsCatalog(): array
+    public static function getBadDomainsCatalog(): array
     {
         return [
             [
@@ -114,7 +114,7 @@ class TranslationControllerTest extends ApiTestCase
     /**
      * @return array<array<int, array<string, string>>>
      */
-    public function getGoodDomainsCatalog(): array
+    public static function getGoodDomainsCatalog(): array
     {
         return [
             [
@@ -153,7 +153,7 @@ class TranslationControllerTest extends ApiTestCase
     /**
      * @return array<array<int, array<string, string>>>
      */
-    public function getGoodEditTranslations(): array
+    public static function getGoodEditTranslations(): array
     {
         return [
             [
@@ -192,7 +192,7 @@ class TranslationControllerTest extends ApiTestCase
         $this->assertOkResponseOnTranslationReset($params);
     }
 
-    public function getGoodResetTranslations(): array
+    public static function getGoodResetTranslations(): array
     {
         return [
             [

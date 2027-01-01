@@ -45,7 +45,7 @@ class RedirectOptionListenerTest extends FormListenerTestCase
         }
     }
 
-    public function getExpectedOptionsBasedOnData(): Generator
+    public static function getExpectedOptionsBasedOnData(): Generator
     {
         yield [
             RedirectType::TYPE_CATEGORY_PERMANENT,

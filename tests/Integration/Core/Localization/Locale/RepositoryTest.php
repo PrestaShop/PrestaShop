@@ -128,7 +128,7 @@ class RepositoryTest extends KernelTestCase
         $this->commandBus->handle($command);
     }
 
-    public function provideLocalizedNumbers(): array
+    public static function provideLocalizedNumbers(): array
     {
         return [
             'United States' => [
@@ -265,7 +265,7 @@ class RepositoryTest extends KernelTestCase
         */
     }
 
-    public function provideFormattedPrices(): array
+    public static function provideFormattedPrices(): array
     {
         return [
             'United States' => [

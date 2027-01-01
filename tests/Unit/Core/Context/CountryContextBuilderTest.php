@@ -52,7 +52,7 @@ class CountryContextBuilderTest extends ContextBuilderTestCase
         $this->assertEquals($country->display_tax_label, $countryContext->isTaxLabelDisplayed());
     }
 
-    public function getCountryValues(): iterable
+    public static function getCountryValues(): iterable
     {
         yield 'english name' => [
             self::EN_ID,

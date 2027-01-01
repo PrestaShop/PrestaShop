@@ -83,7 +83,7 @@ class InvoiceOptionsConfigurationTest extends AbstractConfigurationTestCase
     /**
      * @return array[]
      */
-    public function provideInvalidConfiguration(): array
+    public static function provideInvalidConfiguration(): array
     {
         return [
             [UndefinedOptionsException::class, ['does_not_exist' => 'does_not_exist']],
@@ -121,7 +121,7 @@ class InvoiceOptionsConfigurationTest extends AbstractConfigurationTestCase
     /**
      * @return array[]
      */
-    public function provideValidConfiguration(): array
+    public static function provideValidConfiguration(): array
     {
         return [
             [self::VALID_CONFIGURATION],

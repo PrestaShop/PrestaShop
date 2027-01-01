@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 namespace Tests\Integration\PrestaShopBundle\Controller\Admin\Configure\AdvancedParameters;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Shop;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\RouterInterface;
@@ -65,9 +66,7 @@ final class ShopControllerTest extends SymfonyIntegrationTestCase
         );
     }
 
-    /**
-     * @dataProvider getTermsWithWildcards
-     */
+    #[DataProvider('getTermsWithWildcards')]
     public function testSearchMatchesWildcardCharactersAsTyped(string $term): void
     {
         $this->client->request('GET', $this->router->generate('admin_shops_search_by_query', ['query' => $term]));

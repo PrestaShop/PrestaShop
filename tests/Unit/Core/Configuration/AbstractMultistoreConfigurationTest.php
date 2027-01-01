@@ -49,7 +49,7 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
     /**
      * @return array[]
      */
-    public function provideForGetShopConstraint(): array
+    public static function provideForGetShopConstraint(): array
     {
         return [
             [true, 1, 1, true],
@@ -75,7 +75,7 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
     /**
      * @return array[]
      */
-    public function provideForUpdateConfigurationValue(): array
+    public static function provideForUpdateConfigurationValue(): array
     {
         $multistorePrefix = MultistoreCheckboxEnabler::MULTISTORE_FIELD_PREFIX;
 

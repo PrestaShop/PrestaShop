@@ -154,7 +154,7 @@ class ApiSecurityTest extends ApiTestCase
         $this->assertEquals($expectedScopes, $tokenScopes);
     }
 
-    public function getValidScopeParameters(): iterable
+    public static function getValidScopeParameters(): iterable
     {
         yield 'empty string scope' => ['scope', '', ['is_authenticated']];
         yield 'single string scope' => ['scope', 'product_read', ['is_authenticated', 'product_read']];

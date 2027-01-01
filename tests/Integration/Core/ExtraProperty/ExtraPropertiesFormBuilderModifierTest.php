@@ -461,7 +461,7 @@ class ExtraPropertiesFormBuilderModifierTest extends AbstractFormTester
         );
     }
 
-    public function roundTripProvider(): array
+    public static function roundTripProvider(): array
     {
         return [
             'container path' => ['product:options'],

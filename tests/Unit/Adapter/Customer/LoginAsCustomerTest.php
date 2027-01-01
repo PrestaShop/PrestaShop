@@ -10,6 +10,7 @@ namespace Tests\Unit\Adapter\Customer;
 
 use Customer;
 use PhpEncryption;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Adapter\Customer\LoginAsCustomer;
@@ -38,9 +39,7 @@ final class LoginAsCustomerTest extends TestCase
         self::assertSame(['customer' => $this->customer, 'id_employee' => 7], $this->login->validateToken($token, 3));
     }
 
-    /**
-     * @dataProvider provideInvalidTokenPayloads
-     */
+    #[DataProvider('provideInvalidTokenPayloads')]
     public function testRejectsInvalidTimestampOrPurpose(int $timestampOffset, string $purpose): void
     {
         // Encrypt a payload with one invalid field

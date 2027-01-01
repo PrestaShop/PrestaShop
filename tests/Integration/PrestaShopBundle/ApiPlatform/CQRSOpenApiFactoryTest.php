@@ -113,7 +113,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
         }
     }
 
-    public function provideEndpointScopes(): iterable
+    public static function provideEndpointScopes(): iterable
     {
         yield 'API client entity' => [
             '/api-clients/{apiClientId}',
@@ -1628,7 +1628,7 @@ class CQRSOpenApiFactoryTest extends KernelTestCase
         $this->assertEquals($expectedTags, $operation->getTags());
     }
 
-    public function getExpectedTags(): iterable
+    public static function getExpectedTags(): iterable
     {
         yield 'product get endpoint keeps Product tag' => [
             '/products/{productId}',

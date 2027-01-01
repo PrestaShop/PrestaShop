@@ -56,7 +56,7 @@ class CurrencyContextBuilderTest extends ContextBuilderTestCase
         $this->assertEquals($currency->getLocalizedPatterns(), $currencyContext->getLocalizedPatterns());
     }
 
-    public function getCurrencyValues(): iterable
+    public static function getCurrencyValues(): iterable
     {
         yield 'english values' => [
             self::EN_ID,

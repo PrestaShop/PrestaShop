@@ -46,7 +46,7 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
         $this->assertResultIsAsExpected($expectedCatalogue, $catalogue);
     }
 
-    public function getValuesForLoadCatalogueFromXliff(): Generator
+    public static function getValuesForLoadCatalogueFromXliff(): Generator
     {
         yield [
             // domain
@@ -92,7 +92,7 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
         $this->assertResultIsAsExpected($expectedCatalogue, $catalogue);
     }
 
-    public function getValuesForExtractDefaultCatalogue(): Generator
+    public static function getValuesForExtractDefaultCatalogue(): Generator
     {
         yield [
             // domain
@@ -152,7 +152,7 @@ class CoreDomainCatalogueLayersProviderTest extends KernelTestCase
         $this->assertResultIsAsExpected($expectedCatalogue, $catalogue);
     }
 
-    public function getValuesForLoadCatalogueFromDatabase(): Generator
+    public static function getValuesForLoadCatalogueFromDatabase(): Generator
     {
         yield [
             // domain

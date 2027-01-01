@@ -38,7 +38,7 @@ class AdminSearchControllerCoreTest extends KernelTestCase
         self::assertEquals($this->cleanDataToken($templateVars), $this->cleanDataToken($result));
     }
 
-    public function dataProviderSearch(): array
+    public static function dataProviderSearch(): array
     {
         return [
             [

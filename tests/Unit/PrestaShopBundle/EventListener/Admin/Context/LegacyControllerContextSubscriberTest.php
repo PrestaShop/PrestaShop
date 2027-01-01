@@ -37,7 +37,7 @@ class LegacyControllerContextSubscriberTest extends ContextEventListenerTestCase
         $this->assertEquals(null, $this->getPrivateField($builder, 'redirectionUrl'));
     }
 
-    public function getControllerNameValues(): iterable
+    public static function getControllerNameValues(): iterable
     {
         yield 'simple query controller' => [
             new Request(['controller' => 'AdminProducts']),
