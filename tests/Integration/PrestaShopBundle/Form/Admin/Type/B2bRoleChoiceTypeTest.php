@@ -131,7 +131,7 @@ class B2bRoleChoiceTypeTest extends KernelTestCase
     {
         $choices = $view->vars['choices'];
 
-        return null !== array_find($choices, static fn (ChoiceView $choice) => $role === $choice->data);
+        return null !== array_find($choices, static fn (ChoiceView $choice): bool => $role === $choice->data);
     }
 
     private function createForm(): FormInterface

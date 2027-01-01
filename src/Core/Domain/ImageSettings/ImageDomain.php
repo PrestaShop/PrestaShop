@@ -44,7 +44,7 @@ enum ImageDomain: string
      */
     public static function getDomainsWithThumbnails(): array
     {
-        return array_filter(self::cases(), static fn (self $imageType) => $imageType !== self::ALL);
+        return array_filter(self::cases(), static fn (self $imageType): bool => $imageType !== self::ALL);
     }
 
     public static function getAllowedValues(): array

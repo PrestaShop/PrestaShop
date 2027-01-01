@@ -220,7 +220,7 @@ class GetAvailableCarriersHandler implements GetAvailableCarriersHandlerInterfac
 
         $limits = $this->carrierRepository->getCarrierConstraints(new CarrierId($carrier['id_carrier']));
 
-        $check = fn ($value, $limit) => $limit === 0 || $value <= $limit;
+        $check = fn ($value, $limit): bool => $limit === 0 || $value <= $limit;
 
         $weightOk = $limits->maxWeight->equalsZero() || $limits->maxWeight->isGreaterOrEqualThan(new DecimalNumber((string) $totalWeight));
         $widthOk = $check($maxWidth, $limits->maxWidth);

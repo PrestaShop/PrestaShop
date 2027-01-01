@@ -157,7 +157,7 @@ class DiscountRepository extends AbstractObjectModelRepository
             ->setparameter('discountId', $discountId->getValue())
         ;
 
-        return array_map(fn (array $row) => (int) $row['id_carrier'], $qb->executeQuery()->fetchAllAssociative());
+        return array_map(fn (array $row): int => (int) $row['id_carrier'], $qb->executeQuery()->fetchAllAssociative());
     }
 
     /**
@@ -173,7 +173,7 @@ class DiscountRepository extends AbstractObjectModelRepository
             ->setparameter('discountId', $discountId->getValue())
         ;
 
-        return array_map(fn (array $row) => (int) $row['id_country'], $qb->executeQuery()->fetchAllAssociative());
+        return array_map(fn (array $row): int => (int) $row['id_country'], $qb->executeQuery()->fetchAllAssociative());
     }
 
     /**
@@ -189,7 +189,7 @@ class DiscountRepository extends AbstractObjectModelRepository
             ->setparameter('discountId', $discountId->getValue())
         ;
 
-        return array_map(fn (array $row) => (int) $row['id_group'], $qb->executeQuery()->fetchAllAssociative());
+        return array_map(fn (array $row): int => (int) $row['id_group'], $qb->executeQuery()->fetchAllAssociative());
     }
 
     /**
@@ -205,7 +205,7 @@ class DiscountRepository extends AbstractObjectModelRepository
             ->setparameter('discountId', $discountId->getValue())
         ;
 
-        return array_map(fn (array $row) => (int) $row['id_cart_rule_type'], $qb->executeQuery()->fetchAllAssociative());
+        return array_map(fn (array $row): int => (int) $row['id_cart_rule_type'], $qb->executeQuery()->fetchAllAssociative());
     }
 
     /**
@@ -221,7 +221,7 @@ class DiscountRepository extends AbstractObjectModelRepository
             ->setparameter('discountId', $discountId->getValue())
         ;
 
-        return array_map(fn (array $row) => (int) $row['id_group'], $qb->executeQuery()->fetchAllAssociative());
+        return array_map(fn (array $row): int => (int) $row['id_group'], $qb->executeQuery()->fetchAllAssociative());
     }
 
     /**
@@ -237,7 +237,7 @@ class DiscountRepository extends AbstractObjectModelRepository
             ->setparameter('discountId', $discountId->getValue())
         ;
 
-        return array_map(fn (array $row) => (int) $row['id_shop'], $qb->executeQuery()->fetchAllAssociative());
+        return array_map(fn (array $row): int => (int) $row['id_shop'], $qb->executeQuery()->fetchAllAssociative());
     }
 
     /**

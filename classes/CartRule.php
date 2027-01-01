@@ -1178,7 +1178,7 @@ class CartRuleCore extends ObjectModel
                             } else {
                                 // Build the matching list of "{productId}-{combinationId}" compatible with the IN mysql operator, this will result in  a string looking like:
                                 //   "23-45", "23-46", "42-0"
-                                $combinationInValue = implode(',', array_map(fn ($combinationIdentifier) => '"' . $combinationIdentifier . '"', $eligible_products_list));
+                                $combinationInValue = implode(',', array_map(fn ($combinationIdentifier): string => '"' . $combinationIdentifier . '"', $eligible_products_list));
                                 $cart_attributes = Db::getInstance()->executeS('
 								SELECT cp.quantity, cp.`id_product`, pac.`id_attribute`, cp.`id_product_attribute`
 								FROM `' . _DB_PREFIX_ . 'cart_product` cp
@@ -1240,7 +1240,7 @@ class CartRuleCore extends ObjectModel
                         case 'combinations':
                             // Build the matching list of "{productId}-{combinationId}" compatible with the IN mysql operator, this will result in  a string looking like:
                             //   "23-45", "23-46", "42-0"
-                            $combinationInValue = implode(',', array_map(fn ($combinationIdentifier) => '"' . $combinationIdentifier . '"', $eligible_products_list));
+                            $combinationInValue = implode(',', array_map(fn ($combinationIdentifier): string => '"' . $combinationIdentifier . '"', $eligible_products_list));
                             $cart_combinations = Db::getInstance()->executeS('
 							SELECT cp.quantity, cp.`id_product`, cp.`id_product_attribute`
 							FROM `' . _DB_PREFIX_ . 'cart_product` cp
@@ -1367,7 +1367,7 @@ class CartRuleCore extends ObjectModel
                             } else {
                                 // Build the matching list of "{productId}-{productFeatureValueId}" compatible with the IN mysql operator for features matching, this will result in  a string looking like:
                                 //   "23-45", "23-46", "42-0"
-                                $featureInValue = implode(',', array_map(fn ($featureIdentifier) => '"' . $featureIdentifier . '"', $eligible_products_list));
+                                $featureInValue = implode(',', array_map(fn ($featureIdentifier): string => '"' . $featureIdentifier . '"', $eligible_products_list));
                                 $cart_features = Db::getInstance()->executeS('
 								SELECT cp.quantity, cp.`id_product`, f.`id_feature`, f.`id_feature_value`, cp.`id_product_attribute`
 								FROM `' . _DB_PREFIX_ . 'cart_product` cp

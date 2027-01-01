@@ -96,7 +96,7 @@ class TaxCalculatorTest extends TestCase
         });
         $this->taxRateProvider->method('getTaxRate')->willReturn(new TaxRate(new DecimalNumber('20'))); // 20% tax
 
-        $this->roundingService->method('round')->willReturnCallback(fn (DecimalNumber $number) => $number);
+        $this->roundingService->method('round')->willReturnCallback(fn (DecimalNumber $number): DecimalNumber => $number);
 
         $this->calculator->compute($context);
 

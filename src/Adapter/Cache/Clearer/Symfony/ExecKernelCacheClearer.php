@@ -101,7 +101,7 @@ class ExecKernelCacheClearer implements KernelCacheClearerInterface
     protected function isExecDisabled(): bool
     {
         $disabledFunctions = explode(',', ini_get('disable_functions'));
-        array_walk($disabledFunctions, fn ($disabledFunction) => trim($disabledFunction));
+        array_walk($disabledFunctions, fn ($disabledFunction): string => trim($disabledFunction));
 
         return in_array('exec', $disabledFunctions);
     }

@@ -28,7 +28,7 @@ class GetDiscountTypesHandler implements GetDiscountTypesHandlerInterface
         $groupedTypes = $this->discountTypeRepository->getAllTypes();
 
         return array_map(
-            fn (array $type) => new DiscountType(
+            fn (array $type): DiscountType => new DiscountType(
                 $type['id_cart_rule_type'],
                 $type['discount_type'],
                 $type['names'],

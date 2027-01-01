@@ -96,7 +96,7 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
             new GetOrderShipments($orderId)
         );
 
-        usort($shipments, fn ($a, $b) => $a->getId() <=> $b->getId());
+        usort($shipments, fn ($a, $b): int => $a->getId() <=> $b->getId());
 
         if (count($shipments) === 0) {
             $msg = 'Order [' . $orderId . '] has no shipments';
@@ -235,7 +235,7 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
         }
 
         $actual = array_map(
-            static fn (ShipmentsForProduct $shipment) => [
+            static fn (ShipmentsForProduct $shipment): array => [
                 'id' => $shipment->getId(),
                 'name' => $shipment->getName(),
             ],
@@ -608,7 +608,7 @@ class ShipmentFeatureContext extends AbstractDomainFeatureContext
 
             $matchedShipment = array_filter(
                 $shipments,
-                fn ($shipment) => $shipment->getShipmentId() === $expectedShipmentId
+                fn ($shipment): bool => $shipment->getShipmentId() === $expectedShipmentId
             );
 
             Assert::assertNotEmpty(

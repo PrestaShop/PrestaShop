@@ -55,7 +55,7 @@ class DbLayerTest extends TestCase
         $layer = new DbLayer($this->featureFlagRepository);
         $this->featureFlagRepository->expects($this->once())
             ->method('isEnabled')
-            ->willReturnCallback(fn ($featureFlagName) => match ($featureFlagName) {
+            ->willReturnCallback(fn ($featureFlagName): bool => match ($featureFlagName) {
                 self::FEATURE_FLAG_TEST => true,
                 default => false
             });
@@ -67,7 +67,7 @@ class DbLayerTest extends TestCase
         $layer = new DbLayer($this->featureFlagRepository);
         $this->featureFlagRepository->expects($this->once())
             ->method('isEnabled')
-            ->willReturnCallback(fn ($featureFlagName) => match ($featureFlagName) {
+            ->willReturnCallback(fn ($featureFlagName): bool => match ($featureFlagName) {
                 self::FEATURE_FLAG_TEST => false,
                 default => true
             });

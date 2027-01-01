@@ -46,7 +46,7 @@ class CommandMappingAdapter implements OpenApiSchemaAdapterInterface
 
         $mapping = $operation->getExtraProperties()['CQRSCommandMapping'];
         // A key that other mappings write to is a temporary key: the client never sends it
-        $temporaryProperties = array_filter(array_map(fn (string $cqrsPath) => $this->getRootPropertyName($cqrsPath), array_values($mapping)));
+        $temporaryProperties = array_filter(array_map(fn (string $cqrsPath): ?string => $this->getRootPropertyName($cqrsPath), array_values($mapping)));
 
         foreach ($mapping as $apiPath => $cqrsPath) {
             if ($this->isSubPropertyRenaming($apiPath, $cqrsPath)) {

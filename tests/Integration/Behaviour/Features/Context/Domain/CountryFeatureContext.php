@@ -126,7 +126,7 @@ class CountryFeatureContext extends AbstractDomainFeatureContext
         Assert::assertCount(
             $expectedErrorsCount,
             $lastError->getExceptions(),
-            implode(' | ', array_map(fn (Throwable $e) => $e::class . ': ' . $e->getMessage(), $lastError->getExceptions()))
+            implode(' | ', array_map(fn (Throwable $e): string => $e::class . ': ' . $e->getMessage(), $lastError->getExceptions()))
         );
     }
 

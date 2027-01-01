@@ -74,7 +74,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($job, $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_VALIDATION, true), $this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_VALIDATION => 5, ImportPhaseDefinition::PHASE_DATABASE => 5],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult(
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult(
                 $limit,
                 ImportPhaseDefinition::PHASE_VALIDATION === $phaseId ? [new ImportMessage(ImportMessage::SEVERITY_WARNING, ImportPhaseDefinition::PHASE_VALIDATION, 'Price rounded', [1])] : [],
                 [],
@@ -93,7 +93,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($job, $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_VALIDATION, true), $this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_VALIDATION => 5, ImportPhaseDefinition::PHASE_DATABASE => 5],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult(
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult(
                 $limit,
                 [new ImportMessage(ImportMessage::SEVERITY_NOTICE, $phaseId, 'Category created', [1])],
                 [],
@@ -120,7 +120,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($job, $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_VALIDATION, true), $this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_VALIDATION => 5, ImportPhaseDefinition::PHASE_DATABASE => 5],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult($limit, [], [], 'cursor')
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult($limit, [], [], 'cursor')
         ));
 
         $this->assertSame(ImportJobStatus::FINISHED, $job->getStatus());
@@ -152,7 +152,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($job, $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_DATABASE => 100],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult($limit, [], [], 'byte-420')
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult($limit, [], [], 'byte-420')
         ), batchLimit: 40);
 
         $this->assertSame(ImportJobStatus::RUNNING, $job->getStatus());
@@ -306,7 +306,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($job, $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_VALIDATION), $this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_VALIDATION => 5, ImportPhaseDefinition::PHASE_DATABASE => 5],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult($limit, [], [], null)
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult($limit, [], [], null)
         ));
 
         $this->assertSame(ImportJobStatus::FAILED, $job->getStatus());
@@ -348,7 +348,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($job, $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_DATABASE => 100],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult($limit, [], [$context->getCurrentOffset()], 'cursor')
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult($limit, [], [$context->getCurrentOffset()], 'cursor')
         ), repository: $this->repository(ImportJobStatus::CANCELLED));
 
         $this->assertSame(ImportJobStatus::CANCELLED, $job->getStatus(), 'The reported status is the one the database holds');
@@ -437,7 +437,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($job, $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_VALIDATION), $this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_VALIDATION => 40, ImportPhaseDefinition::PHASE_DATABASE => 40],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult($limit, [], [], null)
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult($limit, [], [], null)
         ), batchLimit: 40);
 
         $this->assertSame(ImportJobStatus::FINISHED, $job->getStatus());
@@ -457,7 +457,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($job, $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_DATABASE => 100],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult($limit, [], [], 'cursor')
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult($limit, [], [], 'cursor')
         ), repository: $repository);
 
         $this->assertSame(ImportJobStatus::RUNNING, $job->getStatus());
@@ -479,7 +479,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($this->buildJob(), $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_DATABASE => 5],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult($limit, [], [], null)
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult($limit, [], [], null)
         ), repository: $repository, filesystem: $filesystem);
     }
 
@@ -509,7 +509,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($job, $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_DATABASE => 10],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult(0, [], [], null)
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult(0, [], [], null)
         ));
 
         $this->assertSame(ImportJobStatus::FAILED, $job->getStatus());
@@ -524,7 +524,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($job, $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_VALIDATION), $this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_VALIDATION => 40, ImportPhaseDefinition::PHASE_DATABASE => 40],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult($limit, [], [], null)
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult($limit, [], [], null)
         ), batchLimit: 200);
 
         $this->assertSame(ImportJobStatus::FINISHED, $job->getStatus());
@@ -539,7 +539,7 @@ class ImportJobSequencerTest extends TestCase
         $this->sequence($job, $this->importer(
             [$this->phase(ImportPhaseDefinition::PHASE_VALIDATION), $this->phase(ImportPhaseDefinition::PHASE_DATABASE)],
             [ImportPhaseDefinition::PHASE_VALIDATION => 5, ImportPhaseDefinition::PHASE_DATABASE => 5],
-            fn (string $phaseId, ImportJobContext $context, int $limit) => new PhaseBatchResult($limit, [], [], null)
+            fn (string $phaseId, ImportJobContext $context, int $limit): PhaseBatchResult => new PhaseBatchResult($limit, [], [], null)
         ));
 
         $this->assertSame(ImportJobStatus::FINISHED, $job->getStatus());
@@ -599,7 +599,7 @@ class ImportJobSequencerTest extends TestCase
     {
         $translator = $this->createMock(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(
-            static fn (string $id, array $parameters = []) => strtr($id, $parameters)
+            static fn (string $id, array $parameters = []): string => strtr($id, $parameters)
         );
 
         return $translator;

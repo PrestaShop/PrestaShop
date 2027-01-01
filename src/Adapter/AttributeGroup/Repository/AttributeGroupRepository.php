@@ -39,7 +39,7 @@ class AttributeGroupRepository extends AbstractMultiShopObjectModelRepository
     {
         $attributeGroupId = $this->addObjectModelToShops(
             $attributeGroup,
-            array_map(fn (int $shopId) => new ShopId((int) $shopId), $attributeGroup->id_shop_list),
+            array_map(fn (int $shopId): ShopId => new ShopId((int) $shopId), $attributeGroup->id_shop_list),
             CannotAddAttributeGroupException::class
         );
 

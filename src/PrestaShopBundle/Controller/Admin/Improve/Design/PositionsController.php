@@ -301,7 +301,7 @@ class PositionsController extends PrestaShopAdminController
         try {
             $hooks = $this->dispatchQuery(new GetPossibleHooksForModule($moduleId));
 
-            $data = array_map(static fn ($hook) => [
+            $data = array_map(static fn ($hook): array => [
                 'id' => $hook->getId(),
                 'name' => $hook->getName(),
                 'title' => $hook->getTitle(),

@@ -455,7 +455,7 @@ class AddDiscountCommand
      */
     public function setCarrierIds(?array $carrierIds): self
     {
-        $this->carrierIds = $carrierIds !== null ? array_map(fn (int $carrierId) => new CarrierId($carrierId), $carrierIds) : null;
+        $this->carrierIds = $carrierIds !== null ? array_map(fn (int $carrierId): CarrierId => new CarrierId($carrierId), $carrierIds) : null;
 
         return $this;
     }
@@ -467,7 +467,7 @@ class AddDiscountCommand
 
     public function setCountryIds(?array $countryIds): self
     {
-        $this->countryIds = $countryIds !== null ? array_map(fn (int $countryId) => new CountryId($countryId), $countryIds) : $countryIds;
+        $this->countryIds = $countryIds !== null ? array_map(fn (int $countryId): CountryId => new CountryId($countryId), $countryIds) : $countryIds;
 
         return $this;
     }
@@ -485,7 +485,7 @@ class AddDiscountCommand
      */
     public function setCustomerGroupIds(?array $customerGroupIds): self
     {
-        $this->customerGroupIds = $customerGroupIds !== null ? array_map(fn (int $groupId) => new GroupId($groupId), $customerGroupIds) : null;
+        $this->customerGroupIds = $customerGroupIds !== null ? array_map(fn (int $groupId): GroupId => new GroupId($groupId), $customerGroupIds) : null;
 
         return $this;
     }

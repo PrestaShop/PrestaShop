@@ -172,7 +172,7 @@ class FeatureFlagManagerTest extends TestCase
 
         $mock->expects($this->atLeastOnce())
             ->method('has')
-            ->willReturnCallback(fn ($layer) => match ($layer) {
+            ->willReturnCallback(fn ($layer): bool => match ($layer) {
                 'env' => true,
                 'query' => true,
                 'dotenv' => true,

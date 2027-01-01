@@ -115,7 +115,7 @@ class LazyArrayTest extends TestCase
     public function testValueSetOnCloneDoesNotReachTheOriginal(): void
     {
         $test = new LazyArrayImplementation();
-        $test->appendClosure('b', fn () => 'computed');
+        $test->appendClosure('b', fn (): string => 'computed');
         $clone = clone $test;
 
         $this->assertSame('computed', $clone['b']);
@@ -146,10 +146,10 @@ class LazyArrayTest extends TestCase
     public function testClosureRedefinedOnCloneDoesNotReachTheOriginal(): void
     {
         $test = new LazyArrayImplementation();
-        $test->appendClosure('b', fn () => 'original');
+        $test->appendClosure('b', fn (): string => 'original');
         $clone = clone $test;
 
-        $clone->appendClosure('b', fn () => 'redefined');
+        $clone->appendClosure('b', fn (): string => 'redefined');
 
         $this->assertSame('redefined', $clone['b']);
         $this->assertSame('original', $test['b']);

@@ -28,10 +28,10 @@ class FutureResourcesTest extends ApiTestCase
         $this->assertCount(0, $resourceMetadataCollectionFactory->create(FutureArgumentResource::class));
 
         $routes = array_map(fn ($route) => $route->getPath(), self::getContainer()->get(RouterInterface::class)->getRouteCollection()->all());
-        $this->assertEmpty(array_filter($routes, fn (string $path) => str_starts_with($path, '/test/future/')));
+        $this->assertEmpty(array_filter($routes, fn (string $path): bool => str_starts_with($path, '/test/future/')));
 
         $scopes = array_merge(...array_map(
-            fn (ApiResourceScopes $resourceScopes) => $resourceScopes->getScopes(),
+            fn (ApiResourceScopes $resourceScopes): array => $resourceScopes->getScopes(),
             self::getContainer()->get(ApiResourceScopesExtractor::class)->getAllApiResourceScopes()
         ));
         $this->assertNotContains('future_operation_read', $scopes);

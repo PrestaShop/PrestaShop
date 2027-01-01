@@ -167,7 +167,7 @@ class CQRSOpenApiFactory implements OpenApiFactoryInterface
                 'put' => $pathItem->getPut(),
                 'patch' => $pathItem->getPatch(),
                 'delete' => $pathItem->getDelete(),
-            ], fn ($operation) => null !== $operation);
+            ], fn ($operation): bool => null !== $operation);
 
             $updatedPathItem = $pathItem;
             if (!empty($operations)) {
@@ -275,7 +275,7 @@ class CQRSOpenApiFactory implements OpenApiFactoryInterface
     {
         $parameters = array_values(array_filter(
             $operation->getParameters() ?? [],
-            fn (Parameter $parameter) => !('query' === $parameter->getIn() && 'page' === $parameter->getName())
+            fn (Parameter $parameter): bool => !('query' === $parameter->getIn() && 'page' === $parameter->getName())
         ));
         if (!$paginated) {
             return $operation->withParameters($parameters);
@@ -362,7 +362,7 @@ class CQRSOpenApiFactory implements OpenApiFactoryInterface
             $responses[HttpResponse::HTTP_MULTI_STATUS] = new Response('Some items could not be processed, each failed item is listed with its error');
         }
 
-        uksort($responses, fn ($status1, $status2) => strcmp((string) $status1, (string) $status2));
+        uksort($responses, fn ($status1, $status2): int => strcmp((string) $status1, (string) $status2));
 
         return $openApiOperation->withResponses($responses);
     }
@@ -463,7 +463,7 @@ class CQRSOpenApiFactory implements OpenApiFactoryInterface
         }
 
         $responses[HttpResponse::HTTP_NO_CONTENT] = new Response('The endpoint returns nothing');
-        uksort($responses, fn ($status1, $status2) => strcmp((string) $status1, (string) $status2));
+        uksort($responses, fn ($status1, $status2): int => strcmp((string) $status1, (string) $status2));
 
         return $openApiOperation->withResponses($responses);
     }

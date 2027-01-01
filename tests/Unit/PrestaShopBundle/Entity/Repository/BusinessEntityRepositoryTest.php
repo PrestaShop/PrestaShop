@@ -25,7 +25,7 @@ class BusinessEntityRepositoryTest extends TestCase
 {
     public function testFindByIdRestrictsToTheGivenShopsWhenScoped(): void
     {
-        $dql = $this->captureDql(static fn (BusinessEntityRepository $repository) => $repository->findById(5, [1, 2]));
+        $dql = $this->captureDql(static fn (BusinessEntityRepository $repository): ?BusinessEntity => $repository->findById(5, [1, 2]));
 
         $this->assertStringContainsString('be.idShop IN (:shopIds)', $dql);
         $this->assertStringContainsString('be.id = :businessEntityId', $dql);
@@ -34,7 +34,7 @@ class BusinessEntityRepositoryTest extends TestCase
 
     public function testFindByIdDoesNotRestrictShopsInAllShopContext(): void
     {
-        $dql = $this->captureDql(static fn (BusinessEntityRepository $repository) => $repository->findById(5, null));
+        $dql = $this->captureDql(static fn (BusinessEntityRepository $repository): ?BusinessEntity => $repository->findById(5, null));
 
         $this->assertStringNotContainsString('idShop', $dql);
         $this->assertStringContainsString('be.id = :businessEntityId', $dql);
@@ -42,7 +42,7 @@ class BusinessEntityRepositoryTest extends TestCase
 
     public function testGetPendingCountRestrictsToTheGivenShopsWhenScoped(): void
     {
-        $dql = $this->captureDql(static fn (BusinessEntityRepository $repository) => $repository->getPendingCount([1, 2]));
+        $dql = $this->captureDql(static fn (BusinessEntityRepository $repository): int => $repository->getPendingCount([1, 2]));
 
         $this->assertStringContainsString('be.idShop IN (:shopIds)', $dql);
         $this->assertStringContainsString('COUNT(be.id)', $dql);
@@ -51,7 +51,7 @@ class BusinessEntityRepositoryTest extends TestCase
 
     public function testGetPendingCountDoesNotRestrictShopsInAllShopContext(): void
     {
-        $dql = $this->captureDql(static fn (BusinessEntityRepository $repository) => $repository->getPendingCount(null));
+        $dql = $this->captureDql(static fn (BusinessEntityRepository $repository): int => $repository->getPendingCount(null));
 
         $this->assertStringNotContainsString('idShop', $dql);
         $this->assertStringContainsString('COUNT(be.id)', $dql);

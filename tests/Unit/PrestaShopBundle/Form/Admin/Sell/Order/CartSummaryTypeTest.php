@@ -57,7 +57,7 @@ class CartSummaryTypeTest extends TypeTestCase
         $view = $this->factory->create(CartSummaryType::class)->createView();
 
         $offeredStateIds = array_map(
-            static fn ($choice) => (int) $choice->value,
+            static fn ($choice): int => (int) $choice->value,
             $view['order_state']->vars['choices']
         );
 
