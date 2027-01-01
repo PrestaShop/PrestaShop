@@ -75,6 +75,6 @@ class SupplierRepository extends AbstractObjectModelRepository
             ->fetchFirstColumn()
         ;
 
-        return array_map('intval', $supplierIds);
+        return array_map(intval(...), $supplierIds);
     }
 }

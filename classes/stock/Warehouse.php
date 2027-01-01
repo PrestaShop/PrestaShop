@@ -312,7 +312,7 @@ class WarehouseCore extends ObjectModel
         $query = new DbQuery();
         $query->select('wpl.id_warehouse, CONCAT(w.reference, " - ", w.name) as name');
         $query->from('warehouse_product_location', 'wpl');
-        $query->innerJoin('warehouse_shop', 'ws', 'ws.id_warehouse = wpl.id_warehouse AND id_shop IN (' . implode(',', array_map('intval', $ids_shop)) . ')');
+        $query->innerJoin('warehouse_shop', 'ws', 'ws.id_warehouse = wpl.id_warehouse AND id_shop IN (' . implode(',', array_map(intval(...), $ids_shop)) . ')');
         $query->innerJoin('warehouse', 'w', 'ws.id_warehouse = w.id_warehouse');
         $query->where('id_product = ' . (int) $id_product);
         $query->where('id_product_attribute = ' . (int) $id_product_attribute);
@@ -517,7 +517,7 @@ class WarehouseCore extends ObjectModel
         $res = false;
         // returns final list
         if (!empty($list)) {
-            $res = call_user_func_array('array_intersect', $list);
+            $res = call_user_func_array(array_intersect(...), $list);
         }
 
         return $res;

@@ -47,7 +47,7 @@ class FeaturesStep extends AbstractProductRowStep
             // 'Name:Value:Position[:Custom]' — position is ignored (the
             // commands manage positions); this format is the import file's,
             // so parsing it belongs here, not in the resolver
-            $parts = array_map('trim', explode(':', $entry));
+            $parts = array_map(trim(...), explode(':', $entry));
             $featureName = $parts[0] ?? '';
             $featureValue = $parts[1] ?? '';
             $isCustom = !empty($parts[3]);

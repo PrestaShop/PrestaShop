@@ -89,7 +89,7 @@ final class EmployeeCreateCommand extends Command
         $profileId = (int) $this->configuration->get('_PS_ADMIN_PROFILE_');
         $languageId = (int) $this->configuration->get('PS_LANG_DEFAULT');
         /** @var array<int, int> $shopAssociation */
-        $shopAssociation = array_map('intval', $this->shopContext->getShops(true, true));
+        $shopAssociation = array_map(intval(...), $this->shopContext->getShops(true, true));
 
         if ($this->employeeContextInitializer->initializeWithFirstSuperAdmin() === null) {
             $io->error('No active super-administrator exists yet. Create one through the installer first.');

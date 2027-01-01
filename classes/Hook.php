@@ -763,7 +763,7 @@ class HookCore extends ObjectModel
             (int) $hook_id .
             ($shop_list
                 ? ' AND `id_shop` IN(' .
-                    implode(', ', array_map('intval', $shop_list)) .
+                    implode(', ', array_map(intval(...), $shop_list)) .
                     ')'
                 : '');
         $result = Db::getInstance()->execute($sql);

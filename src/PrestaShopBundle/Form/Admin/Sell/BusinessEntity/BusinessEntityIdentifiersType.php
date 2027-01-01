@@ -125,7 +125,7 @@ class BusinessEntityIdentifiersType extends TranslatorAwareType
         }
 
         $rowKeys = array_keys($identifiersView->children);
-        $identifiersView->vars['next_index'] = $rowKeys ? max(array_map('intval', $rowKeys)) + 1 : 0;
+        $identifiersView->vars['next_index'] = $rowKeys ? max(array_map(intval(...), $rowKeys)) + 1 : 0;
     }
 
     public function configureOptions(OptionsResolver $resolver): void

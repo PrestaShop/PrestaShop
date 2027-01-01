@@ -97,7 +97,7 @@ class StockMvtReasonCore extends ObjectModel
         }
 
         if (count($ids_ignore)) {
-            $ids_ignore = array_map('intval', $ids_ignore);
+            $ids_ignore = array_map(intval(...), $ids_ignore);
             $query->where('smr.id_stock_mvt_reason NOT IN(' . implode(', ', $ids_ignore) . ')');
         }
 

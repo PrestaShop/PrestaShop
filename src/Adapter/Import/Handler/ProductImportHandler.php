@@ -1124,7 +1124,7 @@ final class ProductImportHandler extends AbstractImportHandler
     private function updateAdditionalData(Product $product, $validateOnly)
     {
         if (!$validateOnly && isset($product->id_category) && is_array($product->id_category)) {
-            $product->updateCategories(array_map('intval', $product->id_category));
+            $product->updateCategories(array_map(intval(...), $product->id_category));
         }
 
         $product->checkDefaultAttributes();

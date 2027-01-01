@@ -384,7 +384,7 @@ class ProductRepository extends AbstractMultiShopObjectModelRepository
             ->orderBy('p.id_product', 'ASC');
         $this->applyShopConstraint($qb, $shopConstraint);
 
-        return array_map('intval', $qb->executeQuery()->fetchFirstColumn());
+        return array_map(intval(...), $qb->executeQuery()->fetchFirstColumn());
     }
 
     /**

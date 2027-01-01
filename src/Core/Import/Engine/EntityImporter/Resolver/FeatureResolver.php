@@ -99,7 +99,7 @@ class FeatureResolver
         }
         $this->featureShopEnsured[$featureId] = true;
 
-        $currentShopIds = array_map('intval', $this->featureRepository->get(new FeatureId($featureId))->getAssociatedShops());
+        $currentShopIds = array_map(intval(...), $this->featureRepository->get(new FeatureId($featureId))->getAssociatedShops());
         $jobShopIds = $this->shopListResolver->resolveShopIds($context->getShopConstraint());
         if ([] === array_diff($jobShopIds, $currentShopIds)) {
             return;

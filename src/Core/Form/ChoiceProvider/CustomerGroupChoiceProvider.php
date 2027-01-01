@@ -34,6 +34,6 @@ final class CustomerGroupChoiceProvider implements FormChoiceProviderInterface
         );
 
         // Group names are not unique: the formatter suffixes the duplicates with their id so none is lost
-        return array_map('intval', FormChoiceFormatter::formatFormChoices($groups, 'id_group', 'name', false));
+        return array_map(intval(...), FormChoiceFormatter::formatFormChoices($groups, 'id_group', 'name', false));
     }
 }

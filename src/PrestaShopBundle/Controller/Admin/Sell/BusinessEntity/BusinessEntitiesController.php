@@ -341,7 +341,7 @@ class BusinessEntitiesController extends PrestaShopAdminController
     public function bulkDeleteAction(Request $request): RedirectResponse
     {
         $businessEntityIds = array_map(
-            'intval',
+            intval(...),
             $request->request->all(BusinessEntityGridDefinitionFactory::GRID_ID . '_business_entities_bulk')
         );
 

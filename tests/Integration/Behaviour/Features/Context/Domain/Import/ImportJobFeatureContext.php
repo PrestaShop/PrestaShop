@@ -582,7 +582,7 @@ class ImportJobFeatureContext extends AbstractDomainFeatureContext
 
         Assert::assertIsArray($header, sprintf('Import fixture "%s" has no header row', $source));
 
-        return array_map('trim', $header);
+        return array_map(trim(...), $header);
     }
 
     /**

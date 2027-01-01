@@ -556,7 +556,7 @@ class CombinationController extends PrestaShopAdminController
         $requestAttributeGroups = $request->request->all('attributes');
         $attributes = [];
         foreach ($requestAttributeGroups as $attributeGroupId => $requestAttributes) {
-            $attributes[(int) $attributeGroupId] = array_map('intval', $requestAttributes);
+            $attributes[(int) $attributeGroupId] = array_map(intval(...), $requestAttributes);
         }
 
         try {

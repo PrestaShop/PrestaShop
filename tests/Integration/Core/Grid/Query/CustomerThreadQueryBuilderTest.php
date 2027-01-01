@@ -77,7 +77,7 @@ class CustomerThreadQueryBuilderTest extends KernelTestCase
             ->executeQuery()
             ->fetchAllAssociative();
 
-        return array_map('intval', array_column($rows, 'id_customer_thread'));
+        return array_map(intval(...), array_column($rows, 'id_customer_thread'));
     }
 
     private function insertEmployee(string $firstname, string $lastname): int

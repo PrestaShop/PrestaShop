@@ -218,7 +218,7 @@ class OrderReturnController extends PrestaShopAdminController
     {
         $ids = $request->request->all('merchandise_return_order_return_bulk');
 
-        return array_map('intval', $ids);
+        return array_map(intval(...), $ids);
     }
 
     /**

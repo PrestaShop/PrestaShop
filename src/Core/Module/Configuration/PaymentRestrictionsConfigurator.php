@@ -116,7 +116,7 @@ final class PaymentRestrictionsConfigurator implements PaymentRestrictionsConfig
     {
         $clearSql = '
             DELETE FROM ' . $this->getTableNameForRestriction($restrictionType) . '
-            WHERE id_shop = ' . (int) $this->shopId . ' AND id_module IN (' . implode(',', array_map('intval', $moduleIds)) . ')
+            WHERE id_shop = ' . (int) $this->shopId . ' AND id_module IN (' . implode(',', array_map(intval(...), $moduleIds)) . ')
         ';
 
         return $this->connection->executeUpdate($clearSql);

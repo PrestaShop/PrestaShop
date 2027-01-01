@@ -76,7 +76,7 @@ class ExtraPropertyReader implements ExtraPropertyReaderInterface
         ?ExtraPropertyDefinitionCollection $definitions = null,
     ): array {
         $entityIds = array_values(array_unique(array_filter(
-            array_map('intval', $entityIds),
+            array_map(intval(...), $entityIds),
             static fn (int $id): bool => $id > 0
         )));
         if (empty($entityIds)) {

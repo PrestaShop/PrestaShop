@@ -1217,7 +1217,7 @@ class CartRuleCore extends ObjectModel
 								SELECT cp.quantity, cp.`id_product`
 								FROM `' . _DB_PREFIX_ . 'cart_product` cp
 								WHERE cp.`id_cart` = ' . (int) $cart->id . '
-								AND cp.`id_product` IN (' . implode(',', array_map('intval', $eligible_products_list)) . ')');
+								AND cp.`id_product` IN (' . implode(',', array_map(intval(...), $eligible_products_list)) . ')');
                                 $count_matching_products = 0;
                                 $matching_products_list = [];
                                 foreach ($cart_products as $cart_product) {
@@ -1276,7 +1276,7 @@ class CartRuleCore extends ObjectModel
 								FROM `' . _DB_PREFIX_ . 'cart_product` cp
 								LEFT JOIN `' . _DB_PREFIX_ . 'category_product` catp ON cp.id_product = catp.id_product
 								WHERE cp.`id_cart` = ' . (int) $cart->id . '
-								AND cp.`id_product` IN (' . implode(',', array_map('intval', $eligible_products_list)) . ')
+								AND cp.`id_product` IN (' . implode(',', array_map(intval(...), $eligible_products_list)) . ')
 								AND cp.`id_product` <> ' . (int) $this->gift_product);
                                 $count_matching_products = 0;
                                 $matching_products_list = [];
@@ -1314,7 +1314,7 @@ class CartRuleCore extends ObjectModel
 								FROM `' . _DB_PREFIX_ . 'cart_product` cp
 								LEFT JOIN `' . _DB_PREFIX_ . 'product` p ON cp.id_product = p.id_product
 								WHERE cp.`id_cart` = ' . (int) $cart->id . '
-								AND cp.`id_product` IN (' . implode(',', array_map('intval', $eligible_products_list)) . ')');
+								AND cp.`id_product` IN (' . implode(',', array_map(intval(...), $eligible_products_list)) . ')');
                                 $count_matching_products = 0;
                                 $matching_products_list = [];
                                 foreach ($cart_manufacturers as $cart_manufacturer) {
@@ -1342,7 +1342,7 @@ class CartRuleCore extends ObjectModel
 								FROM `' . _DB_PREFIX_ . 'cart_product` cp
 								LEFT JOIN `' . _DB_PREFIX_ . 'product` p ON cp.id_product = p.id_product
 								WHERE cp.`id_cart` = ' . (int) $cart->id . '
-								AND cp.`id_product` IN (' . implode(',', array_map('intval', $eligible_products_list)) . ')');
+								AND cp.`id_product` IN (' . implode(',', array_map(intval(...), $eligible_products_list)) . ')');
                                 $count_matching_products = 0;
                                 $matching_products_list = [];
                                 foreach ($cart_suppliers as $cart_supplier) {
@@ -1969,7 +1969,7 @@ class CartRuleCore extends ObjectModel
         if ($type == 'shop') {
             $shops = Context::getContext()->employee->getAssociatedShops();
             if (count($shops)) {
-                $shop_list = ' AND t.id_shop IN (' . implode(',', array_map('intval', $shops)) . ') ';
+                $shop_list = ' AND t.id_shop IN (' . implode(',', array_map(intval(...), $shops)) . ') ';
             }
         }
 
@@ -2162,7 +2162,7 @@ class CartRuleCore extends ObjectModel
         }
 
         // This check must not be removed because this var is used a few lines below
-        $list = (is_array($list) ? implode(',', array_map('intval', $list)) : (int) $list);
+        $list = (is_array($list) ? implode(',', array_map(intval(...), $list)) : (int) $list);
         if (!preg_match('/^[0-9,]+$/', $list)) {
             return false;
         }

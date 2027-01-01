@@ -107,7 +107,7 @@ class CustomerGroupsQueryBuilderTest extends KernelTestCase
         $searchCriteria = new SearchCriteria($filters, 'id_group', 'asc', 0, 50);
 
         $groupIds = array_map(
-            'intval',
+            intval(...),
             $this->queryBuilder->getSearchQueryBuilder($searchCriteria)->executeQuery()->fetchFirstColumn()
         );
         $count = (int) $this->queryBuilder->getCountQueryBuilder($searchCriteria)->executeQuery()->fetchOne();
@@ -188,7 +188,7 @@ class CustomerGroupsQueryBuilderTest extends KernelTestCase
     {
         $rows = $queryBuilder->getSearchQueryBuilder(new SearchCriteria([], 'id_group', 'asc', 0, 50))->executeQuery()->fetchAllAssociative();
 
-        return array_map('intval', array_column($rows, 'members', 'id_group'));
+        return array_map(intval(...), array_column($rows, 'members', 'id_group'));
     }
 
     /**

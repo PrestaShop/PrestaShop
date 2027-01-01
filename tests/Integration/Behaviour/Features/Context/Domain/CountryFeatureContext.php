@@ -527,7 +527,7 @@ class CountryFeatureContext extends AbstractDomainFeatureContext
      */
     private function getCountryIdsFromReferences(string $countryReferences): array
     {
-        $references = array_map('trim', explode(',', $countryReferences));
+        $references = array_map(trim(...), explode(',', $countryReferences));
 
         return array_map(function (string $reference): int {
             return $this->referenceToId($reference);

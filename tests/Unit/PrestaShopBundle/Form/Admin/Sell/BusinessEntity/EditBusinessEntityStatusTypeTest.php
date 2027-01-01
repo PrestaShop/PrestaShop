@@ -44,7 +44,7 @@ class EditBusinessEntityStatusTypeTest extends TypeTestCase
 
         $status = $form->get(EditBusinessEntityStatusType::FIELD_STATUS)->getConfig();
         $this->assertTrue($status->getOption('required'));
-        $this->assertSame([NotBlank::class], array_map('get_class', $status->getOption('constraints')));
+        $this->assertSame([NotBlank::class], array_map(get_class(...), $status->getOption('constraints')));
     }
 
     public function testTheDropdownOffersTheFourStatusesInTheOrderTheStoryLists(): void

@@ -63,7 +63,7 @@ final class ZoneFormDataHandler implements FormDataHandlerInterface
 
         if (isset($data['shop_association'])) {
             $shopAssociation = $data['shop_association'] ?: [];
-            $shopAssociation = array_map('intval', $shopAssociation);
+            $shopAssociation = array_map(intval(...), $shopAssociation);
 
             $command->setShopAssociation($shopAssociation);
         }

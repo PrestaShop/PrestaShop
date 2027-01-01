@@ -71,7 +71,7 @@ class ModuleListCommand extends Command
             foreach ($modules as $module) {
                 $names[] = (string) $module->get('name');
             }
-            usort($names, 'strcasecmp');
+            usort($names, strcasecmp(...));
             foreach ($names as $name) {
                 $output->writeln($name);
             }

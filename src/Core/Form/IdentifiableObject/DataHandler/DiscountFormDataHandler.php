@@ -367,6 +367,6 @@ class DiscountFormDataHandler implements FormDataHandlerInterface
     private function extractCustomerGroupIds(array $groupData): array
     {
         // MaterialChoiceTableType returns a flat array like [3, 4, 5]
-        return array_map('intval', array_filter($groupData, 'is_numeric'));
+        return array_map(intval(...), array_filter($groupData, is_numeric(...)));
     }
 }

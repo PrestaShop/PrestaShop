@@ -342,7 +342,7 @@ class HookModuleFeatureContext extends AbstractDomainFeatureContext
         }
 
         return array_values(array_unique(array_filter(
-            array_map('trim', explode(',', $exceptions))
+            array_map(trim(...), explode(',', $exceptions))
         )));
     }
 

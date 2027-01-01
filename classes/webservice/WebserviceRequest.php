@@ -2051,7 +2051,7 @@ class WebserviceRequestCore
             return false;
         }
 
-        $result = array_map('is_numeric', $arr_languages);
+        $result = array_map(is_numeric(...), $arr_languages);
         if (array_search(false, $result, true)) {
             $this->setError(400, 'Language ID must be numeric', 80);
 

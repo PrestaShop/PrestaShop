@@ -241,7 +241,7 @@ class StateCore extends ObjectModel
     public function affectZoneToSelection($idsStates, $idZone)
     {
         // cast every array values to int (security)
-        $idsStates = array_map('intval', $idsStates);
+        $idsStates = array_map(intval(...), $idsStates);
 
         return Db::getInstance()->execute('
 		UPDATE `' . _DB_PREFIX_ . 'state` SET `id_zone` = ' . (int) $idZone . ' WHERE `id_state` IN (' . implode(',', $idsStates) . ')

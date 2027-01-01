@@ -266,7 +266,7 @@ class ImageSettingsController extends PrestaShopAdminController
     {
         $ids = $request->request->all('image_type_bulk');
 
-        return array_map('intval', $ids);
+        return array_map(intval(...), $ids);
     }
 
     /**

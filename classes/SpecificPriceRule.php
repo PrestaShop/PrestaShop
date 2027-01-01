@@ -133,7 +133,7 @@ class SpecificPriceRuleCore extends ObjectModel
     {
         $where = '';
         if ($products && count($products)) {
-            $where .= ' AND id_product IN (' . implode(', ', array_map('intval', $products)) . ')';
+            $where .= ' AND id_product IN (' . implode(', ', array_map(intval(...), $products)) . ')';
         }
 
         return Db::getInstance()->execute('DELETE FROM ' . _DB_PREFIX_ . 'specific_price WHERE id_specific_price_rule=' . (int) $this->id . $where);
@@ -247,7 +247,7 @@ class SpecificPriceRuleCore extends ObjectModel
 
                 // Products limitation
                 if ($products && count($products)) {
-                    $query->where('p.`id_product` IN (' . implode(', ', array_map('intval', $products)) . ')');
+                    $query->where('p.`id_product` IN (' . implode(', ', array_map(intval(...), $products)) . ')');
                 }
 
                 // Force the column id_product_attribute if not requested
@@ -270,7 +270,7 @@ class SpecificPriceRuleCore extends ObjectModel
                         ->from('product', 'p')
                         ->leftJoin('product_shop', 'ps', 'p.`id_product` = ps.`id_product`')
                         ->where('ps.id_shop = ' . (int) $shop_id);
-                    $query->where('p.`id_product` IN (' . implode(', ', array_map('intval', $products)) . ')');
+                    $query->where('p.`id_product` IN (' . implode(', ', array_map(intval(...), $products)) . ')');
                     $result = Db::getInstance()->executeS($query);
                 }
             } else {

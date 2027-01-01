@@ -481,7 +481,7 @@ class StockAvailableCore extends ObjectModel
             if ((int) Db::getInstance()->getValue('SELECT COUNT(*)
 						FROM ' . _DB_PREFIX_ . 'product' . $pa_sql . '_shop
 						WHERE id_product' . $pa_sql . '=' . (int) $id_product_attribute_sql . '
-							AND id_shop IN (' . implode(',', array_map('intval', Shop::getContextListShopID(Shop::SHARE_STOCK))) . ')')) {
+							AND id_shop IN (' . implode(',', array_map(intval(...), Shop::getContextListShopID(Shop::SHARE_STOCK))) . ')')) {
                 return true;
             }
         }
@@ -525,7 +525,7 @@ class StockAvailableCore extends ObjectModel
         $shop_list = $shop_group->share_stock ? Shop::getShops(false, $shop_group->id, true) : [];
 
         if (count($shop_list) > 0) {
-            $id_shops_list = implode(', ', array_map('intval', $shop_list));
+            $id_shops_list = implode(', ', array_map(intval(...), $shop_list));
 
             $db = Db::getInstance();
 
@@ -552,7 +552,7 @@ class StockAvailableCore extends ObjectModel
 
             if (!empty($duplicate_ids)) {
                 $ids = array_map(
-                    'intval',
+                    intval(...),
                     array_column($duplicate_ids, 'id_stock_available')
                 );
 
@@ -581,7 +581,7 @@ class StockAvailableCore extends ObjectModel
 
             if (!empty($stale_group_ids)) {
                 $ids = array_map(
-                    'intval',
+                    intval(...),
                     array_column($stale_group_ids, 'id_stock_available')
                 );
 

@@ -2043,7 +2043,7 @@ class AdminImportControllerCore extends AdminController
             }
 
             if (!$validateOnly && isset($product->id_category) && is_array($product->id_category)) {
-                $product->updateCategories(array_map('intval', $product->id_category));
+                $product->updateCategories(array_map(intval(...), $product->id_category));
             }
 
             $product->checkDefaultAttributes();
@@ -2177,7 +2177,7 @@ class AdminImportControllerCore extends AdminController
             }
 
             $info = AdminImportController::getMaskedRow($line);
-            $info = array_map('trim', $info);
+            $info = array_map(trim(...), $info);
 
             $this->attributeImportOne(
                 $info,
@@ -3682,7 +3682,7 @@ class AdminImportControllerCore extends AdminController
 
     public function utf8EncodeArray($array)
     {
-        return is_array($array) ? array_map('utf8_encode', $array) : utf8_encode($array);
+        return is_array($array) ? array_map(utf8_encode(...), $array) : utf8_encode($array);
     }
 
     protected function getNbrColumn($handle, $glue)

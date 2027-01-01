@@ -114,7 +114,7 @@ class ExtraPropertiesFormDataPersister
 
     protected function resolvePathForm(FormInterface $rootForm, string $path): ?FormInterface
     {
-        $segments = array_values(array_filter(array_map('trim', explode('.', $path)), static fn (string $s): bool => '' !== $s));
+        $segments = array_values(array_filter(array_map(trim(...), explode('.', $path)), static fn (string $s): bool => '' !== $s));
         if (empty($segments)) {
             return $rootForm;
         }

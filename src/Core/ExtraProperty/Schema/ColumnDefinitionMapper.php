@@ -32,7 +32,7 @@ class ColumnDefinitionMapper
     {
         $rawEnumValues = $options->getEnumValues();
         $enumValues = null !== $rawEnumValues
-            ? array_values(array_filter($rawEnumValues, 'is_string'))
+            ? array_values(array_filter($rawEnumValues, is_string(...)))
             : [];
 
         $baseDefinition = self::buildBaseDefinition($options->getType(), $enumValues, $options->getSize());

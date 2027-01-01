@@ -510,6 +510,6 @@ class SqlManagerController extends PrestaShopAdminController
     {
         $sqlRequestIds = $request->request->all('sql_request_bulk');
 
-        return array_map('intval', $sqlRequestIds);
+        return array_map(intval(...), $sqlRequestIds);
     }
 }

@@ -191,7 +191,7 @@ class DatabaseDump
      */
     private function buildMySQLCommand(array $arguments = []): string
     {
-        $parts = array_merge($this->getDefaultParameters('mysql'), array_map('escapeshellarg', $arguments));
+        $parts = array_merge($this->getDefaultParameters('mysql'), array_map(escapeshellarg(...), $arguments));
 
         return implode(' ', $parts);
     }
@@ -207,7 +207,7 @@ class DatabaseDump
     {
         $parts = array_merge($this->getDefaultParameters('mysqldump'), ['-r', escapeshellarg($dumpfile)]);
 
-        $parts = array_merge($parts, array_map('escapeshellarg', $arguments));
+        $parts = array_merge($parts, array_map(escapeshellarg(...), $arguments));
 
         return implode(' ', $parts);
     }

@@ -57,7 +57,7 @@ final class ImportJobMessageLedger
                 (string) ($item['severity'] ?? ImportMessage::SEVERITY_ERROR),
                 (string) ($item['phase'] ?? ''),
                 (string) ($item['message'] ?? ''),
-                array_values(array_map('intval', $item['rows'] ?? [])),
+                array_values(array_map(intval(...), $item['rows'] ?? [])),
                 isset($item['field']) ? (string) $item['field'] : null,
             );
 

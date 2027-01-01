@@ -326,7 +326,7 @@ class StoreFeatureContext extends AbstractDomainFeatureContext
         }
         if (isset($data['shop_association'])) {
             $expectedShopIds = $this->referencesToIds($data['shop_association']);
-            $actualShopIds = array_map('intval', $storeForEditing->getShopAssociation());
+            $actualShopIds = array_map(intval(...), $storeForEditing->getShopAssociation());
             sort($expectedShopIds);
             sort($actualShopIds);
             Assert::assertSame($expectedShopIds, $actualShopIds, 'shop_association');

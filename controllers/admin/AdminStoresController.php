@@ -299,7 +299,7 @@ class AdminStoresControllerCore extends AdminController
         $hours_temp = $this->getFieldValue($obj, 'hours');
         if (is_array($hours_temp) && !empty($hours_temp)) {
             $langs = Language::getLanguages(false);
-            $hours_temp = array_map('json_decode', $hours_temp);
+            $hours_temp = array_map(json_decode(...), $hours_temp);
             $hours = array_map(
                 [$this, 'adaptHoursFormat'],
                 $hours_temp
@@ -330,7 +330,7 @@ class AdminStoresControllerCore extends AdminController
                 }
                 if ('hours' === $kp) {
                     foreach ($vp as $day => $value) {
-                        $_POST['hours'][$day] = is_array($value) ? array_map('trim', $_POST['hours'][$day]) : trim($value);
+                        $_POST['hours'][$day] = is_array($value) ? array_map(trim(...), $_POST['hours'][$day]) : trim($value);
                     }
                 }
             }
@@ -609,6 +609,6 @@ class AdminStoresControllerCore extends AdminController
         }
         $separator = array_fill(0, count($value), ' | ');
 
-        return array_map('implode', $separator, $value);
+        return array_map(implode(...), $separator, $value);
     }
 }

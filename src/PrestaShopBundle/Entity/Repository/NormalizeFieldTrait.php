@@ -35,7 +35,7 @@ trait NormalizeFieldTrait
     {
         $castIdentifiersToArray = function (&$columnValue, $columnName) {
             if ($this->shouldCastToInt($columnName, $columnValue)) {
-                $columnValue = array_map('intval', explode(',', $columnValue));
+                $columnValue = array_map(intval(...), explode(',', $columnValue));
             }
         };
 

@@ -129,7 +129,7 @@ class ProductImporterCreateTest extends AbstractProductImportEngineTestCase
         $this->assertNotFalse($livingRoomId, 'Category "Living Room" was not auto-created under "Imported Furniture"');
         $this->assertSame((string) $livingRoomId, (string) $productShop['id_category_default']);
         $associatedCategoryIds = array_column($this->fetchAll('SELECT id_category FROM {p}category_product WHERE id_product = :id', ['id' => $productId]), 'id_category');
-        $this->assertContains((string) $livingRoomId, array_map('strval', $associatedCategoryIds));
+        $this->assertContains((string) $livingRoomId, array_map(strval(...), $associatedCategoryIds));
 
         // manufacturer auto-created and associated
         $manufacturerId = $this->fetchOne("SELECT id_manufacturer FROM {p}manufacturer WHERE name = 'Imported Brand'");

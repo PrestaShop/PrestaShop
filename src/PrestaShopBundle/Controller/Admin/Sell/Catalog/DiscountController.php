@@ -394,7 +394,7 @@ class DiscountController extends PrestaShopAdminController
      */
     private function getBulkDiscountsFromRequest(Request $request): array
     {
-        return array_map('intval', $request->request->all('discount_bulk'));
+        return array_map(intval(...), $request->request->all('discount_bulk'));
     }
 
     /**

@@ -124,7 +124,7 @@ class CMSCore extends ObjectModel
 		LEFT JOIN ' . _DB_PREFIX_ . 'cms_lang cl ON (c.id_cms = cl.id_cms AND cl.id_lang = ' . (int) $idLang . ' AND cl.id_shop = ' . (int) Context::getContext()->shop->id . ')
 		' . Shop::addSqlAssociation('cms', 'c') . '
 		WHERE 1
-		' . (($selection !== null) ? ' AND c.id_cms IN (' . implode(',', array_map('intval', $selection)) . ')' : '') .
+		' . (($selection !== null) ? ' AND c.id_cms IN (' . implode(',', array_map(intval(...), $selection)) . ')' : '') .
         ($active ? ' AND c.`active` = 1 ' : '') .
         'GROUP BY c.id_cms
 		ORDER BY c.`position`');

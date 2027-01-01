@@ -395,7 +395,7 @@ class ExtraPropertyWriter implements ExtraPropertyWriterInterface
             return;
         }
         $shopIds = array_values(array_filter(
-            array_map('intval', $shopIds),
+            array_map(intval(...), $shopIds),
             static fn (int $shopId): bool => $shopId > 0
         ));
         if (empty($shopIds)) {

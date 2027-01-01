@@ -882,7 +882,7 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
     public function iBulkDeleteTheBusinessEntities(string $names)
     {
         $ids = [];
-        foreach (array_map('trim', explode(',', $names)) as $name) {
+        foreach (array_map(trim(...), explode(',', $names)) as $name) {
             $ids[] = $this->getBusinessEntityByName($name)->getId();
         }
 
@@ -899,10 +899,10 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
     public function iBulkDeleteTheBusinessEntitiesTogetherWithUnknownIds(string $names, string $ids): void
     {
         $businessEntityIds = [];
-        foreach (array_map('trim', explode(',', $names)) as $name) {
+        foreach (array_map(trim(...), explode(',', $names)) as $name) {
             $businessEntityIds[] = $this->getBusinessEntityByName($name)->getId();
         }
-        foreach (array_map('trim', explode(',', $ids)) as $id) {
+        foreach (array_map(trim(...), explode(',', $ids)) as $id) {
             $businessEntityIds[] = (int) $id;
         }
 
@@ -918,7 +918,7 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
      */
     public function iBulkDeleteTheBusinessEntitiesWithIds(string $ids): void
     {
-        $businessEntityIds = array_map('intval', array_map('trim', explode(',', $ids)));
+        $businessEntityIds = array_map(intval(...), array_map(trim(...), explode(',', $ids)));
 
         try {
             $this->getCommandBus()->handle(new BulkDeleteBusinessEntityCommand($businessEntityIds));

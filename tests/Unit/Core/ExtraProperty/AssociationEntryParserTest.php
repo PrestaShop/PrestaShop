@@ -318,7 +318,7 @@ class AssociationEntryParserTest extends TestCase
 
     public function testAssertValidApiEntryAcceptsEveryWhitelistedMethodCaseInsensitively(): void
     {
-        $entry = '/products:' . implode(',', array_map('strtolower', AssociationEntryParser::ALLOWED_HTTP_METHODS));
+        $entry = '/products:' . implode(',', array_map(strtolower(...), AssociationEntryParser::ALLOWED_HTTP_METHODS));
 
         $this->assertSame(
             ['path' => '/products', 'methods' => AssociationEntryParser::ALLOWED_HTTP_METHODS],

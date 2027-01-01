@@ -110,7 +110,7 @@ class AliasCore extends ObjectModel
 		FROM `' . _DB_PREFIX_ . 'alias` a
 		WHERE `search` = \'' . pSQL($this->search) . '\'');
 
-        $aliases = array_map('implode', $aliases);
+        $aliases = array_map(implode(...), $aliases);
 
         return implode(', ', $aliases);
     }

@@ -87,7 +87,7 @@ class CombinationStockMovementsFeatureContext extends AbstractCombinationFeature
             if (array_key_exists('api_client_names', $tableRow)) {
                 $expectedApiClientNames = '' === $tableRow['api_client_names']
                     ? []
-                    : array_map('trim', explode(',', $tableRow['api_client_names']));
+                    : array_map(trim(...), explode(',', $tableRow['api_client_names']));
                 Assert::assertSame(
                     $expectedApiClientNames,
                     $stockMovement->getApiClientNames(),

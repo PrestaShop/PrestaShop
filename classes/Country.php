@@ -415,7 +415,7 @@ class CountryCore extends ObjectModel
     public function affectZoneToSelection($idsCountries, $idZone)
     {
         // cast every array values to int (security)
-        $idsCountries = array_map('intval', $idsCountries);
+        $idsCountries = array_map(intval(...), $idsCountries);
 
         return Db::getInstance()->execute('
 		UPDATE `' . _DB_PREFIX_ . 'country` SET `id_zone` = ' . (int) $idZone . ' WHERE `id_country` IN (' . implode(',', $idsCountries) . ')

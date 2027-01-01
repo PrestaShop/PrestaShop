@@ -94,7 +94,7 @@ class CustomizationFieldDeleter
     private function performDeletion(CustomizationField $customizationField): void
     {
         $product = $this->getProduct((int) $customizationField->id_product);
-        $usedFieldIds = array_map('intval', array_column($product->getUsedCustomizationFieldsIds(), 'index'));
+        $usedFieldIds = array_map(intval(...), array_column($product->getUsedCustomizationFieldsIds(), 'index'));
         $fieldId = (int) $customizationField->id;
 
         if (in_array($fieldId, $usedFieldIds, true)) {

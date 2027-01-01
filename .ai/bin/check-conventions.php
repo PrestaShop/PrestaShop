@@ -192,7 +192,7 @@ function readAiFolder(string $ref): array
 function contextsToRead(array $files, array $docs, array $allAiFiles): array
 {
     // The same globs as the rules of .claude/rules/ generated from the contexts
-    $index = array_map(fn (array $globs): array => array_map('globToRegex', $globs), contextGlobs($docs));
+    $index = array_map(fn (array $globs): array => array_map(globToRegex(...), $globs), contextGlobs($docs));
     $rules = pathRules($docs);
     $paths = array_column(array_filter($files, fn (array $f): bool => $f['status'] !== 'deleted'), 'path');
     $hits = [];

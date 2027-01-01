@@ -186,7 +186,7 @@ abstract class AbstractDeleteCategoryHandler
 			SELECT p.`id_product`
 			FROM `' . _DB_PREFIX_ . 'product` p
 			' . Shop::addSqlAssociation('product', 'p') . '
-			WHERE p.id_category_default IN (' . implode(',', array_map('intval', $defaultCategoryIds)) . ')
+			WHERE p.id_category_default IN (' . implode(',', array_map(intval(...), $defaultCategoryIds)) . ')
 		');
 
         return $this->buildProductIdsFromResults($results);

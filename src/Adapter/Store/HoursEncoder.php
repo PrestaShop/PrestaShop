@@ -28,7 +28,7 @@ final class HoursEncoder
                 // No limit: a day can carry more than one open/close pair (see decode()'s
                 // legacy-format branch), and splitting only the first pipe silently merged
                 // every slot after the second back into the closing time's string.
-                $encoded[] = array_map('trim', explode('|', (string) $day));
+                $encoded[] = array_map(trim(...), explode('|', (string) $day));
             }
             $result[(int) $langId] = json_encode($encoded);
         }
@@ -73,7 +73,7 @@ final class HoursEncoder
                     // Legacy format: ["09:00AM - 07:00PM"] → use as-is, and legacy days can
                     // also carry more than two slots (["09:00","12:00","14:00","18:00"]):
                     // join whatever is there rather than assuming at most 2.
-                    $days[] = implode(' | ', array_map('trim', $day));
+                    $days[] = implode(' | ', array_map(trim(...), $day));
                 } else {
                     $days[] = '';
                 }

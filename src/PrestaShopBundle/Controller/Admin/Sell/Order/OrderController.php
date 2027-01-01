@@ -387,7 +387,7 @@ class OrderController extends PrestaShopAdminController
             }
         }
 
-        $shipmentIds = array_map('intval', (array) $shipmentIds);
+        $shipmentIds = array_map(intval(...), (array) $shipmentIds);
 
         if (empty($shipmentIds)) {
             $this->addFlash('error', $this->trans('There is no fulfilled shipment to download', [], 'Admin.Notifications.Error'));

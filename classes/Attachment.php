@@ -309,7 +309,7 @@ class AttachmentCore extends ObjectModel
 
         $sql = 'SELECT * FROM `' . _DB_PREFIX_ . 'product_attachment` pa ' .
              'LEFT JOIN `' . _DB_PREFIX_ . 'product_lang` pl ON (pa.`id_product` = pl.`id_product`' . Shop::addSqlRestrictionOnLang('pl') . ') ' .
-             'WHERE `id_attachment` IN (' . implode(',', array_map('intval', $idsAttachments)) . ') ' .
+             'WHERE `id_attachment` IN (' . implode(',', array_map(intval(...), $idsAttachments)) . ') ' .
              'AND pl.`id_lang` = ' . (int) $idLang;
         $tmp = Db::getInstance()->executeS($sql);
         $productAttachments = [];
