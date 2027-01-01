@@ -46,21 +46,38 @@ class ApplicationKernelCacheClearer implements KernelCacheClearerInterface
         // not always up-to-date So we create two kernels (one for debug mode on, the other for debug mode off)
         // and we need to do each clear steps on both kernels
         $debugKernel = $this->buildKernel($kernel, $environment, true);
-        $noDebugKernel = $this->buildKernel($kernel, $environment, false);
-
         if (!$this->clearCache($debugKernel)) {
-            return false;
-        }
-        if (!$this->clearCache($noDebugKernel)) {
-            return false;
-        }
+            $debugKernel->shutdown();
 
+            return false;
+        }
+        $debugKernel->shutdown();
+
+        $noDebugKernel = $this->buildKernel($kernel, $environment, false);
+        if (!$this->clearCache($noDebugKernel)) {
+            $noDebugKernel->shutdown();
+
+            return false;
+        }
+        $noDebugKernel->shutdown();
+
+        // Rebuild fresh kernels before warmup so they do not reuse containers whose
+        // split factory files were removed during the preceding clear steps.
+        $debugKernel = $this->buildKernel($kernel, $environment, true);
         if (!$this->warmUpCache($debugKernel)) {
+            $debugKernel->shutdown();
+
             return false;
         }
+        $debugKernel->shutdown();
+
+        $noDebugKernel = $this->buildKernel($kernel, $environment, false);
         if (!$this->warmUpCache($noDebugKernel)) {
+            $noDebugKernel->shutdown();
+
             return false;
         }
+        $noDebugKernel->shutdown();
 
         return true;
     }
