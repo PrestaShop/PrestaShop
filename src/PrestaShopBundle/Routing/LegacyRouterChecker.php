@@ -20,6 +20,7 @@ use Shop as LegacyShop;
 use Symfony\Bundle\FrameworkBundle\Routing\Attribute\AsRoutingConditionService;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Validate;
 
 /**
  * This checker is bound to the LegacyController that wraps legacy controller, its matching condition are based on the query parameters.
@@ -187,7 +188,9 @@ class LegacyRouterChecker
     {
         $context = $this->legacyContext->getContext();
         $cookie = $context->cookie;
-        if ($cookie->shopContext && $context->employee->isLoggedBack()) {
+
+        // The Symfony session can outlive the cookie that loads the legacy employee.
+        if ($cookie->shopContext && Validate::isLoadedObject($context->employee) && $context->employee->isLoggedBack()) {
             $split = explode('-', $cookie->shopContext);
             if (count($split) == 2) {
                 if ($split[0] == 'g') {

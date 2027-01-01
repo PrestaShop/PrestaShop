@@ -2852,19 +2852,20 @@ class AdminControllerCore extends Controller
             return;
         }
 
-        // Change shop context ?
+        // Update the shop context. Shop permissions require a loaded employee even when the Symfony session is still active.
         if (Shop::isFeatureActive() && Tools::getValue('setShopContext') !== false) {
             $this->context->cookie->shopContext = Tools::getValue('setShopContext');
             $this->redirect_after = UrlCleaner::cleanUrl($_SERVER['REQUEST_URI'], ['setShopContext', 'conf']);
         } elseif (!Shop::isFeatureActive()) {
             $this->context->cookie->shopContext = 's-' . (int) Configuration::get('PS_SHOP_DEFAULT');
-        } elseif (Shop::getTotalShops(false, null) < 2 && $this->context->employee->isLoggedBack()) {
+        } elseif (Shop::getTotalShops(false, null) < 2 && Validate::isLoadedObject($this->context->employee) && $this->context->employee->isLoggedBack()) {
             $this->context->cookie->shopContext = 's-' . (int) $this->context->employee->getDefaultShopID();
         }
 
+        // Apply the shop or group from the cookie within the employee's permissions.
         $shop_id = null;
         Shop::setContext(Shop::CONTEXT_ALL);
-        if ($this->context->cookie->shopContext && $this->context->employee->isLoggedBack()) {
+        if ($this->context->cookie->shopContext && Validate::isLoadedObject($this->context->employee) && $this->context->employee->isLoggedBack()) {
             $split = explode('-', $this->context->cookie->shopContext);
             if (count($split) == 2) {
                 if ($split[0] == 'g') {
