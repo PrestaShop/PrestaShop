@@ -86,9 +86,10 @@ final class CustomerCartGridDataFactoryDecorator implements GridDataFactoryInter
 
         foreach ($records as $r) {
             $cartForViewing = $this->queryBus->handle(new GetCartForViewing((int) $r['id_cart']));
+            // The cart summary is computed in the cart's own currency, so display it with that currency.
             $r['total'] = $this->locale->formatPrice(
                 $cartForViewing->getCartSummary()['total'],
-                $this->contextCurrencyIsoCode
+                !empty($r['currency_iso_code']) ? (string) $r['currency_iso_code'] : $this->contextCurrencyIsoCode
             );
             $modifiedRecord[] = $r;
         }
