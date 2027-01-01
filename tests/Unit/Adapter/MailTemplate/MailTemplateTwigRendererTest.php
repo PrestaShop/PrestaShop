@@ -25,19 +25,13 @@ class MailTemplateTwigRendererTest extends TestCase
 {
     public function testConstructor()
     {
-        $engineMock = $this->getMockBuilder(Environment::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $engineMock = $this->createMock(Environment::class)
         ;
 
-        $builderMock = $this->getMockBuilder(LayoutVariablesBuilderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $builderMock = $this->createMock(LayoutVariablesBuilderInterface::class)
         ;
 
-        $dispatcherMock = $this->getMockBuilder(HookDispatcherInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $dispatcherMock = $this->createMock(HookDispatcherInterface::class)
         ;
 
         $generator = new MailTemplateTwigRenderer($engineMock, $builderMock, $dispatcherMock, false);
@@ -54,9 +48,7 @@ class MailTemplateTwigRendererTest extends TestCase
         $expectedVariables = ['locale' => null, 'url' => 'http://test.com'];
         $expectedLanguage = $this->createLanguageMock();
         $mailLayout = $this->createMailLayoutMock($templatePaths);
-        $engineMock = $this->getMockBuilder(Environment::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $engineMock = $this->createMock(Environment::class)
         ;
         $engineMock
             ->expects($this->once())
@@ -64,9 +56,7 @@ class MailTemplateTwigRendererTest extends TestCase
             ->willThrowException(new LoaderError(''))
         ;
         /** @var HookDispatcherInterface&MockObject $dispatcherMock */
-        $dispatcherMock = $this->getMockBuilder(HookDispatcherInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $dispatcherMock = $this->createMock(HookDispatcherInterface::class)
         ;
 
         /** @var Environment&MockObject $engineMock */
@@ -198,21 +188,19 @@ class MailTemplateTwigRendererTest extends TestCase
      */
     private function createTransformationMock($initialTemplate, $expectedVariables, $templateType)
     {
-        $transformationMock = $this->getMockBuilder(TransformationInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $transformationMock = $this->createMock(TransformationInterface::class)
         ;
 
         $transformationMock
             ->expects($this->once())
             ->method('apply')
             ->with(
-                $this->equalTo($initialTemplate),
-                $this->equalTo($expectedVariables)
+                $initialTemplate,
+                $expectedVariables
             )
-            ->will($this->returnCallback(function ($templateContent, array $templateVariables) {
+            ->willReturnCallback(function ($templateContent, array $templateVariables) {
                 return $templateContent . '_transformed_' . $templateVariables['locale'];
-            }))
+            })
         ;
 
         $transformationMock
@@ -239,17 +227,15 @@ class MailTemplateTwigRendererTest extends TestCase
      */
     private function createEngineMock($expectedPath, array $expectedVariables, $generatedTemplate)
     {
-        $engineMock = $this->getMockBuilder(Environment::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $engineMock = $this->createMock(Environment::class)
         ;
 
         $engineMock
             ->expects($this->once())
             ->method('render')
             ->with(
-                $this->equalTo($expectedPath),
-                $this->equalTo($expectedVariables)
+                $expectedPath,
+                $expectedVariables
             )
             ->willReturn($generatedTemplate)
         ;
@@ -266,16 +252,14 @@ class MailTemplateTwigRendererTest extends TestCase
      */
     private function createHookDispatcherMock(LayoutInterface $mailLayout, $templateType, $transformationsCount = 0)
     {
-        $dispatcherMock = $this->getMockBuilder(HookDispatcherInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $dispatcherMock = $this->createMock(HookDispatcherInterface::class)
         ;
 
         $dispatcherMock
             ->expects($this->once())
             ->method('dispatchWithParameters')
             ->with(
-                $this->equalTo(MailTemplateRendererInterface::GET_MAIL_LAYOUT_TRANSFORMATIONS),
+                MailTemplateRendererInterface::GET_MAIL_LAYOUT_TRANSFORMATIONS,
                 $this->callback(function (array $hookParameters) use ($mailLayout, $templateType, $transformationsCount) {
                     $this->assertEquals($mailLayout, $hookParameters['mailLayout']);
                     $this->assertEquals($templateType, $hookParameters['templateType']);
@@ -298,9 +282,7 @@ class MailTemplateTwigRendererTest extends TestCase
      */
     private function createVariablesBuilderMock(array $variables, LanguageInterface $expectedLanguage)
     {
-        $builderMock = $this->getMockBuilder(LayoutVariablesBuilderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $builderMock = $this->createMock(LayoutVariablesBuilderInterface::class)
         ;
 
         $builderMock
@@ -308,7 +290,7 @@ class MailTemplateTwigRendererTest extends TestCase
             ->method('buildVariables')
             ->with(
                 $this->isInstanceOf(LayoutInterface::class),
-                $this->equalTo($expectedLanguage)
+                $expectedLanguage
             )
             ->willReturn($variables)
         ;
@@ -321,9 +303,7 @@ class MailTemplateTwigRendererTest extends TestCase
      */
     private function createLanguageMock()
     {
-        $languageMock = $this->getMockBuilder(LanguageInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $languageMock = $this->createMock(LanguageInterface::class);
 
         return $languageMock;
     }
@@ -335,9 +315,7 @@ class MailTemplateTwigRendererTest extends TestCase
      */
     private function createMailLayoutMock(array $expectedPaths)
     {
-        $mailLayoutMock = $this->getMockBuilder(LayoutInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $mailLayoutMock = $this->createMock(LayoutInterface::class)
         ;
 
         if (isset($expectedPaths[MailTemplateInterface::HTML_TYPE])) {

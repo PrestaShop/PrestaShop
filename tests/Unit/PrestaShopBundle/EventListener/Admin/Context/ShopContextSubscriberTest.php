@@ -650,9 +650,9 @@ class ShopContextSubscriberTest extends ContextEventListenerTestCase
             if (isset($employeeData['authorizedShopGroups'])) {
                 $employeeContext
                     ->method('hasAuthorizationOnShopGroup')
-                    ->will($this->returnCallback(function ($shopGroupId) use ($employeeData) {
+                    ->willReturnCallback(function ($shopGroupId) use ($employeeData) {
                         return in_array($shopGroupId, $employeeData['authorizedShopGroups']);
-                    }))
+                    })
                 ;
             } else {
                 $employeeContext
@@ -664,9 +664,9 @@ class ShopContextSubscriberTest extends ContextEventListenerTestCase
             if (isset($employeeData['authorizedShops'])) {
                 $employeeContext
                     ->method('hasAuthorizationOnShop')
-                    ->will($this->returnCallback(function ($shopId) use ($employeeData) {
+                    ->willReturnCallback(function ($shopId) use ($employeeData) {
                         return in_array($shopId, $employeeData['authorizedShops']);
-                    }))
+                    })
                 ;
             } else {
                 $employeeContext

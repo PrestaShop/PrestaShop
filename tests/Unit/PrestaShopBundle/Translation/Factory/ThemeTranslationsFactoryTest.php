@@ -33,9 +33,7 @@ class ThemeTranslationsFactoryTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->themeProviderMock = $this->getMockBuilder(ThemeProvider::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $this->themeProviderMock = $this->createMock(ThemeProvider::class);
 
         $this->factory = new ThemeTranslationsFactory($this->themeProviderMock);
         $this->factory->addProvider($this->mockThemeProvider());

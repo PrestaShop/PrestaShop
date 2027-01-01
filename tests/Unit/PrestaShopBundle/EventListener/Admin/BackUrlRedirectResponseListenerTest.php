@@ -47,8 +47,7 @@ class BackUrlRedirectResponseListenerTest extends TestCase
     protected function getBackUrlProviderMock($backUrl)
     {
         $backUrlProviderMock = $this
-            ->getMockBuilder(BackUrlProvider::class)
-            ->getMock()
+            ->createMock(BackUrlProvider::class)
         ;
 
         $backUrlProviderMock
@@ -104,8 +103,7 @@ class BackUrlRedirectResponseListenerTest extends TestCase
         $originalRedirectResponse = new RedirectResponse($expectedUrl);
 
         $currentRequest = $this
-            ->getMockBuilder(Request::class)
-            ->getMock();
+            ->createMock(Request::class);
 
         $currentRequest
             ->method('getRequestUri')

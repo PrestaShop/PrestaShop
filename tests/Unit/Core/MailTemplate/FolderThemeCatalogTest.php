@@ -62,9 +62,7 @@ class FolderThemeCatalogTest extends TestCase
     public function testConstructor()
     {
         /** @var HookDispatcherInterface&MockObject $dispatcherMock */
-        $dispatcherMock = $this->getMockBuilder(HookDispatcherInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $dispatcherMock = $this->createMock(HookDispatcherInterface::class)
         ;
 
         $catalog = new FolderThemeCatalog($this->tempDir, new FolderThemeScanner(), $dispatcherMock);
@@ -127,9 +125,7 @@ class FolderThemeCatalogTest extends TestCase
     public function testGetByName()
     {
         /** @var HookDispatcherInterface&MockObject $dispatcherMock */
-        $dispatcherMock = $this->getMockBuilder(HookDispatcherInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $dispatcherMock = $this->createMock(HookDispatcherInterface::class)
         ;
 
         $catalog = new FolderThemeCatalog($this->tempDir, new FolderThemeScanner(), $dispatcherMock);
@@ -149,9 +145,7 @@ class FolderThemeCatalogTest extends TestCase
         $this->expectExceptionMessage('Invalid requested theme "unknown", only available themes are: classic, modern');
 
         /** @var HookDispatcherInterface&MockObject $dispatcherMock */
-        $dispatcherMock = $this->getMockBuilder(HookDispatcherInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $dispatcherMock = $this->createMock(HookDispatcherInterface::class)
         ;
 
         $catalog = new FolderThemeCatalog($this->tempDir, new FolderThemeScanner(), $dispatcherMock);
@@ -162,9 +156,7 @@ class FolderThemeCatalogTest extends TestCase
     public function testListThemesWithoutThemesFolder()
     {
         /** @var HookDispatcherInterface&MockObject $dispatcherMock */
-        $dispatcherMock = $this->getMockBuilder(HookDispatcherInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $dispatcherMock = $this->createMock(HookDispatcherInterface::class)
         ;
 
         $fakeFolder = implode(
@@ -255,16 +247,14 @@ class FolderThemeCatalogTest extends TestCase
      */
     private function createHookDispatcherMock($layoutsCount)
     {
-        $dispatcherMock = $this->getMockBuilder(HookDispatcherInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $dispatcherMock = $this->createMock(HookDispatcherInterface::class)
         ;
 
         $dispatcherMock
             ->expects($this->once())
             ->method('dispatchWithParameters')
             ->with(
-                $this->equalTo(ThemeCatalogInterface::LIST_MAIL_THEMES_HOOK),
+                ThemeCatalogInterface::LIST_MAIL_THEMES_HOOK,
                 $this->callback(function (array $parameters) use ($layoutsCount) {
                     $this->assertInstanceOf(ThemeCollectionInterface::class, $parameters['mailThemes']);
                     /** @var ThemeInterface $theme */

@@ -186,7 +186,7 @@ class AdminControllerTest extends TestCase
 
     private function getMockSmarty(): Smarty
     {
-        $mockSmarty = $this->getMockBuilder(Smarty::class)->getMock();
+        $mockSmarty = $this->createMock(Smarty::class);
 
         $mockSmarty->method('setTemplateDir')->willReturn(null);
         $mockSmarty->method('assign')->willReturn(null);
@@ -229,9 +229,9 @@ class AdminControllerTest extends TestCase
 
     private function getMockLegacyContainer(): LegacyContainer
     {
-        $mockLegacyContainer = $this->getMockBuilder(LegacyContainer::class)->getMock();
+        $mockLegacyContainer = $this->createMock(LegacyContainer::class);
 
-        $mockEntityMapper = $this->getMockBuilder(EntityMapper::class)->getMock();
+        $mockEntityMapper = $this->createMock(EntityMapper::class);
         $mockEntityMapper->method('load')->withAnyParameters()->willReturn(null);
 
         $mockLegacyContainer->method('make')->willReturn($mockEntityMapper);
@@ -241,7 +241,7 @@ class AdminControllerTest extends TestCase
 
     private function getMockContainerBuilder(): ContainerBuilder
     {
-        $mockContainerBuilder = $this->getMockBuilder(ContainerBuilder::class)->disableOriginalConstructor()->getMock();
+        $mockContainerBuilder = $this->createMock(ContainerBuilder::class);
         $mockContainerBuilder->method('get')
             ->willReturnCallback(function (string $param) {
                 if ($param === Controller::SERVICE_LOCALE_REPOSITORY) {
@@ -296,7 +296,7 @@ class AdminControllerTest extends TestCase
 
     private function getMockLocale(): Locale
     {
-        $mockLocale = $this->getMockBuilder(Locale::class)->disableOriginalConstructor()->getMock();
+        $mockLocale = $this->createMock(Locale::class);
         $mockLocale
             ->method('getPriceSpecification')
             ->withAnyParameters()
@@ -311,7 +311,7 @@ class AdminControllerTest extends TestCase
 
     private function getMockLocaleRepository(): LocaleRepository
     {
-        $mockLocaleRepository = $this->getMockBuilder(LocaleRepository::class)->disableOriginalConstructor()->getMock();
+        $mockLocaleRepository = $this->createMock(LocaleRepository::class);
         $mockLocaleRepository
             ->method('getLocale')
             ->withAnyParameters()
@@ -322,8 +322,7 @@ class AdminControllerTest extends TestCase
 
     private function getMockedAvifExtensionChecker(): AvifExtensionChecker
     {
-        $mockAvifExtensionChecker = $this->getMockBuilder(AvifExtensionChecker::class)
-            ->getMock();
+        $mockAvifExtensionChecker = $this->createMock(AvifExtensionChecker::class);
 
         $mockAvifExtensionChecker->method('isAvailable')->willReturn(true);
 
@@ -332,9 +331,7 @@ class AdminControllerTest extends TestCase
 
     private function getMockedFeatureFlagStateCheckerInterface(): FeatureFlagStateCheckerInterface
     {
-        $mockFeatureFlagStateChecker = $this->getMockBuilder(FeatureFlagStateCheckerInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockFeatureFlagStateChecker = $this->createMock(FeatureFlagStateCheckerInterface::class);
 
         $mockFeatureFlagStateChecker->method('isEnabled')->willReturn(false);
 
@@ -343,9 +340,7 @@ class AdminControllerTest extends TestCase
 
     private function getMockedImageFormatConfiguration(): ImageFormatConfiguration
     {
-        $mockImageFormatConfiguration = $this->getMockBuilder(ImageFormatConfiguration::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mockImageFormatConfiguration = $this->createMock(ImageFormatConfiguration::class);
 
         $mockImageFormatConfiguration->method('getGenerationFormats')->willReturn(['jpg']);
 
@@ -354,7 +349,7 @@ class AdminControllerTest extends TestCase
 
     private function getMockNumberSpecification(): NumberSpecification
     {
-        $mockNumberSpecification = $this->getMockBuilder(NumberSpecification::class)->disableOriginalConstructor()->getMock();
+        $mockNumberSpecification = $this->createMock(NumberSpecification::class);
         $mockNumberSpecification
             ->method('getSymbolsByNumberingSystem')
             ->withAnyParameters()
@@ -365,7 +360,7 @@ class AdminControllerTest extends TestCase
 
     private function getMockNumberSymbolList(): NumberSymbolList
     {
-        $mockNumberSymbolList = $this->getMockBuilder(NumberSymbolList::class)->disableOriginalConstructor()->getMock();
+        $mockNumberSymbolList = $this->createMock(NumberSymbolList::class);
         $mockNumberSymbolList
             ->method('toArray')
             ->withAnyParameters()
@@ -376,7 +371,7 @@ class AdminControllerTest extends TestCase
 
     private function getMockNumberInterface(): NumberInterface
     {
-        $mockNumberInterface = $this->getMockBuilder(NumberInterface::class)->disableOriginalConstructor()->getMock();
+        $mockNumberInterface = $this->createMock(NumberInterface::class);
         $mockNumberInterface
             ->method('getSymbolsByNumberingSystem')
             ->withAnyParameters()
@@ -387,7 +382,7 @@ class AdminControllerTest extends TestCase
 
     private function getMockFeatureInterface(): FeatureInterface
     {
-        $mockMockFeatureInterface = $this->getMockBuilder(FeatureInterface::class)->getMock();
+        $mockMockFeatureInterface = $this->createMock(FeatureInterface::class);
         $mockMockFeatureInterface->method('isUsed')->willReturn(false);
 
         return $mockMockFeatureInterface;

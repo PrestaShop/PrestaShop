@@ -27,16 +27,11 @@ class DetailsTypeTest extends TestCase
     public function testBuildForm(bool $isFeatureEnabled, array $expectedChildren): void
     {
         $mockTranslatorInterface = $this
-            ->getMockBuilder(TranslatorInterface::class)
-            ->getMock();
+            ->createMock(TranslatorInterface::class);
         $mockFormBuilder = $this
-            ->getMockBuilder(FormBuilderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(FormBuilderInterface::class);
         $mockFormChoiceProviderInterface = $this
-            ->getMockBuilder(FormChoiceProviderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(FormChoiceProviderInterface::class);
 
         $children = [];
 

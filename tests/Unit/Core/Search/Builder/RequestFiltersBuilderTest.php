@@ -166,9 +166,7 @@ class RequestFiltersBuilderTest extends TestCase
      */
     private function buildRequestMock(array $parameters, $requestScope = '', $postQuery = false)
     {
-        $requestMock = $this->getMockBuilder(Request::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $requestMock = $this->createMock(Request::class);
 
         if (!empty($requestScope)) {
             $parameters = [

@@ -77,9 +77,7 @@ class MailTemplateGeneratorTest extends TestCase
     public function testConstructor()
     {
         /** @var MailTemplateRendererInterface&MockObject $mailRenderer */
-        $mailRenderer = $this->getMockBuilder(MailTemplateRendererInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $mailRenderer = $this->createMock(MailTemplateRendererInterface::class)
         ;
 
         $generator = new MailTemplateGenerator($mailRenderer);
@@ -89,9 +87,7 @@ class MailTemplateGeneratorTest extends TestCase
     public function testInvalidCoreOutputFolders()
     {
         /** @var MailTemplateRendererInterface&MockObject $mailRenderer */
-        $mailRenderer = $this->getMockBuilder(MailTemplateRendererInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $mailRenderer = $this->createMock(MailTemplateRendererInterface::class)
         ;
 
         $generator = new MailTemplateGenerator($mailRenderer);
@@ -115,9 +111,7 @@ class MailTemplateGeneratorTest extends TestCase
     public function testInvalidModulesOutputFolders()
     {
         /** @var MailTemplateRendererInterface&MockObject $mailRenderer */
-        $mailRenderer = $this->getMockBuilder(MailTemplateRendererInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $mailRenderer = $this->createMock(MailTemplateRendererInterface::class)
         ;
 
         $generator = new MailTemplateGenerator($mailRenderer);
@@ -227,9 +221,7 @@ class MailTemplateGeneratorTest extends TestCase
      */
     private function createRendererMock($expectedHtmlRendered = null, $expectedTxtRendered = null)
     {
-        $renderer = $this->getMockBuilder(MailTemplateRendererInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $renderer = $this->createMock(MailTemplateRendererInterface::class)
         ;
 
         if (null === $expectedHtmlRendered) {
@@ -238,9 +230,9 @@ class MailTemplateGeneratorTest extends TestCase
         $renderer
             ->expects($this->exactly($expectedHtmlRendered))
             ->method('renderHtml')
-            ->will($this->returnCallback(function (LayoutInterface $layout, LanguageInterface $language) {
+            ->willReturnCallback(function (LayoutInterface $layout, LanguageInterface $language) {
                 return implode('_', [$layout->getName(), 'html', $layout->getModuleName(), $language->getIsoCode()]);
-            }))
+            })
         ;
 
         if (null === $expectedTxtRendered) {
@@ -249,9 +241,9 @@ class MailTemplateGeneratorTest extends TestCase
         $renderer
             ->expects($this->exactly($expectedTxtRendered))
             ->method('renderTxt')
-            ->will($this->returnCallback(function (LayoutInterface $layout, LanguageInterface $language) {
+            ->willReturnCallback(function (LayoutInterface $layout, LanguageInterface $language) {
                 return implode('_', [$layout->getName(), 'txt', $layout->getModuleName(), $language->getIsoCode()]);
-            }))
+            })
         ;
 
         return $renderer;
@@ -264,9 +256,7 @@ class MailTemplateGeneratorTest extends TestCase
      */
     private function createLanguageMock(?string $isoCode = null)
     {
-        $languageMock = $this->getMockBuilder(LanguageInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $languageMock = $this->createMock(LanguageInterface::class);
 
         $languageMock
             ->expects(null !== $isoCode ? $this->atLeastOnce() : $this->any())

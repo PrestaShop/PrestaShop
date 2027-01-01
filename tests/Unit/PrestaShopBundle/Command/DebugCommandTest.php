@@ -37,18 +37,14 @@ class DebugCommandTest extends TestCase
 
     protected function mockDebugMode(): DebugMode
     {
-        $debugModeMock = $this->getMockBuilder(DebugMode::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $debugModeMock = $this->createMock(DebugMode::class);
 
         return $debugModeMock;
     }
 
     protected function mockCommandBus(): CommandBusInterface
     {
-        $commandBusMock = $this->getMockBuilder(CommandBusInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $commandBusMock = $this->createMock(CommandBusInterface::class);
 
         return $commandBusMock;
     }

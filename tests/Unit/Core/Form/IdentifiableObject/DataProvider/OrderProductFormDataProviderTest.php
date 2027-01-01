@@ -33,7 +33,7 @@ class OrderProductFormDataProviderTest extends TestCase
         $orderRepository
             ->expects($this->once())
             ->method('get')
-            ->with($this->equalTo(new OrderId(42)))
+            ->with(new OrderId(42))
             ->willReturn($order)
         ;
 

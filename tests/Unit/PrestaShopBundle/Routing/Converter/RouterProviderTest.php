@@ -376,9 +376,7 @@ class RouterProviderTest extends TestCase
         $routeCollection = $this->buildRouteCollection($routes);
 
         $mockRouter = $this
-            ->getMockBuilder(RouterInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(RouterInterface::class);
 
         $mockRouter
             ->expects($this->once())
@@ -387,13 +385,11 @@ class RouterProviderTest extends TestCase
 
         $mockRouter
             ->method('generate')
-            ->will($this->returnCallback(
-                function ($routeName) use ($routeCollection) {
-                    $route = $routeCollection->get($routeName);
+            ->willReturnCallback(function ($routeName) use ($routeCollection) {
+                $route = $routeCollection->get($routeName);
 
-                    return null !== $route ? $route->getPath() : null;
-                }
-            ));
+                return null !== $route ? $route->getPath() : null;
+            });
 
         return $mockRouter;
     }

@@ -34,8 +34,7 @@ class IsUrlRewriteValidatorTest extends ConstraintValidatorTestCase
         $this->useAscendedChars = false;
 
         $this->configurationMockWithAscendingCharsOn = $this
-            ->getMockBuilder(ConfigurationInterface::class)
-            ->getMock()
+            ->createMock(ConfigurationInterface::class)
         ;
 
         $this->configurationMockWithAscendingCharsOn

@@ -39,8 +39,7 @@ class PathWithBackUrlExtensionTest extends TestCase
         parent::setUp();
 
         $this->urlGeneratorInterfaceMock = $this
-            ->getMockBuilder(UrlGeneratorInterface::class)
-            ->getMock()
+            ->createMock(UrlGeneratorInterface::class)
         ;
 
         $this->urlGeneratorInterfaceMock
@@ -49,21 +48,18 @@ class PathWithBackUrlExtensionTest extends TestCase
         ;
 
         $this->requestStackMock = $this
-            ->getMockBuilder(RequestStack::class)
-            ->getMock()
+            ->createMock(RequestStack::class)
         ;
 
         $this->backUrlProviderMock = $this
-            ->getMockBuilder(BackUrlProvider::class)
-            ->getMock()
+            ->createMock(BackUrlProvider::class)
         ;
     }
 
     public function testItFallBacksToDefaultUrlWhenBackUrlIsNotFound()
     {
         $requestMock = $this
-            ->getMockBuilder(Request::class)
-            ->getMock()
+            ->createMock(Request::class)
         ;
 
         $requestMock->query = new InputBag();
@@ -94,8 +90,7 @@ class PathWithBackUrlExtensionTest extends TestCase
         $expectedUrl = 'http://localhost';
 
         $requestMock = $this
-            ->getMockBuilder(Request::class)
-            ->getMock()
+            ->createMock(Request::class)
         ;
 
         $requestMock->query = new InputBag();

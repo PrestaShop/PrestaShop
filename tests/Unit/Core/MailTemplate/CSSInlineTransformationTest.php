@@ -25,9 +25,7 @@ class CSSInlineTransformationTest extends TestCase
     {
         $transformation = new CSSInlineTransformation();
 
-        $languageMock = $this->getMockBuilder(LanguageInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $languageMock = $this->createMock(LanguageInterface::class)
         ;
         $this->assertEquals($transformation, $transformation->setLanguage($languageMock));
     }

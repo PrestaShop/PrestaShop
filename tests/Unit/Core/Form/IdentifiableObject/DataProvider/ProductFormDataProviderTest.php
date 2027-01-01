@@ -1732,7 +1732,7 @@ class ProductFormDataProviderTest extends TestCase
      */
     private function getDefaultConfigurationMock(): ConfigurationInterface
     {
-        $configurationMock = $this->getMockBuilder(ConfigurationInterface::class)->getMock();
+        $configurationMock = $this->createMock(ConfigurationInterface::class);
 
         $configurationMock->method('get')->willReturnMap([
             ['PS_SPECIFIC_PRICE_PRIORITIES', implode(';', self::DEFAULT_PRIORITY_LIST)],
@@ -1743,7 +1743,7 @@ class ProductFormDataProviderTest extends TestCase
 
     private function getFeaturesProvider(): FeaturesChoiceProvider
     {
-        $featureProviderMock = $this->getMockBuilder(FeaturesChoiceProvider::class)->disableOriginalConstructor()->getMock();
+        $featureProviderMock = $this->createMock(FeaturesChoiceProvider::class);
         $featureProviderMock->method('getChoices')->willReturn([
             'Feature A' => 1,
             'Feature B' => 2,

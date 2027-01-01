@@ -25,9 +25,7 @@ class UpdateSchemaCommandTest extends TestCase
     protected function setUp(): void
     {
         $manager = $this
-            ->getMockBuilder(EntityManager::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(EntityManager::class);
         $this->command = new UpdateSchemaCommand(
             'prestashop',
             'ps',
@@ -151,7 +149,7 @@ class UpdateSchemaCommandTest extends TestCase
         $connection
             ->expects($this->any())
             ->method('executeQuery')
-            ->will($this->returnCallback([$this, 'columnsNames']));
+            ->willReturnCallback([$this, 'columnsNames']);
 
         $this->command->clearQueries($connection, $queries);
         $this->assertEquals(

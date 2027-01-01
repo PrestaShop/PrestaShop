@@ -27,8 +27,7 @@ class ImageFormatConfigurationTest extends TestCase
     #[DataProvider('dataProviderGetGenerationFormats')]
     public function testGetGenerationFormats(string $confData, array $expectedResult): void
     {
-        $configuration = $this->getMockBuilder(Configuration::class)
-            ->getMock();
+        $configuration = $this->createMock(Configuration::class);
 
         $configuration->method('get')->willReturn($confData);
         $imageFormatConfiguration = new ImageFormatConfiguration($configuration);
@@ -47,8 +46,7 @@ class ImageFormatConfigurationTest extends TestCase
      */
     public function testAddInvalidGenerationFormat(): void
     {
-        $configuration = $this->getMockBuilder(Configuration::class)
-            ->getMock();
+        $configuration = $this->createMock(Configuration::class);
         $imageFormatConfiguration = new ImageFormatConfiguration($configuration);
 
         $this->expectException(ImageFormatConfigurationException::class);
@@ -66,8 +64,7 @@ class ImageFormatConfigurationTest extends TestCase
     #[DataProvider('setListOfGenerationFormatsProvider')]
     public function testSetListOfGenerationFormats(array $formatList): void
     {
-        $configuration = $this->getMockBuilder(Configuration::class)
-            ->getMock();
+        $configuration = $this->createMock(Configuration::class);
         $imageFormatConfiguration = new ImageFormatConfiguration($configuration);
 
         $this->expectException(ImageFormatConfigurationException::class);
@@ -87,8 +84,7 @@ class ImageFormatConfigurationTest extends TestCase
     #[DataProvider('isGenerationFormatSetProvider')]
     public function testIsGenerationFormatSet(string $input, string $confData, bool $expectedResult): void
     {
-        $configuration = $this->getMockBuilder(Configuration::class)
-            ->getMock();
+        $configuration = $this->createMock(Configuration::class);
         $configuration->method('get')->willReturn($confData);
         $imageFormatConfiguration = new ImageFormatConfiguration($configuration);
 

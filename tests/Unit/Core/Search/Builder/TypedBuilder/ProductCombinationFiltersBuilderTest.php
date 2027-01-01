@@ -91,9 +91,7 @@ class ProductCombinationFiltersBuilderTest extends TestCase
      */
     private function buildRequestMock(int $productId, int $shopId): Request
     {
-        $requestMock = $this->getMockBuilder(Request::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $requestMock = $this->createMock(Request::class)
         ;
 
         $requestMock->attributes = new ParameterBag([

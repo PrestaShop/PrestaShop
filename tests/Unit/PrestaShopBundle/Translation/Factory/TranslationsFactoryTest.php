@@ -27,15 +27,13 @@ class TranslationsFactoryTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->providerMock = $this->getMockBuilder(AbstractProvider::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $this->providerMock = $this->createMock(AbstractProvider::class);
 
         $this->providerMock->method('getIdentifier')
             ->willReturn('mock');
 
         $this->providerMock->method('setLocale')
-            ->will($this->returnSelf());
+            ->willReturnSelf();
 
         $this->providerMock->method('getMessageCatalogue')
             ->willReturn(new MessageCatalogue('en-US'));

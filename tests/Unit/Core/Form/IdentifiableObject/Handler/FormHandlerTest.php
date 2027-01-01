@@ -45,11 +45,11 @@ class FormHandlerTest extends TestCase
         // mocks behavior configuration
         $formBuilderMock
             ->method('getFormFactory')
-            ->will($this->returnValue($formFactoryMock));
+            ->willReturn($formFactoryMock);
         $formFactoryMock
             ->method('createNamedBuilder')
-            ->with($this->equalTo('formA'))
-            ->will($this->returnValue($namedFormBuilderMock));
+            ->with('formA')
+            ->willReturn($namedFormBuilderMock);
 
         $this->handler = new FormHandler(
             $formBuilderMock,
@@ -95,25 +95,25 @@ class FormHandlerTest extends TestCase
 
         $this->dataProviderMock
             ->method('getData')
-            ->will($this->returnValue(['d' => 'd']));
+            ->willReturn(['d' => 'd']);
 
         $this->formBuilderMock->expects($this->once())
             ->method('setData')
             ->with(
-                $this->equalTo(['d' => 'd'])
+                ['d' => 'd']
             );
 
         $this->hookDispatcherMock->expects($this->once())
             ->method('dispatchWithParameters')
             ->with(
-                $this->equalTo('actionAHookForm'),
-                $this->equalTo(['form_builder' => $this->formBuilderMock])
+                'actionAHookForm',
+                ['form_builder' => $this->formBuilderMock]
             );
 
         $formMock = $this->createMock(FormInterface::class);
         $this->formBuilderMock
             ->method('getForm')
-            ->will($this->returnValue($formMock));
+            ->willReturn($formMock);
 
         $form = $this->handler->getForm();
 
@@ -124,17 +124,17 @@ class FormHandlerTest extends TestCase
     {
         $this->dataProviderMock
             ->method('setData')
-            ->with($this->equalTo(['x' => 'y']))
-            ->will($this->returnValue(['err' => 'or']));
+            ->with(['x' => 'y'])
+            ->willReturn(['err' => 'or']);
 
         $this->hookDispatcherMock->expects($this->once())
             ->method('dispatchWithParameters')
             ->with(
-                $this->equalTo('actionAHookSave'),
-                $this->equalTo([
+                'actionAHookSave',
+                [
                     'errors' => ['err' => 'or'],
                     'form_data' => ['x' => 'y'],
-                ])
+                ]
             );
 
         $this->handler->save(['x' => 'y']);

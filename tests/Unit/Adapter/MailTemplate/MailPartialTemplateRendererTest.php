@@ -54,9 +54,7 @@ class MailPartialTemplateRendererTest extends TestCase
      */
     private function buildSmartyMock($template = '')
     {
-        $smartyMock = $this->getMockBuilder(Smarty::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $smartyMock = $this->createMock(Smarty::class)
         ;
 
         if (empty($template)) {
@@ -80,9 +78,7 @@ class MailPartialTemplateRendererTest extends TestCase
      */
     private function buildLanguageMock()
     {
-        $languageMock = $this->getMockBuilder(LanguageInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $languageMock = $this->createMock(LanguageInterface::class)
         ;
         $languageMock
             ->expects($this->exactly(2))

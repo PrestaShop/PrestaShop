@@ -75,12 +75,12 @@ class CustomerFormDataProviderTest extends TestCase
         $this->configuration = $this->createMock(ConfigurationInterface::class);
         $this->configuration
             ->method('get')
-            ->will(
-                $this->returnValueMap([
+            ->willReturnMap(
+                [
                     [
                         'PS_CUSTOMER_GROUP', 3,
                     ],
-                ])
+                ]
             )
         ;
 

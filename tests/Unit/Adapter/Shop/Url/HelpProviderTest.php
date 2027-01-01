@@ -22,17 +22,15 @@ class HelpProviderTest extends TestCase
 
     public function testGetUrl(): void
     {
-        $legacyContextMock = $this->getMockBuilder(LegacyContext::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $legacyContextMock = $this->createMock(LegacyContext::class);
         $legacyContextMock->method('getEmployeeLanguageIso')
             ->willReturn('en');
-        $translatorMock = $this->getMockBuilder(TranslatorInterface::class)->getMock();
+        $translatorMock = $this->createMock(TranslatorInterface::class);
         $translatorMock
             ->method('trans')
             ->willReturnArgument(0)
         ;
-        $routerMock = $this->getMockBuilder(RouterInterface::class)->getMock();
+        $routerMock = $this->createMock(RouterInterface::class);
         $routerMock
             ->method('generate')
             ->with(

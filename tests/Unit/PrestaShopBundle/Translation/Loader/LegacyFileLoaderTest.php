@@ -65,9 +65,7 @@ class LegacyFileLoaderTest extends TestCase
 
     private function getMockReader(string $path, string $locale, array $translations): LegacyFileReader
     {
-        $mock = $this->getMockBuilder(LegacyFileReader::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $mock = $this->createMock(LegacyFileReader::class);
 
         $mock->method('load')->with($path, $locale)->willReturn($translations);
 

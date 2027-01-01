@@ -109,19 +109,17 @@ class PersistFiltersBuilderTest extends TestCase
      */
     private function buildRepositoryByFilterIdMock(array $filters, string $filterId): AdminFilterRepository
     {
-        $repositoryMock = $this->getMockBuilder(AdminFilterRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $repositoryMock = $this->createMock(AdminFilterRepository::class)
         ;
 
         $repositoryMock
             ->expects($this->once())
             ->method('createOrUpdateByEmployeeAndFilterId')
             ->with(
-                $this->equalTo(self::EMPLOYEE_ID),
-                $this->equalTo(self::SHOP_ID),
-                $this->equalTo($filters),
-                $this->equalTo($filterId)
+                self::EMPLOYEE_ID,
+                self::SHOP_ID,
+                $filters,
+                $filterId
             )
         ;
 
@@ -142,20 +140,18 @@ class PersistFiltersBuilderTest extends TestCase
      */
     private function buildRepositoryByRouteMock(array $filters, string $controller, string $action): AdminFilterRepository
     {
-        $repositoryMock = $this->getMockBuilder(AdminFilterRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $repositoryMock = $this->createMock(AdminFilterRepository::class)
         ;
 
         $repositoryMock
             ->expects($this->once())
             ->method('createOrUpdateByEmployeeAndRouteParams')
             ->with(
-                $this->equalTo(self::EMPLOYEE_ID),
-                $this->equalTo(self::SHOP_ID),
-                $this->equalTo($filters),
-                $this->equalTo($controller),
-                $this->equalTo($action)
+                self::EMPLOYEE_ID,
+                self::SHOP_ID,
+                $filters,
+                $controller,
+                $action
             )
         ;
 
@@ -172,9 +168,7 @@ class PersistFiltersBuilderTest extends TestCase
      */
     private function buildUnusedRepository(): AdminFilterRepository
     {
-        $repositoryMock = $this->getMockBuilder(AdminFilterRepository::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $repositoryMock = $this->createMock(AdminFilterRepository::class)
         ;
 
         $repositoryMock
@@ -195,9 +189,7 @@ class PersistFiltersBuilderTest extends TestCase
      */
     private function buildEmployeeProviderMock(?int $calledTimes = null): ContextEmployeeProviderInterface
     {
-        $employeeProviderMock = $this->getMockBuilder(ContextEmployeeProviderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $employeeProviderMock = $this->createMock(ContextEmployeeProviderInterface::class)
         ;
 
         $employeeProviderMock
@@ -214,9 +206,7 @@ class PersistFiltersBuilderTest extends TestCase
      */
     private function buildUnusedEmployeeProviderMock(): ContextEmployeeProviderInterface
     {
-        $employeeProviderMock = $this->getMockBuilder(ContextEmployeeProviderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $employeeProviderMock = $this->createMock(ContextEmployeeProviderInterface::class)
         ;
 
         $employeeProviderMock
@@ -234,16 +224,14 @@ class PersistFiltersBuilderTest extends TestCase
      */
     private function buildRequestMock(string $controller): Request
     {
-        $requestMock = $this->getMockBuilder(Request::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $requestMock = $this->createMock(Request::class)
         ;
 
         $requestMock
             ->expects($this->once())
             ->method('get')
             ->with(
-                $this->equalTo('_controller')
+                '_controller'
             )
             ->willReturn($controller)
         ;

@@ -113,8 +113,6 @@ class B2bFeatureTest extends TestCase
 
     private function createConfigurationMock(): MockObject
     {
-        return $this->getMockBuilder(Configuration::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(Configuration::class);
     }
 }

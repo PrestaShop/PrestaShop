@@ -44,7 +44,7 @@ class HookDispatcherTest extends TestCase
         $this->hookDispatcherAdapter
             ->expects($this->once())
             ->method('dispatchForParameters')
-            ->with($this->equalTo('hookName'), $this->equalTo([]));
+            ->with('hookName', []);
 
         $this->hookDispatcher->dispatchHook($hook);
     }
@@ -55,7 +55,7 @@ class HookDispatcherTest extends TestCase
         $this->hookDispatcherAdapter
             ->expects($this->once())
             ->method('dispatchForParameters')
-            ->with($this->equalTo('fooHook'), $this->equalTo(['bar' => 'Bar']));
+            ->with('fooHook', ['bar' => 'Bar']);
 
         $this->hookDispatcher->dispatchWithParameters('fooHook', ['bar' => 'Bar']);
     }

@@ -269,14 +269,12 @@ class LegacyUrlConverterTest extends TestCase
         ]);
         $request->overrideGlobals();
 
-        $contextMock = $this->getMockBuilder(RequestContext::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $contextMock = $this->createMock(RequestContext::class);
         $contextMock
             ->expects($this->once())
             ->method('fromRequest')
             ->with(
-                $this->equalTo($request)
+                $request
             );
         $router
             ->expects($this->once())
@@ -420,9 +418,7 @@ class LegacyUrlConverterTest extends TestCase
         ));
 
         $mockRouter = $this
-            ->getMockBuilder(Router::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(Router::class);
 
         $mockRouter
             ->method('getRouteCollection')
@@ -432,15 +428,15 @@ class LegacyUrlConverterTest extends TestCase
             $mockRouter
                 ->method('generate')
                 ->with(
-                    $this->equalTo($routeName),
-                    $this->equalTo($expectedParameters)
+                    $routeName,
+                    $expectedParameters
                 )
                 ->willReturn($routePath);
         } else {
             $mockRouter
                 ->method('generate')
                 ->with(
-                    $this->equalTo($routeName),
+                    $routeName,
                     $this->anything()
                 )
                 ->willReturn($routePath);
@@ -459,9 +455,7 @@ class LegacyUrlConverterTest extends TestCase
         $routeCollection = $this->buildRouteCollection($routes);
 
         $mockRouter = $this
-            ->getMockBuilder(Router::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(Router::class);
 
         $mockRouter
             ->method('getRouteCollection')
@@ -469,13 +463,11 @@ class LegacyUrlConverterTest extends TestCase
 
         $mockRouter
             ->method('generate')
-            ->will($this->returnCallback(
-                function ($routeName) use ($routeCollection) {
-                    $route = $routeCollection->get($routeName);
+            ->willReturnCallback(function ($routeName) use ($routeCollection) {
+                $route = $routeCollection->get($routeName);
 
-                    return null !== $route ? $route->getPath() : null;
-                }
-            ));
+                return null !== $route ? $route->getPath() : null;
+            });
 
         return $mockRouter;
     }

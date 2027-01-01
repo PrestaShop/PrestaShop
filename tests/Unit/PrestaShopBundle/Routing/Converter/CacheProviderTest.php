@@ -311,9 +311,7 @@ class CacheProviderTest extends TestCase
     {
         // CacheItem mock
         $itemMock = $this
-            ->getMockBuilder(CacheItemInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(CacheItemInterface::class);
 
         $itemMock
             ->expects($this->once())
@@ -331,9 +329,7 @@ class CacheProviderTest extends TestCase
 
         // AdapterInterface mock
         $cacheMock = $this
-            ->getMockBuilder(CacheItemPoolInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(CacheItemPoolInterface::class);
 
         $cacheMock
             ->expects($this->once())
@@ -354,9 +350,7 @@ class CacheProviderTest extends TestCase
     {
         // CacheItem mock
         $itemMock = $this
-            ->getMockBuilder(CacheItemInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(CacheItemInterface::class);
 
         $itemMock
             ->expects($this->once())
@@ -374,9 +368,7 @@ class CacheProviderTest extends TestCase
 
         // AdapterInterface mock
         $cacheMock = $this
-            ->getMockBuilder(CacheItemPoolInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(CacheItemPoolInterface::class);
 
         $cacheMock
             ->expects($this->once())
@@ -398,9 +390,7 @@ class CacheProviderTest extends TestCase
     private function buildMockRouterProvider(array $legacyRoutes)
     {
         $providerMock = $this
-            ->getMockBuilder(LegacyRouteProviderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(LegacyRouteProviderInterface::class);
 
         $providerMock
             ->expects($this->once()) // Very important to assert this method is only called once to create the cache
@@ -416,9 +406,7 @@ class CacheProviderTest extends TestCase
     private function buildCachedRouterProvider()
     {
         $providerMock = $this
-            ->getMockBuilder(LegacyRouteProviderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(LegacyRouteProviderInterface::class);
 
         $providerMock
             ->expects($this->never()) // Very important to assert this method is only called once to create the cache
@@ -433,9 +421,7 @@ class CacheProviderTest extends TestCase
     private function buildCacheKeyGenerator()
     {
         $generatorMock = $this
-            ->getMockBuilder(CacheKeyGeneratorInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+            ->createMock(CacheKeyGeneratorInterface::class);
 
         $generatorMock
             ->method('getCacheKey')

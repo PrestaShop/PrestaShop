@@ -19,7 +19,7 @@ class DataLangFactoryTest extends TestCase
     {
         $factory = new DataLangFactory(
             $databasePrefix,
-            $this->getMockBuilder(TranslatorInterface::class)->getMock()
+            $this->createMock(TranslatorInterface::class)
         );
         $this->assertSame($expected, $factory->getClassNameFromTable($tableName));
     }

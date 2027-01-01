@@ -117,18 +117,14 @@ class ConfigCommandTest extends TestCase
 
     protected function mockConfiguration(): Configuration
     {
-        $configurationMock = $this->getMockBuilder(Configuration::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $configurationMock = $this->createMock(Configuration::class);
 
         return $configurationMock;
     }
 
     protected function mockLanguageDataProvider(): LanguageDataProvider
     {
-        $languageDataProviderMock = $this->getMockBuilder(LanguageDataProvider::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        $languageDataProviderMock = $this->createMock(LanguageDataProvider::class);
 
         $languageDataProviderMock->method('getLanguages')->willReturn($this->getMockLanguageData());
 

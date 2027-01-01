@@ -126,9 +126,7 @@ class TypedFiltersBuilderTest extends TestCase
     private function createBuilderMock(?Filters $filters)
     {
         $builderMock = $this
-            ->getMockBuilder(FiltersBuilderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+            ->createMock(FiltersBuilderInterface::class)
         ;
 
         $builtFilters = null;
@@ -155,15 +153,13 @@ class TypedFiltersBuilderTest extends TestCase
     private function createTypeBuilderMock(?array $expectedConfig)
     {
         $builderMock = $this
-            ->getMockBuilder(TypedFiltersBuilderInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+            ->createMock(TypedFiltersBuilderInterface::class)
         ;
 
         $builderMock
             ->expects(null === $expectedConfig ? $this->never() : $this->once())
             ->method('supports')
-            ->with($this->equalTo(SampleWithoutConstraintFilters::class))
+            ->with(SampleWithoutConstraintFilters::class)
             ->willReturn(false)
         ;
 

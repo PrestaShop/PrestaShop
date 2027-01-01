@@ -60,9 +60,7 @@ class ContainerFinderTest extends TestCase
      */
     private function getMockContainerInterface()
     {
-        return $this->getMockBuilder(ContainerInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock();
+        return $this->createMock(ContainerInterface::class);
     }
 
     /**

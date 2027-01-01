@@ -50,9 +50,7 @@ class LanguageDefaultFontsCatalogTest extends TestCase
      */
     private function buildLanguageMock($isoCode)
     {
-        $languageMock = $this->getMockBuilder(LanguageInterface::class)
-            ->disableOriginalConstructor()
-            ->getMock()
+        $languageMock = $this->createMock(LanguageInterface::class)
         ;
 
         $languageMock
