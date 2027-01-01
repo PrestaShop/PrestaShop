@@ -195,18 +195,19 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
         // Now the checks for public
         // If product is disabled or doesn't belong to this shop, we respect the redirection settings
         if (!$this->product->isAssociatedToShop() || !$this->product->active) {
-            if (!$this->product->id_type_redirected) {
-                if (in_array($this->product->redirect_type, [RedirectType::TYPE_CATEGORY_PERMANENT, RedirectType::TYPE_CATEGORY_TEMPORARY])) {
-                    $this->product->id_type_redirected = $this->product->id_category_default;
-                }
-            } elseif (in_array($this->product->redirect_type, [RedirectType::TYPE_PRODUCT_PERMANENT, RedirectType::TYPE_PRODUCT_TEMPORARY]) && $this->product->id_type_redirected == $this->product->id) {
-                $this->product->redirect_type = RedirectType::TYPE_NOT_FOUND;
-            }
-
             $redirect_type = $this->product->redirect_type;
             // If product has no specified redirect settings, we get default from configuration
             if (empty($redirect_type) || $redirect_type == RedirectType::TYPE_DEFAULT) {
                 $redirect_type = Configuration::get('PS_PRODUCT_REDIRECTION_DEFAULT');
+            }
+
+            // The fallbacks below apply to the resolved type, so they also cover the default redirection
+            if (!$this->product->id_type_redirected) {
+                if (in_array($redirect_type, [RedirectType::TYPE_CATEGORY_PERMANENT, RedirectType::TYPE_CATEGORY_TEMPORARY])) {
+                    $this->product->id_type_redirected = $this->product->id_category_default;
+                }
+            } elseif (in_array($redirect_type, [RedirectType::TYPE_PRODUCT_PERMANENT, RedirectType::TYPE_PRODUCT_TEMPORARY]) && $this->product->id_type_redirected == $this->product->id) {
+                $redirect_type = RedirectType::TYPE_NOT_FOUND;
             }
 
             switch ($redirect_type) {
