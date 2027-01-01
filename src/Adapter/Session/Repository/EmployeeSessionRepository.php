@@ -105,11 +105,14 @@ class EmployeeSessionRepository extends AbstractObjectModelRepository
     public function bulkDelete(array $employeeSessionIds): void
     {
         $failedIds = [];
+        $exceptions = [];
         foreach ($employeeSessionIds as $employeeSessionId) {
+            // An unknown id must not stop the loop: the sessions before it are already deleted
             try {
                 $this->delete($employeeSessionId);
-            } catch (CannotDeleteEmployeeSessionException) {
+            } catch (CannotDeleteEmployeeSessionException|SessionNotFoundException $e) {
                 $failedIds[] = $employeeSessionId->getValue();
+                $exceptions[] = $e;
             }
         }
 
@@ -119,7 +122,10 @@ class EmployeeSessionRepository extends AbstractObjectModelRepository
 
         throw new CannotBulkDeleteEmployeeSessionException(
             $failedIds,
-            sprintf('Failed to delete following employees sessions: "%s"', implode(', ', $failedIds))
+            sprintf('Failed to delete following employees sessions: "%s"', implode(', ', $failedIds)),
+            0,
+            null,
+            $exceptions
         );
     }
 
