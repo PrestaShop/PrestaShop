@@ -54,7 +54,8 @@ if (!defined('__PS_BASE_URI__')) {
             )
         );
     } else {
-        define('__PS_BASE_URI__', '/' . trim(Datas::getInstance()->base_uri, '/') . '/');
+        $baseUri = trim(Datas::getInstance()->base_uri, '/');
+        define('__PS_BASE_URI__', $baseUri === '' ? '/' : '/' . $baseUri . '/');
     }
 }
 
