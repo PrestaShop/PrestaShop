@@ -556,7 +556,7 @@ class ImportJobFeatureContext extends AbstractDomainFeatureContext
 
     private function assertPurgeResult(?ImportJobPurgeSummary $summary, TableNode $table): void
     {
-        Assert::assertNotNull($summary, 'The purge did not return a result');
+        Assert::assertInstanceOf(ImportJobPurgeSummary::class, $summary, 'The purge did not return a result');
 
         $actual = [
             'purgedJobCount' => (string) $summary->getPurgedJobCount(),

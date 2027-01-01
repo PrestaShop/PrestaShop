@@ -278,7 +278,7 @@ class ShopContextSubscriberTest extends ContextEventListenerTestCase
         }
         $listener->initShopContext($event);
 
-        $this->assertEquals($redirectionExpected, $event->getResponse() instanceof RedirectResponse);
+        $this->assertSame($redirectionExpected, $event->getResponse() instanceof RedirectResponse);
 
         // Check the updated state of the token attribute
         $this->assertEquals($expectedTokenShopConstraint, $security->getToken()->getAttribute(TokenAttributes::SHOP_CONSTRAINT));

@@ -37,9 +37,9 @@ class SearchCombinationsForAssociationTest extends TestCase
     public function testValidQuery(string $phrase, int $languageId, int $shopId, array $filters, ?int $limit): void
     {
         $query = new SearchCombinationsForAssociation($phrase, $languageId, $shopId, $filters, $limit);
-        $this->assertEquals($phrase, $query->getPhrase());
+        $this->assertSame($phrase, $query->getPhrase());
         $this->assertEquals($languageId, $query->getLanguageId()->getValue());
-        $this->assertEquals($shopId, $query->getShopId()->getValue());
+        $this->assertSame($shopId, $query->getShopId()->getValue());
         $this->assertEquals($filters, $filters);
         $this->assertEquals($limit, $query->getLimit());
     }
@@ -97,7 +97,7 @@ class SearchCombinationsForAssociationTest extends TestCase
         } catch (Throwable $e) {
             $caughtException = $e;
         }
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(Throwable::class, $caughtException);
         $this->assertInstanceOf($exceptionClass, $caughtException);
         $this->assertEquals($errorCode, $caughtException->getCode());
     }

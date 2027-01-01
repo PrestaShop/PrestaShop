@@ -47,12 +47,12 @@ class SessionRenewerTest extends KernelTestCase
         $originalSessionId = $this->session->getId();
         $token = $this->sessionTokenManager->getToken('foo');
 
-        self::assertEquals($originalSessionId, $this->session->getId());
+        self::assertSame($originalSessionId, $this->session->getId());
         self::assertTrue($this->sessionTokenManager->isTokenValid($token));
 
         $this->sessionRenewer->renew();
 
-        self::assertNotEquals($originalSessionId, $this->session->getId());
+        self::assertNotSame($originalSessionId, $this->session->getId());
         self::assertFalse($this->sessionTokenManager->isTokenValid($token));
     }
 }

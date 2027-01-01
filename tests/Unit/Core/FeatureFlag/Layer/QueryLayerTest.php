@@ -47,7 +47,7 @@ class QueryLayerTest extends TestCase
     public function testGetTypeName()
     {
         $layer = $this->createLayer(true);
-        $this->assertEquals('query', $layer->getTypeName());
+        $this->assertSame('query', $layer->getTypeName());
     }
 
     public function testGetConstName()

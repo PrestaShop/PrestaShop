@@ -45,7 +45,7 @@ class EmployeeContextTest extends TestCase
             ->willReturn(42)
         ;
         $employeeContext = new EmployeeContext($employeeMock, []);
-        $this->assertEquals(42, $employeeContext->getDefaultShopId());
+        $this->assertSame(42, $employeeContext->getDefaultShopId());
     }
 
     #[DataProvider('provideShops')]
@@ -62,7 +62,7 @@ class EmployeeContextTest extends TestCase
         ;
         $employeeContext = new EmployeeContext($employeeMock, []);
 
-        $this->assertEquals($expectedAuthorization, $employeeContext->hasAuthorizationOnShop($testedShopId));
+        $this->assertSame($expectedAuthorization, $employeeContext->hasAuthorizationOnShop($testedShopId));
     }
 
     public static function provideShops(): iterable
@@ -110,7 +110,7 @@ class EmployeeContextTest extends TestCase
         ;
         $employeeContext = new EmployeeContext($employeeMock, []);
 
-        $this->assertEquals($expectedAuthorization, $employeeContext->hasAuthorizationOnShopGroup($testedGroupId));
+        $this->assertSame($expectedAuthorization, $employeeContext->hasAuthorizationOnShopGroup($testedGroupId));
     }
 
     public static function provideShopGroups(): iterable
@@ -158,7 +158,7 @@ class EmployeeContextTest extends TestCase
         ;
         $employeeContext = new EmployeeContext($employeeMock, $allShopIds);
 
-        $this->assertEquals($expectedAuthorization, $employeeContext->hasAuthorizationForAllShops());
+        $this->assertSame($expectedAuthorization, $employeeContext->hasAuthorizationForAllShops());
     }
 
     public static function provideAllShops(): iterable

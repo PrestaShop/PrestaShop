@@ -101,7 +101,7 @@ class TaxRulesTaxManagerTest extends TestCase
         $this->assertIsArray($tax_calculator->taxes);
 
         foreach ($tax_calculator->taxes as $key => $tax) {
-            $this->assertTrue($tax instanceof Tax);
+            $this->assertInstanceOf(Tax::class, $tax);
             $this->assertEquals($this->tax_rows[$key]['id_tax'], $tax->id);
             $this->assertEquals($this->tax_rows[$key]['rate'], $tax->rate);
         }

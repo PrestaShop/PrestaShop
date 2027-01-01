@@ -32,7 +32,7 @@ class GenderTest extends TestCase
     public function testGoodValues(int $gender): void
     {
         $genderId = new Gender($gender);
-        $this->assertEquals($genderId->getValue(), $gender);
+        $this->assertSame($genderId->getValue(), $gender);
     }
 
     public static function dataProviderGender(): array

@@ -30,7 +30,7 @@ class ImageFolderProviderTest extends TestCase
         ;
         $provider = new ImageFolderProvider($linkMock, $relativeImagePath);
         $generatedUrl = $provider->getUrl();
-        $this->assertEquals($expectedUrl, $generatedUrl);
+        $this->assertSame($expectedUrl, $generatedUrl);
     }
 
     public static function getTestData(): Generator

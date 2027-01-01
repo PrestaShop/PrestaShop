@@ -45,7 +45,7 @@ class ProductImagePathFactoryTest extends TestCase
     {
         $imagePathFactory = $this->buildImagePathFactory($pathToBaseDir);
 
-        Assert::assertEquals($expected, $imagePathFactory->getPath($imageId));
+        Assert::assertSame($expected, $imagePathFactory->getPath($imageId));
     }
 
     /**
@@ -59,7 +59,7 @@ class ProductImagePathFactoryTest extends TestCase
     {
         $imagePathFactory = $this->buildImagePathFactory($pathToBaseDir);
 
-        Assert::assertEquals($expected, $imagePathFactory->getPathByType($imageId, $type));
+        Assert::assertSame($expected, $imagePathFactory->getPathByType($imageId, $type));
     }
 
     /**
@@ -72,7 +72,7 @@ class ProductImagePathFactoryTest extends TestCase
     {
         $imagePathFactory = $this->buildImagePathFactory($pathToBaseDir);
 
-        Assert::assertEquals($expected, $imagePathFactory->getImageFolder($imageId));
+        Assert::assertSame($expected, $imagePathFactory->getImageFolder($imageId));
     }
 
     /**
@@ -86,7 +86,7 @@ class ProductImagePathFactoryTest extends TestCase
     {
         $imagePathFactory = $this->buildImagePathFactory($pathToBaseDir);
 
-        Assert::assertEquals($expected, $imagePathFactory->getNoImagePath($type, $langIso));
+        Assert::assertSame($expected, $imagePathFactory->getNoImagePath($type, $langIso));
     }
 
     /**

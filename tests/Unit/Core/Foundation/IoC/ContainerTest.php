@@ -72,25 +72,19 @@ class ContainerTest extends TestCase
     {
         $this->container->bind('dummy', 'Tests\Unit\Core\Foundation\IoC\Fixtures\Dummy');
 
-        $this->assertEquals('Tests\Unit\Core\Foundation\IoC\Fixtures\Dummy', get_class(
-            $this->container->make('dummy')
-        ));
+        $this->assertInstanceOf('Tests\Unit\Core\Foundation\IoC\Fixtures\Dummy', $this->container->make('dummy'));
     }
 
     public function testMakeWithoutBind()
     {
-        $this->assertEquals('Tests\Unit\Core\Foundation\IoC\Fixtures\Dummy', get_class(
-            $this->container->make('Tests\Unit\Core\Foundation\IoC\Fixtures\Dummy')
-        ));
+        $this->assertInstanceOf('Tests\Unit\Core\Foundation\IoC\Fixtures\Dummy', $this->container->make('Tests\Unit\Core\Foundation\IoC\Fixtures\Dummy'));
     }
 
     public function testClassesCanBeLoadedWithCustomNamespacePrefix()
     {
         $this->container->aliasNamespace('Fixtures', 'Tests\Unit\Core\Foundation\IoC\Fixtures');
 
-        $this->assertEquals('Tests\Unit\Core\Foundation\IoC\Fixtures\Dummy', get_class(
-            $this->container->make('Fixtures:Dummy')
-        ));
+        $this->assertInstanceOf('Tests\Unit\Core\Foundation\IoC\Fixtures\Dummy', $this->container->make('Fixtures:Dummy'));
     }
 
     public function testAnAliasCannotBeChanged()
@@ -103,16 +97,12 @@ class ContainerTest extends TestCase
 
     public function testDepsAreFetchedAutomagically()
     {
-        $this->assertEquals('Tests\Unit\Core\Foundation\IoC\Fixtures\ClassWithDep', get_class(
-            $this->container->make('Tests\Unit\Core\Foundation\IoC\Fixtures\ClassWithDep')
-        ));
+        $this->assertInstanceOf('Tests\Unit\Core\Foundation\IoC\Fixtures\ClassWithDep', $this->container->make('Tests\Unit\Core\Foundation\IoC\Fixtures\ClassWithDep'));
     }
 
     public function testDepsAreFetchedAutomagicallyWhenDependsOnThingWithADefaultValue()
     {
-        $this->assertEquals('Tests\Unit\Core\Foundation\IoC\Fixtures\ClassWithDepAndDefault', get_class(
-            $this->container->make('Tests\Unit\Core\Foundation\IoC\Fixtures\ClassWithDepAndDefault')
-        ));
+        $this->assertInstanceOf('Tests\Unit\Core\Foundation\IoC\Fixtures\ClassWithDepAndDefault', $this->container->make('Tests\Unit\Core\Foundation\IoC\Fixtures\ClassWithDepAndDefault'));
     }
 
     public function testUnbuildableNotBuilt()

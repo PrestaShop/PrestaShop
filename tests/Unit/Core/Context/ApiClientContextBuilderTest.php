@@ -38,7 +38,7 @@ class ApiClientContextBuilderTest extends TestCase
         $apiClientContext = $builder->build();
         $this->assertNotNull($apiClientContext->getApiClient());
         $this->assertEquals(self::API_CLIENT_ID, $apiClientContext->getApiClient()->getId());
-        $this->assertEquals('client_id', $apiClientContext->getApiClient()->getClientId());
+        $this->assertSame('client_id', $apiClientContext->getApiClient()->getClientId());
         $this->assertEquals(['scope1', 'scope3'], $apiClientContext->getApiClient()->getScopes());
         $this->assertEquals($externalIssuer, $apiClientContext->getApiClient()->getExternalIssuer());
         $this->assertEquals(self::SHOP_ID, $apiClientContext->getApiClient()->getShopId());
@@ -55,7 +55,7 @@ class ApiClientContextBuilderTest extends TestCase
         $builder->setClientId('client_id');
         $apiClientContext = $builder->build();
         $this->assertNotNull($apiClientContext->getApiClient());
-        $this->assertEquals($apiClient->getClientId(), $apiClientContext->getApiClient()->getClientId());
+        $this->assertSame($apiClient->getClientId(), $apiClientContext->getApiClient()->getClientId());
         $this->assertEquals($apiClient->getScopes(), $apiClientContext->getApiClient()->getScopes());
         $this->assertEquals(null, $apiClientContext->getApiClient()->getExternalIssuer());
         $this->assertEquals(self::SHOP_ID, $apiClientContext->getApiClient()->getShopId());

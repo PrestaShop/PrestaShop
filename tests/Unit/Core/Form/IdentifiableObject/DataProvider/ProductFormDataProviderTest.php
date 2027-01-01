@@ -1509,7 +1509,7 @@ class ProductFormDataProviderTest extends TestCase
             ->with($this->getHandledQueries())
             ->willReturnCallback(function ($query) use ($expectedShopId) {
                 if ($query instanceof GetProductForEditing) {
-                    $this->assertEquals($expectedShopId, $query->getShopConstraint()->getShopId()->getValue());
+                    $this->assertSame($expectedShopId, $query->getShopConstraint()->getShopId()->getValue());
                 }
 
                 return $this->createResultBasedOnQuery($query, []);

@@ -14,12 +14,12 @@ class ArabicToLatinDigitConverterTest extends TestCase
     public function testConvertFromArabicToLatin()
     {
         $converter = new ArabicToLatinDigitConverter();
-        $this->assertEquals($converter->convert('٨٤'), '84');
+        $this->assertSame($converter->convert('٨٤'), '84');
     }
 
     public function testConvertFromLatinToArabic()
     {
         $converter = new ArabicToLatinDigitConverter();
-        $this->assertEquals($converter->reverseConvert('84'), '٨٤');
+        $this->assertSame($converter->reverseConvert('84'), '٨٤');
     }
 }

@@ -82,7 +82,7 @@ abstract class ContextEventListenerTestCase extends KernelTestCase
             ->method('get')
             ->with(self::callback(function ($shopId) use ($expectedShopId) {
                 self::assertInstanceOf(ShopId::class, $shopId);
-                self::assertEquals($expectedShopId, $shopId->getValue());
+                self::assertSame($expectedShopId, $shopId->getValue());
 
                 return true;
             }))

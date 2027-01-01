@@ -23,7 +23,7 @@ class CustomerIdTest extends TestCase
     {
         $customerId = new CustomerId($value);
 
-        $this->assertEquals($value, $customerId->getValue());
+        $this->assertSame($value, $customerId->getValue());
     }
 
     /**

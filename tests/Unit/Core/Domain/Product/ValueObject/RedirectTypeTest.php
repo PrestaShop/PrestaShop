@@ -37,10 +37,10 @@ class RedirectTypeTest extends TestCase
         $redirectType = new RedirectType($type);
 
         Assert::assertSame($type, $redirectType->getValue());
-        Assert::assertEquals($isProductType, $redirectType->isProductType());
-        Assert::assertEquals($isCategoryType, $redirectType->isCategoryType());
-        Assert::assertEquals($isTypeNotFound, $redirectType->isTypeNotFound());
-        Assert::assertEquals($isTypeGone, $redirectType->isTypeGone());
+        Assert::assertSame($isProductType, $redirectType->isProductType());
+        Assert::assertSame($isCategoryType, $redirectType->isCategoryType());
+        Assert::assertSame($isTypeNotFound, $redirectType->isTypeNotFound());
+        Assert::assertSame($isTypeGone, $redirectType->isTypeGone());
     }
 
     /**

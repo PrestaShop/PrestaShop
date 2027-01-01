@@ -104,9 +104,9 @@ class FeatureFlagCommandTest extends KernelTestCase
         preg_match($regexp, $output, $matches);
         $type = $matches[1];
         // DB layer selected
-        $this->assertTrue(strpos($type, '[db]') !== false);
+        $this->assertStringContainsString('[db]', $type);
         $state = $matches[2];
-        $this->assertTrue(in_array($state, ['Enabled', 'Disabled']));
+        $this->assertContainsEquals($state, ['Enabled', 'Disabled']);
 
         return $state === 'Enabled';
     }

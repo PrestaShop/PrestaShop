@@ -72,7 +72,7 @@ class DateTimeTest extends TestCase
     #[DataProvider('getCheckedValues')]
     public function testIsNull($input, bool $isNull): void
     {
-        $this->assertEquals($isNull, DateTime::isNull($input));
+        $this->assertSame($isNull, DateTime::isNull($input));
     }
 
     public static function getCheckedValues(): iterable

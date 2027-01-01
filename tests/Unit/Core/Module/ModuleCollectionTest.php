@@ -61,30 +61,30 @@ class ModuleCollectionTest extends TestCase
     public function testCount(): void
     {
         $moduleCollection = new ModuleCollection();
-        $this->assertSame(0, count($moduleCollection));
+        $this->assertCount(0, $moduleCollection);
 
         $moduleCollection = ModuleCollection::createFrom([
             $this->createMock(Module::class),
             $this->createMock(Module::class),
         ]);
-        $this->assertSame(2, count($moduleCollection));
+        $this->assertCount(2, $moduleCollection);
     }
 
     public function testArrayAccess(): void
     {
-        $this->assertTrue(isset($this->moduleCollection[0]));
-        $this->assertFalse(isset($this->moduleCollection[2]));
+        $this->assertArrayHasKey(0, $this->moduleCollection);
+        $this->assertArrayNotHasKey(2, $this->moduleCollection);
 
-        $this->assertFalse(empty($this->moduleCollection[0]));
-        $this->assertTrue(empty($this->moduleCollection[2]));
+        $this->assertNotEmpty($this->moduleCollection[0]);
+        $this->assertEmpty($this->moduleCollection[2]);
 
         unset($this->moduleCollection[1]);
-        $this->assertFalse(isset($this->moduleCollection[1]));
+        $this->assertArrayNotHasKey(1, $this->moduleCollection);
 
         $this->moduleCollection[] = $this->createMock(Module::class);
         $this->moduleCollection[] = $this->createMock(Module::class);
-        $this->assertSame(3, count($this->moduleCollection));
-        $this->assertTrue(isset($this->moduleCollection[3]));
+        $this->assertCount(3, $this->moduleCollection);
+        $this->assertArrayHasKey(3, $this->moduleCollection);
 
         $this->expectException(PrestaShopException::class);
         $this->moduleCollection[] = new stdClass();
@@ -110,6 +110,6 @@ class ModuleCollectionTest extends TestCase
             }
         };
         $halfCollection = $this->moduleCollection->filter($halfCallback);
-        $this->assertSame(1, count($halfCollection));
+        $this->assertCount(1, $halfCollection);
     }
 }

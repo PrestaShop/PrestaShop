@@ -26,6 +26,6 @@ class ProductProviderTest extends TestCase
         ;
         $provider = new ProductProvider($linkMock);
         $generatedUrl = $provider->getUrl($productId, $alias);
-        $this->assertEquals($expectedUrl, $generatedUrl);
+        $this->assertSame($expectedUrl, $generatedUrl);
     }
 }

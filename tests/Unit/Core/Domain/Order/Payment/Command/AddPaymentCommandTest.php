@@ -55,7 +55,7 @@ class AddPaymentCommandTest extends TestCase
         $this->assertEquals('Check', $instance->getPaymentMethod());
         $this->assertEquals('0', $instance->getPaymentAmount()->__toString());
         $this->assertEquals(2, $instance->getPaymentCurrencyId()->getValue());
-        $this->assertEquals(3, $instance->getEmployeeId()->getValue());
+        $this->assertSame(3, $instance->getEmployeeId()->getValue());
         $this->assertNull($instance->getOrderInvoiceId());
         $this->assertNull($instance->getPaymentTransactionId());
     }
@@ -69,7 +69,7 @@ class AddPaymentCommandTest extends TestCase
         $this->assertEquals('Check', $instance->getPaymentMethod());
         $this->assertEquals('0', $instance->getPaymentAmount()->__toString());
         $this->assertEquals(2, $instance->getPaymentCurrencyId()->getValue());
-        $this->assertEquals(3, $instance->getEmployeeId()->getValue());
+        $this->assertSame(3, $instance->getEmployeeId()->getValue());
         $this->assertEquals(4, $instance->getOrderInvoiceId());
         $this->assertNull($instance->getPaymentTransactionId());
     }
@@ -83,7 +83,7 @@ class AddPaymentCommandTest extends TestCase
         $this->assertEquals('Check', $instance->getPaymentMethod());
         $this->assertEquals('0', $instance->getPaymentAmount()->__toString());
         $this->assertEquals(2, $instance->getPaymentCurrencyId()->getValue());
-        $this->assertEquals(3, $instance->getEmployeeId()->getValue());
+        $this->assertSame(3, $instance->getEmployeeId()->getValue());
         $this->assertEquals(4, $instance->getOrderInvoiceId());
         $this->assertEquals('TransactionId', $instance->getPaymentTransactionId());
     }

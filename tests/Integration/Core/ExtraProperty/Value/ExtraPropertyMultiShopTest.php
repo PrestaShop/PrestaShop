@@ -235,17 +235,17 @@ class ExtraPropertyMultiShopTest extends KernelTestCase
 
         // First toggle in group context: no row anywhere → target is enabled, for both group shops.
         self::$writer->toggleExtraProperty($flagDefinition, self::TOGGLE_PRODUCT_ID, ShopConstraint::shopGroup(self::$defaultGroupId));
-        $this->assertSame(true, $this->readValue('ms_flag', self::TOGGLE_PRODUCT_ID, ShopConstraint::shop(self::DEFAULT_SHOP_ID)));
-        $this->assertSame(true, $this->readValue('ms_flag', self::TOGGLE_PRODUCT_ID, ShopConstraint::shop(self::$secondShopId)));
+        $this->assertTrue($this->readValue('ms_flag', self::TOGGLE_PRODUCT_ID, ShopConstraint::shop(self::DEFAULT_SHOP_ID)));
+        $this->assertTrue($this->readValue('ms_flag', self::TOGGLE_PRODUCT_ID, ShopConstraint::shop(self::$secondShopId)));
 
         // Diverge the second shop, then toggle in group context again: the representative
         // (default) shop's value decides the target and the scope is re-aligned.
         self::$writer->toggleExtraProperty($flagDefinition, self::TOGGLE_PRODUCT_ID, ShopConstraint::shop(self::$secondShopId));
-        $this->assertSame(false, $this->readValue('ms_flag', self::TOGGLE_PRODUCT_ID, ShopConstraint::shop(self::$secondShopId)));
+        $this->assertFalse($this->readValue('ms_flag', self::TOGGLE_PRODUCT_ID, ShopConstraint::shop(self::$secondShopId)));
 
         self::$writer->toggleExtraProperty($flagDefinition, self::TOGGLE_PRODUCT_ID, ShopConstraint::shopGroup(self::$defaultGroupId));
-        $this->assertSame(false, $this->readValue('ms_flag', self::TOGGLE_PRODUCT_ID, ShopConstraint::shop(self::DEFAULT_SHOP_ID)));
-        $this->assertSame(false, $this->readValue('ms_flag', self::TOGGLE_PRODUCT_ID, ShopConstraint::shop(self::$secondShopId)));
+        $this->assertFalse($this->readValue('ms_flag', self::TOGGLE_PRODUCT_ID, ShopConstraint::shop(self::DEFAULT_SHOP_ID)));
+        $this->assertFalse($this->readValue('ms_flag', self::TOGGLE_PRODUCT_ID, ShopConstraint::shop(self::$secondShopId)));
     }
 
     public function testContactLangValuesAreSharedAcrossShops(): void

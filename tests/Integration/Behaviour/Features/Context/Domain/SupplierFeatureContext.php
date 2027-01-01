@@ -65,7 +65,7 @@ class SupplierFeatureContext extends AbstractDomainFeatureContext
         $viewableSupplier = $this->getSupplierForViewing($reference);
         $products = $viewableSupplier->getSupplierProducts();
 
-        Assert::assertEquals($productsCount, count($products), 'Unexpected supplier products count');
+        Assert::assertCount($productsCount, $products, 'Unexpected supplier products count');
     }
 
     /**

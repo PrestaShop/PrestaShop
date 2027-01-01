@@ -112,7 +112,7 @@ class VersionedEndpointsTest extends ApiTestCase
                 break;
             }
         }
-        $this->assertEquals($expectedAvailable, $foundScope);
+        $this->assertSame($expectedAvailable, $foundScope);
 
         // A filtered operation must not generate any route at all, the 404 comes from the routing level
         // (the OpenApi documentation cannot be asserted from this kernel: enable_docs is false for the
@@ -128,7 +128,7 @@ class VersionedEndpointsTest extends ApiTestCase
                 break;
             }
         }
-        $this->assertEquals($expectedAvailable, $routeFound);
+        $this->assertSame($expectedAvailable, $routeFound);
     }
 
     public static function getVersionedEndpoints(): iterable

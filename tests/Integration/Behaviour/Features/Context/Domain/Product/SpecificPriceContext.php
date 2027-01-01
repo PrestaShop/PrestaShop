@@ -189,7 +189,7 @@ class SpecificPriceContext extends AbstractProductFeatureContext
         ));
 
         Assert::assertEquals($expectedCount, $productSpecificPrices->getTotalSpecificPricesCount());
-        Assert::assertEquals($expectedCount, count($productSpecificPrices->getSpecificPrices()));
+        Assert::assertCount($expectedCount, $productSpecificPrices->getSpecificPrices());
     }
 
     /**

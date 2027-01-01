@@ -36,7 +36,7 @@ class UpdatePositionTest extends TestCase
         $this->assertFalse($operation->getOutput());
         $this->assertEquals([], $operation->getExtraProperties());
         $this->assertEquals(['json'], $operation->getFormats());
-        $this->assertEquals('/uri', $operation->getUriTemplate());
+        $this->assertSame('/uri', $operation->getUriTemplate());
 
         // With named parameters
         $operation = new UpdatePosition(
@@ -51,7 +51,7 @@ class UpdatePositionTest extends TestCase
         $this->assertFalse($operation->getOutput());
         $this->assertEquals(['scopes' => ['test'], 'parentIdField' => 'attributeGroupId'], $operation->getExtraProperties());
         $this->assertEquals(['json', 'html'], $operation->getFormats());
-        $this->assertEquals('attributeGroupId', $operation->getParentIdField());
+        $this->assertSame('attributeGroupId', $operation->getParentIdField());
     }
 
     public function testParentIdField(): void
@@ -61,14 +61,14 @@ class UpdatePositionTest extends TestCase
             parentIdField: 'attributeGroupId',
         );
         $this->assertEquals(['parentIdField' => 'attributeGroupId'], $operation->getExtraProperties());
-        $this->assertEquals('attributeGroupId', $operation->getParentIdField());
+        $this->assertSame('attributeGroupId', $operation->getParentIdField());
 
         // Extra properties parameters in constructor
         $operation = new UpdatePosition(
             extraProperties: ['parentIdField' => 'attributeGroupId']
         );
         $this->assertEquals(['parentIdField' => 'attributeGroupId'], $operation->getExtraProperties());
-        $this->assertEquals('attributeGroupId', $operation->getParentIdField());
+        $this->assertSame('attributeGroupId', $operation->getParentIdField());
 
         // Extra properties AND parentIdField parameters in constructor, both values are equal no problem
         $operation = new UpdatePosition(
@@ -76,16 +76,16 @@ class UpdatePositionTest extends TestCase
             parentIdField: 'attributeGroupId',
         );
         $this->assertEquals(['parentIdField' => 'attributeGroupId'], $operation->getExtraProperties());
-        $this->assertEquals('attributeGroupId', $operation->getParentIdField());
+        $this->assertSame('attributeGroupId', $operation->getParentIdField());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withParentIdField('attributeId');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['parentIdField' => 'attributeId'], $operation2->getExtraProperties());
-        $this->assertEquals('attributeId', $operation2->getParentIdField());
+        $this->assertSame('attributeId', $operation2->getParentIdField());
         // Initial operation not modified of course
         $this->assertEquals(['parentIdField' => 'attributeGroupId'], $operation->getExtraProperties());
-        $this->assertEquals('attributeGroupId', $operation->getParentIdField());
+        $this->assertSame('attributeGroupId', $operation->getParentIdField());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -98,9 +98,8 @@ class UpdatePositionTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property parentIdField and a parentIdField argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property parentIdField and a parentIdField argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testScopes(): void
@@ -184,9 +183,8 @@ class UpdatePositionTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property ApiResourceMapping and a ApiResourceMapping argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property ApiResourceMapping and a ApiResourceMapping argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testPositionDefinition(): void
@@ -196,23 +194,23 @@ class UpdatePositionTest extends TestCase
             positionDefinition: 'prestashop.core.grid.attribute.position_definition'
         );
         $this->assertEquals(['positionDefinition' => 'prestashop.core.grid.attribute.position_definition'], $operation->getExtraProperties());
-        $this->assertEquals('prestashop.core.grid.attribute.position_definition', $operation->getPositionDefinition());
+        $this->assertSame('prestashop.core.grid.attribute.position_definition', $operation->getPositionDefinition());
 
         // Extra properties parameters in constructor
         $operation = new UpdatePosition(
             extraProperties: ['positionDefinition' => 'prestashop.core.grid.attribute.position_definition']
         );
         $this->assertEquals(['positionDefinition' => 'prestashop.core.grid.attribute.position_definition'], $operation->getExtraProperties());
-        $this->assertEquals('prestashop.core.grid.attribute.position_definition', $operation->getPositionDefinition());
+        $this->assertSame('prestashop.core.grid.attribute.position_definition', $operation->getPositionDefinition());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withPositionDefinition('prestashop.core.grid.attribute.position_definition2');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['positionDefinition' => 'prestashop.core.grid.attribute.position_definition2'], $operation2->getExtraProperties());
-        $this->assertEquals('prestashop.core.grid.attribute.position_definition2', $operation2->getPositionDefinition());
+        $this->assertSame('prestashop.core.grid.attribute.position_definition2', $operation2->getPositionDefinition());
         // Initial operation not modified of course
         $this->assertEquals(['positionDefinition' => 'prestashop.core.grid.attribute.position_definition'], $operation->getExtraProperties());
-        $this->assertEquals('prestashop.core.grid.attribute.position_definition', $operation->getPositionDefinition());
+        $this->assertSame('prestashop.core.grid.attribute.position_definition', $operation->getPositionDefinition());
     }
 
     public function testMultipleArguments(): void
@@ -231,7 +229,7 @@ class UpdatePositionTest extends TestCase
         $this->assertEquals(UpdatePositionProcessor::class, $operation->getProcessor());
         $this->assertEquals($resourceMapping, $operation->getApiResourceMapping());
         $this->assertEquals(['master_scope', 'scope1', 'scope2'], $operation->getScopes());
-        $this->assertEquals('prestashop.core.grid.attribute.position_definition', $operation->getPositionDefinition());
+        $this->assertSame('prestashop.core.grid.attribute.position_definition', $operation->getPositionDefinition());
         $this->assertEquals([
             'scopes' => ['master_scope', 'scope1', 'scope2'],
             'ApiResourceMapping' => $resourceMapping,
@@ -249,7 +247,7 @@ class UpdatePositionTest extends TestCase
         $this->assertNull($operation2->getProvider());
         $this->assertEquals(UpdatePositionProcessor::class, $operation2->getProcessor());
         $this->assertEquals($resourceMapping, $operation2->getApiResourceMapping());
-        $this->assertEquals('prestashop.core.grid.attribute.position_definition', $operation2->getPositionDefinition());
+        $this->assertSame('prestashop.core.grid.attribute.position_definition', $operation2->getPositionDefinition());
         $this->assertEquals(['scope3'], $operation2->getScopes());
         $this->assertEquals([
             'scopes' => ['scope3'],
@@ -261,7 +259,7 @@ class UpdatePositionTest extends TestCase
         $this->assertNull($operation3->getProvider());
         $this->assertEquals(UpdatePositionProcessor::class, $operation3->getProcessor());
         $this->assertEquals($resourceMapping, $operation3->getApiResourceMapping());
-        $this->assertEquals('prestashop.core.grid.attribute.position_definition2', $operation3->getPositionDefinition());
+        $this->assertSame('prestashop.core.grid.attribute.position_definition2', $operation3->getPositionDefinition());
         $this->assertEquals(['scope3'], $operation3->getScopes());
         $this->assertEquals([
             'scopes' => ['scope3'],
@@ -330,9 +328,8 @@ class UpdatePositionTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property experimentalOperation and a experimentalOperation argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property experimentalOperation and a experimentalOperation argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testMinVersion(): void
@@ -347,14 +344,14 @@ class UpdatePositionTest extends TestCase
             minVersion: '9.2.0',
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Extra properties parameter in constructor
         $operation = new UpdatePosition(
             extraProperties: ['minVersion' => '9.2.0']
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Extra properties AND minVersion parameters in constructor, no conflict when values are equal
         $operation = new UpdatePosition(
@@ -362,16 +359,16 @@ class UpdatePositionTest extends TestCase
             minVersion: '9.2.0',
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withMinVersion('9.3.0');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['minVersion' => '9.3.0'], $operation2->getExtraProperties());
-        $this->assertEquals('9.3.0', $operation2->getMinVersion());
+        $this->assertSame('9.3.0', $operation2->getMinVersion());
         // Initial operation not modified of course
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -384,9 +381,8 @@ class UpdatePositionTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property minVersion and a minVersion argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property minVersion and a minVersion argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testMaxVersion(): void
@@ -401,14 +397,14 @@ class UpdatePositionTest extends TestCase
             maxVersion: '9.2.0',
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Extra properties parameter in constructor
         $operation = new UpdatePosition(
             extraProperties: ['maxVersion' => '9.2.0']
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Extra properties AND maxVersion parameters in constructor, no conflict when values are equal
         $operation = new UpdatePosition(
@@ -416,16 +412,16 @@ class UpdatePositionTest extends TestCase
             maxVersion: '9.2.0',
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withMaxVersion('9.3.0');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['maxVersion' => '9.3.0'], $operation2->getExtraProperties());
-        $this->assertEquals('9.3.0', $operation2->getMaxVersion());
+        $this->assertSame('9.3.0', $operation2->getMaxVersion());
         // Initial operation not modified of course
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -438,8 +434,7 @@ class UpdatePositionTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property maxVersion and a maxVersion argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property maxVersion and a maxVersion argument that are different is invalid', $caughtException->getMessage());
     }
 }

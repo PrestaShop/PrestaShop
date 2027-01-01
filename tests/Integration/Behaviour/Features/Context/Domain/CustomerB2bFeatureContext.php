@@ -69,7 +69,7 @@ class CustomerB2bFeatureContext extends AbstractDomainFeatureContext
     public function assertCustomerB2b(string $customerReference, TableNode $table): void
     {
         $customerB2b = $this->findCustomerB2b($customerReference);
-        Assert::assertNotNull($customerB2b, \sprintf('Customer "%s" has no B2B profile', $customerReference));
+        Assert::assertInstanceOf(CustomerB2b::class, $customerB2b, \sprintf('Customer "%s" has no B2B profile', $customerReference));
 
         $data = $table->getRowsHash();
         if (isset($data['status'])) {
@@ -103,7 +103,7 @@ class CustomerB2bFeatureContext extends AbstractDomainFeatureContext
     public function assertCustomerB2bCreationIsLogged(string $customerReference): void
     {
         $customerB2b = $this->findCustomerB2b($customerReference);
-        Assert::assertNotNull($customerB2b, \sprintf('Customer "%s" has no B2B profile', $customerReference));
+        Assert::assertInstanceOf(CustomerB2b::class, $customerB2b, \sprintf('Customer "%s" has no B2B profile', $customerReference));
 
         $connection = $this->getEntityManager()->getConnection();
         $logCount = $connection

@@ -43,7 +43,7 @@ class MultistoreCheckboxEnablerTest extends TypeTestCase
             $this->createMultistoreConfigurationDropdownRendererMock(),
         );
 
-        $this->assertEquals($expectedValue, $checkboxEnabler->shouldAddMultistoreElements());
+        $this->assertSame($expectedValue, $checkboxEnabler->shouldAddMultistoreElements());
     }
 
     /**

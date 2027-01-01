@@ -36,7 +36,7 @@ class CacheAdapterFactoryTest extends TestCase
         ) {
             $this->markTestSkipped('apcu is not supported');
         }
-        $this->assertTrue($this->cacheAdapterFactory->getCacheAdapter($driver) instanceof $expectedClass);
+        $this->assertInstanceOf($expectedClass, $this->cacheAdapterFactory->getCacheAdapter($driver));
     }
 
     public static function getAdapterClassesForDriver(): array

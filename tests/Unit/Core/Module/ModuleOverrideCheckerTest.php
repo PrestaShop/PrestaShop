@@ -36,7 +36,7 @@ class ModuleOverrideCheckerTest extends TestCase
 
         $moduleOverridePath = sprintf('%s/%s/override', $this->modulesTestsDir, $moduleName);
 
-        $this->assertEquals($expectedResult, $moduleOverrideChecker->hasOverrideConflict($moduleOverridePath));
+        $this->assertSame($expectedResult, $moduleOverrideChecker->hasOverrideConflict($moduleOverridePath));
     }
 
     private function getModuleOverrideChecker(): ModuleOverrideChecker

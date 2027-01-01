@@ -39,7 +39,7 @@ class CQRSCreateTest extends TestCase
         $this->assertEquals(CommandProcessor::class, $operation->getProcessor());
         $this->assertNull($operation->getProvider());
         $this->assertEquals(CQRSCreate::METHOD_POST, $operation->getMethod());
-        $this->assertEquals('/uri', $operation->getUriTemplate());
+        $this->assertSame('/uri', $operation->getUriTemplate());
         $this->assertEquals([], $operation->getExtraProperties());
         $this->assertEquals(['json'], $operation->getFormats());
 
@@ -121,7 +121,7 @@ class CQRSCreateTest extends TestCase
         $operation2 = $operation->withCQRSCommand('My\\Namespace\\MyOtherCommand');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['CQRSCommand' => 'My\\Namespace\\MyOtherCommand'], $operation2->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyOtherCommand', $operation2->getCQRSCommand());
+        $this->assertSame('My\\Namespace\\MyOtherCommand', $operation2->getCQRSCommand());
         $this->assertEquals('My\\Namespace\\MyOtherCommand', $operation2->getInput());
         // Initial operation not modified of course
         $this->assertEquals(['CQRSCommand' => self::VALID_COMMAND_CLASS], $operation->getExtraProperties());
@@ -140,7 +140,7 @@ class CQRSCreateTest extends TestCase
         $operationInput2 = $operationInput->withCQRSCommand('My\\Namespace\\MyThirdCommand');
         $this->assertNotEquals($operationInput2, $operationInput);
         $this->assertEquals(['CQRSCommand' => 'My\\Namespace\\MyThirdCommand'], $operationInput2->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyThirdCommand', $operationInput2->getCQRSCommand());
+        $this->assertSame('My\\Namespace\\MyThirdCommand', $operationInput2->getCQRSCommand());
         $this->assertEquals('My\\Namespace\\MyOtherCommand', $operationInput2->getInput());
 
         // When both values are specified, but they are different trigger an exception
@@ -154,9 +154,8 @@ class CQRSCreateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property CQRSCommand and a CQRSCommand argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property CQRSCommand and a CQRSCommand argument that are different is invalid', $caughtException->getMessage());
 
         // CQRS command parameters in constructor that does not exist is not forced as the input
         $operation = new CQRSCommand(
@@ -178,7 +177,7 @@ class CQRSCreateTest extends TestCase
         $this->assertEquals(CommandProcessor::class, $operation->getProcessor());
         $this->assertEquals(null, $operation->getProvider());
         $this->assertEquals(['CQRSQuery' => 'My\\Namespace\\MyQuery'], $operation->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
 
         // Extra properties parameters in constructor
         $operation = new CQRSCreate(
@@ -187,7 +186,7 @@ class CQRSCreateTest extends TestCase
         $this->assertEquals(CommandProcessor::class, $operation->getProcessor());
         $this->assertEquals(null, $operation->getProvider());
         $this->assertEquals(['CQRSQuery' => 'My\\Namespace\\MyQuery'], $operation->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
 
         // Extra properties AND CQRS query parameters in constructor, both values are equals no problem
         $operation = new CQRSCreate(
@@ -197,16 +196,16 @@ class CQRSCreateTest extends TestCase
         $this->assertEquals(CommandProcessor::class, $operation->getProcessor());
         $this->assertEquals(null, $operation->getProvider());
         $this->assertEquals(['CQRSQuery' => 'My\\Namespace\\MyQuery'], $operation->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withCQRSQuery('My\\Namespace\\MyOtherQuery');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['CQRSQuery' => 'My\\Namespace\\MyOtherQuery'], $operation2->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyOtherQuery', $operation2->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyOtherQuery', $operation2->getCQRSQuery());
         // Initial operation not modified of course
         $this->assertEquals(['CQRSQuery' => 'My\\Namespace\\MyQuery'], $operation->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation->getCQRSQuery());
 
         // New operation without query, the provider is forced when it is set
         $operation = new CQRSCreate();
@@ -219,7 +218,7 @@ class CQRSCreateTest extends TestCase
         $this->assertEquals(CommandProcessor::class, $operation3->getProcessor());
         $this->assertEquals(null, $operation3->getProvider());
         $this->assertEquals(['CQRSQuery' => 'My\\Namespace\\MyQuery'], $operation3->getExtraProperties());
-        $this->assertEquals('My\\Namespace\\MyQuery', $operation3->getCQRSQuery());
+        $this->assertSame('My\\Namespace\\MyQuery', $operation3->getCQRSQuery());
         // And initial operation as not modified of course
         $this->assertEquals(CommandProcessor::class, $operation->getProcessor());
         $this->assertNull($operation->getProvider());
@@ -237,9 +236,8 @@ class CQRSCreateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property CQRSQuery and a CQRSQuery argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property CQRSQuery and a CQRSQuery argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testCQRSQueryMapping(): void
@@ -289,9 +287,8 @@ class CQRSCreateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property CQRSQueryMapping and a CQRSQueryMapping argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property CQRSQueryMapping and a CQRSQueryMapping argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testApiResourceMapping(): void
@@ -341,9 +338,8 @@ class CQRSCreateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property ApiResourceMapping and a ApiResourceMapping argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property ApiResourceMapping and a ApiResourceMapping argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testExperimentalOperation(): void
@@ -395,9 +391,8 @@ class CQRSCreateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property experimentalOperation and a experimentalOperation argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property experimentalOperation and a experimentalOperation argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testAllowEmptyBody(): void
@@ -449,9 +444,8 @@ class CQRSCreateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property allowEmptyBody and a allowEmptyBody argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property allowEmptyBody and a allowEmptyBody argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testMinVersion(): void
@@ -466,14 +460,14 @@ class CQRSCreateTest extends TestCase
             minVersion: '9.2.0',
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Extra properties parameter in constructor
         $operation = new CQRSCreate(
             extraProperties: ['minVersion' => '9.2.0']
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Extra properties AND minVersion parameters in constructor, no conflict when values are equal
         $operation = new CQRSCreate(
@@ -481,16 +475,16 @@ class CQRSCreateTest extends TestCase
             minVersion: '9.2.0',
         );
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withMinVersion('9.3.0');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['minVersion' => '9.3.0'], $operation2->getExtraProperties());
-        $this->assertEquals('9.3.0', $operation2->getMinVersion());
+        $this->assertSame('9.3.0', $operation2->getMinVersion());
         // Initial operation not modified of course
         $this->assertEquals(['minVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMinVersion());
+        $this->assertSame('9.2.0', $operation->getMinVersion());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -503,9 +497,8 @@ class CQRSCreateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property minVersion and a minVersion argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property minVersion and a minVersion argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testMaxVersion(): void
@@ -520,14 +513,14 @@ class CQRSCreateTest extends TestCase
             maxVersion: '9.2.0',
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Extra properties parameter in constructor
         $operation = new CQRSCreate(
             extraProperties: ['maxVersion' => '9.2.0']
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Extra properties AND maxVersion parameters in constructor, no conflict when values are equal
         $operation = new CQRSCreate(
@@ -535,16 +528,16 @@ class CQRSCreateTest extends TestCase
             maxVersion: '9.2.0',
         );
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // Use with method, returned object is a clone All values are replaced
         $operation2 = $operation->withMaxVersion('9.3.0');
         $this->assertNotEquals($operation2, $operation);
         $this->assertEquals(['maxVersion' => '9.3.0'], $operation2->getExtraProperties());
-        $this->assertEquals('9.3.0', $operation2->getMaxVersion());
+        $this->assertSame('9.3.0', $operation2->getMaxVersion());
         // Initial operation not modified of course
         $this->assertEquals(['maxVersion' => '9.2.0'], $operation->getExtraProperties());
-        $this->assertEquals('9.2.0', $operation->getMaxVersion());
+        $this->assertSame('9.2.0', $operation->getMaxVersion());
 
         // When both values are specified, but they are different trigger an exception
         $caughtException = null;
@@ -557,9 +550,8 @@ class CQRSCreateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property maxVersion and a maxVersion argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property maxVersion and a maxVersion argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testDefaultValues(): void
@@ -610,9 +602,8 @@ class CQRSCreateTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
         $this->assertInstanceOf(InvalidArgumentException::class, $caughtException);
-        $this->assertEquals('Specifying an extra property defaultValues and a defaultValues argument that are different is invalid', $caughtException->getMessage());
+        $this->assertSame('Specifying an extra property defaultValues and a defaultValues argument that are different is invalid', $caughtException->getMessage());
     }
 
     public function testCollectionOperation(): void
@@ -626,7 +617,7 @@ class CQRSCreateTest extends TestCase
         $this->assertInstanceOf(CollectionOperationInterface::class, $operation);
         $this->assertEquals(CommandProcessor::class, $operation->getProcessor());
         $this->assertEquals(CQRSCreate::METHOD_POST, $operation->getMethod());
-        $this->assertEquals('/parents/{parentId}/rows', $operation->getUriTemplate());
+        $this->assertSame('/parents/{parentId}/rows', $operation->getUriTemplate());
         // Same settings as the item operation
         $this->assertEquals(
             (new CQRSCreate(CQRSCommand: 'Command', CQRSQuery: 'Query', scopes: ['parent_write']))->getExtraProperties(),

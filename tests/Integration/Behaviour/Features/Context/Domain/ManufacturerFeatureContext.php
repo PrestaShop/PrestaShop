@@ -294,8 +294,8 @@ class ManufacturerFeatureContext extends AbstractDomainFeatureContext
             (int) $this->getContainer()->get('prestashop.adapter.legacy.configuration')->get('PS_LANG_DEFAULT')
         ));
 
-        Assert::assertSame($countOfAddresses, count($viewableManufacturer->getManufacturerAddresses()));
-        Assert::assertSame($countOfProducts, count($viewableManufacturer->getManufacturerProducts()));
+        Assert::assertCount($countOfAddresses, $viewableManufacturer->getManufacturerAddresses());
+        Assert::assertCount($countOfProducts, $viewableManufacturer->getManufacturerProducts());
     }
 
     /**

@@ -373,8 +373,8 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
         } catch (AlreadyConvertedException $e) {
             $caughtException = $e;
         }
-        $this->assertNotNull($caughtException);
-        $this->assertTrue($convertedUrl . ' is already a converted url' == $caughtException->getMessage());
+        $this->assertInstanceOf(AlreadyConvertedException::class, $caughtException);
+        $this->assertSame($convertedUrl . ' is already a converted url', $caughtException->getMessage());
     }
 
     /**
@@ -505,7 +505,7 @@ class LegacyUrlConverterTest extends SymfonyIntegrationTestCase
     private function assertSameUrl(string $expectedUrl, string $url)
     {
         $cleanUrl = $this->getCleanUrl($url);
-        $this->assertTrue($expectedUrl == $cleanUrl, sprintf(
+        $this->assertSame($expectedUrl, $cleanUrl, sprintf(
             'Expected url %s is different with generated one: %s',
             $expectedUrl,
             $cleanUrl

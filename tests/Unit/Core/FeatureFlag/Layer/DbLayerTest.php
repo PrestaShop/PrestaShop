@@ -41,7 +41,7 @@ class DbLayerTest extends TestCase
     public function testGetTypeName()
     {
         $layer = new DbLayer($this->featureFlagRepository);
-        $this->assertEquals('db', $layer->getTypeName());
+        $this->assertSame('db', $layer->getTypeName());
     }
 
     public function testCanBeUsed()

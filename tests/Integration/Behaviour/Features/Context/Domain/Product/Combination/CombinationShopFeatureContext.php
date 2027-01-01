@@ -32,7 +32,7 @@ class CombinationShopFeatureContext extends AbstractCombinationFeatureContext
                     $caughtException = $e;
                 }
 
-                Assert::assertNotNull($caughtException);
+                Assert::assertInstanceOf(CombinationShopAssociationNotFoundException::class, $caughtException);
             }
         }
     }

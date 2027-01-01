@@ -36,7 +36,7 @@ class NullDateTimeTest extends TestCase
     {
         $nullDateTime = new NullDateTime();
 
-        Assert::assertEquals($expected, $nullDateTime->format($format));
+        Assert::assertSame($expected, $nullDateTime->format($format));
     }
 
     /**

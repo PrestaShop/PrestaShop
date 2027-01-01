@@ -39,7 +39,7 @@ class SmartySettingsTest extends TestCase
     public function testALinkIsEscapedAutomatically(): void
     {
         $str = '<a>hello</a>';
-        $this->assertEquals(
+        $this->assertSame(
             '&lt;a&gt;hello&lt;/a&gt;',
             $this->escapeTemplateLocationComments(
                 $this->render('{$str}', ['str' => $str])
@@ -50,7 +50,7 @@ class SmartySettingsTest extends TestCase
     public function testNofilterPreventsEscape(): void
     {
         $str = '<a>hello</a>';
-        $this->assertEquals(
+        $this->assertSame(
             $str,
             $this->escapeTemplateLocationComments(
                 $this->render('{$str nofilter}', ['str' => $str])
@@ -61,7 +61,7 @@ class SmartySettingsTest extends TestCase
     public function testHtmlIsNotEscapedTwice(): void
     {
         $str = '<a>hello</a>';
-        $this->assertEquals(
+        $this->assertSame(
             '&lt;a&gt;hello&lt;/a&gt;',
             $this->escapeTemplateLocationComments(
                 $this->render('{$str|escape:"html"}', ['str' => $str])

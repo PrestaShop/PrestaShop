@@ -48,7 +48,7 @@ class FeatureFlagManagerTest extends TestCase
         $this->assertEquals($testsData['isEnabled'], $isEnabled);
 
         $isDisabled = $featureFlagManager->isDisabled($featureFlag->getName());
-        $this->assertEquals(!$testsData['isEnabled'], $isDisabled);
+        $this->assertSame(!$testsData['isEnabled'], $isDisabled);
 
         $mockedLayerUsed = match ($testsData['layerUsed']) {
             'env' => $envLayer,

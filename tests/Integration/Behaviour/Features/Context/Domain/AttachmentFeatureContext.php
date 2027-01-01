@@ -79,7 +79,7 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
         $foundAttachments = $this->getCommandBus()->handle(new SearchAttachment($searchPhrase));
         $expectedAttachments = $this->localizeByColumns($tableNode);
 
-        Assert::assertEquals(count($expectedAttachments), count($foundAttachments));
+        Assert::assertCount(count($expectedAttachments), $foundAttachments);
         foreach ($expectedAttachments as $expectedAttachment) {
             $expectedAttachmentId = (int) $this->getSharedStorage()->get($expectedAttachment['attachment_id']);
             $matchingAttachment = null;
@@ -135,7 +135,7 @@ class AttachmentFeatureContext extends AbstractDomainFeatureContext
         } catch (EmptySearchException $e) {
             $caughtException = $e;
         }
-        Assert::assertNotNull($caughtException, 'Expected to get no results for this search');
+        Assert::assertInstanceOf(EmptySearchException::class, $caughtException, 'Expected to get no results for this search');
     }
 
     /**

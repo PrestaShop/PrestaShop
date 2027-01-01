@@ -63,7 +63,7 @@ class CartRuleTest extends TestCase
             $this->dummyCustomer->id
         );
 
-        $this->assertEquals(1, count($customerCartRules));
+        $this->assertCount(1, $customerCartRules);
     }
 
     /**
@@ -120,7 +120,7 @@ class CartRuleTest extends TestCase
         // because of CartRule::isFeatureActive and one additional check
         // which doesn't not work if we have only 1 customer rule or all of them are disabled
         // see https://github.com/PrestaShop/PrestaShop/issues/21556 for more details
-        $this->assertEquals(0, count($customerCartRules));
+        $this->assertCount(0, $customerCartRules);
     }
 
     public function testGetAllCartRulesForCustomerWithDedicatedMethod(): void
@@ -131,7 +131,7 @@ class CartRuleTest extends TestCase
             (int) $this->dummyCustomer->id
         );
 
-        $this->assertEquals(1, count($customerCartRules));
+        $this->assertCount(1, $customerCartRules);
     }
 
     public function testGetAllCartRulesForCustomerWithDedicatedMethodEvenDisabled(): void
@@ -142,7 +142,7 @@ class CartRuleTest extends TestCase
             (int) $this->dummyCustomer->id
         );
 
-        $this->assertEquals(1, count($customerCartRules));
+        $this->assertCount(1, $customerCartRules);
     }
 
     public function testGetAllCartRulesForCustomerWithDedicatedMethodBothEnabledAndDisabled(): void
@@ -155,7 +155,7 @@ class CartRuleTest extends TestCase
             (int) $this->dummyCustomer->id
         );
 
-        $this->assertEquals(3, count($customerCartRules));
+        $this->assertCount(3, $customerCartRules);
     }
 
     public function testGetAllCartRulesForCustomerWithDedicatedMethodBothEnabledAndDisabledWithOtherCustomerCartRulesAvailable(): void
@@ -178,8 +178,8 @@ class CartRuleTest extends TestCase
             (int) $yetAnotherCustomer->id
         );
 
-        $this->assertEquals(2, count($customerCartRules));
-        $this->assertEquals(1, count($yetAnotherCustomerCartRules));
+        $this->assertCount(2, $customerCartRules);
+        $this->assertCount(1, $yetAnotherCustomerCartRules);
     }
 
     public function testGetAllCartRulesWithGlobalCartRulesAvailable(): void
@@ -191,7 +191,7 @@ class CartRuleTest extends TestCase
             (int) $this->dummyCustomer->id
         );
 
-        $this->assertEquals(2, count($customerCartRules));
+        $this->assertCount(2, $customerCartRules);
     }
 
     /*

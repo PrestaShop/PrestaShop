@@ -476,7 +476,7 @@ class CustomerGroupFeatureContext extends AbstractDomainFeatureContext
         } catch (GroupNotFoundException $e) {
             $caughtException = $e;
         }
-        Assert::assertNotNull($caughtException, sprintf('Customer group %s should not exist', $customerGroupReference));
+        Assert::assertInstanceOf(GroupNotFoundException::class, $caughtException, sprintf('Customer group %s should not exist', $customerGroupReference));
     }
 
     /**

@@ -154,7 +154,7 @@ class ToolsTest extends TestCase
 
         $haveFilesTest = ($res1 !== []);
 
-        $this->assertEquals($haveFiles, $haveFilesTest);
+        $this->assertSame($haveFiles, $haveFilesTest);
     }
 
     public static function providerSpreadAmount(): array

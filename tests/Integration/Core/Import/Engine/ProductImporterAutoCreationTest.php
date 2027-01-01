@@ -78,9 +78,9 @@ class ProductImporterAutoCreationTest extends AbstractProductImportEngineTestCas
             'Feature value "Value To Create" did not exist and was created.',
         ];
         foreach ($expected as $message) {
-            $this->assertSame(
+            $this->assertCount(
                 1,
-                count(array_keys($texts, $message, true)),
+                array_keys($texts, $message, true),
                 sprintf('Expected exactly one "%s". Got: %s', $message, implode(' | ', $texts))
             );
         }

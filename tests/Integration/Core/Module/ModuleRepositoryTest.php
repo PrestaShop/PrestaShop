@@ -100,7 +100,7 @@ class ModuleRepositoryTest extends TestCase
             return $module->get('name') === 'dummy_payment';
         }, ARRAY_FILTER_USE_BOTH);
 
-        $this->assertEquals(1, count($filteredModules), 'Returned module list may contain at least "dummy_payment" module.');
+        $this->assertCount(1, $filteredModules, 'Returned module list may contain at least "dummy_payment" module.');
         $dummy_module = array_shift($filteredModules);
 
         $this->assertEquals('overridden full description', $dummy_module->get('fullDescription'));

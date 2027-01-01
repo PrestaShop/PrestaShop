@@ -20,7 +20,7 @@ class EmployeeSessionIdTest extends TestCase
     {
         $sessionId = new EmployeeSessionId($idValue);
 
-        $this->assertEquals((int) $idValue, $sessionId->getValue());
+        $this->assertSame((int) $idValue, $sessionId->getValue());
     }
 
     public static function createsSessionIdWithValidValuesData()

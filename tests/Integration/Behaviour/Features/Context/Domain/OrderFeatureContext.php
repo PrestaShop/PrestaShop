@@ -912,7 +912,7 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
         $availableOrderStates = $orderStateChoiceProvider->getChoices();
 
         $expectedOrderStatusHistory = $tableNode->getColumnsHash();
-        Assert::assertEquals(count($expectedOrderStatusHistory), count($orderStatusHistory));
+        Assert::assertCount(count($expectedOrderStatusHistory), $orderStatusHistory);
 
         foreach ($expectedOrderStatusHistory as $key => $expectedOrderStatus) {
             if (!isset($availableOrderStates[$expectedOrderStatus['status']])) {
@@ -2293,9 +2293,9 @@ class OrderFeatureContext extends AbstractDomainFeatureContext
         /** @var OrderForViewing $orderForViewing */
         $orderForViewing = $this->getQueryBus()->handle(new GetOrderForViewing($orderId));
 
-        Assert::assertEquals(
+        Assert::assertCount(
             $numDocuments,
-            count($orderForViewing->getDocuments()->getDocuments()),
+            $orderForViewing->getDocuments()->getDocuments(),
             sprintf(
                 'Invalid number of order documents, expected %s but got %s instead',
                 $numDocuments,

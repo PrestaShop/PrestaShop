@@ -417,7 +417,7 @@ class CategoryFeatureContext extends AbstractDomainFeatureContext
      */
     public function assertFileDoesNotExist(string $imageReference): void
     {
-        Assert::assertFalse(file_exists($this->getSharedStorage()->get($imageReference)));
+        Assert::assertFileDoesNotExist($this->getSharedStorage()->get($imageReference));
     }
 
     /**
@@ -644,9 +644,9 @@ class CategoryFeatureContext extends AbstractDomainFeatureContext
      */
     private function assertCategoriesInTree(array $actualCategories, array $expectedCategories): void
     {
-        Assert::assertEquals(
+        Assert::assertCount(
             count($actualCategories),
-            count($expectedCategories),
+            $expectedCategories,
             'Unexpected categories count'
         );
 
@@ -658,9 +658,9 @@ class CategoryFeatureContext extends AbstractDomainFeatureContext
             }, PrimitiveUtils::castStringArrayIntoArray($expectedCategory['direct child categories']));
 
             $actualCategoryChildren = $category->getChildren();
-            Assert::assertEquals(
+            Assert::assertCount(
                 count($actualCategoryChildren),
-                count($expectedChildrenCategoryIds),
+                $expectedChildrenCategoryIds,
                 'Unexpected children categories count'
             );
 

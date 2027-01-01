@@ -167,7 +167,7 @@ class BusinessEntityFeatureContext extends AbstractDomainFeatureContext
      */
     public function businessEntityShouldBeSuccessfullyCreated(): void
     {
-        Assert::assertNotNull($this->lastBusinessEntityId, 'Business entity was not created');
+        Assert::assertInstanceOf(BusinessEntityId::class, $this->lastBusinessEntityId, 'Business entity was not created');
     }
 
     /**

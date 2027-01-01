@@ -447,9 +447,9 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
     {
         $expectedAttributeGroups = $this->localizeByColumns($tableNode);
 
-        Assert::assertEquals(
+        Assert::assertCount(
             count($expectedAttributeGroups),
-            count($actualAttributeGroups),
+            $actualAttributeGroups,
             'Expected count of attribute groups doesn\'t match'
         );
         foreach ($expectedAttributeGroups as $index => $attributeGroupsDatum) {
@@ -508,7 +508,7 @@ class AttributeGroupFeatureContext extends AbstractDomainFeatureContext
         }
 
         $expectedAttributesData = $this->localizeByColumns($tableNode);
-        Assert::assertEquals(count($expectedAttributesData), count($checkAttributeGroup->getAttributes()));
+        Assert::assertCount(count($expectedAttributesData), $checkAttributeGroup->getAttributes());
         $attributes = $checkAttributeGroup->getAttributes();
         foreach ($expectedAttributesData as $index => $attributesDatum) {
             $attribute = $attributes[$index];

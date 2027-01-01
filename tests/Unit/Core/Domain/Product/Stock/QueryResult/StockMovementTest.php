@@ -141,7 +141,7 @@ class StockMovementTest extends TestCase
         Assert::assertEquals($stockIds, $history->getStockIds());
         Assert::assertEquals($orderIds, $history->getOrderIds());
         Assert::assertEquals($employeeIds, $history->getEmployeeIds());
-        Assert::assertEquals($deltaQuantity, $history->getDeltaQuantity());
+        Assert::assertSame($deltaQuantity, $history->getDeltaQuantity());
         Assert::assertEquals($apiClientIds, $history->getApiClientIds());
         Assert::assertEquals($apiClientNames, $history->getApiClientNames());
     }

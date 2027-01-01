@@ -187,7 +187,7 @@ class StoreControllerTest extends GridControllerTestCase
 
         // these numbers are know because of testToggleStatus which only disables one store
         Assert::assertEquals(1, $disabledStoresCount);
-        Assert::assertEquals($allStoresCount - 1, $enabledStores->count());
+        Assert::assertCount($allStoresCount - 1, $enabledStores);
 
         $this->resetGridFilters();
 
@@ -205,9 +205,9 @@ class StoreControllerTest extends GridControllerTestCase
         );
 
         // check that all of them was disabled
-        Assert::assertEquals(
+        Assert::assertCount(
             $allStoresCount,
-            $this->getFilteredEntitiesFromGrid(['store[active]' => 0])->count()
+            $this->getFilteredEntitiesFromGrid(['store[active]' => 0])
         );
         // and none left active
         Assert::assertCount(0, $this->getFilteredEntitiesFromGrid(['store[active]' => 1]));
@@ -220,9 +220,9 @@ class StoreControllerTest extends GridControllerTestCase
         );
 
         // check that all of them was enabled
-        Assert::assertEquals(
+        Assert::assertCount(
             $allStoresCount,
-            $this->getFilteredEntitiesFromGrid(['store[active]' => 1])->count()
+            $this->getFilteredEntitiesFromGrid(['store[active]' => 1])
         );
         // and none left disabled
         Assert::assertCount(0, $this->getFilteredEntitiesFromGrid(['store[active]' => 0]));

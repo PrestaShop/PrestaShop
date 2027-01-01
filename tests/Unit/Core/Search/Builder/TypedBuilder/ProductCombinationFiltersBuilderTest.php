@@ -29,7 +29,7 @@ class ProductCombinationFiltersBuilderTest extends TestCase
     {
         $builder = new ProductCombinationFiltersBuilder();
         $isSupported = $builder->supports($filtersClass);
-        $this->assertEquals($expectedSupport, $isSupported);
+        $this->assertSame($expectedSupport, $isSupported);
     }
 
     public function testBuildFilters()

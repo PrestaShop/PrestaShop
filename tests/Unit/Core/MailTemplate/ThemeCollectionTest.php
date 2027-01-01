@@ -22,7 +22,7 @@ class ThemeCollectionTest extends TestCase
             $theme2,
             $theme3,
         ]);
-        $this->assertEquals(3, $collection->count());
+        $this->assertCount(3, $collection);
         $this->assertEquals($theme1, $collection->getByName('theme1'));
         $this->assertEquals($theme2, $collection->getByName('theme2'));
         $this->assertEquals(null, $collection->getByName('theme3'));

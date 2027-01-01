@@ -217,9 +217,9 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
 
         $combinationsList = $this->getCombinationsList($productReference, $shopId, $combinationFilters);
 
-        Assert::assertEquals(
+        Assert::assertCount(
             count($dataRows),
-            count($combinationsList->getCombinations()),
+            $combinationsList->getCombinations(),
             sprintf('Unexpected combinations count for product %s and shop with id %d', $productReference, $shopId)
         );
 
@@ -279,9 +279,9 @@ class CombinationListingFeatureContext extends AbstractCombinationFeatureContext
             );
 
             $expectedAttributesInfo = $this->parseAttributesInfo($expectedCombination['attributes']);
-            Assert::assertSame(
+            Assert::assertCount(
                 count($expectedAttributesInfo),
-                count($editableCombinationForListing->getAttributesInformation()),
+                $editableCombinationForListing->getAttributesInformation(),
                 'Unexpected attributes count in combination'
             );
 

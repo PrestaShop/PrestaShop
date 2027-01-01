@@ -179,9 +179,9 @@ class GetCombinationIdsFeatureContext extends AbstractCombinationFeatureContext
 
         $combinationsIds = $this->getCombinationIds($productReference, $shopId, $combinationFilters);
 
-        Assert::assertEquals(
+        Assert::assertCount(
             count($dataRows),
-            count($combinationsIds),
+            $combinationsIds,
             sprintf('Unexpected combination ids count for product %s and shop with id %d', $productReference, $shopId)
         );
 

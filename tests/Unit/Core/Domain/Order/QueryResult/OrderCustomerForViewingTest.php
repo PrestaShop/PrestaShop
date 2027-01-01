@@ -41,7 +41,7 @@ class OrderCustomerForViewingTest extends TestCase
         self::assertSame('e', $instance->getTotalSpentSinceRegistration());
         self::assertSame(1, $instance->getValidOrdersPlaced());
         self::assertSame('f', $instance->getPrivateNote());
-        self::assertSame(true, $instance->isGuest());
+        self::assertTrue($instance->isGuest());
         self::assertSame(2, $instance->getLanguageId());
         self::assertSame('', $instance->getApe());
         self::assertSame('', $instance->getSiret());
@@ -75,7 +75,7 @@ class OrderCustomerForViewingTest extends TestCase
         self::assertSame('e', $instance->getTotalSpentSinceRegistration());
         self::assertSame(1, $instance->getValidOrdersPlaced());
         self::assertSame('f', $instance->getPrivateNote());
-        self::assertSame(true, $instance->isGuest());
+        self::assertTrue($instance->isGuest());
         self::assertSame(2, $instance->getLanguageId());
         self::assertSame('g', $instance->getApe());
         self::assertSame('', $instance->getSiret());
@@ -110,7 +110,7 @@ class OrderCustomerForViewingTest extends TestCase
         self::assertSame('e', $instance->getTotalSpentSinceRegistration());
         self::assertSame(1, $instance->getValidOrdersPlaced());
         self::assertSame('f', $instance->getPrivateNote());
-        self::assertSame(true, $instance->isGuest());
+        self::assertTrue($instance->isGuest());
         self::assertSame(2, $instance->getLanguageId());
         self::assertSame('g', $instance->getApe());
         self::assertSame('h', $instance->getSiret());

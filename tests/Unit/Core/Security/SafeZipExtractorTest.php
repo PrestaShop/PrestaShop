@@ -92,7 +92,7 @@ final class SafeZipExtractorTest extends TestCase
         self::assertTrue($exception->isInvalidArchive());
         self::assertSame([], $this->listFiles($this->workDir . '/destination'));
         self::assertSame([], $this->listFiles($this->workDir . '/sandbox'));
-        self::assertFalse(file_exists($this->workDir . '/outside.txt'));
+        self::assertFileDoesNotExist($this->workDir . '/outside.txt');
     }
 
     public function testArchiveWithASymbolicLinkIsNotExtracted(): void

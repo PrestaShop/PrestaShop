@@ -103,7 +103,7 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
             $testedObject = $this->getDummyMultistoreConfiguration($expectedValues[0]);
             $testResults = $testedObject->getConfiguration();
             foreach ($expectedValues[1] as $key => $value) {
-                $this->assertTrue($value === $testResults[$key]);
+                $this->assertSame($value, $testResults[$key]);
             }
         }
     }

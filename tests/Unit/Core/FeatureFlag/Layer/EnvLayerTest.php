@@ -54,7 +54,7 @@ class EnvLayerTest extends TestCase
     public function testGetTypeName()
     {
         $layer = new EnvLayer();
-        $this->assertEquals('env', $layer->getTypeName());
+        $this->assertSame('env', $layer->getTypeName());
     }
 
     public function testGetConstName()

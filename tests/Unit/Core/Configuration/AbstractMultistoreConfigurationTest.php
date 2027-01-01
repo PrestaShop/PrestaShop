@@ -39,10 +39,10 @@ class AbstractMultistoreConfigurationTest extends AbstractConfigurationTestCase
         // check that result is of the right type
         $this->assertInstanceOf('PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint', $resultShopConstraint);
         if (!empty($resultShopConstraint->getShopGroupId())) {
-            $this->assertEquals($shopGroupId, $resultShopConstraint->getShopGroupId()->getValue());
+            $this->assertSame($shopGroupId, $resultShopConstraint->getShopGroupId()->getValue());
         }
         if (!empty($resultShopConstraint->getShopId())) {
-            $this->assertEquals($shopId, $resultShopConstraint->getShopId()->getValue());
+            $this->assertSame($shopId, $resultShopConstraint->getShopId()->getValue());
         }
     }
 

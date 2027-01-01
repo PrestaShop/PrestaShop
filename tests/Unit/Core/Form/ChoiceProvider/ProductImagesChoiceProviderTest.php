@@ -43,7 +43,7 @@ class ProductImagesChoiceProviderTest extends TestCase
             ->expects($this->once())
             ->method('handle')
             ->with($this->callback(function (GetProductImages $query) use ($productId, $expectedShopConstraint) {
-                $this->assertEquals($productId, $query->getProductId()->getValue());
+                $this->assertSame($productId, $query->getProductId()->getValue());
                 $this->assertEquals($expectedShopConstraint, $query->getShopConstraint());
 
                 return true;

@@ -172,13 +172,13 @@ class ModuleSelfConfiguratorTest extends TestCase
             ->method('copy')
             ->willReturnCallback(function (string $originFile, string $targetFile) use ($invokedCount, $basePath) {
                 if ($invokedCount->numberOfInvocations() === 1) {
-                    $this->assertEquals($basePath . '/modules/ganalytics/ganalytics.php', $originFile);
-                    $this->assertEquals($basePath . '/modules/ganalytics/ganalytics_copy.php', $targetFile);
+                    $this->assertSame($basePath . '/modules/ganalytics/ganalytics.php', $originFile);
+                    $this->assertSame($basePath . '/modules/ganalytics/ganalytics_copy.php', $targetFile);
                 }
 
                 if ($invokedCount->numberOfInvocations() === 2) {
-                    $this->assertEquals('http://localhost/img/logo.png', $originFile);
-                    $this->assertEquals($basePath . '/modules/ganalytics/another-logo.png', $targetFile);
+                    $this->assertSame('http://localhost/img/logo.png', $originFile);
+                    $this->assertSame($basePath . '/modules/ganalytics/another-logo.png', $targetFile);
                 }
             });
 
@@ -206,10 +206,10 @@ class ModuleSelfConfiguratorTest extends TestCase
 
         $this->assertTrue($this->getModuleSelfConfigurator()->module($name)->file($filepath)->configure());
         // Check files are equals
-        $this->assertTrue(in_array('TRUNCATE TABLE `ps_doge_army`', $this->connection->executedSql));
-        $this->assertTrue(in_array('UPDATE `ps_doge` SET `wow` = 1', $this->connection->executedSql));
-        $this->assertFalse(in_array('UPDATE `ps_doge` SET `wow` = 1;', $this->connection->executedSql));
-        $this->assertTrue(in_array('TRUNCATE TABLE `ps_lolcat_army`', $this->connection->executedSql));
+        $this->assertContainsEquals('TRUNCATE TABLE `ps_doge_army`', $this->connection->executedSql);
+        $this->assertContainsEquals('UPDATE `ps_doge` SET `wow` = 1', $this->connection->executedSql);
+        $this->assertNotContainsEquals('UPDATE `ps_doge` SET `wow` = 1;', $this->connection->executedSql);
+        $this->assertContainsEquals('TRUNCATE TABLE `ps_lolcat_army`', $this->connection->executedSql);
     }
 
     public function testSqlExceptionMissingFile(): void

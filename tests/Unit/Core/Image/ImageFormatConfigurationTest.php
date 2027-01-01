@@ -92,7 +92,7 @@ class ImageFormatConfigurationTest extends TestCase
         $configuration->method('get')->willReturn($confData);
         $imageFormatConfiguration = new ImageFormatConfiguration($configuration);
 
-        $this->assertEquals($expectedResult, $imageFormatConfiguration->isGenerationFormatSet($input));
+        $this->assertSame($expectedResult, $imageFormatConfiguration->isGenerationFormatSet($input));
     }
 
     /**

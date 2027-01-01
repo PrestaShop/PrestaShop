@@ -37,7 +37,7 @@ class SearchProductFeatureContext extends AbstractProductFeatureContext
         ));
         $expectedRelatedProducts = $tableNode->getColumnsHash();
 
-        Assert::assertEquals(count($expectedRelatedProducts), count($foundProducts));
+        Assert::assertCount(count($expectedRelatedProducts), $foundProducts);
 
         $index = 0;
         foreach ($expectedRelatedProducts as $expectedRelatedProduct) {

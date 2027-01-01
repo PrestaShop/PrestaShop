@@ -119,7 +119,7 @@ class CustomerB2bControllerTest extends SymfonyIntegrationTestCase
         $this->assertSame(self::SHOP_ID, (int) $customer['id_shop']);
 
         $profile = $this->findProfile((int) $customer['id_customer']);
-        $this->assertNotNull($profile);
+        $this->assertInstanceOf(CustomerB2b::class, $profile);
         $this->assertSame(CustomerB2bStatus::PENDING, $profile->getStatus());
         $this->assertLinkedTo(self::$businessEntityId, $profile);
 
@@ -148,7 +148,7 @@ class CustomerB2bControllerTest extends SymfonyIntegrationTestCase
         $this->assertSame($customerCount, $this->countRows('customer'));
 
         $profile = $this->findProfile($customerId);
-        $this->assertNotNull($profile);
+        $this->assertInstanceOf(CustomerB2b::class, $profile);
         $this->assertSame(CustomerB2bStatus::ACTIVE, $profile->getStatus());
         $this->assertLinkedTo(self::$businessEntityId, $profile);
     }

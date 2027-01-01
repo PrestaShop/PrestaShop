@@ -19,7 +19,7 @@ class ImageTypeIdTest extends TestCase
     public function testValidInput(int $imageTypeId): void
     {
         $vo = new ImageTypeId($imageTypeId);
-        $this->assertEquals($imageTypeId, $vo->getValue());
+        $this->assertSame($imageTypeId, $vo->getValue());
     }
 
     public static function getValidInput(): iterable

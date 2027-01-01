@@ -19,7 +19,7 @@ class FeatureIdTest extends TestCase
     public function testValidInput(int $featureValueId): void
     {
         $vo = new FeatureId($featureValueId);
-        $this->assertEquals($featureValueId, $vo->getValue());
+        $this->assertSame($featureValueId, $vo->getValue());
     }
 
     public static function getValidInput(): iterable

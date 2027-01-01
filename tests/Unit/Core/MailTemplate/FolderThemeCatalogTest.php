@@ -78,7 +78,7 @@ class FolderThemeCatalogTest extends TestCase
 
         $catalog = new FolderThemeCatalog($this->tempDir, new FolderThemeScanner(), $dispatcherMock);
         $listedThemes = $catalog->listThemes();
-        $this->assertEquals($this->expectedThemes->count(), $listedThemes->count());
+        $this->assertCount($this->expectedThemes->count(), $listedThemes);
         /** @var ThemeInterface $theme */
         $theme = $listedThemes[0];
         $this->assertEquals('classic', $theme->getName());
@@ -179,7 +179,7 @@ class FolderThemeCatalogTest extends TestCase
         } catch (FileNotFoundException $e) {
             $caughtException = $e;
         }
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(FileNotFoundException::class, $caughtException);
         $this->assertStringContainsString('Invalid mail themes folder', $caughtException->getMessage());
         $this->assertStringContainsString(': no such directory', $caughtException->getMessage());
     }

@@ -55,13 +55,13 @@ class GenerateMailTemplatesCommandTest extends KernelTestCase
             'locale' => 'en',
             'coreOutputFolder' => $outputFolder,
         ]);
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
 
         $finder = new Finder();
         $finder->files()->in($outputFolder);
         // Core files + modules files, each one in html and txt type
         $totalLayoutsNb = ($themeInfos['coreLayoutsNb'] + $themeInfos['modulesLayoutsNb']) * 2;
-        $this->assertEquals($totalLayoutsNb, $finder->count());
+        $this->assertCount($totalLayoutsNb, $finder);
 
         $expectedFiles = [];
         foreach ($themeInfos['coreLayouts'] as $coreLayout) {
@@ -96,13 +96,13 @@ class GenerateMailTemplatesCommandTest extends KernelTestCase
             'coreOutputFolder' => $coreOutputFolder,
             'modulesOutputFolder' => $modulesOutputFolder,
         ]);
-        $this->assertEquals(0, $commandTester->getStatusCode());
+        $this->assertSame(0, $commandTester->getStatusCode());
 
         $finder = new Finder();
         $finder->files()->in($outputFolder);
         // Core files + modules files, each one in html and txt type
         $totalLayoutsNb = ($themeInfos['coreLayoutsNb'] + $themeInfos['modulesLayoutsNb']) * 2;
-        $this->assertEquals($totalLayoutsNb, $finder->count());
+        $this->assertCount($totalLayoutsNb, $finder);
 
         $expectedFiles = [];
         foreach ($themeInfos['coreLayouts'] as $coreLayout) {
@@ -124,7 +124,7 @@ class GenerateMailTemplatesCommandTest extends KernelTestCase
     private function assertFilesExist(array $files)
     {
         foreach ($files as $file) {
-            $this->assertTrue(file_exists($file), sprintf('%s file not found', $file));
+            $this->assertFileExists($file, sprintf('%s file not found', $file));
         }
     }
 

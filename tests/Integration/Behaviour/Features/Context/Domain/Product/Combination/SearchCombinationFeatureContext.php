@@ -38,7 +38,7 @@ class SearchCombinationFeatureContext extends AbstractProductFeatureContext
         ));
         $expectedRelatedCombinations = $tableNode->getColumnsHash();
 
-        Assert::assertEquals(count($expectedRelatedCombinations), count($foundCombinations));
+        Assert::assertCount(count($expectedRelatedCombinations), $foundCombinations);
 
         $index = 0;
         foreach ($expectedRelatedCombinations as $expectedRelatedCombination) {
@@ -147,7 +147,7 @@ class SearchCombinationFeatureContext extends AbstractProductFeatureContext
 
         $expectedRelatedProducts = $tableNode->getColumnsHash();
 
-        Assert::assertEquals(count($expectedRelatedProducts), count($foundProducts));
+        Assert::assertCount(count($expectedRelatedProducts), $foundProducts);
 
         $index = 0;
         foreach ($expectedRelatedProducts as $expectedRelatedProduct) {
@@ -221,6 +221,6 @@ class SearchCombinationFeatureContext extends AbstractProductFeatureContext
             20
         ));
 
-        Assert::assertEquals(0, count($foundProducts));
+        Assert::assertCount(0, $foundProducts);
     }
 }

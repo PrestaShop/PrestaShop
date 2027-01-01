@@ -65,7 +65,7 @@ class RelatedProductsFeatureContext extends AbstractProductFeatureContext
         $actualRelatedProducts = $this->getQueryBus()->handle(new GetRelatedProducts($productId, $this->getDefaultLangId()));
         $expectedRelatedProducts = $tableNode->getColumnsHash();
 
-        Assert::assertEquals(count($expectedRelatedProducts), count($actualRelatedProducts));
+        Assert::assertCount(count($expectedRelatedProducts), $actualRelatedProducts);
 
         $index = 0;
         foreach ($expectedRelatedProducts as $expectedRelatedProduct) {

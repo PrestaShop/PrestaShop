@@ -46,7 +46,7 @@ class GridPositionUpdaterTest extends TestCase
             $caughtException = $e;
         }
 
-        $this->assertNotNull($caughtException);
+        $this->assertInstanceOf(PositionException::class, $caughtException);
         $this->assertInstanceOf(PositionUpdateException::class, $caughtException);
         $this->assertEquals('Could not update #%i', $caughtException->getKey());
         $this->assertEquals('Admin.Catalog.Notification', $caughtException->getDomain());

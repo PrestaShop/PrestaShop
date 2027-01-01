@@ -14,17 +14,17 @@ class OrderShippingAddressForViewingTest extends TestCase
     public function testConstruct(): void
     {
         $instance = new OrderShippingAddressForViewing(1, 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k');
-        $this->assertEquals(1, $instance->getAddressId());
-        $this->assertEquals('a b', $instance->getFullName());
-        $this->assertEquals('c', $instance->getCompanyName());
-        $this->assertEquals('d', $instance->getAddress1());
-        $this->assertEquals('e', $instance->getAddress2());
-        $this->assertEquals('f', $instance->getStateName());
-        $this->assertEquals('g', $instance->getCityName());
-        $this->assertEquals('h', $instance->getCountryName());
-        $this->assertEquals('i', $instance->getPostCode());
-        $this->assertEquals('j', $instance->getPhoneNumber());
-        $this->assertEquals('k', $instance->getMobilePhoneNumber());
+        $this->assertSame(1, $instance->getAddressId());
+        $this->assertSame('a b', $instance->getFullName());
+        $this->assertSame('c', $instance->getCompanyName());
+        $this->assertSame('d', $instance->getAddress1());
+        $this->assertSame('e', $instance->getAddress2());
+        $this->assertSame('f', $instance->getStateName());
+        $this->assertSame('g', $instance->getCityName());
+        $this->assertSame('h', $instance->getCountryName());
+        $this->assertSame('i', $instance->getPostCode());
+        $this->assertSame('j', $instance->getPhoneNumber());
+        $this->assertSame('k', $instance->getMobilePhoneNumber());
         $this->assertNull($instance->getVatNumber());
         $this->assertNull($instance->getDni());
     }
@@ -32,36 +32,36 @@ class OrderShippingAddressForViewingTest extends TestCase
     public function testConstructWithVatNumber(): void
     {
         $instance = new OrderShippingAddressForViewing(1, 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l');
-        $this->assertEquals(1, $instance->getAddressId());
-        $this->assertEquals('a b', $instance->getFullName());
-        $this->assertEquals('c', $instance->getCompanyName());
-        $this->assertEquals('d', $instance->getAddress1());
-        $this->assertEquals('e', $instance->getAddress2());
-        $this->assertEquals('f', $instance->getStateName());
-        $this->assertEquals('g', $instance->getCityName());
-        $this->assertEquals('h', $instance->getCountryName());
-        $this->assertEquals('i', $instance->getPostCode());
-        $this->assertEquals('j', $instance->getPhoneNumber());
-        $this->assertEquals('k', $instance->getMobilePhoneNumber());
-        $this->assertEquals('l', $instance->getVatNumber());
+        $this->assertSame(1, $instance->getAddressId());
+        $this->assertSame('a b', $instance->getFullName());
+        $this->assertSame('c', $instance->getCompanyName());
+        $this->assertSame('d', $instance->getAddress1());
+        $this->assertSame('e', $instance->getAddress2());
+        $this->assertSame('f', $instance->getStateName());
+        $this->assertSame('g', $instance->getCityName());
+        $this->assertSame('h', $instance->getCountryName());
+        $this->assertSame('i', $instance->getPostCode());
+        $this->assertSame('j', $instance->getPhoneNumber());
+        $this->assertSame('k', $instance->getMobilePhoneNumber());
+        $this->assertSame('l', $instance->getVatNumber());
         $this->assertNull($instance->getDni());
     }
 
     public function testConstructWithDNI(): void
     {
         $instance = new OrderShippingAddressForViewing(1, 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm');
-        $this->assertEquals(1, $instance->getAddressId());
-        $this->assertEquals('a b', $instance->getFullName());
-        $this->assertEquals('c', $instance->getCompanyName());
-        $this->assertEquals('d', $instance->getAddress1());
-        $this->assertEquals('e', $instance->getAddress2());
-        $this->assertEquals('f', $instance->getStateName());
-        $this->assertEquals('g', $instance->getCityName());
-        $this->assertEquals('h', $instance->getCountryName());
-        $this->assertEquals('i', $instance->getPostCode());
-        $this->assertEquals('j', $instance->getPhoneNumber());
-        $this->assertEquals('k', $instance->getMobilePhoneNumber());
-        $this->assertEquals('l', $instance->getVatNumber());
-        $this->assertEquals('m', $instance->getDni());
+        $this->assertSame(1, $instance->getAddressId());
+        $this->assertSame('a b', $instance->getFullName());
+        $this->assertSame('c', $instance->getCompanyName());
+        $this->assertSame('d', $instance->getAddress1());
+        $this->assertSame('e', $instance->getAddress2());
+        $this->assertSame('f', $instance->getStateName());
+        $this->assertSame('g', $instance->getCityName());
+        $this->assertSame('h', $instance->getCountryName());
+        $this->assertSame('i', $instance->getPostCode());
+        $this->assertSame('j', $instance->getPhoneNumber());
+        $this->assertSame('k', $instance->getMobilePhoneNumber());
+        $this->assertSame('l', $instance->getVatNumber());
+        $this->assertSame('m', $instance->getDni());
     }
 }
