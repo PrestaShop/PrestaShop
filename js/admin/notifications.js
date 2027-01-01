@@ -97,10 +97,13 @@ function renderNotifications(panelId, data, renderFn) {
 }
 
 function getPush() {
+  // The link has no query string when the back office URLs carry no token
+  var separator = admin_notification_get_link.includes('?') ? '&' : '?';
+
   $.ajax({
     type: 'POST',
     headers: { "cache-control": "no-cache" },
-    url: `${admin_notification_get_link}&rand=${new Date().getTime()}`,
+    url: `${admin_notification_get_link}${separator}rand=${new Date().getTime()}`,
     cache: false,
     dataType: 'json',
     success: function (json) {
