@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\SqlManagement\CommandHandler;
 
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Command\SaveSqlRequestSettingsCommand;
 
-/**
- * Interface SaveSqlRequestSettingsHandlerInterface.
- */
 interface SaveSqlRequestSettingsHandlerInterface
 {
     /**

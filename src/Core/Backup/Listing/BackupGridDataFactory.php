@@ -94,8 +94,6 @@ final class BackupGridDataFactory implements GridDataFactoryInterface
     }
 
     /**
-     * Get formatted age.
-     *
      * @param BackupInterface $backup
      *
      * @return string

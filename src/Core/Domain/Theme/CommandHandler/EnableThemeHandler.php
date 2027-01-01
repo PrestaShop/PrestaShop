@@ -13,9 +13,6 @@ use PrestaShop\PrestaShop\Core\Domain\Theme\Command\EnableThemeCommand;
 use PrestaShop\PrestaShop\Core\Domain\Theme\Exception\CannotEnableThemeException;
 use PrestaShop\PrestaShop\Core\Domain\Theme\Exception\ThemeConstraintException;
 
-/**
- * Class EnableThemeHandler
- */
 #[AsCommandHandler]
 final class EnableThemeHandler implements EnableThemeHandlerInterface
 {

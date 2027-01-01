@@ -6,9 +6,6 @@
 
 use PrestaShop\PrestaShop\Core\Domain\ImageSettings\ValueObject\ImageFitment;
 
-/**
- * Class ImageTypeCore.
- */
 class ImageTypeCore extends ObjectModel
 {
     public $id;
@@ -169,8 +166,6 @@ class ImageTypeCore extends ObjectModel
     }
 
     /**
-     * Get formatted name.
-     *
      * @param string $name
      *
      * @return string

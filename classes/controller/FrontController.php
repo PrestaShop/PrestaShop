@@ -131,8 +131,6 @@ class FrontControllerCore extends Controller
     public $page_name;
 
     /**
-     * Controller constructor.
-     *
      * @global bool $useSSL SSL connection flag
      */
     public function __construct()
@@ -962,8 +960,6 @@ class FrontControllerCore extends Controller
     }
 
     /**
-     * Geolocation management.
-     *
      * @param Country $defaultCountry
      *
      * @return Country|false
@@ -2354,8 +2350,6 @@ class FrontControllerCore extends Controller
     }
 
     /**
-     * Get templateFinder.
-     *
      * @return object
      */
     public function getTemplateFinder()

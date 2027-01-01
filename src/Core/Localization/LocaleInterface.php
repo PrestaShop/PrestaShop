@@ -60,8 +60,6 @@ interface LocaleInterface
     public function getPriceSpecification(string $currencyCode): NumberInterface;
 
     /**
-     * Get number specification
-     *
      * @return NumberInterface
      */
     public function getNumberSpecification(): NumberInterface;

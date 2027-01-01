@@ -13,8 +13,6 @@ use Doctrine\ORM\Mapping as ORM;
 use PrestaShopBundle\Entity\Repository\BusinessIdentifierRepository;
 
 /**
- * BusinessIdentifier.
- *
  * @ORM\Table(
  *     indexes={
  *

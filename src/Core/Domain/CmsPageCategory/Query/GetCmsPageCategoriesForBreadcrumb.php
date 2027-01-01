@@ -31,8 +31,6 @@ class GetCmsPageCategoriesForBreadcrumb
     }
 
     /**
-     * Gets current category id.
-     *
      * @return CmsPageCategoryId
      */
     public function getCurrentCategoryId()

@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Webservice;
 
-/**
- * Interface ServerRequirementsCheckerInterface.
- */
 interface ServerRequirementsCheckerInterface
 {
     /**

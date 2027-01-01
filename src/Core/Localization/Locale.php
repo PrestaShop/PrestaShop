@@ -51,8 +51,6 @@ class Locale implements LocaleInterface
     protected $priceSpecifications;
 
     /**
-     * Locale constructor.
-     *
      * @param string $localeCode
      *                           The locale code (simplified IETF tag syntax)
      *                           Combination of ISO 639-1 (2-letters language code) and ISO 3166-2 (2-letters region code)
@@ -128,8 +126,6 @@ class Locale implements LocaleInterface
     }
 
     /**
-     * Get price specification
-     *
      * @param string $currencyCode Currency of the price
      *
      * @return NumberInterface
@@ -146,8 +142,6 @@ class Locale implements LocaleInterface
     }
 
     /**
-     * Get number specification
-     *
      * @return NumberInterface
      */
     public function getNumberSpecification(): NumberInterface

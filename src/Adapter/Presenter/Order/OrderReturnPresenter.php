@@ -25,8 +25,6 @@ class OrderReturnPresenter implements PresenterInterface
     private $link;
 
     /**
-     * OrderReturnPresenter constructor.
-     *
      * @param string $prefix
      * @param Link $link
      */

@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\ValueObject\DatabaseTableFie
 use RequestSql;
 
 /**
- * Class GetDatabaseTableFieldsListHandler.
- *
  * @internal
  */
 #[AsQueryHandler]

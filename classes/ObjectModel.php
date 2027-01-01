@@ -405,8 +405,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
     }
 
     /**
-     * Formats a value.
-     *
      * @param mixed $value
      * @param int $type
      * @param bool $with_quotes
@@ -478,7 +476,6 @@ abstract class ObjectModelCore implements PrestaShop\PrestaShop\Core\Foundation\
     }
 
     /**
-     * Get object name
      * Used for read/write in required fields table.
      *
      * @return string

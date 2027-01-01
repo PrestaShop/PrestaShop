@@ -8,9 +8,6 @@ namespace PrestaShopBundle\Entity\Repository;
 
 use Doctrine\DBAL\Connection;
 
-/**
- * Class OrderInvoiceRepository.
- */
 class OrderInvoiceRepository
 {
     /**

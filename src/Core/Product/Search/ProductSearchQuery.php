@@ -64,9 +64,6 @@ class ProductSearchQuery
      */
     private $sortOrder;
 
-    /**
-     * ProductSearchQuery constructor.
-     */
     public function __construct()
     {
         $this->setSortOrder(new SortOrder('product', 'name', 'ASC'));

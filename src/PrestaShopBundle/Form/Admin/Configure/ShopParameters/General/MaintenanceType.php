@@ -29,8 +29,6 @@ class MaintenanceType extends TranslatorAwareType
     private $currentIp;
 
     /**
-     * MaintenanceType constructor.
-     *
      * @param TranslatorInterface $translator
      * @param array<int, string> $locales
      * @param string $currentIp

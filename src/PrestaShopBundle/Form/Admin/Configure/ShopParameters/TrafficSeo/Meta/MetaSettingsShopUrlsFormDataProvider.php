@@ -35,8 +35,6 @@ final class MetaSettingsShopUrlsFormDataProvider implements FormDataProviderInte
     private $validate;
 
     /**
-     * MetaFormDataProvider constructor.
-     *
      * @param DataConfigurationInterface $shopUrlsDataConfiguration
      * @param TranslatorInterface $translator
      * @param Validate $validate

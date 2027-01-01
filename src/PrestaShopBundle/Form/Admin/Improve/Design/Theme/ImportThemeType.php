@@ -15,9 +15,6 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\File;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * Class ImportThemeType
- */
 class ImportThemeType extends TranslatorAwareType
 {
     /**

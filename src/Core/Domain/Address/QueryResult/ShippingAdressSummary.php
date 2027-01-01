@@ -65,8 +65,6 @@ class ShippingAdressSummary
     private $vatNumber;
 
     /**
-     * InvoiceDetails constructor.
-     *
      * @param string $firstName
      * @param string $lastName
      * @param string|null $company

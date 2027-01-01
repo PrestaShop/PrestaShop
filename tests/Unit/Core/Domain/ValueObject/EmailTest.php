@@ -11,9 +11,6 @@ use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Exception\DomainConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\ValueObject\Email;
 
-/**
- * Class EmailTest
- */
 class EmailTest extends TestCase
 {
     #[DataProvider('getValidEmailValues')]

@@ -18,9 +18,6 @@ use PrestaShop\PrestaShop\Core\Shop\LogoUploader;
 use PrestaShopException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
-/**
- * Class UploadLogosHandler
- */
 #[AsCommandHandler]
 final class UploadLogosHandler implements UploadLogosHandlerInterface
 {

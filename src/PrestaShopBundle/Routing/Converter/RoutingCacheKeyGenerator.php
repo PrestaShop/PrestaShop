@@ -35,8 +35,6 @@ class RoutingCacheKeyGenerator implements CacheKeyGeneratorInterface
     private $environment;
 
     /**
-     * RoutingCacheKeyGenerator constructor.
-     *
      * @param array $coreRoutingPaths
      * @param array $activeModulesPaths
      * @param string $environment

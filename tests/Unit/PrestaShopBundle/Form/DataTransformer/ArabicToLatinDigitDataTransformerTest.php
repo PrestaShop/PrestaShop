@@ -11,9 +11,6 @@ use PrestaShop\PrestaShop\Core\Util\ArabicToLatinDigitConverter;
 use PrestaShopBundle\Form\DataTransformer\ArabicToLatinDigitDataTransformer;
 use Symfony\Component\Form\DataTransformerInterface;
 
-/**
- * Class ArabicToLatinDigitDataTransformerTest
- */
 class ArabicToLatinDigitDataTransformerTest extends TestCase
 {
     /**

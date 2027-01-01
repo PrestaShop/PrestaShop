@@ -35,8 +35,6 @@ class HookExtension extends AbstractExtension
     private $moduleRepository;
 
     /**
-     * Constructor.
-     *
      * @param HookDispatcherInterface $hookDispatcher
      * @param ModuleDataProvider $moduleDataProvider
      */

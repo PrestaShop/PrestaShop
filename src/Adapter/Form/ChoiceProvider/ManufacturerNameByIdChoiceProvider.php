@@ -25,8 +25,6 @@ final class ManufacturerNameByIdChoiceProvider implements FormChoiceProviderInte
     }
 
     /**
-     * Get choices.
-     *
      * @return array
      */
     public function getChoices()

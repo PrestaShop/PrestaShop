@@ -10,8 +10,6 @@ use DateTime;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * ModuleHistory.
- *
  * @ORM\Table
  *
  * @ORM\Entity

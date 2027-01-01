@@ -34,8 +34,6 @@ class EditableTax
     private $active;
 
     /**
-     * EditableTax constructor.
-     *
      * @param TaxId $taxId
      * @param string[] $localizedNames
      * @param float $rate

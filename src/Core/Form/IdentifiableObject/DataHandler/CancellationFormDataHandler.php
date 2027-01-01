@@ -9,9 +9,6 @@ namespace PrestaShop\PrestaShop\Core\Form\IdentifiableObject\DataHandler;
 use PrestaShop\PrestaShop\Core\CommandBus\CommandBusInterface;
 use PrestaShop\PrestaShop\Core\Domain\Order\Command\CancelOrderProductCommand;
 
-/**
- * Class CancellationFormDataHandler
- */
 final class CancellationFormDataHandler implements FormDataHandlerInterface
 {
     /**

@@ -21,8 +21,6 @@ final class CanonicalRedirectTypeChoiceProvider implements FormChoiceProviderInt
     private $translator;
 
     /**
-     * CanonicalRedirectTypeChoiceProvider constructor.
-     *
      * @param TranslatorInterface $translator
      */
     public function __construct(TranslatorInterface $translator)

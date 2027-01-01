@@ -18,8 +18,6 @@ class GetHookStatus
     private HookId $id;
 
     /**
-     * GetHookStatus constructor.
-     *
      * @param int $id
      */
     public function __construct(int $id)

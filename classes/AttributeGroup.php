@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class AttributeGroupCore.
- */
 class AttributeGroupCore extends ObjectModel
 {
     /** @var string|string[] Name */
@@ -99,7 +95,6 @@ class AttributeGroupCore extends ObjectModel
     }
 
     /**
-     * Clean dead combinations
      * A combination is considered dead when its Attribute ID cannot be found.
      *
      * @return bool Whether the dead combinations have been successfully deleted

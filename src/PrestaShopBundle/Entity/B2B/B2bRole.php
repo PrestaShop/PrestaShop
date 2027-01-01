@@ -13,8 +13,6 @@ use PrestaShop\PrestaShop\Core\Domain\B2bRole\Exception\B2bRoleException;
 use PrestaShopBundle\Entity\Repository\B2bRoleRepository;
 
 /**
- * B2bRole.
- *
  * @ORM\Table(
  *     indexes={@ORM\Index(name="uniq_b2b_role", columns={"role"})}
  * )

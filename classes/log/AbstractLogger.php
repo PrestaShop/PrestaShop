@@ -23,8 +23,6 @@ abstract class AbstractLoggerCore implements PrestaShopLoggerInterface
     }
 
     /**
-     * Log the message.
-     *
      * @param string $message
      * @param int $level
      */

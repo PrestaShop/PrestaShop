@@ -30,8 +30,6 @@ class NotificationsResult
     private $notifications = [];
 
     /**
-     * NotificationsResult constructor.
-     *
      * @param string $type
      * @param int $total
      * @param NotificationResult[] $notifications

@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Theme\ValueObject;
 
 use PrestaShop\PrestaShop\Core\Domain\Theme\Exception\InvalidThemeNameException;
 
-/**
- * Class ThemeName
- */
 class ThemeName
 {
     /**

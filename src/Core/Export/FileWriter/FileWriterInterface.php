@@ -9,9 +9,6 @@ namespace PrestaShop\PrestaShop\Core\Export\FileWriter;
 use PrestaShop\PrestaShop\Core\Export\Data\ExportableDataInterface;
 use SplFileInfo;
 
-/**
- * Interface FileWriterInterface.
- */
 interface FileWriterInterface
 {
     /**

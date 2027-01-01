@@ -233,8 +233,6 @@ class XmlLoader
     }
 
     /**
-     * Populate an entity.
-     *
      * @param string $entity Entity name to populate
      *
      * @throws PrestashopInstallerException

@@ -9,9 +9,6 @@ use PrestaShop\PrestaShop\Core\Domain\Category\SeoSettings;
 use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\RedirectType;
 use PrestaShop\PrestaShop\Core\Domain\Product\ValueObject\RedirectType as ProductRedirectType;
 
-/**
- * Class CategoryCore.
- */
 class CategoryCore extends ObjectModel
 {
     public $id;
@@ -148,8 +145,6 @@ class CategoryCore extends ObjectModel
     ];
 
     /**
-     * CategoryCore constructor.
-     *
      * @param int|null $idCategory
      * @param int|null $idLang
      * @param int|null $idShop
@@ -747,8 +742,6 @@ class CategoryCore extends ObjectModel
     }
 
     /**
-     * Get nested categories.
-     *
      * @param int|null $idRootCategory Root Category ID
      * @param int|bool $idLang Language ID
      *                         `false` if language filter should not be used
@@ -2130,8 +2123,6 @@ class CategoryCore extends ObjectModel
     }
 
     /**
-     * Get Category information.
-     *
      * @param array $idsCategory Category IDs
      * @param int $idLang Language ID
      *
@@ -2165,8 +2156,6 @@ class CategoryCore extends ObjectModel
     }
 
     /**
-     * Is parent Category available.
-     *
      * @return bool Indicates whether the parent Category is available
      */
     public function isParentCategoryAvailable()
@@ -2212,8 +2201,6 @@ class CategoryCore extends ObjectModel
     }
 
     /**
-     * Get root Categories.
-     *
      * @param int|null $idLang Language ID
      * @param bool $active Whether the root Category must be active
      *
@@ -2234,8 +2221,6 @@ class CategoryCore extends ObjectModel
     }
 
     /**
-     * Get Categories without parent.
-     *
      * @return array|false|mysqli_result|PDOStatement|resource|null Categories without parent
      */
     public static function getCategoriesWithoutParent()
@@ -2256,8 +2241,6 @@ class CategoryCore extends ObjectModel
     }
 
     /**
-     * Is Root Category for a Shop.
-     *
      * @return bool Indicates whether the current Category is a Root category for a Shop
      */
     public function isRootCategoryForAShop()
@@ -2269,8 +2252,6 @@ class CategoryCore extends ObjectModel
     }
 
     /**
-     * Get Top Category.
-     *
      * @param int|null $idLang Language ID
      *
      * @return Category Top Category

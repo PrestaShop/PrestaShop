@@ -5,16 +5,11 @@
  */
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * Class ValidateConstraintTranslatorCore.
- */
 class ValidateConstraintTranslatorCore
 {
     private $translator;
 
     /**
-     * ValidateConstraintTranslatorCore constructor.
-     *
      * @param TranslatorInterface $translator
      */
     public function __construct(TranslatorInterface $translator)

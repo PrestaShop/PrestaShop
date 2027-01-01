@@ -16,9 +16,6 @@ use PrestaShop\PrestaShop\Core\Image\Uploader\Exception\UploadedImageConstraintE
 use PrestaShop\PrestaShop\Core\Image\Uploader\ImageUploaderInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
-/**
- * Class CategoryThumbnailImageUploader.
- */
 final class CategoryThumbnailImageUploader extends AbstractImageUploader implements ImageUploaderInterface
 {
     public function __construct(

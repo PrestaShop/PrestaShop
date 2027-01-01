@@ -53,8 +53,6 @@ final class EmployeeImageUploader extends AbstractImageUploader implements Image
     }
 
     /**
-     * Deletes old image
-     *
      * @param int $id
      */
     private function deleteOldImage($id)

@@ -24,8 +24,6 @@ abstract class AbstractTypedCollection extends ArrayCollection
     abstract protected function getType();
 
     /**
-     * AbstractTypedCollection constructor.
-     *
      * @param array $elements
      *
      * @throws TypeException

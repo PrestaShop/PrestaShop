@@ -12,9 +12,6 @@ use PrestaShop\PrestaShop\Core\Domain\Meta\Command\EditMetaCommand;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\MetaConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Meta\Exception\MetaException;
 
-/**
- * Class EditMetaCommandTest
- */
 class EditMetaCommandTest extends TestCase
 {
     #[DataProvider('getIncorrectIds')]

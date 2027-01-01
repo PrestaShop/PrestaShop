@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Team\Employee\Configuration;
 
-/**
- * Interface OptionsCheckerInterface.
- */
 interface OptionsCheckerInterface
 {
     /**

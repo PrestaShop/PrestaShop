@@ -25,8 +25,6 @@ use Symfony\Component\Finder\Finder;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 /**
- * Class ContextCore.
- *
  * This class is responsible for holding all basic information about the environment,
  * the customer, cart, currency, language etc.
  */

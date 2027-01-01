@@ -15,8 +15,6 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CannotEditRootCategoryE
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundException;
 
 /**
- * Class EditCategoryHandler.
- *
  * @internal
  */
 #[AsCommandHandler]

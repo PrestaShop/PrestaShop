@@ -45,8 +45,6 @@ class HookEvent extends Event
     }
 
     /**
-     * Sets the Hook parameters.
-     *
      * @param array $parameters
      *
      * @return self

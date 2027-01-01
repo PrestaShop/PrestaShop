@@ -110,8 +110,6 @@ class Profiler
     }
 
     /**
-     * Get var size
-     *
      * @param mixed $var
      */
     private function getVarSize($var)
@@ -130,8 +128,6 @@ class Profiler
     }
 
     /**
-     * Get var data
-     *
      * @param mixed $var
      *
      * @return string|object|array
@@ -173,8 +169,6 @@ class Profiler
     }
 
     /**
-     * Intercept module
-     *
      * @param array $params
      */
     public function interceptModule(array $params)

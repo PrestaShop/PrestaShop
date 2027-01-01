@@ -6,9 +6,6 @@
 
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
-/**
- * Class TranslatedConfigurationCore.
- */
 class TranslatedConfigurationCore extends Configuration
 {
     /** @var array */
@@ -38,8 +35,6 @@ class TranslatedConfigurationCore extends Configuration
     ];
 
     /**
-     * TranslatedConfigurationCore constructor.
-     *
      * @param int|null $id
      * @param int|null $idLang
      */

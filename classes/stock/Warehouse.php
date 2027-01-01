@@ -352,8 +352,6 @@ class WarehouseCore extends ObjectModel
     }
 
     /**
-     * Gets warehouses grouped by shops.
-     *
      * @return array (of array) Warehouses ID are grouped by shops ID
      */
     public static function getWarehousesGroupedByShops()

@@ -736,8 +736,6 @@ class PrestaShopCollectionCore implements Iterator, ArrayAccess, Countable
     }
 
     /**
-     * Set the page number.
-     *
      * @param int $page_number
      *
      * @return $this

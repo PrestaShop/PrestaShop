@@ -10,9 +10,6 @@ use PHPUnit\Framework\TestCase;
 use PrestaShopBundle\Form\DataTransformer\StringArrayToIntegerArrayDataTransformer;
 use Symfony\Component\Form\DataTransformerInterface;
 
-/**
- * Class StringArrayToIntegerArrayDataTransformerTest
- */
 class StringArrayToIntegerArrayDataTransformerTest extends TestCase
 {
     /**

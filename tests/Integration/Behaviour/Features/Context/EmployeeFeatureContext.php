@@ -11,9 +11,6 @@ use Employee as LegacyEmployee;
 use PrestaShop\PrestaShop\Core\Context\Employee;
 use Tests\Resources\Context\EmployeeContextDecorator;
 
-/**
- * Class EmployeeFeatureContext
- */
 class EmployeeFeatureContext extends AbstractPrestaShopFeatureContext
 {
     /**

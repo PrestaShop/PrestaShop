@@ -16,9 +16,6 @@ use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\CategoryId;
 use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\RedirectOption;
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
 
-/**
- * Class AbstractEditCategoryHandler.
- */
 abstract class AbstractEditCategoryHandler extends AbstractObjectModelHandler
 {
     public function __construct(

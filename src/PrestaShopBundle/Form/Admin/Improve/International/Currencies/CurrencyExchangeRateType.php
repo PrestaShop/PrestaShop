@@ -9,9 +9,6 @@ namespace PrestaShopBundle\Form\Admin\Improve\International\Currencies;
 use PrestaShopBundle\Form\Admin\Type\CommonAbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-/**
- * Class CurrencyExchangeRateType
- */
 class CurrencyExchangeRateType extends CommonAbstractType
 {
     /**

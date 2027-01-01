@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Grid\Action\Row;
 
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/**
- * Class AbstractRowAction.
- */
 abstract class AbstractRowAction implements RowActionInterface
 {
     /**

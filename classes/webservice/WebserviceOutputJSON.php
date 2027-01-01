@@ -10,9 +10,6 @@ class WebserviceOutputJSONCore implements WebserviceOutputInterface
     protected $wsUrl;
     protected $schemaToDisplay;
 
-    /**
-     * Current entity.
-     */
     protected $currentEntity;
 
     /**

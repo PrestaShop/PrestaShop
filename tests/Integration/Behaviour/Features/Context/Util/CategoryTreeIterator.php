@@ -18,8 +18,6 @@ class CategoryTreeIterator
     public $categoryTreeChoiceProvider;
 
     /**
-     * CategoryTreeIterator constructor.
-     *
      * @param CategoryTreeChoiceProvider $categoryTreeChoiceProvider
      */
     public function __construct(CategoryTreeChoiceProvider $categoryTreeChoiceProvider)

@@ -26,8 +26,6 @@ class CloseShowcaseCardCommand
     private $showcaseCard;
 
     /**
-     * CloseShowcaseCardCommand constructor.
-     *
      * @param int $employeeId
      * @param string $showcaseCardName Name of the showcase card
      *

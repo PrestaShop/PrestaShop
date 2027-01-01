@@ -1829,8 +1829,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
     }
 
     /**
-     * Set quick view mode.
-     *
      * @param bool $enabled
      */
     public function setQuickViewMode(bool $enabled = true)
@@ -1849,8 +1847,6 @@ class ProductControllerCore extends ProductPresentingFrontControllerCore
     }
 
     /**
-     * Set preview mode.
-     *
      * @param bool $enabled
      */
     public function setPreviewMode(bool $enabled = true)

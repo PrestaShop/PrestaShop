@@ -317,8 +317,6 @@ class DbQueryCore
     }
 
     /**
-     * Get query.
-     *
      * @return array
      */
     public function getQuery(): array

@@ -16,15 +16,11 @@ use Symfony\Component\Form\FormBuilderInterface;
 class ImportFormHandler implements ImportFormHandlerInterface
 {
     /**
-     * Form builder.
-     *
      * @var FormBuilderInterface
      */
     private $formBuilder;
 
     /**
-     * Hook dispatcher.
-     *
      * @var HookDispatcherInterface
      */
     private $hookDispatcher;

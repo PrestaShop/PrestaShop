@@ -88,8 +88,6 @@ class SessionHandler implements SessionHandlerInterface
     }
 
     /**
-     * Is session disabled
-     *
      * @return bool
      */
     protected function isSessionDisabled(): bool
@@ -98,8 +96,6 @@ class SessionHandler implements SessionHandlerInterface
     }
 
     /**
-     * Is session started
-     *
      * @return bool
      */
     protected function isSessionStarted(): bool
@@ -108,8 +104,6 @@ class SessionHandler implements SessionHandlerInterface
     }
 
     /**
-     * Get Session status
-     *
      * @return int
      */
     protected function getSessionStatus(): int

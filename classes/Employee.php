@@ -8,9 +8,6 @@ use PrestaShop\PrestaShop\Adapter\ServiceLocator;
 use PrestaShop\PrestaShop\Adapter\SymfonyContainer;
 use PrestaShop\PrestaShop\Core\Crypto\Hashing;
 
-/**
- * Class EmployeeCore.
- */
 class EmployeeCore extends ObjectModel
 {
     /** @var int|null Employee ID */
@@ -135,8 +132,6 @@ class EmployeeCore extends ObjectModel
     protected $associated_shops = [];
 
     /**
-     * EmployeeCore constructor.
-     *
      * @param int|null $id Employee ID
      * @param int|null $idLang Language ID
      * @param int|null $idShop Shop ID
@@ -447,9 +442,6 @@ class EmployeeCore extends ObjectModel
         return $userProvider->getUser() !== null;
     }
 
-    /**
-     * Logout.
-     */
     public function logout()
     {
         if (isset(Context::getContext()->cookie)) {
@@ -531,8 +523,6 @@ class EmployeeCore extends ObjectModel
     }
 
     /**
-     * Get Employees by Profile.
-     *
      * @param int $idProfile Profile ID
      * @param bool $activeOnly Only active Employees
      *
@@ -601,8 +591,6 @@ class EmployeeCore extends ObjectModel
     }
 
     /**
-     * Get last elements for notify.
-     *
      * @param string $element
      *
      * @return int
@@ -623,8 +611,6 @@ class EmployeeCore extends ObjectModel
     }
 
     /**
-     * Set last connection date.
-     *
      * @param int $idEmployee Employee ID
      *
      * @return bool

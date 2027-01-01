@@ -20,8 +20,6 @@ abstract class AbstractCommand
     protected $commands = [];
 
     /**
-     * Constructor.
-     *
      * Construct the symfony environment.
      *
      * @param AppKernel $kernel Symfony Kernel

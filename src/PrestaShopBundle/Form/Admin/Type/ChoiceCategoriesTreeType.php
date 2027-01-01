@@ -36,8 +36,6 @@ class ChoiceCategoriesTreeType extends CommonAbstractType
 
     /**
      * {@inheritdoc}
-     *
-     * Builds the form.
      */
     public function buildForm(FormBuilderInterface $builder, array $options)
     {

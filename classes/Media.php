@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class MediaCore.
- */
 class MediaCore
 {
     public static $jquery_ui_dependencies = [
@@ -111,8 +107,6 @@ class MediaCore
     }
 
     /**
-     * Get Media path.
-     *
      * @param array|string|null $mediaUri
      * @param string|null $cssMediaType
      *

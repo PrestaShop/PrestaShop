@@ -109,7 +109,6 @@ final class GeneralDataProvider implements FormDataProviderInterface
     }
 
     /**
-     * Validate SameSite.
      * The SameSite=None is only working when Secure is settled
      *
      * @param string $sameSite

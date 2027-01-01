@@ -21,8 +21,6 @@ class SearchShops
     private $searchTerm;
 
     /**
-     * SearchShops constructor.
-     *
      * @param string $searchTerm
      */
     public function __construct(string $searchTerm)

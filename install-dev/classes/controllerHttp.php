@@ -275,9 +275,6 @@ class InstallControllerHttp
     {
     }
 
-    /**
-     * Process next step
-     */
     public function processNextStep(): void
     {
     }

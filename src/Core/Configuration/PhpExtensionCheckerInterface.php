@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Configuration;
 
-/**
- * Interface PhpExtensionCheckerInterface.
- */
 interface PhpExtensionCheckerInterface
 {
     /**

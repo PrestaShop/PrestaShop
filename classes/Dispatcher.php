@@ -295,8 +295,6 @@ class DispatcherCore
     }
 
     /**
-     * Sets the default controller.
-     *
      * @param string $defaultController
      */
     private function setDefaultController($defaultController)
@@ -865,8 +863,6 @@ class DispatcherCore
     }
 
     /**
-     * Sets the controller
-     *
      * @return $this
      */
     public function setController(string $controller): self
@@ -881,8 +877,6 @@ class DispatcherCore
     }
 
     /**
-     * Sets the front controller
-     *
      * @return $this
      */
     public function setFrontController(int $front_controller): self
@@ -1024,8 +1018,6 @@ class DispatcherCore
     }
 
     /**
-     * Create an url from.
-     *
      * @param string $routeName Name the route
      * @param int $id_lang
      * @param array $params

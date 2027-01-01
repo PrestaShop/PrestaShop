@@ -42,8 +42,6 @@ class EditableMeta
     private $localisedUrlRewrites;
 
     /**
-     * EditableMeta constructor.
-     *
      * @param int $metaId
      * @param string $pageName
      * @param string[] $localisedPageTitles

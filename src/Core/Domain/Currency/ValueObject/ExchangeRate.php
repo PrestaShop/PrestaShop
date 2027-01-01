@@ -9,9 +9,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject;
 use PrestaShop\Decimal\DecimalNumber;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CurrencyConstraintException;
 
-/**
- * Class ExchangeRate
- */
 class ExchangeRate
 {
     public const DEFAULT_RATE = 1.0;

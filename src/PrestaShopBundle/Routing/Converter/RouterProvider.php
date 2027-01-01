@@ -8,9 +8,6 @@ namespace PrestaShopBundle\Routing\Converter;
 
 use Symfony\Component\Routing\RouterInterface;
 
-/**
- * Class RouterProvider.
- */
 class RouterProvider extends AbstractLegacyRouteProvider
 {
     public const LEGACY_LINK_ROUTE_ATTRIBUTE = '_legacy_link';

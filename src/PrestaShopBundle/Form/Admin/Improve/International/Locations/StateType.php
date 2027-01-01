@@ -40,8 +40,6 @@ class StateType extends AbstractType
     private $zonesChoiceProvider;
 
     /**
-     * StateType constructor.
-     *
      * @param TranslatorInterface $translator
      * @param ConfigurableFormChoiceProviderInterface $countriesChoiceProvider
      * @param ConfigurableFormChoiceProviderInterface $zonesChoiceProvider

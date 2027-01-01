@@ -52,8 +52,6 @@ interface GridDefinitionInterface
     public function getBulkActions();
 
     /**
-     * Get grid actions.
-     *
      * @return GridActionCollectionInterface
      */
     public function getGridActions();
@@ -64,8 +62,6 @@ interface GridDefinitionInterface
     public function getViewOptions();
 
     /**
-     * Get filters.
-     *
      * @return FilterCollectionInterface
      */
     public function getFilters();

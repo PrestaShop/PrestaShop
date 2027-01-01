@@ -36,8 +36,6 @@ class TaxOptionsType extends TranslatorAwareType
     private $taxRuleGroupChoiceProvider;
 
     /**
-     * TaxOptionsType constructor.
-     *
      * Backwards compatibility break introduced in 1.7.8.0 due to extension of TranslatorAwareType
      *
      * @param TranslatorInterface $translator

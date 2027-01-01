@@ -99,8 +99,6 @@ abstract class AbstractDeleteSupplierHandler
     }
 
     /**
-     * Deletes product supplier relation.
-     *
      * @param SupplierId $supplierId
      *
      * @return bool
@@ -126,8 +124,6 @@ abstract class AbstractDeleteSupplierHandler
     }
 
     /**
-     * Deletes supplier address.
-     *
      * @param SupplierId $supplierId
      *
      * @return bool

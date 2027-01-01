@@ -10,9 +10,6 @@ namespace PrestaShop\PrestaShop\Core\Grid\Exception;
 
 use Exception;
 
-/**
- * Class InvalidFilterDataException.
- */
 class InvalidFilterDataException extends Exception implements ExceptionInterface
 {
 }

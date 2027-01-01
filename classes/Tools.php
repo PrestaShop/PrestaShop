@@ -477,8 +477,6 @@ class ToolsCore
     }
 
     /**
-     * Get the current url
-     *
      * @return string current url
      */
     public static function getCurrentUrl(): string
@@ -1055,8 +1053,6 @@ class ToolsCore
     }
 
     /**
-     * Delete file.
-     *
      * @param string $file File path
      * @param array $exclude_files Excluded files
      *

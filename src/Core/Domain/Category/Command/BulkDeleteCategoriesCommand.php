@@ -11,9 +11,6 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryException;
 use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\CategoryDeleteMode;
 use PrestaShop\PrestaShop\Core\Domain\Category\ValueObject\CategoryId;
 
-/**
- * Class BulkDeleteCategoriesCommand.
- */
 class BulkDeleteCategoriesCommand
 {
     /**

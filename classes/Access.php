@@ -6,9 +6,6 @@
 
 use PrestaShop\PrestaShop\Core\Security\Permission;
 
-/**
- * Class AccessCore.
- */
 class AccessCore extends ObjectModel
 {
     /** @var int Profile id which address belongs to */
@@ -188,8 +185,6 @@ class AccessCore extends ObjectModel
     }
 
     /**
-     * Sluggify tab.
-     *
      * @param array $tab Tab class name
      * @param string $authorization 'CREATE'|'READ'|'UPDATE'|'DELETE'
      *
@@ -201,8 +196,6 @@ class AccessCore extends ObjectModel
     }
 
     /**
-     * Sluggify module.
-     *
      * @param array $module Module name
      * @param string $authorization 'CREATE'|'READ'|'UPDATE'|'DELETE'
      *
@@ -237,8 +230,6 @@ class AccessCore extends ObjectModel
     }
 
     /**
-     * Add access.
-     *
      * @param int $idProfile Profile ID
      * @param int $idRole Role ID
      *
@@ -255,8 +246,6 @@ class AccessCore extends ObjectModel
     }
 
     /**
-     * Remove access.
-     *
      * @param int $idProfile Profile ID
      * @param int $idRole Role ID
      *
@@ -274,8 +263,6 @@ class AccessCore extends ObjectModel
     }
 
     /**
-     * Add module access.
-     *
      * @param int $idProfile Profile ID
      * @param int $idRole Role ID
      *

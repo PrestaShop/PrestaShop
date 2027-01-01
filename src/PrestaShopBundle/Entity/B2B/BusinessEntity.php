@@ -15,8 +15,6 @@ use Doctrine\ORM\Mapping as ORM;
 use PrestaShopBundle\Entity\Enum\BusinessEntityStatus;
 
 /**
- * BusinessEntity.
- *
  * @ORM\Table(
  *     indexes={
  *

@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Contact\ValueObject;
 
 use PrestaShop\PrestaShop\Core\Domain\Contact\Exception\ContactException;
 
-/**
- * Class ContactId
- */
 class ContactId
 {
     /**

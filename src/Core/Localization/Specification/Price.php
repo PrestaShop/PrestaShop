@@ -109,7 +109,6 @@ class Price extends NumberSpecification
     }
 
     /**
-     * Get the currency symbol
      * e.g.: €.
      *
      * @return string

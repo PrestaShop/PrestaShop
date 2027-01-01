@@ -13,9 +13,6 @@ use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-/**
- * Class DeleteCustomersType
- */
 class DeleteCustomersType extends AbstractType
 {
     /**

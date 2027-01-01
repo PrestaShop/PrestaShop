@@ -11,9 +11,6 @@ use PHPUnit\Framework\TestCase;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CurrencyConstraintException;
 use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\ExchangeRate;
 
-/**
- * Class CurrencyExchangeRateTest
- */
 class CurrencyExchangeRateTest extends TestCase
 {
     #[DataProvider('getIncorrectExchangeRates')]

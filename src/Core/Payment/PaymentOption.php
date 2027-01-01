@@ -101,8 +101,6 @@ class PaymentOption implements HookContentClassInterface
     }
 
     /**
-     * Set Call To Action Text.
-     *
      * @param string $callToActionText
      *
      * @return $this
@@ -125,8 +123,6 @@ class PaymentOption implements HookContentClassInterface
     }
 
     /**
-     * Set Additional Information.
-     *
      * @param string $additionalInformation
      *
      * @return $this

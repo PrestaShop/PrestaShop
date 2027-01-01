@@ -23,8 +23,6 @@ final class WebserviceKeyStatusModifier
     private $translator;
 
     /**
-     * WebserviceKeyStatusModifier constructor.
-     *
      * @param TranslatorInterface $translator
      */
     public function __construct(TranslatorInterface $translator)

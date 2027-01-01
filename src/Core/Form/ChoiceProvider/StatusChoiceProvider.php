@@ -20,8 +20,6 @@ final class StatusChoiceProvider implements FormChoiceProviderInterface
     private $translator;
 
     /**
-     * StatusChoiceProvider constructor.
-     *
      * @param TranslatorInterface $translator
      */
     public function __construct(TranslatorInterface $translator)

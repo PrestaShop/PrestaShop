@@ -215,8 +215,6 @@ class CurrencyCore extends ObjectModel
     public $suffix = null;
 
     /**
-     * CurrencyCore constructor.
-     *
      * @param int|null $id
      * @param int|false|null $idLang if null or false, default language will be used
      * @param int|null $idShop
@@ -777,8 +775,6 @@ class CurrencyCore extends ObjectModel
     }
 
     /**
-     * Get payment Currencies.
-     *
      * @param int $idModule Module ID
      * @param int|null $idShop Shop ID
      *
@@ -803,8 +799,6 @@ class CurrencyCore extends ObjectModel
     }
 
     /**
-     * Check payment Currencies.
-     *
      * @param int $idModule Module ID
      * @param int|null $idShop Shop ID
      *
@@ -832,8 +826,6 @@ class CurrencyCore extends ObjectModel
     }
 
     /**
-     * Get Currency.
-     *
      * @param int $idCurrency Currency ID
      *
      * @return array|bool|object|null
@@ -998,8 +990,6 @@ class CurrencyCore extends ObjectModel
     }
 
     /**
-     * Get default Currency.
-     *
      * @return bool|Currency
      */
     public static function getDefaultCurrency()
@@ -1013,8 +1003,6 @@ class CurrencyCore extends ObjectModel
     }
 
     /**
-     * Get default currency Id.
-     *
      * @return int
      */
     public static function getDefaultCurrencyId(): int
@@ -1023,8 +1011,6 @@ class CurrencyCore extends ObjectModel
     }
 
     /**
-     * Refresh Currencies.
-     *
      * @return string Error message
      */
     public static function refreshCurrencies()
@@ -1053,8 +1039,6 @@ class CurrencyCore extends ObjectModel
     }
 
     /**
-     * Get Currency instance.
-     *
      * @param int $id Currency ID
      *
      * @return Currency
@@ -1069,8 +1053,6 @@ class CurrencyCore extends ObjectModel
     }
 
     /**
-     * Get conversion rate.
-     *
      * @return int|string
      */
     public function getConversionRate()
@@ -1079,8 +1061,6 @@ class CurrencyCore extends ObjectModel
     }
 
     /**
-     * Count active Currencies.
-     *
      * @param int|null $idShop Shop ID
      *
      * @return mixed Amount of active Currencies

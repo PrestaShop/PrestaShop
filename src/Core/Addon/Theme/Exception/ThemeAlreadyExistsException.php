@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Addon\Theme\Exception;
 
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
 
-/**
- * Class ThemeAlreadyExistsException
- */
 class ThemeAlreadyExistsException extends CoreException
 {
     /**

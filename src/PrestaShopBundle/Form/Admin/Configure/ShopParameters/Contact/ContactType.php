@@ -22,9 +22,6 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Regex;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * Class ContactType
- */
 class ContactType extends TranslatorAwareType
 {
     public const MAX_TITLE_LENGTH = 255;

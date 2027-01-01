@@ -55,8 +55,6 @@ class StockMvtReasonCore extends ObjectModel
     ];
 
     /**
-     * Gets Stock Mvt Reasons.
-     *
      * @param int $id_lang
      * @param int $sign Optionnal
      *

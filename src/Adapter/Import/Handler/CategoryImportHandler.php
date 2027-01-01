@@ -360,8 +360,6 @@ final class CategoryImportHandler extends AbstractImportHandler
     }
 
     /**
-     * Create the category.
-     *
      * @param Category $category
      * @param ImportConfigInterface $importConfig
      * @param ImportRuntimeConfigInterface $runtimeConfig

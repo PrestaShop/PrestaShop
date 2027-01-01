@@ -22,8 +22,6 @@ class StockMovementRepository extends StockManagementRepository
     protected $dateFormatFull;
 
     /**
-     * StockMovementRepository constructor.
-     *
      * @param ContainerInterface $container
      * @param Connection $connection
      * @param EntityManager $entityManager

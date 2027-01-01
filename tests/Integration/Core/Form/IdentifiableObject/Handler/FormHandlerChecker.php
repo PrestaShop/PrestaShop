@@ -24,8 +24,6 @@ class FormHandlerChecker implements FormHandlerInterface
     private $lastCreatedId;
 
     /**
-     * AddressFormDataHandlerChecker constructor.
-     *
      * @param FormHandlerInterface $formHandler
      */
     public function __construct(FormHandlerInterface $formHandler)

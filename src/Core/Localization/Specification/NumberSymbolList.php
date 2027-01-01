@@ -113,8 +113,6 @@ class NumberSymbolList
     protected $nan;
 
     /**
-     * NumberSymbolList constructor.
-     *
      * @param string $decimal Decimal separator character
      * @param string $group Digits group separator character
      * @param string $list List elements separator character
@@ -188,8 +186,6 @@ class NumberSymbolList
     }
 
     /**
-     * Get the percent sign.
-     *
      * @return string
      */
     public function getPercentSign()
@@ -198,8 +194,6 @@ class NumberSymbolList
     }
 
     /**
-     * Get the minus sign.
-     *
      * @return string
      */
     public function getMinusSign()
@@ -208,8 +202,6 @@ class NumberSymbolList
     }
 
     /**
-     * Get the plus sign.
-     *
      * @return string
      */
     public function getPlusSign()

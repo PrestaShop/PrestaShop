@@ -211,7 +211,6 @@ class CountryControllerTest extends FormGridControllerTestCase
      */
     protected function generateCreateUrl(): string
     {
-        // TODO: Implement generateCreateUrl() method.
         return $this->router->generate('admin_countries_create');
     }
 
@@ -228,7 +227,6 @@ class CountryControllerTest extends FormGridControllerTestCase
      */
     protected function getFormHandlerChecker(): FormHandlerChecker
     {
-        // TODO: Implement getFormHandlerChecker() method.
         /** @var FormHandlerChecker $checker */
         $checker = $this->client->getContainer()->get('prestashop.core.form.identifiable_object.handler.country_form_handler');
 

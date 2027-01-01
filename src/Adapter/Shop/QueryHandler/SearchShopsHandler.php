@@ -33,8 +33,6 @@ final class SearchShopsHandler implements SearchShopsHandlerInterface
     private $shopGroupRepository;
 
     /**
-     * SearchShopsHandler constructor.
-     *
      * @param ShopRepository $shopRepository
      * @param ShopGroupRepository $shopGroupRepository
      */

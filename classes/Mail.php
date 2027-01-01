@@ -14,9 +14,6 @@ use Symfony\Component\Mime\Crypto\DkimSigner;
 use Symfony\Component\Mime\Email;
 use Symfony\Component\Mime\Header\IdentificationHeader;
 
-/**
- * Class MailCore.
- */
 class MailCore extends ObjectModel
 {
     public $id;

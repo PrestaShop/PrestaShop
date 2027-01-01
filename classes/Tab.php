@@ -6,9 +6,6 @@
 
 use PrestaShop\PrestaShop\Core\Security\Permission;
 
-/**
- * Class TabCore.
- */
 class TabCore extends ObjectModel
 {
     /** @var string|array<int, string> Displayed name */
@@ -230,8 +227,6 @@ class TabCore extends ObjectModel
     }
 
     /**
-     * Get tab.
-     *
      * @return array tab
      */
     public static function getTab($idLang, $idTab)
@@ -482,8 +477,6 @@ class TabCore extends ObjectModel
     }
 
     /**
-     * Clean positions.
-     *
      * @param int $idParent Parent ID
      *
      * @return bool
@@ -510,8 +503,6 @@ class TabCore extends ObjectModel
     }
 
     /**
-     * Update position.
-     *
      * @param bool $way
      * @param int $position
      *
@@ -558,8 +549,6 @@ class TabCore extends ObjectModel
     }
 
     /**
-     * Check Tab rights.
-     *
      * @param int $idTab Tab ID
      *
      * @return bool Current employee has access to tab

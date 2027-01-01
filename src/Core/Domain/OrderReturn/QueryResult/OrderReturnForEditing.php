@@ -53,8 +53,6 @@ class OrderReturnForEditing
     private $question;
 
     /**
-     * OrderReturnForEditing constructor.
-     *
      * @param int $orderReturnId
      * @param int $customerId
      * @param string $customerFirstName

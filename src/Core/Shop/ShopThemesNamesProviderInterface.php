@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Shop;
 
-/**
- * Interface ShopThemesNamesProviderInterface
- */
 interface ShopThemesNamesProviderInterface
 {
     /**

@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Addon\Theme;
 
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
-/**
- * Interface ThemeUploaderInterface
- */
 interface ThemeUploaderInterface
 {
     /**

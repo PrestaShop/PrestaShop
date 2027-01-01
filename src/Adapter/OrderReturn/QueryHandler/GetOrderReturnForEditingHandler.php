@@ -41,8 +41,6 @@ class GetOrderReturnForEditingHandler implements GetOrderReturnForEditingHandler
     private $orderRepository;
 
     /**
-     * GetOrderReturnForEditingHandler constructor.
-     *
      * @param OrderReturnRepository $orderReturnRepository
      * @param CustomerRepository $customerRepository
      * @param OrderRepository $orderRepository

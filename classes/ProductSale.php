@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class ProductSaleCore.
- */
 class ProductSaleCore
 {
     /**
@@ -210,8 +206,6 @@ class ProductSaleCore
     }
 
     /**
-     * Add Product sale.
-     *
      * @param int $productId Product ID
      * @param int $qty Quantity
      *
@@ -244,8 +238,6 @@ class ProductSaleCore
     }
 
     /**
-     * Remove a Product sale.
-     *
      * @param int $idProduct Product ID
      * @param int $qty Quantity
      *

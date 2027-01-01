@@ -8,9 +8,6 @@ namespace PrestaShopBundle\Routing\Converter;
 
 use PrestaShopBundle\Routing\Converter\Exception\RouteNotFoundException;
 
-/**
- * Class AbstractLegacyRouteProvider.
- */
 abstract class AbstractLegacyRouteProvider implements LegacyRouteProviderInterface
 {
     /**
@@ -79,8 +76,6 @@ abstract class AbstractLegacyRouteProvider implements LegacyRouteProviderInterfa
     }
 
     /**
-     * Get the route name.
-     *
      * @param array $controllerActions
      * @param string $action
      *

@@ -24,8 +24,6 @@ final class InvoiceOptionsConfiguration extends AbstractMultistoreConfiguration
     private $invoiceModelByNameChoiceProvider;
 
     /**
-     * AbstractMultistoreConfiguration constructor.
-     *
      * @param Configuration $configuration
      * @param Context $shopContext
      * @param FeatureInterface $multistoreFeature

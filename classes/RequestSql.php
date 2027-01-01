@@ -6,9 +6,6 @@
 
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
-/**
- * Class RequestSqlCore.
- */
 class RequestSqlCore extends ObjectModel
 {
     public $name;

@@ -59,8 +59,6 @@ class TitleImageUploader extends AbstractImageUploader implements ImageUploaderI
     }
 
     /**
-     * Deletes old image
-     *
      * @param int $id
      */
     protected function deleteOldImage(int $id): void

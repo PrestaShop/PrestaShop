@@ -12,9 +12,6 @@ use PrestaShop\PrestaShop\Core\Domain\Theme\Exception\CannotAdaptThemeToRTLLangu
 use PrestaShop\PrestaShop\Core\Localization\RTL\Exception\GenerationException;
 use PrestaShop\PrestaShop\Core\Localization\RTL\StyleSheetProcessorFactoryInterface;
 
-/**
- * Class AdaptThemeToRTLLanguagesHandler
- */
 #[AsCommandHandler]
 final class AdaptThemeToRTLLanguagesHandler implements AdaptThemeToRTLLanguagesHandlerInterface
 {

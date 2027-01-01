@@ -59,8 +59,6 @@ class DefaultGroups
     }
 
     /**
-     * Get customers group
-     *
      * @return DefaultGroup
      */
     public function getCustomersGroup()

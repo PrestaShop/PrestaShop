@@ -18,8 +18,6 @@ use PrestaShop\PrestaShop\Core\Image\Uploader\ImageUploaderInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
- * Class CategoryCoverImageUploader.
- *
  * @internal
  */
 final class CategoryCoverImageUploader extends AbstractImageUploader implements ImageUploaderInterface

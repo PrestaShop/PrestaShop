@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Domain\Customer\QueryResult;
 
-/**
- * Class DiscountInformation.
- */
 class DiscountInformation
 {
     /**

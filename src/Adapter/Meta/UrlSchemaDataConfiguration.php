@@ -30,8 +30,6 @@ final class UrlSchemaDataConfiguration extends AbstractMultistoreConfiguration
     private $languages;
 
     /**
-     * UrlSchemaDataConfiguration constructor.
-     *
      * @param Configuration $configuration
      * @param Context $shopContext
      * @param FeatureInterface $multistoreFeature

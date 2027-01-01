@@ -99,8 +99,6 @@ class OrderPreviewShippingDetails
     private $trackingUrl;
 
     /**
-     * InvoiceDetails constructor.
-     *
      * @param string $firstName
      * @param string $lastName
      * @param string|null $company

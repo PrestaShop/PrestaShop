@@ -5,9 +5,6 @@
  */
 use PrestaShop\PrestaShop\Core\Domain\Address\Exception\AddressException;
 
-/**
- * Class AddressFormatCore.
- */
 class AddressFormatCore extends ObjectModel
 {
     public const FORMAT_NEW_LINE = "\n";

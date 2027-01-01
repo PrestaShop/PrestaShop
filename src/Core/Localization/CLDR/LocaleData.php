@@ -31,8 +31,6 @@ class LocaleData
     protected $numberingSystems;
 
     /**
-     * Default numbering system.
-     *
      * @var string|null
      */
     protected $defaultNumberingSystem;

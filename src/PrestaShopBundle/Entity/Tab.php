@@ -11,8 +11,6 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * Tab.
- *
  * @ORM\Table()
  *
  * @ORM\Entity(repositoryClass="PrestaShopBundle\Entity\Repository\TabRepository")

@@ -14,8 +14,6 @@ use PrestaShopBundle\Translation\Exception\UnsupportedModuleException;
 interface UseModuleInterface
 {
     /**
-     * Set the module name
-     *
      * @param string $moduleName the name of the module
      *
      * @throws UnsupportedModuleException if the module is not supported or invalid

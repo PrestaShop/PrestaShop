@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\Security\Command\ClearOutdatedCustomerSess
 use PrestaShop\PrestaShop\Core\Domain\Security\CommandHandler\ClearOutdatedCustomerSessionHandlerInterface;
 
 /**
- * Class ClearOutdatedCustomerSessionHandler
- *
  * @internal
  */
 #[AsCommandHandler]

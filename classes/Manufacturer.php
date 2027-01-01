@@ -6,9 +6,6 @@
 
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
-/**
- * Class ManufacturerCore.
- */
 class ManufacturerCore extends ObjectModel
 {
     public $id;
@@ -81,8 +78,6 @@ class ManufacturerCore extends ObjectModel
     ];
 
     /**
-     * ManufacturerCore constructor.
-     *
      * @param int|null $id
      * @param int|null $idLang
      */

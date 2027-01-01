@@ -17,9 +17,6 @@ use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryNotFoundExcepti
 use PrestaShopDatabaseException;
 use PrestaShopException;
 
-/**
- * Class EditRootCategoryHandler.
- */
 #[AsCommandHandler]
 final class EditRootCategoryHandler extends AbstractEditCategoryHandler implements EditRootCategoryHandlerInterface
 {

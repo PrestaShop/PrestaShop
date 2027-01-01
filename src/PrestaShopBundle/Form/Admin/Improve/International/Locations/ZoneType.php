@@ -31,8 +31,6 @@ class ZoneType extends AbstractType
     private $isMultistoreEnabled;
 
     /**
-     * ZoneType constructor.
-     *
      * @param TranslatorInterface $translator
      * @param bool $isMultistoreEnabled
      */

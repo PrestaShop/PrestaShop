@@ -43,8 +43,6 @@ class UpdateOrderReturnStateHandler implements UpdateOrderReturnStateHandlerInte
     private $translator;
 
     /**
-     * UpdateOrderReturnStateHandler constructor.
-     *
      * @param OrderReturnRepository $orderReturnRepository
      * @param OrderReturnStateRepository $orderReturnStateRepository
      * @param TranslatorInterface $translator

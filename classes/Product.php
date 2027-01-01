@@ -2277,8 +2277,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * Delete product attributes.
-     *
      * @return bool Deletion result
      */
     public function deleteProductAttributes()
@@ -2297,8 +2295,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * Delete product features.
-     *
      * @return bool Deletion result
      */
     public function deleteProductFeatures()
@@ -2446,8 +2442,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * Delete features.
-     *
      * @return bool
      */
     public function deleteFeatures()
@@ -2747,8 +2741,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * Get new products.
-     *
      * @param int $id_lang Language identifier
      * @param int $page_number Start from
      * @param int $nb_products Number of products to return
@@ -2921,8 +2913,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * Get a random special.
-     *
      * @param int $id_lang Language identifier
      * @param string|false $beginning Date in mysql format Y-m-d
      * @param string|false $ending Date in mysql format Y-m-d
@@ -3015,8 +3005,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * Get prices drop.
-     *
      * @param int $id_lang Language identifier
      * @param int $page_number Start from
      * @param int $nb_products Number of products to return
@@ -4076,8 +4064,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * Convert price with currency.
-     *
      * @param array $params
      * @param object $smarty Smarty object (DEPRECATED)
      *
@@ -4103,8 +4089,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * Display WT price with currency.
-     *
      * @param array $params
      * @param object $smarty Smarty object (DEPRECATED)
      *
@@ -8189,8 +8173,6 @@ class ProductCore extends ObjectModel
     }
 
     /**
-     * Update default supplier data
-     *
      * @param int $idSupplier
      * @param float $wholesalePrice
      * @param string $supplierReference

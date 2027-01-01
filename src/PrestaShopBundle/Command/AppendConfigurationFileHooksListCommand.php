@@ -223,8 +223,6 @@ class AppendConfigurationFileHooksListCommand extends Command
     }
 
     /**
-     * Gets hook descriptions
-     *
      * @param array $hookNames
      *
      * @return HookDescription[]

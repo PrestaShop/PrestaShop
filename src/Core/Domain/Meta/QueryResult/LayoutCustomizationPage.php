@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Domain\Meta\QueryResult;
 
-/**
- * Class LayoutCustomizationPage.
- */
 class LayoutCustomizationPage
 {
     /**

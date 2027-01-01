@@ -62,9 +62,6 @@ class WebserviceSpecificManagementAttachmentsCore implements WebserviceSpecificM
         return $this;
     }
 
-    /**
-     * Get Object Output
-     */
     public function getObjectOutput()
     {
         return $this->objOutput;
@@ -91,8 +88,6 @@ class WebserviceSpecificManagementAttachmentsCore implements WebserviceSpecificM
     }
 
     /**
-     * Get content
-     *
      * @return string
      */
     public function getContent()

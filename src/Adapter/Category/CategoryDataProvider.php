@@ -40,8 +40,6 @@ class CategoryDataProvider
     }
 
     /**
-     * Get a category.
-     *
      * @param int|null $idCategory
      * @param int|null $idLang
      * @param int|null $idShop

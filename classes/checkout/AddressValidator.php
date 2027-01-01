@@ -5,14 +5,11 @@
  */
 
 /**
- * Class AddressValidatorCore.
- *
  * Validates addresses held by common PrestaShop objects (cart, customer...)
  */
 class AddressValidatorCore
 {
     /**
-     * Validates cart addresses
      * Returns an array of invalid address IDs.
      *
      * @param Cart $cart

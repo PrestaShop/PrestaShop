@@ -33,8 +33,6 @@ abstract class AbstractMultistoreConfiguration implements DataConfigurationInter
     protected $multistoreFeature;
 
     /**
-     * AbstractMultistoreConfiguration constructor.
-     *
      * @param Configuration $configuration
      * @param Context $shopContext
      * @param FeatureInterface $multistoreFeature

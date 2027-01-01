@@ -6,9 +6,6 @@
 
 use PrestaShop\PrestaShop\Core\Domain\Product\VirtualProductFile\VirtualProductFileSettings;
 
-/**
- * Class ProductDownloadCore.
- */
 class ProductDownloadCore extends ObjectModel
 {
     /** @var int Product id which download belongs */
@@ -112,8 +109,6 @@ class ProductDownloadCore extends ObjectModel
     }
 
     /**
-     * Delete the file.
-     *
      * @param int $idProductDownload : if we need to delete a specific product attribute file
      *
      * @return bool

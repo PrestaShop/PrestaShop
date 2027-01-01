@@ -7,9 +7,6 @@ declare(strict_types=1);
 
 namespace PrestaShop\PrestaShop\Core\Domain\Order\Exception;
 
-/**
- * Class InvalidAddressTypeException
- */
 class InvalidAddressTypeException extends OrderException
 {
 }

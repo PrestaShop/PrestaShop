@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Category\ValueObject;
 
 use PrestaShop\PrestaShop\Core\Domain\Category\Exception\CategoryException;
 
-/**
- * Class CategoryId.
- */
 class CategoryId
 {
     /**

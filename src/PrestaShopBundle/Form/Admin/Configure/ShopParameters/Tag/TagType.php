@@ -15,9 +15,6 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * Class TagType
- */
 class TagType extends AbstractType
 {
     use TranslatorAwareTrait;

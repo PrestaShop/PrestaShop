@@ -11,9 +11,6 @@ use PrestaShop\PrestaShop\Core\Domain\Currency\Query\GetCurrencyForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\ExchangeRate;
 use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\Precision;
 
-/**
- * Class CurrencyFormDataProvider
- */
 final class CurrencyFormDataProvider implements FormDataProviderInterface
 {
     /**

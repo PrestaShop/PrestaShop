@@ -8,9 +8,6 @@ namespace PrestaShopBundle\Routing\Converter\Exception;
 
 use PrestaShop\PrestaShop\Core\Exception\CoreException;
 
-/**
- * Class RoutingException.
- */
 class RoutingException extends CoreException
 {
 }

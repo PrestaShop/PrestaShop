@@ -9,9 +9,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Currency\QueryResult;
 use PrestaShop\PrestaShop\Core\Domain\Currency\Exception\CurrencyException;
 use PrestaShop\PrestaShop\Core\Domain\Currency\ValueObject\CurrencyId;
 
-/**
- * Class EditableCurrency
- */
 class EditableCurrency
 {
     /**

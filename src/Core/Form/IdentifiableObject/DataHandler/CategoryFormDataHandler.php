@@ -97,8 +97,6 @@ final class CategoryFormDataHandler implements FormDataHandlerInterface
     }
 
     /**
-     * Creates edit category command from
-     *
      * @param int $categoryId
      * @param array $data
      *

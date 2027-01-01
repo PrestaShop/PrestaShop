@@ -23,8 +23,6 @@ final class CurrencyGridDataFactory implements GridDataFactoryInterface
     private $gridDataFactory;
 
     /**
-     * CurrencyGridDataFactory constructor.
-     *
      * @param GridDataFactoryInterface $gridDataFactory
      */
     public function __construct(GridDataFactoryInterface $gridDataFactory)

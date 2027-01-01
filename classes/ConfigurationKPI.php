@@ -3,17 +3,10 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class ConfigurationKPICore.
- */
 class ConfigurationKPICore extends Configuration
 {
     public static $definition_backup;
 
-    /**
-     * Set KPI definition.
-     */
     public static function setKpiDefinition()
     {
         ConfigurationKPI::$definition_backup = Configuration::$definition;
@@ -25,17 +18,12 @@ class ConfigurationKPICore extends Configuration
         }
     }
 
-    /**
-     * Unset KPI definition.
-     */
     public static function unsetKpiDefinition()
     {
         Configuration::$definition = ConfigurationKPI::$definition_backup;
     }
 
     /**
-     * Get ID by name.
-     *
      * @param string $key Configuration key
      * @param int|null $idShopGroup ShopGroup ID
      * @param int|null $idShop Shop ID
@@ -51,9 +39,6 @@ class ConfigurationKPICore extends Configuration
         return $configurationKpi;
     }
 
-    /**
-     * Load configuration.
-     */
     public static function loadConfiguration()
     {
         ConfigurationKPI::setKpiDefinition();
@@ -136,8 +121,6 @@ class ConfigurationKPICore extends Configuration
     }
 
     /**
-     * Has key.
-     *
      * @param string $key
      * @param int|null $idLang Language ID
      * @param int|null $idShopGroup ShopGroup ID
@@ -170,8 +153,6 @@ class ConfigurationKPICore extends Configuration
     }
 
     /**
-     * Update global value.
-     *
      * @param string $key Configuration key
      * @param mixed $values Values
      * @param bool $html Do the values contain HTML?
@@ -188,8 +169,6 @@ class ConfigurationKPICore extends Configuration
     }
 
     /**
-     * Update value.
-     *
      * @param string $key Configuration key
      * @param mixed $values Values
      * @param bool $html Do the values contain HTML?

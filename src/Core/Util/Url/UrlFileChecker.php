@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Util\Url;
 
-/**
- * Class UrlFileChecker
- */
 final class UrlFileChecker implements UrlFileCheckerInterface
 {
     /**

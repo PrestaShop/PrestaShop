@@ -32,8 +32,6 @@ final class Locale implements LocaleInterface
     protected $numberingSystems;
 
     /**
-     * Default numbering system.
-     *
      * @var string
      */
     protected $defaultNumberingSystem;

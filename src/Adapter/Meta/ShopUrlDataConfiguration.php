@@ -33,8 +33,6 @@ final class ShopUrlDataConfiguration implements DataConfigurationInterface
     private $configuration;
 
     /**
-     * ShopUrlDataConfiguration constructor.
-     *
      * @param ShopUrl $mainShopUrl
      * @param ConfigurationInterface $configuration
      */

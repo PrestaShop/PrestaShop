@@ -28,8 +28,6 @@ final class CloseShowcaseCardHandler implements CloseShowcaseCardHandlerInterfac
     private $configurationMap;
 
     /**
-     * CloseShowcaseCardHandler constructor.
-     *
      * @param ConfigurationInterface $configuration
      * @param ConfigurationMap $configurationMap
      */

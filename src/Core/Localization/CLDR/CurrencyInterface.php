@@ -4,13 +4,6 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
-/**
- * Created by PhpStorm.
- * User: thomasleviandier
- * Date: 2018-12-20
- * Time: 16:44
- */
-
 namespace PrestaShop\PrestaShop\Core\Localization\CLDR;
 
 use PrestaShop\PrestaShop\Core\Localization\Exception\LocalizationException;

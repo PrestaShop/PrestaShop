@@ -90,9 +90,6 @@ class Lang implements LanguageInterface
      */
     private Collection $shops;
 
-    /**
-     * Constructor.
-     */
     public function __construct()
     {
         $this->shops = new ArrayCollection();

@@ -29,8 +29,6 @@ class ShopUrlType extends TranslatorAwareType
     private $doesMainShopUrlExist;
 
     /**
-     * ShopUrlType constructor.
-     *
      * @param TranslatorInterface $translator
      * @param array $locales
      * @param bool $isShopFeatureActive

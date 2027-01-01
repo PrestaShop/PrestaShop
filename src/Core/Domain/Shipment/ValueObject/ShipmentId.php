@@ -10,9 +10,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Shipment\ValueObject;
 
 use PrestaShop\PrestaShop\Core\Domain\Shipment\Exception\ShipmentException;
 
-/**
- * Class ShipmentId
- */
 class ShipmentId
 {
     /**

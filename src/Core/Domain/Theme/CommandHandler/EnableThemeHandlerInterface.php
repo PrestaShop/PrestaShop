@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Theme\CommandHandler;
 
 use PrestaShop\PrestaShop\Core\Domain\Theme\Command\EnableThemeCommand;
 
-/**
- * Interface EnableThemeHandlerInterface
- */
 interface EnableThemeHandlerInterface
 {
     /**

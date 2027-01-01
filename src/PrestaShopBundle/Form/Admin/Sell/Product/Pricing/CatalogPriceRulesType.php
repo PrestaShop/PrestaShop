@@ -30,8 +30,6 @@ class CatalogPriceRulesType extends TranslatorAwareType
     private const CATALOG_PRICE_RULE_ID_PLACEHOLDER = 987654321;
 
     /**
-     * PricingType constructor.
-     *
      * @param TranslatorInterface $translator
      * @param array $locales
      * @param LegacyContext $legacyContext

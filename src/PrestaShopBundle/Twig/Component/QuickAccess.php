@@ -36,14 +36,8 @@ class QuickAccess
      */
     protected ?string $currentPageQuickAccessLink = null;
 
-    /**
-     * Current page title
-     */
     protected ?string $currentPageTitle = null;
 
-    /**
-     * Current page icon
-     */
     protected ?string $currentPageIcon = null;
 
     public function __construct(

@@ -10,9 +10,6 @@ use PrestaShop\PrestaShop\Core\Configuration\DataConfigurationInterface;
 use PrestaShop\PrestaShop\Core\Email\MailOption;
 use PrestaShop\PrestaShop\Core\Form\FormDataProviderInterface;
 
-/**
- * Class EmailConfigurationFormDataProvider.
- */
 final class EmailConfigurationFormDataProvider implements FormDataProviderInterface
 {
     /**

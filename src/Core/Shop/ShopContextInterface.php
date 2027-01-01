@@ -6,9 +6,6 @@
 
 namespace PrestaShop\PrestaShop\Core\Shop;
 
-/**
- * Interface ShopContextInterface
- */
 interface ShopContextInterface
 {
     /**

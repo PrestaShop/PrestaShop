@@ -275,8 +275,6 @@ abstract class ModuleCore implements ModuleInterface
     }
 
     /**
-     * Constructor.
-     *
      * @param string|null $name (Deprecated parameter)
      * @param Context|null $context
      */
@@ -1494,9 +1492,6 @@ abstract class ModuleCore implements ModuleInterface
         return false;
     }
 
-    /**
-     * Clear static cache.
-     */
     public static function clearStaticCache()
     {
         static::$cachedModuleNames = null;

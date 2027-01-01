@@ -13,8 +13,6 @@ use PrestaShop\PrestaShop\Core\Domain\SqlManagement\QueryHandler\GetDatabaseTabl
 use RequestSql;
 
 /**
- * Class GetDatabaseTablesListHandler.
- *
  * @internal
  */
 #[AsQueryHandler]

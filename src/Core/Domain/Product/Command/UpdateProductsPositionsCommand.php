@@ -46,8 +46,6 @@ class UpdateProductsPositionsCommand
     private $categoryId;
 
     /**
-     * UpdateProductPositionCommand constructor.
-     *
      * @param array $positions
      * @param int $categoryId
      */

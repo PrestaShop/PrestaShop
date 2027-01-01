@@ -15,9 +15,6 @@ use PrestaShop\PrestaShop\Core\Grid\Position\PositionModificationCollectionInter
 use PrestaShop\PrestaShop\Core\Grid\Position\PositionModificationInterface;
 use PrestaShop\PrestaShop\Core\Grid\Position\PositionUpdateFactory;
 
-/**
- * Class PositionUpdateFactoryTest.
- */
 class PositionUpdateFactoryTest extends TestCase
 {
     public function testHandleData()

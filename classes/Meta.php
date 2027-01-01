@@ -6,9 +6,6 @@
 use PrestaShop\PrestaShop\Adapter\Presenter\Object\ObjectPresenter;
 use PrestaShop\PrestaShop\Core\Domain\Category\SeoSettings;
 
-/**
- * Class MetaCore.
- */
 class MetaCore extends ObjectModel
 {
     public $page;
@@ -37,8 +34,6 @@ class MetaCore extends ObjectModel
     ];
 
     /**
-     * Get pages.
-     *
      * @param bool $excludeFilled
      * @param bool|string $addPage
      *
@@ -224,8 +219,6 @@ class MetaCore extends ObjectModel
     }
 
     /**
-     * Delete selection.
-     *
      * @param array $selection
      *
      * @return bool
@@ -242,8 +235,6 @@ class MetaCore extends ObjectModel
     }
 
     /**
-     * Get equivalent URL rewrite.
-     *
      * @param int $newIdLang
      * @param int $idLang
      * @param string $urlRewrite
@@ -265,9 +256,6 @@ class MetaCore extends ObjectModel
 		AND id_shop = ' . Context::getContext()->shop->id);
     }
 
-    /**
-     * Get meta tags.
-     */
     public static function getMetaTags($idLang, $pageName, $title = '')
     {
         if (Configuration::get('PS_SHOP_ENABLE') || Tools::isAllowedToBypassMaintenance()) {

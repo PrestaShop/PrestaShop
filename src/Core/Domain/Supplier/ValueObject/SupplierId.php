@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Supplier\ValueObject;
 
 use PrestaShop\PrestaShop\Core\Domain\Supplier\Exception\SupplierException;
 
-/**
- * Class SupplierId
- */
 class SupplierId implements SupplierIdInterface
 {
     /**

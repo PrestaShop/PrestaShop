@@ -8,9 +8,6 @@ namespace PrestaShopBundle\Form\Admin\Improve\International\Currencies;
 
 use PrestaShop\PrestaShop\Core\Form\FormDataProviderInterface;
 
-/**
- * Class CurrencyFormDataProvider
- */
 final class CurrencyFormDataProvider implements FormDataProviderInterface
 {
     /**

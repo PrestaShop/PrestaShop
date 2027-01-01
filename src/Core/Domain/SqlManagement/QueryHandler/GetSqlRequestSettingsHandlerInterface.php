@@ -9,9 +9,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\SqlManagement\QueryHandler;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\Query\GetSqlRequestSettings;
 use PrestaShop\PrestaShop\Core\Domain\SqlManagement\SqlRequestSettings;
 
-/**
- * Interface GetSqlRequestSettingsHandlerInterface.
- */
 interface GetSqlRequestSettingsHandlerInterface
 {
     /**

@@ -32,8 +32,6 @@ final class LegacyUrlConverter
     private $router;
 
     /**
-     * LegacyUrlConverter constructor.
-     *
      * @param RouterInterface $router
      * @param LegacyRouteProviderInterface $legacyRouteProvider
      */

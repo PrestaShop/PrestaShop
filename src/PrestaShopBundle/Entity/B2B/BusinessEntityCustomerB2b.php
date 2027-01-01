@@ -10,8 +10,6 @@ use DateTime;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
- * BusinessEntityCustomerB2b.
- *
  * @ORM\Table(
  *     indexes={
  *

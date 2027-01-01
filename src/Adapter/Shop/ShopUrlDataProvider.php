@@ -21,8 +21,6 @@ class ShopUrlDataProvider
     private $contextShopId;
 
     /**
-     * ShopUrlDataProvider constructor.
-     *
      * @param int $contextShopId
      */
     public function __construct($contextShopId)

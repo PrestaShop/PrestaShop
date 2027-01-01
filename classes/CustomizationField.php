@@ -6,9 +6,6 @@
 
 use PrestaShop\PrestaShop\Core\Domain\Product\Customization\CustomizationFieldSettings;
 
-/**
- * Class CustomizationFieldCore.
- */
 class CustomizationFieldCore extends ObjectModel
 {
     /** @var int */

@@ -10,8 +10,6 @@ use Doctrine\ORM\Mapping as ORM;
 use PrestaShopBundle\Translation\Constraints\PassVsprintf;
 
 /**
- * Translation.
- *
  * @ORM\Table(
  *     indexes={@ORM\Index(name="key", columns={"domain"})},
  * )

@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class QuickAccessCore.
- */
 class QuickAccessCore extends ObjectModel
 {
     /** @var string|array<int, string> Name — string when loaded with a specific lang ID, array<langId, name> otherwise */
@@ -72,8 +68,6 @@ class QuickAccessCore extends ObjectModel
     }
 
     /**
-     * Toggle new window.
-     *
      * @return bool
      *
      * @throws PrestaShopException

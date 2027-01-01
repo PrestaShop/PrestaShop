@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Addon\Theme;
 
 use PrestaShop\PrestaShop\Core\Shop\ShopThemesNamesProviderInterface;
 
-/**
- * Class ThemeProvider
- */
 final class ThemeProvider implements ThemeProviderInterface
 {
     /**

@@ -7,8 +7,6 @@
 namespace PrestaShop\PrestaShop\Core\Grid\Action\Row\AccessibilityChecker;
 
 /**
- * Class DeleteProfileAccessibilityChecker.
- *
  * @internal
  */
 final class DeleteProfileAccessibilityChecker implements AccessibilityCheckerInterface

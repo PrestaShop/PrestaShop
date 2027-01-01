@@ -30,9 +30,6 @@ use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
-/**
- * Class AbstractCategoryType.
- */
 abstract class AbstractCategoryType extends TranslatorAwareType
 {
     /**

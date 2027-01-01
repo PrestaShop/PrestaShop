@@ -14,8 +14,6 @@ use PrestaShop\PrestaShop\Core\Domain\Security\Command\DeleteEmployeeSessionComm
 use PrestaShop\PrestaShop\Core\Domain\Security\CommandHandler\DeleteEmployeeSessionHandlerInterface;
 
 /**
- * Class DeleteEmployeeSessionHandler
- *
  * @internal
  */
 #[AsCommandHandler]

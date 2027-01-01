@@ -21,8 +21,6 @@ final class LanguageByIdChoiceProvider implements ConfigurableFormChoiceProvider
     private $languageDataProvider;
 
     /**
-     * LanguageByIdChoiceProvider constructor.
-     *
      * @param LanguageDataProvider $languageDataProvider
      */
     public function __construct(LanguageDataProvider $languageDataProvider)

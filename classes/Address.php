@@ -6,9 +6,6 @@
 
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
-/**
- * Class AddressCore.
- */
 class AddressCore extends ObjectModel
 {
     /** @var int Customer ID which address belongs to */

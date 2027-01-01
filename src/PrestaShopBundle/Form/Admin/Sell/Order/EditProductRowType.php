@@ -29,8 +29,6 @@ class EditProductRowType extends TranslatorAwareType
     private $contextLangId;
 
     /**
-     * EditProductRowType constructor.
-     *
      * @param TranslatorInterface $translator
      * @param array $locales
      * @param ConfigurableFormChoiceProviderInterface $orderInvoiceByIdChoiceProvider

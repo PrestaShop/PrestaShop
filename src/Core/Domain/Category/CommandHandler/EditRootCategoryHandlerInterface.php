@@ -8,9 +8,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Category\CommandHandler;
 
 use PrestaShop\PrestaShop\Core\Domain\Category\Command\EditRootCategoryCommand;
 
-/**
- * Interface EditRootCategoryHandlerInterface.
- */
 interface EditRootCategoryHandlerInterface
 {
     /**

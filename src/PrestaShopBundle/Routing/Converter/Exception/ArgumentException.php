@@ -6,9 +6,6 @@
 
 namespace PrestaShopBundle\Routing\Converter\Exception;
 
-/**
- * Class ArgumentException.
- */
 class ArgumentException extends RoutingException
 {
 }

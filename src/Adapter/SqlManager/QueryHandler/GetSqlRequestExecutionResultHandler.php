@@ -18,8 +18,6 @@ use PrestaShopException;
 use RequestSql;
 
 /**
- * Class GetSqlRequestExecutionResultHandler.
- *
  * @internal
  */
 #[AsQueryHandler]

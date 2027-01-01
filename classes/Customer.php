@@ -9,9 +9,6 @@ use PrestaShop\PrestaShop\Core\Domain\Shop\Exception\InvalidShopConstraintExcept
 use PrestaShop\PrestaShop\Core\Domain\Shop\ValueObject\ShopConstraint;
 use PrestaShopBundle\Form\Admin\Type\FormattedTextareaType;
 
-/***
- * Class CustomerCore
- */
 class CustomerCore extends ObjectModel
 {
     /** @var int Customer ID */
@@ -199,8 +196,6 @@ class CustomerCore extends ObjectModel
     protected static $_customer_groups = [];
 
     /**
-     * CustomerCore constructor.
-     *
      * @param int|null $id
      */
     public function __construct($id = null)
@@ -631,8 +626,6 @@ class CustomerCore extends ObjectModel
     }
 
     /**
-     * Reset Address cache.
-     *
      * @param int $idCustomer Customer ID
      * @param int $idAddress Address ID
      */
@@ -1392,9 +1385,6 @@ class CustomerCore extends ObjectModel
         ;
     }
 
-    /**
-     * Logout.
-     */
     public function logout()
     {
         Hook::exec('actionCustomerLogoutBefore', ['customer' => $this]);

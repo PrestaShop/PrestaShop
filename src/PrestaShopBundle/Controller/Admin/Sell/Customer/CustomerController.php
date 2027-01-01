@@ -1036,8 +1036,6 @@ class CustomerController extends PrestaShopAdminController
     }
 
     /**
-     * Manage legacy flashes
-     *
      * @todo Remove this code when legacy edit will be migrated.
      *
      * @param int $messageId The message id from legacy context

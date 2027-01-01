@@ -9,9 +9,6 @@ namespace PrestaShop\PrestaShop\Core\Exception;
 use Exception;
 use Throwable;
 
-/**
- * Class TranslatableCoreException.
- */
 class TranslatableCoreException extends CoreException
 {
     /**

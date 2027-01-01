@@ -9,9 +9,6 @@ namespace PrestaShopBundle\Form\Admin\Type;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-/**
- * Class YesAndNoChoiceType.
- */
 class YesAndNoChoiceType extends TranslatorAwareType
 {
     /**

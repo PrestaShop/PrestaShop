@@ -14,9 +14,6 @@ use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagSettings;
 use PrestaShop\PrestaShop\Core\FeatureFlag\FeatureFlagStateCheckerInterface;
 use PrestaShop\PrestaShop\Core\Util\DateTime\DateTime as DateTimeUtil;
 
-/**
- * Class CartRuleCore.
- */
 class CartRuleCore extends ObjectModel
 {
     /* Filters used when retrieving the cart rules applied to a cart of when calculating the value of a reduction */
@@ -1881,8 +1878,6 @@ class CartRuleCore extends ObjectModel
     }
 
     /**
-     * Get CartRule combinations.
-     *
      * @param int $offset Offset
      * @param int $limit Limit
      * @param string $search Search query
@@ -1932,8 +1927,6 @@ class CartRuleCore extends ObjectModel
     }
 
     /**
-     * Get associated restrictions.
-     *
      * @param string $type Restriction type
      *                     Can be one of the following:
      *                     - country

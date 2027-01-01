@@ -26,8 +26,6 @@ class InvalidConfigurationDataError
     private $languageId;
 
     /**
-     * InvalidConfigurationDataError constructor.
-     *
      * @param int $errorCode
      * @param string $fieldName
      * @param int|null $languageId

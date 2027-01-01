@@ -94,8 +94,6 @@ class TemplateFinderCore
     }
 
     /**
-     * Get productListEntities.
-     *
      * @return array
      */
     public function getProductListEntities()
@@ -104,8 +102,6 @@ class TemplateFinderCore
     }
 
     /**
-     * Set productListEntities.
-     *
      * @param array $productListEntities
      *
      * @return TemplateFinderCore
@@ -142,8 +138,6 @@ class TemplateFinderCore
     }
 
     /**
-     * Get productEntities.
-     *
      * @return array
      */
     public function getProductEntities()
@@ -152,8 +146,6 @@ class TemplateFinderCore
     }
 
     /**
-     * Set productEntities.
-     *
      * @param array $productEntities
      *
      * @return TemplateFinderCore
@@ -166,8 +158,6 @@ class TemplateFinderCore
     }
 
     /**
-     * Get brandListEntities.
-     *
      * @return array
      */
     public function getBrandListEntities()
@@ -176,8 +166,6 @@ class TemplateFinderCore
     }
 
     /**
-     * Set brandListEntities.
-     *
      * @param array $brandListEntities
      *
      * @return TemplateFinderCore

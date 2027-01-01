@@ -120,8 +120,6 @@ class TranslateType extends CommonAbstractType
     }
 
     /**
-     * Get default locale.
-     *
      * @param array $locales
      *
      * @return array

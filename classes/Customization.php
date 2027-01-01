@@ -3,10 +3,6 @@
  * For the full copyright and license information, please view the
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
-
-/**
- * Class CustomizationCore.
- */
 class CustomizationCore extends ObjectModel
 {
     /** @var int */
@@ -96,8 +92,6 @@ class CustomizationCore extends ObjectModel
     ];
 
     /**
-     * Get returned Customizations.
-     *
      * @param int $idOrder Order ID
      *
      * @return array|bool
@@ -120,8 +114,6 @@ class CustomizationCore extends ObjectModel
     }
 
     /**
-     * Get ordered Customizations.
-     *
      * @param int $idCart Cart ID
      *
      * @return array|bool Ordered Customizations
@@ -183,8 +175,6 @@ class CustomizationCore extends ObjectModel
     }
 
     /**
-     * Count Customization quantity by Product.
-     *
      * @param array $customizations Customizations
      *
      * @return array Customization quantities by Product
@@ -200,8 +190,6 @@ class CustomizationCore extends ObjectModel
     }
 
     /**
-     * Get label.
-     *
      * @param int $idCustomization Customization ID
      * @param int $idLang Language IOD
      * @param int|null $idShop Shop ID
@@ -229,8 +217,6 @@ class CustomizationCore extends ObjectModel
     }
 
     /**
-     * Retrieve quantities from IDs.
-     *
      * @param array $idsCustomizations Customization IDs
      *
      * @return array Quantities
@@ -263,8 +249,6 @@ class CustomizationCore extends ObjectModel
     }
 
     /**
-     * Count quantity by Cart.
-     *
      * @param int $idCart Cart ID
      *
      * @return array

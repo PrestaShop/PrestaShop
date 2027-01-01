@@ -9,9 +9,6 @@ namespace PrestaShop\PrestaShop\Core\Domain\Category\QueryHandler;
 use PrestaShop\PrestaShop\Core\Domain\Category\Query\GetCategoryForEditing;
 use PrestaShop\PrestaShop\Core\Domain\Category\QueryResult\EditableCategory;
 
-/**
- * Interface GetCategoryForEditingHandlerInterface.
- */
 interface GetCategoryForEditingHandlerInterface
 {
     /**

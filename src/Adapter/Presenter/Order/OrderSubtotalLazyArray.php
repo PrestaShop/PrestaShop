@@ -35,8 +35,6 @@ class OrderSubtotalLazyArray extends AbstractLazyArray
     private $translator;
 
     /**
-     * OrderSubtotalLazyArray constructor.
-     *
      * @param Order $order
      */
     public function __construct(Order $order)

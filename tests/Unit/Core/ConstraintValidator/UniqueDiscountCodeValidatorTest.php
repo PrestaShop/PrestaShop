@@ -15,9 +15,6 @@ use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
 
-/**
- * Class UniqueDiscountCodeValidatorTest
- */
 class UniqueDiscountCodeValidatorTest extends ConstraintValidatorTestCase
 {
     protected DiscountRepository|MockObject $discountRepository;

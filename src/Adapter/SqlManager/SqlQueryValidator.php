@@ -357,8 +357,6 @@ class SqlQueryValidator
     }
 
     /**
-     * Get required key error.
-     *
      * @param string $legacyError
      *
      * @return array
@@ -375,8 +373,6 @@ class SqlQueryValidator
     }
 
     /**
-     * Get unauthorized key error.
-     *
      * @param string $legacyError
      *
      * @return array
