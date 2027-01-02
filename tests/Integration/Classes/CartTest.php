@@ -653,4 +653,28 @@ class CartTest extends KernelTestCase
         $this->assertSame($otherCarrierId, (int) $cart->id_carrier);
         $this->assertFalse(self::hasCartRule($cart, $cartRule), 'The cart rule should be removed with another carrier');
     }
+
+    public function testRemovingAGiftCartRuleTakesBackOnlyTheGift(): void
+    {
+        $product = self::makeProduct('Gifted Product', 10, self::getIdTaxRulesGroup(20));
+        $cart = self::makeCart();
+        $cart->updateQty(2, $product->id);
+
+        $giftCartRule = self::makeCartRule(0, '%');
+        $giftCartRule->gift_product = (int) $product->id;
+        // A code keeps the cart rule from being added back automatically
+        $giftCartRule->code = 'GIFT' . $giftCartRule->id;
+        self::assertTrue($giftCartRule->save());
+
+        // The cart rule is not in the cart: the products bought stay in the cart
+        $cart->removeCartRule($giftCartRule->id);
+        $this->assertEquals(2, $cart->getProductQuantity($product->id)['quantity']);
+
+        // Removed twice (e.g. double click): only the gift is taken back
+        $this->assertTrue($cart->addCartRule($giftCartRule->id));
+        $this->assertEquals(3, $cart->getProductQuantity($product->id)['quantity']);
+        $cart->removeCartRule($giftCartRule->id);
+        $cart->removeCartRule($giftCartRule->id);
+        $this->assertEquals(2, $cart->getProductQuantity($product->id)['quantity']);
+    }
 }

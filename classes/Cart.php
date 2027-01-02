@@ -1955,9 +1955,11 @@ class CartCore extends ObjectModel
         Cache::clean('Cart::getCartRules_' . $this->id . '-' . CartRule::FILTER_ACTION_GIFT . '-ids');
 
         $result = Db::getInstance()->delete('cart_cart_rule', '`id_cart_rule` = ' . (int) $id_cart_rule . ' AND `id_cart` = ' . (int) $this->id, 1);
+        // Only take the gift back if the cart rule was really in the cart, otherwise a product the customer paid for is removed
+        $cartRuleRemoved = $result && Db::getInstance()->Affected_Rows() > 0;
 
         $cart_rule = new CartRule($id_cart_rule, (int) Configuration::get('PS_LANG_DEFAULT'));
-        if ((bool) $result && (int) $cart_rule->gift_product) {
+        if ($cartRuleRemoved && (int) $cart_rule->gift_product) {
             $this->updateQty(1, $cart_rule->gift_product, $cart_rule->gift_product_attribute, false, 'down', 0, null, false, false, true, $useOrderPrices);
         }
 
