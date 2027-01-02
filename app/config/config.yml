@@ -15,6 +15,7 @@ parameters:
   env(PS_LOG_OUTPUT): "%kernel.logs_dir%/%kernel.environment%.log"
   env(PS_LOG_MAX_FILES): '30'
   env(PS_TRUSTED_PROXIES): ''
+  env(PS_CACHE_REDIS_DSN): "%cache.redis_dsn%"
   mail_themes_uri: "/mails/themes"
   mail_themes_dir: "%kernel.project_dir%%mail_themes_uri%"
   modules_translation_paths: [ ]
@@ -63,6 +64,7 @@ framework:
   http_method_override: true
   http_client: ~
   cache:
+    default_redis_provider: '%env(PS_CACHE_REDIS_DSN)%'
     pools:
       '%cache.driver%':
         adapter: '%cache.adapter%'

@@ -55,9 +55,20 @@ if (isset($container) && $container instanceof Symfony\Component\DependencyInjec
         'array' => 'cache.adapter.array',
         'memcached' => 'cache.adapter.memcached',
         'apcu' => 'cache.adapter.apcu',
+        'redis' => 'cache.adapter.redis',
     ];
 
-    if (isset(
+    $envRedisDsn = getenv('PS_CACHE_REDIS_DSN');
+    $hasEnvRedisDsn = is_string($envRedisDsn) && trim($envRedisDsn) !== '';
+    $paramRedisDsn = isset($parameters['parameters']['ps_cache_redis_dsn']) && is_string($parameters['parameters']['ps_cache_redis_dsn'])
+        ? trim($parameters['parameters']['ps_cache_redis_dsn'])
+        : '';
+    $hasParamRedisDsn = $paramRedisDsn !== '';
+    $hasRedisClient = extension_loaded('redis') || extension_loaded('relay') || class_exists('Predis\Client');
+
+    if (($hasEnvRedisDsn || $hasParamRedisDsn) && $hasRedisClient) {
+        $driver = 'redis';
+    } elseif (isset(
         $parameters['parameters']['ps_cache_enable'],
         $parameters['parameters']['ps_caching'],
         $cacheType[$parameters['parameters']['ps_caching']]
@@ -73,6 +84,7 @@ if (isset($container) && $container instanceof Symfony\Component\DependencyInjec
     }
     $container->setParameter('cache.driver', $driver);
     $container->setParameter('cache.adapter', $adapters[$driver]);
+    $container->setParameter('cache.redis_dsn', $hasParamRedisDsn ? $paramRedisDsn : 'redis://localhost');
 
     // Parameter used only in dev and test env
     $envParameter = getenv('DISABLE_DEBUG_TOOLBAR');
