@@ -4,6 +4,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace PrestaShopBundle\Form\Admin\Improve\International\Translations;
 
 use PrestaShopBundle\Form\Admin\Type\LocaleChoiceType;
@@ -44,7 +46,7 @@ class CopyLanguageType extends TranslatorAwareType
     {
         $builder
             ->add('from_language', LocaleChoiceType::class, [
-                'label' => 'From',
+                'label' => $this->trans('From', 'Admin.Global'),
             ])
             ->add('from_theme', ChoiceType::class, [
                 'label' => false,
@@ -52,7 +54,7 @@ class CopyLanguageType extends TranslatorAwareType
                 'choice_translation_domain' => false,
             ])
             ->add('to_language', LocaleChoiceType::class, [
-                'label' => 'To',
+                'label' => $this->trans('To', 'Admin.Global'),
             ])
             ->add('to_theme', ChoiceType::class, [
                 'label' => false,

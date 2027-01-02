@@ -12,6 +12,7 @@ use PrestaShop\PrestaShop\Adapter\Form\ChoiceProvider\GenderByIdChoiceProvider;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class GenderType extends AbstractType
 {
@@ -20,9 +21,17 @@ class GenderType extends AbstractType
      */
     private $genderByIdChoiceProvider;
 
-    public function __construct(GenderByIdChoiceProvider $genderByIdChoiceProvider)
-    {
+    /**
+     * @var TranslatorInterface|null
+     */
+    private $translator;
+
+    public function __construct(
+        GenderByIdChoiceProvider $genderByIdChoiceProvider,
+        ?TranslatorInterface $translator = null
+    ) {
         $this->genderByIdChoiceProvider = $genderByIdChoiceProvider;
+        $this->translator = $translator;
     }
 
     public function getParent(): string
@@ -35,8 +44,9 @@ class GenderType extends AbstractType
         $resolver->setDefaults([
             'choices' => $this->genderByIdChoiceProvider->getChoices(),
             'choice_translation_domain' => false,
-            'label' => 'Social title',
-            'translation_domain' => 'Admin.Global',
+            'label' => $this->translator !== null
+                ? $this->translator->trans('Social title', [], 'Admin.Global')
+                : 'Social title',
         ]);
     }
 }
