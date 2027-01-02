@@ -18,12 +18,15 @@ use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 
 trait LoginTrait
 {
-    protected static function loginUser(KernelBrowser $kernelBrowser, ?ShopConstraint $shopConstraint = null): void
-    {
+    protected static function loginUser(
+        KernelBrowser $kernelBrowser,
+        ?ShopConstraint $shopConstraint = null,
+        string $employeeEmail = 'test@prestashop.com',
+    ): void {
         /** @var EmployeeProvider $employeeProvider */
         $employeeProvider = $kernelBrowser->getContainer()->get(EmployeeProvider::class);
         /** @var Employee $employee */
-        $employee = $employeeProvider->loadUserByIdentifier('test@prestashop.com');
+        $employee = $employeeProvider->loadUserByIdentifier($employeeEmail);
 
         if ($employee->getSessions()->isEmpty()) {
             $employeeSession = new EmployeeSession();

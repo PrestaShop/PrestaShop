@@ -32,6 +32,7 @@ class AlertsController extends ModuleAbstractController
     /**
      * @return JsonResponse with number of modules having at least one notification
      */
+    #[AdminSecurity("is_granted('read', 'AdminModulesNotifications') || is_granted('read', 'AdminModulesUpdates')")]
     public function notificationsCountAction(): JsonResponse
     {
         $moduleRepository = $this->getModuleRepository();
