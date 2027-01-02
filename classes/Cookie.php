@@ -322,7 +322,7 @@ class CookieCore
                 }
             }
             /* Check if cookie has not been modified */
-            if (!isset($this->_content['checksum']) || $this->_content['checksum'] != $checksum) {
+            if (!isset($this->_content['checksum']) || !is_string($this->_content['checksum']) || !hash_equals($checksum, $this->_content['checksum'])) {
                 $this->logout();
             }
 
@@ -554,7 +554,9 @@ class CookieCore
 
         return
             $session !== null
-            && $session->getToken() === $this->session_token
+            && is_string($session->getToken())
+            && is_string($this->session_token)
+            && hash_equals($session->getToken(), $this->session_token)
             && (
                 (int) $this->id_employee === $session->getUserId()
                 || (int) $this->id_customer === $session->getUserId()
