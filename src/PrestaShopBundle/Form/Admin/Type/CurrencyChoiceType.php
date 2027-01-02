@@ -13,6 +13,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 class CurrencyChoiceType extends AbstractType
 {
@@ -26,12 +27,19 @@ class CurrencyChoiceType extends AbstractType
      */
     private $currencyDataProvider;
 
+    /**
+     * @var TranslatorInterface|null
+     */
+    private $translator;
+
     public function __construct(
         CurrencyDataProviderInterface $currencyDataProvider,
-        CurrencyByIdChoiceProvider $currencyByIdChoiceProvider
+        CurrencyByIdChoiceProvider $currencyByIdChoiceProvider,
+        ?TranslatorInterface $translator = null
     ) {
         $this->currencyByIdChoiceProvider = $currencyByIdChoiceProvider;
         $this->currencyDataProvider = $currencyDataProvider;
+        $this->translator = $translator;
     }
 
     public function getParent(): string
@@ -48,8 +56,12 @@ class CurrencyChoiceType extends AbstractType
             $currencies = $this->currencyByIdChoiceProvider->getChoices();
 
             if ($options['add_all_currencies_option']) {
+                $allCurrenciesLabel = $this->translator !== null
+                    ? $this->translator->trans('All currencies', [], 'Admin.Global')
+                    : 'All currencies';
+
                 return array_merge(
-                    ['All currencies' => 0],
+                    [$allCurrenciesLabel => 0],
                     $currencies
                 );
             }
@@ -71,7 +83,9 @@ class CurrencyChoiceType extends AbstractType
             'choice_translation_domain' => false,
             'choices' => [],
             'choice_attr' => $this->currencyByIdChoiceProvider->getChoicesAttributes(),
-            'label' => 'Currency',
+            'label' => $this->translator !== null
+                ? $this->translator->trans('Currency', [], 'Admin.Global')
+                : 'Currency',
             'placeholder' => false,
         ]);
     }
