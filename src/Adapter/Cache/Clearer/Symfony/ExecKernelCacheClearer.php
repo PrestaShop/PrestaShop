@@ -4,6 +4,8 @@
  * docs/licenses/LICENSE.txt file that was distributed with this source code.
  */
 
+declare(strict_types=1);
+
 namespace PrestaShop\PrestaShop\Adapter\Cache\Clearer\Symfony;
 
 use AppKernel;
@@ -59,7 +61,7 @@ class ExecKernelCacheClearer implements KernelCacheClearerInterface
         return $this->execCommand(
             $kernel,
             'cache:clear --no-warmup --no-interaction --env=' . $environment . ' --app-id=' . $kernel->getAppId() . ' 2>&1',
-            'ExecKernelCacheClearer: Successfully cleared cache for ' . $environment . ' env %s',
+            'ExecKernelCacheClearer: Successfully cleared cache for %s env ' . $environment,
             'ExecKernelCacheClearer: Could not clear cache for %s env ' . $environment . ' result: %d output: %s',
         );
     }
@@ -82,7 +84,7 @@ class ExecKernelCacheClearer implements KernelCacheClearerInterface
 
     protected function execCommand(AppKernel $kernel, string $command, string $successMessage, $errorMessage): bool
     {
-        $commandLine = 'php -d memory_limit=-1 ' . $kernel->getProjectDir() . '/bin/console ' . $command;
+        $commandLine = $this->buildCommandLine($kernel, $command);
         $output = [];
         $result = 0;
         exec($commandLine, $output, $result);
@@ -98,11 +100,27 @@ class ExecKernelCacheClearer implements KernelCacheClearerInterface
         return true;
     }
 
+    protected function buildCommandLine(AppKernel $kernel, string $command): string
+    {
+        return 'php -d memory_limit=-1 ' . escapeshellarg($kernel->getProjectDir() . '/bin/console') . ' ' . $command;
+    }
+
     protected function isExecDisabled(): bool
     {
-        $disabledFunctions = explode(',', ini_get('disable_functions'));
-        array_walk($disabledFunctions, fn ($disabledFunction) => trim($disabledFunction));
+        if (!function_exists('exec')) {
+            return true;
+        }
 
-        return in_array('exec', $disabledFunctions);
+        $disabledFunctions = array_map(
+            static fn (string $disabledFunction): string => strtolower(trim($disabledFunction)),
+            explode(',', $this->getDisabledFunctions())
+        );
+
+        return in_array('exec', $disabledFunctions, true);
+    }
+
+    protected function getDisabledFunctions(): string
+    {
+        return (string) ini_get('disable_functions');
     }
 }
