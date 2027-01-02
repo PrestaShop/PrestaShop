@@ -75,7 +75,7 @@ class ImageSettingsType extends TranslatorAwareType
                     'max' => 100,
                 ],
                 'constraints' => $avifEnabled ? [new NotBlank(), new Range(['min' => 0, 'max' => 100])] : [],
-                'help' => $this->trans('Ranges from 0 (worst quality, smallest file) to 100 (best quality, biggest file).', 'Admin.Design.Help') . ' ' . $this->trans('Recommended: %d.', 'Admin.Design.Help', [90]),
+                'help' => $this->trans('Ranges from 0 (worst quality, smallest file) to 100 (best quality, biggest file).', 'Admin.Design.Help') . ' ' . $this->trans('Recommended: %d.', 'Admin.Design.Help', [65]),
             ])
             ->add('jpeg-quality', IntegerType::class, [
                 'label' => $this->trans('JPEG compression', 'Admin.Design.Feature'),

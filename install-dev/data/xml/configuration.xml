@@ -898,7 +898,7 @@ Country</value>
       <value>404</value>
     </configuration>
     <configuration id="PS_AVIF_QUALITY" name="PS_AVIF_QUALITY">
-      <value>90</value>
+      <value>65</value>
     </configuration>
     <configuration id="PS_IMAGE_FORMAT" name="PS_IMAGE_FORMAT">
       <value>jpg</value>
