@@ -74,6 +74,8 @@ function tinySetup(config) {
     extended_valid_elements: 'em[class|name|id],@[role|data-*|aria-*]',
     valid_children: '+*[*]',
     valid_elements: '*[*]',
+    // Script in the content (inline event handlers...) must not run in the back office while it is edited
+    content_security_policy: "script-src 'none'",
     init_instance_callback: 'changeToMaterial',
     rel_list: [{title: 'nofollow', value: 'nofollow'}]
   };
